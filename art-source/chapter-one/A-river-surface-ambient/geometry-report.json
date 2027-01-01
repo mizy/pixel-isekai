@@ -1,0 +1,149 @@
+{
+  "nativeMZ": {
+    "1": {
+      "actualEdgePairs": 16384,
+      "edgeMaxDiff": 0,
+      "fixedBankMaxDiff": 0,
+      "allPhase0Exact": true
+    },
+    "4": {
+      "actualEdgePairs": 16384,
+      "edgeMaxDiff": 0,
+      "fixedBankMaxDiff": 0,
+      "allPhase0Exact": true
+    }
+  },
+  "actualLayouts": {
+    "riverside": {
+      "label": "溪谷步道",
+      "base": "preview/riverside-static.png",
+      "riverTiles": [
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          5,
+          1,
+          5
+        ],
+        [
+          5,
+          2,
+          3
+        ],
+        [
+          6,
+          2,
+          12
+        ],
+        [
+          6,
+          3,
+          3
+        ],
+        [
+          7,
+          3,
+          12
+        ],
+        [
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          3
+        ],
+        [
+          8,
+          5,
+          12
+        ],
+        [
+          8,
+          6,
+          3
+        ],
+        [
+          9,
+          6,
+          12
+        ],
+        [
+          9,
+          7,
+          5
+        ]
+      ],
+      "edges": 9088,
+      "maxDiff": 0,
+      "uniqueFrames": 64,
+      "changedPixelsRange": [
+        0,
+        13392
+      ],
+      "staticRestores": true,
+      "contextOverlapPixels": 0
+    },
+    "village": {
+      "label": "古镇岔路与庭院",
+      "base": "preview/village-static.png",
+      "riverTiles": [
+        [
+          0,
+          0,
+          10
+        ],
+        [
+          1,
+          0,
+          12
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          2,
+          1,
+          12
+        ],
+        [
+          1,
+          2,
+          6
+        ],
+        [
+          2,
+          2,
+          9
+        ],
+        [
+          0,
+          3,
+          10
+        ],
+        [
+          1,
+          3,
+          9
+        ]
+      ],
+      "edges": 9088,
+      "maxDiff": 0,
+      "uniqueFrames": 64,
+      "changedPixelsRange": [
+        0,
+        8757
+      ],
+      "staticRestores": true,
+      "contextOverlapPixels": 0
+    }
+  },
+  "phaseExact": "static base and frame 0 same; phase transport exact loop endpoint by normalized phase; next loop repeats phase0"
+}

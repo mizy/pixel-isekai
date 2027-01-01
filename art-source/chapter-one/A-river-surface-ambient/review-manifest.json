@@ -1,0 +1,323 @@
+{
+  "duration": 3200,
+  "step": 50,
+  "frames": 64,
+  "atlases": {
+    "0": {
+      "base": "source/1x/river-0.png",
+      "overlay": {
+        "path": "native/river-0-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-0.png"
+    },
+    "1": {
+      "base": "source/1x/river-1.png",
+      "overlay": {
+        "path": "native/river-1-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-1.png"
+    },
+    "2": {
+      "base": "source/1x/river-2.png",
+      "overlay": {
+        "path": "native/river-2-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-2.png"
+    },
+    "3": {
+      "base": "source/1x/river-3.png",
+      "overlay": {
+        "path": "native/river-3-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-3.png",
+      "hdPhases": "preview/river-3-hd-phases.png"
+    },
+    "4": {
+      "base": "source/1x/river-4.png",
+      "overlay": {
+        "path": "native/river-4-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-4.png"
+    },
+    "5": {
+      "base": "source/1x/river-5.png",
+      "overlay": {
+        "path": "native/river-5-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-5.png",
+      "hdPhases": "preview/river-5-hd-phases.png",
+      "hdMotion": {
+        "path": "preview/river-5-hd-motion.webp",
+        "cell": 192,
+        "cols": 8,
+        "frames": 64
+      }
+    },
+    "6": {
+      "base": "source/1x/river-6.png",
+      "overlay": {
+        "path": "native/river-6-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-6.png"
+    },
+    "7": {
+      "base": "source/1x/river-7.png",
+      "overlay": {
+        "path": "native/river-7-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-7.png"
+    },
+    "8": {
+      "base": "source/1x/river-8.png",
+      "overlay": {
+        "path": "native/river-8-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-8.png"
+    },
+    "9": {
+      "base": "source/1x/river-9.png",
+      "overlay": {
+        "path": "native/river-9-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-9.png"
+    },
+    "10": {
+      "base": "source/1x/river-10.png",
+      "overlay": {
+        "path": "native/river-10-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-10.png",
+      "hdPhases": "preview/river-10-hd-phases.png"
+    },
+    "11": {
+      "base": "source/1x/river-11.png",
+      "overlay": {
+        "path": "native/river-11-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-11.png"
+    },
+    "12": {
+      "base": "source/1x/river-12.png",
+      "overlay": {
+        "path": "native/river-12-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-12.png"
+    },
+    "13": {
+      "base": "source/1x/river-13.png",
+      "overlay": {
+        "path": "native/river-13-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-13.png"
+    },
+    "14": {
+      "base": "source/1x/river-14.png",
+      "overlay": {
+        "path": "native/river-14-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-14.png"
+    },
+    "15": {
+      "base": "source/1x/river-15.png",
+      "overlay": {
+        "path": "native/river-15-overlay.webp",
+        "cell": 48,
+        "cols": 8,
+        "frames": 64
+      },
+      "hdStill": "source/4x/river-15.png",
+      "hdPhases": "preview/river-15-hd-phases.png"
+    }
+  },
+  "layouts": {
+    "riverside": {
+      "label": "溪谷步道",
+      "base": "preview/riverside-static.png",
+      "riverTiles": [
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          5,
+          1,
+          5
+        ],
+        [
+          5,
+          2,
+          3
+        ],
+        [
+          6,
+          2,
+          12
+        ],
+        [
+          6,
+          3,
+          3
+        ],
+        [
+          7,
+          3,
+          12
+        ],
+        [
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          3
+        ],
+        [
+          8,
+          5,
+          12
+        ],
+        [
+          8,
+          6,
+          3
+        ],
+        [
+          9,
+          6,
+          12
+        ],
+        [
+          9,
+          7,
+          5
+        ]
+      ],
+      "edges": 9088,
+      "maxDiff": 0,
+      "uniqueFrames": 64,
+      "changedPixelsRange": [
+        0,
+        13392
+      ],
+      "staticRestores": true,
+      "contextOverlapPixels": 0
+    },
+    "village": {
+      "label": "古镇岔路与庭院",
+      "base": "preview/village-static.png",
+      "riverTiles": [
+        [
+          0,
+          0,
+          10
+        ],
+        [
+          1,
+          0,
+          12
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          2,
+          1,
+          12
+        ],
+        [
+          1,
+          2,
+          6
+        ],
+        [
+          2,
+          2,
+          9
+        ],
+        [
+          0,
+          3,
+          10
+        ],
+        [
+          1,
+          3,
+          9
+        ]
+      ],
+      "edges": 9088,
+      "maxDiff": 0,
+      "uniqueFrames": 64,
+      "changedPixelsRange": [
+        0,
+        8757
+      ],
+      "staticRestores": true,
+      "contextOverlapPixels": 0
+    }
+  },
+  "proof": {
+    "1": {
+      "actualEdgePairs": 16384,
+      "edgeMaxDiff": 0,
+      "fixedBankMaxDiff": 0,
+      "allPhase0Exact": true
+    },
+    "4": {
+      "actualEdgePairs": 16384,
+      "edgeMaxDiff": 0,
+      "fixedBankMaxDiff": 0,
+      "allPhase0Exact": true
+    }
+  }
+}
