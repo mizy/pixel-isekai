@@ -1,0 +1,81 @@
+{
+  "scope": "source-preparation routing only; no score or approval",
+  "reports": [
+    {
+      "name": "dot-craft-furnishings-v2",
+      "rows": [
+        {
+          "id": "dot-craft-weaver-loom",
+          "borderWidth": 8,
+          "clearFraction": 0,
+          "edgeOccupiedFraction": 1,
+          "status": "MATTE_REVIEW",
+          "note": "Source-preparation routing only; clean separations need a separate structural gate."
+        },
+        {
+          "id": "dot-craft-merchant-scale-counter",
+          "borderWidth": 8,
+          "clearFraction": 0,
+          "edgeOccupiedFraction": 1,
+          "status": "MATTE_REVIEW",
+          "note": "Source-preparation routing only; clean separations need a separate structural gate."
+        },
+        {
+          "id": "dot-craft-ceramic-workbench",
+          "borderWidth": 8,
+          "clearFraction": 0,
+          "edgeOccupiedFraction": 1,
+          "status": "MATTE_REVIEW",
+          "note": "Source-preparation routing only; clean separations need a separate structural gate."
+        },
+        {
+          "id": "dot-craft-reagent-cabinet",
+          "borderWidth": 8,
+          "clearFraction": 0,
+          "edgeOccupiedFraction": 1,
+          "status": "MATTE_REVIEW",
+          "note": "Source-preparation routing only; clean separations need a separate structural gate."
+        }
+      ],
+      "measuredMs": 35.82000000000001
+    },
+    {
+      "name": "dot-village-supply-v2",
+      "rows": [
+        {
+          "id": "dot-vs-herb-rack",
+          "borderWidth": 8,
+          "clearFraction": 0.5712933922452935,
+          "edgeOccupiedFraction": 0,
+          "status": "TRANSPARENT_CONTROL",
+          "note": "Source-preparation routing only; clean separations need a separate structural gate."
+        },
+        {
+          "id": "dot-vs-supply-cart",
+          "borderWidth": 8,
+          "clearFraction": 0.49767887894304413,
+          "edgeOccupiedFraction": 0,
+          "status": "TRANSPARENT_CONTROL",
+          "note": "Source-preparation routing only; clean separations need a separate structural gate."
+        },
+        {
+          "id": "dot-vs-prayer-stone",
+          "borderWidth": 8,
+          "clearFraction": 0.6377397749848014,
+          "edgeOccupiedFraction": 0,
+          "status": "TRANSPARENT_CONTROL",
+          "note": "Source-preparation routing only; clean separations need a separate structural gate."
+        },
+        {
+          "id": "dot-vs-apple-baskets",
+          "borderWidth": 8,
+          "clearFraction": 0.5941790099433011,
+          "edgeOccupiedFraction": 0,
+          "status": "TRANSPARENT_CONTROL",
+          "note": "Source-preparation routing only; clean separations need a separate structural gate."
+        }
+      ],
+      "measuredMs": 57.72479200000001
+    }
+  ]
+}

@@ -31,3 +31,27 @@ node "$D/aggregate.mjs"
 # separate server: STUDIO_PORT=5297 node tools/workbench/index.mjs serve
 DOT_WORKBENCH_ORIGIN=http://127.0.0.1:5297 node "$D/check-browser.mjs"
 ```
+
+## 已备源的可控复演基线（05:16）
+
+新增通用命令 `atom-scene-production.mjs <run> --batch=...`：真实已备源 SHA、实际双密度/阴影样本、历史原始指标（旧版无 mount 仅补明确的 ground 默认）、原图对照及故意负例，调用现有 Scene Kit 内存全新构建，核对实际原生图层、每件像素及两个阴影开关布局的解码像素与历史证据严格相同；独立输出，不改原源或历史结果。两批8件、16阴影样本、8真实布局 PNG 两次无结果缓存 2.936/2.932 秒，历史实际行、负例、原生层及输入/工具SHA逐项相同。工具以实际原清单删阴影、偏移影层、错误遮挡顺序、漏原子行、改旧质量事实验证拒绝。 [实际完整门禁](preview/replay/combined-native-audit.json) · [重复对照](preview/replay/combined-repeat.json)。
+
+从两批真实源图分别重新执行每批原pack脚本（新隔离目录，产物所有PNG和清单字节完全一致）、原图对照及负例、原生工厂 fresh build、原始实际 Chrome 双宽工厂脚本（使用已与 fresh build 严格像素核对的已发布候选）。交替批次顺序，共先热身一次、每批三次测量；每次源与历史接收证据保持完整。未出现新的资产，不计入新品数量或正式验收。
+
+| 机器执行阶段（中位，范围见JSON） | 手作工坊4件 | 村落补给4件 |
+|---|---:|---:|
+| pack | 407ms | 381ms |
+| 独立高清源连通诊断 | 未要求 | 345ms |
+| fresh native + 静态质量门禁进程 | 1594ms | 1593ms |
+| 真实双宽浏览器 | 3412ms | 3415ms |
+| 以上阶段合计 | **5428ms** (5361–5508) | **5731ms** (5726–5792) |
+
+native 门禁内部实测静态+负例仅82/63ms，fresh native build/对照1379/1398ms。双宽浏览器验证约占机器时间60%–63%，但历史从原源至交付耗时明显来自人工判断与返工，不先以删浏览器覆盖冒称提速。此前工坊237s从源准备好开始（含71s复制前跨度），同起点复制至初候选为166s；村落65.25s从复制后开始。166 vs65.25仍因输入难度和返工不同不可直接当提速。真实来源的早期底色路由，工坊4个原始格外边100%不透明、无透明区；村落4格49.77–63.77%清空、边缘0占据；独立廉价检查将4/4旧路由MATTE_REVIEW、4/4新为TRANSPARENT_CONTROL；而未缩放源存在碎点另由高清源连通域审阅处理。路由不扣候选分、不误将有意边像素自动硬拒。 [阶段计时](preview/replay/timing-baseline.json) · [实际原图预检](preview/replay/source-matte-preflight.json)。
+
+```sh
+B=.agents/skills/pixel-benchmark/scripts
+node "$B/atom-scene-source-preflight.mjs" --batch=dot-craft-furnishings-v2 --batch=dot-village-supply-v2
+node "$B/atom-scene-production.mjs" fresh-run --batch=dot-craft-furnishings-v2 --batch=dot-village-supply-v2
+# 独立启动 Studio，STUDIO_PORT=5297 node tools/workbench/index.mjs serve
+python3 "$B/atom-scene-replay.py" controlled-run --repeats 3
+```
