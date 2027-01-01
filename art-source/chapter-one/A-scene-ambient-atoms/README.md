@@ -5,3 +5,5 @@
 studio.json 使用既有 scene/project 合约。review.html 附实际 MZA 采样帧，原速/慢放/逐帧、静态/动态、木墙/石墙可选。组合为原子级预览，正式场景动画绑定、状态和全局光照由主会话接入。没有共享运行时改动。
 
 脚本：pack.py 独立光纹理提取，build.mjs MZA工程/采样，pack-review.py 保存lossless帧图集；review.py --portable <path> 输出独立离线验收HTML；verify.mjs <portable> 验证实际工厂与离线切换。实际工厂、离线检查均完整保存，浏览器关闭阶段挂起，已清理专属验收进程，不影响主工作台。
+
+**历史状态：12:37 用户审片退回（光效质量和灯的居中问题），请优先查看 [精修 V2](../A-scene-ambient-polish/review.html)。旧版作为反例保留。**
