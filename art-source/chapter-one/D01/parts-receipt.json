@@ -1,0 +1,357 @@
+{
+  "head-se": {
+    "size": [
+      45,
+      42
+    ],
+    "sourceBounds": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "subBounds": [
+      208,
+      18,
+      666,
+      478
+    ],
+    "pivot": [
+      24.14,
+      38.86
+    ]
+  },
+  "head-ne": {
+    "size": [
+      42,
+      41
+    ],
+    "sourceBounds": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "subBounds": [
+      134,
+      25,
+      543,
+      480
+    ],
+    "pivot": [
+      21.38,
+      37.89
+    ]
+  },
+  "ledger-open": {
+    "size": [
+      38,
+      24
+    ],
+    "sourceBounds": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "subBounds": [
+      235,
+      109,
+      722,
+      392
+    ],
+    "pivot": [
+      19.0,
+      12.4
+    ]
+  },
+  "ledger-page": {
+    "size": [
+      20,
+      23
+    ],
+    "sourceBounds": [
+      768,
+      512,
+      1536,
+      1024
+    ],
+    "subBounds": [
+      210,
+      75,
+      447,
+      388
+    ],
+    "pivot": [
+      4.24,
+      19.29
+    ]
+  },
+  "ledger-closed": {
+    "source": "public/assets/ai/interiors/morningstar-guild/guild_v2_closed_ledger.webp",
+    "sourceBounds": [
+      3,
+      20,
+      51,
+      69
+    ],
+    "subBounds": [
+      3,
+      4,
+      48,
+      46
+    ],
+    "size": [
+      45,
+      42
+    ],
+    "pivot": [
+      22.5,
+      21.0
+    ]
+  },
+  "quill": {
+    "source": "public/assets/ai/interiors/morningstar-guild/guild_v2_closed_ledger.webp",
+    "sourceBounds": [
+      48,
+      0,
+      84,
+      70
+    ],
+    "subBounds": [
+      0,
+      6,
+      30,
+      64
+    ],
+    "size": [
+      30,
+      58
+    ],
+    "pivot": [
+      15.0,
+      29.0
+    ]
+  },
+  "counter": {
+    "source": "public/assets/ai/interiors/morningstar-guild/guild_reception_counter.webp",
+    "size": [
+      324,
+      174
+    ]
+  },
+  "art-source/hd-pair/front-walk-v5/mira/input.json": {
+    "sha256": "0a0123a61027fcde3c6a7afc669b31de3fb91c9672eadc5880b3bba94a1b3ef1"
+  },
+  "public/assets/actors/residents/2-parts.png": {
+    "sha256": "fb746f1d38fe8bc9017b03870e2147ddf5c5cc5c8025b78b71d6e9c494539edd"
+  },
+  "public/assets/ai/portraits-hd/mira.png": {
+    "sha256": "8db452511af2be5aa6fadac22e19c885d85f018d199df742698ec7c7a6fc8f7b"
+  },
+  "public/assets/ai/interiors/morningstar-guild/guild_v2_closed_ledger.webp": {
+    "sha256": "77da835263da74dd9591170af427babf409cbe8247104c2c627ca9a073676dd6"
+  },
+  "public/assets/ai/interiors/morningstar-guild/guild_reception_counter.webp": {
+    "sha256": "a1215c9d3d4382e2b78be4dde0c8d4831172b2bc6e17ecd0073c9728e1fc67ba"
+  },
+  "frozenFrontParts": {
+    "head": {
+      "size": [
+        39,
+        35
+      ],
+      "pivot": [
+        21.068041237113402,
+        33.54838709677419
+      ],
+      "anchor": [
+        192.0,
+        147.92000000000002
+      ],
+      "source": "art-source/hd-pair/front-walk-v5/mira/head.png",
+      "crop": [
+        0,
+        0,
+        485,
+        434
+      ]
+    },
+    "body": {
+      "size": [
+        14,
+        16
+      ],
+      "pivot": [
+        0.0,
+        0.0
+      ],
+      "anchor": [
+        184.8,
+        144.64
+      ],
+      "source": "art-source/hd-pair/front-walk-v5/mira/body.png",
+      "crop": [
+        0,
+        0,
+        171,
+        195
+      ]
+    },
+    "skirt": {
+      "size": [
+        25,
+        14
+      ],
+      "pivot": [
+        0.0,
+        0.0
+      ],
+      "anchor": [
+        179.76,
+        159.28
+      ],
+      "source": "art-source/hd-pair/front-walk-v5/mira/skirt.png",
+      "crop": [
+        0,
+        0,
+        307,
+        173
+      ]
+    },
+    "leg": {
+      "size": [
+        9,
+        19
+      ],
+      "pivot": [
+        0.0,
+        0.0
+      ],
+      "anchor": [
+        182.72,
+        172.96
+      ],
+      "source": "art-source/hd-pair/front-walk-v5/mira/leg.png",
+      "crop": [
+        0,
+        0,
+        109,
+        238
+      ]
+    },
+    "boot": {
+      "size": [
+        9,
+        19
+      ],
+      "pivot": [
+        0.0,
+        0.0
+      ],
+      "anchor": [
+        192.56,
+        173.04
+      ],
+      "source": "art-source/hd-pair/front-walk-v5/mira/boot.png",
+      "crop": [
+        0,
+        0,
+        110,
+        237
+      ]
+    },
+    "right-upper": {
+      "size": [
+        9,
+        11
+      ],
+      "pivot": [
+        1.2616822429906542,
+        0.9705882352941176
+      ],
+      "anchor": [
+        198.32,
+        148.0
+      ],
+      "source": "art-source/hd-pair/front-walk-v5/mira/right.png",
+      "crop": [
+        0,
+        0,
+        107,
+        136
+      ]
+    },
+    "right-glove": {
+      "size": [
+        9,
+        11
+      ],
+      "pivot": [
+        4.77,
+        0.3120567375886525
+      ],
+      "anchor": [
+        201.6568,
+        158.24
+      ],
+      "source": "art-source/hd-pair/front-walk-v5/mira/right.png",
+      "crop": [
+        0,
+        136,
+        107,
+        277
+      ],
+      "gripLocal": [
+        -0.2699999999999996,
+        9.5177304964539
+      ]
+    },
+    "left-upper": {
+      "size": [
+        9,
+        11
+      ],
+      "pivot": [
+        7.75,
+        0.9705882352941176
+      ],
+      "anchor": [
+        185.76,
+        147.92000000000002
+      ],
+      "source": "art-source/hd-pair/front-walk-v5/mira/left.png",
+      "crop": [
+        0,
+        0,
+        108,
+        136
+      ]
+    },
+    "left-glove": {
+      "size": [
+        9,
+        11
+      ],
+      "pivot": [
+        4.77,
+        0.3120567375886525
+      ],
+      "anchor": [
+        182.8992,
+        158.16
+      ],
+      "source": "art-source/hd-pair/front-walk-v5/mira/left.png",
+      "crop": [
+        0,
+        136,
+        108,
+        277
+      ],
+      "gripLocal": [
+        -0.2699999999999996,
+        9.5177304964539
+      ]
+    }
+  }
+}

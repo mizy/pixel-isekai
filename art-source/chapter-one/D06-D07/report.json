@@ -1,0 +1,1181 @@
+{
+  "base": "47da8f0c1a74f5155777cb5a20b508cdb3e2a98d",
+  "contact": [
+    320,
+    880
+  ],
+  "actors": {
+    "lily": {
+      "down": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/9-parts.png",
+        "grips": {
+          "near": [
+            4,
+            5.408163265306122
+          ],
+          "far": [
+            -3.1428571428571432,
+            5.122448979591836
+          ]
+        },
+        "clips": {
+          "arrange_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.002816139537492451,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              203,
+              165
+            ],
+            "end": [
+              198,
+              166
+            ]
+          },
+          "offer_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.005703514507793752,
+            "farGapPx": 0.003265023425534772,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              203,
+              165
+            ],
+            "end": [
+              206,
+              167
+            ]
+          },
+          "cancel_goods": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              203,
+              165
+            ],
+            "end": [
+              203,
+              165
+            ]
+          }
+        }
+      },
+      "se": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/9-parts.png",
+        "grips": {
+          "near": [
+            4,
+            5.408163265306122
+          ],
+          "far": [
+            -3.1428571428571432,
+            5.122448979591836
+          ]
+        },
+        "clips": {
+          "arrange_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.002780530143618906,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              200,
+              166
+            ],
+            "end": [
+              195,
+              167
+            ]
+          },
+          "offer_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.005569500995304494,
+            "farGapPx": 0.0012640556096525516,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              200,
+              166
+            ],
+            "end": [
+              203,
+              168
+            ]
+          },
+          "cancel_goods": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              200,
+              166
+            ],
+            "end": [
+              200,
+              166
+            ]
+          }
+        }
+      },
+      "right": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/9-parts.png",
+        "grips": {
+          "near": [
+            -1.7142857142857135,
+            5.122448979591836
+          ],
+          "far": [
+            3.8000000000000007,
+            5.366666666666666
+          ]
+        },
+        "clips": {
+          "arrange_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.0038040466274056497,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              192,
+              165
+            ],
+            "end": [
+              187,
+              166
+            ]
+          },
+          "offer_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.0077408773186549455,
+            "farGapPx": 0.0008303693011800547,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              192,
+              165
+            ],
+            "end": [
+              195,
+              167
+            ]
+          },
+          "cancel_goods": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              192,
+              165
+            ],
+            "end": [
+              192,
+              165
+            ]
+          }
+        }
+      },
+      "ne": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/9-parts.png",
+        "grips": {
+          "near": [
+            5.9411764705882355,
+            4.764705882352941
+          ],
+          "far": [
+            -3.764705882352941,
+            5.029411764705882
+          ]
+        },
+        "clips": {
+          "arrange_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.0025216748016073337,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              200,
+              166
+            ],
+            "end": [
+              195,
+              167
+            ]
+          },
+          "offer_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.004058808027188148,
+            "farGapPx": 0.0012186970726168157,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              200,
+              166
+            ],
+            "end": [
+              203,
+              168
+            ]
+          },
+          "cancel_goods": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              200,
+              166
+            ],
+            "end": [
+              200,
+              166
+            ]
+          }
+        }
+      },
+      "up": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/9-parts.png",
+        "grips": {
+          "near": [
+            5.9411764705882355,
+            4.764705882352941
+          ],
+          "far": [
+            -3.764705882352941,
+            5.029411764705882
+          ]
+        },
+        "clips": {
+          "arrange_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.0025696163590207695,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              203,
+              165
+            ],
+            "end": [
+              198,
+              166
+            ]
+          },
+          "offer_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.0041406693206812225,
+            "farGapPx": 0.00253392461968166,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              203,
+              165
+            ],
+            "end": [
+              206,
+              167
+            ]
+          },
+          "cancel_goods": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              203,
+              165
+            ],
+            "end": [
+              203,
+              165
+            ]
+          }
+        }
+      },
+      "nw": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/9-parts.png",
+        "grips": {
+          "near": [
+            -5.9411764705882355,
+            4.764705882352941
+          ],
+          "far": [
+            3.764705882352941,
+            5.029411764705882
+          ]
+        },
+        "clips": {
+          "arrange_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.0025216748016073337,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              184,
+              166
+            ],
+            "end": [
+              189,
+              167
+            ]
+          },
+          "offer_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.004058808027188148,
+            "farGapPx": 0.0012186970726168157,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              184,
+              166
+            ],
+            "end": [
+              181,
+              168
+            ]
+          },
+          "cancel_goods": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              184,
+              166
+            ],
+            "end": [
+              184,
+              166
+            ]
+          }
+        }
+      },
+      "left": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/9-parts.png",
+        "grips": {
+          "near": [
+            1.7142857142857135,
+            5.122448979591836
+          ],
+          "far": [
+            -3.8000000000000007,
+            5.366666666666666
+          ]
+        },
+        "clips": {
+          "arrange_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.003804046627413614,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              192,
+              165
+            ],
+            "end": [
+              197,
+              166
+            ]
+          },
+          "offer_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.0077408773186549455,
+            "farGapPx": 0.0008303693011800547,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              192,
+              165
+            ],
+            "end": [
+              189,
+              167
+            ]
+          },
+          "cancel_goods": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              192,
+              165
+            ],
+            "end": [
+              192,
+              165
+            ]
+          }
+        }
+      },
+      "sw": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/9-parts.png",
+        "grips": {
+          "near": [
+            -4,
+            5.408163265306122
+          ],
+          "far": [
+            3.1428571428571432,
+            5.122448979591836
+          ]
+        },
+        "clips": {
+          "arrange_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.002780530143618906,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              184,
+              166
+            ],
+            "end": [
+              189,
+              167
+            ]
+          },
+          "offer_goods": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.005569500995304494,
+            "farGapPx": 0.0012640556096525516,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              184,
+              166
+            ],
+            "end": [
+              181,
+              168
+            ]
+          },
+          "cancel_goods": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              184,
+              166
+            ],
+            "end": [
+              184,
+              166
+            ]
+          }
+        }
+      }
+    },
+    "rosa": {
+      "down": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/6-parts.png",
+        "grips": {
+          "near": [
+            0.8490566037735849,
+            5.339622641509434
+          ],
+          "far": [
+            -1.381818181818181,
+            5.327272727272727
+          ]
+        },
+        "clips": {
+          "wipe_table": {
+            "frames": 31,
+            "unique": 30,
+            "contactGapPx": 0.0030132176424698554,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              203,
+              165
+            ],
+            "end": [
+              203,
+              165
+            ]
+          },
+          "serve_tray": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.004181023368174846,
+            "farGapPx": 0.004604536669919429,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              193,
+              166
+            ],
+            "end": [
+              193,
+              166.5
+            ]
+          },
+          "cancel_service": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              193,
+              166
+            ],
+            "end": [
+              193,
+              166
+            ]
+          }
+        }
+      },
+      "se": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/6-parts.png",
+        "grips": {
+          "near": [
+            0.8490566037735849,
+            5.339622641509434
+          ],
+          "far": [
+            -1.381818181818181,
+            5.327272727272727
+          ]
+        },
+        "clips": {
+          "wipe_table": {
+            "frames": 31,
+            "unique": 30,
+            "contactGapPx": 0.0029612726074467995,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              200,
+              166
+            ],
+            "end": [
+              200,
+              166
+            ]
+          },
+          "serve_tray": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.00236558910675114,
+            "farGapPx": 0.0028850374010847024,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              193,
+              166
+            ],
+            "end": [
+              193,
+              166.5
+            ]
+          },
+          "cancel_service": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              193,
+              166
+            ],
+            "end": [
+              193,
+              166
+            ]
+          }
+        }
+      },
+      "right": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/6-parts.png",
+        "grips": {
+          "near": [
+            0.418181818181818,
+            5.327272727272727
+          ],
+          "far": [
+            -0.90625,
+            4.90625
+          ]
+        },
+        "clips": {
+          "wipe_table": {
+            "frames": 31,
+            "unique": 30,
+            "contactGapPx": 0.0029015489076208846,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              192,
+              165
+            ],
+            "end": [
+              192,
+              165
+            ]
+          },
+          "serve_tray": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.0015495135586126886,
+            "farGapPx": 0.0022911586284528516,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              194,
+              166
+            ],
+            "end": [
+              195,
+              166.5
+            ]
+          },
+          "cancel_service": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              194,
+              166
+            ],
+            "end": [
+              194,
+              166
+            ]
+          }
+        }
+      },
+      "ne": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/6-parts.png",
+        "grips": {
+          "near": [
+            1.9130434782608692,
+            4.782608695652174
+          ],
+          "far": [
+            -2.0476190476190474,
+            5.071428571428571
+          ]
+        },
+        "clips": {
+          "wipe_table": {
+            "frames": 31,
+            "unique": 30,
+            "contactGapPx": 0.003027241467744063,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              200,
+              166
+            ],
+            "end": [
+              200,
+              166
+            ]
+          },
+          "serve_tray": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.0024228464238969225,
+            "farGapPx": 0.002923872337577715,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              193,
+              166
+            ],
+            "end": [
+              193,
+              166.5
+            ]
+          },
+          "cancel_service": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              193,
+              166
+            ],
+            "end": [
+              193,
+              166
+            ]
+          }
+        }
+      },
+      "up": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/6-parts.png",
+        "grips": {
+          "near": [
+            1.9130434782608692,
+            4.782608695652174
+          ],
+          "far": [
+            -2.0476190476190474,
+            5.071428571428571
+          ]
+        },
+        "clips": {
+          "wipe_table": {
+            "frames": 31,
+            "unique": 30,
+            "contactGapPx": 0.0030805077367706234,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              203,
+              165
+            ],
+            "end": [
+              203,
+              165
+            ]
+          },
+          "serve_tray": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.004503881995837567,
+            "farGapPx": 0.00466164828420644,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              193,
+              166
+            ],
+            "end": [
+              193,
+              166.5
+            ]
+          },
+          "cancel_service": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              193,
+              166
+            ],
+            "end": [
+              193,
+              166
+            ]
+          }
+        }
+      },
+      "nw": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/6-parts.png",
+        "grips": {
+          "near": [
+            -1.9130434782608692,
+            4.782608695652174
+          ],
+          "far": [
+            2.0476190476190474,
+            5.071428571428571
+          ]
+        },
+        "clips": {
+          "wipe_table": {
+            "frames": 31,
+            "unique": 30,
+            "contactGapPx": 0.003027241467744063,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              184,
+              166
+            ],
+            "end": [
+              184,
+              166
+            ]
+          },
+          "serve_tray": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.0024228464238969225,
+            "farGapPx": 0.0029238723375527463,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              191,
+              166
+            ],
+            "end": [
+              191,
+              166.5
+            ]
+          },
+          "cancel_service": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              191,
+              166
+            ],
+            "end": [
+              191,
+              166
+            ]
+          }
+        }
+      },
+      "left": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/6-parts.png",
+        "grips": {
+          "near": [
+            -0.418181818181818,
+            5.327272727272727
+          ],
+          "far": [
+            0.90625,
+            4.90625
+          ]
+        },
+        "clips": {
+          "wipe_table": {
+            "frames": 31,
+            "unique": 30,
+            "contactGapPx": 0.0029015489076208846,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              192,
+              165
+            ],
+            "end": [
+              192,
+              165
+            ]
+          },
+          "serve_tray": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.0015495135586126886,
+            "farGapPx": 0.0022911586284528516,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              190,
+              166
+            ],
+            "end": [
+              189,
+              166.5
+            ]
+          },
+          "cancel_service": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              190,
+              166
+            ],
+            "end": [
+              190,
+              166
+            ]
+          }
+        }
+      },
+      "sw": {
+        "sdk": {
+          "frames": 77,
+          "flipped": 0,
+          "gripPx": 0,
+          "footPx": 0,
+          "eventFrames": 0
+        },
+        "atlas": "public/assets/actors/residents/6-parts.png",
+        "grips": {
+          "near": [
+            -0.8490566037735849,
+            5.339622641509434
+          ],
+          "far": [
+            1.381818181818181,
+            5.327272727272727
+          ]
+        },
+        "clips": {
+          "wipe_table": {
+            "frames": 31,
+            "unique": 30,
+            "contactGapPx": 0.0029612726074467995,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              184,
+              166
+            ],
+            "end": [
+              184,
+              166
+            ]
+          },
+          "serve_tray": {
+            "frames": 31,
+            "unique": 31,
+            "contactGapPx": 0.00236558910675114,
+            "farGapPx": 0.0028850374010847024,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              191,
+              166
+            ],
+            "end": [
+              191,
+              166.5
+            ]
+          },
+          "cancel_service": {
+            "frames": 15,
+            "unique": 15,
+            "contactGapPx": 0,
+            "farGapPx": 0,
+            "drift": 0,
+            "early": 0,
+            "cancelGap": 0,
+            "start": [
+              191,
+              166
+            ],
+            "end": [
+              191,
+              166
+            ]
+          }
+        }
+      }
+    }
+  }
+}

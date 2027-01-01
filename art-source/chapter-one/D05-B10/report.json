@@ -1,0 +1,602 @@
+{
+  "source": "public/assets/actors/residents/7-parts.png",
+  "sourceSha256": "e60ce94a3bc31c9824324cccef312cb2d01e72de84a0e153a4e71fce11230940",
+  "fps": 25,
+  "release": 60,
+  "activationEnd": 380,
+  "notes": "Activation-only preview, not gameplay barrier duration. Rewrite is protection and control, not damage. With or without targets barrier activates. Demonstration inscription is static.",
+  "outcomes": {
+    "down": {
+      "sdk": {
+        "frames": 79,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "heading": 90,
+      "grip": [],
+      "releaseGapPx": 0,
+      "clips": {
+        "teach_rewrite": {
+          "frames": 32,
+          "unique": 26,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_inscription",
+              "tick": 140
+            }
+          ]
+        },
+        "rewrite_ready": {
+          "frames": 16,
+          "unique": 11,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_clear",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_no_target": {
+          "frames": 16,
+          "unique": 10,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_cancel": {
+          "frames": 11,
+          "unique": 3,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "cancel",
+              "tick": 40
+            }
+          ]
+        }
+      }
+    },
+    "se": {
+      "sdk": {
+        "frames": 79,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "heading": 45,
+      "grip": [],
+      "releaseGapPx": 0,
+      "clips": {
+        "teach_rewrite": {
+          "frames": 32,
+          "unique": 26,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_inscription",
+              "tick": 140
+            }
+          ]
+        },
+        "rewrite_ready": {
+          "frames": 16,
+          "unique": 11,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_clear",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_no_target": {
+          "frames": 16,
+          "unique": 10,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_cancel": {
+          "frames": 11,
+          "unique": 3,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "cancel",
+              "tick": 40
+            }
+          ]
+        }
+      }
+    },
+    "right": {
+      "sdk": {
+        "frames": 79,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "heading": 0,
+      "grip": [],
+      "releaseGapPx": 0,
+      "clips": {
+        "teach_rewrite": {
+          "frames": 32,
+          "unique": 26,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_inscription",
+              "tick": 140
+            }
+          ]
+        },
+        "rewrite_ready": {
+          "frames": 16,
+          "unique": 11,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_clear",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_no_target": {
+          "frames": 16,
+          "unique": 10,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_cancel": {
+          "frames": 11,
+          "unique": 3,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "cancel",
+              "tick": 40
+            }
+          ]
+        }
+      }
+    },
+    "ne": {
+      "sdk": {
+        "frames": 79,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "heading": -45,
+      "grip": [],
+      "releaseGapPx": 0,
+      "clips": {
+        "teach_rewrite": {
+          "frames": 32,
+          "unique": 26,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_inscription",
+              "tick": 140
+            }
+          ]
+        },
+        "rewrite_ready": {
+          "frames": 16,
+          "unique": 11,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_clear",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_no_target": {
+          "frames": 16,
+          "unique": 10,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_cancel": {
+          "frames": 11,
+          "unique": 3,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "cancel",
+              "tick": 40
+            }
+          ]
+        }
+      }
+    },
+    "up": {
+      "sdk": {
+        "frames": 79,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "heading": -90,
+      "grip": [],
+      "releaseGapPx": 0,
+      "clips": {
+        "teach_rewrite": {
+          "frames": 32,
+          "unique": 26,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_inscription",
+              "tick": 140
+            }
+          ]
+        },
+        "rewrite_ready": {
+          "frames": 16,
+          "unique": 11,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_clear",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_no_target": {
+          "frames": 16,
+          "unique": 10,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_cancel": {
+          "frames": 11,
+          "unique": 3,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "cancel",
+              "tick": 40
+            }
+          ]
+        }
+      }
+    },
+    "nw": {
+      "sdk": {
+        "frames": 79,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "heading": -135,
+      "grip": [],
+      "releaseGapPx": 0,
+      "clips": {
+        "teach_rewrite": {
+          "frames": 32,
+          "unique": 26,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_inscription",
+              "tick": 140
+            }
+          ]
+        },
+        "rewrite_ready": {
+          "frames": 16,
+          "unique": 11,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_clear",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_no_target": {
+          "frames": 16,
+          "unique": 10,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_cancel": {
+          "frames": 11,
+          "unique": 3,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "cancel",
+              "tick": 40
+            }
+          ]
+        }
+      }
+    },
+    "left": {
+      "sdk": {
+        "frames": 79,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "heading": 180,
+      "grip": [],
+      "releaseGapPx": 0,
+      "clips": {
+        "teach_rewrite": {
+          "frames": 32,
+          "unique": 26,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_inscription",
+              "tick": 140
+            }
+          ]
+        },
+        "rewrite_ready": {
+          "frames": 16,
+          "unique": 11,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_clear",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_no_target": {
+          "frames": 16,
+          "unique": 10,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_cancel": {
+          "frames": 11,
+          "unique": 3,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "cancel",
+              "tick": 40
+            }
+          ]
+        }
+      }
+    },
+    "sw": {
+      "sdk": {
+        "frames": 79,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "heading": 135,
+      "grip": [],
+      "releaseGapPx": 0,
+      "clips": {
+        "teach_rewrite": {
+          "frames": 32,
+          "unique": 26,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_inscription",
+              "tick": 140
+            }
+          ]
+        },
+        "rewrite_ready": {
+          "frames": 16,
+          "unique": 11,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            },
+            {
+              "name": "demo_clear",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_no_target": {
+          "frames": 16,
+          "unique": 10,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "release",
+              "tick": 60
+            }
+          ]
+        },
+        "rewrite_cancel": {
+          "frames": 11,
+          "unique": 3,
+          "maxGrip": 0,
+          "maxFoot": 0,
+          "maxInscription": 0,
+          "events": [
+            {
+              "name": "cancel",
+              "tick": 40
+            }
+          ]
+        }
+      }
+    }
+  }
+}

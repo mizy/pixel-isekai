@@ -1,0 +1,241 @@
+{
+  "source": "unmodified production actor renderer and actual stageArrival",
+  "outfit": {
+    "id": "civil",
+    "name": "现代冲锋衣",
+    "title": "青黑冲锋衣",
+    "portrait": 16,
+    "hpBonus": 0,
+    "desc": "青黑拼色冲锋衣 + 深色卫衣 + 牛仔裤 + 运动鞋",
+    "available": true
+  },
+  "eight": [
+    {
+      "dir": "down",
+      "aimAngle": 1.5707963267948966,
+      "moving": false,
+      "hash": "f8655bde979c77a31b513011faa28007c59dc0b65013103fe11a3240e3decbde"
+    },
+    {
+      "dir": "down",
+      "aimAngle": 1.5707963267948966,
+      "moving": true,
+      "hash": "1b42669b2505a8f6c7b21366a5f1bdace8b88d2838e7e8b1af1f056f7d6aed41"
+    },
+    {
+      "dir": "se",
+      "aimAngle": 0.7853981633974483,
+      "moving": false,
+      "hash": "bbf207c0f4e0e0182142c92ee8200774ed0db30ce4ef4748f7df8c5e215ddd3c"
+    },
+    {
+      "dir": "se",
+      "aimAngle": 0.7853981633974483,
+      "moving": true,
+      "hash": "a1929a3c1f5523b7aaad1031f9451432a2a42865c936a8818b01fb418d9d0945"
+    },
+    {
+      "dir": "right",
+      "aimAngle": 0,
+      "moving": false,
+      "hash": "acc720bf30b2298ed721ada899b55d5b707828d35b9ad9bfe97898515ad51d35"
+    },
+    {
+      "dir": "right",
+      "aimAngle": 0,
+      "moving": true,
+      "hash": "da8ec2789d679658de6ccb3f6e8b97c4ac2b02bb12ab2f349444b71a92c648fe"
+    },
+    {
+      "dir": "ne",
+      "aimAngle": -0.7853981633974483,
+      "moving": false,
+      "hash": "9935633f0e2fb13bc3af318b0afcff6268c448f643861a19be64219ad54f6766"
+    },
+    {
+      "dir": "ne",
+      "aimAngle": -0.7853981633974483,
+      "moving": true,
+      "hash": "60822348b6515249efb1d9179dea96fc6c56576729720968a3a4b1d4f9a9b4e2"
+    },
+    {
+      "dir": "up",
+      "aimAngle": -1.5707963267948966,
+      "moving": false,
+      "hash": "358ab40cd23c90e2731e3a3ea3fac795903ce5da31d10d342d297a4262ff4e62"
+    },
+    {
+      "dir": "up",
+      "aimAngle": -1.5707963267948966,
+      "moving": true,
+      "hash": "42e1a94caeb6b7831846824c809ceafcec94bdc3a48c75ac93219163d1c12809"
+    },
+    {
+      "dir": "nw",
+      "aimAngle": -2.356194490192345,
+      "moving": false,
+      "hash": "1d58b69195fd1641fd2982a5a399ea1b9c05cd483efe77c957899a69dbb96741"
+    },
+    {
+      "dir": "nw",
+      "aimAngle": -2.356194490192345,
+      "moving": true,
+      "hash": "ea145eac4860f0e8e1558d0512dabfbfd1fd74f41b560626d1b320e27afed733"
+    },
+    {
+      "dir": "left",
+      "aimAngle": -3.141592653589793,
+      "moving": false,
+      "hash": "4bf0bbfac1851b5a05ff269d1877a36b8be46afbdf4b8964b0eb6c8d7cdcf3c2"
+    },
+    {
+      "dir": "left",
+      "aimAngle": -3.141592653589793,
+      "moving": true,
+      "hash": "13894e70086e147c13924b6945675bb9d8354e6c6b866214d1569b8f5c1ce42c"
+    },
+    {
+      "dir": "sw",
+      "aimAngle": -3.9269908169872414,
+      "moving": false,
+      "hash": "13d2b57e977cd35b78bf695863f36d1713e34cef8481d377cd4dd6e106736ae0"
+    },
+    {
+      "dir": "sw",
+      "aimAngle": -3.9269908169872414,
+      "moving": true,
+      "hash": "02a38c9c13b40e5f9da47417c364c9efa35071208f3f0aa7d9cfeca8e9974256"
+    }
+  ],
+  "duplicates": [
+    {
+      "moving": false,
+      "unique": 8,
+      "groups": []
+    },
+    {
+      "moving": true,
+      "unique": 8,
+      "groups": []
+    }
+  ],
+  "stage": [
+    {
+      "t": 2,
+      "dir": "right",
+      "clip": {
+        "id": "arrival",
+        "seconds": 0.15999999999999992
+      },
+      "hx": 2565,
+      "hy": 2508.603550295858,
+      "hash": "dab9c323f127e1deead417b1f3b2a3fb825f1f5ca21b54cf3bf2d2813ea99203"
+    },
+    {
+      "t": 3,
+      "dir": "right",
+      "clip": {
+        "id": "arrival",
+        "seconds": 1.16
+      },
+      "hx": 2565,
+      "hy": 2616,
+      "hash": "e77d753375b135b8b6b8ceeab5c8bab28ae6116cfe22467268e0ce3056585b94"
+    },
+    {
+      "t": 4,
+      "dir": "right",
+      "clip": {
+        "id": "arrival",
+        "seconds": 2.16
+      },
+      "hx": 2565,
+      "hy": 2616,
+      "hash": "2bbce1ab60a3dc3099e43be9ede4d2b14ec8064a000c4ca1d9b33089c30e6d81"
+    },
+    {
+      "t": 5,
+      "dir": "right",
+      "clip": {
+        "id": "arrival",
+        "seconds": 3.16
+      },
+      "hx": 2565,
+      "hy": 2616,
+      "hash": "9bff5fc2e2c140f38a5a3d608564b5492982c48e82ab294b24dcfbc5fb2a10e8"
+    },
+    {
+      "t": 6,
+      "dir": "right",
+      "clip": {
+        "id": "arrival",
+        "seconds": 4.16
+      },
+      "hx": 2565,
+      "hy": 2616,
+      "hash": "8afdd050a0046bc6cc6b6e5e20f50069aaaf29713d25181fcd6aadaa53b55d0a"
+    },
+    {
+      "t": 7,
+      "dir": "right",
+      "clip": {
+        "id": "arrival",
+        "seconds": 5.16
+      },
+      "hx": 2565,
+      "hy": 2616,
+      "hash": "87b558e58fa451e86f35e9d7f798810155567275f2c42113efa7bb32e8bdbd81"
+    },
+    {
+      "t": 8.3,
+      "dir": "right",
+      "clip": {
+        "id": "arrival",
+        "seconds": 6.460000000000001
+      },
+      "hx": 2565,
+      "hy": 2616,
+      "hash": "d57e572f2b93fa126ff6fb13255fe15713727f563b173d604f803e37969610bc"
+    },
+    {
+      "t": 8.7,
+      "dir": "down",
+      "clip": null,
+      "hx": 2565,
+      "hy": 2616,
+      "hash": "3ab48c55720b1d6bb0b03101a98c1b4933e062a61751bb8a5de1a0fc7f7414a2"
+    },
+    {
+      "t": 11,
+      "dir": "down",
+      "clip": null,
+      "hx": 2565,
+      "hy": 2616,
+      "hash": "9ff761385681f280665ed01b841503b8ffb51b7ce57acd8bb012932ced071f7e"
+    },
+    {
+      "t": 34,
+      "dir": "up",
+      "clip": null,
+      "hx": 2568,
+      "hy": 2589,
+      "hash": "425cdb7437f7e61d4b7952306b2d34fa0ab5bbf22bbb1cbc8abfe8056547330e"
+    },
+    {
+      "t": 38,
+      "dir": "up",
+      "clip": null,
+      "hx": 2568,
+      "hy": 2589,
+      "hash": "798165e1356fcc87fe64ae6cddb3020f6b8d793c482c91ec95db9580e81354a1"
+    },
+    {
+      "t": 55,
+      "dir": "up",
+      "clip": null,
+      "hx": 2568,
+      "hy": 2595,
+      "hash": "860d88df7a3ab06a2e7a3ab5c85e2b30cae0eb91d2d29b2f23d5568656cf9e4f"
+    }
+  ]
+}
