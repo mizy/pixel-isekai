@@ -1,0 +1,164 @@
+{
+  "original": {
+    "sha": "a2ea0da0c79ed258e94d921716be2a6e2bf45ef6ddf050b460865c9965449148",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "official": {
+    "sha": "0bf02ada58f203523bdc72f88475dee56f5678f9c7967864e8bbc59ddfa8d472",
+    "size": [
+      560,
+      656
+    ]
+  },
+  "preservedOriginalPixels": true,
+  "atlas": {
+    "size": [
+      560,
+      816
+    ],
+    "sha": "046d88fa0a398f8f15c7e6f5f78ea1755e3bceb7477098d3b4a48f5cc5a319d4"
+  },
+  "parts": {
+    "se_head": {
+      "sourceCell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "crop": [
+        89,
+        78,
+        445,
+        398
+      ],
+      "size": [
+        51,
+        46
+      ],
+      "pivot": [
+        18.64,
+        27.84
+      ],
+      "sha": "25bbdb572b176dca1a035ceb101e6d9263ae6f7b8e4af1e0800c1a5c081bb011"
+    },
+    "se_shoulder": {
+      "sourceCell": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "crop": [
+        63,
+        61,
+        453,
+        449
+      ],
+      "size": [
+        46,
+        46
+      ],
+      "pivot": [
+        23.0,
+        23.44
+      ],
+      "sha": "63db7c9833e90c973c90dcda9a821d242146a268bff05c521085576f9707d395"
+    },
+    "se_pelvis": {
+      "sourceCell": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "crop": [
+        89,
+        91,
+        429,
+        407
+      ],
+      "size": [
+        43,
+        40
+      ],
+      "pivot": [
+        21.5,
+        20.76
+      ],
+      "sha": "7fc2db9947c5e767ddecb756e00663974ee66696b43b869b6b8d383e66d2c6b0"
+    },
+    "ne_head": {
+      "sourceCell": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "crop": [
+        92,
+        62,
+        435,
+        436
+      ],
+      "size": [
+        43,
+        47
+      ],
+      "pivot": [
+        19.04,
+        29.8
+      ],
+      "sha": "e58d8ea4cbd5c197dafc45001098a7f5cd9fb4c2ee9c47ec1299cc2e15174161"
+    },
+    "ne_shoulder": {
+      "sourceCell": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "crop": [
+        58,
+        68,
+        464,
+        417
+      ],
+      "size": [
+        49,
+        42
+      ],
+      "pivot": [
+        24.03,
+        21.0
+      ],
+      "sha": "3f09b04b661be8e97b3bc5b377eb668fc2f0783ab12e59b1796f89fb2f62cf60"
+    },
+    "ne_pelvis": {
+      "sourceCell": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "crop": [
+        93,
+        104,
+        439,
+        427
+      ],
+      "size": [
+        44,
+        41
+      ],
+      "pivot": [
+        22.0,
+        20.89
+      ],
+      "sha": "6c6f05f3f8f70332341f8490170c987f7c5810b8ce086435af5dada5adda9fe8"
+    }
+  }
+}

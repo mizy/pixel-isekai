@@ -1,0 +1,2054 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "currentCandidateParent": "1010424647f35fb90fdadb9f01f29f97b3d4b5b7",
+  "counts": {
+    "装备": {
+      "target": 50,
+      "status": {
+        "兼容预览 · 高清依赖待修": 6,
+        "原有／复用": 8,
+        "未交付 · 阻塞": 3,
+        "独立候选通过 · 待接入": 33
+      }
+    },
+    "装备补充": {
+      "target": 1,
+      "status": {
+        "独立候选通过 · 待接入": 1
+      }
+    },
+    "技能": {
+      "target": 10,
+      "status": {
+        "独立候选通过 · 待接入": 10
+      }
+    },
+    "支线": {
+      "target": 10,
+      "status": {
+        "原有／复用": 1,
+        "原流程 + 独立补充 · 待接入": 3,
+        "未交付 · 阻塞": 1,
+        "独立候选通过 · 待接入": 5
+      }
+    },
+    "角色": {
+      "target": 20,
+      "status": {
+        "独立候选通过 · 待接入": 20
+      }
+    },
+    "角色补充": {
+      "target": 13,
+      "status": {
+        "独立候选通过 · 待接入": 13
+      }
+    },
+    "场景": {
+      "target": 10,
+      "status": {
+        "原流程 + 独立补充 · 待接入": 10
+      }
+    },
+    "怪物": {
+      "target": 35,
+      "status": {
+        "独立候选通过 · 待接入": 35
+      }
+    }
+  },
+  "rows": [
+    {
+      "group": "装备",
+      "no": "A1",
+      "id": "apprentice_sword",
+      "name": "学徒短剑",
+      "status": "原有／复用",
+      "note": "原已登记正式ID，本轮只打开原工厂证明既有资源，不重复制作",
+      "images": [
+        "P5/old-apprentice_sword-844x390.png",
+        "P5/old-apprentice_sword-568x320.png"
+      ],
+      "review": "A1/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A1",
+      "id": "iron_sword",
+      "name": "铁剑",
+      "status": "原有／复用",
+      "note": "原已登记正式ID，本轮只打开原工厂证明既有资源，不重复制作",
+      "images": [
+        "P5/old-iron_sword-844x390.png",
+        "P5/old-iron_sword-568x320.png"
+      ],
+      "review": "A1/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A2",
+      "id": "gale_dualblade",
+      "name": "疾风双刃",
+      "status": "原有／复用",
+      "note": "原已登记正式ID，本轮只打开原工厂证明既有资源，不重复制作",
+      "images": [
+        "P5/old-gale_dualblade-844x390.png",
+        "P5/old-gale_dualblade-568x320.png"
+      ],
+      "review": "A2-A3/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A3",
+      "id": "traveler_spear",
+      "name": "旅者长枪",
+      "status": "原有／复用",
+      "note": "原已登记正式ID，本轮只打开原工厂证明既有资源，不重复制作",
+      "images": [
+        "P5/old-traveler_spear-844x390.png",
+        "P5/old-traveler_spear-568x320.png"
+      ],
+      "review": "A2-A3/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A4",
+      "id": "oak_staff",
+      "name": "青橡长棍",
+      "status": "原有／复用",
+      "note": "原已登记正式ID，本轮只打开原工厂证明既有资源，不重复制作",
+      "images": [
+        "P5/old-oak_staff-844x390.png",
+        "P5/old-oak_staff-568x320.png"
+      ],
+      "review": "A4-A5/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A5",
+      "id": "boxing_gloves",
+      "name": "破空拳套",
+      "status": "原有／复用",
+      "note": "原已登记正式ID，本轮只打开原工厂证明既有资源，不重复制作",
+      "images": [
+        "P5/old-boxing_gloves-844x390.png",
+        "P5/old-boxing_gloves-568x320.png"
+      ],
+      "review": "A4-A5/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A6",
+      "id": "hunting_bow",
+      "name": "林猎弓",
+      "status": "原有／复用",
+      "note": "原已登记正式ID，本轮只打开原工厂证明既有资源，不重复制作",
+      "images": [
+        "P5/old-hunting_bow-844x390.png",
+        "P5/old-hunting_bow-568x320.png"
+      ],
+      "review": "A6/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A6",
+      "id": "reed_shortbow",
+      "name": "芦羽短弓",
+      "status": "原有／复用",
+      "note": "原已登记正式ID，本轮只打开原工厂证明既有资源，不重复制作",
+      "images": [
+        "P5/old-reed_shortbow-844x390.png",
+        "P5/old-reed_shortbow-568x320.png"
+      ],
+      "review": "A6/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A1",
+      "id": "road_short_sword",
+      "name": "巡路短剑",
+      "status": "独立候选通过 · 待接入",
+      "note": "原家族动作与本次候选原稿，正式登记与数值待主会话核实",
+      "images": [
+        "A1/factory-road_short_sword-eight-844x390.png",
+        "A1/factory-road_short_sword-eight-568x320.png"
+      ],
+      "review": "A1/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A1",
+      "id": "fine_steel_sword",
+      "name": "精钢剑",
+      "status": "独立候选通过 · 待接入",
+      "note": "原家族动作与本次候选原稿，正式登记与数值待主会话核实",
+      "images": [
+        "A1/factory-fine_steel_sword-eight-844x390.png",
+        "A1/factory-fine_steel_sword-eight-568x320.png"
+      ],
+      "review": "A1/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A1",
+      "id": "silver_mane_sword",
+      "name": "银鬃剑",
+      "status": "独立候选通过 · 待接入",
+      "note": "原家族动作与本次候选原稿，正式登记与数值待主会话核实",
+      "images": [
+        "A1/factory-silver_mane_sword-eight-844x390.png",
+        "A1/factory-silver_mane_sword-eight-568x320.png"
+      ],
+      "review": "A1/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A1",
+      "id": "ancient_ruin_sword",
+      "name": "遗迹古剑",
+      "status": "独立候选通过 · 待接入",
+      "note": "原家族动作与本次候选原稿，正式登记与数值待主会话核实",
+      "images": [
+        "A1/factory-ancient_ruin_sword-eight-844x390.png",
+        "A1/factory-ancient_ruin_sword-eight-568x320.png"
+      ],
+      "review": "A1/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A2",
+      "id": "hunter_twin_daggers",
+      "name": "猎人双匕",
+      "status": "独立候选通过 · 待接入",
+      "note": "原家族动作与本次候选原稿，正式登记与数值待主会话核实",
+      "images": [
+        "A2-A3/factory-hunter_twin_daggers-eight-844x390.png",
+        "A2-A3/factory-hunter_twin_daggers-eight-568x320.png"
+      ],
+      "review": "A2-A3/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A2",
+      "id": "moonshadow_dualblade",
+      "name": "月影双刃",
+      "status": "独立候选通过 · 待接入",
+      "note": "原家族动作与本次候选原稿，正式登记与数值待主会话核实",
+      "images": [
+        "A2-A3/factory-moonshadow_dualblade-eight-844x390.png",
+        "A2-A3/factory-moonshadow_dualblade-eight-568x320.png"
+      ],
+      "review": "A2-A3/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A3",
+      "id": "wooden_spear",
+      "name": "木杆枪",
+      "status": "兼容预览 · 高清依赖待修",
+      "note": "4×高清原稿或旧1×原件保留，实际1×杆件兼容验证通过；公共握距/尖端密度未统一，不能计正式高清",
+      "images": [
+        "A2-A3/factory-wooden_spear-eight-844x390.png",
+        "A2-A3/factory-wooden_spear-eight-568x320.png"
+      ],
+      "review": "A2-A3/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A3",
+      "id": "guard_long_spear",
+      "name": "卫兵长枪",
+      "status": "兼容预览 · 高清依赖待修",
+      "note": "4×高清原稿或旧1×原件保留，实际1×杆件兼容验证通过；公共握距/尖端密度未统一，不能计正式高清",
+      "images": [
+        "A2-A3/factory-guard_long_spear-eight-844x390.png",
+        "A2-A3/factory-guard_long_spear-eight-568x320.png"
+      ],
+      "review": "A2-A3/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A3",
+      "id": "ruin_war_spear",
+      "name": "遗迹战枪",
+      "status": "兼容预览 · 高清依赖待修",
+      "note": "4×高清原稿或旧1×原件保留，实际1×杆件兼容验证通过；公共握距/尖端密度未统一，不能计正式高清",
+      "images": [
+        "A2-A3/factory-ruin_war_spear-eight-844x390.png",
+        "A2-A3/factory-ruin_war_spear-eight-568x320.png"
+      ],
+      "review": "A2-A3/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A4",
+      "id": "road_cudgel",
+      "name": "守路短棍（旧候选）",
+      "status": "兼容预览 · 高清依赖待修",
+      "note": "4×高清原稿或旧1×原件保留，实际1×杆件兼容验证通过；公共握距/尖端密度未统一，不能计正式高清",
+      "images": [
+        "A4-A5/factory-road_cudgel-eight-844x390.png",
+        "A4-A5/factory-road_cudgel-eight-568x320.png"
+      ],
+      "review": "A4-A5/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A4",
+      "id": "iron_hoop_staff",
+      "name": "铁箍棍",
+      "status": "兼容预览 · 高清依赖待修",
+      "note": "4×高清原稿或旧1×原件保留，实际1×杆件兼容验证通过；公共握距/尖端密度未统一，不能计正式高清",
+      "images": [
+        "A4-A5/factory-iron_hoop_staff-eight-844x390.png",
+        "A4-A5/factory-iron_hoop_staff-eight-568x320.png"
+      ],
+      "review": "A4-A5/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A4",
+      "id": "star_pattern_staff",
+      "name": "星纹长棍",
+      "status": "兼容预览 · 高清依赖待修",
+      "note": "4×高清原稿或旧1×原件保留，实际1×杆件兼容验证通过；公共握距/尖端密度未统一，不能计正式高清",
+      "images": [
+        "A4-A5/factory-star_pattern_staff-eight-844x390.png",
+        "A4-A5/factory-star_pattern_staff-eight-568x320.png"
+      ],
+      "review": "A4-A5/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A5",
+      "id": "reed_wraps",
+      "name": "练习拳套（旧候选）",
+      "status": "独立候选通过 · 待接入",
+      "note": "原家族动作与本次候选原稿，正式登记与数值待主会话核实",
+      "images": [
+        "A4-A5/factory-reed_wraps-eight-844x390.png",
+        "A4-A5/factory-reed_wraps-eight-568x320.png"
+      ],
+      "review": "A4-A5/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A5",
+      "id": "leather_gauntlets",
+      "name": "皮革拳套",
+      "status": "独立候选通过 · 待接入",
+      "note": "原家族动作与本次候选原稿，正式登记与数值待主会话核实",
+      "images": [
+        "A4-A5/factory-leather_gauntlets-eight-844x390.png",
+        "A4-A5/factory-leather_gauntlets-eight-568x320.png"
+      ],
+      "review": "A4-A5/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A5",
+      "id": "steel_gauntlets",
+      "name": "钢拳套",
+      "status": "独立候选通过 · 待接入",
+      "note": "原家族动作与本次候选原稿，正式登记与数值待主会话核实",
+      "images": [
+        "A4-A5/factory-steel_gauntlets-eight-844x390.png",
+        "A4-A5/factory-steel_gauntlets-eight-568x320.png"
+      ],
+      "review": "A4-A5/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A6",
+      "id": "待定：练习短弓",
+      "name": "练习短弓",
+      "status": "未交付 · 阻塞",
+      "note": "新原稿未交；既有 heldArt 协议对原图探测丢失动态弦箭，实际384样本。不可算完成",
+      "images": [
+        "A6/native-audit.png"
+      ],
+      "review": "A6/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A6",
+      "id": "待定：复合猎弓",
+      "name": "复合猎弓",
+      "status": "未交付 · 阻塞",
+      "note": "新原稿未交；既有 heldArt 协议对原图探测丢失动态弦箭，实际384样本。不可算完成",
+      "images": [
+        "A6/native-audit.png"
+      ],
+      "review": "A6/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A6",
+      "id": "待定：月影长弓",
+      "name": "月影长弓",
+      "status": "未交付 · 阻塞",
+      "note": "新原稿未交；既有 heldArt 协议对原图探测丢失动态弦箭，实际384样本。不可算完成",
+      "images": [
+        "A6/native-audit.png"
+      ],
+      "review": "A6/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A7",
+      "id": "traveler-coat",
+      "name": "旅人短衣",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-traveler/coat-icon.png",
+        "A7-A8-traveler/factory-844x390.png",
+        "A7-A8-traveler/factory-568x320.png"
+      ],
+      "review": "A7-A8-traveler/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A8",
+      "id": "traveler-trousers",
+      "name": "旅人长裤",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-traveler/trousers-icon.png",
+        "A7-A8-traveler/factory-844x390.png",
+        "A7-A8-traveler/factory-568x320.png"
+      ],
+      "review": "A7-A8-traveler/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A7",
+      "id": "adventurer-coat",
+      "name": "冒险者外衣",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-adventurer/coat-icon.png",
+        "A7-A8-adventurer/factory-844x390.png",
+        "A7-A8-adventurer/factory-568x320.png"
+      ],
+      "review": "A7-A8-adventurer/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A8",
+      "id": "adventurer-trousers",
+      "name": "冒险者长裤",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-adventurer/trousers-icon.png",
+        "A7-A8-adventurer/factory-844x390.png",
+        "A7-A8-adventurer/factory-568x320.png"
+      ],
+      "review": "A7-A8-adventurer/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A7",
+      "id": "hunter-coat",
+      "name": "猎人皮衣",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-hunter/coat-icon.png",
+        "A7-A8-hunter/factory-844x390.png",
+        "A7-A8-hunter/factory-568x320.png"
+      ],
+      "review": "A7-A8-hunter/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A8",
+      "id": "hunter-trousers",
+      "name": "猎人皮裤",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-hunter/trousers-icon.png",
+        "A7-A8-hunter/factory-844x390.png",
+        "A7-A8-hunter/factory-568x320.png"
+      ],
+      "review": "A7-A8-hunter/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A7",
+      "id": "guard-coat",
+      "name": "卫兵链甲",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-guard/coat-icon.png",
+        "A7-A8-guard/factory-844x390.png",
+        "A7-A8-guard/factory-568x320.png"
+      ],
+      "review": "A7-A8-guard/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A8",
+      "id": "guard-trousers",
+      "name": "卫兵护腿",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-guard/trousers-icon.png",
+        "A7-A8-guard/factory-844x390.png",
+        "A7-A8-guard/factory-568x320.png"
+      ],
+      "review": "A7-A8-guard/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A7",
+      "id": "smith-coat",
+      "name": "铁匠围裙",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-smith/coat-icon.png",
+        "A7-A8-smith/factory-844x390.png",
+        "A7-A8-smith/factory-568x320.png"
+      ],
+      "review": "A7-A8-smith/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A8",
+      "id": "smith-trousers",
+      "name": "铁匠工裤",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-smith/trousers-icon.png",
+        "A7-A8-smith/factory-844x390.png",
+        "A7-A8-smith/factory-568x320.png"
+      ],
+      "review": "A7-A8-smith/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A7",
+      "id": "mage-coat",
+      "name": "学徒法袍",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-mage/coat-icon.png",
+        "A7-A8-mage/factory-844x390.png",
+        "A7-A8-mage/factory-568x320.png"
+      ],
+      "review": "A7-A8-mage/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A8",
+      "id": "mage-trousers",
+      "name": "学徒长裤",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-mage/trousers-icon.png",
+        "A7-A8-mage/factory-844x390.png",
+        "A7-A8-mage/factory-568x320.png"
+      ],
+      "review": "A7-A8-mage/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A7",
+      "id": "silver-coat",
+      "name": "银鬃衣",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8/coat-icon.png",
+        "A7-A8/factory-844x390.png",
+        "A7-A8/factory-568x320.png"
+      ],
+      "review": "A7-A8/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A8",
+      "id": "silver-trousers",
+      "name": "银鬃裤",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8/trousers-icon.png",
+        "A7-A8/factory-844x390.png",
+        "A7-A8/factory-568x320.png"
+      ],
+      "review": "A7-A8/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A7",
+      "id": "ember-coat",
+      "name": "星火衣",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-ember/coat-icon.png",
+        "A7-A8-ember/factory-844x390.png",
+        "A7-A8-ember/factory-568x320.png"
+      ],
+      "review": "A7-A8-ember/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A8",
+      "id": "ember-trousers",
+      "name": "星火裤",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-ember/trousers-icon.png",
+        "A7-A8-ember/factory-844x390.png",
+        "A7-A8-ember/factory-568x320.png"
+      ],
+      "review": "A7-A8-ember/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A7",
+      "id": "forest-coat",
+      "name": "林地斗篷",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-forest/coat-icon.png",
+        "A7-A8-forest/factory-844x390.png",
+        "A7-A8-forest/factory-568x320.png"
+      ],
+      "review": "A7-A8-forest/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A8",
+      "id": "forest-trousers",
+      "name": "林地长裤",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-forest/trousers-icon.png",
+        "A7-A8-forest/factory-844x390.png",
+        "A7-A8-forest/factory-568x320.png"
+      ],
+      "review": "A7-A8-forest/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A7",
+      "id": "moon-coat",
+      "name": "月影外衣",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-moon/coat-icon.png",
+        "A7-A8-moon/factory-844x390.png",
+        "A7-A8-moon/factory-568x320.png"
+      ],
+      "review": "A7-A8-moon/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A8",
+      "id": "moon-trousers",
+      "name": "月影长裤",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-moon/trousers-icon.png",
+        "A7-A8-moon/factory-844x390.png",
+        "A7-A8-moon/factory-568x320.png"
+      ],
+      "review": "A7-A8-moon/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A7",
+      "id": "ruin-coat",
+      "name": "遗迹胸甲",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-ruin/coat-icon.png",
+        "A7-A8-ruin/factory-844x390.png",
+        "A7-A8-ruin/factory-568x320.png"
+      ],
+      "review": "A7-A8-ruin/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A8",
+      "id": "ruin-trousers",
+      "name": "遗迹护腿",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-ruin/trousers-icon.png",
+        "A7-A8-ruin/factory-844x390.png",
+        "A7-A8-ruin/factory-568x320.png"
+      ],
+      "review": "A7-A8-ruin/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A7",
+      "id": "starlight-coat",
+      "name": "星辉旅衣",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-starlight/coat-icon.png",
+        "A7-A8-starlight/factory-844x390.png",
+        "A7-A8-starlight/factory-568x320.png"
+      ],
+      "review": "A7-A8-starlight/review.html"
+    },
+    {
+      "group": "装备",
+      "no": "A8",
+      "id": "starlight-trousers",
+      "name": "星辉长裤",
+      "status": "独立候选通过 · 待接入",
+      "note": "独立上下装分别计数；原部件或新原创剪裁，八向混搭预览；正式穿戴、取得与存档仍待接入",
+      "images": [
+        "A7-A8-starlight/trousers-icon.png",
+        "A7-A8-starlight/factory-844x390.png",
+        "A7-A8-starlight/factory-568x320.png"
+      ],
+      "review": "A7-A8-starlight/review.html"
+    },
+    {
+      "group": "装备补充",
+      "no": "A 图标质量复核",
+      "id": "equipment-icon16-binding-v2",
+      "name": "39已有候选小图标与真实背包对照",
+      "status": "独立候选通过 · 待接入",
+      "note": "原入口35候选落入4组相同回退图标。39稳定ID局部图集、30小图标可读性修正、9保留；实际drawBag三页矩形外零差，不执行物品状态。6枪棍高清共享接口待修、3弓仍未交。",
+      "images": [
+        "A-icon-qc/bag-page-1-legacy.png",
+        "A-icon-qc/bag-page-1-candidate.png",
+        "A-icon-qc/compare-22-selected.png"
+      ],
+      "review": "A-icon-qc/review.html"
+    },
+    {
+      "group": "技能",
+      "no": "B01",
+      "id": "jump_slash",
+      "name": "跳斩",
+      "status": "独立候选通过 · 待接入",
+      "note": "原正式ID及规则，原生/工厂实际采样；正反例见详细页，不宣称游戏改动已接入",
+      "images": [
+        "B01-B02/factory-jump_slash_hit-844x390.png",
+        "B01-B02/factory-jump_slash_miss-568x320.png"
+      ],
+      "review": "B01-B02/review.html"
+    },
+    {
+      "group": "技能",
+      "no": "B02",
+      "id": "crescent",
+      "name": "月牙斩",
+      "status": "独立候选通过 · 待接入",
+      "note": "原正式ID及规则，原生/工厂实际采样；正反例见详细页，不宣称游戏改动已接入",
+      "images": [
+        "B01-B02/factory-crescent_hit-844x390.png",
+        "B01-B02/factory-crescent_miss-568x320.png"
+      ],
+      "review": "B01-B02/review.html"
+    },
+    {
+      "group": "技能",
+      "no": "B03",
+      "id": "fire",
+      "name": "火球术",
+      "status": "独立候选通过 · 待接入",
+      "note": "原正式ID及规则，原生/工厂实际采样；正反例见详细页，不宣称游戏改动已接入",
+      "images": [
+        "B03/factory-fire_hit-844x390.png",
+        "B03/factory-fire_miss-568x320.png"
+      ],
+      "review": "B03/review.html"
+    },
+    {
+      "group": "技能",
+      "no": "B04",
+      "id": "frost",
+      "name": "冰环",
+      "status": "独立候选通过 · 待接入",
+      "note": "原正式ID及规则，原生/工厂实际采样；正反例见详细页，不宣称游戏改动已接入",
+      "images": [
+        "B04-B06/factory-frost_hit-844x390.png",
+        "B04-B06/factory-frost_miss-568x320.png"
+      ],
+      "review": "B04-B06/review.html"
+    },
+    {
+      "group": "技能",
+      "no": "B05",
+      "id": "stone",
+      "name": "飞石术",
+      "status": "独立候选通过 · 待接入",
+      "note": "原正式ID及规则，原生/工厂实际采样；正反例见详细页，不宣称游戏改动已接入",
+      "images": [
+        "B05-B07/factory-stone_hit-844x390.png",
+        "B05-B07/factory-stone_miss-568x320.png"
+      ],
+      "review": "B05-B07/review.html"
+    },
+    {
+      "group": "技能",
+      "no": "B06",
+      "id": "starlight",
+      "name": "星辉护体",
+      "status": "独立候选通过 · 待接入",
+      "note": "原正式ID及规则，原生/工厂实际采样；正反例见详细页，不宣称游戏改动已接入",
+      "images": [
+        "B04-B06/factory-starlight_hit-844x390.png",
+        "B04-B06/factory-starlight_miss-568x320.png"
+      ],
+      "review": "B04-B06/review.html"
+    },
+    {
+      "group": "技能",
+      "no": "B07",
+      "id": "parry",
+      "name": "盾反",
+      "status": "独立候选通过 · 待接入",
+      "note": "原正式ID及规则，原生/工厂实际采样；正反例见详细页，不宣称游戏改动已接入",
+      "images": [
+        "B05-B07/factory-parry_hit-844x390.png",
+        "B05-B07/factory-parry_miss-568x320.png"
+      ],
+      "review": "B05-B07/review.html"
+    },
+    {
+      "group": "技能",
+      "no": "B08",
+      "id": "gust",
+      "name": "疾风步",
+      "status": "独立候选通过 · 待接入",
+      "note": "原正式ID及规则，原生/工厂实际采样；正反例见详细页，不宣称游戏改动已接入",
+      "images": [
+        "B08-B09/factory-gust_hit-844x390.png",
+        "B08-B09/factory-gust_miss-568x320.png"
+      ],
+      "review": "B08-B09/review.html"
+    },
+    {
+      "group": "技能",
+      "no": "B09",
+      "id": "dodge",
+      "name": "闪避",
+      "status": "独立候选通过 · 待接入",
+      "note": "原正式ID及规则，原生/工厂实际采样；正反例见详细页，不宣称游戏改动已接入",
+      "images": [
+        "B08-B09/factory-dodge-single-844x390.png",
+        "B08-B09/factory-dodge-single-568x320.png"
+      ],
+      "review": "B08-B09/review.html"
+    },
+    {
+      "group": "技能",
+      "no": "B10",
+      "id": "rewrite",
+      "name": "像素改写",
+      "status": "独立候选通过 · 待接入",
+      "note": "原正式ID及规则，原生/工厂实际采样；正反例见详细页，不宣称游戏改动已接入",
+      "images": [
+        "D05-B10/factory-skill-teach_rewrite-844x390.png",
+        "D05-B10/factory-skill-rewrite_no_target-568x320.png"
+      ],
+      "review": "D05-B10/review.html"
+    },
+    {
+      "group": "支线",
+      "no": "C01",
+      "id": "pond",
+      "name": "月影池塘的名钉",
+      "status": "原有／复用",
+      "note": "原工厂真实正式规则，两分支完成后重复推进不变化；不新增原任务。",
+      "images": [
+        "P5/C01-light-844x390.png",
+        "P5/C01-stone-568x320.png"
+      ],
+      "review": "P5/C01-review.html"
+    },
+    {
+      "group": "支线",
+      "no": "C02",
+      "id": "missing_herbs",
+      "name": "缺少的药草",
+      "status": "独立候选通过 · 待接入",
+      "note": "原事件引用或单独候选配置；前置、返访、取消、领奖边界见详细页，未绑定正式存档",
+      "images": [
+        "C02/factory-complete-844x390.png",
+        "C02/factory-denied-568x320.png"
+      ],
+      "review": "C02/review.html"
+    },
+    {
+      "group": "支线",
+      "no": "C03",
+      "id": "tavern_lost_item",
+      "name": "酒馆的失物",
+      "status": "独立候选通过 · 待接入",
+      "note": "原事件引用或单独候选配置；前置、返访、取消、领奖边界见详细页，未绑定正式存档",
+      "images": [
+        "C03/factory-complete-844x390.png",
+        "C03/factory-denied-568x320.png"
+      ],
+      "review": "C03/review.html"
+    },
+    {
+      "group": "支线",
+      "no": "C04",
+      "id": "traveler_forest",
+      "name": "森林里的旅人",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "原事件引用或单独候选配置；前置、返访、取消、领奖边界见详细页，未绑定正式存档",
+      "images": [
+        "C04/evidence-844x390.png",
+        "C04/evidence-568x320.png"
+      ],
+      "review": "C04/review.html"
+    },
+    {
+      "group": "支线",
+      "no": "C05",
+      "id": "ruin_folio",
+      "name": "遗迹残稿",
+      "status": "独立候选通过 · 待接入",
+      "note": "原事件引用或单独候选配置；前置、返访、取消、领奖边界见详细页，未绑定正式存档",
+      "images": [
+        "C05/factory-complete-844x390.png",
+        "C05/factory-denied-568x320.png"
+      ],
+      "review": "C05/review.html"
+    },
+    {
+      "group": "支线",
+      "no": "C06",
+      "id": "lake_watcher / fishing_lake",
+      "name": "湖边的旧渔具",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "原事件引用或单独候选配置；前置、返访、取消、领奖边界见详细页，未绑定正式存档",
+      "images": [
+        "C06/evidence-844x390.png",
+        "C06/evidence-568x320.png"
+      ],
+      "review": "C06/review.html"
+    },
+    {
+      "group": "支线",
+      "no": "C07",
+      "id": "merchant_boar",
+      "name": "商路上的野猪",
+      "status": "独立候选通过 · 待接入",
+      "note": "原事件引用或单独候选配置；前置、返访、取消、领奖边界见详细页，未绑定正式存档",
+      "images": [
+        "C07/factory-complete-844x390.png",
+        "C07/factory-denied-568x320.png"
+      ],
+      "review": "C07/review.html"
+    },
+    {
+      "group": "支线",
+      "no": "C08",
+      "id": "anchorPatrol",
+      "name": "卫兵的巡逻",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "原事件引用或单独候选配置；前置、返访、取消、领奖边界见详细页，未绑定正式存档",
+      "images": [
+        "C08/evidence-active-844x390.png",
+        "C08/evidence-locked-568x320.png"
+      ],
+      "review": "C08/review.html"
+    },
+    {
+      "group": "支线",
+      "no": "C09",
+      "id": "mira_old_order",
+      "name": "米拉的旧委托",
+      "status": "独立候选通过 · 待接入",
+      "note": "原事件引用或单独候选配置；前置、返访、取消、领奖边界见详细页，未绑定正式存档",
+      "images": [
+        "C09/factory-complete-844x390.png",
+        "C09/factory-denied-568x320.png"
+      ],
+      "review": "C09/review.html"
+    },
+    {
+      "group": "支线",
+      "no": "C10",
+      "id": "未确认第一章正式挑战ID",
+      "name": "格伦的旧剑",
+      "status": "未交付 · 阻塞",
+      "note": "原教学、名钉、工厂陪练和第二章断剑挑战均不能当第一章独立挑战；没有真实截图，不算完成",
+      "images": [],
+      "review": "C10/README.md"
+    },
+    {
+      "group": "角色",
+      "no": "D01",
+      "id": "mira",
+      "name": "米拉",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D01/evidence-844x390.png",
+        "D01/evidence-568x320.png",
+        "D.A4-expressions/mira/native-comparison.png"
+      ],
+      "review": "D01/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D02",
+      "id": "roland",
+      "name": "罗兰",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D02/evidence-844x390.png",
+        "D02/evidence-568x320.png",
+        "D.A4-expressions/roland/native-comparison.png"
+      ],
+      "review": "D02/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D03",
+      "id": "geln",
+      "name": "格伦",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "E3-D03/evidence-844x390.png",
+        "E3-D03/evidence-568x320.png",
+        "D.A4-expressions/geln/native-comparison.png"
+      ],
+      "review": "E3-D03/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D04",
+      "id": "luna",
+      "name": "露娜",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D04/evidence-844x390.png",
+        "D04/evidence-568x320.png",
+        "D.A4-expressions/luna/native-comparison.png"
+      ],
+      "review": "D04/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D05",
+      "id": "aila",
+      "name": "艾拉",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D05-B10/evidence-844x390.png",
+        "D05-B10/evidence-568x320.png",
+        "D.A4-expressions/aila/native-comparison.png"
+      ],
+      "review": "D05-B10/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D06",
+      "id": "lily",
+      "name": "莉莉",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D06-D07/evidence-lily-844x390.png",
+        "D06-D07/evidence-lily-568x320.png"
+      ],
+      "review": "D06-D07/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D07",
+      "id": "rosa",
+      "name": "罗莎",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D06-D07/evidence-rosa-844x390.png",
+        "D06-D07/evidence-rosa-568x320.png"
+      ],
+      "review": "D06-D07/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D08",
+      "id": "vera",
+      "name": "薇拉",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D08-D13/evidence-vera-844x390.png",
+        "D08-D13/evidence-vera-568x320.png"
+      ],
+      "review": "D08-D13/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D09",
+      "id": "balo",
+      "name": "巴洛",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D09-D10/evidence-balo-844x390.png",
+        "D09-D10/evidence-balo-568x320.png"
+      ],
+      "review": "D09-D10/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D10",
+      "id": "bain",
+      "name": "贝恩",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D09-D10/evidence-bain-844x390.png",
+        "D09-D10/evidence-bain-568x320.png"
+      ],
+      "review": "D09-D10/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D11",
+      "id": "tom",
+      "name": "托姆",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D11-D12/evidence-tom-844x390.png",
+        "D11-D12/evidence-tom-568x320.png"
+      ],
+      "review": "D11-D12/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D12",
+      "id": "pip",
+      "name": "老皮",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D11-D12/evidence-pip-844x390.png",
+        "D11-D12/evidence-pip-568x320.png"
+      ],
+      "review": "D11-D12/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D13",
+      "id": "nico",
+      "name": "妮可",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D08-D13/evidence-nico-844x390.png",
+        "D08-D13/evidence-nico-568x320.png"
+      ],
+      "review": "D08-D13/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D14",
+      "id": "farmer",
+      "name": "农夫",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D14-D15/evidence-farmer-844x390.png",
+        "D14-D15/evidence-farmer-568x320.png"
+      ],
+      "review": "D14-D15/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D15",
+      "id": "town_child",
+      "name": "镇中儿童",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D14-D15/evidence-child-844x390.png",
+        "D14-D15/evidence-child-568x320.png"
+      ],
+      "review": "D14-D15/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D16",
+      "id": "ranger",
+      "name": "芬",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D16/review-watch-844x390.png",
+        "D16/review-watch-568x320.png"
+      ],
+      "review": "D16/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D17",
+      "id": "lake_watcher",
+      "name": "渔夫／缇雅",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D17/review-cast_rod-844x390.png",
+        "D17/review-cast_rod-568x320.png"
+      ],
+      "review": "D17/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D18",
+      "id": "traveler_forest",
+      "name": "旅人／梵恩",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D18/review-idle-844x390.png",
+        "D18/review-idle-568x320.png"
+      ],
+      "review": "D18/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D19",
+      "id": "forest_hunter",
+      "name": "猎人",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D19/review-crouch_watch-844x390.png",
+        "D19/review-crouch_watch-568x320.png"
+      ],
+      "review": "D19/review.html"
+    },
+    {
+      "group": "角色",
+      "no": "D20",
+      "id": "ruins_scholar",
+      "name": "遗迹调查员",
+      "status": "独立候选通过 · 待接入",
+      "note": "职业行为与八向身份候选；身份计一次，头像和动作不额外算角色；新角色绑定仍待主会话",
+      "images": [
+        "D20/review-inspect_shard-844x390.png",
+        "D20/review-inspect_shard-568x320.png"
+      ],
+      "review": "D20/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D.A2",
+      "id": "shared-retarget",
+      "name": "17共享八向生活动作",
+      "status": "独立候选通过 · 待接入",
+      "note": "3体型共享重定向，不重复计算角色",
+      "images": [
+        "D.A2-common/factory-pip-afraid-844x390.png"
+      ],
+      "review": "D.A2-common/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D.A2",
+      "id": "shared-interaction",
+      "name": "共享拿取递交坐下起身等",
+      "status": "独立候选通过 · 待接入",
+      "note": "真实道具持握与间隔验证",
+      "images": [
+        "D.A2-interactions/factory-pip-give-844x390.png"
+      ],
+      "review": "D.A2-interactions/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D.A4",
+      "id": "ferryman",
+      "name": "摆渡人专属头像",
+      "status": "独立候选通过 · 待接入",
+      "note": "不覆盖原共用头像12，不计入20身份",
+      "images": [
+        "D.A4-ferryman/native-dialogue-comparison.png",
+        "D.A4-ferryman/factory-568x320.png"
+      ],
+      "review": "D.A4-ferryman/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D.A5",
+      "id": "xiaoman_cat",
+      "name": "小满八向尾星演出",
+      "status": "独立候选通过 · 待接入",
+      "note": "既有尾巴恢复和猫身份，不计入20身份",
+      "images": [
+        "D.A5-cat/native-compare.png",
+        "D.A5-cat/factory-tail_restored-eight-568x320.png"
+      ],
+      "review": "D.A5-cat/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D.A5",
+      "id": "modern_room_touch",
+      "name": "现代主角固定镜头触屏",
+      "status": "独立候选通过 · 待接入",
+      "note": "原衣装/剧情/转场复用；实际方向角8向待机及行走均唯一。固定镜头非八向整套补完",
+      "images": [
+        "D.A5-modern/native-touch-440.png",
+        "D.A5-modern/existing-eight.png"
+      ],
+      "review": "D.A5-modern/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D.A4",
+      "id": "mira-expressions",
+      "name": "米拉 · 三种表情",
+      "status": "独立候选通过 · 待接入",
+      "note": "原中性 + 说话、思考、惊讶，原生真实80px；表情状态尚未接入",
+      "images": [
+        "D.A4-expressions/mira/native-comparison.png",
+        "D.A4-expressions/factory/mira-surprise-568x320.png"
+      ],
+      "review": "D.A4-expressions/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D.A4",
+      "id": "roland-expressions",
+      "name": "罗兰 · 三种表情",
+      "status": "独立候选通过 · 待接入",
+      "note": "原中性 + 说话、思考、惊讶，原生真实80px；表情状态尚未接入",
+      "images": [
+        "D.A4-expressions/roland/native-comparison.png",
+        "D.A4-expressions/factory/roland-surprise-568x320.png"
+      ],
+      "review": "D.A4-expressions/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D.A4",
+      "id": "geln-expressions",
+      "name": "格伦 · 三种表情",
+      "status": "独立候选通过 · 待接入",
+      "note": "原中性 + 说话、思考、惊讶，原生真实80px；表情状态尚未接入",
+      "images": [
+        "D.A4-expressions/geln/native-comparison.png",
+        "D.A4-expressions/factory/geln-surprise-568x320.png"
+      ],
+      "review": "D.A4-expressions/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D.A4",
+      "id": "luna-expressions",
+      "name": "露娜 · 三种表情",
+      "status": "独立候选通过 · 待接入",
+      "note": "原中性 + 说话、思考、惊讶，原生真实80px；表情状态尚未接入",
+      "images": [
+        "D.A4-expressions/luna/native-comparison.png",
+        "D.A4-expressions/factory/luna-surprise-568x320.png"
+      ],
+      "review": "D.A4-expressions/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D.A4",
+      "id": "aila-expressions",
+      "name": "艾拉 · 三种表情",
+      "status": "独立候选通过 · 待接入",
+      "note": "原中性 + 说话、思考、惊讶，原生真实80px；表情状态尚未接入",
+      "images": [
+        "D.A4-expressions/aila/native-comparison.png",
+        "D.A4-expressions/factory/aila-surprise-568x320.png"
+      ],
+      "review": "D.A4-expressions/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D.A4",
+      "id": "hero-expressions",
+      "name": "主角冒险装 · 三种表情",
+      "status": "独立候选通过 · 待接入",
+      "note": "原中性 + 说话、思考、惊讶，原生真实80px；表情状态尚未接入",
+      "images": [
+        "D.A4-expressions/hero/native-comparison.png",
+        "D.A4-expressions/factory/hero-surprise-568x320.png"
+      ],
+      "review": "D.A4-expressions/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D.A4",
+      "id": "hero-civil-expressions",
+      "name": "主角冲锋衣 · 三种表情",
+      "status": "独立候选通过 · 待接入",
+      "note": "原中性 + 说话、思考、惊讶，原生真实80px；表情状态尚未接入",
+      "images": [
+        "D.A4-expressions/hero-civil/native-comparison.png",
+        "D.A4-expressions/factory/hero-civil-surprise-568x320.png"
+      ],
+      "review": "D.A4-expressions/review.html"
+    },
+    {
+      "group": "角色补充",
+      "no": "D 质量复核",
+      "id": "identity-routing-headshoulder-v2",
+      "name": "原20角色身份与六张近景头像",
+      "status": "独立候选通过 · 待接入",
+      "note": "15原NPC、1原旅人POI、4未登记候选；160八向源、300原对白计划、四个原共享槽实证。六张原候选只调整80px构图，实际工厂12组合；缇雅原404/共享槽待正式身份路由，不新增角色。",
+      "images": [
+        "D-binding/portrait-framing.png",
+        "D-binding/tia-shared-slot-comparison.png"
+      ],
+      "review": "D-binding/review.html"
+    },
+    {
+      "group": "场景",
+      "no": "E1",
+      "id": "town_fountain_water",
+      "name": "晨星镇喷泉与原街巷",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "本轮只补原资源缺口，原世界/动效/入口复用。正式场景接入、交互和实景遮挡待主会话",
+      "images": [
+        "E1-E2/review-fountain-844x390.png",
+        "E1-E2/review-fountain-568x320.png"
+      ],
+      "review": "E1-E2/review.html"
+    },
+    {
+      "group": "场景",
+      "no": "E2",
+      "id": "town_banner",
+      "name": "原建筑套件与旗帜",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "本轮只补原资源缺口，原世界/动效/入口复用。正式场景接入、交互和实景遮挡待主会话",
+      "images": [
+        "E1-E2/factory-standard-kit-building.png",
+        "E1-E2/review-hall-844x390.png"
+      ],
+      "review": "E1-E2/review.html"
+    },
+    {
+      "group": "场景",
+      "no": "E3",
+      "id": "geln-forge",
+      "name": "原城镇室内与锻打",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "本轮只补原资源缺口，原世界/动效/入口复用。正式场景接入、交互和实景遮挡待主会话",
+      "images": [
+        "E3-D03/evidence-844x390.png",
+        "E3-D03/evidence-568x320.png"
+      ],
+      "review": "E3-D03/review.html"
+    },
+    {
+      "group": "场景",
+      "no": "E4",
+      "id": "farm_wheat_wind / farm_grass_wind",
+      "name": "农田麦浪与草地",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "本轮只补原资源缺口，原世界/动效/入口复用。正式场景接入、交互和实景遮挡待主会话",
+      "images": [
+        "E4/factory-wheat-motion-844x390.png",
+        "E4/factory-grass-motion-568x320.png"
+      ],
+      "review": "E4/review.html"
+    },
+    {
+      "group": "场景",
+      "no": "E5",
+      "id": "forest_canopy_leaves",
+      "name": "东部森林",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "本轮只补原资源缺口，原世界/动效/入口复用。正式场景接入、交互和实景遮挡待主会话",
+      "images": [
+        "E5/factory-canopy_breeze-844x390.png",
+        "E5/factory-forest_leaf_drift-568x320.png"
+      ],
+      "review": "E5/review.html"
+    },
+    {
+      "group": "场景",
+      "no": "E6",
+      "id": "lake_river_surface",
+      "name": "湖泊、河流、水波",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "本轮只补原资源缺口，原世界/动效/入口复用。正式场景接入、交互和实景遮挡待主会话",
+      "images": [
+        "E6/factory-water_hush-844x390.png",
+        "E6/factory-cast_cue-568x320.png"
+      ],
+      "review": "E6/review.html"
+    },
+    {
+      "group": "场景",
+      "no": "E7",
+      "id": "wilderness_camp_material",
+      "name": "山道营地",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "本轮只补原资源缺口，原世界/动效/入口复用。正式场景接入、交互和实景遮挡待主会话",
+      "images": [
+        "E7/factory-camp_warm-844x390.png",
+        "E7/factory-camp_north_refined-568x320.png"
+      ],
+      "review": "E7/review.html"
+    },
+    {
+      "group": "场景",
+      "no": "E8",
+      "id": "northwest_ruins",
+      "name": "西北遗迹",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "本轮只补原资源缺口，原世界/动效/入口复用。正式场景接入、交互和实景遮挡待主会话",
+      "images": [
+        "E8-E9/native-world-ruins.png",
+        "E8-E9/factory-ruin_inspect-844x390.png"
+      ],
+      "review": "E8-E9/review.html"
+    },
+    {
+      "group": "场景",
+      "no": "E9",
+      "id": "dungeon_gate / dungeon_interior",
+      "name": "腐朽地牢入口和内部",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "本轮只补原资源缺口，原世界/动效/入口复用。正式场景接入、交互和实景遮挡待主会话",
+      "images": [
+        "E8-E9/native-world-gate-refined.png",
+        "E8-E9/native-dungeon-original.png"
+      ],
+      "review": "E8-E9/review.html"
+    },
+    {
+      "group": "场景",
+      "no": "E10",
+      "id": "town_floral_petals / modern_room_curtain",
+      "name": "区域共用花瓣与布帘",
+      "status": "原流程 + 独立补充 · 待接入",
+      "note": "本轮只补原资源缺口，原世界/动效/入口复用。正式场景接入、交互和实景遮挡待主会话",
+      "images": [
+        "E10/factory-market_day_petals-844x390.png",
+        "E10/factory-room_curtain_breeze-568x320.png"
+      ],
+      "review": "E10/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "bristle_boar",
+      "name": "F.B3 棘背野猪 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-common/bristle_boar/factory-windup-eight-844x390.png",
+        "F.B3-common/bristle_boar/factory-windup-ne-568x320.png",
+        "F.B3-common/bristle_boar/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-common/bristle_boar/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "cave_bat",
+      "name": "F.B3 洞穴蝙蝠 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-common/cave_bat/factory-windup-eight-844x390.png",
+        "F.B3-common/cave_bat/factory-windup-ne-568x320.png",
+        "F.B3-common/cave_bat/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-common/cave_bat/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "cave_scorpion",
+      "name": "F.B3 洞穴蝎 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-common/cave_scorpion/factory-windup-eight-844x390.png",
+        "F.B3-common/cave_scorpion/factory-windup-ne-568x320.png",
+        "F.B3-common/cave_scorpion/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-common/cave_scorpion/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "forest_wolf",
+      "name": "F.B3 森林灰狼 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-common/forest_wolf/factory-windup-eight-844x390.png",
+        "F.B3-common/forest_wolf/factory-windup-ne-568x320.png",
+        "F.B3-common/forest_wolf/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-common/forest_wolf/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "goblin",
+      "name": "F.B3 哥布林 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-common/goblin/factory-attack-eight-844x390.png",
+        "F.B3-common/goblin/factory-attack-ne-568x320.png",
+        "F.B3-common/goblin/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-common/goblin/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "paper_crane",
+      "name": "F.B3 纸鹤 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-common/paper_crane/factory-windup-eight-844x390.png",
+        "F.B3-common/paper_crane/factory-windup-ne-568x320.png",
+        "F.B3-common/paper_crane/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-common/paper_crane/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "slime",
+      "name": "F.B3 史莱姆 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-common/slime/factory-attack-eight-844x390.png",
+        "F.B3-common/slime/factory-attack-ne-568x320.png",
+        "F.B3-common/slime/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-common/slime/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "joint_puppet",
+      "name": "F.B3 关节木偶 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-ecosystem/joint_puppet/factory-windup-eight-844x390.png",
+        "F.B3-ecosystem/joint_puppet/factory-windup-ne-568x320.png",
+        "F.B3-ecosystem/joint_puppet/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-ecosystem/joint_puppet/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "lantern_wisp",
+      "name": "F.B3 提灯幽灵 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-ecosystem/lantern_wisp/factory-windup-eight-844x390.png",
+        "F.B3-ecosystem/lantern_wisp/factory-windup-ne-568x320.png",
+        "F.B3-ecosystem/lantern_wisp/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-ecosystem/lantern_wisp/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "marsh_crab",
+      "name": "F.B3 沼泽蟹 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-ecosystem/marsh_crab/factory-windup-eight-844x390.png",
+        "F.B3-ecosystem/marsh_crab/factory-windup-ne-568x320.png",
+        "F.B3-ecosystem/marsh_crab/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-ecosystem/marsh_crab/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "reed_serpent",
+      "name": "F.B3 水蛇 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-ecosystem/reed_serpent/factory-windup-eight-844x390.png",
+        "F.B3-ecosystem/reed_serpent/factory-windup-ne-568x320.png",
+        "F.B3-ecosystem/reed_serpent/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-ecosystem/reed_serpent/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "shell_beetle",
+      "name": "F.B3 甲壳虫 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-ecosystem/shell_beetle/factory-windup-eight-844x390.png",
+        "F.B3-ecosystem/shell_beetle/factory-windup-ne-568x320.png",
+        "F.B3-ecosystem/shell_beetle/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-ecosystem/shell_beetle/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "spore_mushroom",
+      "name": "F.B3 孢子菇 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-ecosystem/spore_mushroom/factory-windup-eight-844x390.png",
+        "F.B3-ecosystem/spore_mushroom/factory-windup-ne-568x320.png",
+        "F.B3-ecosystem/spore_mushroom/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-ecosystem/spore_mushroom/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "thorn_vine",
+      "name": "F.B3 藤兽 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-ecosystem/thorn_vine/factory-windup-eight-844x390.png",
+        "F.B3-ecosystem/thorn_vine/factory-windup-ne-568x320.png",
+        "F.B3-ecosystem/thorn_vine/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-ecosystem/thorn_vine/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "broken_mask",
+      "name": "F.B3 破碎面具 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-studio/broken_mask/factory-windup-eight-844x390.png",
+        "F.B3-studio/broken_mask/factory-windup-ne-568x320.png",
+        "F.B3-studio/broken_mask/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-studio/broken_mask/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "brush_imp",
+      "name": "F.B3 笔妖 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-studio/brush_imp/factory-windup-eight-844x390.png",
+        "F.B3-studio/brush_imp/factory-windup-ne-568x320.png",
+        "F.B3-studio/brush_imp/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-studio/brush_imp/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "chroma_leech",
+      "name": "F.B3 猎色水蛭 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-studio/chroma_leech/factory-windup-eight-844x390.png",
+        "F.B3-studio/chroma_leech/factory-windup-ne-568x320.png",
+        "F.B3-studio/chroma_leech/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-studio/chroma_leech/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "eraser",
+      "name": "F.B3 消字怪 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-studio/eraser/factory-attack-eight-844x390.png",
+        "F.B3-studio/eraser/factory-attack-ne-568x320.png",
+        "F.B3-studio/eraser/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-studio/eraser/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "hourglass",
+      "name": "F.B3 倒悬沙漏 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-studio/hourglass/factory-windup-eight-844x390.png",
+        "F.B3-studio/hourglass/factory-windup-ne-568x320.png",
+        "F.B3-studio/hourglass/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-studio/hourglass/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "ink_moth",
+      "name": "F.B3 墨蛾 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-studio/ink_moth/factory-windup-eight-844x390.png",
+        "F.B3-studio/ink_moth/factory-windup-ne-568x320.png",
+        "F.B3-studio/ink_moth/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-studio/ink_moth/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "ruin_acolyte",
+      "name": "F.B3 石侍 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-studio/ruin_acolyte/factory-windup-eight-844x390.png",
+        "F.B3-studio/ruin_acolyte/factory-windup-ne-568x320.png",
+        "F.B3-studio/ruin_acolyte/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-studio/ruin_acolyte/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "thread_soldier",
+      "name": "F.B3 缝线卫兵 · 八向战斗读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-studio/thread_soldier/factory-windup-eight-844x390.png",
+        "F.B3-studio/thread_soldier/factory-windup-ne-568x320.png",
+        "F.B3-studio/thread_soldier/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-studio/thread_soldier/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "bandit_leader",
+      "name": "F.B3 山贼头目 · 八向精英读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-elite/bandit_leader/factory-elite_windup-eight-844x390.png",
+        "F.B3-elite/bandit_leader/factory-elite_windup-ne-568x320.png",
+        "F.B3-elite/bandit_leader/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-elite/bandit_leader/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "forest_giant_goblin",
+      "name": "F.B3 森林巨哥布林 · 八向精英读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-elite/forest_giant_goblin/factory-elite_windup-eight-844x390.png",
+        "F.B3-elite/forest_giant_goblin/factory-elite_windup-ne-568x320.png",
+        "F.B3-elite/forest_giant_goblin/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-elite/forest_giant_goblin/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "rift_claw_wolf",
+      "name": "F.B3 裂爪灰狼 · 八向精英读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-elite/rift_claw_wolf/factory-elite_windup-eight-844x390.png",
+        "F.B3-elite/rift_claw_wolf/factory-elite_windup-ne-568x320.png",
+        "F.B3-elite/rift_claw_wolf/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-elite/rift_claw_wolf/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B3",
+      "id": "valley_guard",
+      "name": "F.B3 残线守卫 · 八向精英读招",
+      "status": "独立候选通过 · 待接入",
+      "note": "原登记怪物和攻击节奏，八向独立可编辑候选；实战与接入在统一审查后验证",
+      "images": [
+        "F.B3-elite/valley_guard/factory-elite_windup-eight-844x390.png",
+        "F.B3-elite/valley_guard/factory-elite_windup-ne-568x320.png",
+        "F.B3-elite/valley_guard/native-real-state-pairs.png"
+      ],
+      "review": "F.B3-elite/valley_guard/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B4",
+      "id": "slime_king",
+      "name": "F.B4 史莱姆王 · 冠顶跃起与落地压缩八向",
+      "status": "独立候选通过 · 待接入",
+      "note": "首领指定实际原攻击阶段、退场及视觉候选；不改命中、数值、时钟和掉落",
+      "images": [
+        "F.B4-slime-king/factory-crown_bounce-eight-844x390.png",
+        "F.B4-slime-king/factory-crown_bounce-ne-568x320.png"
+      ],
+      "review": "F.B4-slime-king/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B4",
+      "id": "wolf_king",
+      "name": "F.B4 银鬃狼王 · 两扑蓄势与落地真实八向",
+      "status": "独立候选通过 · 待接入",
+      "note": "首领指定实际原攻击阶段、退场及视觉候选；不改命中、数值、时钟和掉落",
+      "images": [
+        "F.B4-wolf-king/factory-attack-eight-844x390.png",
+        "F.B4-wolf-king/factory-idle-ne-568x320.png"
+      ],
+      "review": "F.B4-wolf-king/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B4",
+      "id": "goblin_king",
+      "name": "F.B4 哥布林王 · 八向招式辨识",
+      "status": "独立候选通过 · 待接入",
+      "note": "首领指定实际原攻击阶段、退场及视觉候选；不改命中、数值、时钟和掉落",
+      "images": [
+        "F.B4-goblin-king/factory-charge_stop-eight-844x390.png",
+        "F.B4-goblin-king/factory-charge_stop-ne-568x320.png",
+        "F.B4-goblin-king/native-real-state-pairs.png"
+      ],
+      "review": "F.B4-goblin-king/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B4",
+      "id": "broken_thread_knight",
+      "name": "F.B4 残线骑士 · 八向招式辨识",
+      "status": "独立候选通过 · 待接入",
+      "note": "首领指定实际原攻击阶段、退场及视觉候选；不改命中、数值、时钟和掉落",
+      "images": [
+        "F.B4-knight/factory-miss-eight-844x390.png",
+        "F.B4-knight/factory-miss-ne-568x320.png",
+        "F.B4-knight/native-real-state-pairs.png"
+      ],
+      "review": "F.B4-knight/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B4",
+      "id": "stone_guardian",
+      "name": "F.B4 古代石像守护者 · 八向招式辨识",
+      "status": "独立候选通过 · 待接入",
+      "note": "首领指定实际原攻击阶段、退场及视觉候选；不改命中、数值、时钟和掉落",
+      "images": [
+        "F.B4-stone-guardian/factory-ring_windup-eight-844x390.png",
+        "F.B4-stone-guardian/factory-ring_windup-ne-568x320.png",
+        "F.B4-stone-guardian/native-real-state-pairs.png"
+      ],
+      "review": "F.B4-stone-guardian/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B4",
+      "id": "moon_water_demon",
+      "name": "F.B4 月水妖 · 八向招式辨识",
+      "status": "独立候选通过 · 待接入",
+      "note": "首领指定实际原攻击阶段、退场及视觉候选；不改命中、数值、时钟和掉落",
+      "images": [
+        "F.B4-moon-water/factory-attack-eight-844x390.png",
+        "F.B4-moon-water/factory-attack-ne-568x320.png",
+        "F.B4-moon-water/native-real-state-pairs.png"
+      ],
+      "review": "F.B4-moon-water/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B4",
+      "id": "faceless_puppet",
+      "name": "F.B4 无面傀儡 · 八向招式辨识",
+      "status": "独立候选通过 · 待接入",
+      "note": "首领指定实际原攻击阶段、退场及视觉候选；不改命中、数值、时钟和掉落",
+      "images": [
+        "F.B4-faceless/factory-staff_windup-eight-844x390.png",
+        "F.B4-faceless/factory-staff_windup-ne-568x320.png",
+        "F.B4-faceless/native-real-state-pairs.png"
+      ],
+      "review": "F.B4-faceless/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B4",
+      "id": "chroma_devourer",
+      "name": "F.B4 噬色兽 · 八向招式辨识",
+      "status": "独立候选通过 · 待接入",
+      "note": "首领指定实际原攻击阶段、退场及视觉候选；不改命中、数值、时钟和掉落",
+      "images": [
+        "F.B4-chroma/factory-phase2_windup-eight-844x390.png",
+        "F.B4-chroma/factory-phase2_windup-ne-568x320.png",
+        "F.B4-chroma/native-real-state-pairs.png"
+      ],
+      "review": "F.B4-chroma/review.html"
+    },
+    {
+      "group": "怪物",
+      "no": "F.B4",
+      "id": "unfinished_self",
+      "name": "F.B4 未完成之我 · 八向招式辨识",
+      "status": "独立候选通过 · 待接入",
+      "note": "首领指定实际原攻击阶段、退场及视觉候选；不改命中、数值、时钟和掉落",
+      "images": [
+        "F.B4-unfinished/factory-phase2_staff_windup-eight-844x390.png",
+        "F.B4-unfinished/factory-phase2_staff_windup-ne-568x320.png",
+        "F.B4-unfinished/native-real-state-pairs.png"
+      ],
+      "review": "F.B4-unfinished/review.html"
+    }
+  ]
+}
