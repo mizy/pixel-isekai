@@ -1,0 +1,631 @@
+{
+  "source": "public/assets/actors/residents/13-parts.png",
+  "sourceSha256": "c3e8dbf03a919aa23dfec1a86336e50c3078cdab043453600e7cd4652532f61e",
+  "base": "47da8f0c1a74f5155777cb5a20b508cdb3e2a98d",
+  "directions": {
+    "down": {
+      "sdk": {
+        "frames": 144,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "seat": [
+        192,
+        176
+      ],
+      "mouthLocal": [
+        0,
+        -6
+      ],
+      "delta": [
+        8.572527594031472e-16,
+        8
+      ],
+      "clips": {
+        "walk_stroll": {
+          "frames": 29,
+          "unique": 29,
+          "grip": 0,
+          "foot": 0.009578437542587907,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "sit_down": {
+          "frames": 28,
+          "unique": 28,
+          "grip": 0,
+          "foot": 0.07799828150437353,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_drink": {
+          "frames": 36,
+          "unique": 25,
+          "grip": 4.0194366942304644e-14,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 2.842170943040401e-14,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_chat": {
+          "frames": 30,
+          "unique": 30,
+          "grip": 0,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "drink_cancel": {
+          "frames": 19,
+          "unique": 13,
+          "grip": 4.0194366942304644e-14,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": 19.093081191290725
+        }
+      }
+    },
+    "se": {
+      "sdk": {
+        "frames": 144,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "seat": [
+        189.17157287525382,
+        176.5857864376269
+      ],
+      "mouthLocal": [
+        10,
+        -6
+      ],
+      "delta": [
+        9.899494936611665,
+        5.65685424949238
+      ],
+      "clips": {
+        "walk_stroll": {
+          "frames": 29,
+          "unique": 29,
+          "grip": 0,
+          "foot": 0.007558715022879932,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "sit_down": {
+          "frames": 28,
+          "unique": 28,
+          "grip": 0,
+          "foot": 0.05365577258019849,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_drink": {
+          "frames": 36,
+          "unique": 25,
+          "grip": 4.0194366942304644e-14,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 4.0194366942304644e-14,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_chat": {
+          "frames": 30,
+          "unique": 30,
+          "grip": 0,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "drink_cancel": {
+          "frames": 19,
+          "unique": 13,
+          "grip": 4.0194366942304644e-14,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": 13.11340264769068
+        }
+      }
+    },
+    "right": {
+      "sdk": {
+        "frames": 144,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "seat": [
+        188,
+        178
+      ],
+      "mouthLocal": [
+        15,
+        -8
+      ],
+      "delta": [
+        14,
+        0
+      ],
+      "clips": {
+        "walk_stroll": {
+          "frames": 29,
+          "unique": 29,
+          "grip": 0,
+          "foot": 0.002962499894397159,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "sit_down": {
+          "frames": 28,
+          "unique": 28,
+          "grip": 0,
+          "foot": 0.09359485839185613,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_drink": {
+          "frames": 36,
+          "unique": 25,
+          "grip": 6.355287432313019e-14,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 2.842170943040401e-14,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_chat": {
+          "frames": 30,
+          "unique": 30,
+          "grip": 0,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "drink_cancel": {
+          "frames": 19,
+          "unique": 13,
+          "grip": 5.684341886080802e-14,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": 18.00385823769794
+        }
+      }
+    },
+    "ne": {
+      "sdk": {
+        "frames": 144,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "seat": [
+        189.17157287525382,
+        179.4142135623731
+      ],
+      "mouthLocal": [
+        13,
+        -7
+      ],
+      "delta": [
+        9.899494936611665,
+        -5.65685424949238
+      ],
+      "clips": {
+        "walk_stroll": {
+          "frames": 29,
+          "unique": 29,
+          "grip": 0,
+          "foot": 0.007558715022943372,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "sit_down": {
+          "frames": 28,
+          "unique": 28,
+          "grip": 0,
+          "foot": 0.07110393853062824,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_drink": {
+          "frames": 36,
+          "unique": 25,
+          "grip": 6.355287432313019e-14,
+          "foot": 2.842170943040401e-14,
+          "support": 0,
+          "stool": 0,
+          "rim": 6.355287432313019e-14,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_chat": {
+          "frames": 30,
+          "unique": 30,
+          "grip": 0,
+          "foot": 2.842170943040401e-14,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "drink_cancel": {
+          "frames": 19,
+          "unique": 13,
+          "grip": 4.0194366942304644e-14,
+          "foot": 2.842170943040401e-14,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": 12.99298836686663
+        }
+      }
+    },
+    "up": {
+      "sdk": {
+        "frames": 144,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "seat": [
+        192,
+        180
+      ],
+      "mouthLocal": [
+        0,
+        -7
+      ],
+      "delta": [
+        8.572527594031472e-16,
+        -8
+      ],
+      "clips": {
+        "walk_stroll": {
+          "frames": 29,
+          "unique": 29,
+          "grip": 0,
+          "foot": 0.009578437542587907,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "sit_down": {
+          "frames": 28,
+          "unique": 28,
+          "grip": 0,
+          "foot": 0.10912700264960941,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_drink": {
+          "frames": 36,
+          "unique": 25,
+          "grip": 6.355287432313019e-14,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 2.842170943040401e-14,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_chat": {
+          "frames": 30,
+          "unique": 30,
+          "grip": 0,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "drink_cancel": {
+          "frames": 19,
+          "unique": 13,
+          "grip": 4.0194366942304644e-14,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": 20.09651081436129
+        }
+      }
+    },
+    "nw": {
+      "sdk": {
+        "frames": 144,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "seat": [
+        194.82842712474618,
+        179.4142135623731
+      ],
+      "mouthLocal": [
+        -13,
+        -7
+      ],
+      "delta": [
+        -9.899494936611664,
+        -5.656854249492381
+      ],
+      "clips": {
+        "walk_stroll": {
+          "frames": 29,
+          "unique": 29,
+          "grip": 0,
+          "foot": 0.007558715022943372,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "sit_down": {
+          "frames": 28,
+          "unique": 28,
+          "grip": 0,
+          "foot": 0.07110393853062824,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_drink": {
+          "frames": 36,
+          "unique": 25,
+          "grip": 6.355287432313019e-14,
+          "foot": 2.842170943040401e-14,
+          "support": 0,
+          "stool": 0,
+          "rim": 2.842170943040401e-14,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_chat": {
+          "frames": 30,
+          "unique": 30,
+          "grip": 0,
+          "foot": 2.842170943040401e-14,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "drink_cancel": {
+          "frames": 19,
+          "unique": 13,
+          "grip": 5.684341886080802e-14,
+          "foot": 2.842170943040401e-14,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": 12.99298836686663
+        }
+      }
+    },
+    "left": {
+      "sdk": {
+        "frames": 144,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "seat": [
+        196,
+        178
+      ],
+      "mouthLocal": [
+        -15,
+        -8
+      ],
+      "delta": [
+        -14,
+        9.797174393178826e-16
+      ],
+      "clips": {
+        "walk_stroll": {
+          "frames": 29,
+          "unique": 29,
+          "grip": 0,
+          "foot": 0.002962499894397159,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "sit_down": {
+          "frames": 28,
+          "unique": 28,
+          "grip": 0,
+          "foot": 0.09359485839185613,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_drink": {
+          "frames": 36,
+          "unique": 25,
+          "grip": 5.684341886080802e-14,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 5.684341886080802e-14,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_chat": {
+          "frames": 30,
+          "unique": 30,
+          "grip": 0,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "drink_cancel": {
+          "frames": 19,
+          "unique": 13,
+          "grip": 4.0194366942304644e-14,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": 18.00385823769794
+        }
+      }
+    },
+    "sw": {
+      "sdk": {
+        "frames": 144,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0.5
+      },
+      "seat": [
+        194.82842712474618,
+        176.5857864376269
+      ],
+      "mouthLocal": [
+        -10,
+        -6
+      ],
+      "delta": [
+        -9.899494936611664,
+        5.656854249492381
+      ],
+      "clips": {
+        "walk_stroll": {
+          "frames": 29,
+          "unique": 29,
+          "grip": 0,
+          "foot": 0.007558715022879932,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "sit_down": {
+          "frames": 28,
+          "unique": 28,
+          "grip": 0,
+          "foot": 0.05365577258019849,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_drink": {
+          "frames": 36,
+          "unique": 25,
+          "grip": 4.0194366942304644e-14,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 4.0194366942304644e-14,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "seated_chat": {
+          "frames": 30,
+          "unique": 30,
+          "grip": 0,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": null
+        },
+        "drink_cancel": {
+          "frames": 19,
+          "unique": 13,
+          "grip": 4.0194366942304644e-14,
+          "foot": 0,
+          "support": 0,
+          "stool": 0,
+          "rim": 0,
+          "seatGap": 0,
+          "cancelRim": 13.113402647690734
+        }
+      }
+    }
+  }
+}

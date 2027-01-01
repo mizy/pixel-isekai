@@ -1,0 +1,104 @@
+[
+  {
+    "factory": "actor",
+    "target": "balo",
+    "name": "D09 巴洛 · 八向清点货物与搬运",
+    "kind": "project",
+    "version": "balo-role-v1-eight",
+    "views": {
+      "down": "balo/down",
+      "se": "balo/se",
+      "right": "balo/right",
+      "ne": "balo/ne",
+      "up": "balo/up",
+      "nw": "balo/nw",
+      "left": "balo/left",
+      "sw": "balo/sw"
+    },
+    "feet": {
+      "down": [
+        192,
+        192
+      ],
+      "se": [
+        192,
+        192
+      ],
+      "right": [
+        192,
+        192
+      ],
+      "ne": [
+        192,
+        192
+      ],
+      "up": [
+        192,
+        192
+      ],
+      "nw": [
+        192,
+        192
+      ],
+      "left": [
+        192,
+        192
+      ],
+      "sw": [
+        192,
+        192
+      ]
+    }
+  },
+  {
+    "factory": "actor",
+    "target": "bain",
+    "name": "D10 贝恩 · 八向站岗与警戒",
+    "kind": "project",
+    "version": "bain-role-v1-eight",
+    "views": {
+      "down": "bain/down",
+      "se": "bain/se",
+      "right": "bain/right",
+      "ne": "bain/ne",
+      "up": "bain/up",
+      "nw": "bain/nw",
+      "left": "bain/left",
+      "sw": "bain/sw"
+    },
+    "feet": {
+      "down": [
+        48,
+        94
+      ],
+      "se": [
+        48,
+        94
+      ],
+      "right": [
+        48,
+        94
+      ],
+      "ne": [
+        48,
+        94
+      ],
+      "up": [
+        48,
+        94
+      ],
+      "nw": [
+        48,
+        94
+      ],
+      "left": [
+        48,
+        94
+      ],
+      "sw": [
+        48,
+        94
+      ]
+    }
+  }
+]

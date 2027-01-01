@@ -1,0 +1,31 @@
+{
+  "scope": "Independent first-chapter candidate identities, not registered gameplay actors",
+  "identities": [
+    {
+      "id": "farmer",
+      "name": "农夫·赫克",
+      "spawnTile": [218,151],
+      "activityTiles": [[218,148],[218,151],[211,151],[218,151],[218,154]],
+      "hoeSoilTile": [217,151],
+      "harvestTile": [210,151],
+      "schedule": "日间沿原田埂与菜畦劳作；黄昏返回北侧农舍道路，未绑定新事件",
+      "first": "从晨星镇来？走田埂，别踩金黄麦穗。我叫赫克，这地可比画布看起来结实些。",
+      "daily": "这行菜该收了。先让土透口气，新的一茬才肯冒头。",
+      "chapterChange": "不添加剧情条件、奖励或新任务。仅作职业生活表现候选。",
+      "common": ["idle","walk","talk"],
+      "profession": ["hoe_soil","harvest_crop","work_cancel"]
+    },
+    {
+      "id": "town_child",
+      "name": "镇中儿童·小洛",
+      "spawnTile": [158,160],
+      "activityTiles": [[158,160],[159,160],[159,161],[158,161],[158,160]],
+      "schedule": "白日在晨星广场北侧原铺地玩耍；不阻挡镇门或喷泉",
+      "first": "你是新来的冒险家吗？我的球弹得比星星还高！",
+      "daily": "我数着广场的石砖跑，一圈、两圈，今天又快了一点。",
+      "chapterChange": "普通镇中居民，无新任务和奖励。",
+      "common": ["idle","walk","talk"],
+      "profession": ["run_play","ball_bounce","play_cancel"]
+    }
+  ]
+}

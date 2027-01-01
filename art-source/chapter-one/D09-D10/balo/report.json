@@ -1,0 +1,355 @@
+{
+  "source": "public/assets/actors/residents/8-parts.png",
+  "base": "47da8f0c1a74f5155777cb5a20b508cdb3e2a98d",
+  "pick": 480,
+  "walkStart": 800,
+  "step2": 960,
+  "walkEnd": 1120,
+  "put": 1360,
+  "directions": {
+    "down": {
+      "sdk": {
+        "frames": 86,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "station": [
+        194,
+        183.04
+      ],
+      "delta": [
+        0,
+        8
+      ],
+      "clips": {
+        "count_goods": {
+          "frames": 28,
+          "unique": 25,
+          "contact": 4.6358247835778086e-7,
+          "foot": 0.06241884156580756,
+          "support": 0,
+          "early": 0
+        },
+        "carry_goods": {
+          "frames": 39,
+          "unique": 39,
+          "contact": 0.00280451967912129,
+          "foot": 0.19917469028924165,
+          "support": 0,
+          "early": 0
+        },
+        "carry_cancel": {
+          "frames": 19,
+          "unique": 19,
+          "contact": 0,
+          "foot": 0.06241884156580756,
+          "support": 0,
+          "early": 0
+        }
+      }
+    },
+    "se": {
+      "sdk": {
+        "frames": 86,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "station": [
+        194,
+        183.04
+      ],
+      "delta": [
+        8,
+        6
+      ],
+      "clips": {
+        "count_goods": {
+          "frames": 28,
+          "unique": 25,
+          "contact": 4.00041229792149e-7,
+          "foot": 0.03739490752760158,
+          "support": 0,
+          "early": 0
+        },
+        "carry_goods": {
+          "frames": 39,
+          "unique": 39,
+          "contact": 0.0036138037456729588,
+          "foot": 0.14907455707052114,
+          "support": 0,
+          "early": 0
+        },
+        "carry_cancel": {
+          "frames": 19,
+          "unique": 19,
+          "contact": 0,
+          "foot": 0.03739490752760158,
+          "support": 0,
+          "early": 0
+        }
+      }
+    },
+    "right": {
+      "sdk": {
+        "frames": 86,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "station": [
+        194,
+        183.04
+      ],
+      "delta": [
+        12,
+        0
+      ],
+      "clips": {
+        "count_goods": {
+          "frames": 28,
+          "unique": 25,
+          "contact": 6.504062720916296e-7,
+          "foot": 0.06241884156580756,
+          "support": 0,
+          "early": 0
+        },
+        "carry_goods": {
+          "frames": 39,
+          "unique": 39,
+          "contact": 0.004244378779945673,
+          "foot": 0.19917469028924165,
+          "support": 0,
+          "early": 0
+        },
+        "carry_cancel": {
+          "frames": 19,
+          "unique": 19,
+          "contact": 0,
+          "foot": 0.06241884156580756,
+          "support": 0,
+          "early": 0
+        }
+      }
+    },
+    "ne": {
+      "sdk": {
+        "frames": 86,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "station": [
+        194,
+        183.04
+      ],
+      "delta": [
+        8,
+        -6
+      ],
+      "clips": {
+        "count_goods": {
+          "frames": 28,
+          "unique": 25,
+          "contact": 3.6757434541410375e-7,
+          "foot": 0.03739490752760158,
+          "support": 0,
+          "early": 0
+        },
+        "carry_goods": {
+          "frames": 39,
+          "unique": 39,
+          "contact": 0.004626631169903668,
+          "foot": 0.14907455707052114,
+          "support": 0,
+          "early": 0
+        },
+        "carry_cancel": {
+          "frames": 19,
+          "unique": 19,
+          "contact": 0,
+          "foot": 0.03739490752760158,
+          "support": 0,
+          "early": 0
+        }
+      }
+    },
+    "up": {
+      "sdk": {
+        "frames": 86,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "station": [
+        194,
+        183.04
+      ],
+      "delta": [
+        0,
+        -8
+      ],
+      "clips": {
+        "count_goods": {
+          "frames": 28,
+          "unique": 25,
+          "contact": 4.5653915967762636e-7,
+          "foot": 0.06241884156580756,
+          "support": 0,
+          "early": 0
+        },
+        "carry_goods": {
+          "frames": 39,
+          "unique": 39,
+          "contact": 0.0034303038061533502,
+          "foot": 0.19917469028924165,
+          "support": 0,
+          "early": 0
+        },
+        "carry_cancel": {
+          "frames": 19,
+          "unique": 19,
+          "contact": 0,
+          "foot": 0.06241884156580756,
+          "support": 0,
+          "early": 0
+        }
+      }
+    },
+    "nw": {
+      "sdk": {
+        "frames": 86,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "station": [
+        190,
+        183.04
+      ],
+      "delta": [
+        -8,
+        -6
+      ],
+      "clips": {
+        "count_goods": {
+          "frames": 28,
+          "unique": 25,
+          "contact": 3.6757434541410375e-7,
+          "foot": 0.03739490752760158,
+          "support": 0,
+          "early": 0
+        },
+        "carry_goods": {
+          "frames": 39,
+          "unique": 39,
+          "contact": 0.00462663116990701,
+          "foot": 0.14907455707052114,
+          "support": 0,
+          "early": 0
+        },
+        "carry_cancel": {
+          "frames": 19,
+          "unique": 19,
+          "contact": 0,
+          "foot": 0.03739490752760158,
+          "support": 0,
+          "early": 0
+        }
+      }
+    },
+    "left": {
+      "sdk": {
+        "frames": 86,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "station": [
+        190,
+        183.04
+      ],
+      "delta": [
+        -12,
+        0
+      ],
+      "clips": {
+        "count_goods": {
+          "frames": 28,
+          "unique": 25,
+          "contact": 6.504062720916296e-7,
+          "foot": 0.06241884156580756,
+          "support": 0,
+          "early": 0
+        },
+        "carry_goods": {
+          "frames": 39,
+          "unique": 39,
+          "contact": 0.0042443787799736205,
+          "foot": 0.19917469028924165,
+          "support": 0,
+          "early": 0
+        },
+        "carry_cancel": {
+          "frames": 19,
+          "unique": 19,
+          "contact": 0,
+          "foot": 0.06241884156580756,
+          "support": 0,
+          "early": 0
+        }
+      }
+    },
+    "sw": {
+      "sdk": {
+        "frames": 86,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "station": [
+        190,
+        183.04
+      ],
+      "delta": [
+        -8,
+        6
+      ],
+      "clips": {
+        "count_goods": {
+          "frames": 28,
+          "unique": 25,
+          "contact": 4.00041229792149e-7,
+          "foot": 0.03739490752760158,
+          "support": 0,
+          "early": 0
+        },
+        "carry_goods": {
+          "frames": 39,
+          "unique": 39,
+          "contact": 0.0036138037456729588,
+          "foot": 0.14907455707052114,
+          "support": 0,
+          "early": 0
+        },
+        "carry_cancel": {
+          "frames": 19,
+          "unique": 19,
+          "contact": 0,
+          "foot": 0.03739490752760158,
+          "support": 0,
+          "early": 0
+        }
+      }
+    }
+  }
+}
