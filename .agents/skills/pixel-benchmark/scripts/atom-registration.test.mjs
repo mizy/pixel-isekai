@@ -31,3 +31,15 @@ test('shared UV on opposite limbs does not contaminate per-bone registration',()
  const r=registrationFacts({layers:[{...far,name:'farShoe'},{...near,name:'nearShoe'}]},{layers:[near,far]},{near:part,far:part},'shared');
  assert.equal(r.measurements.length,2);assert(r.measurements.every(m=>m.value===0));
 });
+
+test('declared helmet offset is a renderer-authored anchor; actual residual remains strict',()=>{
+ const hat={...part,hideHair:true},unit=.1,expected={...layer,name:'hat',y:26.8};
+ const result=registrationFacts({layers:[expected]},{layers:[layer]},{head:hat},'helmet',{nativeUnit:unit});
+ assert(result.measurements[0].value<1e-9);assert.equal(result.measurements[0].score,100);
+ const bad=registrationFacts({layers:[{...expected,y:30.8}]},{layers:[layer]},{head:hat},'helmet',{nativeUnit:unit});
+ assert(Math.abs(bad.measurements[0].value-4)<1e-9);assert.equal(bad.measurements[0].score,0);
+ const missing=registrationFacts({layers:[expected]},{layers:[layer]},{head:hat},'helmet');
+ assert.equal(missing.measurements.length,0);assert.equal(missing.pending.length,1);
+ const normal=registrationFacts({layers:[expected]},{layers:[layer]},{head:part},'normal',{nativeUnit:unit});
+ assert(Math.abs(normal.measurements[0].value-3.2)<1e-9);assert(normal.measurements[0].score<100);
+});

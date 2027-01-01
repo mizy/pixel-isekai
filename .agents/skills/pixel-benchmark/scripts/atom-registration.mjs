@@ -15,7 +15,14 @@ function controlAnchors(control,bone){
   const exact=control.layers.filter(l=>l.name===bone);
   return exact.length?exact:control.layers.filter(l=>norm(l.name)===norm(bone));
 }
-export function registrationFacts(rig,control,pieces,sample){
+// Native costumeLayers independently defines a helmet anchor at y - 32*unit.
+// This is a declared renderer policy, not a learned correction or relaxed threshold.
+export const nativeHelmetAnchor=(piece,layer,unit)=>{
+  if(!piece.hideHair||layer.name!=='hat')return null;
+  if(!Number.isFinite(unit)||unit<=0)return undefined;
+  return {dx:0,dy:-32*unit};
+};
+export function registrationFacts(rig,control,pieces,sample,{nativeUnit}={}){
   const measures=[],pending=[];
   for(const [bone,p] of Object.entries(pieces)){
     const targets=rig.layers.filter(l=>sourceMatch(l,p,bone));
@@ -27,8 +34,13 @@ export function registrationFacts(rig,control,pieces,sample){
     // Position of the actual transformed anchor (not a reconstructed sprite centre).
     // Source-authored shoulder shifts/hats can be intentional; uncalibrated data is diagnostic.
     for(const [i,l] of targets.entries()){
-      const shift=Math.min(...anchors.map(a=>dist(a,l)));
-      measures.push(measure('geometry.anchor',shift,sample+'/'+bone+'/'+i,{reason:'actual anchor displacement vs same-pose bare control',unit:'192-canvas px'}));
+      const expected=nativeHelmetAnchor(p,l,nativeUnit);
+      if(expected===undefined){pending.push({sample:sample+'/'+bone+'/'+i,reason:'native helmet anchor scale unavailable'});continue;}
+      const rawShift=Math.min(...anchors.map(a=>dist(a,l)));
+      const shift=expected?Math.min(...anchors.map(a=>Math.hypot(l.x-a.x-expected.dx,l.y-a.y-expected.dy))):rawShift;
+      measures.push(measure('geometry.anchor',shift,sample+'/'+bone+'/'+i,{reason:expected?
+        'same-pose raw anchor '+rawShift.toFixed(6)+' px; subtract existing renderer hideHair helmet expected delta (0,'+expected.dy.toFixed(6)+') px, same zero-residual threshold':
+        'actual anchor displacement vs same-pose bare control',unit:'192-canvas px'}));
     }
   }
   return {measurements:measures,pending};

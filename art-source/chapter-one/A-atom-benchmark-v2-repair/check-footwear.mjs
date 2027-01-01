@@ -15,8 +15,14 @@ const skins=bindResidentLibrary(skin);skins[0]=skin;
 const sheets={hero,skill:hero,production:await image('actors/production.webp'),assembly:lib,skins};
 const dirs=['down','se','right','ne','up','nw','left','sw'],actual=['down','right','right','right','up','left','left','left'];
 const raster=rasterizer(drawSkin),c=createCanvas(192,192),ctx=c.getContext('2d');
-const board=createCanvas(260+4*170,6*180),g=board.getContext('2d');g.fillStyle='#20304a';g.fillRect(0,0,board.width,board.height);g.fillStyle='white';g.font='13px sans-serif';
-const cases=[
+const board=createCanvas(260+4*170,(process.argv.includes('--full-catalogue')?4:6)*180),g=board.getContext('2d');g.fillStyle='#20304a';g.fillRect(0,0,board.width,board.height);g.fillStyle='white';g.font='13px sans-serif';
+const fullCatalogue=process.argv.includes('--full-catalogue');
+const cases=fullCatalogue?[
+ {body:'male',direction:'se',socks:'navy',shoes:'dot-pip-shoes'},
+ {body:'male',direction:'se',socks:'zip-forest-scout-socks',shoes:'dot-pip-shoes'},
+ {body:'female',direction:'ne',socks:'navy',shoes:'dot-pip-shoes'},
+ {body:'sturdy',direction:'se',socks:'zip-forest-scout-socks',shoes:'dot-pip-shoes'}
+]:[
  {body:'male',direction:'down',socks:'dawn',shoes:'dot-farmer-shoes'},
  {body:'male',direction:'down',socks:'dawn',shoes:'dot-balo-shoes'},
  {body:'male',direction:'se',socks:'dawn',shoes:'dawn'},
@@ -25,7 +31,7 @@ const cases=[
  {body:'female',direction:'se',socks:'dawn',shoes:'dot-balo-shoes'}
 ];
 const out='art-source/chapter-one/A-atom-benchmark-v2-repair/preview/';mkdirSync(out,{recursive:true});
-const suffix=process.argv.includes('--after')?'-after':'';
+const suffix=(fullCatalogue?'-full-catalogue':'')+(process.argv.includes('--after')?'-after':'');
 function sample(body,slots,i){const cell=+Object.keys(lib.cells).find(k=>+k>1&&lib.cells[k].body===body);
 return sampleActorRig({...sheets,assembly:withRecipe(lib,cell,{...lib.cells[cell],slots})},cell,{dir:actual[i],aimAngle:(2-i)*Math.PI/4,moving:true,sprint:true,phase:0,stride:.25,time:0},{x:96,y:164},3).live;}
 function render(rig){ctx.clearRect(0,0,192,192);drawSkin(ctx,rig);return silhouette(ctx.getImageData(0,0,192,192).data,192);}

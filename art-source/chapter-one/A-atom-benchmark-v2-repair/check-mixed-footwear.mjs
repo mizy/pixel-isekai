@@ -17,7 +17,7 @@ const skin=bindHero(hero);if(prev===undefined)delete globalThis.document;else gl
 const skins=bindResidentLibrary(skin);skins[0]=skin;
 const sheets={hero,skill:hero,production:await img('actors/production.webp'),assembly:lib,skins};
 const dirs=['down','se','right','ne','up','nw','left','sw'],native=['down','se','right','ne','up','ne','right','se'],actual=['down','right','right','right','up','left','left','left'];
-const c=createCanvas(192,192),ctx=c.getContext('2d'),board=createCanvas(150+8*128,8*2*160),g=board.getContext('2d');
+const c=createCanvas(192,192),ctx=c.getContext('2d'),board=createCanvas(150+8*128,10*2*160),g=board.getContext('2d');
 g.fillStyle='#20304a';g.fillRect(0,0,board.width,board.height);g.fillStyle='white';g.font='13px sans-serif';
 const sha=d=>createHash('sha256').update(d).digest('hex');
 const raster=rasterizer(drawSkin);
@@ -36,7 +36,7 @@ function seam(rig){
 }
 const out='art-source/chapter-one/A-atom-benchmark-v2-repair/preview/';mkdirSync(out,{recursive:true});
 const heroCell=+Object.keys(lib.cells).find(k=>lib.cells[k].id==='hero-four'),generic=+Object.keys(lib.cells).find(k=>+k>1&&lib.cells[k].body==='male');
-const roland=+Object.keys(lib.cells).find(k=>lib.cells[k].id==='roland'),bain=+Object.keys(lib.cells).find(k=>lib.cells[k].id==='bain');
+const roland=+Object.keys(lib.cells).find(k=>lib.cells[k].id==='roland'),bain=+Object.keys(lib.cells).find(k=>lib.cells[k].id==='bain'),female=+Object.keys(lib.cells).find(k=>+k>1&&lib.cells[k].body==='female'),sturdy=+Object.keys(lib.cells).find(k=>+k>1&&lib.cells[k].body==='sturdy');
 const cases=[{label:'native protagonist matched',cell:heroCell,slots:lib.cells[heroCell].slots,protect:true},
  {label:'Dawn + ranger shoes',cell:generic,slots:{socks:'dawn',shoes:'dot-ranger-shoes'}},
  {label:'Dawn + farmer shoes',cell:generic,slots:{socks:'dawn',shoes:'dot-farmer-shoes'}},
@@ -44,10 +44,12 @@ const cases=[{label:'native protagonist matched',cell:heroCell,slots:lib.cells[h
  {label:'original Roland outfit',cell:roland,slots:lib.cells[roland].slots},
  {label:'original Bain outfit',cell:bain,slots:lib.cells[bain].slots},
  {label:'Ranger socks + Dawn shoes',cell:generic,slots:{socks:'dot-ranger-socks',shoes:'dawn'}},
- {label:'Generic Dawn complete pair',cell:generic,slots:{socks:'dawn',shoes:'dawn'}}];
+ {label:'Generic Dawn complete pair',cell:generic,slots:{socks:'dawn',shoes:'dawn'}},
+ {label:'Female + Dawn shoes',cell:female,slots:{socks:'navy',shoes:'dawn'}},
+ {label:'Sturdy + Dawn shoes',cell:sturdy,slots:{socks:'dot-ranger-socks',shoes:'dawn'}}];
 await lib.prepare({socks:'dawn'});await lib.prepare({socks:'dot-ranger-socks'});
 const fits=JSON.parse(readFileSync('art-source/chapter-one/A-atom-benchmark-v2-repair/mixed-footwear-fit.json')).targets;
-for(const [key,views] of Object.entries(fits)){const [slot,id]=key.split('/');await lib.prepare({[slot]:id});for(const [d,bones] of Object.entries(views))for(const [bone,v] of Object.entries(bones))assert.deepEqual(lib.items[d][slot][id][bone].box,v.after);}
+for(const [key,views] of Object.entries(fits)){const [slot,id]=key.split('/');await lib.prepare({[slot]:id});for(const [d,bones] of Object.entries(views))for(const [bone,v] of Object.entries(bones))if(!process.argv.includes('--trial'))assert.deepEqual(lib.items[d][slot][id][bone].box,v.after);}
 function apply(variant){
  for(const [key,views] of Object.entries(fits)){const [slot,id]=key.split('/');for(const [d,bones] of Object.entries(views))for(const [bone,v] of Object.entries(bones))lib.items[d][slot][id][bone].box=v[variant];}
 }
@@ -59,7 +61,7 @@ for(const [r,v] of cases.entries()){
   apply(label);
   const results={};
   for(let i=0;i<8;i++)for(const action of Object.keys(motionProfiles.full)){
-   const count=lib.bases.male.views[native[i]].frames[action]?.length;if(!count)continue;
+   const count=lib.bases[recipe.body==='female'?'female':'male'].views[native[i]].frames[action]?.length;if(!count)continue;
    const phases=v.protect?phaseList(action,'full',count):phaseList(action,'batch',count);
    for(const [f,phase] of phases.entries()){
     const rig=sampleActorRig({...sheets,assembly:withRecipe(lib,v.cell,recipe)},v.cell,{dir:actual[i],aimAngle:(2-i)*Math.PI/4,phase:0,...actionPose(action,phase,count)},{x:96,y:164},3).live;
@@ -80,6 +82,6 @@ for(const [r,v] of cases.entries()){
 apply('after');
 assert.equal(snapshots[0].different,0,'matched hero must be unchanged');
 for(const r of snapshots.slice(1))assert.equal(r.nonLegChanges,0);
-for(const r of snapshots.slice(1)){assert.equal(r.seam.afterWorst,0);assert.equal(r.seam.worse.length,0);}
-assert.deepEqual(lib.missing,[]);writeFileSync(out+'mixed-footwear-native-control.png',board.toBuffer('image/png'));
-writeFileSync(out+'mixed-footwear-native-control.json',JSON.stringify({fits,snapshots},null,2)+'\n');console.log(snapshots);
+for(const r of snapshots.slice(1)){if(!process.argv.includes('--trial')){assert.equal(r.seam.afterWorst,0);assert.equal(r.seam.worse.length,0);}}
+assert.deepEqual(lib.missing,[]);writeFileSync(out+'dawn-sole-native-control.png',board.toBuffer('image/png'));
+writeFileSync(out+'dawn-sole-native-control.json',JSON.stringify({fits,snapshots},null,2)+'\n');console.log(snapshots);

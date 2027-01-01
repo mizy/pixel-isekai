@@ -154,6 +154,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
   const directions = ['down', 'right', 'right', 'right', 'up', 'left', 'left', 'left'];
   const sprite = createCanvas(192, 192),
     s = sprite.getContext('2d');
+  const nativeUnits=new WeakMap();
   function sample(cell, slots, i, stride, frame = {x: 96, y: 164, scale: 3, time: 0}) {
     const assembly = withRecipe(lib, cell, { ...lib.cells[cell], slots });
     const pose = {
@@ -166,7 +167,10 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
       time: frame.time ?? idle.time,
       ...frame.pose,
     };
-    return sampleActorRig({ ...sheets, assembly }, cell, pose, { x: frame.x, y: frame.y }, frame.scale).live;
+    const result=sampleActorRig({ ...sheets, assembly }, cell, pose, { x: frame.x, y: frame.y }, frame.scale);
+    const rig=result.live;
+    nativeUnits.set(rig,result.frame.w*frame.scale/1130);
+    return rig;
   }
   const anatomy = bodyBench({ drawSkin, check, out, directions: report.directions, sample });
   function render(cell, slots, i, parts, stride = 0.25, audit) {
@@ -299,7 +303,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
           const rig=sample(cell,slots,i,.25), frame=raster(rig),control=controlFrames[k][i];
           const tag=bodyScope[k]+'/'+report.directions[i]+'/run:.25';
           if(k>=2)for(const metric of ['assembly.contribution','direction.native'])structuralMeasures.push(qualityMeasure(metric,contribution,bodyScope[k]+'/'+report.directions[i],{score:contribution>=12?100:0,hard:contribution<12,unit:'changed pixels'}));
-          const reg=registrationFacts(rig,control.rig,authored,tag);
+          const reg=registrationFacts(rig,control.rig,authored,tag,{nativeUnit:nativeUnits.get(rig)});
           const mat=materialFacts(slot,frame,control,authored,tag,{highResolution:f=>{const opt={x:96*f,y:164*f,scale:3*f},r=f===2?rasterHigh:rasterQuad;const key=cell+'/'+i+'/'+f;if(!highControls.has(key))highControls.set(key,r(sample(cell,{},i,.25,opt)));return {frame:r(sample(cell,slots,i,.25,opt)),control:highControls.get(key)};}});
           materialMeasures.push(...mat.measurements);materialPending.push(...mat.pending);
           if(profile!=='quick'||[0,1,4].includes(i)){
