@@ -20,3 +20,10 @@ writeFileSync(b,JSON.stringify({schema:'vfx-context-candidate-review-v1',contrac
 const serve=diagnosticFiles(r),res={writeHead:s=>res.s=s,end:b=>res.b=b};assert.equal(serve('/quality-diagnostics/vfx/context-report',res),true);assert.equal(res.s,200);assert.equal(serve('/quality-diagnostics/props/context-report',res),false);
 writeFileSync(b,JSON.stringify({schema:'vfx-context-candidate-review-v1',contract:{candidateOnly:false},count:3,groups,allOutsideUnchanged:true}));assert.equal(r.detail('vfx').contextUrl,null);assert.equal(r.contextReport(),null);
 }finally{f.clean()}});
+
+test('default bow supplemental control must not inflate candidate coverage',()=>{const f=fixture();try{
+const path=join(f.root,'chapter-one/A-equipment-benchmark-v2/preview/bow-default-visual-control.json');mkdirSync(dirname(path),{recursive:true});const data={schema:'bow-default-visual-control-v1',defaultControl:'OBSERVED',candidate:{status:'NOT_COVERED',sourceGuardObserved:true},count:144,rows:Array.from({length:144},()=>({})),observedOverlayContributions:144};writeFileSync(path,JSON.stringify(data));
+const r=diagnosticRepository(f.root),a=r.detail('equipment');assert.equal(a.total,1);assert.equal(a.bowCandidateStatus,'NOT_COVERED');assert.equal(a.bowControlUrl,'/quality-diagnostics/equipment/bow-control-report');
+const serve=diagnosticFiles(r),res={writeHead:s=>res.s=s,end:b=>res.b=b};assert.equal(serve('/quality-diagnostics/equipment/bow-control-report',res),true);assert.equal(res.s,200);assert.equal(serve('/quality-diagnostics/vfx/bow-control-report',res),false);
+writeFileSync(path,JSON.stringify({...data,candidate:{status:'OBSERVED',sourceGuardObserved:true}}));assert.equal(r.defaultBowReport(),null);
+}finally{f.clean()}});

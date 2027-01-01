@@ -126,7 +126,7 @@ function renderSpecialCards(){
 }
 function showSpecial(){
  const c=specialData;if(!c)return;const d=$('diagnostic-detail');d.replaceChildren(el('h3',c.name+' · '+c.scoreName),el('p',c.scope,'small'));
- const links=el('div',undefined,'diagnostic-links');for(const [title,url] of [['实际机器回执',c.rawUrl],['实际验证画面',c.previewUrl],['场景可读性审阅（不计分）',c.contextUrl],['双场景开关对比',c.contextPreviewUrl]])if(url){const a=el('a',title);a.href=url;a.target='_blank';a.rel='noopener';links.append(a);}d.append(links);
+ const links=el('div',undefined,'diagnostic-links');for(const [title,url] of [['实际机器回执',c.rawUrl],['实际验证画面',c.previewUrl],['场景可读性审阅（不计分）',c.contextUrl],['双场景开关对比',c.contextPreviewUrl],['默认弓视觉对照（不计分）',c.bowControlUrl],['默认弓八向画面',c.bowControlPreviewUrl]])if(url){const a=el('a',title);a.href=url;a.target='_blank';a.rel='noopener';links.append(a);}d.append(links);if(c.bowCandidateStatus==='NOT_COVERED')d.append(el('p','默认弓视觉对照已测，替换弓候选未覆盖；不计入装备原子统计或正式验收。','small'));
  const list=el('div',undefined,'diagnostic-list'),term=$('diagnostic-search').value.toLowerCase().trim(),items=c.rows.filter(r=>r.id.toLowerCase().includes(term)).sort((a,b)=>a.score-b.score||a.id.localeCompare(b.id));
  d.append(el('p',items.length+' / '+c.total+' 项 · 仅结构测量，正式审批未声明','small'));
  for(const r of items){const row=el('div',undefined,'diagnostic-row'),name=el('div');name.append(el('strong',r.id),el('small',r.summary));row.append(name,el('span',diagnosticLabels[r.status]??r.status,'tag '+(r.status==='OBSERVED'?'PASS':r.status==='NOT_COVERED'?'PENDING':r.status)),el('strong',num(r.score)));list.append(row);}if(!items.length)list.append(el('p','没有匹配项','empty'));d.append(list);

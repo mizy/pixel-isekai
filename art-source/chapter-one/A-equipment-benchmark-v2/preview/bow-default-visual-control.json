@@ -1,0 +1,2467 @@
+{
+  "schema": "bow-default-visual-control-v1",
+  "scope": "Two actual existing default game sprite sets, fixed 3 representative presentation phases, 3 existing clips and eight directions. Visual native raster only; no game physics or real-world weapon instructions.",
+  "count": 144,
+  "defaultControl": "OBSERVED",
+  "observedOverlayContributions": 144,
+  "zeroOverlayReview": 0,
+  "defaultArrowsObserved": 96,
+  "afterWithoutArrow": 48,
+  "existingTest": "tests/integration/weapon-studio.test.mjs: 两把弓八向三段",
+  "candidate": {
+    "status": "NOT_COVERED",
+    "reason": "Current built-in artwork overlay conditions suppress default visual string/arrow layers when heldArt replacement is present. No declared independent candidate overlay contract or approved new bow artwork; default observations do not certify that replacement path.",
+    "sourceSha256": "59483243b554067c5475ce242ff355215bffca8b0e748c0485f2e0a107d9fa22",
+    "sourceGuardObserved": true
+  },
+  "rows": [
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "right",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2032,
+      "overlayPixelContribution": 126,
+      "reviewOnly": false,
+      "hash": "27ea606839c6de4d132f1be390ffbdc2bf60932871a925756ca7f9d5cdbf4779"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "right",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2018,
+      "overlayPixelContribution": 138,
+      "reviewOnly": false,
+      "hash": "bb93bb3dbb4537033f13fd103c57c9bf9caf13fb4b60c5ee48bb62fe5dc3bcae"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "right",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2023,
+      "overlayPixelContribution": 75,
+      "reviewOnly": false,
+      "hash": "260477eea7feb8843cd3e27f94a1dec9e840bff62f1a0cea3820dc73af5c1014"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "se",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2094,
+      "overlayPixelContribution": 162,
+      "reviewOnly": false,
+      "hash": "41c49723ed4edfac87f104a95adac15deffbd6842b5bab9e056a5fac0cfcf81c"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "se",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2018,
+      "overlayPixelContribution": 162,
+      "reviewOnly": false,
+      "hash": "5b16479df560c2b330b414615db9533d2962695401accbd03272058578e76734"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "se",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1928,
+      "overlayPixelContribution": 73,
+      "reviewOnly": false,
+      "hash": "a9e264f924d182e6563349e5ebc4fe672b2fb30d467dbc560d46c4468eec9908"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "down",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2063,
+      "overlayPixelContribution": 116,
+      "reviewOnly": false,
+      "hash": "2a9d9a2e862754005e2c2d1e90dfdfd076da8a08fd309c80dd6ef548e5e1e29f"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "down",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2194,
+      "overlayPixelContribution": 141,
+      "reviewOnly": false,
+      "hash": "0934730fe184733058cb81ef51b10cc91b41fd40edc9886235dcf4fbe6da52c0"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "down",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2178,
+      "overlayPixelContribution": 36,
+      "reviewOnly": false,
+      "hash": "ee5a20dfd2a0713fbbf043ce5a55d8ed1663d523a66c64a8741637368f42cfb7"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "sw",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2094,
+      "overlayPixelContribution": 162,
+      "reviewOnly": false,
+      "hash": "9fa79446fa02debc173986ab0bb2275f207be2ff9aa2ad5f915c4cc3c1a4d8a5"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "sw",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2018,
+      "overlayPixelContribution": 163,
+      "reviewOnly": false,
+      "hash": "08c5fc194b9621ea83dae2f65ae426536a1d2bc2f638375c0204d057cab5f2cc"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "sw",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1927,
+      "overlayPixelContribution": 72,
+      "reviewOnly": false,
+      "hash": "9c360e37a0f94c291458a7234c286ccd60f09f880b62badafab324260cd59094"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "left",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2032,
+      "overlayPixelContribution": 126,
+      "reviewOnly": false,
+      "hash": "ffd0e68debcbc9505237f79276fdb67b661240a72ec65949d5f0418a641e7ac6"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "left",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2018,
+      "overlayPixelContribution": 138,
+      "reviewOnly": false,
+      "hash": "6a7b2c2dfb9bea26bd7a75406f238dbe751f99f08fd3aeaa491220a4479cfb00"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "left",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2023,
+      "overlayPixelContribution": 75,
+      "reviewOnly": false,
+      "hash": "244730bea8b3d4ffb2db407432c7d6d207920751227415956708e53cec3a4bf1"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "nw",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2185,
+      "overlayPixelContribution": 153,
+      "reviewOnly": false,
+      "hash": "4548cdcdc5b338a1a320b18d080891a1af3428654a09643db8900d8e67d5516b"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "nw",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2086,
+      "overlayPixelContribution": 152,
+      "reviewOnly": false,
+      "hash": "6554edd79e90e2ffc3c2d70ccf94fedd2722625509b7ba0fe8b31f482e974361"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "nw",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2020,
+      "overlayPixelContribution": 59,
+      "reviewOnly": false,
+      "hash": "96e4be72f8031dc4ae186140e0fcbe9ef93ac71f43a06c38e24bd65b4451863b"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "up",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1966,
+      "overlayPixelContribution": 101,
+      "reviewOnly": false,
+      "hash": "60a70ba82dee056bdb008aea13a6545f5bdc1ac593565ff7c838f2e7d60aa0e9"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "up",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1912,
+      "overlayPixelContribution": 97,
+      "reviewOnly": false,
+      "hash": "858678ed1cee419b46203c39f64d0991f4204e2d76be03c7dfbe5a53ebc8ca0b"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "up",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1909,
+      "overlayPixelContribution": 46,
+      "reviewOnly": false,
+      "hash": "889d593d1e9a6d4e58832922b35b503cb4d6d27bf92a5ccc182cd56d17cb81df"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "ne",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2185,
+      "overlayPixelContribution": 153,
+      "reviewOnly": false,
+      "hash": "82ac7fe61bcac6bbadeb9ff504b420391da3b434c9282022aaef1b02852b4931"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "ne",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2086,
+      "overlayPixelContribution": 152,
+      "reviewOnly": false,
+      "hash": "027257541be9812bd31a1f9afe9591c26d5efc434fa34b6b33e1ba8a14bf4e21"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 0,
+      "direction": "ne",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2020,
+      "overlayPixelContribution": 59,
+      "reviewOnly": false,
+      "hash": "5950d808c4715f576cda558cf7e451407cc6aa59d3d808c5f268f660fd4383da"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "right",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2029,
+      "overlayPixelContribution": 149,
+      "reviewOnly": false,
+      "hash": "f7272ff2cc76bf5fcd883f6151c13223b877b9dfb6f5134122947196c165b80c"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "right",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1989,
+      "overlayPixelContribution": 160,
+      "reviewOnly": false,
+      "hash": "a2976ae0945d1ee93f26710cf4b9cde03517fccf1f25fe665a949c715b73909b"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "right",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2009,
+      "overlayPixelContribution": 76,
+      "reviewOnly": false,
+      "hash": "e4287177f2a131b67683d30df88017133dba8ade66985ca691130b3bbbe34cd9"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "se",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2083,
+      "overlayPixelContribution": 151,
+      "reviewOnly": false,
+      "hash": "5db6483e4c29319d28585a4427b8bde2c018c0a1fd9b183aad6e3b7791e67b39"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "se",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1989,
+      "overlayPixelContribution": 148,
+      "reviewOnly": false,
+      "hash": "7b3ba122013da01a876645aa6f9db69da2cd1ade5bcd63847d14b87eff41b008"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "se",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1923,
+      "overlayPixelContribution": 68,
+      "reviewOnly": false,
+      "hash": "000581214d14cfc172a84cfdd3c847cff41cafc164a6d5b96feb26498a3acda7"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "down",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2031,
+      "overlayPixelContribution": 116,
+      "reviewOnly": false,
+      "hash": "1449b372a1ad9831b6685b8482376c508d70e9edacef76396b0326ce6e540b07"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "down",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2168,
+      "overlayPixelContribution": 166,
+      "reviewOnly": false,
+      "hash": "36ddc9378404f621c09a4b26000cc8956e03dddbab4b7916cf55b38247cfbcce"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "down",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2165,
+      "overlayPixelContribution": 67,
+      "reviewOnly": false,
+      "hash": "ecd0b54d011f9204cfd3bf83bd1fde8acd8898ae60aea059681e1cfac5fbaed3"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "sw",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2083,
+      "overlayPixelContribution": 151,
+      "reviewOnly": false,
+      "hash": "237309cd305cdca463d719bd28fe7fe188e6b04d8beee9744a7cc920868f9564"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "sw",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1989,
+      "overlayPixelContribution": 149,
+      "reviewOnly": false,
+      "hash": "095c172894c1f5f4393b70f5c40d3c4eeaddd0cb45762a05bb609ab69bab1871"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "sw",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1923,
+      "overlayPixelContribution": 68,
+      "reviewOnly": false,
+      "hash": "8f7ab77cc78ad287fc63e274f03c53bb2d48706d595151bbd2796991ad591ec4"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "left",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2030,
+      "overlayPixelContribution": 149,
+      "reviewOnly": false,
+      "hash": "636d331996fd6fa9b1da95ea18b165dece104c65fa89a78443ef2433c7f88ae4"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "left",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1989,
+      "overlayPixelContribution": 160,
+      "reviewOnly": false,
+      "hash": "c8fdcd5f90105a47cdf4ee11e384d3499e7ae3c78669dbc96f04af692af1dc48"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "left",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2009,
+      "overlayPixelContribution": 76,
+      "reviewOnly": false,
+      "hash": "b94599fcbd280b365400eaefd35b814fbb2f07e9ae1d895885d646ef110730d0"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "nw",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2178,
+      "overlayPixelContribution": 159,
+      "reviewOnly": false,
+      "hash": "fd461cb496a397617091f776c5d749a23df12992355ce9f3b6d4c02eecc9e5e6"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "nw",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2106,
+      "overlayPixelContribution": 151,
+      "reviewOnly": false,
+      "hash": "ba391947f309e8790d15f5489b19ea26e51b9827372d6c6aa9b688cb16e06bf1"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "nw",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2030,
+      "overlayPixelContribution": 66,
+      "reviewOnly": false,
+      "hash": "e7c36fd8a1265fbf4bbb7945b6db5015cf697026d30692fb361ba67e24ce0fb3"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "up",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1949,
+      "overlayPixelContribution": 81,
+      "reviewOnly": false,
+      "hash": "3bca276b3cbc52cbec9cdf5b9d57ba6f9c53d03a3dda5b98264195cd93575328"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "up",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1899,
+      "overlayPixelContribution": 94,
+      "reviewOnly": false,
+      "hash": "d70d86613fdee19fc0fd287886819f1bfa9c520fb3ac121a0386cbfc8163db3b"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "up",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1886,
+      "overlayPixelContribution": 46,
+      "reviewOnly": false,
+      "hash": "1705754c1c87e468382e4d4f0ba1321a15f63cddd02cbbdd35a337fcb9f34274"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "ne",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2178,
+      "overlayPixelContribution": 159,
+      "reviewOnly": false,
+      "hash": "86e017d2e889dc8f56af526624151c170d1af84353553c88f2022dcd71ea6e1e"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "ne",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2106,
+      "overlayPixelContribution": 149,
+      "reviewOnly": false,
+      "hash": "72d629fdb685baa7b2c01857815c8a65a0e410d5be42381e5bac71efad518609"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 1,
+      "direction": "ne",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2030,
+      "overlayPixelContribution": 66,
+      "reviewOnly": false,
+      "hash": "20f2ccc43b69c48ca5c6dae5faae13c70e166d79f3d927f97f2a5a8cf9fd9abb"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "right",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2008,
+      "overlayPixelContribution": 126,
+      "reviewOnly": false,
+      "hash": "f15e2c0de0d075bc5ac8f5754c0f38a5613322691520ca478055fa64a7ed104e"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "right",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1992,
+      "overlayPixelContribution": 143,
+      "reviewOnly": false,
+      "hash": "7d8fc80409731ab9d7d5bdedec4dfc5e546b9502f66568b3aaebe69c24eb7c71"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "right",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2016,
+      "overlayPixelContribution": 75,
+      "reviewOnly": false,
+      "hash": "daaa37145db50a785d6ab44cc50487e0ee2cfb5014319389282739eb153a696e"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "se",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2083,
+      "overlayPixelContribution": 160,
+      "reviewOnly": false,
+      "hash": "e2d3db1d96d75e467d544decb3e68993d4bd4f898237f2d8cf5fd5c9c001cf60"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "se",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1987,
+      "overlayPixelContribution": 159,
+      "reviewOnly": false,
+      "hash": "7e12593c6df4f9302b035fdcf1ac12cc58748f6ce803bffb0278d46f1160c223"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "se",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1874,
+      "overlayPixelContribution": 69,
+      "reviewOnly": false,
+      "hash": "d99e561d1840e2ec0f80169b02f4407651c0114f3e8908bb2989dc609517402a"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "down",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2056,
+      "overlayPixelContribution": 113,
+      "reviewOnly": false,
+      "hash": "484178ac07c87a5b66ecd05a21ad635beb928a2dc4460c0a865b878f0fe3af0a"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "down",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2178,
+      "overlayPixelContribution": 154,
+      "reviewOnly": false,
+      "hash": "723826fcd71da39e94f8e5e882485bfa12421a687948043ef9a3b8622e124818"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "down",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2195,
+      "overlayPixelContribution": 69,
+      "reviewOnly": false,
+      "hash": "d1524ed9a4fc6bbd1db5615671e5b6f40507984da2fe0b003ae1894f6b8151c9"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "sw",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2086,
+      "overlayPixelContribution": 163,
+      "reviewOnly": false,
+      "hash": "1f09d33cd150b067093b13c812ab2a424d8a44111863fbc5432e3c4ec5427e0a"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "sw",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1987,
+      "overlayPixelContribution": 159,
+      "reviewOnly": false,
+      "hash": "e6a04fb300a5af9e4dc3d2f90c2a6373b186afbd400f320a0688fb671c37c8b0"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "sw",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1874,
+      "overlayPixelContribution": 68,
+      "reviewOnly": false,
+      "hash": "1eca60a42367928eb6936601b9d7f5e275d7a54154232e986ecf8f72b6a2597b"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "left",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2008,
+      "overlayPixelContribution": 126,
+      "reviewOnly": false,
+      "hash": "15ce24fe04a6a18e6a86b86caa702a9aa6cd8205c525f2ff9f759ee53f573cb9"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "left",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1992,
+      "overlayPixelContribution": 143,
+      "reviewOnly": false,
+      "hash": "f49408fde9141447316f4b24c729fc30bac258a7b634c2424fa55317ef7dd040"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "left",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2017,
+      "overlayPixelContribution": 75,
+      "reviewOnly": false,
+      "hash": "1530b2dad5cdd17ecff1bb4c5ce0f754e781814d9a09a7246e8888d08d3cf990"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "nw",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2180,
+      "overlayPixelContribution": 156,
+      "reviewOnly": false,
+      "hash": "179d8e68e00ef009e6f9ad024a86b8039fca4a7c5be253cf44778200b9d8fcb0"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "nw",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2039,
+      "overlayPixelContribution": 150,
+      "reviewOnly": false,
+      "hash": "b91bcacb52c7357bbc150d470e85d942e126a1ff1844380aa6fe589d3d99380b"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "nw",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2002,
+      "overlayPixelContribution": 66,
+      "reviewOnly": false,
+      "hash": "21296cedef1e27a89744b77951f2f9c9c82ffbc4c1971597a90e75900393b0b4"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "up",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1959,
+      "overlayPixelContribution": 78,
+      "reviewOnly": false,
+      "hash": "7047872e959e1126822e379e0022fbc2cc086fcf6f7fa67c9a53f6afa9b5373b"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "up",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1922,
+      "overlayPixelContribution": 81,
+      "reviewOnly": false,
+      "hash": "8b79173d4a589593bbcb10296e2bd7575cd5ddbd93e4e1e97ca6d61b30d865c8"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "up",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1914,
+      "overlayPixelContribution": 54,
+      "reviewOnly": false,
+      "hash": "c7acb3ed7c94a4b0ee0e3476c6d3a0fa679dafea3957fb0755d70fb531190a0f"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "ne",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2180,
+      "overlayPixelContribution": 157,
+      "reviewOnly": false,
+      "hash": "76ae81753d6066c1c158cfe39b3d73b6f39c331f2f20998ee1281bdfca1acdd8"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "ne",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2039,
+      "overlayPixelContribution": 149,
+      "reviewOnly": false,
+      "hash": "8a2a8a96d26a60b6d488876d8550ff211a42ad4ede47fc509ed2dbf4ae4a14d6"
+    },
+    {
+      "asset": "hunting_bow",
+      "stage": 2,
+      "direction": "ne",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2003,
+      "overlayPixelContribution": 67,
+      "reviewOnly": false,
+      "hash": "c0949609eb0aa31ca29d9532dbd554e114801e99b4ab87522779ccb6bbdb0cd8"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "right",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2053,
+      "overlayPixelContribution": 116,
+      "reviewOnly": false,
+      "hash": "4a2ecffce464be8de2047792168edddace34de99ebe8a0c5a679b58544f4f37d"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "right",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2036,
+      "overlayPixelContribution": 136,
+      "reviewOnly": false,
+      "hash": "ec4bb3afca04e6c8709928d6f77b35b274240048d18a13387485a2b9a94b43ec"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "right",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2002,
+      "overlayPixelContribution": 53,
+      "reviewOnly": false,
+      "hash": "d91b759ddbb8de32227a8dc282dedd1344e12832f84c37aeda59ead56438493d"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "se",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2115,
+      "overlayPixelContribution": 136,
+      "reviewOnly": false,
+      "hash": "c3772fcf08099b56cd628906598e27d231315d7d0e71e3daef82915b12cc25dc"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "se",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2063,
+      "overlayPixelContribution": 153,
+      "reviewOnly": false,
+      "hash": "6f2b3ee4f17cae41b889f08656182501cda9557dee808d7fda8cda942fc66094"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "se",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1944,
+      "overlayPixelContribution": 60,
+      "reviewOnly": false,
+      "hash": "5aea089d591d0fe787a8f6d4451e6cb67e9b76139f528cee23c2f33db39535cb"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "down",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2051,
+      "overlayPixelContribution": 93,
+      "reviewOnly": false,
+      "hash": "a92b3e43f779457e097c41856888a085829a619aeb489d80a873cca082607d38"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "down",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2175,
+      "overlayPixelContribution": 134,
+      "reviewOnly": false,
+      "hash": "84715c6f08d30f61dd353d59f6896a1627069120b75fb5118b7cab31df83a3fa"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "down",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2166,
+      "overlayPixelContribution": 51,
+      "reviewOnly": false,
+      "hash": "c390d9aca0464dc537d13daa9124b9e6de4e5c3334eef5a2df05d60ec1f34459"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "sw",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2116,
+      "overlayPixelContribution": 137,
+      "reviewOnly": false,
+      "hash": "6bbd965b3ca0888da87d5c436f7db12cf8ece55f6fd4f303386a4a453006435f"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "sw",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2064,
+      "overlayPixelContribution": 154,
+      "reviewOnly": false,
+      "hash": "7589fc3c0a2e1b4ef45119a57cf39ea865fd4893de62db11deeba3774ab1d351"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "sw",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1944,
+      "overlayPixelContribution": 60,
+      "reviewOnly": false,
+      "hash": "6c4c1ba3d73c54211d91695fcd7408854f0ab3b91b02784803a9554c4ee9e951"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "left",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2053,
+      "overlayPixelContribution": 116,
+      "reviewOnly": false,
+      "hash": "2c9450e4679c9fa05027ed9f757f135619416f63e3d1c0d0c808ebe38326202f"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "left",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2036,
+      "overlayPixelContribution": 137,
+      "reviewOnly": false,
+      "hash": "96e388b88290f49fd390ac61cbb5c3f33bcf59aeb89aecd0304d92268a78a86d"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "left",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2002,
+      "overlayPixelContribution": 53,
+      "reviewOnly": false,
+      "hash": "6f1ab414bcb719cbaf9e92313856131bb1e1a0e9728c30440e6a5845168bfc37"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "nw",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2204,
+      "overlayPixelContribution": 139,
+      "reviewOnly": false,
+      "hash": "524bd1150651026bb35ee68f3cc4fed0bbb1fb8d5aea4d9490d740db6119b5ff"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "nw",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2125,
+      "overlayPixelContribution": 144,
+      "reviewOnly": false,
+      "hash": "521545308e8d2ef075805508bcb917f49d5f1db17229cbab87282b2ca962690e"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "nw",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2048,
+      "overlayPixelContribution": 52,
+      "reviewOnly": false,
+      "hash": "b1ebaad8fd63d4329f133bb603c57408c2a1b4912040ba692ae17623a810e809"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "up",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1952,
+      "overlayPixelContribution": 93,
+      "reviewOnly": false,
+      "hash": "e536003d7401d76763ce663b541f860eab143ca76bd120c1f0317f45c4aee576"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "up",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1876,
+      "overlayPixelContribution": 82,
+      "reviewOnly": false,
+      "hash": "f88e52d8cb7a5e113b4aca045eb3bc63247b58f1cfde0e41eafeef46351484c2"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "up",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1886,
+      "overlayPixelContribution": 40,
+      "reviewOnly": false,
+      "hash": "4959511d9201fec0be91e962aeba6219348f586c6279a879ef2b49afc15bad71"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "ne",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2204,
+      "overlayPixelContribution": 138,
+      "reviewOnly": false,
+      "hash": "2fd2add303b2d837ae1fb801e14b32e327b8fa89faa903b90f91f07ff5d7c0ae"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "ne",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2124,
+      "overlayPixelContribution": 143,
+      "reviewOnly": false,
+      "hash": "f59d1be53c5d62282f41032c31d7e8dd416b6103e49cfdc922e3ef196fa5b923"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 0,
+      "direction": "ne",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2048,
+      "overlayPixelContribution": 52,
+      "reviewOnly": false,
+      "hash": "f9b12c2dc286730804fedba9f71d77c627834b81af810240aa53ca4bbaef22e2"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "right",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2058,
+      "overlayPixelContribution": 139,
+      "reviewOnly": false,
+      "hash": "b583dfcbd90fe3deeaea75a0b1c44c1a4ab809ee089c0073cc3d9c6508a0c220"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "right",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2018,
+      "overlayPixelContribution": 154,
+      "reviewOnly": false,
+      "hash": "f76fe0bf020e83b2c0884182bac0692aebb55fa7fc80ab191a130b97981e774d"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "right",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1996,
+      "overlayPixelContribution": 55,
+      "reviewOnly": false,
+      "hash": "9f107ddc7228f36bec2fa3f141438ace3971abd3a666373dea82bc1e9a865834"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "se",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2114,
+      "overlayPixelContribution": 139,
+      "reviewOnly": false,
+      "hash": "3240a4faadad44620ac753ca33fd050669fae71691b9f9ce3a725cba6d62d7c9"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "se",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2045,
+      "overlayPixelContribution": 144,
+      "reviewOnly": false,
+      "hash": "5c92a2301d597dc88fe9e107d4030c2e7c6a48f877b201a8b25cd0ac4a078124"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "se",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1945,
+      "overlayPixelContribution": 58,
+      "reviewOnly": false,
+      "hash": "9febccfb16933da04eb0d180414cf707f9d33e69c67e719471c0d08535b44d3a"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "down",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2019,
+      "overlayPixelContribution": 97,
+      "reviewOnly": false,
+      "hash": "ddc601256245ee8de89ec33d656876d69efd370422e6d0265b12520dabecabf7"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "down",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2136,
+      "overlayPixelContribution": 157,
+      "reviewOnly": false,
+      "hash": "df8269fd2565879f207d1e17106a4ad213e936b617e6d5fbc2db9785cc72439c"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "down",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2130,
+      "overlayPixelContribution": 56,
+      "reviewOnly": false,
+      "hash": "c0db2d1f5d84155a9ae92a9459b81587cde8d6907f46ec54294e9b04b5faf0ce"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "sw",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2113,
+      "overlayPixelContribution": 140,
+      "reviewOnly": false,
+      "hash": "7e395720f93d8747cef5ca3589a456d2db1c8ad9eaf19ca6e3426aa441c7d793"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "sw",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2045,
+      "overlayPixelContribution": 143,
+      "reviewOnly": false,
+      "hash": "40c18f73381a5993bd1fac722732140a0ae067066b4581a40e86131e782d6cd7"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "sw",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1943,
+      "overlayPixelContribution": 54,
+      "reviewOnly": false,
+      "hash": "fbaa724ef4633b6efaaaad6a4247306b4448941bdf088f804c763c9f31e8747c"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "left",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2058,
+      "overlayPixelContribution": 139,
+      "reviewOnly": false,
+      "hash": "e9d2c258deda2de5a46993312e004e9507ca213e5eef2befbc797d4f6dd9c928"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "left",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2016,
+      "overlayPixelContribution": 153,
+      "reviewOnly": false,
+      "hash": "21bcf1186ad4c0d6e329ac533e4b2b79515f068ced0744fea7fee0dc3cad350b"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "left",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1996,
+      "overlayPixelContribution": 55,
+      "reviewOnly": false,
+      "hash": "8eed8835ec0cb5b9722727fab49252e79d518f406e1515bd33c3f212e28a718c"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "nw",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2206,
+      "overlayPixelContribution": 141,
+      "reviewOnly": false,
+      "hash": "ad012cdce00c5e38799e50780250b38cbd21f6355632940af5074a98a54c3457"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "nw",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2145,
+      "overlayPixelContribution": 142,
+      "reviewOnly": false,
+      "hash": "b489b669c63bb42bfc41d5dfb344344780f9d20faa0e80fc4e5995d0a68bc2a5"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "nw",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2048,
+      "overlayPixelContribution": 50,
+      "reviewOnly": false,
+      "hash": "56a9a78901fd1961a00c504c63f7a197b4c0447492d27042850aef8b1df38ca9"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "up",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1935,
+      "overlayPixelContribution": 74,
+      "reviewOnly": false,
+      "hash": "dabf407fd3e6a152a813a7bc8ff791fad86dfb14b603164d6f15351448e80d76"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "up",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1871,
+      "overlayPixelContribution": 83,
+      "reviewOnly": false,
+      "hash": "9359aea5769a78863a5ebbfbcaa70adfb89106d00b6e6977ec320f2c8a99f57d"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "up",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1856,
+      "overlayPixelContribution": 30,
+      "reviewOnly": false,
+      "hash": "25cdb2bba1210f8940e958ac467b87257bc8995892f6a85a53e1ba665c426c9c"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "ne",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2205,
+      "overlayPixelContribution": 139,
+      "reviewOnly": false,
+      "hash": "a39e04b730eed76f9cdb2f66c19985fc838b1fc4fe2dc73c36fb7120c3a70a17"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "ne",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2145,
+      "overlayPixelContribution": 141,
+      "reviewOnly": false,
+      "hash": "84a94a3c0d4f1a640329dc2743a4bf4650c83d3e5c7f2d4c66b2b80d016db9ab"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 1,
+      "direction": "ne",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2047,
+      "overlayPixelContribution": 49,
+      "reviewOnly": false,
+      "hash": "ece7166d02823759c4cdd2cd28fe8dfbec573c19b5e736fcface4a958e8c44ea"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "right",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2050,
+      "overlayPixelContribution": 143,
+      "reviewOnly": false,
+      "hash": "fb30f6bc0dbeb59e2b38c185cfe1ea9950b0d9d2b18c1c479c543aac31bcaeed"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "right",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2025,
+      "overlayPixelContribution": 143,
+      "reviewOnly": false,
+      "hash": "1284970eed3b0649a98e1ab1ebcc887806baef1d7f9d971d71fffce190c3a90f"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "right",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2000,
+      "overlayPixelContribution": 57,
+      "reviewOnly": false,
+      "hash": "43585657ac5f49f4214a92c6c1d44ee3db50c985a2ba1ae98b3303fa24c9056d"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "se",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2129,
+      "overlayPixelContribution": 141,
+      "reviewOnly": false,
+      "hash": "865ffcd33e9e51a26e9a2696e32c0e8f164c2340aa6030497786d2ea1262be08"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "se",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2030,
+      "overlayPixelContribution": 156,
+      "reviewOnly": false,
+      "hash": "ddf0c29269965c3b40e8ee7f29d54a3f8ed7d2401181552e4ddb83889ff20eab"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "se",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1900,
+      "overlayPixelContribution": 58,
+      "reviewOnly": false,
+      "hash": "09b1a4bfc4f7d98a049d6f04a19882690945461745fa57427b608bae58548780"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "down",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2057,
+      "overlayPixelContribution": 106,
+      "reviewOnly": false,
+      "hash": "be0964c50b6a8e7b7fba2b26e3dc0360b11603928ecef5e0d5d80ec9eefca6b6"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "down",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2164,
+      "overlayPixelContribution": 160,
+      "reviewOnly": false,
+      "hash": "6e6599900b56b582496045b60ab68b1073b8962b844a1c780d331e563e3f0b5c"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "down",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2169,
+      "overlayPixelContribution": 55,
+      "reviewOnly": false,
+      "hash": "0beb73e4ecc8b0da908eaf3bbfcc0fa86939857ac1d16ae47726aa4a98cd32bb"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "sw",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2129,
+      "overlayPixelContribution": 141,
+      "reviewOnly": false,
+      "hash": "230400330f490b5175b447b864594c50107baff17528049cb672bbf2a917a762"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "sw",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2030,
+      "overlayPixelContribution": 157,
+      "reviewOnly": false,
+      "hash": "a26a38895ad20f72a98e21a38695023476e3eae2a4145e573ff6e41f267c0731"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "sw",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1900,
+      "overlayPixelContribution": 58,
+      "reviewOnly": false,
+      "hash": "77a22f81acfb3c650d1f10f0232eaefea80462493c03c61d8f1e757c3922de29"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "left",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2050,
+      "overlayPixelContribution": 142,
+      "reviewOnly": false,
+      "hash": "636bf951f17430173ec96e69b0e1fd3f40783b32098b4940e7fc75545c08787a"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "left",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2025,
+      "overlayPixelContribution": 144,
+      "reviewOnly": false,
+      "hash": "33f2dc50d6721518695038ed123e78ec3a4e38f146065495b01906b16823982c"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "left",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2001,
+      "overlayPixelContribution": 57,
+      "reviewOnly": false,
+      "hash": "e2809e701a1d6b94f7ccfb4f265a9d79f971e1f111d9f926bb354ef86c334b0d"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "nw",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2206,
+      "overlayPixelContribution": 140,
+      "reviewOnly": false,
+      "hash": "7808ec66925cf0af65690ab13c02581ea564ea2c6099fc2b41446accb01f4e09"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "nw",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2091,
+      "overlayPixelContribution": 148,
+      "reviewOnly": false,
+      "hash": "bd8413003e47e9fc51fa62a21be73aa531263307a4efa837e93f7ba4dd2a8721"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "nw",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2029,
+      "overlayPixelContribution": 54,
+      "reviewOnly": false,
+      "hash": "5960e429e3927fca1eb07258aca53c3ddb8af2b87c95fb530cc244845ce8d008"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "up",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1944,
+      "overlayPixelContribution": 75,
+      "reviewOnly": false,
+      "hash": "322c2264f464d476e2693687ad6de9612aabb0b3f2ce9440225913be9e24938e"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "up",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 1898,
+      "overlayPixelContribution": 86,
+      "reviewOnly": false,
+      "hash": "037eb3bcc2688f766e7251abb9be1ec0845e5d8c6c60ede1f25006b18b6e1b5d"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "up",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 1897,
+      "overlayPixelContribution": 41,
+      "reviewOnly": false,
+      "hash": "e4dfea87e55edf6e57bcab65277d2e2050bd69fb6cedd76b026a72162d999e8c"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "ne",
+      "phase": "start",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2206,
+      "overlayPixelContribution": 140,
+      "reviewOnly": false,
+      "hash": "28f459f17f57adf37c7ef079efd77e40cf0e909c2199325a890bca290752200d"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "ne",
+      "phase": "held",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom",
+        "shaft",
+        "arrowhead",
+        "arrowhead"
+      ],
+      "fullOpaquePixels": 2091,
+      "overlayPixelContribution": 148,
+      "reviewOnly": false,
+      "hash": "54370f3c94e83c647020ad39fcf06c7ceb16385a7984cdca3ffd4cab0d8ec7af"
+    },
+    {
+      "asset": "reed_shortbow",
+      "stage": 2,
+      "direction": "ne",
+      "phase": "after",
+      "visualBodyPresent": true,
+      "visualOverlayNames": [
+        "bow-top",
+        "bow-bottom"
+      ],
+      "fullOpaquePixels": 2029,
+      "overlayPixelContribution": 54,
+      "reviewOnly": false,
+      "hash": "8934c4d3b73e9f2bca7733f0967152ad8268556c94d5e4be076d8ab45584836b"
+    }
+  ]
+}
