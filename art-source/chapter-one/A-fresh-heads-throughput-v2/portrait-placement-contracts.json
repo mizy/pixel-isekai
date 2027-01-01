@@ -1,0 +1,37 @@
+{
+  "schema": "portrait-placement-source-local-v1",
+  "units": "200x200 normalized coordinates of the actual transparent front source crop",
+  "purpose": "Independently annotated functional source regions, based on visual inspection of each actual source crop. Fixed while testing speech anchor variants; not a reference illustration library or an approved formal benchmark.",
+  "actors": {
+    "south_keeper": {
+      "source": "atoms/south_keeper-down-face-raw.png",
+      "sourceGitBlob": "8ca5e672917c4616f61233ed65a99c199564021d",
+      "allowed": [64, 145, 143, 164],
+      "targets": {
+        "leftSmileCorner": [73, 151, 85, 158],
+        "mouthCenter": [97, 151, 109, 159],
+        "rightSmileCorner": [120, 151, 133, 158]
+      },
+      "protected": {
+        "eyes": [50, 90, 155, 125],
+        "nose": [87, 130, 116, 144],
+        "chin": [70, 170, 135, 191]
+      }
+    },
+    "creek_bridgekeeper": {
+      "source": "atoms/creek_bridgekeeper-down-face-raw.png",
+      "sourceGitBlob": "a67a6fe87cd133b95a9b0e846c205ac5a8efb839",
+      "allowed": [88, 148, 116, 165],
+      "targets": {
+        "mouthCenter": [96, 152, 108, 160]
+      },
+      "protected": {
+        "eyes": [50, 90, 155, 125],
+        "mustache": [72, 145, 130, 149],
+        "leftGoatee": [64, 151, 85, 177],
+        "rightGoatee": [119, 151, 143, 177],
+        "lowerGoatee": [78, 171, 125, 194]
+      }
+    }
+  }
+}

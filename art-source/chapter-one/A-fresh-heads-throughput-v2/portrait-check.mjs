@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {inverseFaceTransform,measureSpeechPlacement} from '../../../.agents/skills/pixel-benchmark/scripts/atom-portrait-placement.mjs';
 import {load} from '../../../tools/workbench/frames.mjs';
 import {delta,eyelid} from '../../../.agents/skills/pixel-benchmark/scripts/atom-metrics.mjs';
 const {loadAssembly,bindHero,bindResidentLibrary,withRecipe,faceExpressions}=await load('assets');
@@ -15,7 +17,11 @@ const ids=['south_keeper','creek_bridgekeeper'];
 const out='art-source/chapter-one/A-fresh-heads-throughput-v2/preview/portraits';mkdirSync(out,{recursive:true});
 const c=createCanvas(400,400),ctx=c.getContext('2d'), size=170,board=createCanvas(size*5+130,size*ids.length),g=board.getContext('2d');g.fillStyle='#20304a';g.fillRect(0,0,board.width,board.height);g.fillStyle='white';g.font='13px sans-serif';
 const blink=faceExpressions.motion.blink,clock=blink.start-blink.offset;
-const rows=[];
+const rows=[],placementRows=[];
+const placement=process.argv.includes('--placement')||process.argv.includes('--placement-probes');
+const probes=process.argv.includes('--placement-probes');
+const placementContracts=placement?JSON.parse(readFileSync(new URL('./portrait-placement-contracts.json',import.meta.url))).actors:{};
+const speechPhases=[.018,.075,.090];
 for(const [j,id] of ids.entries()){
  const cell=+Object.keys(lib.cells).find(k=>lib.cells[k].id===id),base=lib.cells[cell];
  const recipe={...base,slots:{...base.slots,face:'dot-'+id+'-face',hair:'dot-'+id+'-hair'}};
@@ -40,6 +46,45 @@ for(const [j,id] of ids.entries()){
  });
  const changed=delta(neutral,talk),pause=delta(neutral,rest),moods=delta(think,surprise);
  rows.push({id,changed,pause,moods,voicePass:changed>3&&pause===0&&moods>100,blinkPass:eyes.every(e=>e.pass),eyes});
+ if(placement){
+  const contract=placementContracts[id],source=contract&&readFileSync(new URL(contract.source,import.meta.url));
+  const sourceBlob=source&&createHash('sha1').update('blob '+source.length+'\0').update(source).digest('hex');
+  assert.equal(sourceBlob,contract?.sourceGitBlob,id+' source changed; independently review functional regions again');
+  const speakClock=.25,pose=facePose('',1,speakClock,'speak');
+  const currentRig=sampleActorRig(local,cell,{dir:'down',moving:false,phase:0,stride:0,time:speakClock},{x:0,y:0},1).live;
+  const head=currentRig.layers.find(l=>l.name==='head');
+  const top=Math.min(...currentRig.layers.filter(l=>['head','hat','hair'].includes(l.name)).map(l=>l.y-l.scaleY*l.part.pivotY));
+  const scale=(400*.655)/(head.y-top);
+  const toLocal=inverseFaceTransform({cx:200,cy:400*(.695+pose.breath*.003),rotation:head.rotation,sx:head.scaleX*scale,sy:head.scaleY*scale,pivotX:head.part.pivotX,pivotY:head.part.pivotY,partWidth:head.part.width,partHeight:head.part.height});
+  const measure=talk=>measureSpeechPlacement({neutral,talk,width:400,height:400,toLocal,contract});
+  const samples=speechPhases.map(elapsed=>{
+   const opening=facePose('好，欢迎',elapsed,speakClock,'speak').opening;
+   return {elapsed,opening,...(opening>0?measure(frame('speak',elapsed,speakClock)):{status:'NOT_COVERED',reason:'no speaking phoneme at phase'})};
+  });
+  const negatives=[];
+  if(probes){
+   // Perturb the actual in-process authored feature array, never the source
+   // or formal actor recipe. Some module loaders isolate imports: detect that
+   // explicitly instead of treating an unchanged frame as a valid negative.
+   const original=anchors.slice(),baseline=frame('speak',.075,speakClock);
+   for(const [kind,index,value] of [['narrow',7,4],['wide',7,Math.max(45,original[7]*1.5)],['shifted',0,original[0]+25]]){
+    try{
+     anchors[index]=value;
+     const mutated=frame('speak',.075,speakClock),applied=delta(baseline,mutated)>3;
+     negatives.push({kind,applied,...(applied?measure(mutated):{status:'NOT_COVERED',reason:'native renderer did not receive anchor perturbation'})});
+    }catch(error){negatives.push({kind,applied:false,status:'NOT_COVERED',reason:String(error)});}
+    finally{if(anchors[index]!==original[index])anchors[index]=original[index];}
+   }
+   assert.equal(delta(baseline,frame('speak',.075,speakClock)),0,'anchor restoration changed native frame');
+  }
+  placementRows.push({id,sourceBlob,samples,negatives,pause,blinkPass:eyes.every(e=>e.pass),status:samples.some(s=>s.status==='REVIEW')?'REVIEW':samples.every(s=>s.status==='OBSERVED')?'OBSERVED':'NOT_COVERED'});
+ }
  g.fillText(id,8,j*size+40);
 }
-writeFileSync(out+'/portraits.png',board.toBuffer('image/png'));writeFileSync(out+'/report.json',JSON.stringify({rows,frames:ids.length*7},null,2)+'\n');console.log(rows.map(r=>({id:r.id,voice:r.voicePass,blink:r.blinkPass,eyes:r.eyes})));
+if(placement){
+ writeFileSync(out+'/placement-report.json',JSON.stringify({schema:'portrait-placement-diagnostic-v1',rows:placementRows,note:'Actual native renderer; fixed source-annotated regions, neutral and multiple speaking phases, optional native anchor probes. Review only; old portrait receipt and six-axis formal score untouched.'},null,2)+'\n');
+ console.log(placementRows.map(r=>({id:r.id,status:r.status,probes:r.negatives.map(n=>({kind:n.kind,applied:n.applied,status:n.status}))})));
+}else{
+ writeFileSync(out+'/portraits.png',board.toBuffer('image/png'));writeFileSync(out+'/report.json',JSON.stringify({rows,frames:ids.length*7},null,2)+'\n');console.log(rows.map(r=>({id:r.id,voice:r.voicePass,blink:r.blinkPass,eyes:r.eyes})));
+}
+
