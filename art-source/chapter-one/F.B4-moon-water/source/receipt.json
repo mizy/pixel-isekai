@@ -1,0 +1,164 @@
+{
+  "source": {
+    "sha": "c2a65b44bbf4411a99eebc08a98b844b93e52597eeb716d39f8be3400a31f080",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "official": {
+    "sha": "0f42c1239042e21f4177b63a14f8995e5fa3a99ea6d76449b8ab3dab83386d81",
+    "size": [
+      576,
+      520
+    ]
+  },
+  "preservedOriginalPixels": true,
+  "atlas": {
+    "size": [
+      576,
+      712
+    ],
+    "sha": "62f93ecacc648c34d89b54776dc26467833be4e4d9f6fb08ab4f28ceff799beb"
+  },
+  "parts": {
+    "se_head": {
+      "sourceCell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "crop": [
+        73,
+        98,
+        443,
+        429
+      ],
+      "size": [
+        47,
+        42
+      ],
+      "pivot": [
+        23.5,
+        28.92
+      ],
+      "sha": "fd7818d1ad190c25c52ba3487d15072840f4a1a26e4d9fd2d087a5a2bbdba87d"
+    },
+    "se_chest": {
+      "sourceCell": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "crop": [
+        102,
+        98,
+        512,
+        403
+      ],
+      "size": [
+        38,
+        29
+      ],
+      "pivot": [
+        19.0,
+        21.863636363636363
+      ],
+      "sha": "35b08f2478707841ae5ef5716e67d5d98352777f5de06f3b2ca1b5753f13555d"
+    },
+    "se_skirtTop": {
+      "sourceCell": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "crop": [
+        0,
+        119,
+        445,
+        399
+      ],
+      "size": [
+        59,
+        38
+      ],
+      "pivot": [
+        29.5,
+        8.76
+      ],
+      "sha": "756d9530ba527dd1932a75dd80a2e2c7dbe9245994d68e23bf87dddf3bae6e98"
+    },
+    "ne_head": {
+      "sourceCell": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "crop": [
+        80,
+        45,
+        441,
+        434
+      ],
+      "size": [
+        39,
+        42
+      ],
+      "pivot": [
+        19.5,
+        28.92
+      ],
+      "sha": "bd2f762de02016d220a0118e3e7bde694c6c21b52f4c42cba5ff80d5a3c2ae42"
+    },
+    "ne_chest": {
+      "sourceCell": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "crop": [
+        106,
+        48,
+        512,
+        355
+      ],
+      "size": [
+        38,
+        29
+      ],
+      "pivot": [
+        19.0,
+        21.863636363636363
+      ],
+      "sha": "7e8ec8506c2148edf1f8edcdf1b321913d66873154c7fef994eb3edf71f8c875"
+    },
+    "ne_skirtTop": {
+      "sourceCell": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "crop": [
+        0,
+        63,
+        437,
+        362
+      ],
+      "size": [
+        54,
+        38
+      ],
+      "pivot": [
+        27.0,
+        8.76
+      ],
+      "sha": "5e9cd87f32511f69e61be718a52299991254b6bfda8ecc91bb334770cc6f7d49"
+    }
+  }
+}

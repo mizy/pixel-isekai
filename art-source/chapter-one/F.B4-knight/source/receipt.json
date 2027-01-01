@@ -1,0 +1,118 @@
+{
+  "source": {
+    "sha": "01fd16b7a514565a471a544a9db64febc5cc8020bd62aa37c2d06d9088da5229",
+    "size": [
+      1319,
+      1193
+    ]
+  },
+  "official": {
+    "sha": "662106add251a3af6724b76d32c38c715a24cfe948be313f2211a7305ae00a3b",
+    "size": [
+      512,
+      463
+    ]
+  },
+  "preservedOriginalPixels": true,
+  "atlas": {
+    "size": [
+      512,
+      655
+    ],
+    "sha": "84749f67c11f3d3f41eb5f677a8c4c9997952531ea07fb7f04e22b41f44e4423"
+  },
+  "parts": {
+    "se_head": {
+      "sourceCell": [
+        0,
+        0,
+        659,
+        596
+      ],
+      "crop": [
+        241,
+        97,
+        451,
+        474
+      ],
+      "size": [
+        27,
+        46
+      ],
+      "pivot": [
+        13.5,
+        35.8
+      ],
+      "sha": "5873fec4aef412974863b746b17e703bd24f32ac9a90e95dee1a3605b93106fa"
+    },
+    "ne_head": {
+      "sourceCell": [
+        659,
+        0,
+        1319,
+        596
+      ],
+      "crop": [
+        198,
+        97,
+        420,
+        458
+      ],
+      "size": [
+        27,
+        42
+      ],
+      "pivot": [
+        13.5,
+        32.63636363636364
+      ],
+      "sha": "e8fffc4fe36e220998a4a2f5d3e3430c3cab8aa97f5526f3aa6c98e48e2d60e1"
+    },
+    "se_chest": {
+      "sourceCell": [
+        0,
+        596,
+        659,
+        1193
+      ],
+      "crop": [
+        189,
+        78,
+        495,
+        481
+      ],
+      "size": [
+        38,
+        49
+      ],
+      "pivot": [
+        19.0,
+        38.69
+      ],
+      "sha": "2a3eccba15e9e0f77b24d1cbdda6e46e66caa32d0b6a1f8bf3e54bfca4b16628"
+    },
+    "ne_chest": {
+      "sourceCell": [
+        659,
+        596,
+        1319,
+        1193
+      ],
+      "crop": [
+        171,
+        73,
+        474,
+        478
+      ],
+      "size": [
+        37,
+        49
+      ],
+      "pivot": [
+        18.5,
+        38.69
+      ],
+      "sha": "6635f2837ff87883a7bc23e6ba9af7b90fd17b2a5b29070df7b64fb38437c463"
+    }
+  }
+}
