@@ -1,0 +1,2276 @@
+{
+  "scope": "isolated current shared kit craft occupations; no main files, 6 new garment groups and exact reusable prior trouser/boot bindings",
+  "snapshot": {
+    "female-base.webp": "1d51d6c5e1d0da8f9aba4c16c2e02c67e5e849cbe4a0bf615aed07e6878f0f69",
+    "male-base.webp": "df3e05d1d00b267e26d0bffc35cc8351e1fcdd0176e2f21bfe79d28481a6edb3",
+    "town-kit.webp": "a005b862c881537a94b6405d1061d3ccb0dd4c85d75b9f5281061c6a07746206",
+    "cast.json": "e1a1f25c1042e50a6063c290c443827adf6029e6f113d9b4f922325022ba14c2",
+    "female-base.json": "62c569ba0a359beff6f9de7d7e51eb6e27a8a4f53c4fc346b3a11e00cae2d1ec",
+    "town-kit.json": "f259a8b014e1c6b7dffa65d398329500df908891e5486bf5315a63591dabaf8d",
+    "male-base.json": "c9c46a04cdacbd999413d3c269eed9a9ac2f1bf30fb3d04a977f10cf76435b75"
+  },
+  "candidates": [
+    {
+      "actor": "south_keeper",
+      "body": "male",
+      "slots": {
+        "coat": "dot-south_keeper-coat",
+        "skirt": "dot-south_keeper-skirt",
+        "socks": "dot-balo-socks",
+        "shoes": "dot-balo-shoes"
+      },
+      "views": {
+        "down": {
+          "coat": {
+            "body": {
+              "uv": [
+                3637,
+                3037,
+                292,
+                240
+              ],
+              "box": [
+                -129.69,
+                -4,
+                259.38,
+                240
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                3933,
+                3037,
+                136,
+                278
+              ],
+              "box": [
+                -68.21,
+                -43,
+                113.42,
+                153.9
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                4,
+                3419,
+                136,
+                278
+              ],
+              "box": [
+                -46.18,
+                -45,
+                112.36,
+                155.8
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                144,
+                3419,
+                264,
+                176
+              ],
+              "box": [
+                0,
+                0,
+                224,
+                155
+              ],
+              "mode": "replace"
+            }
+          }
+        },
+        "se": {
+          "coat": {
+            "body": {
+              "uv": [
+                412,
+                3419,
+                262,
+                235
+              ],
+              "box": [
+                -100.52,
+                -4,
+                241.04,
+                240
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                678,
+                3419,
+                162,
+                281
+              ],
+              "box": [
+                -12.01,
+                -27,
+                71.02,
+                138.7
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                844,
+                3419,
+                162,
+                281
+              ],
+              "box": [
+                -63.69,
+                -46,
+                130.38,
+                156.75
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                1010,
+                3419,
+                234,
+                173
+              ],
+              "box": [
+                0,
+                0,
+                224,
+                155
+              ],
+              "mode": "replace"
+            }
+          }
+        },
+        "right": {
+          "coat": {
+            "body": {
+              "uv": [
+                1248,
+                3419,
+                178,
+                233
+              ],
+              "box": [
+                -86.48,
+                -4,
+                187.95,
+                240
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                1430,
+                3419,
+                133,
+                279
+              ],
+              "box": [
+                -51.12,
+                -37,
+                110.24,
+                148.2
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                1567,
+                3419,
+                133,
+                279
+              ],
+              "box": [
+                -51.12,
+                -37,
+                110.24,
+                148.2
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                1704,
+                3419,
+                178,
+                172
+              ],
+              "box": [
+                0,
+                0,
+                165,
+                155
+              ],
+              "mode": "replace"
+            }
+          }
+        },
+        "ne": {
+          "coat": {
+            "body": {
+              "uv": [
+                1886,
+                3419,
+                244,
+                235
+              ],
+              "box": [
+                -114.66,
+                -4,
+                225.32,
+                240
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                2134,
+                3419,
+                173,
+                280
+              ],
+              "box": [
+                -42.4,
+                -39,
+                84.8,
+                150.1
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                2311,
+                3419,
+                173,
+                280
+              ],
+              "box": [
+                -55.45,
+                -37,
+                121.9,
+                148.2
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                2488,
+                3419,
+                231,
+                173
+              ],
+              "box": [
+                0,
+                0,
+                224,
+                155
+              ],
+              "mode": "replace"
+            }
+          }
+        },
+        "up": {
+          "coat": {
+            "body": {
+              "uv": [
+                2723,
+                3419,
+                291,
+                235
+              ],
+              "box": [
+                -129.69,
+                -4,
+                259.38,
+                240
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                3018,
+                3419,
+                137,
+                280
+              ],
+              "box": [
+                -68.21,
+                -45,
+                113.42,
+                155.8
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                3159,
+                3419,
+                137,
+                280
+              ],
+              "box": [
+                -46.21,
+                -45,
+                113.42,
+                155.8
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                3300,
+                3419,
+                255,
+                173
+              ],
+              "box": [
+                0,
+                0,
+                224,
+                155
+              ],
+              "mode": "replace"
+            }
+          }
+        }
+      },
+      "countsAsNew": [
+        "coat",
+        "skirt"
+      ],
+      "reuseRefs": [
+        {
+          "slot": "socks",
+          "id": "dot-balo-socks",
+          "source": "../A-npc-occupational-gear/bindings.json",
+          "actor": "balo"
+        },
+        {
+          "slot": "shoes",
+          "id": "dot-balo-shoes",
+          "source": "../A-npc-occupational-gear/bindings.json",
+          "actor": "balo"
+        }
+      ],
+      "mirror": {
+        "left": "right",
+        "nw": "ne",
+        "sw": "se"
+      }
+    },
+    {
+      "actor": "portal_bookbinder",
+      "body": "male",
+      "slots": {
+        "coat": "dot-portal_bookbinder-coat",
+        "skirt": "dot-portal_bookbinder-skirt",
+        "socks": "dot-pip-socks",
+        "shoes": "dot-pip-shoes"
+      },
+      "views": {
+        "down": {
+          "coat": {
+            "body": {
+              "uv": [
+                2504,
+                3801,
+                229,
+                333
+              ],
+              "box": [
+                -112.86,
+                -4,
+                225.72,
+                248
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                2737,
+                3801,
+                165,
+                299
+              ],
+              "box": [
+                -68.21,
+                -43,
+                113.42,
+                153.9
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                2906,
+                3801,
+                165,
+                299
+              ],
+              "box": [
+                -46.18,
+                -45,
+                112.36,
+                155.8
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                3075,
+                3801,
+                282,
+                278
+              ],
+              "box": [
+                0,
+                0,
+                224,
+                130
+              ],
+              "mode": "replace"
+            }
+          }
+        },
+        "se": {
+          "coat": {
+            "body": {
+              "uv": [
+                3361,
+                3801,
+                228,
+                335
+              ],
+              "box": [
+                -84.88,
+                -4,
+                209.76,
+                248
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                3593,
+                3801,
+                168,
+                297
+              ],
+              "box": [
+                -12.01,
+                -27,
+                71.02,
+                138.7
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                3765,
+                3801,
+                168,
+                297
+              ],
+              "box": [
+                -63.69,
+                -46,
+                130.38,
+                156.75
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                4,
+                4183,
+                246,
+                280
+              ],
+              "box": [
+                0,
+                0,
+                224,
+                130
+              ],
+              "mode": "replace"
+            }
+          }
+        },
+        "right": {
+          "coat": {
+            "body": {
+              "uv": [
+                254,
+                4183,
+                168,
+                334
+              ],
+              "box": [
+                -86.48,
+                -4,
+                187.95,
+                248
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                426,
+                4183,
+                140,
+                300
+              ],
+              "box": [
+                -51.12,
+                -37,
+                110.24,
+                148.2
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                570,
+                4183,
+                140,
+                300
+              ],
+              "box": [
+                -51.12,
+                -37,
+                110.24,
+                148.2
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                714,
+                4183,
+                169,
+                282
+              ],
+              "box": [
+                0,
+                0,
+                165,
+                130
+              ],
+              "mode": "replace"
+            }
+          }
+        },
+        "ne": {
+          "coat": {
+            "body": {
+              "uv": [
+                887,
+                4183,
+                209,
+                329
+              ],
+              "box": [
+                -100.04,
+                -4,
+                196.08,
+                248
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                1100,
+                4183,
+                169,
+                299
+              ],
+              "box": [
+                -42.4,
+                -39,
+                84.8,
+                150.1
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                1273,
+                4183,
+                169,
+                299
+              ],
+              "box": [
+                -55.45,
+                -37,
+                121.9,
+                148.2
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                1446,
+                4183,
+                244,
+                276
+              ],
+              "box": [
+                0,
+                0,
+                224,
+                130
+              ],
+              "mode": "replace"
+            }
+          }
+        },
+        "up": {
+          "coat": {
+            "body": {
+              "uv": [
+                1694,
+                4183,
+                231,
+                331
+              ],
+              "box": [
+                -112.86,
+                -4,
+                225.72,
+                248
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                1929,
+                4183,
+                171,
+                300
+              ],
+              "box": [
+                -68.21,
+                -45,
+                113.42,
+                155.8
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                2104,
+                4183,
+                171,
+                300
+              ],
+              "box": [
+                -46.21,
+                -45,
+                113.42,
+                155.8
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                2279,
+                4183,
+                286,
+                279
+              ],
+              "box": [
+                0,
+                0,
+                224,
+                130
+              ],
+              "mode": "replace"
+            }
+          }
+        }
+      },
+      "countsAsNew": [
+        "coat",
+        "skirt"
+      ],
+      "reuseRefs": [
+        {
+          "slot": "socks",
+          "id": "dot-pip-socks",
+          "source": "../A-npc-occupational-gear/bindings.json",
+          "actor": "pip"
+        },
+        {
+          "slot": "shoes",
+          "id": "dot-pip-shoes",
+          "source": "../A-npc-occupational-gear/bindings.json",
+          "actor": "pip"
+        }
+      ],
+      "mirror": {
+        "left": "right",
+        "nw": "ne",
+        "sw": "se"
+      }
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "body": "sturdy",
+      "slots": {
+        "coat": "dot-creek_bridgekeeper-coat",
+        "skirt": "dot-creek_bridgekeeper-skirt",
+        "socks": "dot-farmer-socks",
+        "shoes": "dot-geln-shoes"
+      },
+      "views": {
+        "down": {
+          "coat": {
+            "body": {
+              "uv": [
+                2435,
+                4565,
+                253,
+                353
+              ],
+              "box": [
+                -112.86,
+                -4,
+                225.72,
+                248
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                2692,
+                4565,
+                200,
+                304
+              ],
+              "box": [
+                -68.21,
+                -43,
+                113.42,
+                153.9
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                2896,
+                4565,
+                200,
+                304
+              ],
+              "box": [
+                -46.18,
+                -45,
+                112.36,
+                155.8
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                3100,
+                4565,
+                283,
+                207
+              ],
+              "box": [
+                0,
+                0,
+                224,
+                105
+              ],
+              "mode": "replace"
+            }
+          }
+        },
+        "se": {
+          "coat": {
+            "body": {
+              "uv": [
+                3387,
+                4565,
+                248,
+                357
+              ],
+              "box": [
+                -84.88,
+                -4,
+                209.76,
+                248
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                3639,
+                4565,
+                193,
+                295
+              ],
+              "box": [
+                -12.01,
+                -27,
+                71.02,
+                138.7
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                3836,
+                4565,
+                193,
+                295
+              ],
+              "box": [
+                -63.69,
+                -46,
+                130.38,
+                156.75
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                4,
+                4947,
+                271,
+                208
+              ],
+              "box": [
+                0,
+                0,
+                224,
+                105
+              ],
+              "mode": "replace"
+            }
+          }
+        },
+        "right": {
+          "coat": {
+            "body": {
+              "uv": [
+                279,
+                4947,
+                172,
+                351
+              ],
+              "box": [
+                -86.48,
+                -4,
+                187.95,
+                248
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                455,
+                4947,
+                157,
+                305
+              ],
+              "box": [
+                -51.12,
+                -37,
+                110.24,
+                148.2
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                616,
+                4947,
+                157,
+                305
+              ],
+              "box": [
+                -51.12,
+                -37,
+                110.24,
+                148.2
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                777,
+                4947,
+                185,
+                203
+              ],
+              "box": [
+                0,
+                0,
+                165,
+                105
+              ],
+              "mode": "replace"
+            }
+          }
+        },
+        "ne": {
+          "coat": {
+            "body": {
+              "uv": [
+                966,
+                4947,
+                230,
+                349
+              ],
+              "box": [
+                -100.04,
+                -4,
+                196.08,
+                248
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                1200,
+                4947,
+                207,
+                306
+              ],
+              "box": [
+                -42.4,
+                -39,
+                84.8,
+                150.1
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                1411,
+                4947,
+                207,
+                306
+              ],
+              "box": [
+                -55.45,
+                -37,
+                121.9,
+                148.2
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                1622,
+                4947,
+                258,
+                206
+              ],
+              "box": [
+                0,
+                0,
+                224,
+                105
+              ],
+              "mode": "replace"
+            }
+          }
+        },
+        "up": {
+          "coat": {
+            "body": {
+              "uv": [
+                1884,
+                4947,
+                256,
+                354
+              ],
+              "box": [
+                -112.86,
+                -4,
+                225.72,
+                248
+              ],
+              "mode": "coat",
+              "hideBelow": 14
+            },
+            "farArm": {
+              "uv": [
+                2144,
+                4947,
+                209,
+                306
+              ],
+              "box": [
+                -68.21,
+                -45,
+                113.42,
+                155.8
+              ],
+              "mode": "over"
+            },
+            "nearArm": {
+              "uv": [
+                2357,
+                4947,
+                209,
+                306
+              ],
+              "box": [
+                -46.21,
+                -45,
+                113.42,
+                155.8
+              ],
+              "mode": "over"
+            }
+          },
+          "skirt": {
+            "skirt": {
+              "uv": [
+                2570,
+                4947,
+                284,
+                198
+              ],
+              "box": [
+                0,
+                0,
+                224,
+                105
+              ],
+              "mode": "replace"
+            }
+          }
+        }
+      },
+      "countsAsNew": [
+        "coat",
+        "skirt"
+      ],
+      "reuseRefs": [
+        {
+          "slot": "socks",
+          "id": "dot-farmer-socks",
+          "source": "../A-npc-outdoor-wardrobe/bindings.json",
+          "actor": "farmer"
+        },
+        {
+          "slot": "shoes",
+          "id": "dot-geln-shoes",
+          "source": "../A-npc-occupational-gear/bindings.json",
+          "actor": "geln"
+        }
+      ],
+      "mirror": {
+        "left": "right",
+        "nw": "ne",
+        "sw": "se"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "south_keeper-down-torso",
+      "role": "upper torso",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        31,
+        37,
+        323,
+        437
+      ],
+      "raw": "atoms/south_keeper-down-torso-raw.png",
+      "rawSize": [
+        292,
+        400
+      ],
+      "logicalSize": [
+        58,
+        80
+      ],
+      "art1x": "atoms/south_keeper-down-torso-1x.png",
+      "art4x": "atoms/south_keeper-down-torso-4x.png"
+    },
+    {
+      "id": "south_keeper-down-sleeve",
+      "role": "independent sleeve",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        106,
+        486,
+        242,
+        764
+      ],
+      "raw": "atoms/south_keeper-down-sleeve-raw.png",
+      "rawSize": [
+        136,
+        278
+      ],
+      "logicalSize": [
+        33,
+        69
+      ],
+      "art1x": "atoms/south_keeper-down-sleeve-1x.png",
+      "art4x": "atoms/south_keeper-down-sleeve-4x.png"
+    },
+    {
+      "id": "south_keeper-down-waist",
+      "role": "independent coat tail",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        46,
+        261,
+        310,
+        437
+      ],
+      "raw": "atoms/south_keeper-down-waist-raw.png",
+      "rawSize": [
+        264,
+        176
+      ],
+      "logicalSize": [
+        66,
+        44
+      ],
+      "art1x": "atoms/south_keeper-down-waist-1x.png",
+      "art4x": "atoms/south_keeper-down-waist-4x.png"
+    },
+    {
+      "id": "south_keeper-down-belt-alternative",
+      "role": "independent belt source, not active or counted",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        42,
+        832,
+        305,
+        991
+      ],
+      "raw": "atoms/south_keeper-down-belt-alternative-raw.png",
+      "rawSize": [
+        263,
+        159
+      ],
+      "logicalSize": [
+        65,
+        39
+      ],
+      "art1x": "atoms/south_keeper-down-belt-alternative-1x.png",
+      "art4x": "atoms/south_keeper-down-belt-alternative-4x.png"
+    },
+    {
+      "id": "south_keeper-se-torso",
+      "role": "upper torso",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        362,
+        41,
+        624,
+        433
+      ],
+      "raw": "atoms/south_keeper-se-torso-raw.png",
+      "rawSize": [
+        262,
+        392
+      ],
+      "logicalSize": [
+        53,
+        80
+      ],
+      "art1x": "atoms/south_keeper-se-torso-1x.png",
+      "art4x": "atoms/south_keeper-se-torso-4x.png"
+    },
+    {
+      "id": "south_keeper-se-sleeve",
+      "role": "independent sleeve",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        383,
+        487,
+        545,
+        768
+      ],
+      "raw": "atoms/south_keeper-se-sleeve-raw.png",
+      "rawSize": [
+        162,
+        281
+      ],
+      "logicalSize": [
+        40,
+        70
+      ],
+      "art1x": "atoms/south_keeper-se-sleeve-1x.png",
+      "art4x": "atoms/south_keeper-se-sleeve-4x.png"
+    },
+    {
+      "id": "south_keeper-se-waist",
+      "role": "independent coat tail",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        390,
+        260,
+        624,
+        433
+      ],
+      "raw": "atoms/south_keeper-se-waist-raw.png",
+      "rawSize": [
+        234,
+        173
+      ],
+      "logicalSize": [
+        58,
+        42
+      ],
+      "art1x": "atoms/south_keeper-se-waist-1x.png",
+      "art4x": "atoms/south_keeper-se-waist-4x.png"
+    },
+    {
+      "id": "south_keeper-se-belt-alternative",
+      "role": "independent belt source, not active or counted",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        361,
+        827,
+        614,
+        996
+      ],
+      "raw": "atoms/south_keeper-se-belt-alternative-raw.png",
+      "rawSize": [
+        253,
+        169
+      ],
+      "logicalSize": [
+        63,
+        42
+      ],
+      "art1x": "atoms/south_keeper-se-belt-alternative-1x.png",
+      "art4x": "atoms/south_keeper-se-belt-alternative-4x.png"
+    },
+    {
+      "id": "south_keeper-right-torso",
+      "role": "upper torso",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        684,
+        40,
+        862,
+        429
+      ],
+      "raw": "atoms/south_keeper-right-torso-raw.png",
+      "rawSize": [
+        178,
+        389
+      ],
+      "logicalSize": [
+        36,
+        80
+      ],
+      "art1x": "atoms/south_keeper-right-torso-1x.png",
+      "art4x": "atoms/south_keeper-right-torso-4x.png"
+    },
+    {
+      "id": "south_keeper-right-sleeve",
+      "role": "independent sleeve",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        688,
+        486,
+        821,
+        765
+      ],
+      "raw": "atoms/south_keeper-right-sleeve-raw.png",
+      "rawSize": [
+        133,
+        279
+      ],
+      "logicalSize": [
+        32,
+        69
+      ],
+      "art1x": "atoms/south_keeper-right-sleeve-1x.png",
+      "art4x": "atoms/south_keeper-right-sleeve-4x.png"
+    },
+    {
+      "id": "south_keeper-right-waist",
+      "role": "independent coat tail",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        684,
+        257,
+        862,
+        429
+      ],
+      "raw": "atoms/south_keeper-right-waist-raw.png",
+      "rawSize": [
+        178,
+        172
+      ],
+      "logicalSize": [
+        44,
+        42
+      ],
+      "art1x": "atoms/south_keeper-right-waist-1x.png",
+      "art4x": "atoms/south_keeper-right-waist-4x.png"
+    },
+    {
+      "id": "south_keeper-right-belt-alternative",
+      "role": "independent belt source, not active or counted",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        672,
+        831,
+        857,
+        1000
+      ],
+      "raw": "atoms/south_keeper-right-belt-alternative-raw.png",
+      "rawSize": [
+        185,
+        169
+      ],
+      "logicalSize": [
+        46,
+        42
+      ],
+      "art1x": "atoms/south_keeper-right-belt-alternative-1x.png",
+      "art4x": "atoms/south_keeper-right-belt-alternative-4x.png"
+    },
+    {
+      "id": "south_keeper-ne-torso",
+      "role": "upper torso",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        918,
+        43,
+        1162,
+        435
+      ],
+      "raw": "atoms/south_keeper-ne-torso-raw.png",
+      "rawSize": [
+        244,
+        392
+      ],
+      "logicalSize": [
+        49,
+        80
+      ],
+      "art1x": "atoms/south_keeper-ne-torso-1x.png",
+      "art4x": "atoms/south_keeper-ne-torso-4x.png"
+    },
+    {
+      "id": "south_keeper-ne-sleeve",
+      "role": "independent sleeve",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        983,
+        483,
+        1156,
+        763
+      ],
+      "raw": "atoms/south_keeper-ne-sleeve-raw.png",
+      "rawSize": [
+        173,
+        280
+      ],
+      "logicalSize": [
+        43,
+        70
+      ],
+      "art1x": "atoms/south_keeper-ne-sleeve-1x.png",
+      "art4x": "atoms/south_keeper-ne-sleeve-4x.png"
+    },
+    {
+      "id": "south_keeper-ne-waist",
+      "role": "independent coat tail",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        931,
+        262,
+        1162,
+        435
+      ],
+      "raw": "atoms/south_keeper-ne-waist-raw.png",
+      "rawSize": [
+        231,
+        173
+      ],
+      "logicalSize": [
+        57,
+        42
+      ],
+      "art1x": "atoms/south_keeper-ne-waist-1x.png",
+      "art4x": "atoms/south_keeper-ne-waist-4x.png"
+    },
+    {
+      "id": "south_keeper-ne-belt-alternative",
+      "role": "independent belt source, not active or counted",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        917,
+        822,
+        1159,
+        953
+      ],
+      "raw": "atoms/south_keeper-ne-belt-alternative-raw.png",
+      "rawSize": [
+        242,
+        131
+      ],
+      "logicalSize": [
+        60,
+        32
+      ],
+      "art1x": "atoms/south_keeper-ne-belt-alternative-1x.png",
+      "art4x": "atoms/south_keeper-ne-belt-alternative-4x.png"
+    },
+    {
+      "id": "south_keeper-up-torso",
+      "role": "upper torso",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        1217,
+        43,
+        1508,
+        436
+      ],
+      "raw": "atoms/south_keeper-up-torso-raw.png",
+      "rawSize": [
+        291,
+        393
+      ],
+      "logicalSize": [
+        59,
+        80
+      ],
+      "art1x": "atoms/south_keeper-up-torso-1x.png",
+      "art4x": "atoms/south_keeper-up-torso-4x.png"
+    },
+    {
+      "id": "south_keeper-up-sleeve",
+      "role": "independent sleeve",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        1293,
+        488,
+        1430,
+        768
+      ],
+      "raw": "atoms/south_keeper-up-sleeve-raw.png",
+      "rawSize": [
+        137,
+        280
+      ],
+      "logicalSize": [
+        34,
+        70
+      ],
+      "art1x": "atoms/south_keeper-up-sleeve-1x.png",
+      "art4x": "atoms/south_keeper-up-sleeve-4x.png"
+    },
+    {
+      "id": "south_keeper-up-waist",
+      "role": "independent coat tail",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        1233,
+        263,
+        1488,
+        436
+      ],
+      "raw": "atoms/south_keeper-up-waist-raw.png",
+      "rawSize": [
+        255,
+        173
+      ],
+      "logicalSize": [
+        63,
+        42
+      ],
+      "art1x": "atoms/south_keeper-up-waist-1x.png",
+      "art4x": "atoms/south_keeper-up-waist-4x.png"
+    },
+    {
+      "id": "south_keeper-up-belt-alternative",
+      "role": "independent belt source, not active or counted",
+      "source": "source/noi.png",
+      "sourceSha256": "3e25d8a8234df47dd7b4ec2197dd614e9862bd2f23dbc7e1b905698adbc4373a",
+      "rect": [
+        1225,
+        834,
+        1496,
+        951
+      ],
+      "raw": "atoms/south_keeper-up-belt-alternative-raw.png",
+      "rawSize": [
+        271,
+        117
+      ],
+      "logicalSize": [
+        67,
+        28
+      ],
+      "art1x": "atoms/south_keeper-up-belt-alternative-1x.png",
+      "art4x": "atoms/south_keeper-up-belt-alternative-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-down-torso",
+      "role": "upper torso",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        64,
+        17,
+        293,
+        350
+      ],
+      "raw": "atoms/portal_bookbinder-down-torso-raw.png",
+      "rawSize": [
+        229,
+        333
+      ],
+      "logicalSize": [
+        55,
+        80
+      ],
+      "art1x": "atoms/portal_bookbinder-down-torso-1x.png",
+      "art4x": "atoms/portal_bookbinder-down-torso-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-down-sleeve",
+      "role": "independent sleeve",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        88,
+        385,
+        253,
+        684
+      ],
+      "raw": "atoms/portal_bookbinder-down-sleeve-raw.png",
+      "rawSize": [
+        165,
+        299
+      ],
+      "logicalSize": [
+        40,
+        74
+      ],
+      "art1x": "atoms/portal_bookbinder-down-sleeve-1x.png",
+      "art4x": "atoms/portal_bookbinder-down-sleeve-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-down-waist",
+      "role": "independent utility waist",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        32,
+        727,
+        314,
+        1005
+      ],
+      "raw": "atoms/portal_bookbinder-down-waist-raw.png",
+      "rawSize": [
+        282,
+        278
+      ],
+      "logicalSize": [
+        70,
+        69
+      ],
+      "art1x": "atoms/portal_bookbinder-down-waist-1x.png",
+      "art4x": "atoms/portal_bookbinder-down-waist-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-se-torso",
+      "role": "upper torso",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        372,
+        16,
+        600,
+        351
+      ],
+      "raw": "atoms/portal_bookbinder-se-torso-raw.png",
+      "rawSize": [
+        228,
+        335
+      ],
+      "logicalSize": [
+        54,
+        80
+      ],
+      "art1x": "atoms/portal_bookbinder-se-torso-1x.png",
+      "art4x": "atoms/portal_bookbinder-se-torso-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-se-sleeve",
+      "role": "independent sleeve",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        391,
+        385,
+        559,
+        682
+      ],
+      "raw": "atoms/portal_bookbinder-se-sleeve-raw.png",
+      "rawSize": [
+        168,
+        297
+      ],
+      "logicalSize": [
+        41,
+        74
+      ],
+      "art1x": "atoms/portal_bookbinder-se-sleeve-1x.png",
+      "art4x": "atoms/portal_bookbinder-se-sleeve-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-se-waist",
+      "role": "independent utility waist",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        357,
+        725,
+        603,
+        1005
+      ],
+      "raw": "atoms/portal_bookbinder-se-waist-raw.png",
+      "rawSize": [
+        246,
+        280
+      ],
+      "logicalSize": [
+        61,
+        70
+      ],
+      "art1x": "atoms/portal_bookbinder-se-waist-1x.png",
+      "art4x": "atoms/portal_bookbinder-se-waist-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-right-torso",
+      "role": "upper torso",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        697,
+        16,
+        865,
+        350
+      ],
+      "raw": "atoms/portal_bookbinder-right-torso-raw.png",
+      "rawSize": [
+        168,
+        334
+      ],
+      "logicalSize": [
+        40,
+        80
+      ],
+      "art1x": "atoms/portal_bookbinder-right-torso-1x.png",
+      "art4x": "atoms/portal_bookbinder-right-torso-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-right-sleeve",
+      "role": "independent sleeve",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        690,
+        385,
+        830,
+        685
+      ],
+      "raw": "atoms/portal_bookbinder-right-sleeve-raw.png",
+      "rawSize": [
+        140,
+        300
+      ],
+      "logicalSize": [
+        35,
+        75
+      ],
+      "art1x": "atoms/portal_bookbinder-right-sleeve-1x.png",
+      "art4x": "atoms/portal_bookbinder-right-sleeve-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-right-waist",
+      "role": "independent utility waist",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        670,
+        723,
+        839,
+        1005
+      ],
+      "raw": "atoms/portal_bookbinder-right-waist-raw.png",
+      "rawSize": [
+        169,
+        282
+      ],
+      "logicalSize": [
+        41,
+        70
+      ],
+      "art1x": "atoms/portal_bookbinder-right-waist-1x.png",
+      "art4x": "atoms/portal_bookbinder-right-waist-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-ne-torso",
+      "role": "upper torso",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        951,
+        18,
+        1160,
+        347
+      ],
+      "raw": "atoms/portal_bookbinder-ne-torso-raw.png",
+      "rawSize": [
+        209,
+        329
+      ],
+      "logicalSize": [
+        50,
+        80
+      ],
+      "art1x": "atoms/portal_bookbinder-ne-torso-1x.png",
+      "art4x": "atoms/portal_bookbinder-ne-torso-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-ne-sleeve",
+      "role": "independent sleeve",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        976,
+        385,
+        1145,
+        684
+      ],
+      "raw": "atoms/portal_bookbinder-ne-sleeve-raw.png",
+      "rawSize": [
+        169,
+        299
+      ],
+      "logicalSize": [
+        41,
+        74
+      ],
+      "art1x": "atoms/portal_bookbinder-ne-sleeve-1x.png",
+      "art4x": "atoms/portal_bookbinder-ne-sleeve-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-ne-waist",
+      "role": "independent utility waist",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        919,
+        721,
+        1163,
+        997
+      ],
+      "raw": "atoms/portal_bookbinder-ne-waist-raw.png",
+      "rawSize": [
+        244,
+        276
+      ],
+      "logicalSize": [
+        61,
+        69
+      ],
+      "art1x": "atoms/portal_bookbinder-ne-waist-1x.png",
+      "art4x": "atoms/portal_bookbinder-ne-waist-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-up-torso",
+      "role": "upper torso",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        1245,
+        19,
+        1476,
+        350
+      ],
+      "raw": "atoms/portal_bookbinder-up-torso-raw.png",
+      "rawSize": [
+        231,
+        331
+      ],
+      "logicalSize": [
+        55,
+        80
+      ],
+      "art1x": "atoms/portal_bookbinder-up-torso-1x.png",
+      "art4x": "atoms/portal_bookbinder-up-torso-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-up-sleeve",
+      "role": "independent sleeve",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        1273,
+        388,
+        1444,
+        688
+      ],
+      "raw": "atoms/portal_bookbinder-up-sleeve-raw.png",
+      "rawSize": [
+        171,
+        300
+      ],
+      "logicalSize": [
+        42,
+        75
+      ],
+      "art1x": "atoms/portal_bookbinder-up-sleeve-1x.png",
+      "art4x": "atoms/portal_bookbinder-up-sleeve-4x.png"
+    },
+    {
+      "id": "portal_bookbinder-up-waist",
+      "role": "independent utility waist",
+      "source": "source/bookbinder.png",
+      "sourceSha256": "bc4571916c95555dd96a799a90a165e6a9183a5be98fc5323d89a4855ca2924a",
+      "rect": [
+        1216,
+        723,
+        1502,
+        1002
+      ],
+      "raw": "atoms/portal_bookbinder-up-waist-raw.png",
+      "rawSize": [
+        286,
+        279
+      ],
+      "logicalSize": [
+        71,
+        69
+      ],
+      "art1x": "atoms/portal_bookbinder-up-waist-1x.png",
+      "art4x": "atoms/portal_bookbinder-up-waist-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-down-torso",
+      "role": "upper torso",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        31,
+        27,
+        284,
+        380
+      ],
+      "raw": "atoms/creek_bridgekeeper-down-torso-raw.png",
+      "rawSize": [
+        253,
+        353
+      ],
+      "logicalSize": [
+        57,
+        80
+      ],
+      "art1x": "atoms/creek_bridgekeeper-down-torso-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-down-torso-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-down-sleeve",
+      "role": "independent sleeve",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        59,
+        427,
+        259,
+        731
+      ],
+      "raw": "atoms/creek_bridgekeeper-down-sleeve-raw.png",
+      "rawSize": [
+        200,
+        304
+      ],
+      "logicalSize": [
+        50,
+        76
+      ],
+      "art1x": "atoms/creek_bridgekeeper-down-sleeve-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-down-sleeve-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-down-waist",
+      "role": "independent utility waist",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        16,
+        792,
+        299,
+        999
+      ],
+      "raw": "atoms/creek_bridgekeeper-down-waist-raw.png",
+      "rawSize": [
+        283,
+        207
+      ],
+      "logicalSize": [
+        70,
+        51
+      ],
+      "art1x": "atoms/creek_bridgekeeper-down-waist-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-down-waist-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-se-torso",
+      "role": "upper torso",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        362,
+        25,
+        610,
+        382
+      ],
+      "raw": "atoms/creek_bridgekeeper-se-torso-raw.png",
+      "rawSize": [
+        248,
+        357
+      ],
+      "logicalSize": [
+        55,
+        80
+      ],
+      "art1x": "atoms/creek_bridgekeeper-se-torso-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-se-torso-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-se-sleeve",
+      "role": "independent sleeve",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        366,
+        430,
+        559,
+        725
+      ],
+      "raw": "atoms/creek_bridgekeeper-se-sleeve-raw.png",
+      "rawSize": [
+        193,
+        295
+      ],
+      "logicalSize": [
+        47,
+        73
+      ],
+      "art1x": "atoms/creek_bridgekeeper-se-sleeve-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-se-sleeve-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-se-waist",
+      "role": "independent utility waist",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        343,
+        788,
+        614,
+        996
+      ],
+      "raw": "atoms/creek_bridgekeeper-se-waist-raw.png",
+      "rawSize": [
+        271,
+        208
+      ],
+      "logicalSize": [
+        67,
+        51
+      ],
+      "art1x": "atoms/creek_bridgekeeper-se-waist-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-se-waist-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-right-torso",
+      "role": "upper torso",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        688,
+        29,
+        860,
+        380
+      ],
+      "raw": "atoms/creek_bridgekeeper-right-torso-raw.png",
+      "rawSize": [
+        172,
+        351
+      ],
+      "logicalSize": [
+        39,
+        80
+      ],
+      "art1x": "atoms/creek_bridgekeeper-right-torso-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-right-torso-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-right-sleeve",
+      "role": "independent sleeve",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        678,
+        430,
+        835,
+        735
+      ],
+      "raw": "atoms/creek_bridgekeeper-right-sleeve-raw.png",
+      "rawSize": [
+        157,
+        305
+      ],
+      "logicalSize": [
+        39,
+        76
+      ],
+      "art1x": "atoms/creek_bridgekeeper-right-sleeve-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-right-sleeve-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-right-waist",
+      "role": "independent utility waist",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        677,
+        789,
+        862,
+        992
+      ],
+      "raw": "atoms/creek_bridgekeeper-right-waist-raw.png",
+      "rawSize": [
+        185,
+        203
+      ],
+      "logicalSize": [
+        45,
+        50
+      ],
+      "art1x": "atoms/creek_bridgekeeper-right-waist-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-right-waist-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-ne-torso",
+      "role": "upper torso",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        937,
+        31,
+        1167,
+        380
+      ],
+      "raw": "atoms/creek_bridgekeeper-ne-torso-raw.png",
+      "rawSize": [
+        230,
+        349
+      ],
+      "logicalSize": [
+        52,
+        80
+      ],
+      "art1x": "atoms/creek_bridgekeeper-ne-torso-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-ne-torso-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-ne-sleeve",
+      "role": "independent sleeve",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        960,
+        430,
+        1167,
+        736
+      ],
+      "raw": "atoms/creek_bridgekeeper-ne-sleeve-raw.png",
+      "rawSize": [
+        207,
+        306
+      ],
+      "logicalSize": [
+        51,
+        76
+      ],
+      "art1x": "atoms/creek_bridgekeeper-ne-sleeve-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-ne-sleeve-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-ne-waist",
+      "role": "independent utility waist",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        920,
+        786,
+        1178,
+        992
+      ],
+      "raw": "atoms/creek_bridgekeeper-ne-waist-raw.png",
+      "rawSize": [
+        258,
+        206
+      ],
+      "logicalSize": [
+        64,
+        51
+      ],
+      "art1x": "atoms/creek_bridgekeeper-ne-waist-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-ne-waist-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-up-torso",
+      "role": "upper torso",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        1248,
+        28,
+        1504,
+        382
+      ],
+      "raw": "atoms/creek_bridgekeeper-up-torso-raw.png",
+      "rawSize": [
+        256,
+        354
+      ],
+      "logicalSize": [
+        57,
+        80
+      ],
+      "art1x": "atoms/creek_bridgekeeper-up-torso-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-up-torso-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-up-sleeve",
+      "role": "independent sleeve",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        1271,
+        428,
+        1480,
+        734
+      ],
+      "raw": "atoms/creek_bridgekeeper-up-sleeve-raw.png",
+      "rawSize": [
+        209,
+        306
+      ],
+      "logicalSize": [
+        51,
+        76
+      ],
+      "art1x": "atoms/creek_bridgekeeper-up-sleeve-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-up-sleeve-4x.png"
+    },
+    {
+      "id": "creek_bridgekeeper-up-waist",
+      "role": "independent utility waist",
+      "source": "source/bridgekeeper.png",
+      "sourceSha256": "2913b46a1a4971d35b18fdb9423b36a7492625eb86f23fed8e39e07cb0a6631a",
+      "rect": [
+        1233,
+        789,
+        1517,
+        987
+      ],
+      "raw": "atoms/creek_bridgekeeper-up-waist-raw.png",
+      "rawSize": [
+        284,
+        198
+      ],
+      "logicalSize": [
+        71,
+        49
+      ],
+      "art1x": "atoms/creek_bridgekeeper-up-waist-1x.png",
+      "art4x": "atoms/creek_bridgekeeper-up-waist-4x.png"
+    }
+  ]
+}

@@ -1,0 +1,1341 @@
+{
+  "scope": "Independent candidate PNGs; no shared asset registration, place these exact textures into current kit using localUv and preserve boxes/modes. Waist and down/up composite pieces are derived from stated raw sources.",
+  "candidateAtlasSha256": "b0d2690905193f9765024f570b851790b5ca2650a5194a3e88f9c9446c969a67",
+  "bindings": [
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "down",
+      "bone": "body",
+      "texture": "bound/6bc04a00ff6cd42740ad2e6c.png",
+      "sha256": "9379c9582303d6da997424a6f8f50a893c220e8ac5f0215e2e1283d09187da35",
+      "localUv": [
+        0,
+        0,
+        292,
+        240
+      ],
+      "box": [
+        -129.69,
+        -4,
+        259.38,
+        240
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "down",
+      "bone": "farArm",
+      "texture": "bound/9b0cd10bc2c397632bb8377c.png",
+      "sha256": "444a588295fcd1e3277df5aa81e64f9ecc6b42114675bfc5f3a145cfa086c072",
+      "localUv": [
+        0,
+        0,
+        136,
+        278
+      ],
+      "box": [
+        -68.21,
+        -43,
+        113.42,
+        153.9
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "down",
+      "bone": "nearArm",
+      "texture": "bound/9b0cd10bc2c397632bb8377c.png",
+      "sha256": "444a588295fcd1e3277df5aa81e64f9ecc6b42114675bfc5f3a145cfa086c072",
+      "localUv": [
+        0,
+        0,
+        136,
+        278
+      ],
+      "box": [
+        -46.18,
+        -45,
+        112.36,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "skirt",
+      "id": "dot-south_keeper-skirt",
+      "direction": "down",
+      "bone": "skirt",
+      "texture": "bound/ea7808bf8ba346b40e35555f.png",
+      "sha256": "3c8cdd878378db3bec831afbd01163bd6726bf8f35882c3f9387d10b9735190a",
+      "localUv": [
+        0,
+        0,
+        264,
+        176
+      ],
+      "box": [
+        0,
+        0,
+        224,
+        155
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "se",
+      "bone": "body",
+      "texture": "bound/93b9d9b271ee5f5b76f1c082.png",
+      "sha256": "cd1c6933de1cf1687b5bff89de0ad4d225d3066a4451d551e2b2dfefb2c8ae0d",
+      "localUv": [
+        0,
+        0,
+        262,
+        235
+      ],
+      "box": [
+        -100.52,
+        -4,
+        241.04,
+        240
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "se",
+      "bone": "farArm",
+      "texture": "bound/c09caab9ff75f3962068f757.png",
+      "sha256": "768bb513f46042fe5b4c24cdd11dcd8c5c74053e5079e2a267767a0b5bfbdf74",
+      "localUv": [
+        0,
+        0,
+        162,
+        281
+      ],
+      "box": [
+        -12.01,
+        -27,
+        71.02,
+        138.7
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "se",
+      "bone": "nearArm",
+      "texture": "bound/c09caab9ff75f3962068f757.png",
+      "sha256": "768bb513f46042fe5b4c24cdd11dcd8c5c74053e5079e2a267767a0b5bfbdf74",
+      "localUv": [
+        0,
+        0,
+        162,
+        281
+      ],
+      "box": [
+        -63.69,
+        -46,
+        130.38,
+        156.75
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "skirt",
+      "id": "dot-south_keeper-skirt",
+      "direction": "se",
+      "bone": "skirt",
+      "texture": "bound/ddbc05950791f2ecbe9b0e57.png",
+      "sha256": "5c9867b6cac8a3c4e4dac7fef962b78daaa814a15b17fde0a68beb1a00e86636",
+      "localUv": [
+        0,
+        0,
+        234,
+        173
+      ],
+      "box": [
+        0,
+        0,
+        224,
+        155
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "right",
+      "bone": "body",
+      "texture": "bound/b6a0e81d99f95f99face8601.png",
+      "sha256": "bff81169e478ee60304d70729986581f501604b6b6ace00623bab86dcb257348",
+      "localUv": [
+        0,
+        0,
+        178,
+        233
+      ],
+      "box": [
+        -86.48,
+        -4,
+        187.95,
+        240
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "right",
+      "bone": "farArm",
+      "texture": "bound/44974de937721809ab30f178.png",
+      "sha256": "16781641bb889b439d16870b322ba6cc143cfbda510221a86319e0cb091bee5d",
+      "localUv": [
+        0,
+        0,
+        133,
+        279
+      ],
+      "box": [
+        -51.12,
+        -37,
+        110.24,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "right",
+      "bone": "nearArm",
+      "texture": "bound/44974de937721809ab30f178.png",
+      "sha256": "16781641bb889b439d16870b322ba6cc143cfbda510221a86319e0cb091bee5d",
+      "localUv": [
+        0,
+        0,
+        133,
+        279
+      ],
+      "box": [
+        -51.12,
+        -37,
+        110.24,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "skirt",
+      "id": "dot-south_keeper-skirt",
+      "direction": "right",
+      "bone": "skirt",
+      "texture": "bound/e87bef098e0a2411a58743b6.png",
+      "sha256": "0e049c6aac52c6eef7dc5c5ad36f0b73b0423b2fbd4191776e882dc9c02ef83c",
+      "localUv": [
+        0,
+        0,
+        178,
+        172
+      ],
+      "box": [
+        0,
+        0,
+        165,
+        155
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "ne",
+      "bone": "body",
+      "texture": "bound/5708ae7cdbe6e3ee672f43fe.png",
+      "sha256": "5d5a18052dc134b1641faab64b502b0e3fa937ae6997997423b2a05e72029e04",
+      "localUv": [
+        0,
+        0,
+        244,
+        235
+      ],
+      "box": [
+        -114.66,
+        -4,
+        225.32,
+        240
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "ne",
+      "bone": "farArm",
+      "texture": "bound/059de4f9c626eb4303ecc801.png",
+      "sha256": "ff1b20975e255afd95ef7f574b734bc223fe18894793303ead6fb290791cf3b2",
+      "localUv": [
+        0,
+        0,
+        173,
+        280
+      ],
+      "box": [
+        -42.4,
+        -39,
+        84.8,
+        150.1
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "ne",
+      "bone": "nearArm",
+      "texture": "bound/059de4f9c626eb4303ecc801.png",
+      "sha256": "ff1b20975e255afd95ef7f574b734bc223fe18894793303ead6fb290791cf3b2",
+      "localUv": [
+        0,
+        0,
+        173,
+        280
+      ],
+      "box": [
+        -55.45,
+        -37,
+        121.9,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "skirt",
+      "id": "dot-south_keeper-skirt",
+      "direction": "ne",
+      "bone": "skirt",
+      "texture": "bound/e61e5fbd629e3cbdcff47c98.png",
+      "sha256": "a2681c85b0215f06f56638327683dd412c6c943b7691abe3e8ae2dcca167e379",
+      "localUv": [
+        0,
+        0,
+        231,
+        173
+      ],
+      "box": [
+        0,
+        0,
+        224,
+        155
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "up",
+      "bone": "body",
+      "texture": "bound/462e3c458c31ba284f459741.png",
+      "sha256": "eb95f703667ccb2498ab7f1bfc132c1b83158719e087b3a787df071693895ddc",
+      "localUv": [
+        0,
+        0,
+        291,
+        235
+      ],
+      "box": [
+        -129.69,
+        -4,
+        259.38,
+        240
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "up",
+      "bone": "farArm",
+      "texture": "bound/62b8f943510970c596052a14.png",
+      "sha256": "090a209c137c33cdca56db718dd5aa5db2b397406b6b0156eaad1152e6ecca8d",
+      "localUv": [
+        0,
+        0,
+        137,
+        280
+      ],
+      "box": [
+        -68.21,
+        -45,
+        113.42,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "coat",
+      "id": "dot-south_keeper-coat",
+      "direction": "up",
+      "bone": "nearArm",
+      "texture": "bound/62b8f943510970c596052a14.png",
+      "sha256": "090a209c137c33cdca56db718dd5aa5db2b397406b6b0156eaad1152e6ecca8d",
+      "localUv": [
+        0,
+        0,
+        137,
+        280
+      ],
+      "box": [
+        -46.21,
+        -45,
+        113.42,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "south_keeper",
+      "slot": "skirt",
+      "id": "dot-south_keeper-skirt",
+      "direction": "up",
+      "bone": "skirt",
+      "texture": "bound/4c7271be0ac388e7781f1d6c.png",
+      "sha256": "0b24fba62d098d4c362d613b0e8d73d1a6a030753557456f13abdb8fd11960ff",
+      "localUv": [
+        0,
+        0,
+        255,
+        173
+      ],
+      "box": [
+        0,
+        0,
+        224,
+        155
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "down",
+      "bone": "body",
+      "texture": "bound/03dc09f8cff361187bfe3a13.png",
+      "sha256": "abc9538f244fb74c454fc300e904013fc9e113411d1cc5f36504d04086b880df",
+      "localUv": [
+        0,
+        0,
+        229,
+        333
+      ],
+      "box": [
+        -112.86,
+        -4,
+        225.72,
+        248
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "down",
+      "bone": "farArm",
+      "texture": "bound/370f4cdf08d1a87c2dc1b4f2.png",
+      "sha256": "fa8602014934a414f175d65d3ad4c0df390eaac67bca9ac1b6bf425558a80d57",
+      "localUv": [
+        0,
+        0,
+        165,
+        299
+      ],
+      "box": [
+        -68.21,
+        -43,
+        113.42,
+        153.9
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "down",
+      "bone": "nearArm",
+      "texture": "bound/370f4cdf08d1a87c2dc1b4f2.png",
+      "sha256": "fa8602014934a414f175d65d3ad4c0df390eaac67bca9ac1b6bf425558a80d57",
+      "localUv": [
+        0,
+        0,
+        165,
+        299
+      ],
+      "box": [
+        -46.18,
+        -45,
+        112.36,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "skirt",
+      "id": "dot-portal_bookbinder-skirt",
+      "direction": "down",
+      "bone": "skirt",
+      "texture": "bound/83dc9ab5d3fa2a7dd65dd5d6.png",
+      "sha256": "15bb6715e8957b7de12eea6a6a64c2b787963571e4548a9be5976674e3801414",
+      "localUv": [
+        0,
+        0,
+        282,
+        278
+      ],
+      "box": [
+        0,
+        0,
+        224,
+        130
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "se",
+      "bone": "body",
+      "texture": "bound/3f51916b99a95ced8bd3b003.png",
+      "sha256": "e3f75e75385d30ff4f16f9a98a50cc270f38ad3e681b201cd3a6811cb240ff99",
+      "localUv": [
+        0,
+        0,
+        228,
+        335
+      ],
+      "box": [
+        -84.88,
+        -4,
+        209.76,
+        248
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "se",
+      "bone": "farArm",
+      "texture": "bound/7c16f364cf561ed6d4bdbb3e.png",
+      "sha256": "23135c36cfbd7da0f4eb4884d74ab6694e8e75359038945825067346b7e90900",
+      "localUv": [
+        0,
+        0,
+        168,
+        297
+      ],
+      "box": [
+        -12.01,
+        -27,
+        71.02,
+        138.7
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "se",
+      "bone": "nearArm",
+      "texture": "bound/7c16f364cf561ed6d4bdbb3e.png",
+      "sha256": "23135c36cfbd7da0f4eb4884d74ab6694e8e75359038945825067346b7e90900",
+      "localUv": [
+        0,
+        0,
+        168,
+        297
+      ],
+      "box": [
+        -63.69,
+        -46,
+        130.38,
+        156.75
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "skirt",
+      "id": "dot-portal_bookbinder-skirt",
+      "direction": "se",
+      "bone": "skirt",
+      "texture": "bound/c4e3453ab1d13a296ffd2faf.png",
+      "sha256": "fbef0e824c7c618a76bae38c0694ba650b10c91611f1b00a30ce11008dfce857",
+      "localUv": [
+        0,
+        0,
+        246,
+        280
+      ],
+      "box": [
+        0,
+        0,
+        224,
+        130
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "right",
+      "bone": "body",
+      "texture": "bound/ab114615efbf90a494bfc2c9.png",
+      "sha256": "46e4b879ff9a6728a64d788bab3d25abb7b43b2b648d795a2098957a1f6f3029",
+      "localUv": [
+        0,
+        0,
+        168,
+        334
+      ],
+      "box": [
+        -86.48,
+        -4,
+        187.95,
+        248
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "right",
+      "bone": "farArm",
+      "texture": "bound/a7a58ef09c1f5f08d664d5fc.png",
+      "sha256": "21c9b36789f0d71cd296867c7205716beedd9e652f965449d81c6acdb4f99e46",
+      "localUv": [
+        0,
+        0,
+        140,
+        300
+      ],
+      "box": [
+        -51.12,
+        -37,
+        110.24,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "right",
+      "bone": "nearArm",
+      "texture": "bound/a7a58ef09c1f5f08d664d5fc.png",
+      "sha256": "21c9b36789f0d71cd296867c7205716beedd9e652f965449d81c6acdb4f99e46",
+      "localUv": [
+        0,
+        0,
+        140,
+        300
+      ],
+      "box": [
+        -51.12,
+        -37,
+        110.24,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "skirt",
+      "id": "dot-portal_bookbinder-skirt",
+      "direction": "right",
+      "bone": "skirt",
+      "texture": "bound/c1142980ac6b388154bc2a41.png",
+      "sha256": "3be7942e9079bb11dbf8ab6094c75d6066cc5b708c66fa5087326eb719c5cc90",
+      "localUv": [
+        0,
+        0,
+        169,
+        282
+      ],
+      "box": [
+        0,
+        0,
+        165,
+        130
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "ne",
+      "bone": "body",
+      "texture": "bound/060d2ac090a32371949621b4.png",
+      "sha256": "8675eac31d10ed1b9462503597c0e379a6ac5ec629afa0a252d8ed9db00121b3",
+      "localUv": [
+        0,
+        0,
+        209,
+        329
+      ],
+      "box": [
+        -100.04,
+        -4,
+        196.08,
+        248
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "ne",
+      "bone": "farArm",
+      "texture": "bound/5a1bacb3f711d128f27bdc6e.png",
+      "sha256": "00613dab119ce482162cc76dd1599bb55f76cc8d4c3fed84a7c7563e95d31aa6",
+      "localUv": [
+        0,
+        0,
+        169,
+        299
+      ],
+      "box": [
+        -42.4,
+        -39,
+        84.8,
+        150.1
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "ne",
+      "bone": "nearArm",
+      "texture": "bound/5a1bacb3f711d128f27bdc6e.png",
+      "sha256": "00613dab119ce482162cc76dd1599bb55f76cc8d4c3fed84a7c7563e95d31aa6",
+      "localUv": [
+        0,
+        0,
+        169,
+        299
+      ],
+      "box": [
+        -55.45,
+        -37,
+        121.9,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "skirt",
+      "id": "dot-portal_bookbinder-skirt",
+      "direction": "ne",
+      "bone": "skirt",
+      "texture": "bound/e00b632a5fe2f05aaedc0c71.png",
+      "sha256": "8e210bdc735d1952177bc2e451df41ad2ac8c3811bc132e7c7a78edc1a495c4f",
+      "localUv": [
+        0,
+        0,
+        244,
+        276
+      ],
+      "box": [
+        0,
+        0,
+        224,
+        130
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "up",
+      "bone": "body",
+      "texture": "bound/a598ff542c469db67097c5db.png",
+      "sha256": "9e906bd5902884e31ebb692258b5ad4aa010449600b9a5f9ba497dee35b6130e",
+      "localUv": [
+        0,
+        0,
+        231,
+        331
+      ],
+      "box": [
+        -112.86,
+        -4,
+        225.72,
+        248
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "up",
+      "bone": "farArm",
+      "texture": "bound/a88aab6b8dca0309922e91db.png",
+      "sha256": "991db32099255ecaf0df5e9172b1489f247763db9355db2133dc57aed7306839",
+      "localUv": [
+        0,
+        0,
+        171,
+        300
+      ],
+      "box": [
+        -68.21,
+        -45,
+        113.42,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "coat",
+      "id": "dot-portal_bookbinder-coat",
+      "direction": "up",
+      "bone": "nearArm",
+      "texture": "bound/a88aab6b8dca0309922e91db.png",
+      "sha256": "991db32099255ecaf0df5e9172b1489f247763db9355db2133dc57aed7306839",
+      "localUv": [
+        0,
+        0,
+        171,
+        300
+      ],
+      "box": [
+        -46.21,
+        -45,
+        113.42,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "portal_bookbinder",
+      "slot": "skirt",
+      "id": "dot-portal_bookbinder-skirt",
+      "direction": "up",
+      "bone": "skirt",
+      "texture": "bound/bdcc731231ac16266a16002c.png",
+      "sha256": "5f204f84ba2d2a67f868d9b845a066f9c2f4359c087fe7b4c6291e808706ff62",
+      "localUv": [
+        0,
+        0,
+        286,
+        279
+      ],
+      "box": [
+        0,
+        0,
+        224,
+        130
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "down",
+      "bone": "body",
+      "texture": "bound/7cb5fe46ca68e331feb36c40.png",
+      "sha256": "689dfa16743de1a6b7e6898e199eaa9a0e37349e5e675138b9a2902a5b4611e8",
+      "localUv": [
+        0,
+        0,
+        253,
+        353
+      ],
+      "box": [
+        -112.86,
+        -4,
+        225.72,
+        248
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "down",
+      "bone": "farArm",
+      "texture": "bound/524c2e1343c339b573c75957.png",
+      "sha256": "7e9aa1bcc1635dd536e4041ba0226842e725f15891e04c85ed12eddac76d7b10",
+      "localUv": [
+        0,
+        0,
+        200,
+        304
+      ],
+      "box": [
+        -68.21,
+        -43,
+        113.42,
+        153.9
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "down",
+      "bone": "nearArm",
+      "texture": "bound/524c2e1343c339b573c75957.png",
+      "sha256": "7e9aa1bcc1635dd536e4041ba0226842e725f15891e04c85ed12eddac76d7b10",
+      "localUv": [
+        0,
+        0,
+        200,
+        304
+      ],
+      "box": [
+        -46.18,
+        -45,
+        112.36,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "skirt",
+      "id": "dot-creek_bridgekeeper-skirt",
+      "direction": "down",
+      "bone": "skirt",
+      "texture": "bound/7bdbe2a559928b18080cf333.png",
+      "sha256": "9ed8ddfecf5275d0b70a91a95de18513c117954b7e754b7a62d3e5f4aedf7699",
+      "localUv": [
+        0,
+        0,
+        283,
+        207
+      ],
+      "box": [
+        0,
+        0,
+        224,
+        105
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "se",
+      "bone": "body",
+      "texture": "bound/bb636f3475429b32ca347262.png",
+      "sha256": "8048fbf6fb34205044614b03a6fc572eaacf8baca4ce694b1fff426befe33dd4",
+      "localUv": [
+        0,
+        0,
+        248,
+        357
+      ],
+      "box": [
+        -84.88,
+        -4,
+        209.76,
+        248
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "se",
+      "bone": "farArm",
+      "texture": "bound/382f255d9cd2e82bf9cc437e.png",
+      "sha256": "45dd8a3a9b973e8dc6c3b5f301ddfada39c4115361c2b7da55ab71530f59f5ec",
+      "localUv": [
+        0,
+        0,
+        193,
+        295
+      ],
+      "box": [
+        -12.01,
+        -27,
+        71.02,
+        138.7
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "se",
+      "bone": "nearArm",
+      "texture": "bound/382f255d9cd2e82bf9cc437e.png",
+      "sha256": "45dd8a3a9b973e8dc6c3b5f301ddfada39c4115361c2b7da55ab71530f59f5ec",
+      "localUv": [
+        0,
+        0,
+        193,
+        295
+      ],
+      "box": [
+        -63.69,
+        -46,
+        130.38,
+        156.75
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "skirt",
+      "id": "dot-creek_bridgekeeper-skirt",
+      "direction": "se",
+      "bone": "skirt",
+      "texture": "bound/68eb564bcf759f56cff9f440.png",
+      "sha256": "a9449df836d4c3728915ce30eb6ae1588971e97d45614ddd05500579c06ce1d9",
+      "localUv": [
+        0,
+        0,
+        271,
+        208
+      ],
+      "box": [
+        0,
+        0,
+        224,
+        105
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "right",
+      "bone": "body",
+      "texture": "bound/18b9cf0c4e13bfb3c98ebd5b.png",
+      "sha256": "2b4dcc0a9b3e5a8e1a85b0281fb6c8cdb3d5aeddec2d3de7a28c5f5af9e862fe",
+      "localUv": [
+        0,
+        0,
+        172,
+        351
+      ],
+      "box": [
+        -86.48,
+        -4,
+        187.95,
+        248
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "right",
+      "bone": "farArm",
+      "texture": "bound/3186cfd378ff9b0c6304ab77.png",
+      "sha256": "db5794233951ce4214993cba3b68be43f21731d345cc5e8d4cfb6b50bbd6c3d9",
+      "localUv": [
+        0,
+        0,
+        157,
+        305
+      ],
+      "box": [
+        -51.12,
+        -37,
+        110.24,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "right",
+      "bone": "nearArm",
+      "texture": "bound/3186cfd378ff9b0c6304ab77.png",
+      "sha256": "db5794233951ce4214993cba3b68be43f21731d345cc5e8d4cfb6b50bbd6c3d9",
+      "localUv": [
+        0,
+        0,
+        157,
+        305
+      ],
+      "box": [
+        -51.12,
+        -37,
+        110.24,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "skirt",
+      "id": "dot-creek_bridgekeeper-skirt",
+      "direction": "right",
+      "bone": "skirt",
+      "texture": "bound/c2ebda1d600fc11d46dcb30d.png",
+      "sha256": "820e0fd54260233cad9271f3a916d5d0ea53f4111cf96431473c896a4e13896b",
+      "localUv": [
+        0,
+        0,
+        185,
+        203
+      ],
+      "box": [
+        0,
+        0,
+        165,
+        105
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "ne",
+      "bone": "body",
+      "texture": "bound/fbd212b9cd1329e2a751dfca.png",
+      "sha256": "eb8d7581484705352e3ea4cc2378992827cd560c6646cf846d570b7c5eab5242",
+      "localUv": [
+        0,
+        0,
+        230,
+        349
+      ],
+      "box": [
+        -100.04,
+        -4,
+        196.08,
+        248
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "ne",
+      "bone": "farArm",
+      "texture": "bound/2ab882726026f2f57bcfa7ae.png",
+      "sha256": "9ebacefc45e562d64eba9f8ce30a88219a7ce7e9c7bdcfee46a7f69df4439ea7",
+      "localUv": [
+        0,
+        0,
+        207,
+        306
+      ],
+      "box": [
+        -42.4,
+        -39,
+        84.8,
+        150.1
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "ne",
+      "bone": "nearArm",
+      "texture": "bound/2ab882726026f2f57bcfa7ae.png",
+      "sha256": "9ebacefc45e562d64eba9f8ce30a88219a7ce7e9c7bdcfee46a7f69df4439ea7",
+      "localUv": [
+        0,
+        0,
+        207,
+        306
+      ],
+      "box": [
+        -55.45,
+        -37,
+        121.9,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "skirt",
+      "id": "dot-creek_bridgekeeper-skirt",
+      "direction": "ne",
+      "bone": "skirt",
+      "texture": "bound/af73fda8ac79d1a16f4b17c4.png",
+      "sha256": "e86e323cc4b37ed159b27c1e5cadb9b3c8cc6adfeefa31ef96a0059c5b90e204",
+      "localUv": [
+        0,
+        0,
+        258,
+        206
+      ],
+      "box": [
+        0,
+        0,
+        224,
+        105
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "up",
+      "bone": "body",
+      "texture": "bound/f89d8d1d589df0965c47e995.png",
+      "sha256": "a597df895448a913f6574b155985b0ebd7004c309db15b9b08a38aae6035d115",
+      "localUv": [
+        0,
+        0,
+        256,
+        354
+      ],
+      "box": [
+        -112.86,
+        -4,
+        225.72,
+        248
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "up",
+      "bone": "farArm",
+      "texture": "bound/245113a69f4b7d3932524004.png",
+      "sha256": "79c28068df6c001b8e1dae2d9523919e7a923a5c224aefd584c1d03d4dd19198",
+      "localUv": [
+        0,
+        0,
+        209,
+        306
+      ],
+      "box": [
+        -68.21,
+        -45,
+        113.42,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "coat",
+      "id": "dot-creek_bridgekeeper-coat",
+      "direction": "up",
+      "bone": "nearArm",
+      "texture": "bound/245113a69f4b7d3932524004.png",
+      "sha256": "79c28068df6c001b8e1dae2d9523919e7a923a5c224aefd584c1d03d4dd19198",
+      "localUv": [
+        0,
+        0,
+        209,
+        306
+      ],
+      "box": [
+        -46.21,
+        -45,
+        113.42,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "creek_bridgekeeper",
+      "slot": "skirt",
+      "id": "dot-creek_bridgekeeper-skirt",
+      "direction": "up",
+      "bone": "skirt",
+      "texture": "bound/9991830a436e9962facc56f2.png",
+      "sha256": "0475ff9d8a1843206613f19b68439f014fa5aa6b734b3b078b9949862d8c53db",
+      "localUv": [
+        0,
+        0,
+        284,
+        198
+      ],
+      "box": [
+        0,
+        0,
+        224,
+        105
+      ],
+      "mode": "replace"
+    }
+  ]
+}
