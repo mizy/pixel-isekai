@@ -1,0 +1,2540 @@
+{
+  "footwear-four-way": [
+    {
+      "host": "male",
+      "left": "socks/dawn",
+      "right": "shoes/dot-farmer-shoes",
+      "worstDirection": "down",
+      "worst": {
+        "direction": "down",
+        "status": "OBSERVED",
+        "route": "LEFT_AND_INTERACTION",
+        "current": {
+          "standard": 0,
+          "swapLeft": 12.8784,
+          "swapRight": 0,
+          "both": 16.5084
+        },
+        "isolatedExcess": {
+          "left": 12.8784,
+          "right": 0,
+          "interaction": 3.6301
+        },
+        "flags": {
+          "left": true,
+          "right": false,
+          "interaction": true
+        },
+        "tolerancePercentPoint": 1
+      },
+      "routeCounts": {
+        "LEFT_AND_INTERACTION": 1,
+        "PAIR_RESCUES_SINGLE": 5,
+        "NO_OBSERVED_REGRESSION": 2
+      },
+      "samples": [
+        {
+          "direction": "down",
+          "status": "OBSERVED",
+          "route": "LEFT_AND_INTERACTION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 12.8784,
+            "swapRight": 0,
+            "both": 16.5084
+          },
+          "isolatedExcess": {
+            "left": 12.8784,
+            "right": 0,
+            "interaction": 3.6301
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": true
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "se",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.4891,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 5.4891,
+            "right": 0,
+            "interaction": -5.4891
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "right",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "ne",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 6.5564,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 6.5007,
+            "right": -0.0557,
+            "interaction": -6.5564
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "up",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 13.0228,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 13.0228,
+            "right": 0,
+            "interaction": -13.0228
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "nw",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 6.5564,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 6.5007,
+            "right": -0.0557,
+            "interaction": -6.5564
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "left",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "sw",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.4891,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 5.4891,
+            "right": 0,
+            "interaction": -5.4891
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        }
+      ],
+      "note": "Diagnostic attribution on candidate control only; pair restrictions remain until explicitly calibrated."
+    },
+    {
+      "host": "male",
+      "left": "socks/dawn",
+      "right": "shoes/dot-balo-shoes",
+      "worstDirection": "down",
+      "worst": {
+        "direction": "down",
+        "status": "OBSERVED",
+        "route": "LEFT_SINGLE",
+        "current": {
+          "standard": 0,
+          "swapLeft": 12.8784,
+          "swapRight": 0,
+          "both": 13.45
+        },
+        "isolatedExcess": {
+          "left": 12.8784,
+          "right": 0,
+          "interaction": 0.5716
+        },
+        "flags": {
+          "left": true,
+          "right": false,
+          "interaction": false
+        },
+        "tolerancePercentPoint": 1
+      },
+      "routeCounts": {
+        "LEFT_SINGLE": 4,
+        "PAIR_RESCUES_SINGLE": 2,
+        "NO_OBSERVED_REGRESSION": 2
+      },
+      "samples": [
+        {
+          "direction": "down",
+          "status": "OBSERVED",
+          "route": "LEFT_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 12.8784,
+            "swapRight": 0,
+            "both": 13.45
+          },
+          "isolatedExcess": {
+            "left": 12.8784,
+            "right": 0,
+            "interaction": 0.5716
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "se",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.4891,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 5.4891,
+            "right": 0,
+            "interaction": -5.4891
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "right",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "ne",
+          "status": "OBSERVED",
+          "route": "LEFT_SINGLE",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 6.5564,
+            "swapRight": 0,
+            "both": 7.3389
+          },
+          "isolatedExcess": {
+            "left": 6.5007,
+            "right": -0.0557,
+            "interaction": 0.7825
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "up",
+          "status": "OBSERVED",
+          "route": "LEFT_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 13.0228,
+            "swapRight": 0,
+            "both": 13.8889
+          },
+          "isolatedExcess": {
+            "left": 13.0228,
+            "right": 0,
+            "interaction": 0.8661
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "nw",
+          "status": "OBSERVED",
+          "route": "LEFT_SINGLE",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 6.5564,
+            "swapRight": 0,
+            "both": 7.3389
+          },
+          "isolatedExcess": {
+            "left": 6.5007,
+            "right": -0.0557,
+            "interaction": 0.7825
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "left",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "sw",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.4891,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 5.4891,
+            "right": 0,
+            "interaction": -5.4891
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        }
+      ],
+      "note": "Diagnostic attribution on candidate control only; pair restrictions remain until explicitly calibrated."
+    },
+    {
+      "host": "male",
+      "left": "socks/dawn",
+      "right": "shoes/dawn",
+      "worstDirection": "se",
+      "worst": {
+        "direction": "se",
+        "status": "OBSERVED",
+        "route": "PAIR_RESCUES_SINGLE",
+        "current": {
+          "standard": 0,
+          "swapLeft": 5.4891,
+          "swapRight": 0,
+          "both": 0
+        },
+        "isolatedExcess": {
+          "left": 5.4891,
+          "right": 0,
+          "interaction": -5.4891
+        },
+        "flags": {
+          "left": true,
+          "right": false,
+          "interaction": false
+        },
+        "tolerancePercentPoint": 1
+      },
+      "routeCounts": {
+        "PAIR_RESCUES_SINGLE": 6,
+        "NO_OBSERVED_REGRESSION": 2
+      },
+      "samples": [
+        {
+          "direction": "down",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 12.8784,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 12.8784,
+            "right": 0,
+            "interaction": -12.8784
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "se",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.4891,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 5.4891,
+            "right": 0,
+            "interaction": -5.4891
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "right",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "ne",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 6.5564,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 6.5007,
+            "right": -0.0557,
+            "interaction": -6.5564
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "up",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 13.0228,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 13.0228,
+            "right": 0,
+            "interaction": -13.0228
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "nw",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 6.5564,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 6.5007,
+            "right": -0.0557,
+            "interaction": -6.5564
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "left",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "sw",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.4891,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 5.4891,
+            "right": 0,
+            "interaction": -5.4891
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        }
+      ],
+      "note": "Diagnostic attribution on candidate control only; pair restrictions remain until explicitly calibrated."
+    },
+    {
+      "host": "male",
+      "left": "socks/zip-market-perfumer-socks",
+      "right": "shoes/dot-forest_hunter-shoes",
+      "worstDirection": "se",
+      "worst": {
+        "direction": "se",
+        "status": "OBSERVED",
+        "route": "LEFT_SINGLE",
+        "current": {
+          "standard": 0,
+          "swapLeft": 5.3895,
+          "swapRight": 0,
+          "both": 5.5349
+        },
+        "isolatedExcess": {
+          "left": 5.3895,
+          "right": 0,
+          "interaction": 0.1453
+        },
+        "flags": {
+          "left": true,
+          "right": false,
+          "interaction": false
+        },
+        "tolerancePercentPoint": 1
+      },
+      "routeCounts": {
+        "NO_OBSERVED_REGRESSION": 6,
+        "LEFT_SINGLE": 2
+      },
+      "samples": [
+        {
+          "direction": "down",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "se",
+          "status": "OBSERVED",
+          "route": "LEFT_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.3895,
+            "swapRight": 0,
+            "both": 5.5349
+          },
+          "isolatedExcess": {
+            "left": 5.3895,
+            "right": 0,
+            "interaction": 0.1453
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "right",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "ne",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 0,
+            "swapRight": 0.0554,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": -0.0557,
+            "right": -0.0003,
+            "interaction": -0.0557
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "up",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "nw",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 0,
+            "swapRight": 0.0554,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": -0.0557,
+            "right": -0.0003,
+            "interaction": -0.0557
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "left",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "sw",
+          "status": "OBSERVED",
+          "route": "LEFT_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.3895,
+            "swapRight": 0,
+            "both": 5.5349
+          },
+          "isolatedExcess": {
+            "left": 5.3895,
+            "right": 0,
+            "interaction": 0.1453
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        }
+      ],
+      "note": "Diagnostic attribution on candidate control only; pair restrictions remain until explicitly calibrated."
+    },
+    {
+      "host": "male",
+      "left": "socks/zip-tower-scribe-socks",
+      "right": "shoes/dot-pip-shoes",
+      "worstDirection": "se",
+      "worst": {
+        "direction": "se",
+        "status": "OBSERVED",
+        "route": "INTERACTION_ONLY",
+        "current": {
+          "standard": 0,
+          "swapLeft": 0,
+          "swapRight": 0,
+          "both": 4.0331
+        },
+        "isolatedExcess": {
+          "left": 0,
+          "right": 0,
+          "interaction": 4.0331
+        },
+        "flags": {
+          "left": false,
+          "right": false,
+          "interaction": true
+        },
+        "tolerancePercentPoint": 1
+      },
+      "routeCounts": {
+        "NO_OBSERVED_REGRESSION": 6,
+        "INTERACTION_ONLY": 2
+      },
+      "samples": [
+        {
+          "direction": "down",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "se",
+          "status": "OBSERVED",
+          "route": "INTERACTION_ONLY",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 4.0331
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 4.0331
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": true
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "right",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "ne",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": -0.0557,
+            "right": -0.0557,
+            "interaction": -0.0557
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "up",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "nw",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": -0.0557,
+            "right": -0.0557,
+            "interaction": -0.0557
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "left",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "sw",
+          "status": "OBSERVED",
+          "route": "INTERACTION_ONLY",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 4.0331
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 4.0331
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": true
+          },
+          "tolerancePercentPoint": 1
+        }
+      ],
+      "note": "Diagnostic attribution on candidate control only; pair restrictions remain until explicitly calibrated."
+    },
+    {
+      "host": "female",
+      "left": "socks/dawn",
+      "right": "shoes/dot-balo-shoes",
+      "worstDirection": "se",
+      "worst": {
+        "direction": "se",
+        "status": "OBSERVED",
+        "route": "NO_OBSERVED_REGRESSION",
+        "current": {
+          "standard": 0,
+          "swapLeft": 0,
+          "swapRight": 0,
+          "both": 0
+        },
+        "isolatedExcess": {
+          "left": 0,
+          "right": 0,
+          "interaction": 0
+        },
+        "flags": {
+          "left": false,
+          "right": false,
+          "interaction": false
+        },
+        "tolerancePercentPoint": 1
+      },
+      "routeCounts": {
+        "PAIR_RESCUES_SINGLE": 1,
+        "NO_OBSERVED_REGRESSION": 7
+      },
+      "samples": [
+        {
+          "direction": "down",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 13.7151,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 13.7151,
+            "right": 0,
+            "interaction": -13.7151
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "se",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "right",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "ne",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "up",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0.0742,
+            "swapLeft": 0.0724,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": -0.0019,
+            "right": -0.0742,
+            "interaction": -0.0742
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "nw",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "left",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "sw",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        }
+      ],
+      "note": "Diagnostic attribution on candidate control only; pair restrictions remain until explicitly calibrated."
+    }
+  ],
+  "footwear-four-way-after": [
+    {
+      "host": "male",
+      "left": "socks/dawn",
+      "right": "shoes/dot-farmer-shoes",
+      "worstDirection": "down",
+      "worst": {
+        "direction": "down",
+        "status": "OBSERVED",
+        "route": "LEFT_AND_INTERACTION",
+        "current": {
+          "standard": 0,
+          "swapLeft": 12.8784,
+          "swapRight": 0,
+          "both": 16.5084
+        },
+        "isolatedExcess": {
+          "left": 12.8784,
+          "right": 0,
+          "interaction": 3.6301
+        },
+        "flags": {
+          "left": true,
+          "right": false,
+          "interaction": true
+        },
+        "tolerancePercentPoint": 1
+      },
+      "routeCounts": {
+        "LEFT_AND_INTERACTION": 1,
+        "PAIR_RESCUES_SINGLE": 5,
+        "NO_OBSERVED_REGRESSION": 2
+      },
+      "samples": [
+        {
+          "direction": "down",
+          "status": "OBSERVED",
+          "route": "LEFT_AND_INTERACTION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 12.8784,
+            "swapRight": 0,
+            "both": 16.5084
+          },
+          "isolatedExcess": {
+            "left": 12.8784,
+            "right": 0,
+            "interaction": 3.6301
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": true
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "se",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.4891,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 5.4891,
+            "right": 0,
+            "interaction": -5.4891
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "right",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "ne",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 6.5564,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 6.5007,
+            "right": -0.0557,
+            "interaction": -6.5564
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "up",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 13.0228,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 13.0228,
+            "right": 0,
+            "interaction": -13.0228
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "nw",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 6.5564,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 6.5007,
+            "right": -0.0557,
+            "interaction": -6.5564
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "left",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "sw",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.4891,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 5.4891,
+            "right": 0,
+            "interaction": -5.4891
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        }
+      ],
+      "note": "Diagnostic attribution on candidate control only; pair restrictions remain until explicitly calibrated."
+    },
+    {
+      "host": "male",
+      "left": "socks/dawn",
+      "right": "shoes/dot-balo-shoes",
+      "worstDirection": "down",
+      "worst": {
+        "direction": "down",
+        "status": "OBSERVED",
+        "route": "LEFT_SINGLE",
+        "current": {
+          "standard": 0,
+          "swapLeft": 12.8784,
+          "swapRight": 0,
+          "both": 13.45
+        },
+        "isolatedExcess": {
+          "left": 12.8784,
+          "right": 0,
+          "interaction": 0.5716
+        },
+        "flags": {
+          "left": true,
+          "right": false,
+          "interaction": false
+        },
+        "tolerancePercentPoint": 1
+      },
+      "routeCounts": {
+        "LEFT_SINGLE": 4,
+        "PAIR_RESCUES_SINGLE": 2,
+        "NO_OBSERVED_REGRESSION": 2
+      },
+      "samples": [
+        {
+          "direction": "down",
+          "status": "OBSERVED",
+          "route": "LEFT_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 12.8784,
+            "swapRight": 0,
+            "both": 13.45
+          },
+          "isolatedExcess": {
+            "left": 12.8784,
+            "right": 0,
+            "interaction": 0.5716
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "se",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.4891,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 5.4891,
+            "right": 0,
+            "interaction": -5.4891
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "right",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "ne",
+          "status": "OBSERVED",
+          "route": "LEFT_SINGLE",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 6.5564,
+            "swapRight": 0,
+            "both": 7.3389
+          },
+          "isolatedExcess": {
+            "left": 6.5007,
+            "right": -0.0557,
+            "interaction": 0.7825
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "up",
+          "status": "OBSERVED",
+          "route": "LEFT_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 13.0228,
+            "swapRight": 0,
+            "both": 13.8889
+          },
+          "isolatedExcess": {
+            "left": 13.0228,
+            "right": 0,
+            "interaction": 0.8661
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "nw",
+          "status": "OBSERVED",
+          "route": "LEFT_SINGLE",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 6.5564,
+            "swapRight": 0,
+            "both": 7.3389
+          },
+          "isolatedExcess": {
+            "left": 6.5007,
+            "right": -0.0557,
+            "interaction": 0.7825
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "left",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "sw",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.4891,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 5.4891,
+            "right": 0,
+            "interaction": -5.4891
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        }
+      ],
+      "note": "Diagnostic attribution on candidate control only; pair restrictions remain until explicitly calibrated."
+    },
+    {
+      "host": "male",
+      "left": "socks/dawn",
+      "right": "shoes/dawn",
+      "worstDirection": "se",
+      "worst": {
+        "direction": "se",
+        "status": "OBSERVED",
+        "route": "PAIR_RESCUES_SINGLE",
+        "current": {
+          "standard": 0,
+          "swapLeft": 5.4891,
+          "swapRight": 0,
+          "both": 0
+        },
+        "isolatedExcess": {
+          "left": 5.4891,
+          "right": 0,
+          "interaction": -5.4891
+        },
+        "flags": {
+          "left": true,
+          "right": false,
+          "interaction": false
+        },
+        "tolerancePercentPoint": 1
+      },
+      "routeCounts": {
+        "PAIR_RESCUES_SINGLE": 6,
+        "NO_OBSERVED_REGRESSION": 2
+      },
+      "samples": [
+        {
+          "direction": "down",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 12.8784,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 12.8784,
+            "right": 0,
+            "interaction": -12.8784
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "se",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.4891,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 5.4891,
+            "right": 0,
+            "interaction": -5.4891
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "right",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "ne",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 6.5564,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 6.5007,
+            "right": -0.0557,
+            "interaction": -6.5564
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "up",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 13.0228,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 13.0228,
+            "right": 0,
+            "interaction": -13.0228
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "nw",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 6.5564,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 6.5007,
+            "right": -0.0557,
+            "interaction": -6.5564
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "left",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "sw",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 5.4891,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 5.4891,
+            "right": 0,
+            "interaction": -5.4891
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        }
+      ],
+      "note": "Diagnostic attribution on candidate control only; pair restrictions remain until explicitly calibrated."
+    },
+    {
+      "host": "male",
+      "left": "socks/zip-market-perfumer-socks",
+      "right": "shoes/dot-forest_hunter-shoes",
+      "worstDirection": "se",
+      "worst": {
+        "direction": "se",
+        "status": "OBSERVED",
+        "route": "NO_OBSERVED_REGRESSION",
+        "current": {
+          "standard": 0,
+          "swapLeft": 0,
+          "swapRight": 0,
+          "both": 0
+        },
+        "isolatedExcess": {
+          "left": 0,
+          "right": 0,
+          "interaction": 0
+        },
+        "flags": {
+          "left": false,
+          "right": false,
+          "interaction": false
+        },
+        "tolerancePercentPoint": 1
+      },
+      "routeCounts": {
+        "NO_OBSERVED_REGRESSION": 8
+      },
+      "samples": [
+        {
+          "direction": "down",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "se",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "right",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "ne",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 0,
+            "swapRight": 0.0554,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": -0.0557,
+            "right": -0.0003,
+            "interaction": -0.0557
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "up",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "nw",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 0,
+            "swapRight": 0.0554,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": -0.0557,
+            "right": -0.0003,
+            "interaction": -0.0557
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "left",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "sw",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        }
+      ],
+      "note": "Diagnostic attribution on candidate control only; pair restrictions remain until explicitly calibrated."
+    },
+    {
+      "host": "male",
+      "left": "socks/zip-tower-scribe-socks",
+      "right": "shoes/dot-pip-shoes",
+      "worstDirection": "se",
+      "worst": {
+        "direction": "se",
+        "status": "OBSERVED",
+        "route": "NO_OBSERVED_REGRESSION",
+        "current": {
+          "standard": 0,
+          "swapLeft": 0,
+          "swapRight": 0,
+          "both": 0
+        },
+        "isolatedExcess": {
+          "left": 0,
+          "right": 0,
+          "interaction": 0
+        },
+        "flags": {
+          "left": false,
+          "right": false,
+          "interaction": false
+        },
+        "tolerancePercentPoint": 1
+      },
+      "routeCounts": {
+        "NO_OBSERVED_REGRESSION": 8
+      },
+      "samples": [
+        {
+          "direction": "down",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "se",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "right",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "ne",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": -0.0557,
+            "right": -0.0557,
+            "interaction": -0.0557
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "up",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "nw",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0.0557,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": -0.0557,
+            "right": -0.0557,
+            "interaction": -0.0557
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "left",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "sw",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        }
+      ],
+      "note": "Diagnostic attribution on candidate control only; pair restrictions remain until explicitly calibrated."
+    },
+    {
+      "host": "female",
+      "left": "socks/dawn",
+      "right": "shoes/dot-balo-shoes",
+      "worstDirection": "se",
+      "worst": {
+        "direction": "se",
+        "status": "OBSERVED",
+        "route": "NO_OBSERVED_REGRESSION",
+        "current": {
+          "standard": 0,
+          "swapLeft": 0,
+          "swapRight": 0,
+          "both": 0
+        },
+        "isolatedExcess": {
+          "left": 0,
+          "right": 0,
+          "interaction": 0
+        },
+        "flags": {
+          "left": false,
+          "right": false,
+          "interaction": false
+        },
+        "tolerancePercentPoint": 1
+      },
+      "routeCounts": {
+        "PAIR_RESCUES_SINGLE": 1,
+        "NO_OBSERVED_REGRESSION": 7
+      },
+      "samples": [
+        {
+          "direction": "down",
+          "status": "OBSERVED",
+          "route": "PAIR_RESCUES_SINGLE",
+          "current": {
+            "standard": 0,
+            "swapLeft": 13.7151,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 13.7151,
+            "right": 0,
+            "interaction": -13.7151
+          },
+          "flags": {
+            "left": true,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "se",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "right",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "ne",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "up",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0.0742,
+            "swapLeft": 0.0724,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": -0.0019,
+            "right": -0.0742,
+            "interaction": -0.0742
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "nw",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "left",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        },
+        {
+          "direction": "sw",
+          "status": "OBSERVED",
+          "route": "NO_OBSERVED_REGRESSION",
+          "current": {
+            "standard": 0,
+            "swapLeft": 0,
+            "swapRight": 0,
+            "both": 0
+          },
+          "isolatedExcess": {
+            "left": 0,
+            "right": 0,
+            "interaction": 0
+          },
+          "flags": {
+            "left": false,
+            "right": false,
+            "interaction": false
+          },
+          "tolerancePercentPoint": 1
+        }
+      ],
+      "note": "Diagnostic attribution on candidate control only; pair restrictions remain until explicitly calibrated."
+    }
+  ]
+}

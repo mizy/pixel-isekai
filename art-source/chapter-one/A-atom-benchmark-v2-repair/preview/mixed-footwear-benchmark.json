@@ -1,0 +1,263 @@
+{
+  "full": [
+    {
+      "id": "dawn",
+      "slot": "shoes",
+      "score": 91.61,
+      "eligible": true,
+      "coverage": 100,
+      "hard": 0,
+      "dimensions": {
+        "T": 95.98,
+        "G": 87.76,
+        "A": 81.18,
+        "D": 99.84,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "dot-balo-shoes",
+      "slot": "shoes",
+      "score": 95.7,
+      "eligible": true,
+      "coverage": 100,
+      "hard": 0,
+      "dimensions": {
+        "T": 100,
+        "G": 95.52,
+        "A": 87.28,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "dot-farmer-shoes",
+      "slot": "shoes",
+      "score": 94.51,
+      "eligible": true,
+      "coverage": 100,
+      "hard": 0,
+      "dimensions": {
+        "T": 100,
+        "G": 91.73,
+        "A": 86.32,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "dawn",
+      "slot": "socks",
+      "score": 96.34,
+      "eligible": true,
+      "coverage": 100,
+      "hard": 0,
+      "dimensions": {
+        "T": 95.4,
+        "G": 95.2,
+        "A": 92.92,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "roland",
+      "slot": "socks",
+      "score": 99.37,
+      "eligible": true,
+      "coverage": 100,
+      "hard": 0,
+      "dimensions": {
+        "T": 99.1,
+        "G": 100,
+        "A": 98,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    }
+  ],
+  "library": {
+    "total": 178,
+    "eligible": 174,
+    "newlyEligible": [
+      "shoes/dot-balo-shoes",
+      "shoes/dot-farmer-shoes",
+      "socks/dawn"
+    ],
+    "remaining": [
+      {
+        "slot": "coat",
+        "id": "mage-coat",
+        "score": 93.43,
+        "weak": [
+          {
+            "dimension": "A",
+            "score": 77.05,
+            "required": 80
+          }
+        ]
+      },
+      {
+        "slot": "coat",
+        "id": "mira",
+        "score": 89.34,
+        "weak": [
+          {
+            "dimension": "A",
+            "score": 78.46,
+            "required": 80
+          }
+        ]
+      },
+      {
+        "slot": "hat",
+        "id": "roland",
+        "score": 93.65,
+        "weak": [
+          {
+            "dimension": "G",
+            "score": 76.81,
+            "required": 80
+          }
+        ]
+      },
+      {
+        "slot": "shoes",
+        "id": "dawn",
+        "score": 90.73,
+        "weak": [
+          {
+            "dimension": "A",
+            "score": 78.46,
+            "required": 80
+          }
+        ]
+      }
+    ],
+    "formal": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 178
+    }
+  },
+  "native": [
+    {
+      "label": "native protagonist matched",
+      "frames": 1120,
+      "different": 0,
+      "nonLegChanges": 0,
+      "seam": {
+        "observed": 0,
+        "beforeWorst": null,
+        "afterWorst": null,
+        "beforeSeparated": 0,
+        "afterSeparated": 0,
+        "worse": []
+      }
+    },
+    {
+      "label": "Dawn + ranger shoes",
+      "frames": 216,
+      "different": 216,
+      "nonLegChanges": 0,
+      "seam": {
+        "observed": 432,
+        "beforeWorst": 7,
+        "afterWorst": 0,
+        "beforeSeparated": 112,
+        "afterSeparated": 0,
+        "worse": []
+      }
+    },
+    {
+      "label": "Dawn + farmer shoes",
+      "frames": 216,
+      "different": 216,
+      "nonLegChanges": 0,
+      "seam": {
+        "observed": 432,
+        "beforeWorst": 3,
+        "afterWorst": 0,
+        "beforeSeparated": 54,
+        "afterSeparated": 0,
+        "worse": []
+      }
+    },
+    {
+      "label": "Dawn + Balo shoes",
+      "frames": 216,
+      "different": 216,
+      "nonLegChanges": 0,
+      "seam": {
+        "observed": 432,
+        "beforeWorst": 6,
+        "afterWorst": 0,
+        "beforeSeparated": 108,
+        "afterSeparated": 0,
+        "worse": []
+      }
+    },
+    {
+      "label": "original Roland outfit",
+      "frames": 216,
+      "different": 216,
+      "nonLegChanges": 0,
+      "seam": {
+        "observed": 432,
+        "beforeWorst": 0,
+        "afterWorst": 0,
+        "beforeSeparated": 0,
+        "afterSeparated": 0,
+        "worse": []
+      }
+    },
+    {
+      "label": "original Bain outfit",
+      "frames": 216,
+      "different": 216,
+      "nonLegChanges": 0,
+      "seam": {
+        "observed": 432,
+        "beforeWorst": 0,
+        "afterWorst": 0,
+        "beforeSeparated": 0,
+        "afterSeparated": 0,
+        "worse": []
+      }
+    },
+    {
+      "label": "Ranger socks + Dawn shoes",
+      "frames": 216,
+      "different": 216,
+      "nonLegChanges": 0,
+      "seam": {
+        "observed": 432,
+        "beforeWorst": 0,
+        "afterWorst": 0,
+        "beforeSeparated": 0,
+        "afterSeparated": 0,
+        "worse": []
+      }
+    },
+    {
+      "label": "Generic Dawn complete pair",
+      "frames": 216,
+      "different": 216,
+      "nonLegChanges": 0,
+      "seam": {
+        "observed": 432,
+        "beforeWorst": 0,
+        "afterWorst": 0,
+        "beforeSeparated": 0,
+        "afterSeparated": 0,
+        "worse": []
+      }
+    }
+  ]
+}
