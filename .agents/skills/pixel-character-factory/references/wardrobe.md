@@ -1,10 +1,12 @@
 # 角色资产库与试装
 
+批量入库前运行 `pnpm benchmark atoms <批次名>`，按[画面基准](../../pixel-benchmark/references/atoms.md)检查五官、部件可见性、跑步断层和审片图。
+
 ## 对话和表情
 
 游戏与 Studio 调用 `paintActorPortrait`，从当前搭配的正面待机骨骼采样头肩。面部绘制后叠加口型与眼睑，再按原遮挡顺序绘制前发和帽子。请在「预览搭配」切换服饰并检查说话、思考、惊讶、标点停顿和眨眼。无需为每套衣服制作表情半身图。
 
-新脸沿用对应素体的五官位置。偏离时在 `art-source/actor-parts/expressions/parts.json` 增加 `face:部件ID`，精调头层使用 `binding:绑定ID`，面发帽配套的专用裁片用 `fitted:部件ID`。正面头图局部坐标归一化为 200 × 200，数组依次为嘴心 x、y，左眼 x、右眼 x、眼高 y、眼半宽、眼半高、嘴半宽、肤色。动作参数归属 `art-source/animation/expressions/`。执行 `node .agents/skills/pixel-character-factory/scripts/appearance.mjs` 和 `node --test tests/integration/atomic-portrait.test.mjs`。
+新脸沿用对应素体的五官位置。偏离时在 `art-source/actor-parts/expressions/parts.json` 增加 `face:部件ID`，精调头层使用 `binding:绑定ID`，面发帽配套的专用裁片用 `fitted:部件ID`。正面头图局部坐标归一化为 200 × 200，数组依次为嘴心 x、y，左眼 x、右眼 x、眼高 y、眼半宽、眼半高、嘴半宽、眼睑肤色、面颊肤色。动作参数归属 `art-source/animation/expressions/`。执行 `node .agents/skills/pixel-character-factory/scripts/appearance.mjs` 和 `node --test tests/integration/atomic-portrait.test.mjs`。
 
 ## 主角原装的五向拆件
 
@@ -52,7 +54,7 @@ node "$D/audit-atoms.mjs"
 
 ## 拼装工作台
 
-Studio 只读。选择角色查看正式搭配、部件缩略图、五向加镜像的八向动作与原画。仅可浏览现有搭配、对照、逐帧和动作试玩。不要加入改名、拆装、撤销、还原、保存、导出或写入本机候选的界面。
+Studio 支持七槽临时试装。选择角色，再选择槽位及已入库部件。换件沿用当前镜头与时间，预览、动作试玩和对白共享搭配。支持逐槽恢复原装。刷新恢复默认搭配，正式搭配仍通过脚本更新。
 
 ```mermaid
 flowchart LR
@@ -64,7 +66,7 @@ flowchart LR
   A --> L
   L --> R[sampleActorRig]
   R --> G[地图角色]
-  R --> W[Studio 只读预览]
+  R --> W[Studio 实时试装]
 ```
 
 从仓库根目录执行，脚本位于 `.agents/skills/pixel-character-factory/scripts/`。

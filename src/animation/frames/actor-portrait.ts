@@ -3,7 +3,7 @@ import { drawSkin } from '../skeletal/layers';
 import { sampleActorRig } from './directions';
 import { facePose, type Expression } from './portrait';
 
-type Features = readonly [number, number, number, number, number, number, number, number, string];
+type Features = readonly [number, number, number, number, number, number, number, number, string, string];
 const features = faceExpressions.parts as unknown as Readonly<Record<string, Features>>;
 
 // Local 200 × 200 face coordinates. Hair, hats and other foreground layers are drawn afterwards.
@@ -12,39 +12,111 @@ function animate(
   points: Features,
   pose: ReturnType<typeof facePose>,
   mood: Expression,
+  copy: (
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    dx: number,
+    dy: number,
+    dw?: number,
+    dh?: number,
+  ) => void,
 ) {
-  const [mx, my, l, r, ey, rx, ry, w, skin] = points;
-  const closure = Math.max(pose.blink, mood === 'think' ? 0.32 : 0);
+  const [mx, my, l, r, ey, rx, ry, w, skin, cheek] = points;
+  const blink = pose.blink * pose.blink * (3 - 2 * pose.blink);
+  const focus = mood === 'think' ? 0.23 : 0;
+  const closure = focus + (1 - focus) * blink;
+  c.save();
+  c.lineCap = 'round';
   for (const x of [l, r]) {
-    if (closure <= 0) continue;
-    const edge = ey - ry + 2 * ry * closure;
+    const sign = x === l ? -1 : 1;
+    const outer = rx * 1.39;
+    const lift = mood === 'surprise' ? Math.max(0, pose.emphasis) * 0.21 : 0;
+    if (closure === 0 && !lift) continue;
     c.save();
+    c.translate(x, ey);
+    // Follow the lash silhouette. Leave the brow, the bridge and the cheek highlights outside the mask.
     c.beginPath();
-    c.roundRect(x - rx - 1, ey - ry - 2, rx * 2 + 2, ry * 2 + 4, ry * 0.45);
+    c.moveTo(-outer, -ry * 0.46);
+    c.quadraticCurveTo(-rx * 0.8, -ry * 1.64, 0, -ry * 1.32);
+    c.quadraticCurveTo(rx * 0.93, -ry * 1.52, outer, -ry * 0.46);
+    c.bezierCurveTo(rx * 1.37, ry * 0.38, rx * 0.84, ry * 1.26, 0, ry * 1.18);
+    c.bezierCurveTo(-rx * 0.9, ry * 1.27, -rx * 1.12, ry * 0.26, -outer, -ry * 0.62);
+    c.closePath();
     c.clip();
-    c.fillStyle = skin;
-    c.fillRect(x - rx - 1, ey - ry - 2, 2 * rx + 2, edge - ey + ry + 4);
-    c.beginPath();
-    c.moveTo(x - rx, edge - 3);
-    c.quadraticCurveTo(x, edge + 1, x + rx, edge - 3);
-    c.strokeStyle = '#43222a';
-    c.lineWidth = 2.5;
-    c.stroke();
+    const lid = c.createLinearGradient(0, -ry, 0, ry);
+    lid.addColorStop(0, skin);
+    lid.addColorStop(1, cheek);
+    c.fillStyle = lid;
+    c.fill();
+    if (closure > 0.25) {
+      c.save();
+      c.globalAlpha *= 0.26 * closure;
+      c.strokeStyle = '#b66a57';
+      c.lineWidth = 1.1;
+      c.beginPath();
+      c.moveTo(-rx * 0.64, -ry * 0.34);
+      c.quadraticCurveTo(0, -ry * 0.56, rx * 0.64, -ry * 0.34);
+      c.stroke();
+      c.restore();
+    }
+    const shut = ry * 0.12;
+    const h = 1 - closure + lift;
+    const centre = shut * closure;
+    if (h > 0.05) {
+      c.save();
+      c.translate(mood === 'think' ? rx * 0.08 : 0, centre);
+      c.scale(1, h);
+      copy(x - outer, ey - ry * 1.26, 2 * outer, ry * 2.43, -outer, -ry * 1.26);
+      c.restore();
+    }
+    if (closure > 0) {
+      c.globalAlpha *= Math.min(1, closure * 1.5);
+      c.strokeStyle = '#42232b';
+      c.lineWidth = Math.max(1.7, rx * 0.14);
+      const y = centre - h * ry * 0.96;
+      c.beginPath();
+      c.moveTo(-rx * 0.92, y + sign * ry * 0.09);
+      c.quadraticCurveTo(0, y + ry * (0.64 * closure - 0.25), rx * 0.92, y - sign * ry * 0.09);
+      c.stroke();
+    }
+    if (closure > 0.55) {
+      c.beginPath();
+      c.moveTo(sign * rx * 0.67, centre + ry * 0.03);
+      c.quadraticCurveTo(sign * rx, centre, sign * rx * 1.06, centre - ry * 0.19);
+      c.stroke();
+    }
     c.restore();
   }
-  const open = Math.max(pose.opening, mood === 'surprise' ? 0.4 : 0);
+  c.restore();
+  const open = pose.opening;
   if (!open && mood === 'speak') return;
   c.save();
   c.translate(mx, my);
-  c.fillStyle = skin;
   c.beginPath();
-  c.ellipse(0, 0, w + 2, w > 10 ? 5 : 2.6, 0, 0, Math.PI * 2);
-  c.fill();
-  const wide = (mood === 'surprise' ? 0.33 : 0.78) * w + 1.6 + open;
-  const height = 1 + open * (mood === 'surprise' ? 7 : 5);
-  c.fillStyle = '#612433';
+  c.ellipse(0, 0, w + 3, w > 10 ? 6.5 : 3.5, 0, 0, Math.PI * 2);
+  c.clip();
+  copy(mx - w - 3, my - (w > 10 ? 10 : 6), w * 2 + 6, 2, -w - 3, -7, w * 2 + 6, 14);
+  c.restore();
+  c.save();
+  c.translate(mx, my);
+  const surprised = mood === 'surprise';
+  const wide = surprised
+    ? 3 + open * 1.7
+    : mood === 'think'
+      ? Math.min(w, 6) + open
+      : Math.min(12, w * 0.8 + 2) + open * 1.3;
+  const height = surprised ? 2.6 + open * 4.2 : 0.7 + open * (mood === 'think' ? 2.8 : 4.7);
+  c.fillStyle = '#6e2b36';
   c.beginPath();
-  c.ellipse(0, 0, wide, height, 0, 0, Math.PI * 2);
+  if (surprised) c.ellipse(0, 0, wide, height, 0, 0, Math.PI * 2);
+  else {
+    const corners = mood === 'think' ? 1.1 : -1.6;
+    c.moveTo(-wide, corners);
+    c.quadraticCurveTo(0, -height - corners, wide, corners);
+    c.bezierCurveTo(wide * 0.55, height * 1.6, -wide * 0.55, height * 1.6, -wide, corners);
+  }
   c.fill();
   if (open > 0.28) {
     c.clip();
@@ -106,11 +178,15 @@ export function paintActorPortrait(
   c.rotate(state.tilt);
   c.scale(zoom, zoom);
   c.translate(-head.x, -head.y);
-  drawSkin(c, live, ({ part }) => {
+  drawSkin(c, live, ({ part, source }) => {
     c.save();
     c.translate(-part.pivotX, -part.pivotY);
     c.scale(part.width / 200, part.height / 200);
-    animate(c, points, state, mood);
+    animate(c, points, state, mood, (u, v, w, h, dx, dy, dw = w, dh = h) => {
+      const sx = part.width / 200,
+        sy = part.height / 200;
+      c.drawImage(source ?? live.sheet, part.x + u * sx, part.y + v * sy, w * sx, h * sy, dx, dy, dw, dh);
+    });
     c.restore();
   });
   c.restore();

@@ -38,12 +38,13 @@ export function practice($, selected) {
     if (!player) return;
     $('practice').disabled = true;
     try {
-      const blade =
-        current.id==='weapon' ? player : current.preview ? null : current.value === 'hero-sword'
-          ? player
-          : current.value === 'hero-four'
-            ? await sword({ id: 'actor', value: 'hero-sword' }, controls(document.createDocumentFragment()))
-            : null;
+      let blade = null;
+      if (current.id === 'weapon' || (!current.preview && current.value === 'hero-sword')) {
+        blade = player;
+      } else if (player.practiceSwordSheets || (!current.preview && current.value === 'hero-four')) {
+        blade = await sword({ id: 'actor', value: 'hero-sword' }, controls(document.createDocumentFragment()),
+          player.practiceSwordSheets?.());
+      }
       if (selected().player !== player) return;
       stop = mount($, current, player, blade, close);
       $('arena').hidden = false;
@@ -69,11 +70,15 @@ function mount($, row, model, blade, close) {
     held = new Map();
   const directions = $('direction')?.dataset.views.split(',') ?? [row.value === 'stride' ? 'right' : 'down'];
   const clips = [
-    ...(model.clips ?? [{ id: 'walk', duration: row.value === 'stride' ? 0.8 : model.duration }]),
+    ...(model.practiceClips ?? model.clips ?? [{ id: 'walk', duration: row.value === 'stride' ? 0.8 : model.duration }]),
   ];
-  if (blade && model !== blade) clips.push(...blade.clips);
+  if (blade && model !== blade) {
+    const swordIds = new Set(blade.clips.map(clip => clip.id));
+    const remaining = clips.filter(clip => !swordIds.has(clip.id));
+    clips.splice(0, clips.length, ...remaining, ...blade.clips);
+  }
   if (model === blade) clips.push({ id: 'jump', name: '跳跃', duration: 0.96 });
-  const chainLength = clips.filter(c=>c.stage!==undefined).length;
+  const chainLength = clips.filter(c => c.stage !== undefined).length;
   const find = (id) => clips.find((c) => c.id === id);
   const title = (clip) => labels[clip.id] ?? clip.name;
   const onlyWalk = !!model.drawWalk;

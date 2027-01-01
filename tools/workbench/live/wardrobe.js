@@ -31,20 +31,26 @@ export async function wardrobePlayer(ui, directions, preview) {
     grid = directions(ui);
   const clips = Object.entries(lib.pack.views.down.frames)
     .map(([id, seq]) => ({ id, name: id === 'reception' ? '接待待机' : labels[id]??id, duration: seq.length / 25 }));
+  if (lib.preview.actor === 'hero-four') {
+    for (const [index, duration] of [.34, .36, .52].entries()) {
+      const id = 'cut' + index;
+      if (!clips.some(clip => clip.id === id)) clips.push({ id, name: labels[id], duration });
+    }
+  }
   clips.push({ id: 'turn', duration: 8, name: '八向转身', manual: true });
   const expressions={speak:'说话',think:'思考',surprise:'惊讶'};
   for(const [id,name] of Object.entries(expressions)) clips.push({id,name,duration:3.65,manual:true});
   function paint(ctx, id, t, dir, size, skin) {
-    const slots = lib.looks[preset.value].slots;
+    const slots = fitting.slots();
     lib.draw(ctx, id, t, dir, size, skin, slots, joints.value === 'on');
   }
   const player = timeline(ui, clips, (ctx, clip, t, solo) => {
     if(Object.hasOwn(expressions,clip.id)){
-      if(solo)return lib.portrait(ctx,clip.id,t,preset.value,-55,-112,110);
+      if(solo)return lib.portrait(ctx,clip.id,t,fitting.slots(),-55,-112,110);
       if(outfit.value==='reference'||outfit.value==='all'){
         lib.portrait(ctx,clip.id,t,outfit.value==='all'?'base':lib.preview.actor,10,44,252);
-        lib.portrait(ctx,clip.id,t,preset.value,278,44,252);
-      }else lib.portrait(ctx,clip.id,t,preset.value);
+        lib.portrait(ctx,clip.id,t,fitting.slots(),278,44,252);
+      }else lib.portrait(ctx,clip.id,t,fitting.slots());
       return;
     }
     const turn = clip.id === 'turn',
@@ -81,7 +87,7 @@ export async function wardrobePlayer(ui, directions, preview) {
         if (!overview)
           label(
             ctx,
-            skin === 'look' ? (lib.looks[preset.value]?.name ?? '自选') : skins[skin],
+            skin === 'look' ? fitting.name : skins[skin],
             x,
             32,
             13,
@@ -117,16 +123,18 @@ export async function wardrobePlayer(ui, directions, preview) {
     step.className = 'wardStep';
     steps.append(step);
   }
-  showParts(panel, lib, preset);
+  const fitting = showParts(panel, lib, preset);
   const legend = document.createElement('small');
   panel.append(legend);
   outfit.oninput = () => {
     legend.textContent = outfit.value === 'diff' ? '蓝色缺失 · 红色多出 · 金色颜色变化' : '';
   };
   return Object.assign(player, {
+    practiceClips: clips.filter(clip => !clip.manual),
+    ...(lib.preview.actor === 'hero-four' && { practiceSwordSheets: () => lib.configure(fitting.slots()) }),
     thumbnail(ctx,t,size){
       const action=document.getElementById('clip').value;
-      lib.portrait(ctx,Object.hasOwn(expressions,action)?action:'speak',t,preset.value,0,0,size);
+      lib.portrait(ctx,Object.hasOwn(expressions,action)?action:'speak',t,fitting.slots(),0,0,size);
     },
     source: '八向实时预览 · ' + (clips.length - 1) + ' 组动作' });
 }

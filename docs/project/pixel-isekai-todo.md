@@ -54,6 +54,8 @@
 ### 美术协作接入
 
 - [ ] **高清居民审片**　已接入[美术总纲](../../.agents/skills/pixel-character-factory/references/art/style.md)和[生图模板](../../.agents/skills/pixel-character-factory/references/art/prompts.md)，待以绫汐实图审查 A+B 原画、对白与 C 五向站姿的一致性。新人形统一走全身原画、五向审图、拆件补绘、骨点绑定、重组对照和八向验收。按角色工厂 Skill 分专题查动作经验。绫汐、罗兰、米拉的旧分件仅作回归，五向原画待补。按[生产流程](../../.agents/skills/pixel-character-factory/references/pipeline.md)复核米拉、罗兰的日系动画近景和小满四足步态。[角色工厂 Skill](../../.agents/skills/pixel-character-factory/SKILL.md) 已用铁匠格伦完成壮硕模板无缓存生产和本地双宽验收。人形以 2.8 头身为基准，体型自动换算。格伦静态头颈已修复断缝和重复衣领，待同屏复审。五向站姿分件用 `pnpm art:resident geln --verify-only` 复建，待复审原画对照、罗兰与格伦的正面步态及格伦的八向和对白，另核对铁匠铺专属动作以及儿童正式原画。
+- [x] **[原子部件画面基准](../../.agents/skills/pixel-benchmark/references/atoms.md)**　ATM-001 至 ATM-009 覆盖口型、眨眼、逐件八向可见性、跑步轮廓、头身比、肩肘挂点、背向遮挡、参考比对与源纹理检查。
+- [ ] 按原画审定六名角色的八向参考，复核体型、跑步摆臂和背向遮挡。先复验巴洛正面、右下、背面及米拉的肩部挂点。
 - [x] **实时对话表情**　游戏对话、剑术教学、Studio 表情和搭配预览共用头肩分层。主角从装备读取外观，居民按身份绑定。[换装和停顿回归](../../tests/integration/atomic-portrait.test.mjs)。
 - [x] **男性背跑与主角原装**　调整男性肘部和前臂轨迹，主角五向脸、发、长衣、裤、靴独立入库。用 [八向回归](../../tests/integration/dawn-assembly.test.mjs) 对照原始分层、剑尖和单槽换装。
 - [x] **角色拼装 P0 / P1**　主角与 23 名地图居民共用七槽、四体型及[只读工作台](../../.agents/skills/pixel-character-factory/references/wardrobe.md#拼装工作台)。具名剧情复用当前搭配与独立道具。[独立轨道、分批纹理、装备映射与缺件审计](../decisions/021.md)已接入。

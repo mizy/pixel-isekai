@@ -57,7 +57,17 @@ export async function wardrobeSources(preview) {
       });
     }
   }
-  const configure = (slots) => ({ ...sheets, assembly: withRecipe(assembly, cell, { ...recipe, slots }) });
+  const configured = new WeakMap();
+  function configure(slots) {
+    if (!configured.has(slots))
+      configured.set(slots, { ...sheets, assembly: withRecipe(assembly, cell, { ...recipe, slots }) });
+    return configured.get(slots);
+  }
+  async function loadPart(entry) {
+    await assembly.prepare({ [entry.slot]: entry.id });
+    return Object.values(assembly.items).every(view =>
+      Object.values(view[entry.slot]?.[entry.id] ?? {}).every(assembly.ready));
+  }
   const original = sheets,
     blank = configure({});
   function draw(ctx, action, t, dir, scale, skin, slots, points) {
@@ -95,9 +105,9 @@ export async function wardrobeSources(preview) {
   }
   function portrait(ctx,mood,t,look,x=120,y=20,size=300){
     const seconds=t*3.65;
-    const source=configure(looks[look].slots);
+    const source=configure(typeof look === 'string' ? looks[look].slots : look);
     const text='欢迎来到公会，今天想接哪一份委托？'.repeat(6);
     if(!paintActorPortrait(ctx,source,cell,mood,text,seconds,seconds,x,y,size))throw Error('缺少表情绑定 '+id);
   }
-  return { portrait, draw, body, entries, looks, preview, pack };
+  return { portrait, draw, body, entries, looks, preview, pack, recipe, loadPart, configure };
 }

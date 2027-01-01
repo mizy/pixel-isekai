@@ -29,9 +29,14 @@ const shield = read('art-source/weapons/shields/wood_shield.json');
 const anchors = read('art-source/actor-parts/expressions/anchors.json');
 for (const [id, points] of Object.entries(anchors))
   assert(points.length === 7 && points.every(Number.isFinite), id);
-const parts=read('art-source/actor-parts/expressions/parts.json');
-for(const [id,v] of Object.entries(parts))
-  assert(v.length===9 && v.slice(0,8).every(n=>Number.isFinite(n)&&n>0&&n<200) && /^#[0-9a-f]{6}$/i.test(v[8]),id);
+const parts = read('art-source/actor-parts/expressions/parts.json');
+for (const [id, v] of Object.entries(parts))
+  assert(
+    v.length === 10 &&
+      v.slice(0, 8).every((n) => Number.isFinite(n) && n > 0 && n < 200) &&
+      v.slice(8).every((color) => /^#[0-9a-f]{6}$/i.test(color)),
+    id,
+  );
 const motion = {};
 for (const file of readdirSync('art-source/animation/expressions').sort()) {
   if (!file.endsWith('.json')) continue;

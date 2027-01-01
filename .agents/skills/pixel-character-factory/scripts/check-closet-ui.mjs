@@ -27,7 +27,7 @@ try {
       await ready();
       const before = await p.evaluate(() => JSON.stringify({ ...localStorage }));
       assert(!/撤销|还原|重做|保存|删除|另存|导出|更新角色/.test(await p.locator('#viewer').innerText()));
-      assert.equal(await p.locator('.wardLibrary :is(input,button,select,[contenteditable])').count(), 0);
+      assert.equal(await p.locator('.wardSlots button').count(), 7);
       const key = await p.inputValue('#wardrobeSet');
       await p.selectOption('#wardrobeSet', key === 'mira' ? 'rosa' : id === 'dress-wardrobe' ? 'mira' : 'bain');
       await p.selectOption('#clip', 'run');
@@ -36,6 +36,32 @@ try {
       await p.getByRole('button', { name: '下一帧', exact: true }).click();
       assert.equal(await p.innerText('#pause'), '继续');
       assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (id === 'actor-mira' || id === 'actor-hero-four') {
+        const slot = id === 'actor-mira' ? 'hat' : 'shoes';
+        await p.click('.wardSlots [data-slot="' + slot + '"]');
+        await p.locator('.wardPicker').getByRole('button', {
+          name: id === 'actor-mira' ? '无' : '棕色短靴', exact: true,
+        }).click();
+        assert.equal(await p.inputValue('#wardrobeSet'), 'custom');
+        assert.equal(await p.inputValue('#direction'), 'down');
+        if (id === 'actor-mira') {
+          await p.click('.wardSlots [data-slot="hair"]');
+          await p.getByRole('button', { name: '栗色短发', exact: true }).click();
+        } else {
+          await p.click('.wardSlots [data-slot="coat"]');
+          await p.getByRole('button', { name: '芬暮叶巡林上衣', exact: true }).click();
+        }
+        await p.selectOption('#clip', 'speak');
+        await p.click('#practice');
+        await p.waitForSelector('#arena:visible');
+        if(id === 'actor-hero-four'){
+          await p.keyboard.press('j');
+          await p.waitForSelector('#stageCanvas[data-action="cut0"]');
+        }
+        await p.click('#practice');
+        assert.equal(await p.inputValue('#wardrobeSet'), 'custom');
+        assert.equal(await p.inputValue('#clip'), 'speak');
+      }
       await p.screenshot({ path: dir + id + '-' + width + '.png' });
       if (id === 'actor-roland') {
         await p.click('#practice');

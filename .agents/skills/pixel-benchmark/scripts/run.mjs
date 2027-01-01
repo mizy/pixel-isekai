@@ -1,5 +1,9 @@
 import {rulesDigest} from '../../../../scripts/simulation/evidence.mjs';
 import { runSuite } from './runner.mjs';
+if (process.argv[2] === "atoms") {
+  const { benchmarkAtoms } = await import("./atoms.mjs");
+  await benchmarkAtoms(process.argv[3]);
+} else {
 const before=rulesDigest();
 const { createSimulator }=await import('../../../../scripts/simulation/engine.mjs');
 const { battle }=await import('./battle.mjs');
@@ -54,4 +58,5 @@ if(profile==='legacy'){
 }
 if(report.changed)console.error('运行期间规则源码变化，请重跑');
 if(report.changed||report.counts.FAIL||report.counts.REGRESSION)process.exitCode=1;
+}
 }

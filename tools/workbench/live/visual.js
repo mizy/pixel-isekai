@@ -172,8 +172,8 @@ async function dress(ui, outfit) {
     },
   };
 }
-export async function sword(d, ui) {
-  const sheets = await heroSheets();
+export async function sword(d, ui, fittedSheets) {
+  const sheets = fittedSheets ?? (await heroSheets());
   const held = d.art ? await heldArt(d.art) : d.preview?.kind==='weapon' ? await heldArt(d.preview) : undefined;
   const weapon = d.id === 'weapon' ? (d.base ?? d.value) : (d.weapon ?? 'iron_sword'),
     def = WEAPON_BY_ID[weapon];
