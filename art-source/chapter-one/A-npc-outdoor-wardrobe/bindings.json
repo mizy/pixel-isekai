@@ -1,0 +1,3527 @@
+{
+  "scope": "Independent candidate PNGs; no shared asset registration, place these exact textures into current kit using localUv and preserve boxes/modes. Waist and down/up composite pieces are derived from stated raw sources.",
+  "candidateAtlasSha256": "c15e23b7d483bc667e1e4d36c26de4267a03d3e9ae17ccedcfdefb7c19386d3c",
+  "bindings": [
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "down",
+      "bone": "body",
+      "texture": "bound/ef5faf6d949d69863fd0e6b1.png",
+      "sha256": "836315470c1102d7e647c5d28578f587f21a6f1403827c3e7b5d65e39681ddd1",
+      "localUv": [
+        0,
+        0,
+        185,
+        223
+      ],
+      "box": [
+        -111.87,
+        -4,
+        223.74,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "down",
+      "bone": "farArm",
+      "texture": "bound/030338517d145080ac8a2c5e.png",
+      "sha256": "bbedad57336252e918f2978b937ce64767201f2c612598c42eafe8656ebd01f3",
+      "localUv": [
+        0,
+        0,
+        142,
+        176
+      ],
+      "box": [
+        -70.35,
+        -43,
+        117.7,
+        157.14
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "down",
+      "bone": "nearArm",
+      "texture": "bound/030338517d145080ac8a2c5e.png",
+      "sha256": "bbedad57336252e918f2978b937ce64767201f2c612598c42eafe8656ebd01f3",
+      "localUv": [
+        0,
+        0,
+        142,
+        176
+      ],
+      "box": [
+        -48.3,
+        -45,
+        116.6,
+        159.08
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "down",
+      "bone": "farHand",
+      "texture": "bound/70d7629376061e450ea0ad51.png",
+      "sha256": "962056bb404bdd3f9c489c2a60f9dcd8aca4ca3d59930ba56712df597143cecf",
+      "localUv": [
+        0,
+        0,
+        103,
+        231
+      ],
+      "box": [
+        -64.7,
+        -9,
+        113.4,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "down",
+      "bone": "nearHand",
+      "texture": "bound/70d7629376061e450ea0ad51.png",
+      "sha256": "962056bb404bdd3f9c489c2a60f9dcd8aca4ca3d59930ba56712df597143cecf",
+      "localUv": [
+        0,
+        0,
+        103,
+        231
+      ],
+      "box": [
+        -48.68,
+        -9,
+        112.35,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "skirt",
+      "id": "dot-ranger-skirt",
+      "direction": "down",
+      "bone": "skirt",
+      "texture": "bound/4db0bf475d2ac0d88aae8155.png",
+      "sha256": "a70d9152c97fc84c8a3354d81e93eac031d8e1bc5435ed6c42310f0d60422b87",
+      "localUv": [
+        0,
+        0,
+        224,
+        161
+      ],
+      "box": [
+        0,
+        0,
+        204,
+        115
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "down",
+      "bone": "near",
+      "texture": "bound/a57acc26b7fbec76f77f5d39.png",
+      "sha256": "c1de3b0fd08fecde9b61387ccc4a691fb25d6b843eb56459d057f37f4d4b2d4a",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -85.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "down",
+      "bone": "far",
+      "texture": "bound/a57acc26b7fbec76f77f5d39.png",
+      "sha256": "c1de3b0fd08fecde9b61387ccc4a691fb25d6b843eb56459d057f37f4d4b2d4a",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -57.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "shoes",
+      "id": "dot-ranger-shoes",
+      "direction": "down",
+      "bone": "near",
+      "texture": "bound/309901b8f1e66379176c20cd.png",
+      "sha256": "b155077ffa44460a8a5d4849d1469b110f4156e5ce5b2b4803fe98c26f429e1e",
+      "localUv": [
+        0,
+        0,
+        73,
+        90
+      ],
+      "box": [
+        -82.22,
+        232,
+        138.43,
+        118
+      ],
+      "mode": "boot",
+      "hideBelow": 235
+    },
+    {
+      "actor": "ranger",
+      "slot": "shoes",
+      "id": "dot-ranger-shoes",
+      "direction": "down",
+      "bone": "far",
+      "texture": "bound/309901b8f1e66379176c20cd.png",
+      "sha256": "b155077ffa44460a8a5d4849d1469b110f4156e5ce5b2b4803fe98c26f429e1e",
+      "localUv": [
+        0,
+        0,
+        73,
+        90
+      ],
+      "box": [
+        -54.22,
+        232,
+        138.43,
+        118
+      ],
+      "mode": "boot",
+      "hideBelow": 235
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "se",
+      "bone": "body",
+      "texture": "bound/66ff4d09768d7032ede9378d.png",
+      "sha256": "58efcd9fb722f01742adebb47198711dfda66c33b49b8ddf69945e526b4e7513",
+      "localUv": [
+        0,
+        0,
+        175,
+        222
+      ],
+      "box": [
+        -83.96,
+        -4,
+        207.92,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "se",
+      "bone": "farArm",
+      "texture": "bound/8eb91bf8316535f93577a0b7.png",
+      "sha256": "9bee18ec33ab6b4c6bb630c00bc317dd78874df76c9cfcc1531ac9d9c643d512",
+      "localUv": [
+        0,
+        0,
+        137,
+        177
+      ],
+      "box": [
+        -13.35,
+        -27,
+        73.7,
+        141.62
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "se",
+      "bone": "nearArm",
+      "texture": "bound/8eb91bf8316535f93577a0b7.png",
+      "sha256": "9bee18ec33ab6b4c6bb630c00bc317dd78874df76c9cfcc1531ac9d9c643d512",
+      "localUv": [
+        0,
+        0,
+        137,
+        177
+      ],
+      "box": [
+        -66.15,
+        -46,
+        135.3,
+        160.05
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "se",
+      "bone": "farHand",
+      "texture": "bound/f500e7fc27719dc5915d07ae.png",
+      "sha256": "3e2f0bce9f294a0b71d5bf6ab9fa3290741bba7283156980777fbff28b9be3d0",
+      "localUv": [
+        0,
+        0,
+        132,
+        230
+      ],
+      "box": [
+        -29.33,
+        -9,
+        97.65,
+        184
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "se",
+      "bone": "nearHand",
+      "texture": "bound/f500e7fc27719dc5915d07ae.png",
+      "sha256": "3e2f0bce9f294a0b71d5bf6ab9fa3290741bba7283156980777fbff28b9be3d0",
+      "localUv": [
+        0,
+        0,
+        132,
+        230
+      ],
+      "box": [
+        -51.35,
+        -9,
+        98.7,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "skirt",
+      "id": "dot-ranger-skirt",
+      "direction": "se",
+      "bone": "skirt",
+      "texture": "bound/a03e3527a8e0bd95a8956f75.png",
+      "sha256": "ec321ba50ce11ee314442c74d19280fe7f0109b324e8fb60fae27002c29f24e6",
+      "localUv": [
+        0,
+        0,
+        190,
+        165
+      ],
+      "box": [
+        0,
+        0,
+        204,
+        115
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "se",
+      "bone": "near",
+      "texture": "bound/693ae1d37199c0a7e32ee8fa.png",
+      "sha256": "c668baf38968b0e00891f4d9c08c949ab387cdd64d513a33edfe3991c5669b8b",
+      "localUv": [
+        0,
+        0,
+        114,
+        170
+      ],
+      "box": [
+        -91.31,
+        -28,
+        158.62,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "se",
+      "bone": "nearBoot",
+      "texture": "bound/078a726e16bb00d2ad0e0c1f.png",
+      "sha256": "2a03db1d5c8d271b879ad720b37e86023ac029e422a08837391aaf5bb81933bb",
+      "localUv": [
+        0,
+        0,
+        91,
+        228
+      ],
+      "box": [
+        -79.22,
+        -33,
+        91.44,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "se",
+      "bone": "far",
+      "texture": "bound/693ae1d37199c0a7e32ee8fa.png",
+      "sha256": "c668baf38968b0e00891f4d9c08c949ab387cdd64d513a33edfe3991c5669b8b",
+      "localUv": [
+        0,
+        0,
+        114,
+        170
+      ],
+      "box": [
+        -55.58,
+        -28,
+        108.15,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "se",
+      "bone": "farBoot",
+      "texture": "bound/a5ec73f653b47f6f551f773f.png",
+      "sha256": "c2cc877f6dc2ad487d6e2bdeb58dcf6f96c00f12e7c69f60f87e301a83533b89",
+      "localUv": [
+        0,
+        0,
+        99,
+        228
+      ],
+      "box": [
+        -38.68,
+        -33,
+        99.36,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "shoes",
+      "id": "dot-ranger-shoes",
+      "direction": "se",
+      "bone": "nearBoot",
+      "texture": "bound/af8cddc7b20e7304738f6210.png",
+      "sha256": "870d200cfac0fe016018854063dd8cfab16fca6fc254c620d1c15d369e2eb351",
+      "localUv": [
+        0,
+        0,
+        112,
+        90
+      ],
+      "box": [
+        -95.73,
+        61,
+        124.46,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "ranger",
+      "slot": "shoes",
+      "id": "dot-ranger-shoes",
+      "direction": "se",
+      "bone": "farBoot",
+      "texture": "bound/af8cddc7b20e7304738f6210.png",
+      "sha256": "870d200cfac0fe016018854063dd8cfab16fca6fc254c620d1c15d369e2eb351",
+      "localUv": [
+        0,
+        0,
+        112,
+        90
+      ],
+      "box": [
+        -56.62,
+        61,
+        135.24,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "right",
+      "bone": "body",
+      "texture": "bound/ca591f48fee979bc364aa3d3.png",
+      "sha256": "5c84ec9dfc05185afa7379b3314d06d54f9d7845f46f4e28664e3c0ae90c0ace",
+      "localUv": [
+        0,
+        0,
+        129,
+        220
+      ],
+      "box": [
+        -85.58,
+        -4,
+        186.16,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "right",
+      "bone": "farArm",
+      "texture": "bound/cb48df94f118b64b3336ae46.png",
+      "sha256": "66f7a28d03f0df202cd8a5e10d281d7b41b89fea59ab9f1377000596e1b292a9",
+      "localUv": [
+        0,
+        0,
+        110,
+        176
+      ],
+      "box": [
+        -53.2,
+        -37,
+        114.4,
+        151.32
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "right",
+      "bone": "nearArm",
+      "texture": "bound/cb48df94f118b64b3336ae46.png",
+      "sha256": "66f7a28d03f0df202cd8a5e10d281d7b41b89fea59ab9f1377000596e1b292a9",
+      "localUv": [
+        0,
+        0,
+        110,
+        176
+      ],
+      "box": [
+        -53.2,
+        -37,
+        114.4,
+        151.32
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "right",
+      "bone": "farHand",
+      "texture": "bound/8e4fd3e55c4be5dfed830f79.png",
+      "sha256": "2ee4fc77443f0c24e329ed14abd1c73c90acd464ae6eb952a3e3cb5c0f95de51",
+      "localUv": [
+        0,
+        0,
+        89,
+        230
+      ],
+      "box": [
+        -42.88,
+        -9,
+        120.75,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "right",
+      "bone": "nearHand",
+      "texture": "bound/8e4fd3e55c4be5dfed830f79.png",
+      "sha256": "2ee4fc77443f0c24e329ed14abd1c73c90acd464ae6eb952a3e3cb5c0f95de51",
+      "localUv": [
+        0,
+        0,
+        89,
+        230
+      ],
+      "box": [
+        -42.88,
+        -9,
+        120.75,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "skirt",
+      "id": "dot-ranger-skirt",
+      "direction": "right",
+      "bone": "skirt",
+      "texture": "bound/be3778c44e5ea070a5dfe2e7.png",
+      "sha256": "e4ccce8b0670951df10fe986d52ebcff36b84898be3dcb87604cab8988876a6e",
+      "localUv": [
+        0,
+        0,
+        135,
+        165
+      ],
+      "box": [
+        0,
+        0,
+        160,
+        115
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "right",
+      "bone": "near",
+      "texture": "bound/435133ba3036c3d81bc0ee7b.png",
+      "sha256": "8013d803a3b459b882becb24c980dd3b2747811fd81be7b03b59bb3c87be942b",
+      "localUv": [
+        0,
+        0,
+        102,
+        168
+      ],
+      "box": [
+        -78.4,
+        -28,
+        164.8,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "right",
+      "bone": "nearBoot",
+      "texture": "bound/0d02c6241d17d362cd4541c1.png",
+      "sha256": "e96b7f23c34ff780c37713800c56f9f458026b712b31dd32d00579c8db657307",
+      "localUv": [
+        0,
+        0,
+        126,
+        228
+      ],
+      "box": [
+        -51.5,
+        -33,
+        126.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "right",
+      "bone": "far",
+      "texture": "bound/435133ba3036c3d81bc0ee7b.png",
+      "sha256": "8013d803a3b459b882becb24c980dd3b2747811fd81be7b03b59bb3c87be942b",
+      "localUv": [
+        0,
+        0,
+        102,
+        168
+      ],
+      "box": [
+        -78.4,
+        -28,
+        164.8,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "right",
+      "bone": "farBoot",
+      "texture": "bound/0d02c6241d17d362cd4541c1.png",
+      "sha256": "e96b7f23c34ff780c37713800c56f9f458026b712b31dd32d00579c8db657307",
+      "localUv": [
+        0,
+        0,
+        126,
+        228
+      ],
+      "box": [
+        -51.5,
+        -33,
+        126.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "shoes",
+      "id": "dot-ranger-shoes",
+      "direction": "right",
+      "bone": "nearBoot",
+      "texture": "bound/c980fc6b7c7c88517df4ab29.png",
+      "sha256": "5eb3bb34906897c18a7309eca8fe59cb59623f0d9da251287bb60edf9dc0dafd",
+      "localUv": [
+        0,
+        0,
+        118,
+        89
+      ],
+      "box": [
+        -74.25,
+        61,
+        171.5,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "ranger",
+      "slot": "shoes",
+      "id": "dot-ranger-shoes",
+      "direction": "right",
+      "bone": "farBoot",
+      "texture": "bound/c980fc6b7c7c88517df4ab29.png",
+      "sha256": "5eb3bb34906897c18a7309eca8fe59cb59623f0d9da251287bb60edf9dc0dafd",
+      "localUv": [
+        0,
+        0,
+        118,
+        89
+      ],
+      "box": [
+        -74.25,
+        61,
+        171.5,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "ne",
+      "bone": "body",
+      "texture": "bound/1de770cf46b911daa72c6a52.png",
+      "sha256": "a49196ef2da29be9ccaef692889f0ad3606eb770cd623126464b208f4e7fc49d",
+      "localUv": [
+        0,
+        0,
+        172,
+        222
+      ],
+      "box": [
+        -99.18,
+        -4,
+        194.36,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "ne",
+      "bone": "farArm",
+      "texture": "bound/cf98ecc21e027f346a1aa1bc.png",
+      "sha256": "b31a50010812b011fd2ddbea0f2262168cd26121b30bd2ef74b39c89b012095a",
+      "localUv": [
+        0,
+        0,
+        128,
+        176
+      ],
+      "box": [
+        -44.0,
+        -39,
+        88.0,
+        153.26
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "ne",
+      "bone": "nearArm",
+      "texture": "bound/cf98ecc21e027f346a1aa1bc.png",
+      "sha256": "b31a50010812b011fd2ddbea0f2262168cd26121b30bd2ef74b39c89b012095a",
+      "localUv": [
+        0,
+        0,
+        128,
+        176
+      ],
+      "box": [
+        -57.75,
+        -37,
+        126.5,
+        151.32
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "ne",
+      "bone": "farHand",
+      "texture": "bound/d0f241ff514e68c2632fdc21.png",
+      "sha256": "0c3d4d9541c035bb6ce865591a57b0d151c39f7f3dc77e54b9894dcf9f7ebf55",
+      "localUv": [
+        0,
+        0,
+        129,
+        228
+      ],
+      "box": [
+        -38.35,
+        -9,
+        98.7,
+        184
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "ne",
+      "bone": "nearHand",
+      "texture": "bound/d0f241ff514e68c2632fdc21.png",
+      "sha256": "0c3d4d9541c035bb6ce865591a57b0d151c39f7f3dc77e54b9894dcf9f7ebf55",
+      "localUv": [
+        0,
+        0,
+        129,
+        228
+      ],
+      "box": [
+        -50.0,
+        -9,
+        126.0,
+        181
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "skirt",
+      "id": "dot-ranger-skirt",
+      "direction": "ne",
+      "bone": "skirt",
+      "texture": "bound/80f5249f277f24e2b984f11e.png",
+      "sha256": "2fe119bfa695aa2db738d911807ae6f3109531824d2b2d6ed9a2d7a6e7b3ba58",
+      "localUv": [
+        0,
+        0,
+        177,
+        161
+      ],
+      "box": [
+        0,
+        0,
+        204,
+        115
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "ne",
+      "bone": "near",
+      "texture": "bound/99f6f1d37f055bf9820bc180.png",
+      "sha256": "ea415f1b01e6ba70c81c0ea31d5838b511b95a69eaad3e185a68b993a2919ab5",
+      "localUv": [
+        0,
+        0,
+        103,
+        169
+      ],
+      "box": [
+        -57.76,
+        -28,
+        120.51,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "ne",
+      "bone": "nearBoot",
+      "texture": "bound/acf3f773e607ecc78f17e717.png",
+      "sha256": "e357232101776facbe26c54bfcb832285c29c0a4e414edb1e44ccfa448141f8d",
+      "localUv": [
+        0,
+        0,
+        101,
+        228
+      ],
+      "box": [
+        -31.4,
+        -33,
+        100.8,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "ne",
+      "bone": "far",
+      "texture": "bound/99f6f1d37f055bf9820bc180.png",
+      "sha256": "ea415f1b01e6ba70c81c0ea31d5838b511b95a69eaad3e185a68b993a2919ab5",
+      "localUv": [
+        0,
+        0,
+        103,
+        169
+      ],
+      "box": [
+        -72.84,
+        -28,
+        126.69,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "ne",
+      "bone": "farBoot",
+      "texture": "bound/f51c5499859737f2ee98e436.png",
+      "sha256": "b167bb8ff60fd85c424fc4b60b6009e416df6b6f5835b4e786023f546299bb96",
+      "localUv": [
+        0,
+        0,
+        90,
+        228
+      ],
+      "box": [
+        -65.5,
+        -33,
+        90.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "shoes",
+      "id": "dot-ranger-shoes",
+      "direction": "ne",
+      "bone": "nearBoot",
+      "texture": "bound/4a223fc6f9ac7dde116d5e68.png",
+      "sha256": "bba009629e4c546cfab5eb27e7a1caa12ec9a5c766429022f07661fbe08c6dab",
+      "localUv": [
+        0,
+        0,
+        98,
+        90
+      ],
+      "box": [
+        -49.6,
+        61,
+        137.2,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "ranger",
+      "slot": "shoes",
+      "id": "dot-ranger-shoes",
+      "direction": "ne",
+      "bone": "farBoot",
+      "texture": "bound/4a223fc6f9ac7dde116d5e68.png",
+      "sha256": "bba009629e4c546cfab5eb27e7a1caa12ec9a5c766429022f07661fbe08c6dab",
+      "localUv": [
+        0,
+        0,
+        98,
+        90
+      ],
+      "box": [
+        -81.75,
+        61,
+        122.5,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "up",
+      "bone": "body",
+      "texture": "bound/6b1ada919085eb085e29f8ab.png",
+      "sha256": "b8f2596fbca1b5c27dfb3e891446ca0cff7294eed491decb768555575820e6d6",
+      "localUv": [
+        0,
+        0,
+        190,
+        223
+      ],
+      "box": [
+        -111.87,
+        -4,
+        223.74,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "up",
+      "bone": "farArm",
+      "texture": "bound/b602dad4f912df112b77bc48.png",
+      "sha256": "d055bf3b5a7c7cfc63f466de019bec5a97f4f0bdc0f7fbced7f73567a10a6707",
+      "localUv": [
+        0,
+        0,
+        159,
+        176
+      ],
+      "box": [
+        -70.35,
+        -45,
+        117.7,
+        159.08
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "up",
+      "bone": "nearArm",
+      "texture": "bound/b602dad4f912df112b77bc48.png",
+      "sha256": "d055bf3b5a7c7cfc63f466de019bec5a97f4f0bdc0f7fbced7f73567a10a6707",
+      "localUv": [
+        0,
+        0,
+        159,
+        176
+      ],
+      "box": [
+        -48.35,
+        -45,
+        117.7,
+        159.08
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "up",
+      "bone": "farHand",
+      "texture": "bound/d8769b36f3989378ec26e074.png",
+      "sha256": "fe273556c35168008116ac019fe8c177c65c6834c779099eed39260564bae615",
+      "localUv": [
+        0,
+        0,
+        106,
+        230
+      ],
+      "box": [
+        -64.72,
+        -9,
+        114.45,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "coat",
+      "id": "dot-ranger-coat",
+      "direction": "up",
+      "bone": "nearHand",
+      "texture": "bound/d8769b36f3989378ec26e074.png",
+      "sha256": "fe273556c35168008116ac019fe8c177c65c6834c779099eed39260564bae615",
+      "localUv": [
+        0,
+        0,
+        106,
+        230
+      ],
+      "box": [
+        -48.7,
+        -9,
+        113.4,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "skirt",
+      "id": "dot-ranger-skirt",
+      "direction": "up",
+      "bone": "skirt",
+      "texture": "bound/8e51caa692016df67c3673a5.png",
+      "sha256": "0bbd2426fbc080c4543079f0049fdc46f56e78a7c5050dddf7daef2fa1cec421",
+      "localUv": [
+        0,
+        0,
+        209,
+        162
+      ],
+      "box": [
+        0,
+        0,
+        204,
+        115
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "up",
+      "bone": "near",
+      "texture": "bound/46df167e3aa9a4ea84d1f556.png",
+      "sha256": "edfd74be1502f0292dcca2cca4021819a0422b591b731e79d511b1a1f0b03a39",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -85.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "socks",
+      "id": "dot-ranger-socks",
+      "direction": "up",
+      "bone": "far",
+      "texture": "bound/46df167e3aa9a4ea84d1f556.png",
+      "sha256": "edfd74be1502f0292dcca2cca4021819a0422b591b731e79d511b1a1f0b03a39",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -57.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "ranger",
+      "slot": "shoes",
+      "id": "dot-ranger-shoes",
+      "direction": "up",
+      "bone": "near",
+      "texture": "bound/163fcf271fcd73100dfe12a0.png",
+      "sha256": "72df408d7f5be90de83eca74d53cf9afe0a8f42d01310209b64259e6b83ff6b7",
+      "localUv": [
+        0,
+        0,
+        74,
+        90
+      ],
+      "box": [
+        -82.22,
+        232,
+        138.43,
+        118
+      ],
+      "mode": "boot",
+      "hideBelow": 235
+    },
+    {
+      "actor": "ranger",
+      "slot": "shoes",
+      "id": "dot-ranger-shoes",
+      "direction": "up",
+      "bone": "far",
+      "texture": "bound/163fcf271fcd73100dfe12a0.png",
+      "sha256": "72df408d7f5be90de83eca74d53cf9afe0a8f42d01310209b64259e6b83ff6b7",
+      "localUv": [
+        0,
+        0,
+        74,
+        90
+      ],
+      "box": [
+        -54.22,
+        232,
+        138.43,
+        118
+      ],
+      "mode": "boot",
+      "hideBelow": 235
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "down",
+      "bone": "body",
+      "texture": "bound/f5ddbc5a12c57d0ac1f7cce2.png",
+      "sha256": "1cabd71be8983de002f2e67e1de023ccd7b460c13f76e69b862746862b1ecfe6",
+      "localUv": [
+        0,
+        0,
+        201,
+        247
+      ],
+      "box": [
+        -111.87,
+        -4,
+        223.74,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "down",
+      "bone": "farArm",
+      "texture": "bound/14fd5438e5683fe250ed3519.png",
+      "sha256": "90af083e8b55218a138815849ab762aeddab03ecf32f9142078fe69f3e6833c1",
+      "localUv": [
+        0,
+        0,
+        155,
+        178
+      ],
+      "box": [
+        -70.35,
+        -43,
+        117.7,
+        157.14
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "down",
+      "bone": "nearArm",
+      "texture": "bound/14fd5438e5683fe250ed3519.png",
+      "sha256": "90af083e8b55218a138815849ab762aeddab03ecf32f9142078fe69f3e6833c1",
+      "localUv": [
+        0,
+        0,
+        155,
+        178
+      ],
+      "box": [
+        -48.3,
+        -45,
+        116.6,
+        159.08
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "down",
+      "bone": "farHand",
+      "texture": "bound/ee2fbd0e53d2ec3cbe7d488c.png",
+      "sha256": "652e9f741c10e94c3310cfa6bf5ac3f6d19b33a05fc2c745002467c3ac73facf",
+      "localUv": [
+        0,
+        0,
+        100,
+        222
+      ],
+      "box": [
+        -64.7,
+        -9,
+        113.4,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "down",
+      "bone": "nearHand",
+      "texture": "bound/ee2fbd0e53d2ec3cbe7d488c.png",
+      "sha256": "652e9f741c10e94c3310cfa6bf5ac3f6d19b33a05fc2c745002467c3ac73facf",
+      "localUv": [
+        0,
+        0,
+        100,
+        222
+      ],
+      "box": [
+        -48.68,
+        -9,
+        112.35,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "skirt",
+      "id": "dot-forest_hunter-skirt",
+      "direction": "down",
+      "bone": "skirt",
+      "texture": "bound/c32e1d9bb6a7e8d1dbaa48ac.png",
+      "sha256": "5281df5d9b963aec0cf1ab94cc7ddacad4e4a7801e16b420620025fd3acd4734",
+      "localUv": [
+        0,
+        0,
+        238,
+        139
+      ],
+      "box": [
+        0,
+        0,
+        204,
+        115
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "down",
+      "bone": "near",
+      "texture": "bound/a5edf2cde1dfb0d776c14853.png",
+      "sha256": "404dd354575b0bd0949f0bf4f339f00a14fc73c6df2a549119c19d3e3a7261eb",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -85.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "down",
+      "bone": "far",
+      "texture": "bound/a5edf2cde1dfb0d776c14853.png",
+      "sha256": "404dd354575b0bd0949f0bf4f339f00a14fc73c6df2a549119c19d3e3a7261eb",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -57.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "shoes",
+      "id": "dot-forest_hunter-shoes",
+      "direction": "down",
+      "bone": "near",
+      "texture": "bound/250409fea9d29ef8d7af146e.png",
+      "sha256": "d2bc522af46f0432b84f1f27133ef8b19d24752d0f2d82016ba2cd642d7d95b4",
+      "localUv": [
+        0,
+        0,
+        72,
+        79
+      ],
+      "box": [
+        -82.22,
+        232,
+        138.43,
+        118
+      ],
+      "mode": "boot",
+      "hideBelow": 235
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "shoes",
+      "id": "dot-forest_hunter-shoes",
+      "direction": "down",
+      "bone": "far",
+      "texture": "bound/250409fea9d29ef8d7af146e.png",
+      "sha256": "d2bc522af46f0432b84f1f27133ef8b19d24752d0f2d82016ba2cd642d7d95b4",
+      "localUv": [
+        0,
+        0,
+        72,
+        79
+      ],
+      "box": [
+        -54.22,
+        232,
+        138.43,
+        118
+      ],
+      "mode": "boot",
+      "hideBelow": 235
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "se",
+      "bone": "body",
+      "texture": "bound/d436e121dee1bfe447634ead.png",
+      "sha256": "747d5d9dde2e705c606413093b9afcd8d5170fd87f61225f7754d63ad5907bb2",
+      "localUv": [
+        0,
+        0,
+        180,
+        245
+      ],
+      "box": [
+        -83.96,
+        -4,
+        207.92,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "se",
+      "bone": "farArm",
+      "texture": "bound/09cce806ba6a01c2822eb628.png",
+      "sha256": "d7d0c84ab13330a1584c38df8722cc73ac6d6c5197832c3604bede8aecced217",
+      "localUv": [
+        0,
+        0,
+        137,
+        176
+      ],
+      "box": [
+        -13.35,
+        -27,
+        73.7,
+        141.62
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "se",
+      "bone": "nearArm",
+      "texture": "bound/09cce806ba6a01c2822eb628.png",
+      "sha256": "d7d0c84ab13330a1584c38df8722cc73ac6d6c5197832c3604bede8aecced217",
+      "localUv": [
+        0,
+        0,
+        137,
+        176
+      ],
+      "box": [
+        -66.15,
+        -46,
+        135.3,
+        160.05
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "se",
+      "bone": "farHand",
+      "texture": "bound/10714b00f577bf1a99bcf5ac.png",
+      "sha256": "6ff482fdcc8bbd41a616f73a8b2d4784bea642fe12977fc01e378ed7f8a0f005",
+      "localUv": [
+        0,
+        0,
+        145,
+        223
+      ],
+      "box": [
+        -29.33,
+        -9,
+        97.65,
+        184
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "se",
+      "bone": "nearHand",
+      "texture": "bound/10714b00f577bf1a99bcf5ac.png",
+      "sha256": "6ff482fdcc8bbd41a616f73a8b2d4784bea642fe12977fc01e378ed7f8a0f005",
+      "localUv": [
+        0,
+        0,
+        145,
+        223
+      ],
+      "box": [
+        -51.35,
+        -9,
+        98.7,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "skirt",
+      "id": "dot-forest_hunter-skirt",
+      "direction": "se",
+      "bone": "skirt",
+      "texture": "bound/42354aba3baa71fccea0d83d.png",
+      "sha256": "ecba62fc8edc6a02806cd9d719921e116c79073e0d04f59721380d9faba3bde8",
+      "localUv": [
+        0,
+        0,
+        206,
+        140
+      ],
+      "box": [
+        0,
+        0,
+        204,
+        115
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "se",
+      "bone": "near",
+      "texture": "bound/e58bce363b479f378e4f7786.png",
+      "sha256": "bda393c76558f4a87c3a7b5c11f71ecad583022309e22c74201cadddea4c62ff",
+      "localUv": [
+        0,
+        0,
+        119,
+        149
+      ],
+      "box": [
+        -91.31,
+        -28,
+        158.62,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "se",
+      "bone": "nearBoot",
+      "texture": "bound/46c4f0c7bfcf5d5200eb5435.png",
+      "sha256": "9a36afba0579a7ae488000327336a14711a5400ddec5c4cfeec268d3a15c5a80",
+      "localUv": [
+        0,
+        0,
+        91,
+        228
+      ],
+      "box": [
+        -79.22,
+        -33,
+        91.44,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "se",
+      "bone": "far",
+      "texture": "bound/e58bce363b479f378e4f7786.png",
+      "sha256": "bda393c76558f4a87c3a7b5c11f71ecad583022309e22c74201cadddea4c62ff",
+      "localUv": [
+        0,
+        0,
+        119,
+        149
+      ],
+      "box": [
+        -55.58,
+        -28,
+        108.15,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "se",
+      "bone": "farBoot",
+      "texture": "bound/0086a93ffe688df00ae57428.png",
+      "sha256": "93686e759acf18d7190cc5c26518251eb323bcd2a27ac2c07178ddfac8831c11",
+      "localUv": [
+        0,
+        0,
+        99,
+        228
+      ],
+      "box": [
+        -38.68,
+        -33,
+        99.36,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "shoes",
+      "id": "dot-forest_hunter-shoes",
+      "direction": "se",
+      "bone": "nearBoot",
+      "texture": "bound/422d401fc7f26c067e0506d6.png",
+      "sha256": "1e4795a40b57a3da7d8dc7a150252624dd223d5c2e3027383a606f431316e7bb",
+      "localUv": [
+        0,
+        0,
+        112,
+        80
+      ],
+      "box": [
+        -95.73,
+        61,
+        124.46,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "shoes",
+      "id": "dot-forest_hunter-shoes",
+      "direction": "se",
+      "bone": "farBoot",
+      "texture": "bound/422d401fc7f26c067e0506d6.png",
+      "sha256": "1e4795a40b57a3da7d8dc7a150252624dd223d5c2e3027383a606f431316e7bb",
+      "localUv": [
+        0,
+        0,
+        112,
+        80
+      ],
+      "box": [
+        -56.62,
+        61,
+        135.24,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "right",
+      "bone": "body",
+      "texture": "bound/dce2df4b53622d711c893e0e.png",
+      "sha256": "feab82b21a2be30e3e2d2e77ddb64c14d230a95cff49d5be22883d3b3baf3380",
+      "localUv": [
+        0,
+        0,
+        137,
+        244
+      ],
+      "box": [
+        -85.58,
+        -4,
+        186.16,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "right",
+      "bone": "farArm",
+      "texture": "bound/31791a7e6ba316ea433af39c.png",
+      "sha256": "a2248e0996141c3d592c16b922de9a95d147f24b6f4042faf8a86353264c5be2",
+      "localUv": [
+        0,
+        0,
+        114,
+        177
+      ],
+      "box": [
+        -53.2,
+        -37,
+        114.4,
+        151.32
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "right",
+      "bone": "nearArm",
+      "texture": "bound/31791a7e6ba316ea433af39c.png",
+      "sha256": "a2248e0996141c3d592c16b922de9a95d147f24b6f4042faf8a86353264c5be2",
+      "localUv": [
+        0,
+        0,
+        114,
+        177
+      ],
+      "box": [
+        -53.2,
+        -37,
+        114.4,
+        151.32
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "right",
+      "bone": "farHand",
+      "texture": "bound/036538e549d41fe96f34cc09.png",
+      "sha256": "6dd25bd6d78e23139dd831f525020a4c77e9a54db07ac2b43f1a713bf9f3bbc7",
+      "localUv": [
+        0,
+        0,
+        89,
+        222
+      ],
+      "box": [
+        -42.88,
+        -9,
+        120.75,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "right",
+      "bone": "nearHand",
+      "texture": "bound/036538e549d41fe96f34cc09.png",
+      "sha256": "6dd25bd6d78e23139dd831f525020a4c77e9a54db07ac2b43f1a713bf9f3bbc7",
+      "localUv": [
+        0,
+        0,
+        89,
+        222
+      ],
+      "box": [
+        -42.88,
+        -9,
+        120.75,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "skirt",
+      "id": "dot-forest_hunter-skirt",
+      "direction": "right",
+      "bone": "skirt",
+      "texture": "bound/ebb1503086fea4af42a77a9f.png",
+      "sha256": "b164781376b6313b746ee80e5e7e4fd1112a9a2ac25b669d5fe09f110d349c90",
+      "localUv": [
+        0,
+        0,
+        147,
+        138
+      ],
+      "box": [
+        0,
+        0,
+        160,
+        115
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "right",
+      "bone": "near",
+      "texture": "bound/52ac1a0092e45e316ebf7371.png",
+      "sha256": "f01adbf2d7c0009e8740e5664ab98be720b71450f1a5533908438f21b52dc8c2",
+      "localUv": [
+        0,
+        0,
+        101,
+        148
+      ],
+      "box": [
+        -78.4,
+        -28,
+        164.8,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "right",
+      "bone": "nearBoot",
+      "texture": "bound/b5a6b9ab9aee3cdab352f1cd.png",
+      "sha256": "a70d8a4858f791d5017b24c62a6b2cc6f41ccb483a61acbe977ad45ac65e09f0",
+      "localUv": [
+        0,
+        0,
+        126,
+        228
+      ],
+      "box": [
+        -51.5,
+        -33,
+        126.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "right",
+      "bone": "far",
+      "texture": "bound/52ac1a0092e45e316ebf7371.png",
+      "sha256": "f01adbf2d7c0009e8740e5664ab98be720b71450f1a5533908438f21b52dc8c2",
+      "localUv": [
+        0,
+        0,
+        101,
+        148
+      ],
+      "box": [
+        -78.4,
+        -28,
+        164.8,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "right",
+      "bone": "farBoot",
+      "texture": "bound/b5a6b9ab9aee3cdab352f1cd.png",
+      "sha256": "a70d8a4858f791d5017b24c62a6b2cc6f41ccb483a61acbe977ad45ac65e09f0",
+      "localUv": [
+        0,
+        0,
+        126,
+        228
+      ],
+      "box": [
+        -51.5,
+        -33,
+        126.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "shoes",
+      "id": "dot-forest_hunter-shoes",
+      "direction": "right",
+      "bone": "nearBoot",
+      "texture": "bound/81456e8f93f6dfd3aa8fdc19.png",
+      "sha256": "6349932ecc5832436992e2883b867c2e35b8351abaaf69ab423608747fd2d63e",
+      "localUv": [
+        0,
+        0,
+        123,
+        79
+      ],
+      "box": [
+        -74.25,
+        61,
+        171.5,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "shoes",
+      "id": "dot-forest_hunter-shoes",
+      "direction": "right",
+      "bone": "farBoot",
+      "texture": "bound/81456e8f93f6dfd3aa8fdc19.png",
+      "sha256": "6349932ecc5832436992e2883b867c2e35b8351abaaf69ab423608747fd2d63e",
+      "localUv": [
+        0,
+        0,
+        123,
+        79
+      ],
+      "box": [
+        -74.25,
+        61,
+        171.5,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "ne",
+      "bone": "body",
+      "texture": "bound/cad16de3514a1b65f8398033.png",
+      "sha256": "f8f3656c0e006b75d0b5ef516163853acd1fb70ec826b67ab1c08a06c1ee578a",
+      "localUv": [
+        0,
+        0,
+        175,
+        246
+      ],
+      "box": [
+        -99.18,
+        -4,
+        194.36,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "ne",
+      "bone": "farArm",
+      "texture": "bound/0a55e82de1895e40688056c9.png",
+      "sha256": "bb0eb668d51f99758e0e76bac5f1088a892ac592f7db1454705ebbef88bd180a",
+      "localUv": [
+        0,
+        0,
+        137,
+        179
+      ],
+      "box": [
+        -44.0,
+        -39,
+        88.0,
+        153.26
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "ne",
+      "bone": "nearArm",
+      "texture": "bound/0a55e82de1895e40688056c9.png",
+      "sha256": "bb0eb668d51f99758e0e76bac5f1088a892ac592f7db1454705ebbef88bd180a",
+      "localUv": [
+        0,
+        0,
+        137,
+        179
+      ],
+      "box": [
+        -57.75,
+        -37,
+        126.5,
+        151.32
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "ne",
+      "bone": "farHand",
+      "texture": "bound/b75564d553f0473eed0c6d98.png",
+      "sha256": "3783738e8022acefb24dcf1275f0056770a607055f3b0d6321c854b93d36031a",
+      "localUv": [
+        0,
+        0,
+        148,
+        221
+      ],
+      "box": [
+        -38.35,
+        -9,
+        98.7,
+        184
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "ne",
+      "bone": "nearHand",
+      "texture": "bound/b75564d553f0473eed0c6d98.png",
+      "sha256": "3783738e8022acefb24dcf1275f0056770a607055f3b0d6321c854b93d36031a",
+      "localUv": [
+        0,
+        0,
+        148,
+        221
+      ],
+      "box": [
+        -50.0,
+        -9,
+        126.0,
+        181
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "skirt",
+      "id": "dot-forest_hunter-skirt",
+      "direction": "ne",
+      "bone": "skirt",
+      "texture": "bound/0f1a5da6994c203f2696c88d.png",
+      "sha256": "c3c8637273e211ab05b66c2c509e1576e540175fe497f2c774aeb68f2d287cb1",
+      "localUv": [
+        0,
+        0,
+        201,
+        137
+      ],
+      "box": [
+        0,
+        0,
+        204,
+        115
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "ne",
+      "bone": "near",
+      "texture": "bound/6f8a00442220f4e4712a7b6c.png",
+      "sha256": "80cf78f822da29d3be3b3e6602355a00d8736a9c1648bb20684df4efe5d5e961",
+      "localUv": [
+        0,
+        0,
+        112,
+        148
+      ],
+      "box": [
+        -57.76,
+        -28,
+        120.51,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "ne",
+      "bone": "nearBoot",
+      "texture": "bound/08f19b80313f847c8fbfa555.png",
+      "sha256": "772085aeadff14f4d6d461dd4c37571386d4b732d676c0dbb765b69df21ed4f8",
+      "localUv": [
+        0,
+        0,
+        101,
+        228
+      ],
+      "box": [
+        -31.4,
+        -33,
+        100.8,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "ne",
+      "bone": "far",
+      "texture": "bound/6f8a00442220f4e4712a7b6c.png",
+      "sha256": "80cf78f822da29d3be3b3e6602355a00d8736a9c1648bb20684df4efe5d5e961",
+      "localUv": [
+        0,
+        0,
+        112,
+        148
+      ],
+      "box": [
+        -72.84,
+        -28,
+        126.69,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "ne",
+      "bone": "farBoot",
+      "texture": "bound/a87cd313bf5de217a78e2058.png",
+      "sha256": "9d47202ce7fac8b3c461028f1eab638e7a0f20c087c1c1b697ee0f7fd7b4541e",
+      "localUv": [
+        0,
+        0,
+        90,
+        228
+      ],
+      "box": [
+        -65.5,
+        -33,
+        90.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "shoes",
+      "id": "dot-forest_hunter-shoes",
+      "direction": "ne",
+      "bone": "nearBoot",
+      "texture": "bound/e7f920712f8d3f7ec0c930a9.png",
+      "sha256": "cb27e426ad16aadeee28c49e0a73e446738c602469cc84a6dc3fccc0ef4bf492",
+      "localUv": [
+        0,
+        0,
+        105,
+        79
+      ],
+      "box": [
+        -49.6,
+        61,
+        137.2,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "shoes",
+      "id": "dot-forest_hunter-shoes",
+      "direction": "ne",
+      "bone": "farBoot",
+      "texture": "bound/e7f920712f8d3f7ec0c930a9.png",
+      "sha256": "cb27e426ad16aadeee28c49e0a73e446738c602469cc84a6dc3fccc0ef4bf492",
+      "localUv": [
+        0,
+        0,
+        105,
+        79
+      ],
+      "box": [
+        -81.75,
+        61,
+        122.5,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "up",
+      "bone": "body",
+      "texture": "bound/76013d89dea078cbc22926ce.png",
+      "sha256": "f3570ae42285f6cc3fb37a1a964b6efa174a3bc9170f616e3b8c19cdca31880a",
+      "localUv": [
+        0,
+        0,
+        201,
+        248
+      ],
+      "box": [
+        -111.87,
+        -4,
+        223.74,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "up",
+      "bone": "farArm",
+      "texture": "bound/796d902ee4beb76d639a5e1b.png",
+      "sha256": "752918632ec120457c9647c9970429600be88e22aeebd04960b00447d912de48",
+      "localUv": [
+        0,
+        0,
+        163,
+        177
+      ],
+      "box": [
+        -70.35,
+        -45,
+        117.7,
+        159.08
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "up",
+      "bone": "nearArm",
+      "texture": "bound/796d902ee4beb76d639a5e1b.png",
+      "sha256": "752918632ec120457c9647c9970429600be88e22aeebd04960b00447d912de48",
+      "localUv": [
+        0,
+        0,
+        163,
+        177
+      ],
+      "box": [
+        -48.35,
+        -45,
+        117.7,
+        159.08
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "up",
+      "bone": "farHand",
+      "texture": "bound/2c7fb31ed7d820bc72757b8f.png",
+      "sha256": "d79d501c6dd08a261051add129841581b2f5be49e79ac698a0f214943779f7e4",
+      "localUv": [
+        0,
+        0,
+        108,
+        222
+      ],
+      "box": [
+        -64.72,
+        -9,
+        114.45,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "coat",
+      "id": "dot-forest_hunter-coat",
+      "direction": "up",
+      "bone": "nearHand",
+      "texture": "bound/2c7fb31ed7d820bc72757b8f.png",
+      "sha256": "d79d501c6dd08a261051add129841581b2f5be49e79ac698a0f214943779f7e4",
+      "localUv": [
+        0,
+        0,
+        108,
+        222
+      ],
+      "box": [
+        -48.7,
+        -9,
+        113.4,
+        182
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "skirt",
+      "id": "dot-forest_hunter-skirt",
+      "direction": "up",
+      "bone": "skirt",
+      "texture": "bound/b064592c0d107c99c3415c44.png",
+      "sha256": "d5641b9a5825017d16adde0fc3e605977845473762a26bdc05447ea75cf04b28",
+      "localUv": [
+        0,
+        0,
+        238,
+        136
+      ],
+      "box": [
+        0,
+        0,
+        204,
+        115
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "up",
+      "bone": "near",
+      "texture": "bound/df1a3d250df9c6051fbadfd6.png",
+      "sha256": "cef6c23c6b99272ba4d24d15ca7b559ae7ea03f7b072a4c86966351b6932395c",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -85.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "socks",
+      "id": "dot-forest_hunter-socks",
+      "direction": "up",
+      "bone": "far",
+      "texture": "bound/df1a3d250df9c6051fbadfd6.png",
+      "sha256": "cef6c23c6b99272ba4d24d15ca7b559ae7ea03f7b072a4c86966351b6932395c",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -57.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "shoes",
+      "id": "dot-forest_hunter-shoes",
+      "direction": "up",
+      "bone": "near",
+      "texture": "bound/cea0f3b4ad76bf1f8583b7d6.png",
+      "sha256": "26e4560c793181b37aa66a0ffd08677c811c1ec2705a94745e9a3af5647550f7",
+      "localUv": [
+        0,
+        0,
+        74,
+        80
+      ],
+      "box": [
+        -82.22,
+        232,
+        138.43,
+        118
+      ],
+      "mode": "boot",
+      "hideBelow": 235
+    },
+    {
+      "actor": "forest_hunter",
+      "slot": "shoes",
+      "id": "dot-forest_hunter-shoes",
+      "direction": "up",
+      "bone": "far",
+      "texture": "bound/cea0f3b4ad76bf1f8583b7d6.png",
+      "sha256": "26e4560c793181b37aa66a0ffd08677c811c1ec2705a94745e9a3af5647550f7",
+      "localUv": [
+        0,
+        0,
+        74,
+        80
+      ],
+      "box": [
+        -54.22,
+        232,
+        138.43,
+        118
+      ],
+      "mode": "boot",
+      "hideBelow": 235
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "down",
+      "bone": "body",
+      "texture": "bound/f081120d96130dc69d304c0d.png",
+      "sha256": "d3d7b02fc0b049c1f667575d703beab0b6436fac9cf49083463d8913ab7e08b8",
+      "localUv": [
+        0,
+        0,
+        210,
+        210
+      ],
+      "box": [
+        -111.87,
+        -4,
+        223.74,
+        238
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "down",
+      "bone": "farArm",
+      "texture": "bound/67ada071acec5531738b90f2.png",
+      "sha256": "79ac86ca3a2773b01075ebaf6f7a3943f667ec02bef475cd0999c080599ac936",
+      "localUv": [
+        0,
+        0,
+        128,
+        167
+      ],
+      "box": [
+        -70.35,
+        -43,
+        117.7,
+        157.14
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "down",
+      "bone": "nearArm",
+      "texture": "bound/67ada071acec5531738b90f2.png",
+      "sha256": "79ac86ca3a2773b01075ebaf6f7a3943f667ec02bef475cd0999c080599ac936",
+      "localUv": [
+        0,
+        0,
+        128,
+        167
+      ],
+      "box": [
+        -48.3,
+        -45,
+        116.6,
+        159.08
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "farmer",
+      "slot": "skirt",
+      "id": "dot-farmer-skirt",
+      "direction": "down",
+      "bone": "skirt",
+      "texture": "bound/27da6733fb135742519e7dfb.png",
+      "sha256": "9e422beed751bd74920fd2f2890b7e84ced2e0064b68ad6fc0c993b7535ecd05",
+      "localUv": [
+        0,
+        0,
+        196,
+        110
+      ],
+      "box": [
+        0,
+        0,
+        204,
+        90
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "down",
+      "bone": "near",
+      "texture": "bound/07f9a4d646d27ecae8e97c2c.png",
+      "sha256": "20492ea9557cce5ed6704296d8877e7a163a23abe5d082f34068b2f3bfcca2fa",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -85.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "down",
+      "bone": "far",
+      "texture": "bound/f9a93800f5c1a7a15efc8ebc.png",
+      "sha256": "4f5527c08b5b215a746649caa973a37697694177e5c336579263cdb895419596",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -57.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "shoes",
+      "id": "dot-farmer-shoes",
+      "direction": "down",
+      "bone": "near",
+      "texture": "bound/4513e8a47e40f987d1f9db7c.png",
+      "sha256": "8889921f98acf3e362d6dbda93100cf27e22e749c23d3398ac29901040e596a1",
+      "localUv": [
+        0,
+        0,
+        108,
+        160
+      ],
+      "box": [
+        -82.22,
+        188,
+        138.43,
+        162
+      ],
+      "mode": "boot",
+      "hideBelow": 191
+    },
+    {
+      "actor": "farmer",
+      "slot": "shoes",
+      "id": "dot-farmer-shoes",
+      "direction": "down",
+      "bone": "far",
+      "texture": "bound/4513e8a47e40f987d1f9db7c.png",
+      "sha256": "8889921f98acf3e362d6dbda93100cf27e22e749c23d3398ac29901040e596a1",
+      "localUv": [
+        0,
+        0,
+        108,
+        160
+      ],
+      "box": [
+        -54.22,
+        188,
+        138.43,
+        162
+      ],
+      "mode": "boot",
+      "hideBelow": 191
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "se",
+      "bone": "body",
+      "texture": "bound/98f9a54d425a9d420cdfb1cc.png",
+      "sha256": "f51447251cad3796f3f87adc56b43709c3dee26a605467867c42151952a71cb3",
+      "localUv": [
+        0,
+        0,
+        211,
+        211
+      ],
+      "box": [
+        -83.96,
+        -4,
+        207.92,
+        238
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "se",
+      "bone": "farArm",
+      "texture": "bound/38a6d04203f4d2c9e70cbbb4.png",
+      "sha256": "5fb4317637c9cfca9bfe5da7b7fac4609c4344e3aeaa734a6b1af1a205a426af",
+      "localUv": [
+        0,
+        0,
+        135,
+        173
+      ],
+      "box": [
+        -13.35,
+        -27,
+        73.7,
+        141.62
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "se",
+      "bone": "nearArm",
+      "texture": "bound/38a6d04203f4d2c9e70cbbb4.png",
+      "sha256": "5fb4317637c9cfca9bfe5da7b7fac4609c4344e3aeaa734a6b1af1a205a426af",
+      "localUv": [
+        0,
+        0,
+        135,
+        173
+      ],
+      "box": [
+        -66.15,
+        -46,
+        135.3,
+        160.05
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "farmer",
+      "slot": "skirt",
+      "id": "dot-farmer-skirt",
+      "direction": "se",
+      "bone": "skirt",
+      "texture": "bound/43bb6eb09b5b91822e5b74de.png",
+      "sha256": "eaa5c051ee79eed3925e966928db437dfc3d7d060386ff8b8ecb0a84d81ead48",
+      "localUv": [
+        0,
+        0,
+        186,
+        107
+      ],
+      "box": [
+        0,
+        0,
+        204,
+        90
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "se",
+      "bone": "near",
+      "texture": "bound/023d7fa5f1bd9b97bbe1c3e9.png",
+      "sha256": "91bd68d6576d9e7a04f27fa8c81db99ed90f1da53f59162506efa9621ab866b5",
+      "localUv": [
+        0,
+        0,
+        152,
+        200
+      ],
+      "box": [
+        -91.31,
+        -28,
+        158.62,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "se",
+      "bone": "nearBoot",
+      "texture": "bound/7fb46cf629a47097b170520d.png",
+      "sha256": "9638075ca10828cbe37ff38d7b7a98ad2b90c03fbbf6ca6f4fdc907339063d97",
+      "localUv": [
+        0,
+        0,
+        91,
+        228
+      ],
+      "box": [
+        -79.22,
+        -33,
+        91.44,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "se",
+      "bone": "far",
+      "texture": "bound/023d7fa5f1bd9b97bbe1c3e9.png",
+      "sha256": "91bd68d6576d9e7a04f27fa8c81db99ed90f1da53f59162506efa9621ab866b5",
+      "localUv": [
+        0,
+        0,
+        152,
+        200
+      ],
+      "box": [
+        -55.58,
+        -28,
+        108.15,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "se",
+      "bone": "farBoot",
+      "texture": "bound/e78a83fcc2e9b849df899f3f.png",
+      "sha256": "1e2152985b0fedd66cda98fe72f5475e89364c983a5ae5c702812f368d5a3474",
+      "localUv": [
+        0,
+        0,
+        99,
+        228
+      ],
+      "box": [
+        -38.68,
+        -33,
+        99.36,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "shoes",
+      "id": "dot-farmer-shoes",
+      "direction": "se",
+      "bone": "nearBoot",
+      "texture": "bound/cc188b21f5015e53eb9b3fec.png",
+      "sha256": "6c02b9f50cadaf139688470db0207170d6c885c91d96c3a0eb380008c46420fe",
+      "localUv": [
+        0,
+        0,
+        150,
+        161
+      ],
+      "box": [
+        -95.73,
+        10,
+        124.46,
+        185
+      ],
+      "mode": "boot",
+      "hideBelow": 13
+    },
+    {
+      "actor": "farmer",
+      "slot": "shoes",
+      "id": "dot-farmer-shoes",
+      "direction": "se",
+      "bone": "farBoot",
+      "texture": "bound/cc188b21f5015e53eb9b3fec.png",
+      "sha256": "6c02b9f50cadaf139688470db0207170d6c885c91d96c3a0eb380008c46420fe",
+      "localUv": [
+        0,
+        0,
+        150,
+        161
+      ],
+      "box": [
+        -56.62,
+        10,
+        135.24,
+        185
+      ],
+      "mode": "boot",
+      "hideBelow": 13
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "right",
+      "bone": "body",
+      "texture": "bound/1860103a0e9cb2e878d40b26.png",
+      "sha256": "85c5efe37adf7aba289ae0f1355c50bb4096a9b171d1861d45ee1f2e88e2c1b7",
+      "localUv": [
+        0,
+        0,
+        149,
+        210
+      ],
+      "box": [
+        -85.58,
+        -4,
+        186.16,
+        238
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "right",
+      "bone": "farArm",
+      "texture": "bound/7d0e172c91206207b5478613.png",
+      "sha256": "53ed807ca955143a9f6f4767b51a27d2fc382abbf6ebff89a6e68900b0fee2fc",
+      "localUv": [
+        0,
+        0,
+        114,
+        171
+      ],
+      "box": [
+        -53.2,
+        -37,
+        114.4,
+        151.32
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "right",
+      "bone": "nearArm",
+      "texture": "bound/7d0e172c91206207b5478613.png",
+      "sha256": "53ed807ca955143a9f6f4767b51a27d2fc382abbf6ebff89a6e68900b0fee2fc",
+      "localUv": [
+        0,
+        0,
+        114,
+        171
+      ],
+      "box": [
+        -53.2,
+        -37,
+        114.4,
+        151.32
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "farmer",
+      "slot": "skirt",
+      "id": "dot-farmer-skirt",
+      "direction": "right",
+      "bone": "skirt",
+      "texture": "bound/c92760eca13667a27fad9bd6.png",
+      "sha256": "ae34f57064a8fe21c3c72ce2c7e5a429609a47377f8cea6bb6f1d57b2ceb6888",
+      "localUv": [
+        0,
+        0,
+        128,
+        106
+      ],
+      "box": [
+        0,
+        0,
+        160,
+        90
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "right",
+      "bone": "near",
+      "texture": "bound/0f97e35b20016f00882f2320.png",
+      "sha256": "ec947afb993d72bf42aea5ca9c4791e40cc7c95d004e0261edff97ae51aa7a30",
+      "localUv": [
+        0,
+        0,
+        105,
+        201
+      ],
+      "box": [
+        -78.4,
+        -28,
+        164.8,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "right",
+      "bone": "nearBoot",
+      "texture": "bound/8f97b620d278d6b78772acf7.png",
+      "sha256": "94b5f4bda69c8bbf4a7c0345073e0a6e248704d72ab85e8512a1c1df9cc40000",
+      "localUv": [
+        0,
+        0,
+        126,
+        228
+      ],
+      "box": [
+        -51.5,
+        -33,
+        126.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "right",
+      "bone": "far",
+      "texture": "bound/0f97e35b20016f00882f2320.png",
+      "sha256": "ec947afb993d72bf42aea5ca9c4791e40cc7c95d004e0261edff97ae51aa7a30",
+      "localUv": [
+        0,
+        0,
+        105,
+        201
+      ],
+      "box": [
+        -78.4,
+        -28,
+        164.8,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "right",
+      "bone": "farBoot",
+      "texture": "bound/8f97b620d278d6b78772acf7.png",
+      "sha256": "94b5f4bda69c8bbf4a7c0345073e0a6e248704d72ab85e8512a1c1df9cc40000",
+      "localUv": [
+        0,
+        0,
+        126,
+        228
+      ],
+      "box": [
+        -51.5,
+        -33,
+        126.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "shoes",
+      "id": "dot-farmer-shoes",
+      "direction": "right",
+      "bone": "nearBoot",
+      "texture": "bound/4b0bb04488db3f3b30815def.png",
+      "sha256": "56d22c72231d5e2c8a3c04c8e85c02f36d1586f47eaf887a63f41c8a91ce2787",
+      "localUv": [
+        0,
+        0,
+        156,
+        157
+      ],
+      "box": [
+        -74.25,
+        10,
+        171.5,
+        185
+      ],
+      "mode": "boot",
+      "hideBelow": 13
+    },
+    {
+      "actor": "farmer",
+      "slot": "shoes",
+      "id": "dot-farmer-shoes",
+      "direction": "right",
+      "bone": "farBoot",
+      "texture": "bound/4b0bb04488db3f3b30815def.png",
+      "sha256": "56d22c72231d5e2c8a3c04c8e85c02f36d1586f47eaf887a63f41c8a91ce2787",
+      "localUv": [
+        0,
+        0,
+        156,
+        157
+      ],
+      "box": [
+        -74.25,
+        10,
+        171.5,
+        185
+      ],
+      "mode": "boot",
+      "hideBelow": 13
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "ne",
+      "bone": "body",
+      "texture": "bound/3906f8881a6125538660489c.png",
+      "sha256": "8ae750fcf631d3710881e1f9e58565a4aa9f18bc4dbd1f95ba26eb425e392e25",
+      "localUv": [
+        0,
+        0,
+        188,
+        204
+      ],
+      "box": [
+        -99.18,
+        -4,
+        194.36,
+        238
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "ne",
+      "bone": "farArm",
+      "texture": "bound/59b5016f6cef69af9cadd5ee.png",
+      "sha256": "3e3acd654f66d514347a9fc647085345e44c9e54f736f94d7ef083711fc45c67",
+      "localUv": [
+        0,
+        0,
+        146,
+        172
+      ],
+      "box": [
+        -44.0,
+        -39,
+        88.0,
+        153.26
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "ne",
+      "bone": "nearArm",
+      "texture": "bound/59b5016f6cef69af9cadd5ee.png",
+      "sha256": "3e3acd654f66d514347a9fc647085345e44c9e54f736f94d7ef083711fc45c67",
+      "localUv": [
+        0,
+        0,
+        146,
+        172
+      ],
+      "box": [
+        -57.75,
+        -37,
+        126.5,
+        151.32
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "farmer",
+      "slot": "skirt",
+      "id": "dot-farmer-skirt",
+      "direction": "ne",
+      "bone": "skirt",
+      "texture": "bound/c4da1c454316ed1e4d92730e.png",
+      "sha256": "cd56703169b90b2f7ee5450a68ac66a66f4d7a23812078ea2e24aa0d118a56a1",
+      "localUv": [
+        0,
+        0,
+        174,
+        105
+      ],
+      "box": [
+        0,
+        0,
+        204,
+        90
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "ne",
+      "bone": "near",
+      "texture": "bound/7545cde9cd18b03912b1e75f.png",
+      "sha256": "6a462651bb9fbce01e463c200d438db441f73cf94b3e2babacbcdf46c48cf123",
+      "localUv": [
+        0,
+        0,
+        142,
+        199
+      ],
+      "box": [
+        -57.76,
+        -28,
+        120.51,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "ne",
+      "bone": "nearBoot",
+      "texture": "bound/8f2ade8f82ffa8ee79b88014.png",
+      "sha256": "29d3ca5dc99f0286b2670316b886d3a9ee536498aaa9cceb9d3ce04376c5f58e",
+      "localUv": [
+        0,
+        0,
+        101,
+        228
+      ],
+      "box": [
+        -31.4,
+        -33,
+        100.8,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "ne",
+      "bone": "far",
+      "texture": "bound/7545cde9cd18b03912b1e75f.png",
+      "sha256": "6a462651bb9fbce01e463c200d438db441f73cf94b3e2babacbcdf46c48cf123",
+      "localUv": [
+        0,
+        0,
+        142,
+        199
+      ],
+      "box": [
+        -72.84,
+        -28,
+        126.69,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "ne",
+      "bone": "farBoot",
+      "texture": "bound/8929e9d110a31eab6d891b9c.png",
+      "sha256": "745880879e81fd50a54d22e5f81196d131820c3f69b4b4a2cdcea93ca192c020",
+      "localUv": [
+        0,
+        0,
+        90,
+        228
+      ],
+      "box": [
+        -65.5,
+        -33,
+        90.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "shoes",
+      "id": "dot-farmer-shoes",
+      "direction": "ne",
+      "bone": "nearBoot",
+      "texture": "bound/0aadf6916487d2d636271838.png",
+      "sha256": "41a01b61525cee587be63e01b188850ec20e11ca5aa19e3154988a6da9bf35e3",
+      "localUv": [
+        0,
+        0,
+        141,
+        159
+      ],
+      "box": [
+        -49.6,
+        10,
+        137.2,
+        185
+      ],
+      "mode": "boot",
+      "hideBelow": 13
+    },
+    {
+      "actor": "farmer",
+      "slot": "shoes",
+      "id": "dot-farmer-shoes",
+      "direction": "ne",
+      "bone": "farBoot",
+      "texture": "bound/0aadf6916487d2d636271838.png",
+      "sha256": "41a01b61525cee587be63e01b188850ec20e11ca5aa19e3154988a6da9bf35e3",
+      "localUv": [
+        0,
+        0,
+        141,
+        159
+      ],
+      "box": [
+        -81.75,
+        10,
+        122.5,
+        185
+      ],
+      "mode": "boot",
+      "hideBelow": 13
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "up",
+      "bone": "body",
+      "texture": "bound/3514f44d9339ef470b951812.png",
+      "sha256": "168741eb3bdfd4a4cfb9244bca22b8902f02bcbf1a2e2e4bb2c5a47396fc7395",
+      "localUv": [
+        0,
+        0,
+        215,
+        209
+      ],
+      "box": [
+        -111.87,
+        -4,
+        223.74,
+        238
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "up",
+      "bone": "farArm",
+      "texture": "bound/cdadd840fed757688a707723.png",
+      "sha256": "8cc7e9494d72f4178f0855e1f935595273d87d343e6f912132aecb0099a485f2",
+      "localUv": [
+        0,
+        0,
+        145,
+        166
+      ],
+      "box": [
+        -70.35,
+        -45,
+        117.7,
+        159.08
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "farmer",
+      "slot": "coat",
+      "id": "dot-farmer-coat",
+      "direction": "up",
+      "bone": "nearArm",
+      "texture": "bound/cdadd840fed757688a707723.png",
+      "sha256": "8cc7e9494d72f4178f0855e1f935595273d87d343e6f912132aecb0099a485f2",
+      "localUv": [
+        0,
+        0,
+        145,
+        166
+      ],
+      "box": [
+        -48.35,
+        -45,
+        117.7,
+        159.08
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "farmer",
+      "slot": "skirt",
+      "id": "dot-farmer-skirt",
+      "direction": "up",
+      "bone": "skirt",
+      "texture": "bound/99754f02adf0271ff36b7962.png",
+      "sha256": "670456a7ce6c6c04625256acd0aa43da3365a7d3369030dc80c4433fe246d823",
+      "localUv": [
+        0,
+        0,
+        206,
+        83
+      ],
+      "box": [
+        0,
+        0,
+        204,
+        90
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "up",
+      "bone": "near",
+      "texture": "bound/34d14ee2da020e47468a44fa.png",
+      "sha256": "bda3674438505fa8877648dd89722ecaa8d7aacf15ae7e3020ed6d2b475caba5",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -85.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "socks",
+      "id": "dot-farmer-socks",
+      "direction": "up",
+      "bone": "far",
+      "texture": "bound/5de8fa3395d42d45ac1a568b.png",
+      "sha256": "887db2866faf4850012acce3fff0a3d04310bd1a70c423c2fb15c29b8ad2aa53",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -57.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "farmer",
+      "slot": "shoes",
+      "id": "dot-farmer-shoes",
+      "direction": "up",
+      "bone": "near",
+      "texture": "bound/bc6c891f913cd048514fd64a.png",
+      "sha256": "7ff78b8adf1d6aaf681f5a3f9b8a8dd73eb207e88b5f8067a28404328d3d617a",
+      "localUv": [
+        0,
+        0,
+        107,
+        159
+      ],
+      "box": [
+        -82.22,
+        188,
+        138.43,
+        162
+      ],
+      "mode": "boot",
+      "hideBelow": 191
+    },
+    {
+      "actor": "farmer",
+      "slot": "shoes",
+      "id": "dot-farmer-shoes",
+      "direction": "up",
+      "bone": "far",
+      "texture": "bound/bc6c891f913cd048514fd64a.png",
+      "sha256": "7ff78b8adf1d6aaf681f5a3f9b8a8dd73eb207e88b5f8067a28404328d3d617a",
+      "localUv": [
+        0,
+        0,
+        107,
+        159
+      ],
+      "box": [
+        -54.22,
+        188,
+        138.43,
+        162
+      ],
+      "mode": "boot",
+      "hideBelow": 191
+    }
+  ]
+}
