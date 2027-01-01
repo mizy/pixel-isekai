@@ -1,0 +1,799 @@
+{
+  "schema": "scene-prop-structural-v1",
+  "scope": "Four original village supply assets; actual scene prop alpha, anchors, density consistency and separately measured physical contact-shadow structure; candidate only.",
+  "count": 4,
+  "observed": 4,
+  "rows": [
+    {
+      "id": "dot-vs-herb-rack",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.34,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.472412109375,
+        "opaque": 0.4072265625,
+        "edge": 0,
+        "bbox": [
+          5,
+          7,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.423980712890625,
+        "opaque": 0.402984619140625,
+        "edge": 0,
+        "bbox": [
+          5,
+          7,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        521,
+        496
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-vs-herb-rack",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 586,
+              "mass": 27608,
+              "centroid": [
+                40.93994494349464,
+                63.75655607070414
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 90,
+              "visible": 634,
+              "mass": 21212,
+              "centroid": [
+                31.778238732792758,
+                56.63662078069017
+              ]
+            },
+            "support": {
+              "count": 24,
+              "covered": 24,
+              "coverage": 1
+            },
+            "delta": [
+              9.16170621070188,
+              7.11993529001397
+            ],
+            "direction": 11.512859114004494,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-vs-herb-rack",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 9346,
+              "mass": 27608.1875,
+              "centroid": [
+                40.94790919134043,
+                63.757915167828386
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 10011,
+              "mass": 21212.5,
+              "centroid": [
+                31.78403948143783,
+                56.6319306128462
+              ]
+            },
+            "support": {
+              "count": 90,
+              "covered": 90,
+              "coverage": 1
+            },
+            "delta": [
+              9.163869709902599,
+              7.125984554982189
+            ],
+            "direction": 11.518666415240634,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-vs-supply-cart",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.84,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.47607421875,
+        "opaque": 0.44775390625,
+        "edge": 0,
+        "bbox": [
+          5,
+          11,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.4541015625,
+        "opaque": 0.445159912109375,
+        "edge": 0,
+        "bbox": [
+          5,
+          11,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        553,
+        484
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-vs-supply-cart",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 577,
+              "mass": 33712,
+              "centroid": [
+                39.77040816326531,
+                63.06457641196013
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 549,
+              "mass": 21442,
+              "centroid": [
+                30.971271336629044,
+                56.85728943195598
+              ]
+            },
+            "support": {
+              "count": 34,
+              "covered": 34,
+              "coverage": 1
+            },
+            "delta": [
+              8.799136826636264,
+              6.207286980004156
+            ],
+            "direction": 10.611144035034684,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-vs-supply-cart",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 9390,
+              "mass": 33719.5625,
+              "centroid": [
+                39.776745185009446,
+                63.064653910100404
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 98,
+              "visible": 8701,
+              "mass": 21456.4375,
+              "centroid": [
+                30.975481207563,
+                56.851608127514176
+              ]
+            },
+            "support": {
+              "count": 137,
+              "covered": 137,
+              "coverage": 1
+            },
+            "delta": [
+              8.801263977446446,
+              6.213045782586228
+            ],
+            "direction": 10.616720246154468,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-vs-prayer-stone",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.71,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.35693359375,
+        "opaque": 0.3349609375,
+        "edge": 0,
+        "bbox": [
+          13,
+          4,
+          51,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.3401336669921875,
+        "opaque": 0.3335113525390625,
+        "edge": 0,
+        "bbox": [
+          13,
+          4,
+          51,
+          58
+        ]
+      },
+      "sourceSize": [
+        382,
+        545
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-vs-prayer-stone",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 396,
+              "mass": 21855,
+              "centroid": [
+                39.401487073896135,
+                62.211736444749484
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 445,
+              "mass": 19525,
+              "centroid": [
+                31.709423815620998,
+                56.99265044814341
+              ]
+            },
+            "support": {
+              "count": 38,
+              "covered": 38,
+              "coverage": 1
+            },
+            "delta": [
+              7.692063258275137,
+              5.219085996606076
+            ],
+            "direction": 9.129561191038146,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-vs-prayer-stone",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 6628,
+              "mass": 21857.0625,
+              "centroid": [
+                39.40025213532239,
+                62.213542604936045
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 7149,
+              "mass": 19532.875,
+              "centroid": [
+                31.719658524410768,
+                56.985766784203555
+              ]
+            },
+            "support": {
+              "count": 150,
+              "covered": 150,
+              "coverage": 1
+            },
+            "delta": [
+              7.680593610911622,
+              5.227775820732489
+            ],
+            "direction": 9.12759555917669,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-vs-apple-baskets",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.87,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.40234375,
+        "opaque": 0.376953125,
+        "edge": 0,
+        "bbox": [
+          5,
+          15,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.38519287109375,
+        "opaque": 0.3784332275390625,
+        "edge": 0,
+        "bbox": [
+          5,
+          15,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        541,
+        431
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-vs-apple-baskets",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 514,
+              "mass": 28729,
+              "centroid": [
+                39.38123498903547,
+                62.349524870340076
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 536,
+              "mass": 23460,
+              "centroid": [
+                30.002046035805627,
+                56.995950554134694
+              ]
+            },
+            "support": {
+              "count": 45,
+              "covered": 45,
+              "coverage": 1
+            },
+            "delta": [
+              9.379188953229843,
+              5.353574316205382
+            ],
+            "direction": 10.417636813433738,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-vs-apple-baskets",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 8315,
+              "mass": 28736.9375,
+              "centroid": [
+                39.383806718704804,
+                62.349375314001364
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 8562,
+              "mass": 23462.5625,
+              "centroid": [
+                30.001150436466606,
+                56.98887423048953
+              ]
+            },
+            "support": {
+              "count": 180,
+              "covered": 180,
+              "coverage": 1
+            },
+            "delta": [
+              9.382656282238198,
+              5.360501083511835
+            ],
+            "direction": 10.424986549422245,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "name": "actual raw atlas control",
+      "result": {
+        "id": "dot-vs-herb-rack",
+        "mount": "ground",
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": true,
+          "sourceNative": true
+        },
+        "alphaIoU": 98.03,
+        "anchorDelta": [
+          0,
+          0.25
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.42529296875,
+          "opaque": 0.40380859375,
+          "edge": 0,
+          "bbox": [
+            5,
+            8,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.429901123046875,
+          "opaque": 0.40972900390625,
+          "edge": 0,
+          "bbox": [
+            5.25,
+            7.5,
+            58.75,
+            58.25
+          ]
+        },
+        "sourceSize": [
+          521,
+          496
+        ]
+      }
+    },
+    {
+      "name": "actual white background retained",
+      "result": {
+        "id": "dot-vs-herb-rack",
+        "mount": "ground",
+        "structuralScore": 30,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": false,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 40.72,
+        "anchorDelta": [
+          0,
+          6
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.472412109375,
+          "opaque": 0.4072265625,
+          "edge": 0,
+          "bbox": [
+            5,
+            7,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 1,
+          "opaque": 1,
+          "edge": 4032,
+          "bbox": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "sourceSize": [
+          521,
+          496
+        ]
+      }
+    },
+    {
+      "name": "actual high-density asset shifted 4 logical pixels",
+      "result": {
+        "id": "dot-vs-herb-rack",
+        "mount": "ground",
+        "structuralScore": 55,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 53.35,
+        "anchorDelta": [
+          4,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.472412109375,
+          "opaque": 0.4072265625,
+          "edge": 0,
+          "bbox": [
+            5,
+            7,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.423980712890625,
+          "opaque": 0.402984619140625,
+          "edge": 0,
+          "bbox": [
+            9,
+            7,
+            63,
+            58
+          ]
+        },
+        "sourceSize": [
+          521,
+          496
+        ]
+      }
+    },
+    {
+      "name": "insufficient native source resolution",
+      "result": {
+        "id": "dot-vs-herb-rack",
+        "mount": "ground",
+        "structuralScore": 90,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": true,
+          "sourceNative": false
+        },
+        "alphaIoU": 100,
+        "anchorDelta": [
+          0,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4326171875,
+          "opaque": 0.3955078125,
+          "edge": 0,
+          "bbox": [
+            6,
+            8,
+            58,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4326171875,
+          "opaque": 0.3955078125,
+          "edge": 0,
+          "bbox": [
+            6,
+            8,
+            58,
+            58
+          ]
+        },
+        "sourceSize": [
+          32,
+          32
+        ]
+      }
+    }
+  ],
+  "measuredMs": 142.08462500000002
+}

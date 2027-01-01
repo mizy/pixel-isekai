@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+
 import test from 'node:test';import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync,symlinkSync} from 'node:fs';import {tmpdir} from 'node:os';import {join,dirname} from 'node:path';
 import {diagnosticRepository,diagnosticFiles} from './quality-diagnostics.mjs';
@@ -27,3 +29,16 @@ const r=diagnosticRepository(f.root),a=r.detail('equipment');assert.equal(a.tota
 const serve=diagnosticFiles(r),res={writeHead:s=>res.s=s,end:b=>res.b=b};assert.equal(serve('/quality-diagnostics/equipment/bow-control-report',res),true);assert.equal(res.s,200);assert.equal(serve('/quality-diagnostics/vfx/bow-control-report',res),false);
 writeFileSync(path,JSON.stringify({...data,candidate:{status:'OBSERVED',sourceGuardObserved:true}}));assert.equal(r.defaultBowReport(),null);
 }finally{f.clean()}});
+test('new village aggregate preserves every old measured row and refuses altered history',()=>{
+ const f=fixture();try{
+ const a=join(f.root,'scene-kit-v1/dot-prop-edge-repair-v2/preview/prop-library-quality.json'),b=join(f.root,'scene-kit-v1/dot-village-supply-v2/preview/aggregate-quality.json');
+ mkdirSync(dirname(a),{recursive:true});mkdirSync(dirname(b),{recursive:true});
+ const row={structuralScore:100,status:'OBSERVED',alphaIoU:99.12,shadow:{structuralScore:100,status:'OBSERVED'}};
+ const old={schema:'scene-prop-structural-v1',count:28,rows:Array.from({length:28},(_,i)=>({...row,id:'old-'+i}))};
+ old.rows[0].status='FAIL';old.rows[0].structuralScore=75;
+ const encoded=JSON.stringify(old);writeFileSync(a,encoded);
+ const extra={...old,count:32,distinctOriginals:30,addedRows:4,priorRowsSha256:createHash('sha256').update(encoded).digest('hex'),rows:[...old.rows,...Array.from({length:4},(_,i)=>({...row,id:'new-'+i,sourceBatch:'dot-village-supply-v2'}))]};
+ writeFileSync(b,JSON.stringify(extra));const r=diagnosticRepository(f.root);assert.equal(r.detail('props').total,32);assert.equal(r.detail('props').failed,1);assert.equal(r.detail('props').rows[0].score,75);
+ extra.rows[0]={...row,id:'old-0'};writeFileSync(b,JSON.stringify(extra));assert.equal(r.detail('props').total,28);assert.equal(r.detail('props').failed,1);
+ }finally{f.clean();}
+});

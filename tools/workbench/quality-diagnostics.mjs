@@ -1,5 +1,6 @@
 // Read-only structural diagnostics for other art-factory categories.
 // Explicit fixed source report paths, never a user-supplied filesystem path.
+import {createHash} from 'node:crypto';
 import {existsSync,realpathSync,readFileSync,statSync} from 'node:fs';
 import {resolve,sep} from 'node:path';
 const defs={
@@ -10,6 +11,12 @@ const defs={
  vfx:{name:'动态特效',score:'动态结构候选分',scope:'实际MZ帧、声明锚点、首尾、边界及独立序列纹理；不等同流体真实性、美学或正式技能接入。',path:'chapter-one/A-vfx-benchmark-v2/preview/native-vfx-quality.json',preview:'chapter-one/A-vfx-benchmark-v2/preview/native-vfx-phases.png',schema:'vfx-native-candidate-structural-v1',rows:'effects',scoreKey:'score',summary:r=>'真实帧 '+r.groups.reduce((n,g)=>n+g.count,0)+' · '+r.groups.length+' 条动画'}
 };
 const limit=16*1024*1024;
+const villagePath='scene-kit-v1/dot-village-supply-v2/preview/aggregate-quality.json';
+function villageAggregate(root,prior,bytes){
+ const candidate=safeRead(root,villagePath);if(!candidate)return null;
+ try{const r=JSON.parse(candidate);return r.schema===prior.schema&&prior.count===28&&r.count===32&&r.distinctOriginals===30&&r.addedRows===4&&r.rows?.length===32&&r.priorRowsSha256===createHash('sha256').update(bytes).digest('hex')&&JSON.stringify(r.rows.slice(0,28))===JSON.stringify(prior.rows)&&r.rows.slice(28).every(x=>x.sourceBatch==='dot-village-supply-v2'&&x.status==='OBSERVED')?r:null;}catch{return null;}
+}
+
 const bowPath='chapter-one/A-equipment-benchmark-v2/preview/bow-default-visual-control.json',bowPreviewPath='chapter-one/A-equipment-benchmark-v2/preview/bow-default-visual-control.png';
 function bowControl(root){
  const bytes=safeRead(root,bowPath);if(!bytes)return null;
@@ -33,11 +40,11 @@ export function diagnosticRepository(root=resolve('art-source')){
  function entry(id){
   if(!Object.hasOwn(defs,id))return null;const def=defs[id],buf=safeRead(root,def.path);
   if(!buf)return null;
-  try{const report=JSON.parse(buf.toString('utf8')),source=report[def.rows];if(report.schema!==def.schema||!Array.isArray(source)||report.count!==source.length||new Set(source.map(r=>r.id)).size!==source.length)return null;
+  try{const baseReport=JSON.parse(buf.toString('utf8')),extra=id==='props'?villageAggregate(root,baseReport,buf):null,report=extra??baseReport,source=report[def.rows];if(report.schema!==def.schema||!Array.isArray(source)||report.count!==source.length||new Set(source.map(r=>r.id)).size!==source.length)return null;
    const context=id==='vfx'?contextEvidence(root):null,bow=id==='equipment'?bowControl(root):null;
    const rows=source.map(r=>{let summary=def.summary(r);const group=context?.groups.filter(g=>g.effect===r.id&&g.width===568)??[];if(group.length===2)summary+=' · 场景审阅（不计分）：'+group.map(g=>(g.context==='goblin-dark-floor'?'暗底':'亮底')+g.weakReviewFrames+'/'+g.activeFrames).join('，');return {id:r.id,score:r[def.scoreKey],status:r.status,summary};});
    if(rows.some(r=>typeof r.id!=='string'||!Number.isFinite(r.score)||r.score<0||r.score>100||!['OBSERVED','REVIEW','FAIL','NOT_COVERED'].includes(r.status)))return null;
-   return {id,name:def.name,scope:def.scope,scoreName:def.score,total:rows.length,observed:rows.filter(r=>r.status==='OBSERVED').length,review:rows.filter(r=>r.status==='REVIEW').length,failed:rows.filter(r=>r.status==='FAIL').length,pending:rows.filter(r=>r.status==='NOT_COVERED').length,rows,report,rawUrl:'/quality-diagnostics/'+id+'/report',previewUrl:safeRead(root,def.preview)?'/quality-diagnostics/'+id+'/preview':null,contextUrl:context?'/quality-diagnostics/vfx/context-report':null,contextPreviewUrl:context&&safeRead(root,contextPreviewPath)?'/quality-diagnostics/vfx/context-preview':null,bowControlUrl:bow?'/quality-diagnostics/equipment/bow-control-report':null,bowControlPreviewUrl:bow&&safeRead(root,bowPreviewPath)?'/quality-diagnostics/equipment/bow-control-preview':null,bowCandidateStatus:bow?'NOT_COVERED':null};
+   return {id,name:def.name,scope:extra?'30种独立道具及2个修复版本：早期28行原始实测保留、新增4种村落候选，地面/悬挂/墙面锚和双密度，未正式审批。':def.scope,scoreName:def.score,total:rows.length,observed:rows.filter(r=>r.status==='OBSERVED').length,review:rows.filter(r=>r.status==='REVIEW').length,failed:rows.filter(r=>r.status==='FAIL').length,pending:rows.filter(r=>r.status==='NOT_COVERED').length,rows,report,rawUrl:'/quality-diagnostics/'+id+'/report',previewUrl:safeRead(root,def.preview)?'/quality-diagnostics/'+id+'/preview':null,contextUrl:context?'/quality-diagnostics/vfx/context-report':null,contextPreviewUrl:context&&safeRead(root,contextPreviewPath)?'/quality-diagnostics/vfx/context-preview':null,bowControlUrl:bow?'/quality-diagnostics/equipment/bow-control-report':null,bowControlPreviewUrl:bow&&safeRead(root,bowPreviewPath)?'/quality-diagnostics/equipment/bow-control-preview':null,bowCandidateStatus:bow?'NOT_COVERED':null};
   }catch{return null;}
  }
  function list(){return Object.keys(defs).map(entry).filter(Boolean).map(({report,rows,...r})=>r);}

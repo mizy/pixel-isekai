@@ -1,0 +1,437 @@
+{
+  "scope": "4 new original village supply atoms, standalone shadow layers; no formal map",
+  "items": [
+    {
+      "id": "dot-vs-herb-rack",
+      "name": "药草晾晒架",
+      "slot": "rack",
+      "material": "蜂蜜橡木、鼠尾草、薰衣草",
+      "source": "source/village-supply.png",
+      "sourceSha256": "fc9bb424365d948b59c5b7eb694234a50a84b143d09c8432714596c1d13fb920",
+      "sourceRect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "crop": [
+        53,
+        75,
+        574,
+        571
+      ],
+      "sourceSize": [
+        521,
+        496
+      ],
+      "logicalSize": [
+        54,
+        51
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "herb-rack-raw.png",
+      "art1x": "herb-rack-1x.png",
+      "art4x": "herb-rack-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dot-vs-supply-cart",
+      "name": "村落补给木车",
+      "slot": "cart",
+      "material": "深橡木、麻布、编织",
+      "source": "source/village-supply.png",
+      "sourceSha256": "fc9bb424365d948b59c5b7eb694234a50a84b143d09c8432714596c1d13fb920",
+      "sourceRect": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "crop": [
+        36,
+        89,
+        589,
+        573
+      ],
+      "sourceSize": [
+        553,
+        484
+      ],
+      "logicalSize": [
+        54,
+        47
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "supply-cart-raw.png",
+      "art1x": "supply-cart-1x.png",
+      "art4x": "supply-cart-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dot-vs-prayer-stone",
+      "name": "乡野祈愿石台",
+      "slot": "pedestal",
+      "material": "青灰石、绿玻璃、苔藓",
+      "source": "source/village-supply.png",
+      "sourceSha256": "fc9bb424365d948b59c5b7eb694234a50a84b143d09c8432714596c1d13fb920",
+      "sourceRect": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "crop": [
+        124,
+        29,
+        506,
+        574
+      ],
+      "sourceSize": [
+        382,
+        545
+      ],
+      "logicalSize": [
+        38,
+        54
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "prayer-stone-raw.png",
+      "art1x": "prayer-stone-1x.png",
+      "art4x": "prayer-stone-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dot-vs-apple-baskets",
+      "name": "丰收藤编篮",
+      "slot": "basket",
+      "material": "藤编、苹果、麻布",
+      "source": "source/village-supply.png",
+      "sourceSha256": "fc9bb424365d948b59c5b7eb694234a50a84b143d09c8432714596c1d13fb920",
+      "sourceRect": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "crop": [
+        33,
+        115,
+        574,
+        546
+      ],
+      "sourceSize": [
+        541,
+        431
+      ],
+      "logicalSize": [
+        54,
+        43
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "apple-baskets-raw.png",
+      "art1x": "apple-baskets-1x.png",
+      "art4x": "apple-baskets-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    }
+  ],
+  "shadow": {
+    "dot-vs-herb-rack": {
+      "cast": {
+        "ref": "vs-sh-herb-rack-ca",
+        "rect": [
+          3,
+          55,
+          72,
+          16
+        ],
+        "art4x": "shadows/herb-rack-cast-4x.png",
+        "art1x": "shadows/herb-rack-cast-1x.png",
+        "peakAlpha": 82,
+        "centroid": [
+          39.964692482915716,
+          63.396787369413246
+        ]
+      },
+      "contact": {
+        "ref": "vs-sh-herb-rack-co",
+        "rect": [
+          -7,
+          46,
+          77,
+          20
+        ],
+        "art4x": "shadows/herb-rack-contact-4x.png",
+        "art1x": "shadows/herb-rack-contact-1x.png",
+        "peakAlpha": 94,
+        "centroid": [
+          31.75,
+          56.05259705553666
+        ]
+      },
+      "projectedOffset": [
+        0.32,
+        0.2
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "965295b7251f8bf9873f5a80983a361a0452d36779814b4a6cfcad113e14a293"
+    },
+    "dot-vs-supply-cart": {
+      "cast": {
+        "ref": "vs-sh-supply-cart-ca",
+        "rect": [
+          8,
+          55,
+          63,
+          16
+        ],
+        "art4x": "shadows/supply-cart-cast-4x.png",
+        "art1x": "shadows/supply-cart-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          39.470009752925876,
+          62.8373699609883
+        ]
+      },
+      "contact": {
+        "ref": "vs-sh-supply-cart-co",
+        "rect": [
+          -2,
+          46,
+          66,
+          20
+        ],
+        "art4x": "shadows/supply-cart-contact-4x.png",
+        "art1x": "shadows/supply-cart-contact-1x.png",
+        "peakAlpha": 98,
+        "centroid": [
+          30.875,
+          56.05006180469716
+        ]
+      },
+      "projectedOffset": [
+        0.37,
+        0.22
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "57c2044b6d3da4c7f09f679eb304b0e613402c019c5a18b140e5560503e1860f"
+    },
+    "dot-vs-prayer-stone": {
+      "cast": {
+        "ref": "vs-sh-prayer-stone-ca",
+        "rect": [
+          12,
+          55,
+          51,
+          16
+        ],
+        "art4x": "shadows/prayer-stone-cast-4x.png",
+        "art1x": "shadows/prayer-stone-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          38.59818672839506,
+          62.00314153439153
+        ]
+      },
+      "contact": {
+        "ref": "vs-sh-prayer-stone-co",
+        "rect": [
+          4,
+          46,
+          55,
+          20
+        ],
+        "art4x": "shadows/prayer-stone-contact-4x.png",
+        "art1x": "shadows/prayer-stone-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.625,
+          56.05144528561597
+        ]
+      },
+      "projectedOffset": [
+        0.34,
+        0.19
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "4f62a2a068cce566840a1ac459350c6df20b031ac4271d6cb368d3f3ffedf5c3"
+    },
+    "dot-vs-apple-baskets": {
+      "cast": {
+        "ref": "vs-sh-apple-baskets-ca",
+        "rect": [
+          7,
+          55,
+          64,
+          16
+        ],
+        "art4x": "shadows/apple-baskets-cast-4x.png",
+        "art1x": "shadows/apple-baskets-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          39.173376623376626,
+          62.27169726824899
+        ]
+      },
+      "contact": {
+        "ref": "vs-sh-apple-baskets-co",
+        "rect": [
+          -3,
+          46,
+          66,
+          20
+        ],
+        "art4x": "shadows/apple-baskets-contact-4x.png",
+        "art1x": "shadows/apple-baskets-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          29.875,
+          56.055724621038124
+        ]
+      },
+      "projectedOffset": [
+        0.36,
+        0.22
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "f9d8aa43277b7e6d0503b1949217fd5e7e096854b6c9e08e411f277421215ee0"
+    }
+  },
+  "layoutSpots": {
+    "atelier": {
+      "herb-rack": [
+        0.8,
+        0.8,
+        2.7,
+        2.7
+      ],
+      "supply-cart": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "prayer-stone": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "apple-baskets": [
+        5.7,
+        3.5,
+        2.8,
+        2.8
+      ]
+    },
+    "market": {
+      "apple-baskets": [
+        0.8,
+        0.8,
+        2.8,
+        2.8
+      ],
+      "prayer-stone": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "supply-cart": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "herb-rack": [
+        5.7,
+        3.5,
+        2.7,
+        2.7
+      ]
+    }
+  }
+}
