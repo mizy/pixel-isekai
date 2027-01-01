@@ -7,3 +7,5 @@
 复用：验收 HTML 中逐个试听；两种示例组合“走进公会”（门开、两次木板脚步、门关）和“购买与装备”（金币、纸页、扣件、药瓶）。真实浏览器播放和离线 WebAudio 解码均验收，检查音量与时序；用户听感待复审。播放器无自动发声，初始 75% 试听音量，可停止或调整。
 
 生成：`uv run --no-project --python 3.12 --with numpy==2.6.0 --with scipy==1.18.1 python synthesize.py`；再运行 `review.py [portable.html]` 与仓库根目录 `node art-source/audio-atoms-v1/interaction-01/verify.mjs portable.html`。无需联网、无外部音源、可复现。
+
+**2027-01-01 14:12 用户明确退回。** 此批仅历史对照，不进入正式候选。替代资产见 ../cc0-foley-01 ；后续音效优先成熟 CC0 真实原声。
