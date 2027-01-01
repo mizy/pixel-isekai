@@ -1,0 +1,199 @@
+{
+  "source": "actual native female host, same paired face/hair and pose, raw source unchanged. Independent target eye regions and scalp crown coverage; candidate selected by smallest perturbation and visual review.",
+  "base": [
+    -191.53448,
+    -337.06897,
+    389.10345,
+    348.53902
+  ],
+  "initial": {
+    "sx": 1,
+    "sy": 1,
+    "dy": 0,
+    "dx": 0,
+    "box": [
+      -191.53448,
+      -337.06897,
+      389.10345,
+      348.53902
+    ],
+    "eyes": 51.07398568019092,
+    "crown": 75.81543357199682,
+    "mouth": 0,
+    "regions": {
+      "leftEye": 51.07398568019092,
+      "rightEye": 13.28560063643596,
+      "mouth": 0,
+      "crown": 75.81543357199682,
+      "upperScalp": 99.68178202068417
+    },
+    "cost": 0
+  },
+  "gridCount": 241,
+  "passing": 13,
+  "selected": {
+    "sx": 1.08,
+    "sy": 1,
+    "dy": -24,
+    "dx": -6,
+    "box": [
+      -213.09861800000002,
+      -361.06897,
+      420.23172600000004,
+      348.53902
+    ],
+    "eyes": 6.523468575974542,
+    "crown": 100,
+    "mouth": 0,
+    "regions": {
+      "leftEye": 6.523468575974542,
+      "rightEye": 0.5568814638027049,
+      "mouth": 0,
+      "crown": 100,
+      "upperScalp": 100
+    },
+    "cost": 9.200000000000003
+  },
+  "nextCandidates": [
+    {
+      "sx": 1.08,
+      "sy": 0.94,
+      "dy": -12,
+      "dx": -6,
+      "box": [
+        -213.09861800000002,
+        -349.06897,
+        420.23172600000004,
+        327.6266788
+      ],
+      "eyes": 6.682577565632458,
+      "crown": 100,
+      "mouth": 0,
+      "regions": {
+        "leftEye": 6.682577565632458,
+        "rightEye": 0.7159904534606205,
+        "mouth": 0,
+        "crown": 100,
+        "upperScalp": 100
+      },
+      "cost": 9.800000000000004
+    },
+    {
+      "sx": 1.12,
+      "sy": 1,
+      "dy": -24,
+      "dx": -6,
+      "box": [
+        -220.88068700000002,
+        -361.06897,
+        435.79586400000005,
+        348.53902
+      ],
+      "eyes": 3.341288782816229,
+      "crown": 100,
+      "mouth": 0,
+      "regions": {
+        "leftEye": 3.341288782816229,
+        "rightEye": 0,
+        "mouth": 0,
+        "crown": 100,
+        "upperScalp": 100
+      },
+      "cost": 10.800000000000004
+    },
+    {
+      "sx": 1.08,
+      "sy": 1,
+      "dy": -36,
+      "dx": -6,
+      "box": [
+        -213.09861800000002,
+        -373.06897,
+        420.23172600000004,
+        348.53902
+      ],
+      "eyes": 5.648369132856006,
+      "crown": 97.85202863961814,
+      "mouth": 0,
+      "regions": {
+        "leftEye": 5.648369132856006,
+        "rightEye": 0.23866348448687352,
+        "mouth": 0,
+        "crown": 100,
+        "upperScalp": 97.85202863961814
+      },
+      "cost": 11.000000000000004
+    },
+    {
+      "sx": 1.12,
+      "sy": 0.94,
+      "dy": -12,
+      "dx": -6,
+      "box": [
+        -220.88068700000002,
+        -349.06897,
+        435.79586400000005,
+        327.6266788
+      ],
+      "eyes": 3.341288782816229,
+      "crown": 100,
+      "mouth": 0,
+      "regions": {
+        "leftEye": 3.341288782816229,
+        "rightEye": 0.07955449482895784,
+        "mouth": 0,
+        "crown": 100,
+        "upperScalp": 100
+      },
+      "cost": 11.400000000000006
+    }
+  ],
+  "actualFinal": [
+    -213.09862,
+    -361.06897,
+    420.23172,
+    348.53902
+  ],
+  "finalNative": {
+    "leftEye": {
+      "total": 1257,
+      "support": 1257,
+      "covered": 82,
+      "outside": 0,
+      "faceSupport": 100,
+      "occluded": 6.523468575974542
+    },
+    "rightEye": {
+      "total": 1257,
+      "support": 1257,
+      "covered": 7,
+      "outside": 0,
+      "faceSupport": 100,
+      "occluded": 0.5568814638027049
+    },
+    "mouth": {
+      "total": 1257,
+      "support": 1257,
+      "covered": 0,
+      "outside": 0,
+      "faceSupport": 100,
+      "occluded": 0
+    },
+    "crown": {
+      "total": 1257,
+      "support": 1257,
+      "covered": 1257,
+      "outside": 0,
+      "faceSupport": 100,
+      "occluded": 100
+    },
+    "upperScalp": {
+      "total": 1257,
+      "support": 1257,
+      "covered": 1257,
+      "outside": 0,
+      "faceSupport": 100,
+      "occluded": 100
+    }
+  }
+}

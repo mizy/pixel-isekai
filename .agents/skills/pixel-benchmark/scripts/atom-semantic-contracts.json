@@ -346,6 +346,78 @@
           240.7389208
         ]
       }
+    },
+    {
+      "target": "hair/dot-river_netmender-hair",
+      "actor": "river_netmender",
+      "face": "dot-river_netmender-face",
+      "omitSlots": [],
+      "regions": {
+        "leftEye": [
+          0.295,
+          0.56,
+          0.11,
+          0.07
+        ],
+        "rightEye": [
+          0.715,
+          0.56,
+          0.11,
+          0.07
+        ],
+        "mouth": [
+          0.525,
+          0.79,
+          0.115,
+          0.035
+        ]
+      },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "Normal clear-eyed original candidate hair, explicit front face ROI; no deliberate eye遮挡. Independent clear-eyed source region; original cast unchanged.",
+      "negative": {
+        "hairBox": [
+          -154.2661792,
+          -286.06897,
+          302.5668384,
+          320.6558984
+        ]
+      }
+    },
+    {
+      "target": "hair/dot-portal_bookbinder-hair",
+      "actor": "portal_bookbinder",
+      "face": "dot-portal_bookbinder-face",
+      "omitSlots": [],
+      "regions": {
+        "leftEye": [
+          0.31,
+          0.535,
+          0.095,
+          0.045
+        ],
+        "rightEye": [
+          0.705,
+          0.535,
+          0.095,
+          0.045
+        ],
+        "mouth": [
+          0.505,
+          0.785,
+          0.13,
+          0.035
+        ]
+      },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "Normal clear-eyed original candidate hair, explicit front face ROI; no deliberate eye遮挡. Independent clear-eyed source region; original cast unchanged.",
+      "negative": {
+        "hairBox": [
+          -134.115256,
+          -265.51724,
+          274.264992,
+          268.06033560000003
+        ]
+      }
     }
   ]
 }

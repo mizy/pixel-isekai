@@ -1,0 +1,917 @@
+{
+  "scope": "Fresh original images for two actual existing NPCs, 4 independent atoms, 20 genuine source-direction crops. Adult native motion and compatibility only; no formal cast change. Timings include image generation, local import, manual source landmarks, appearance repack correction, native grid hair repair, intentional negative controls and final candidate retest.",
+  "times": {
+    "start": "2027-01-01T17:49:57Z",
+    "sourceReady": "2027-01-01T17:51:44Z",
+    "firstScreen": "2027-01-01T17:52:41Z",
+    "firstComplete": "2027-01-01T17:53:24Z",
+    "targetedFinal": "2027-01-01T17:54:47Z",
+    "allProbesFinal": "2027-01-01T17:55:24Z"
+  },
+  "seconds": {
+    "sourceReady": 107,
+    "firstScreen": 164,
+    "firstComplete": 207,
+    "targetedFinal": 290,
+    "allProbesFinal": 327,
+    "postFirstComplete": 120,
+    "sourceReadyToComplete": 220
+  },
+  "firstFullyMeasuredEligible": 3,
+  "finalCandidate": 4,
+  "formalAccepted": 0,
+  "observedCandidateRatePerHour": 44.03669724770642,
+  "previousFreshPilot": {
+    "seconds": 285,
+    "assets": 4,
+    "observedRate": 50.526315789473685,
+    "comparison": "Different artistic designs and more coverage/negative tests in current pilot. Current 327s vs prior 285s, not demonstrated improvement in same-scope end-to-end throughput; no manual mouth anchor rework this time, one real hair fitting repair and one pack-expression omission corrected."
+  },
+  "benchmarks": [
+    {
+      "name": "dot-v2-third-initial-real",
+      "provenance": {
+        "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+        "semanticSchema": "atom-semantic-contracts-v1",
+        "semanticReport": "semantic-visibility.json",
+        "structuralReport": "structural-registration.json",
+        "motionReport": "motion-quality.json",
+        "compatibilityReport": "compatibility-quality.json",
+        "materialReport": "material-quality.json",
+        "referenceDigest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+        "referenceReport": "quality-reference.json",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "pairs": 116,
+        "pairMs": 1445.834875,
+        "profile": "batch",
+        "suiteMeasurementMs": 3033.616459
+      },
+      "timings": {
+        "count": 4,
+        "scope": "per-atom native quality measurements and image preparation, not art generation",
+        "totalMs": 345.6124590000002,
+        "medianMs": 62.16520799999989,
+        "p95Ms": 136.09612500000003,
+        "maxMs": 136.09612500000003
+      },
+      "assets": [
+        {
+          "id": "dot-portal_bookbinder-face",
+          "slot": "face",
+          "score": 96.67,
+          "status": "PENDING",
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 100,
+            "A": 86.66,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-river_netmender-face",
+          "slot": "face",
+          "score": 96.49,
+          "status": "PENDING",
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 100,
+            "A": 85.95,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-portal_bookbinder-hair",
+          "slot": "hair",
+          "score": 98.57,
+          "status": "PENDING",
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 96.67,
+            "A": 97.6,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-river_netmender-hair",
+          "slot": "hair",
+          "score": 94.11,
+          "status": "FAIL",
+          "coverage": 100,
+          "eligible": false,
+          "hard": 2,
+          "dimensions": {
+            "T": 100,
+            "G": 92.04,
+            "A": 84.38,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "dot-v2-third-final-batch",
+      "provenance": {
+        "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+        "semanticSchema": "atom-semantic-contracts-v1",
+        "semanticReport": "semantic-visibility.json",
+        "structuralReport": "structural-registration.json",
+        "motionReport": "motion-quality.json",
+        "compatibilityReport": "compatibility-quality.json",
+        "materialReport": "material-quality.json",
+        "referenceDigest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+        "referenceReport": "quality-reference.json",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "pairs": 116,
+        "pairMs": 1416.1018749999998,
+        "profile": "batch",
+        "suiteMeasurementMs": 3057.079166
+      },
+      "timings": {
+        "count": 4,
+        "scope": "per-atom native quality measurements and image preparation, not art generation",
+        "totalMs": 333.3940429999998,
+        "medianMs": 60.81308399999989,
+        "p95Ms": 130.818667,
+        "maxMs": 130.818667
+      },
+      "assets": [
+        {
+          "id": "dot-portal_bookbinder-face",
+          "slot": "face",
+          "score": 96.67,
+          "status": "PENDING",
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 100,
+            "A": 86.66,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-river_netmender-face",
+          "slot": "face",
+          "score": 96.49,
+          "status": "PENDING",
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 100,
+            "A": 85.95,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-portal_bookbinder-hair",
+          "slot": "hair",
+          "score": 98.57,
+          "status": "PENDING",
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 96.67,
+            "A": 97.6,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-river_netmender-hair",
+          "slot": "hair",
+          "score": 92.72,
+          "status": "PENDING",
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 83.33,
+            "A": 87.56,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "dot-v2-third-final-full",
+      "provenance": {
+        "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+        "semanticSchema": "atom-semantic-contracts-v1",
+        "semanticReport": "semantic-visibility.json",
+        "structuralReport": "structural-registration.json",
+        "motionReport": "motion-quality.json",
+        "compatibilityReport": "compatibility-quality.json",
+        "materialReport": "material-quality.json",
+        "referenceDigest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+        "referenceReport": "quality-reference.json",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "pairs": 116,
+        "pairMs": 1442.985791,
+        "profile": "full",
+        "suiteMeasurementMs": 3619.5791249999997
+      },
+      "timings": {
+        "count": 4,
+        "scope": "per-atom native quality measurements and image preparation, not art generation",
+        "totalMs": 530.4970840000001,
+        "medianMs": 101.66325000000006,
+        "p95Ms": 204.28104200000007,
+        "maxMs": 204.28104200000007
+      },
+      "assets": [
+        {
+          "id": "dot-portal_bookbinder-face",
+          "slot": "face",
+          "score": 96.67,
+          "status": "PENDING",
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 100,
+            "A": 86.66,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-river_netmender-face",
+          "slot": "face",
+          "score": 96.49,
+          "status": "PENDING",
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 100,
+            "A": 85.95,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-portal_bookbinder-hair",
+          "slot": "hair",
+          "score": 98.57,
+          "status": "PENDING",
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 96.67,
+            "A": 97.6,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-river_netmender-hair",
+          "slot": "hair",
+          "score": 92.72,
+          "status": "PENDING",
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 83.33,
+            "A": 87.56,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        }
+      ]
+    }
+  ],
+  "nativeRoles": {
+    "frames": 480,
+    "actors": [
+      {
+        "id": "river_netmender",
+        "frames": 240,
+        "compared": 120,
+        "bodyStable": 120,
+        "hairVisible": 120,
+        "faceVisible": 120
+      },
+      {
+        "id": "portal_bookbinder",
+        "frames": 240,
+        "compared": 120,
+        "bodyStable": 120,
+        "hairVisible": 120,
+        "faceVisible": 120
+      }
+    ],
+    "castUnchanged": true
+  },
+  "placement": {
+    "roles": [
+      {
+        "id": "river_netmender",
+        "status": "OBSERVED",
+        "phases": [
+          {
+            "elapsed": 0.018,
+            "leakage": 0,
+            "status": "OBSERVED",
+            "targets": {
+              "leftSmileCorner": {
+                "pixels": 110,
+                "changed": 49,
+                "coverage": 0.4455
+              },
+              "mouthCenter": {
+                "pixels": 166,
+                "changed": 88,
+                "coverage": 0.5301
+              },
+              "rightSmileCorner": {
+                "pixels": 132,
+                "changed": 66,
+                "coverage": 0.5
+              }
+            },
+            "protected": {
+              "eyes": {
+                "pixels": 6898,
+                "changed": 0,
+                "coverage": 0
+              },
+              "nose": {
+                "pixels": 760,
+                "changed": 0,
+                "coverage": 0
+              },
+              "chin": {
+                "pixels": 1734,
+                "changed": 0,
+                "coverage": 0
+              }
+            }
+          },
+          {
+            "elapsed": 0.075,
+            "leakage": 0,
+            "status": "OBSERVED",
+            "targets": {
+              "leftSmileCorner": {
+                "pixels": 110,
+                "changed": 53,
+                "coverage": 0.4818
+              },
+              "mouthCenter": {
+                "pixels": 166,
+                "changed": 105,
+                "coverage": 0.6325
+              },
+              "rightSmileCorner": {
+                "pixels": 132,
+                "changed": 67,
+                "coverage": 0.5076
+              }
+            },
+            "protected": {
+              "eyes": {
+                "pixels": 6898,
+                "changed": 0,
+                "coverage": 0
+              },
+              "nose": {
+                "pixels": 760,
+                "changed": 0,
+                "coverage": 0
+              },
+              "chin": {
+                "pixels": 1734,
+                "changed": 0,
+                "coverage": 0
+              }
+            }
+          },
+          {
+            "elapsed": 0.09,
+            "leakage": 0,
+            "status": "OBSERVED",
+            "targets": {
+              "leftSmileCorner": {
+                "pixels": 110,
+                "changed": 50,
+                "coverage": 0.4545
+              },
+              "mouthCenter": {
+                "pixels": 166,
+                "changed": 103,
+                "coverage": 0.6205
+              },
+              "rightSmileCorner": {
+                "pixels": 132,
+                "changed": 67,
+                "coverage": 0.5076
+              }
+            },
+            "protected": {
+              "eyes": {
+                "pixels": 6898,
+                "changed": 0,
+                "coverage": 0
+              },
+              "nose": {
+                "pixels": 760,
+                "changed": 0,
+                "coverage": 0
+              },
+              "chin": {
+                "pixels": 1734,
+                "changed": 0,
+                "coverage": 0
+              }
+            }
+          }
+        ],
+        "pause": 0,
+        "blinkPass": true,
+        "probes": [
+          {
+            "kind": "narrow",
+            "applied": true,
+            "expected": "REVIEW",
+            "status": "REVIEW",
+            "matched": true,
+            "leakage": 0
+          },
+          {
+            "kind": "wide",
+            "applied": true,
+            "expected": "REVIEW",
+            "status": "REVIEW",
+            "matched": true,
+            "leakage": 0.1221
+          },
+          {
+            "kind": "shifted",
+            "applied": true,
+            "expected": "REVIEW",
+            "status": "REVIEW",
+            "matched": true,
+            "leakage": 0.2727
+          }
+        ]
+      },
+      {
+        "id": "portal_bookbinder",
+        "status": "OBSERVED",
+        "phases": [
+          {
+            "elapsed": 0.018,
+            "leakage": 0,
+            "status": "OBSERVED",
+            "targets": {
+              "leftSmileCorner": {
+                "pixels": 88,
+                "changed": 40,
+                "coverage": 0.4545
+              },
+              "mouthCenter": {
+                "pixels": 108,
+                "changed": 54,
+                "coverage": 0.5
+              },
+              "rightSmileCorner": {
+                "pixels": 104,
+                "changed": 42,
+                "coverage": 0.4038
+              }
+            },
+            "protected": {
+              "eyes": {
+                "pixels": 4311,
+                "changed": 0,
+                "coverage": 0
+              },
+              "nose": {
+                "pixels": 586,
+                "changed": 0,
+                "coverage": 0
+              },
+              "chin": {
+                "pixels": 1808,
+                "changed": 0,
+                "coverage": 0
+              }
+            }
+          },
+          {
+            "elapsed": 0.075,
+            "leakage": 0,
+            "status": "OBSERVED",
+            "targets": {
+              "leftSmileCorner": {
+                "pixels": 88,
+                "changed": 40,
+                "coverage": 0.4545
+              },
+              "mouthCenter": {
+                "pixels": 108,
+                "changed": 84,
+                "coverage": 0.7778
+              },
+              "rightSmileCorner": {
+                "pixels": 104,
+                "changed": 42,
+                "coverage": 0.4038
+              }
+            },
+            "protected": {
+              "eyes": {
+                "pixels": 4311,
+                "changed": 0,
+                "coverage": 0
+              },
+              "nose": {
+                "pixels": 586,
+                "changed": 0,
+                "coverage": 0
+              },
+              "chin": {
+                "pixels": 1808,
+                "changed": 0,
+                "coverage": 0
+              }
+            }
+          },
+          {
+            "elapsed": 0.09,
+            "leakage": 0,
+            "status": "OBSERVED",
+            "targets": {
+              "leftSmileCorner": {
+                "pixels": 88,
+                "changed": 40,
+                "coverage": 0.4545
+              },
+              "mouthCenter": {
+                "pixels": 108,
+                "changed": 63,
+                "coverage": 0.5833
+              },
+              "rightSmileCorner": {
+                "pixels": 104,
+                "changed": 42,
+                "coverage": 0.4038
+              }
+            },
+            "protected": {
+              "eyes": {
+                "pixels": 4311,
+                "changed": 0,
+                "coverage": 0
+              },
+              "nose": {
+                "pixels": 586,
+                "changed": 0,
+                "coverage": 0
+              },
+              "chin": {
+                "pixels": 1808,
+                "changed": 0,
+                "coverage": 0
+              }
+            }
+          }
+        ],
+        "pause": 0,
+        "blinkPass": true,
+        "probes": [
+          {
+            "kind": "narrow",
+            "applied": true,
+            "expected": "REVIEW",
+            "status": "REVIEW",
+            "matched": true,
+            "leakage": 0
+          },
+          {
+            "kind": "wide",
+            "applied": true,
+            "expected": "REVIEW",
+            "status": "REVIEW",
+            "matched": true,
+            "leakage": 0.4845
+          },
+          {
+            "kind": "shifted",
+            "applied": true,
+            "expected": "REVIEW",
+            "status": "REVIEW",
+            "matched": true,
+            "leakage": 0.1653
+          }
+        ]
+      }
+    ],
+    "note": "All six actual severe narrow/wide/shifted probes reviewed. Moderate width45 probes initially were NOT_COVERED because the native renderer had no observable pixel change; increased to explicitly severe width80 and all six actual perturbations reached native rendering. No formal score change."
+  },
+  "hairFit": {
+    "gridCount": 241,
+    "passing": 13,
+    "initial": {
+      "leftEye": 51.07398568019092,
+      "rightEye": 13.28560063643596,
+      "mouth": 0,
+      "crown": 75.81543357199682,
+      "upperScalp": 99.68178202068417
+    },
+    "final": {
+      "leftEye": 6.523468575974542,
+      "rightEye": 0.5568814638027049,
+      "mouth": 0,
+      "crown": 100,
+      "upperScalp": 100
+    },
+    "packedNative": {
+      "leftEye": {
+        "total": 1257,
+        "support": 1257,
+        "covered": 82,
+        "outside": 0,
+        "faceSupport": 100,
+        "occluded": 6.523468575974542
+      },
+      "rightEye": {
+        "total": 1257,
+        "support": 1257,
+        "covered": 7,
+        "outside": 0,
+        "faceSupport": 100,
+        "occluded": 0.5568814638027049
+      },
+      "mouth": {
+        "total": 1257,
+        "support": 1257,
+        "covered": 0,
+        "outside": 0,
+        "faceSupport": 100,
+        "occluded": 0
+      },
+      "crown": {
+        "total": 1257,
+        "support": 1257,
+        "covered": 1257,
+        "outside": 0,
+        "faceSupport": 100,
+        "occluded": 100
+      },
+      "upperScalp": {
+        "total": 1257,
+        "support": 1257,
+        "covered": 1257,
+        "outside": 0,
+        "faceSupport": 100,
+        "occluded": 100
+      }
+    }
+  },
+  "caveats": "Current per-batch final proof is candidate only until independent approval. Strict full catalogue and same-reference regression are separate acceptance work.",
+  "expandedCatalogue": {
+    "candidate": 182,
+    "formal": 0,
+    "old": 178,
+    "regressions": 0,
+    "oldChangedPositive": [
+      "hair/zip-forest-scout-hair batch/full +0.01"
+    ],
+    "sameReference": true,
+    "fingerprint": {
+      "digest": "4e766526972feb41cea799c17e9f214507d03bad66525e16f77680f49084ec50",
+      "files": 73
+    },
+    "profileSummary": {
+      "quick": {
+        "bodyScope": [
+          "male",
+          "female"
+        ],
+        "wallMs": 17382.885667,
+        "measurementMs": 16694.337,
+        "count": 182,
+        "eligible": 182,
+        "formal": 0,
+        "hard": 0,
+        "minScore": 91.87,
+        "maxScore": 100,
+        "minCoverage": 100,
+        "sGrade": 162,
+        "pairCount": 342,
+        "legacyRows": {
+          "PASS": 461,
+          "REVIEW": 43,
+          "PENDING": 6,
+          "FAIL": 4
+        },
+        "legacyFailures": [
+          {
+            "id": "ATM-007",
+            "target": "roland",
+            "frames": 11,
+            "issues": [
+              "hand-over-torso"
+            ]
+          },
+          {
+            "id": "ATM-007",
+            "target": "ranger",
+            "frames": 2,
+            "issues": [
+              "hand-over-torso"
+            ]
+          },
+          {
+            "id": "ATM-007",
+            "target": "bain",
+            "frames": 11,
+            "issues": [
+              "hand-over-torso"
+            ]
+          },
+          {
+            "id": "ATM-007",
+            "target": "forest_hunter",
+            "frames": 2,
+            "issues": [
+              "hand-over-torso"
+            ]
+          }
+        ]
+      },
+      "batch": {
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "wallMs": 53818.034959000004,
+        "measurementMs": 49472.468375,
+        "count": 182,
+        "eligible": 182,
+        "formal": 0,
+        "hard": 0,
+        "minScore": 92.24,
+        "maxScore": 100,
+        "minCoverage": 100,
+        "sGrade": 161,
+        "pairCount": 2814,
+        "legacyRows": {
+          "PASS": 461,
+          "REVIEW": 43,
+          "PENDING": 6,
+          "FAIL": 4
+        },
+        "legacyFailures": [
+          {
+            "id": "ATM-007",
+            "target": "roland",
+            "frames": 11,
+            "issues": [
+              "hand-over-torso"
+            ]
+          },
+          {
+            "id": "ATM-007",
+            "target": "ranger",
+            "frames": 2,
+            "issues": [
+              "hand-over-torso"
+            ]
+          },
+          {
+            "id": "ATM-007",
+            "target": "bain",
+            "frames": 11,
+            "issues": [
+              "hand-over-torso"
+            ]
+          },
+          {
+            "id": "ATM-007",
+            "target": "forest_hunter",
+            "frames": 2,
+            "issues": [
+              "hand-over-torso"
+            ]
+          }
+        ]
+      },
+      "full": {
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "wallMs": 129722.617,
+        "measurementMs": 63974.775624999995,
+        "count": 182,
+        "eligible": 182,
+        "formal": 0,
+        "hard": 0,
+        "minScore": 92.24,
+        "maxScore": 100,
+        "minCoverage": 100,
+        "sGrade": 161,
+        "pairCount": 2814,
+        "legacyRows": {
+          "PASS": 461,
+          "REVIEW": 43,
+          "PENDING": 6,
+          "FAIL": 4
+        },
+        "legacyFailures": [
+          {
+            "id": "ATM-007",
+            "target": "roland",
+            "frames": 11,
+            "issues": [
+              "hand-over-torso"
+            ]
+          },
+          {
+            "id": "ATM-007",
+            "target": "ranger",
+            "frames": 2,
+            "issues": [
+              "hand-over-torso"
+            ]
+          },
+          {
+            "id": "ATM-007",
+            "target": "bain",
+            "frames": 11,
+            "issues": [
+              "hand-over-torso"
+            ]
+          },
+          {
+            "id": "ATM-007",
+            "target": "forest_hunter",
+            "frames": 2,
+            "issues": [
+              "hand-over-torso"
+            ]
+          }
+        ]
+      }
+    },
+    "oneCommandSourceRepackAndNativeCheckMs": 24075.906165,
+    "oneCommandScope": "Already finalized authored source; deterministic pack, expression atlas compilation, native portrait/role and target batch/full only; not new art creation time",
+    "tests": 79
+  }
+}

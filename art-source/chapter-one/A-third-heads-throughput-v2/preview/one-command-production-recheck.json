@@ -1,0 +1,195 @@
+{
+  "schema": "head-production-v1",
+  "status": "CANDIDATE_COMPLETE",
+  "targets": [
+    "face/dot-portal_bookbinder-face",
+    "face/dot-river_netmender-face",
+    "hair/dot-portal_bookbinder-hair",
+    "hair/dot-river_netmender-hair"
+  ],
+  "profiles": [
+    {
+      "profile": "batch",
+      "referenceDigest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+      "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+      "bodyScope": [
+        "male",
+        "female",
+        "sturdy"
+      ],
+      "exactTargetSet": true,
+      "candidate": 4,
+      "formal": 0,
+      "rows": [
+        {
+          "id": "face/dot-portal_bookbinder-face",
+          "present": true,
+          "score": 96.67,
+          "eligible": true,
+          "coverage": 100,
+          "hard": 0,
+          "formal": false
+        },
+        {
+          "id": "face/dot-river_netmender-face",
+          "present": true,
+          "score": 96.49,
+          "eligible": true,
+          "coverage": 100,
+          "hard": 0,
+          "formal": false
+        },
+        {
+          "id": "hair/dot-portal_bookbinder-hair",
+          "present": true,
+          "score": 98.57,
+          "eligible": true,
+          "coverage": 100,
+          "hard": 0,
+          "formal": false
+        },
+        {
+          "id": "hair/dot-river_netmender-hair",
+          "present": true,
+          "score": 92.72,
+          "eligible": true,
+          "coverage": 100,
+          "hard": 0,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "profile": "full",
+      "referenceDigest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+      "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+      "bodyScope": [
+        "male",
+        "female",
+        "sturdy"
+      ],
+      "exactTargetSet": true,
+      "candidate": 4,
+      "formal": 0,
+      "rows": [
+        {
+          "id": "face/dot-portal_bookbinder-face",
+          "present": true,
+          "score": 96.67,
+          "eligible": true,
+          "coverage": 100,
+          "hard": 0,
+          "formal": false
+        },
+        {
+          "id": "face/dot-river_netmender-face",
+          "present": true,
+          "score": 96.49,
+          "eligible": true,
+          "coverage": 100,
+          "hard": 0,
+          "formal": false
+        },
+        {
+          "id": "hair/dot-portal_bookbinder-hair",
+          "present": true,
+          "score": 98.57,
+          "eligible": true,
+          "coverage": 100,
+          "hard": 0,
+          "formal": false
+        },
+        {
+          "id": "hair/dot-river_netmender-hair",
+          "present": true,
+          "score": 92.72,
+          "eligible": true,
+          "coverage": 100,
+          "hard": 0,
+          "formal": false
+        }
+      ]
+    }
+  ],
+  "stableReference": true,
+  "nativeRoles": {
+    "valid": [
+      "river_netmender",
+      "portal_bookbinder"
+    ]
+  },
+  "portrait": {
+    "observed": [
+      "river_netmender",
+      "portal_bookbinder"
+    ],
+    "probeCovered": [
+      "river_netmender",
+      "portal_bookbinder"
+    ],
+    "missing": [],
+    "diagnosticOnly": true
+  },
+  "note": "Only targeted candidate quality; run sealed full-catalogue and approved formal reference separately.",
+  "fingerprint": {
+    "digest": "4e766526972feb41cea799c17e9f214507d03bad66525e16f77680f49084ec50",
+    "files": 73
+  },
+  "expressions": [
+    {
+      "id": "river_netmender",
+      "key": "face:dot-river_netmender-face",
+      "valid": true,
+      "compiled": true
+    },
+    {
+      "id": "portal_bookbinder",
+      "key": "face:dot-portal_bookbinder-face",
+      "valid": true,
+      "compiled": true
+    }
+  ],
+  "steps": [
+    {
+      "stage": "source-pack",
+      "elapsedMs": 1576.213208,
+      "exit": 0
+    },
+    {
+      "stage": "source-landmarks",
+      "elapsedMs": 66.87087500000007,
+      "exit": 0
+    },
+    {
+      "stage": "compile-catalogue",
+      "elapsedMs": 12099.19875,
+      "exit": 0
+    },
+    {
+      "stage": "compile-expressions",
+      "elapsedMs": 119.51216599999862,
+      "exit": 0
+    },
+    {
+      "stage": "native-portrait",
+      "elapsedMs": 1014.5208330000005,
+      "exit": 0
+    },
+    {
+      "stage": "native-role",
+      "elapsedMs": 1652.4097079999992,
+      "exit": 0
+    },
+    {
+      "stage": "profile-batch",
+      "elapsedMs": 3283.629832999999,
+      "exit": 0
+    },
+    {
+      "stage": "profile-full",
+      "elapsedMs": 4263.550792000002,
+      "exit": 0
+    }
+  ],
+  "measuredStepMs": 24075.906165
+}
