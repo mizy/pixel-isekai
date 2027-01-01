@@ -1,0 +1,215 @@
+{
+  "items": [
+    {
+      "id": "rooted-vine",
+      "source": "source/nature-poison-atlas.png",
+      "sourceSha": "ef8fe15d7eefc40506d6551c88d771229d96f59035f18872447b45c813d94ff9",
+      "sourceRect": [
+        79,
+        10,
+        413,
+        556
+      ],
+      "sourceSize": [
+        334,
+        546
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/rooted-vine-raw.png",
+      "texture": "textures/rooted-vine-4x.png",
+      "density": "direct original resample",
+      "derivedEdgeTaper": 0
+    },
+    {
+      "id": "poison-mist",
+      "source": "source/nature-poison-atlas.png",
+      "sourceSha": "ef8fe15d7eefc40506d6551c88d771229d96f59035f18872447b45c813d94ff9",
+      "sourceRect": [
+        436,
+        121,
+        1024,
+        464
+      ],
+      "sourceSize": [
+        588,
+        343
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/poison-mist-raw.png",
+      "texture": "textures/poison-mist-4x.png",
+      "density": "direct original resample",
+      "derivedEdgeTaper": 20
+    },
+    {
+      "id": "forest-bloom",
+      "source": "source/nature-poison-atlas.png",
+      "sourceSha": "ef8fe15d7eefc40506d6551c88d771229d96f59035f18872447b45c813d94ff9",
+      "sourceRect": [
+        27,
+        607,
+        474,
+        1041
+      ],
+      "sourceSize": [
+        447,
+        434
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/forest-bloom-raw.png",
+      "texture": "textures/forest-bloom-4x.png",
+      "density": "direct original resample",
+      "derivedEdgeTaper": 0
+    },
+    {
+      "id": "poison-bubble",
+      "source": "source/nature-poison-atlas.png",
+      "sourceSha": "ef8fe15d7eefc40506d6551c88d771229d96f59035f18872447b45c813d94ff9",
+      "sourceRect": [
+        540,
+        617,
+        963,
+        1024
+      ],
+      "sourceSize": [
+        423,
+        407
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/poison-bubble-raw.png",
+      "texture": "textures/poison-bubble-4x.png",
+      "density": "direct original resample",
+      "derivedEdgeTaper": 0
+    },
+    {
+      "id": "young-leaves",
+      "source": "source/nature-poison-atlas.png",
+      "sourceSha": "ef8fe15d7eefc40506d6551c88d771229d96f59035f18872447b45c813d94ff9",
+      "sourceRect": [
+        60,
+        1156,
+        454,
+        1434
+      ],
+      "sourceSize": [
+        394,
+        278
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/young-leaves-raw.png",
+      "texture": "textures/young-leaves-4x.png",
+      "density": "direct original resample",
+      "derivedEdgeTaper": 0
+    },
+    {
+      "id": "ooze-droplet-1",
+      "source": "source/nature-poison-atlas.png",
+      "sourceSha": "ef8fe15d7eefc40506d6551c88d771229d96f59035f18872447b45c813d94ff9",
+      "sourceRect": [
+        550,
+        1092,
+        667,
+        1328
+      ],
+      "sourceSize": [
+        117,
+        236
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/ooze-droplet-1-raw.png",
+      "texture": "textures/ooze-droplet-1-4x.png",
+      "density": "direct original resample",
+      "derivedEdgeTaper": 0
+    },
+    {
+      "id": "ooze-droplet-2",
+      "source": "source/nature-poison-atlas.png",
+      "sourceSha": "ef8fe15d7eefc40506d6551c88d771229d96f59035f18872447b45c813d94ff9",
+      "sourceRect": [
+        671,
+        1146,
+        837,
+        1490
+      ],
+      "sourceSize": [
+        166,
+        344
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/ooze-droplet-2-raw.png",
+      "texture": "textures/ooze-droplet-2-4x.png",
+      "density": "direct original resample",
+      "derivedEdgeTaper": 0
+    },
+    {
+      "id": "ooze-droplet-3",
+      "source": "source/nature-poison-atlas.png",
+      "sourceSha": "ef8fe15d7eefc40506d6551c88d771229d96f59035f18872447b45c813d94ff9",
+      "sourceRect": [
+        862,
+        1115,
+        945,
+        1298
+      ],
+      "sourceSize": [
+        83,
+        183
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/ooze-droplet-3-raw.png",
+      "texture": "textures/ooze-droplet-3-4x.png",
+      "density": "direct original resample",
+      "derivedEdgeTaper": 0
+    }
+  ],
+  "effects": [
+    {
+      "id": "nature-root",
+      "name": "森灵绽生",
+      "kind": "根部固定、有机卷曲生长",
+      "duration": 1640,
+      "anchor": [
+        192,
+        248
+      ],
+      "mode": "three phased vine texture growth fronts, spatially varying rooted deformation and independently blooming floral particles",
+      "usage": "自然系束缚、恢复、召唤植物"
+    },
+    {
+      "id": "poison-bloom",
+      "name": "蚀沼毒雾",
+      "kind": "低位扩散、毒泡独立滞留",
+      "duration": 1640,
+      "anchor": [
+        192,
+        205
+      ],
+      "mode": "prescribed low planar velocity and 2D opacity advection diffusion, independently rising bubbles & ooze",
+      "usage": "毒系区域、暗蚀、持续状态提示"
+    }
+  ],
+  "scope": "asset only, visual simulation not actual game mechanics"
+}
