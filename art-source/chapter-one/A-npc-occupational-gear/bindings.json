@@ -1,0 +1,3087 @@
+{
+  "scope": "Independent candidate PNGs; no shared asset registration, place these exact textures into current kit using localUv and preserve boxes/modes. Waist and down/up composite pieces are derived from stated raw sources.",
+  "candidateAtlasSha256": "96e11444563141f8071ab47de3081f763f4db72b10433deec8dd66191023661c",
+  "bindings": [
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "down",
+      "bone": "body",
+      "texture": "bound/60e7dbd02affad494466a2eb.png",
+      "sha256": "c04a8c0153005fe1e8223924677dba13789da71b9170f9b5f5fdfde01758f2f9",
+      "localUv": [
+        0,
+        0,
+        240,
+        230
+      ],
+      "box": [
+        -111.87,
+        -4,
+        223.74,
+        240
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "down",
+      "bone": "farArm",
+      "texture": "bound/c7c91de104fbdeff7ce6777c.png",
+      "sha256": "ba3e20c18c42b0acfcd1d475400aaa2f56a48c581442a6fea139a9665b0b0717",
+      "localUv": [
+        0,
+        0,
+        136,
+        186
+      ],
+      "box": [
+        -67.68,
+        -43,
+        112.35,
+        153.9
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "down",
+      "bone": "nearArm",
+      "texture": "bound/c7c91de104fbdeff7ce6777c.png",
+      "sha256": "ba3e20c18c42b0acfcd1d475400aaa2f56a48c581442a6fea139a9665b0b0717",
+      "localUv": [
+        0,
+        0,
+        136,
+        186
+      ],
+      "box": [
+        -45.65,
+        -45,
+        111.3,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "geln",
+      "slot": "skirt",
+      "id": "dot-geln-skirt",
+      "direction": "down",
+      "bone": "skirt",
+      "texture": "bound/6b2a8fbce5cfdefd19e5f580.png",
+      "sha256": "1022575deb0cbddcd2c86be6dd4aaf4b5f493f68bd6071d5d3cba2648b949d13",
+      "localUv": [
+        0,
+        0,
+        278,
+        233
+      ],
+      "box": [
+        0,
+        0,
+        226,
+        158
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "down",
+      "bone": "near",
+      "texture": "bound/1d08cd7a45cf3bebac96843d.png",
+      "sha256": "7440b2b69ed89cd05811b9db73902c55a764a77283cfd9970085736093f6eed8",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -85.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "down",
+      "bone": "far",
+      "texture": "bound/7eda91de751ced090e3de298.png",
+      "sha256": "70ea072aef43e2f0e6511bcbf06fa65f6a94efaeb18d894ddf9ac809d7d77fc0",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -57.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "shoes",
+      "id": "dot-geln-shoes",
+      "direction": "down",
+      "bone": "near",
+      "texture": "bound/4e8ec6dc9d9464b7ea37f5e8.png",
+      "sha256": "486bab31c72d3b0f81c1402d332db4ed2ac684c17959838fa475f45073f6ad26",
+      "localUv": [
+        0,
+        0,
+        141,
+        234
+      ],
+      "box": [
+        -82.22,
+        232,
+        138.43,
+        118
+      ],
+      "mode": "boot",
+      "hideBelow": 235
+    },
+    {
+      "actor": "geln",
+      "slot": "shoes",
+      "id": "dot-geln-shoes",
+      "direction": "down",
+      "bone": "far",
+      "texture": "bound/4e8ec6dc9d9464b7ea37f5e8.png",
+      "sha256": "486bab31c72d3b0f81c1402d332db4ed2ac684c17959838fa475f45073f6ad26",
+      "localUv": [
+        0,
+        0,
+        141,
+        234
+      ],
+      "box": [
+        -54.22,
+        232,
+        138.43,
+        118
+      ],
+      "mode": "boot",
+      "hideBelow": 235
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "se",
+      "bone": "body",
+      "texture": "bound/4283274389d47f17b28fa618.png",
+      "sha256": "5cfd13aaa430e714a5b56470e3881bc2e622baec7d7302c89d49dfbc0ec606bd",
+      "localUv": [
+        0,
+        0,
+        233,
+        232
+      ],
+      "box": [
+        -83.96,
+        -4,
+        207.92,
+        240
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "se",
+      "bone": "farArm",
+      "texture": "bound/c25d9f47f8c35a1d9a5f49d7.png",
+      "sha256": "b373f9b5d945a59fe0147b2aa471c00d42df7bc58b7bfdfb686c858f509825bd",
+      "localUv": [
+        0,
+        0,
+        138,
+        190
+      ],
+      "box": [
+        -11.68,
+        -27,
+        70.35,
+        138.7
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "se",
+      "bone": "nearArm",
+      "texture": "bound/c25d9f47f8c35a1d9a5f49d7.png",
+      "sha256": "b373f9b5d945a59fe0147b2aa471c00d42df7bc58b7bfdfb686c858f509825bd",
+      "localUv": [
+        0,
+        0,
+        138,
+        190
+      ],
+      "box": [
+        -63.08,
+        -46,
+        129.15,
+        156.75
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "geln",
+      "slot": "skirt",
+      "id": "dot-geln-skirt",
+      "direction": "se",
+      "bone": "skirt",
+      "texture": "bound/cea275bb260feb8f4e04da89.png",
+      "sha256": "297d369860ab37a2f1fb76f89df8f41fce5c81c35d6cb4724f76c5a25e6740b9",
+      "localUv": [
+        0,
+        0,
+        256,
+        235
+      ],
+      "box": [
+        0,
+        0,
+        226,
+        158
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "se",
+      "bone": "near",
+      "texture": "bound/d4f02282d1a3aa7215628f5d.png",
+      "sha256": "bc9304cac7b03f5e54a21713b9631570d1afc461e44930098d8e5cdadab4b2e1",
+      "localUv": [
+        0,
+        0,
+        106,
+        317
+      ],
+      "box": [
+        -91.31,
+        -28,
+        158.62,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "se",
+      "bone": "nearBoot",
+      "texture": "bound/d4d24fb266a4bd6814899f41.png",
+      "sha256": "27ab12543e5a16636359dfd6089223155341d3b8267abb7e0b88b44778dfef6c",
+      "localUv": [
+        0,
+        0,
+        91,
+        228
+      ],
+      "box": [
+        -79.22,
+        -33,
+        91.44,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "se",
+      "bone": "far",
+      "texture": "bound/4660b5b8dfbdba885b19bd3e.png",
+      "sha256": "6efcec47d42c47e87a8eee5a02180d881794d5aeac19c499d19e1c5df7a466f1",
+      "localUv": [
+        0,
+        0,
+        107,
+        317
+      ],
+      "box": [
+        -55.58,
+        -28,
+        108.15,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "se",
+      "bone": "farBoot",
+      "texture": "bound/1e7b1f22909ec1f0331ba92a.png",
+      "sha256": "89c8c78736657b9977ec2acc6c2913af9b9edfc6f5f881b4d220073ad063d14d",
+      "localUv": [
+        0,
+        0,
+        99,
+        228
+      ],
+      "box": [
+        -38.68,
+        -33,
+        99.36,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "shoes",
+      "id": "dot-geln-shoes",
+      "direction": "se",
+      "bone": "nearBoot",
+      "texture": "bound/be6fafacb791975dffeb4518.png",
+      "sha256": "15c6e3f6b739159b0145a343dd860ebc417759a105b68df96a2cb376218e3a96",
+      "localUv": [
+        0,
+        0,
+        194,
+        235
+      ],
+      "box": [
+        -95.73,
+        61,
+        124.46,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "geln",
+      "slot": "shoes",
+      "id": "dot-geln-shoes",
+      "direction": "se",
+      "bone": "farBoot",
+      "texture": "bound/be6fafacb791975dffeb4518.png",
+      "sha256": "15c6e3f6b739159b0145a343dd860ebc417759a105b68df96a2cb376218e3a96",
+      "localUv": [
+        0,
+        0,
+        194,
+        235
+      ],
+      "box": [
+        -56.62,
+        61,
+        135.24,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "right",
+      "bone": "body",
+      "texture": "bound/84c7f8a22a759576567361c9.png",
+      "sha256": "9eed95b9801f205c1b37e52221efd50bf277ca33914131ddbe64b2dede75d393",
+      "localUv": [
+        0,
+        0,
+        163,
+        231
+      ],
+      "box": [
+        -84.69,
+        -4,
+        184.37,
+        240
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "right",
+      "bone": "farArm",
+      "texture": "bound/edef83a296ed77a84b1c3928.png",
+      "sha256": "d5527b33d804927bc019213c927c153a167599e007437b773a54d92e2c8d3cde",
+      "localUv": [
+        0,
+        0,
+        117,
+        189
+      ],
+      "box": [
+        -50.6,
+        -37,
+        109.2,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "right",
+      "bone": "nearArm",
+      "texture": "bound/edef83a296ed77a84b1c3928.png",
+      "sha256": "d5527b33d804927bc019213c927c153a167599e007437b773a54d92e2c8d3cde",
+      "localUv": [
+        0,
+        0,
+        117,
+        189
+      ],
+      "box": [
+        -50.6,
+        -37,
+        109.2,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "geln",
+      "slot": "skirt",
+      "id": "dot-geln-skirt",
+      "direction": "right",
+      "bone": "skirt",
+      "texture": "bound/d22fc094a77ff35ae6122403.png",
+      "sha256": "334ce217c20a73f9851636b9c016fd8d6ab8bd4fc65d881e7654814a67941fa5",
+      "localUv": [
+        0,
+        0,
+        152,
+        235
+      ],
+      "box": [
+        0,
+        0,
+        182,
+        158
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "right",
+      "bone": "near",
+      "texture": "bound/b8a96dbe2ee61ec0e95fbc7b.png",
+      "sha256": "444e1b98f5348b3813ba28f351c4c438da108f63be4cb19c3690ebd534e080a3",
+      "localUv": [
+        0,
+        0,
+        164,
+        317
+      ],
+      "box": [
+        -78.4,
+        -28,
+        164.8,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "right",
+      "bone": "nearBoot",
+      "texture": "bound/7c281b9d08074bfe38c3d61e.png",
+      "sha256": "1901fcb6c4b6b06fa0a15c05cea6dcf9c74dd5b3875568e60888144f08e99964",
+      "localUv": [
+        0,
+        0,
+        126,
+        228
+      ],
+      "box": [
+        -51.5,
+        -33,
+        126.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "right",
+      "bone": "far",
+      "texture": "bound/b8a96dbe2ee61ec0e95fbc7b.png",
+      "sha256": "444e1b98f5348b3813ba28f351c4c438da108f63be4cb19c3690ebd534e080a3",
+      "localUv": [
+        0,
+        0,
+        164,
+        317
+      ],
+      "box": [
+        -78.4,
+        -28,
+        164.8,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "right",
+      "bone": "farBoot",
+      "texture": "bound/7c281b9d08074bfe38c3d61e.png",
+      "sha256": "1901fcb6c4b6b06fa0a15c05cea6dcf9c74dd5b3875568e60888144f08e99964",
+      "localUv": [
+        0,
+        0,
+        126,
+        228
+      ],
+      "box": [
+        -51.5,
+        -33,
+        126.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "shoes",
+      "id": "dot-geln-shoes",
+      "direction": "right",
+      "bone": "nearBoot",
+      "texture": "bound/1e18c8c128641858794dbe41.png",
+      "sha256": "67abe801fdc2055f1a363069e8ef668911269f710141df34fba4509574827cb4",
+      "localUv": [
+        0,
+        0,
+        220,
+        234
+      ],
+      "box": [
+        -74.25,
+        61,
+        171.5,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "geln",
+      "slot": "shoes",
+      "id": "dot-geln-shoes",
+      "direction": "right",
+      "bone": "farBoot",
+      "texture": "bound/1e18c8c128641858794dbe41.png",
+      "sha256": "67abe801fdc2055f1a363069e8ef668911269f710141df34fba4509574827cb4",
+      "localUv": [
+        0,
+        0,
+        220,
+        234
+      ],
+      "box": [
+        -74.25,
+        61,
+        171.5,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "ne",
+      "bone": "body",
+      "texture": "bound/63d687a68a4aa577691816de.png",
+      "sha256": "c9340fe4905899debba59c5a7f26189b88cad611d5b650e1a0df9031f3e59fce",
+      "localUv": [
+        0,
+        0,
+        209,
+        226
+      ],
+      "box": [
+        -99.18,
+        -4,
+        194.36,
+        240
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "ne",
+      "bone": "farArm",
+      "texture": "bound/2abe5bed9881f433dc5115f3.png",
+      "sha256": "25d94e5e0e643f8bb12a4fd8423ed73ae33f58b5618c7f4229f23c6862c29c49",
+      "localUv": [
+        0,
+        0,
+        157,
+        196
+      ],
+      "box": [
+        -42.0,
+        -39,
+        84.0,
+        150.1
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "ne",
+      "bone": "nearArm",
+      "texture": "bound/2abe5bed9881f433dc5115f3.png",
+      "sha256": "25d94e5e0e643f8bb12a4fd8423ed73ae33f58b5618c7f4229f23c6862c29c49",
+      "localUv": [
+        0,
+        0,
+        157,
+        196
+      ],
+      "box": [
+        -54.88,
+        -37,
+        120.75,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "geln",
+      "slot": "skirt",
+      "id": "dot-geln-skirt",
+      "direction": "ne",
+      "bone": "skirt",
+      "texture": "bound/75bca2c62d0e3fc38e926964.png",
+      "sha256": "e691e7f503b991496bff4c3b722bf930ef0258d222f1c1444b2331f6e8e6d8e7",
+      "localUv": [
+        0,
+        0,
+        237,
+        229
+      ],
+      "box": [
+        0,
+        0,
+        226,
+        158
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "ne",
+      "bone": "near",
+      "texture": "bound/ae6f64901338e5fcaaa59b10.png",
+      "sha256": "45cce56d71a5625f1776e82d476e64a7d5669358efbea51318ffeea7be78003a",
+      "localUv": [
+        0,
+        0,
+        178,
+        317
+      ],
+      "box": [
+        -57.76,
+        -28,
+        120.51,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "ne",
+      "bone": "nearBoot",
+      "texture": "bound/29c0627147688360018277e7.png",
+      "sha256": "d49f9028a2f03d036737dc292630f2913601632a9b0ccd32973df70c3d4116cd",
+      "localUv": [
+        0,
+        0,
+        101,
+        228
+      ],
+      "box": [
+        -31.4,
+        -33,
+        100.8,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "ne",
+      "bone": "far",
+      "texture": "bound/ae6f64901338e5fcaaa59b10.png",
+      "sha256": "45cce56d71a5625f1776e82d476e64a7d5669358efbea51318ffeea7be78003a",
+      "localUv": [
+        0,
+        0,
+        178,
+        317
+      ],
+      "box": [
+        -72.84,
+        -28,
+        126.69,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "ne",
+      "bone": "farBoot",
+      "texture": "bound/c89ee357078e16e62bd4444f.png",
+      "sha256": "8088926b0c7514e74f1d53cb8adc1e06af84d9294ec7932aeec2136b288fee03",
+      "localUv": [
+        0,
+        0,
+        90,
+        228
+      ],
+      "box": [
+        -65.5,
+        -33,
+        90.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "shoes",
+      "id": "dot-geln-shoes",
+      "direction": "ne",
+      "bone": "nearBoot",
+      "texture": "bound/059236b6edca3779a4a92453.png",
+      "sha256": "bf7984d54c41f376167e2a65d1f93c20239bf1b165529696ec855ec700a670b9",
+      "localUv": [
+        0,
+        0,
+        171,
+        234
+      ],
+      "box": [
+        -49.6,
+        61,
+        137.2,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "geln",
+      "slot": "shoes",
+      "id": "dot-geln-shoes",
+      "direction": "ne",
+      "bone": "farBoot",
+      "texture": "bound/059236b6edca3779a4a92453.png",
+      "sha256": "bf7984d54c41f376167e2a65d1f93c20239bf1b165529696ec855ec700a670b9",
+      "localUv": [
+        0,
+        0,
+        171,
+        234
+      ],
+      "box": [
+        -81.75,
+        61,
+        122.5,
+        134
+      ],
+      "mode": "boot",
+      "hideBelow": 64
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "up",
+      "bone": "body",
+      "texture": "bound/75b37ee8e88df6e8060e57e1.png",
+      "sha256": "9ab5f94a61affd48836dc930f38d89f5d123e533740bbfc758b526d35d972ca3",
+      "localUv": [
+        0,
+        0,
+        241,
+        229
+      ],
+      "box": [
+        -111.87,
+        -4,
+        223.74,
+        240
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "up",
+      "bone": "farArm",
+      "texture": "bound/765eb90e3e0646a0498812ae.png",
+      "sha256": "d46c8e31a823336204fe96f13160e42d60234e4252a3dcf153b5cddae228e0b0",
+      "localUv": [
+        0,
+        0,
+        148,
+        190
+      ],
+      "box": [
+        -67.68,
+        -45,
+        112.35,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "geln",
+      "slot": "coat",
+      "id": "dot-geln-coat",
+      "direction": "up",
+      "bone": "nearArm",
+      "texture": "bound/765eb90e3e0646a0498812ae.png",
+      "sha256": "d46c8e31a823336204fe96f13160e42d60234e4252a3dcf153b5cddae228e0b0",
+      "localUv": [
+        0,
+        0,
+        148,
+        190
+      ],
+      "box": [
+        -45.68,
+        -45,
+        112.35,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "geln",
+      "slot": "skirt",
+      "id": "dot-geln-skirt",
+      "direction": "up",
+      "bone": "skirt",
+      "texture": "bound/0f44654aa89fb507166b4c55.png",
+      "sha256": "e093f24a183f48b0cfd8d40c4c05a8a9b3806f387400aeacb05a46bda4af9d35",
+      "localUv": [
+        0,
+        0,
+        264,
+        233
+      ],
+      "box": [
+        0,
+        0,
+        226,
+        158
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "up",
+      "bone": "near",
+      "texture": "bound/b360a01df22514b0038ade34.png",
+      "sha256": "9052ace798b06c6215f1f855fdacd00e0cb47bfab764f6e8736f38e01368c3d4",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -85.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "socks",
+      "id": "dot-geln-socks",
+      "direction": "up",
+      "bone": "far",
+      "texture": "bound/beb6569aebe0b21f4574dfe9.png",
+      "sha256": "dc96976fa731523201e4951b4d3aeac49380ce600c285c0e262690e97894facc",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -57.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "geln",
+      "slot": "shoes",
+      "id": "dot-geln-shoes",
+      "direction": "up",
+      "bone": "near",
+      "texture": "bound/2d7704e57018f47e45accba5.png",
+      "sha256": "1ad1a39d2157cbf925710970d5706f99839637b6bc8a387fd033a6104de10739",
+      "localUv": [
+        0,
+        0,
+        149,
+        234
+      ],
+      "box": [
+        -82.22,
+        232,
+        138.43,
+        118
+      ],
+      "mode": "boot",
+      "hideBelow": 235
+    },
+    {
+      "actor": "geln",
+      "slot": "shoes",
+      "id": "dot-geln-shoes",
+      "direction": "up",
+      "bone": "far",
+      "texture": "bound/2d7704e57018f47e45accba5.png",
+      "sha256": "1ad1a39d2157cbf925710970d5706f99839637b6bc8a387fd033a6104de10739",
+      "localUv": [
+        0,
+        0,
+        149,
+        234
+      ],
+      "box": [
+        -54.22,
+        232,
+        138.43,
+        118
+      ],
+      "mode": "boot",
+      "hideBelow": 235
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "down",
+      "bone": "body",
+      "texture": "bound/632e5cb05bcf7fc445a07ef3.png",
+      "sha256": "f67304aaf7775e643b63fee5fc80ae9267677815dc87cfa8542bb9fb086a80d0",
+      "localUv": [
+        0,
+        0,
+        234,
+        294
+      ],
+      "box": [
+        -111.87,
+        -4,
+        223.74,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "down",
+      "bone": "farArm",
+      "texture": "bound/0921e4d8c77c82fc51bd3254.png",
+      "sha256": "e6ba25aaadc532530e3e54af669db94b27a75554b788af6cd8ece06920f9fa86",
+      "localUv": [
+        0,
+        0,
+        139,
+        184
+      ],
+      "box": [
+        -67.68,
+        -43,
+        112.35,
+        153.9
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "down",
+      "bone": "nearArm",
+      "texture": "bound/0921e4d8c77c82fc51bd3254.png",
+      "sha256": "e6ba25aaadc532530e3e54af669db94b27a75554b788af6cd8ece06920f9fa86",
+      "localUv": [
+        0,
+        0,
+        139,
+        184
+      ],
+      "box": [
+        -45.65,
+        -45,
+        111.3,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "balo",
+      "slot": "skirt",
+      "id": "dot-balo-skirt",
+      "direction": "down",
+      "bone": "skirt",
+      "texture": "bound/005375a3333ca6008523b208.png",
+      "sha256": "aaa48a2605901de55992f26aabc748e56cf8c458c788bc7728e6209d6643878c",
+      "localUv": [
+        0,
+        0,
+        165,
+        51
+      ],
+      "box": [
+        0,
+        0,
+        190,
+        78
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "down",
+      "bone": "near",
+      "texture": "bound/03166ec2b807fa884f24c7ae.png",
+      "sha256": "5403566b7dea7093da55579d5c36b9e6f41c4b202cb4a4076df11588c5eb2011",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -85.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "down",
+      "bone": "far",
+      "texture": "bound/03166ec2b807fa884f24c7ae.png",
+      "sha256": "5403566b7dea7093da55579d5c36b9e6f41c4b202cb4a4076df11588c5eb2011",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -57.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "shoes",
+      "id": "dot-balo-shoes",
+      "direction": "down",
+      "bone": "near",
+      "texture": "bound/167b1a07599ba0f6065178a0.png",
+      "sha256": "d2015e5dc6b782dd9c3032a11f6f2c7e110eab1df97dbdc693e6081bec24d67f",
+      "localUv": [
+        0,
+        0,
+        100,
+        96
+      ],
+      "box": [
+        -80.05,
+        230,
+        134.11,
+        120
+      ],
+      "mode": "boot",
+      "hideBelow": 233
+    },
+    {
+      "actor": "balo",
+      "slot": "shoes",
+      "id": "dot-balo-shoes",
+      "direction": "down",
+      "bone": "far",
+      "texture": "bound/167b1a07599ba0f6065178a0.png",
+      "sha256": "d2015e5dc6b782dd9c3032a11f6f2c7e110eab1df97dbdc693e6081bec24d67f",
+      "localUv": [
+        0,
+        0,
+        100,
+        96
+      ],
+      "box": [
+        -52.05,
+        230,
+        134.11,
+        120
+      ],
+      "mode": "boot",
+      "hideBelow": 233
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "se",
+      "bone": "body",
+      "texture": "bound/77f047811a6342543e4a9c88.png",
+      "sha256": "f3b19326566267e8e04c1fffbf57507a7f2db5ac375e22e05a6dc95c08b3446a",
+      "localUv": [
+        0,
+        0,
+        232,
+        294
+      ],
+      "box": [
+        -83.96,
+        -4,
+        207.92,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "se",
+      "bone": "farArm",
+      "texture": "bound/4cf6991a0dc24c9e4a28ac7b.png",
+      "sha256": "d3bbfd91670d8d27fa17635e47f379a06cf55d87986c5ede333883ba8f58c6ca",
+      "localUv": [
+        0,
+        0,
+        143,
+        186
+      ],
+      "box": [
+        -11.68,
+        -27,
+        70.35,
+        138.7
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "se",
+      "bone": "nearArm",
+      "texture": "bound/4cf6991a0dc24c9e4a28ac7b.png",
+      "sha256": "d3bbfd91670d8d27fa17635e47f379a06cf55d87986c5ede333883ba8f58c6ca",
+      "localUv": [
+        0,
+        0,
+        143,
+        186
+      ],
+      "box": [
+        -63.08,
+        -46,
+        129.15,
+        156.75
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "balo",
+      "slot": "skirt",
+      "id": "dot-balo-skirt",
+      "direction": "se",
+      "bone": "skirt",
+      "texture": "bound/031461d5bff3cb48674bb6c7.png",
+      "sha256": "48779bec67fe9eadb3a1fd935362f74b72aaef73e4387c0499570fbd4556c452",
+      "localUv": [
+        0,
+        0,
+        178,
+        51
+      ],
+      "box": [
+        0,
+        0,
+        190,
+        78
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "se",
+      "bone": "near",
+      "texture": "bound/299f9e896f73c4d1c0d5972c.png",
+      "sha256": "394937084dbc2f23b6560cfe08321fd43f49868845aa49a7f4c818b0474306e0",
+      "localUv": [
+        0,
+        0,
+        178,
+        166
+      ],
+      "box": [
+        -91.31,
+        -28,
+        158.62,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "se",
+      "bone": "nearBoot",
+      "texture": "bound/4ca1f7a5fa056bb66100d516.png",
+      "sha256": "f7a2834a459b3c36361c43fa2c36c26291e8f07eceba301de5e2cd0212f223eb",
+      "localUv": [
+        0,
+        0,
+        91,
+        228
+      ],
+      "box": [
+        -79.22,
+        -33,
+        91.44,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "se",
+      "bone": "far",
+      "texture": "bound/299f9e896f73c4d1c0d5972c.png",
+      "sha256": "394937084dbc2f23b6560cfe08321fd43f49868845aa49a7f4c818b0474306e0",
+      "localUv": [
+        0,
+        0,
+        178,
+        166
+      ],
+      "box": [
+        -55.58,
+        -28,
+        108.15,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "se",
+      "bone": "farBoot",
+      "texture": "bound/03c3b5e72c9da96e1c7063d3.png",
+      "sha256": "676afef31b6efc4310c1365600eb2a8e2624eb1e51a7e692cc71326c3f86a342",
+      "localUv": [
+        0,
+        0,
+        99,
+        228
+      ],
+      "box": [
+        -38.68,
+        -33,
+        99.36,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "shoes",
+      "id": "dot-balo-shoes",
+      "direction": "se",
+      "bone": "nearBoot",
+      "texture": "bound/869541b5a5903d02e5ae4305.png",
+      "sha256": "8fd8909aa8ddb5db7e8a8d90d953fb28d53494b070fb799c947ed3c3b1a1fd8e",
+      "localUv": [
+        0,
+        0,
+        159,
+        96
+      ],
+      "box": [
+        -95.73,
+        59,
+        124.46,
+        136
+      ],
+      "mode": "boot",
+      "hideBelow": 62
+    },
+    {
+      "actor": "balo",
+      "slot": "shoes",
+      "id": "dot-balo-shoes",
+      "direction": "se",
+      "bone": "farBoot",
+      "texture": "bound/869541b5a5903d02e5ae4305.png",
+      "sha256": "8fd8909aa8ddb5db7e8a8d90d953fb28d53494b070fb799c947ed3c3b1a1fd8e",
+      "localUv": [
+        0,
+        0,
+        159,
+        96
+      ],
+      "box": [
+        -56.62,
+        59,
+        135.24,
+        136
+      ],
+      "mode": "boot",
+      "hideBelow": 62
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "right",
+      "bone": "body",
+      "texture": "bound/b89e238ac5e47543dbba20db.png",
+      "sha256": "c1ffa85c67027ca4d1482ae9c026508888206af3da73a95802ade85c39410ee3",
+      "localUv": [
+        0,
+        0,
+        170,
+        292
+      ],
+      "box": [
+        -84.69,
+        -4,
+        184.37,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "right",
+      "bone": "farArm",
+      "texture": "bound/de1c3b4c5c222342247540f1.png",
+      "sha256": "7ce4d5c2597b76609403d916613daacd09281795a1c1076a8645394a5e152bcd",
+      "localUv": [
+        0,
+        0,
+        118,
+        180
+      ],
+      "box": [
+        -50.6,
+        -37,
+        109.2,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "right",
+      "bone": "nearArm",
+      "texture": "bound/de1c3b4c5c222342247540f1.png",
+      "sha256": "7ce4d5c2597b76609403d916613daacd09281795a1c1076a8645394a5e152bcd",
+      "localUv": [
+        0,
+        0,
+        118,
+        180
+      ],
+      "box": [
+        -50.6,
+        -37,
+        109.2,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "balo",
+      "slot": "skirt",
+      "id": "dot-balo-skirt",
+      "direction": "right",
+      "bone": "skirt",
+      "texture": "bound/25c50c972cf3c91f1b126e01.png",
+      "sha256": "1ad4ac2f2d40debcc427a4893ad2d5b6bb71c5e53011521f8ae07aecf791cd59",
+      "localUv": [
+        0,
+        0,
+        127,
+        51
+      ],
+      "box": [
+        0,
+        0,
+        155,
+        78
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "right",
+      "bone": "near",
+      "texture": "bound/f3610886e3f08961352cf2d5.png",
+      "sha256": "9d4e2636eaed0995438f7320e519f05c3950dfb01677396593d19c7e66f2b0d1",
+      "localUv": [
+        0,
+        0,
+        127,
+        165
+      ],
+      "box": [
+        -78.4,
+        -28,
+        164.8,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "right",
+      "bone": "nearBoot",
+      "texture": "bound/eee3e6427a5639038497bd28.png",
+      "sha256": "c9f468435564e8194b37ba0ea195cc40e68d004d44e8ef7bbfd0113c1eb6d7a2",
+      "localUv": [
+        0,
+        0,
+        126,
+        228
+      ],
+      "box": [
+        -51.5,
+        -33,
+        126.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "right",
+      "bone": "far",
+      "texture": "bound/f3610886e3f08961352cf2d5.png",
+      "sha256": "9d4e2636eaed0995438f7320e519f05c3950dfb01677396593d19c7e66f2b0d1",
+      "localUv": [
+        0,
+        0,
+        127,
+        165
+      ],
+      "box": [
+        -78.4,
+        -28,
+        164.8,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "right",
+      "bone": "farBoot",
+      "texture": "bound/eee3e6427a5639038497bd28.png",
+      "sha256": "c9f468435564e8194b37ba0ea195cc40e68d004d44e8ef7bbfd0113c1eb6d7a2",
+      "localUv": [
+        0,
+        0,
+        126,
+        228
+      ],
+      "box": [
+        -51.5,
+        -33,
+        126.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "shoes",
+      "id": "dot-balo-shoes",
+      "direction": "right",
+      "bone": "nearBoot",
+      "texture": "bound/b0badcb26d5fe141ddcfb248.png",
+      "sha256": "67c842e79a3236be30d79ee83014c7477d10a00c15c6bd1d81c5ea14e766e544",
+      "localUv": [
+        0,
+        0,
+        165,
+        95
+      ],
+      "box": [
+        -74.25,
+        59,
+        171.5,
+        136
+      ],
+      "mode": "boot",
+      "hideBelow": 62
+    },
+    {
+      "actor": "balo",
+      "slot": "shoes",
+      "id": "dot-balo-shoes",
+      "direction": "right",
+      "bone": "farBoot",
+      "texture": "bound/b0badcb26d5fe141ddcfb248.png",
+      "sha256": "67c842e79a3236be30d79ee83014c7477d10a00c15c6bd1d81c5ea14e766e544",
+      "localUv": [
+        0,
+        0,
+        165,
+        95
+      ],
+      "box": [
+        -74.25,
+        59,
+        171.5,
+        136
+      ],
+      "mode": "boot",
+      "hideBelow": 62
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "ne",
+      "bone": "body",
+      "texture": "bound/516ab37b34046ddab84eea52.png",
+      "sha256": "118a17eeaa2296501bf691b5bdd02efab07d3a597d701922a910f2b647f6c230",
+      "localUv": [
+        0,
+        0,
+        206,
+        281
+      ],
+      "box": [
+        -99.18,
+        -4,
+        194.36,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "ne",
+      "bone": "farArm",
+      "texture": "bound/7279f6333186ab1a027b38bb.png",
+      "sha256": "03de5e27ac2244c7b67cf071cf154ea7ffad94be73757c8b4b89b8ad03ef8911",
+      "localUv": [
+        0,
+        0,
+        161,
+        189
+      ],
+      "box": [
+        -42.0,
+        -39,
+        84.0,
+        150.1
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "ne",
+      "bone": "nearArm",
+      "texture": "bound/7279f6333186ab1a027b38bb.png",
+      "sha256": "03de5e27ac2244c7b67cf071cf154ea7ffad94be73757c8b4b89b8ad03ef8911",
+      "localUv": [
+        0,
+        0,
+        161,
+        189
+      ],
+      "box": [
+        -54.88,
+        -37,
+        120.75,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "balo",
+      "slot": "skirt",
+      "id": "dot-balo-skirt",
+      "direction": "ne",
+      "bone": "skirt",
+      "texture": "bound/233ac57a8a09ea3a51054f00.png",
+      "sha256": "930d7115b6fb1e8a46abc94ee0d027290e847204d58d742595ecb21c50a38c29",
+      "localUv": [
+        0,
+        0,
+        178,
+        51
+      ],
+      "box": [
+        0,
+        0,
+        190,
+        78
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "ne",
+      "bone": "near",
+      "texture": "bound/a7b26eb046cc8aeca4e5a07a.png",
+      "sha256": "5dcd31dfff7c9ad14246a6fb5a7418358074dde346e8ce59a6a5f4b495997c51",
+      "localUv": [
+        0,
+        0,
+        178,
+        165
+      ],
+      "box": [
+        -57.76,
+        -28,
+        120.51,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "ne",
+      "bone": "nearBoot",
+      "texture": "bound/4734289461351b731e6a2d92.png",
+      "sha256": "6f59cfd12d943c05736204c899aa63d6befd6997953c4b537e1d756c190af62b",
+      "localUv": [
+        0,
+        0,
+        101,
+        228
+      ],
+      "box": [
+        -31.4,
+        -33,
+        100.8,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "ne",
+      "bone": "far",
+      "texture": "bound/a7b26eb046cc8aeca4e5a07a.png",
+      "sha256": "5dcd31dfff7c9ad14246a6fb5a7418358074dde346e8ce59a6a5f4b495997c51",
+      "localUv": [
+        0,
+        0,
+        178,
+        165
+      ],
+      "box": [
+        -72.84,
+        -28,
+        126.69,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "ne",
+      "bone": "farBoot",
+      "texture": "bound/78e6f4e342d9291fbe141470.png",
+      "sha256": "8bf86657b55559a76ffccbc08dbc3f95370f0f6fa0295c44575a49be5a141036",
+      "localUv": [
+        0,
+        0,
+        90,
+        228
+      ],
+      "box": [
+        -65.5,
+        -33,
+        90.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "shoes",
+      "id": "dot-balo-shoes",
+      "direction": "ne",
+      "bone": "nearBoot",
+      "texture": "bound/d1789b842fa81ffee5859af0.png",
+      "sha256": "5135a46c256add14a4b8aeaa274d9be76a1b8fd6589da0fd7c235bcb884fa614",
+      "localUv": [
+        0,
+        0,
+        148,
+        95
+      ],
+      "box": [
+        -49.6,
+        59,
+        137.2,
+        136
+      ],
+      "mode": "boot",
+      "hideBelow": 62
+    },
+    {
+      "actor": "balo",
+      "slot": "shoes",
+      "id": "dot-balo-shoes",
+      "direction": "ne",
+      "bone": "farBoot",
+      "texture": "bound/d1789b842fa81ffee5859af0.png",
+      "sha256": "5135a46c256add14a4b8aeaa274d9be76a1b8fd6589da0fd7c235bcb884fa614",
+      "localUv": [
+        0,
+        0,
+        148,
+        95
+      ],
+      "box": [
+        -81.75,
+        59,
+        122.5,
+        136
+      ],
+      "mode": "boot",
+      "hideBelow": 62
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "up",
+      "bone": "body",
+      "texture": "bound/986f617e627e5b81f75bb7a8.png",
+      "sha256": "2592aeac7c081b4d263b9c7cd5a5418d47f009891856b5592308f510178dfced",
+      "localUv": [
+        0,
+        0,
+        236,
+        285
+      ],
+      "box": [
+        -111.87,
+        -4,
+        223.74,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "up",
+      "bone": "farArm",
+      "texture": "bound/42a683ec1e6d3bc5c36ead2b.png",
+      "sha256": "5c7cdb5f48c59b735f58e7e1c1416a210fd4f97323934bd83c5111fc62bd99ea",
+      "localUv": [
+        0,
+        0,
+        149,
+        188
+      ],
+      "box": [
+        -67.68,
+        -45,
+        112.35,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "balo",
+      "slot": "coat",
+      "id": "dot-balo-coat",
+      "direction": "up",
+      "bone": "nearArm",
+      "texture": "bound/42a683ec1e6d3bc5c36ead2b.png",
+      "sha256": "5c7cdb5f48c59b735f58e7e1c1416a210fd4f97323934bd83c5111fc62bd99ea",
+      "localUv": [
+        0,
+        0,
+        149,
+        188
+      ],
+      "box": [
+        -45.68,
+        -45,
+        112.35,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "balo",
+      "slot": "skirt",
+      "id": "dot-balo-skirt",
+      "direction": "up",
+      "bone": "skirt",
+      "texture": "bound/a00dbe5076a7ec9f4a9e1ccd.png",
+      "sha256": "ebc286a4d56f74462a409488355cc3b52deb34fe8424f0e4f6ad972fd21de303",
+      "localUv": [
+        0,
+        0,
+        190,
+        51
+      ],
+      "box": [
+        0,
+        0,
+        190,
+        78
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "up",
+      "bone": "near",
+      "texture": "bound/09059056d11f85a7a69bd144.png",
+      "sha256": "7c4d9e7a81c2cf7d02a237880c9f289b7eb0474a9f299f884740a709d2c1319f",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -85.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "socks",
+      "id": "dot-balo-socks",
+      "direction": "up",
+      "bone": "far",
+      "texture": "bound/b3d740e3e34163aa06d86ed9.png",
+      "sha256": "bc082c8a02521718a51c2f000553215c25813eaa86063847ec6a7f8816cd7086",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -57.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "balo",
+      "slot": "shoes",
+      "id": "dot-balo-shoes",
+      "direction": "up",
+      "bone": "near",
+      "texture": "bound/c6638464435d8460bfe21718.png",
+      "sha256": "f393aed0a3112e552f39e7c6a17ea2c99d2966186c9423c4c8e5c9c524e5420e",
+      "localUv": [
+        0,
+        0,
+        105,
+        96
+      ],
+      "box": [
+        -80.05,
+        230,
+        134.11,
+        120
+      ],
+      "mode": "boot",
+      "hideBelow": 233
+    },
+    {
+      "actor": "balo",
+      "slot": "shoes",
+      "id": "dot-balo-shoes",
+      "direction": "up",
+      "bone": "far",
+      "texture": "bound/c6638464435d8460bfe21718.png",
+      "sha256": "f393aed0a3112e552f39e7c6a17ea2c99d2966186c9423c4c8e5c9c524e5420e",
+      "localUv": [
+        0,
+        0,
+        105,
+        96
+      ],
+      "box": [
+        -52.05,
+        230,
+        134.11,
+        120
+      ],
+      "mode": "boot",
+      "hideBelow": 233
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "down",
+      "bone": "body",
+      "texture": "bound/34334fbdd1435414c219cc9c.png",
+      "sha256": "d429ecc9087e60cc4be63522c27e477ffdf55dc020f3e2aebc452d0d72989bf8",
+      "localUv": [
+        0,
+        0,
+        201,
+        231
+      ],
+      "box": [
+        -111.87,
+        -4,
+        223.74,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "down",
+      "bone": "farArm",
+      "texture": "bound/61b658276b245a0d212a8cf6.png",
+      "sha256": "a2b0320a6267aec27ce66d49ad9544c1911c388aee1082e58793a60b117e798f",
+      "localUv": [
+        0,
+        0,
+        132,
+        195
+      ],
+      "box": [
+        -67.68,
+        -43,
+        112.35,
+        153.9
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "down",
+      "bone": "nearArm",
+      "texture": "bound/61b658276b245a0d212a8cf6.png",
+      "sha256": "a2b0320a6267aec27ce66d49ad9544c1911c388aee1082e58793a60b117e798f",
+      "localUv": [
+        0,
+        0,
+        132,
+        195
+      ],
+      "box": [
+        -45.65,
+        -45,
+        111.3,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "pip",
+      "slot": "skirt",
+      "id": "dot-pip-skirt",
+      "direction": "down",
+      "bone": "skirt",
+      "texture": "bound/7b0063567f205429c209f8ed.png",
+      "sha256": "1c7fe03a8b5cee80ad963d83ce6db117de6ba1b1532c104d0f35640d4c430ad5",
+      "localUv": [
+        0,
+        0,
+        190,
+        56
+      ],
+      "box": [
+        0,
+        0,
+        190,
+        78
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "down",
+      "bone": "near",
+      "texture": "bound/f7e522a1a93f6d83b0ae418b.png",
+      "sha256": "c406aa9ced5084c6a0e6768d17f19aa485cf006f61eba88366cb5d58ba451b4d",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -85.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "down",
+      "bone": "far",
+      "texture": "bound/ae502237eabbbd9f55c0bbcc.png",
+      "sha256": "f72f53755a238661339c5bf7a573b755a2fa02310fbe1add1eb82b58c1051ab8",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -57.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "shoes",
+      "id": "dot-pip-shoes",
+      "direction": "down",
+      "bone": "near",
+      "texture": "bound/62926e55d752afb4d33d36eb.png",
+      "sha256": "c89f8af3c9aa0c021ee2b94519e5fb8d157727268d51876f7d212dc07703dcae",
+      "localUv": [
+        0,
+        0,
+        83,
+        67
+      ],
+      "box": [
+        -80.05,
+        274,
+        134.11,
+        76
+      ],
+      "mode": "boot",
+      "hideBelow": 277
+    },
+    {
+      "actor": "pip",
+      "slot": "shoes",
+      "id": "dot-pip-shoes",
+      "direction": "down",
+      "bone": "far",
+      "texture": "bound/62926e55d752afb4d33d36eb.png",
+      "sha256": "c89f8af3c9aa0c021ee2b94519e5fb8d157727268d51876f7d212dc07703dcae",
+      "localUv": [
+        0,
+        0,
+        83,
+        67
+      ],
+      "box": [
+        -52.05,
+        274,
+        134.11,
+        76
+      ],
+      "mode": "boot",
+      "hideBelow": 277
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "se",
+      "bone": "body",
+      "texture": "bound/b3acc0b277b94f637acbe103.png",
+      "sha256": "0ed3978523167bc7f6511d59e3ff92fc184ca3d22092495c5104c8222281ca29",
+      "localUv": [
+        0,
+        0,
+        196,
+        236
+      ],
+      "box": [
+        -83.96,
+        -4,
+        207.92,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "se",
+      "bone": "farArm",
+      "texture": "bound/fa752ab6e654ea1ad9039a00.png",
+      "sha256": "4cd16d91b93c3e9296ab040f2c255fcdd43a53272026bba5047c382303ae9833",
+      "localUv": [
+        0,
+        0,
+        143,
+        198
+      ],
+      "box": [
+        -11.68,
+        -27,
+        70.35,
+        138.7
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "se",
+      "bone": "nearArm",
+      "texture": "bound/fa752ab6e654ea1ad9039a00.png",
+      "sha256": "4cd16d91b93c3e9296ab040f2c255fcdd43a53272026bba5047c382303ae9833",
+      "localUv": [
+        0,
+        0,
+        143,
+        198
+      ],
+      "box": [
+        -63.08,
+        -46,
+        129.15,
+        156.75
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "pip",
+      "slot": "skirt",
+      "id": "dot-pip-skirt",
+      "direction": "se",
+      "bone": "skirt",
+      "texture": "bound/fe3229ad57ad4646baaf23b4.png",
+      "sha256": "4cbf7c7165c62512ea021c0e0d6b3d50aba80650998f95e57093568d0ee077c6",
+      "localUv": [
+        0,
+        0,
+        174,
+        57
+      ],
+      "box": [
+        0,
+        0,
+        190,
+        78
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "se",
+      "bone": "near",
+      "texture": "bound/a6aa2620474838da64bef2cd.png",
+      "sha256": "89797911c83eb323fa5aa4726fa7d69589e8f107b57237258a71756d14fd70f5",
+      "localUv": [
+        0,
+        0,
+        90,
+        185
+      ],
+      "box": [
+        -91.31,
+        -28,
+        158.62,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "se",
+      "bone": "nearBoot",
+      "texture": "bound/19449e7db0877eda083c85b4.png",
+      "sha256": "fb87b39c99ffced24d622d9cb081a6e2e3d0eacd8315a1e1bae993c92fb530f4",
+      "localUv": [
+        0,
+        0,
+        91,
+        228
+      ],
+      "box": [
+        -79.22,
+        -33,
+        91.44,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "se",
+      "bone": "far",
+      "texture": "bound/a4c1dd2167fb185dbebca0d1.png",
+      "sha256": "f78e76e0f9530811d48e982ab6b06e30a0b967c76b250d4c8149a781cb6be732",
+      "localUv": [
+        0,
+        0,
+        90,
+        181
+      ],
+      "box": [
+        -55.58,
+        -28,
+        108.15,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "se",
+      "bone": "farBoot",
+      "texture": "bound/43f4546223e7cd0914562a10.png",
+      "sha256": "ce7d70c975ccf7416e2f730367a29ba1b95d62651c39192598c099a82deb95fd",
+      "localUv": [
+        0,
+        0,
+        99,
+        228
+      ],
+      "box": [
+        -38.68,
+        -33,
+        99.36,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "shoes",
+      "id": "dot-pip-shoes",
+      "direction": "se",
+      "bone": "nearBoot",
+      "texture": "bound/4fe68dc35364cbbe5aa4f852.png",
+      "sha256": "b552b92c5cd45b799021e444e7eb89dadf5283a473c6393ab6fc6feb87a90a5b",
+      "localUv": [
+        0,
+        0,
+        125,
+        67
+      ],
+      "box": [
+        -95.73,
+        109,
+        124.46,
+        86
+      ],
+      "mode": "boot",
+      "hideBelow": 112
+    },
+    {
+      "actor": "pip",
+      "slot": "shoes",
+      "id": "dot-pip-shoes",
+      "direction": "se",
+      "bone": "farBoot",
+      "texture": "bound/4fe68dc35364cbbe5aa4f852.png",
+      "sha256": "b552b92c5cd45b799021e444e7eb89dadf5283a473c6393ab6fc6feb87a90a5b",
+      "localUv": [
+        0,
+        0,
+        125,
+        67
+      ],
+      "box": [
+        -56.62,
+        109,
+        135.24,
+        86
+      ],
+      "mode": "boot",
+      "hideBelow": 112
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "right",
+      "bone": "body",
+      "texture": "bound/74b8932bad68bfdd2092df2e.png",
+      "sha256": "29d0e1b906a367e35f6f009548001704fa10ffc89e5ce833337a83bfb464d24b",
+      "localUv": [
+        0,
+        0,
+        145,
+        230
+      ],
+      "box": [
+        -84.69,
+        -4,
+        184.37,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "right",
+      "bone": "farArm",
+      "texture": "bound/406959bf40016c6e49a6727b.png",
+      "sha256": "5f1e636ca261892475d8f4c19c6239ddcb50848b9d8ee8e50513c6e7d2c59d6b",
+      "localUv": [
+        0,
+        0,
+        110,
+        192
+      ],
+      "box": [
+        -50.6,
+        -37,
+        109.2,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "right",
+      "bone": "nearArm",
+      "texture": "bound/406959bf40016c6e49a6727b.png",
+      "sha256": "5f1e636ca261892475d8f4c19c6239ddcb50848b9d8ee8e50513c6e7d2c59d6b",
+      "localUv": [
+        0,
+        0,
+        110,
+        192
+      ],
+      "box": [
+        -50.6,
+        -37,
+        109.2,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "pip",
+      "slot": "skirt",
+      "id": "dot-pip-skirt",
+      "direction": "right",
+      "bone": "skirt",
+      "texture": "bound/698cdab45125dcba2bd7407a.png",
+      "sha256": "0f58d8b207749d8be27d1c94f5142d0e0db029e33ef685850e28bf3e2fc591db",
+      "localUv": [
+        0,
+        0,
+        117,
+        56
+      ],
+      "box": [
+        0,
+        0,
+        155,
+        78
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "right",
+      "bone": "near",
+      "texture": "bound/d37b1cbf5a894c3072ee05aa.png",
+      "sha256": "d238ab048953ee2d31e20740155953c649b6ea29a2454117db19a621eda0b22c",
+      "localUv": [
+        0,
+        0,
+        117,
+        181
+      ],
+      "box": [
+        -78.4,
+        -28,
+        164.8,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "right",
+      "bone": "nearBoot",
+      "texture": "bound/3accc6396495964f9db443ee.png",
+      "sha256": "98f37208b363a966e81c6ad7a8a49f973f77ba7e581d4b9e181e7ffab4d5ebb7",
+      "localUv": [
+        0,
+        0,
+        126,
+        228
+      ],
+      "box": [
+        -51.5,
+        -33,
+        126.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "right",
+      "bone": "far",
+      "texture": "bound/d37b1cbf5a894c3072ee05aa.png",
+      "sha256": "d238ab048953ee2d31e20740155953c649b6ea29a2454117db19a621eda0b22c",
+      "localUv": [
+        0,
+        0,
+        117,
+        181
+      ],
+      "box": [
+        -78.4,
+        -28,
+        164.8,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "right",
+      "bone": "farBoot",
+      "texture": "bound/3accc6396495964f9db443ee.png",
+      "sha256": "98f37208b363a966e81c6ad7a8a49f973f77ba7e581d4b9e181e7ffab4d5ebb7",
+      "localUv": [
+        0,
+        0,
+        126,
+        228
+      ],
+      "box": [
+        -51.5,
+        -33,
+        126.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "shoes",
+      "id": "dot-pip-shoes",
+      "direction": "right",
+      "bone": "nearBoot",
+      "texture": "bound/7e51881ae9e75ec4967d5e77.png",
+      "sha256": "bc98cdf010f474a5008e873d2f3bac7e8afbd4a538cd9b11dcdfcc6648e37e4c",
+      "localUv": [
+        0,
+        0,
+        136,
+        67
+      ],
+      "box": [
+        -74.25,
+        109,
+        171.5,
+        86
+      ],
+      "mode": "boot",
+      "hideBelow": 112
+    },
+    {
+      "actor": "pip",
+      "slot": "shoes",
+      "id": "dot-pip-shoes",
+      "direction": "right",
+      "bone": "farBoot",
+      "texture": "bound/7e51881ae9e75ec4967d5e77.png",
+      "sha256": "bc98cdf010f474a5008e873d2f3bac7e8afbd4a538cd9b11dcdfcc6648e37e4c",
+      "localUv": [
+        0,
+        0,
+        136,
+        67
+      ],
+      "box": [
+        -74.25,
+        109,
+        171.5,
+        86
+      ],
+      "mode": "boot",
+      "hideBelow": 112
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "ne",
+      "bone": "body",
+      "texture": "bound/c8bc0d387846abb72dbf2880.png",
+      "sha256": "74afb2b9276254d9124ea671612097e4cf8568f14b91f8842218cade3029d030",
+      "localUv": [
+        0,
+        0,
+        188,
+        230
+      ],
+      "box": [
+        -99.18,
+        -4,
+        194.36,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "ne",
+      "bone": "farArm",
+      "texture": "bound/6beecc914e7c0564342f0dfe.png",
+      "sha256": "7d722c7f718163a82c7f56bbf87b949acca394e385ad0a32ed3f01ce05c1002b",
+      "localUv": [
+        0,
+        0,
+        154,
+        198
+      ],
+      "box": [
+        -42.0,
+        -39,
+        84.0,
+        150.1
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "ne",
+      "bone": "nearArm",
+      "texture": "bound/6beecc914e7c0564342f0dfe.png",
+      "sha256": "7d722c7f718163a82c7f56bbf87b949acca394e385ad0a32ed3f01ce05c1002b",
+      "localUv": [
+        0,
+        0,
+        154,
+        198
+      ],
+      "box": [
+        -54.88,
+        -37,
+        120.75,
+        148.2
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "pip",
+      "slot": "skirt",
+      "id": "dot-pip-skirt",
+      "direction": "ne",
+      "bone": "skirt",
+      "texture": "bound/98bdeb35b31ca310cbc5fa11.png",
+      "sha256": "76a3334477b154520d20d0dc7d38d380ac28101d340110c5c15bfa64a8cc912f",
+      "localUv": [
+        0,
+        0,
+        176,
+        57
+      ],
+      "box": [
+        0,
+        0,
+        190,
+        78
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "ne",
+      "bone": "near",
+      "texture": "bound/8ff1f02d403d657d1ad2012e.png",
+      "sha256": "c197d128178a490487f326d423de73ccd2fa7d460de12ac4a5e921792083e8b8",
+      "localUv": [
+        0,
+        0,
+        91,
+        184
+      ],
+      "box": [
+        -57.76,
+        -28,
+        120.51,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "ne",
+      "bone": "nearBoot",
+      "texture": "bound/e85fe4b8c7597b3adb218f42.png",
+      "sha256": "b6527ab046e1ea88df2a5385e60006eb0e3c2bcb6189205d4ee64ab1951acf46",
+      "localUv": [
+        0,
+        0,
+        101,
+        228
+      ],
+      "box": [
+        -31.4,
+        -33,
+        100.8,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "ne",
+      "bone": "far",
+      "texture": "bound/a1f4e0acbbf6c2ae9bfe8695.png",
+      "sha256": "6229764ed2516758974f97613ac70ecff05eef459bc9e0f14e8d62f4b645d768",
+      "localUv": [
+        0,
+        0,
+        91,
+        183
+      ],
+      "box": [
+        -72.84,
+        -28,
+        126.69,
+        216
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "ne",
+      "bone": "farBoot",
+      "texture": "bound/599271a2cbddd0dd6dc6895d.png",
+      "sha256": "0aa44a487a47b7463ed8e5b426b7b1856db9e75abe5e7f4c4cadbb13918881c7",
+      "localUv": [
+        0,
+        0,
+        90,
+        228
+      ],
+      "box": [
+        -65.5,
+        -33,
+        90.0,
+        228
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "shoes",
+      "id": "dot-pip-shoes",
+      "direction": "ne",
+      "bone": "nearBoot",
+      "texture": "bound/af27ab6e0036d603a1bd4fd1.png",
+      "sha256": "9358321ef58e8acf5311ab44c41554e92de5a9dfd16e399edc27deaea576436a",
+      "localUv": [
+        0,
+        0,
+        113,
+        67
+      ],
+      "box": [
+        -49.6,
+        109,
+        137.2,
+        86
+      ],
+      "mode": "boot",
+      "hideBelow": 112
+    },
+    {
+      "actor": "pip",
+      "slot": "shoes",
+      "id": "dot-pip-shoes",
+      "direction": "ne",
+      "bone": "farBoot",
+      "texture": "bound/af27ab6e0036d603a1bd4fd1.png",
+      "sha256": "9358321ef58e8acf5311ab44c41554e92de5a9dfd16e399edc27deaea576436a",
+      "localUv": [
+        0,
+        0,
+        113,
+        67
+      ],
+      "box": [
+        -81.75,
+        109,
+        122.5,
+        86
+      ],
+      "mode": "boot",
+      "hideBelow": 112
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "up",
+      "bone": "body",
+      "texture": "bound/ebf47cf8959060369d54c9a3.png",
+      "sha256": "e6cf2f7bf5ff1d918ce9c452781a26d2d5502d8815ccfaa6bcff96989c64d151",
+      "localUv": [
+        0,
+        0,
+        205,
+        233
+      ],
+      "box": [
+        -111.87,
+        -4,
+        223.74,
+        252
+      ],
+      "mode": "coat",
+      "hideBelow": 14
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "up",
+      "bone": "farArm",
+      "texture": "bound/ab1187303d3fc6848bdf6e29.png",
+      "sha256": "0db203d8487db7247fe3eec4a95b5310656716ab409772f1d91d9ea3e5b49f2f",
+      "localUv": [
+        0,
+        0,
+        138,
+        193
+      ],
+      "box": [
+        -67.68,
+        -45,
+        112.35,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "pip",
+      "slot": "coat",
+      "id": "dot-pip-coat",
+      "direction": "up",
+      "bone": "nearArm",
+      "texture": "bound/ab1187303d3fc6848bdf6e29.png",
+      "sha256": "0db203d8487db7247fe3eec4a95b5310656716ab409772f1d91d9ea3e5b49f2f",
+      "localUv": [
+        0,
+        0,
+        138,
+        193
+      ],
+      "box": [
+        -45.68,
+        -45,
+        112.35,
+        155.8
+      ],
+      "mode": "over"
+    },
+    {
+      "actor": "pip",
+      "slot": "skirt",
+      "id": "dot-pip-skirt",
+      "direction": "up",
+      "bone": "skirt",
+      "texture": "bound/e64c77ee380b1a732fd04401.png",
+      "sha256": "7e1cfd9f11ed03bdc17e77072a0dec4c712d2621db55798f7344eb09b652dca7",
+      "localUv": [
+        0,
+        0,
+        203,
+        56
+      ],
+      "box": [
+        0,
+        0,
+        190,
+        78
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "up",
+      "bone": "near",
+      "texture": "bound/a028dbbd050f2feb9d170353.png",
+      "sha256": "12ff054e0df82aeb6b75552101aed7c928f7ea5f76a36183c93830fb03f2d4c9",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -85.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "socks",
+      "id": "dot-pip-socks",
+      "direction": "up",
+      "bone": "far",
+      "texture": "bound/0d0c3598ab150157f5559757.png",
+      "sha256": "84a631de8e96d67da0d333becd3a26a1d9a5af2645bd2b608ffffc6b506b13af",
+      "localUv": [
+        0,
+        0,
+        144,
+        378
+      ],
+      "box": [
+        -57.1,
+        -28,
+        144.2,
+        378
+      ],
+      "mode": "replace"
+    },
+    {
+      "actor": "pip",
+      "slot": "shoes",
+      "id": "dot-pip-shoes",
+      "direction": "up",
+      "bone": "near",
+      "texture": "bound/8708400b7efcc20961980e61.png",
+      "sha256": "d6b775408f4590c0072e96da7b851b6a0190897254bb7009a670b1d8da1cb8bf",
+      "localUv": [
+        0,
+        0,
+        81,
+        67
+      ],
+      "box": [
+        -80.05,
+        274,
+        134.11,
+        76
+      ],
+      "mode": "boot",
+      "hideBelow": 277
+    },
+    {
+      "actor": "pip",
+      "slot": "shoes",
+      "id": "dot-pip-shoes",
+      "direction": "up",
+      "bone": "far",
+      "texture": "bound/8708400b7efcc20961980e61.png",
+      "sha256": "d6b775408f4590c0072e96da7b851b6a0190897254bb7009a670b1d8da1cb8bf",
+      "localUv": [
+        0,
+        0,
+        81,
+        67
+      ],
+      "box": [
+        -52.05,
+        274,
+        134.11,
+        76
+      ],
+      "mode": "boot",
+      "hideBelow": 277
+    }
+  ]
+}

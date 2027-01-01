@@ -1,0 +1,84 @@
+{
+  "scope": "actual read-only main character factory, isolated kit and cast augmentation only, no main edits/formal registration",
+  "painter": {
+    "tools/workbench/live/wardrobe.js": "b87c3e85e492bbe20db08e2d9b5c197485630dc0a6bf813418f0ad948889e507",
+    "tools/workbench/live/wardrobe-sources.js": "8e53b80860b48a2ac043e772a365a705660fdadecfffd14b34c564262f3cafd5",
+    "src/assets/loading/assembly.ts": "c614872c55b26b4337fed53c70ea202a470a28dc394b8eecd137c0791544ede3",
+    "src/animation/skeletal/assembly.ts": "106434d11c7b53b71f3a802b2207212b7c4d7b386496d0fe4f49c4171a9a7d1a",
+    "src/animation/frames/directions.ts": "2e36588c7cf1947e123f545ba09ac5533f274f73ce32dcb0748c6afff1bb5528"
+  },
+  "checks": [
+    {
+      "key": "geln-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 20,
+      "unique": 20
+    },
+    {
+      "key": "geln-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 20,
+      "unique": 20
+    },
+    {
+      "key": "balo-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 20,
+      "unique": 20
+    },
+    {
+      "key": "balo-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 20,
+      "unique": 20
+    },
+    {
+      "key": "pip-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 20,
+      "unique": 20
+    },
+    {
+      "key": "pip-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 20,
+      "unique": 20
+    }
+  ],
+  "screens": [
+    {
+      "key": "geln-after",
+      "intercepts": [
+        "town-kit.json",
+        "cast.json",
+        "town-kit.webp"
+      ],
+      "errors": []
+    },
+    {
+      "key": "balo-after",
+      "intercepts": [
+        "town-kit.json",
+        "cast.json",
+        "town-kit.webp"
+      ],
+      "errors": []
+    },
+    {
+      "key": "pip-after",
+      "intercepts": [
+        "town-kit.json",
+        "cast.json",
+        "town-kit.webp"
+      ],
+      "errors": []
+    }
+  ],
+  "errors": []
+}
