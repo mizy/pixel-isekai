@@ -1,0 +1,898 @@
+{
+  "scope": "candidate source native page plus isolated recipes only",
+  "referenceSha256": "0c764351513541503444609ae3eb88b8e0c7d362af39028792e1351ed4689c08",
+  "candidates": [
+    {
+      "slot": "coat",
+      "id": "dot-rena-coat",
+      "name": "芮娜·潮织工作装上衣",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "skirt",
+      "id": "dot-rena-skirt",
+      "name": "芮娜·潮织工作装裙/围裙",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "shoes",
+      "id": "dot-rena-shoes",
+      "name": "潮织防水绳结靴",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "coat",
+      "id": "dot-tiya-coat",
+      "name": "缇雅·雾蓝湖畔衣上衣",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "skirt",
+      "id": "dot-tiya-skirt",
+      "name": "缇雅·雾蓝湖畔衣裙/围裙",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "coat",
+      "id": "dot-reuse-moon-blouse",
+      "name": "月华医师上衣",
+      "sourceKind": "prior-accepted",
+      "new": false,
+      "reference": "../A-ranger-healer-wardrobe-atoms/asset-manifest.json#moon-blouse"
+    },
+    {
+      "slot": "skirt",
+      "id": "dot-reuse-moon-skirt",
+      "name": "月华织物裙",
+      "sourceKind": "prior-accepted",
+      "new": false,
+      "reference": "../A-ranger-healer-wardrobe-atoms/asset-manifest.json#moon-skirt"
+    },
+    {
+      "slot": "shoes",
+      "id": "dot-reuse-moon-boots",
+      "name": "月华软革鞋",
+      "sourceKind": "prior-accepted",
+      "new": false,
+      "reference": "../A-headwear-footwear-atoms/asset-manifest.json#moon-boots"
+    },
+    {
+      "slot": "hat",
+      "id": "dot-reuse-starfall-mage",
+      "name": "星雨法帽",
+      "sourceKind": "prior-accepted",
+      "new": false,
+      "reference": "../A-male-headwear-v2/asset-manifest.json#starfall-mage"
+    }
+  ],
+  "recipes": {
+    "river_netmender": {
+      "coat": "dot-rena-coat",
+      "skirt": "dot-rena-skirt",
+      "shoes": "dot-rena-shoes"
+    },
+    "lake_watcher": {
+      "coat": "dot-tiya-coat",
+      "skirt": "dot-tiya-skirt",
+      "shoes": "dot-rena-shoes"
+    },
+    "luna": {
+      "coat": "dot-reuse-moon-blouse",
+      "skirt": "dot-reuse-moon-skirt",
+      "shoes": "dot-reuse-moon-boots",
+      "hat": "dot-reuse-starfall-mage"
+    }
+  },
+  "items": [
+    {
+      "id": "rena-torso-down",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        74,
+        11,
+        267,
+        310
+      ],
+      "raw": "atoms/rena-torso-down-raw.png",
+      "rawSize": [
+        193,
+        299
+      ],
+      "logicalSize": [
+        47,
+        74
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-torso-down-1x.png",
+      "art4x": "atoms/rena-torso-down-4x.png"
+    },
+    {
+      "id": "rena-sleeve-down",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        110,
+        322,
+        246,
+        492
+      ],
+      "raw": "atoms/rena-sleeve-down-raw.png",
+      "rawSize": [
+        136,
+        170
+      ],
+      "logicalSize": [
+        33,
+        42
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-sleeve-down-1x.png",
+      "art4x": "atoms/rena-sleeve-down-4x.png"
+    },
+    {
+      "id": "rena-skirt-down",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        50,
+        511,
+        293,
+        815
+      ],
+      "raw": "atoms/rena-skirt-down-raw.png",
+      "rawSize": [
+        243,
+        304
+      ],
+      "logicalSize": [
+        60,
+        76
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-skirt-down-1x.png",
+      "art4x": "atoms/rena-skirt-down-4x.png"
+    },
+    {
+      "id": "rena-boot-down",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        109,
+        833,
+        231,
+        1013
+      ],
+      "raw": "atoms/rena-boot-down-raw.png",
+      "rawSize": [
+        122,
+        180
+      ],
+      "logicalSize": [
+        30,
+        45
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-boot-down-1x.png",
+      "art4x": "atoms/rena-boot-down-4x.png"
+    },
+    {
+      "id": "rena-torso-se",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        407,
+        11,
+        607,
+        312
+      ],
+      "raw": "atoms/rena-torso-se-raw.png",
+      "rawSize": [
+        200,
+        301
+      ],
+      "logicalSize": [
+        49,
+        75
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-torso-se-1x.png",
+      "art4x": "atoms/rena-torso-se-4x.png"
+    },
+    {
+      "id": "rena-sleeve-se",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        416,
+        322,
+        563,
+        494
+      ],
+      "raw": "atoms/rena-sleeve-se-raw.png",
+      "rawSize": [
+        147,
+        172
+      ],
+      "logicalSize": [
+        36,
+        43
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-sleeve-se-1x.png",
+      "art4x": "atoms/rena-sleeve-se-4x.png"
+    },
+    {
+      "id": "rena-skirt-se",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        366,
+        512,
+        612,
+        814
+      ],
+      "raw": "atoms/rena-skirt-se-raw.png",
+      "rawSize": [
+        246,
+        302
+      ],
+      "logicalSize": [
+        61,
+        75
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-skirt-se-1x.png",
+      "art4x": "atoms/rena-skirt-se-4x.png"
+    },
+    {
+      "id": "rena-boot-se",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        392,
+        831,
+        572,
+        1013
+      ],
+      "raw": "atoms/rena-boot-se-raw.png",
+      "rawSize": [
+        180,
+        182
+      ],
+      "logicalSize": [
+        44,
+        45
+      ],
+      "orientationCorrected": true,
+      "art1x": "atoms/rena-boot-se-1x.png",
+      "art4x": "atoms/rena-boot-se-4x.png"
+    },
+    {
+      "id": "rena-torso-right",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        725,
+        11,
+        886,
+        302
+      ],
+      "raw": "atoms/rena-torso-right-raw.png",
+      "rawSize": [
+        161,
+        291
+      ],
+      "logicalSize": [
+        39,
+        72
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-torso-right-1x.png",
+      "art4x": "atoms/rena-torso-right-4x.png"
+    },
+    {
+      "id": "rena-sleeve-right",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        725,
+        323,
+        849,
+        492
+      ],
+      "raw": "atoms/rena-sleeve-right-raw.png",
+      "rawSize": [
+        124,
+        169
+      ],
+      "logicalSize": [
+        30,
+        42
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-sleeve-right-1x.png",
+      "art4x": "atoms/rena-sleeve-right-4x.png"
+    },
+    {
+      "id": "rena-skirt-right",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        682,
+        512,
+        897,
+        817
+      ],
+      "raw": "atoms/rena-skirt-right-raw.png",
+      "rawSize": [
+        215,
+        305
+      ],
+      "logicalSize": [
+        53,
+        76
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-skirt-right-1x.png",
+      "art4x": "atoms/rena-skirt-right-4x.png"
+    },
+    {
+      "id": "rena-boot-right",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        684,
+        832,
+        891,
+        1013
+      ],
+      "raw": "atoms/rena-boot-right-raw.png",
+      "rawSize": [
+        207,
+        181
+      ],
+      "logicalSize": [
+        51,
+        44
+      ],
+      "orientationCorrected": true,
+      "art1x": "atoms/rena-boot-right-1x.png",
+      "art4x": "atoms/rena-boot-right-4x.png"
+    },
+    {
+      "id": "rena-torso-ne",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        988,
+        11,
+        1179,
+        289
+      ],
+      "raw": "atoms/rena-torso-ne-raw.png",
+      "rawSize": [
+        191,
+        278
+      ],
+      "logicalSize": [
+        47,
+        69
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-torso-ne-1x.png",
+      "art4x": "atoms/rena-torso-ne-4x.png"
+    },
+    {
+      "id": "rena-sleeve-ne",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        1015,
+        319,
+        1147,
+        491
+      ],
+      "raw": "atoms/rena-sleeve-ne-raw.png",
+      "rawSize": [
+        132,
+        172
+      ],
+      "logicalSize": [
+        33,
+        43
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-sleeve-ne-1x.png",
+      "art4x": "atoms/rena-sleeve-ne-4x.png"
+    },
+    {
+      "id": "rena-skirt-ne",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        962,
+        512,
+        1204,
+        814
+      ],
+      "raw": "atoms/rena-skirt-ne-raw.png",
+      "rawSize": [
+        242,
+        302
+      ],
+      "logicalSize": [
+        60,
+        75
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-skirt-ne-1x.png",
+      "art4x": "atoms/rena-skirt-ne-4x.png"
+    },
+    {
+      "id": "rena-boot-ne",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        1017,
+        833,
+        1184,
+        1013
+      ],
+      "raw": "atoms/rena-boot-ne-raw.png",
+      "rawSize": [
+        167,
+        180
+      ],
+      "logicalSize": [
+        41,
+        45
+      ],
+      "orientationCorrected": true,
+      "art1x": "atoms/rena-boot-ne-1x.png",
+      "art4x": "atoms/rena-boot-ne-4x.png"
+    },
+    {
+      "id": "rena-torso-up",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        1277,
+        11,
+        1478,
+        289
+      ],
+      "raw": "atoms/rena-torso-up-raw.png",
+      "rawSize": [
+        201,
+        278
+      ],
+      "logicalSize": [
+        49,
+        69
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-torso-up-1x.png",
+      "art4x": "atoms/rena-torso-up-4x.png"
+    },
+    {
+      "id": "rena-sleeve-up",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        1308,
+        319,
+        1455,
+        492
+      ],
+      "raw": "atoms/rena-sleeve-up-raw.png",
+      "rawSize": [
+        147,
+        173
+      ],
+      "logicalSize": [
+        36,
+        43
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-sleeve-up-1x.png",
+      "art4x": "atoms/rena-sleeve-up-4x.png"
+    },
+    {
+      "id": "rena-skirt-up",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        1262,
+        512,
+        1509,
+        813
+      ],
+      "raw": "atoms/rena-skirt-up-raw.png",
+      "rawSize": [
+        247,
+        301
+      ],
+      "logicalSize": [
+        61,
+        75
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-skirt-up-1x.png",
+      "art4x": "atoms/rena-skirt-up-4x.png"
+    },
+    {
+      "id": "rena-boot-up",
+      "source": "source/rena.png",
+      "sourceSha256": "3f8d1031163e289220d4a50f10972c8b8cb2925ee59c01dd8c596d223654bd9f",
+      "sourceRect": [
+        1323,
+        831,
+        1446,
+        1013
+      ],
+      "raw": "atoms/rena-boot-up-raw.png",
+      "rawSize": [
+        123,
+        182
+      ],
+      "logicalSize": [
+        30,
+        45
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rena-boot-up-1x.png",
+      "art4x": "atoms/rena-boot-up-4x.png"
+    },
+    {
+      "id": "tiya-torso-down",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        65,
+        10,
+        320,
+        345
+      ],
+      "raw": "atoms/tiya-torso-down-raw.png",
+      "rawSize": [
+        255,
+        335
+      ],
+      "logicalSize": [
+        60,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-torso-down-1x.png",
+      "art4x": "atoms/tiya-torso-down-4x.png"
+    },
+    {
+      "id": "tiya-sleeve-down",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        138,
+        354,
+        247,
+        603
+      ],
+      "raw": "atoms/tiya-sleeve-down-raw.png",
+      "rawSize": [
+        109,
+        249
+      ],
+      "logicalSize": [
+        27,
+        62
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-sleeve-down-1x.png",
+      "art4x": "atoms/tiya-sleeve-down-4x.png"
+    },
+    {
+      "id": "tiya-skirt-down",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        51,
+        620,
+        337,
+        1008
+      ],
+      "raw": "atoms/tiya-skirt-down-raw.png",
+      "rawSize": [
+        286,
+        388
+      ],
+      "logicalSize": [
+        58,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-skirt-down-1x.png",
+      "art4x": "atoms/tiya-skirt-down-4x.png"
+    },
+    {
+      "id": "tiya-torso-se",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        417,
+        11,
+        637,
+        344
+      ],
+      "raw": "atoms/tiya-torso-se-raw.png",
+      "rawSize": [
+        220,
+        333
+      ],
+      "logicalSize": [
+        52,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-torso-se-1x.png",
+      "art4x": "atoms/tiya-torso-se-4x.png"
+    },
+    {
+      "id": "tiya-sleeve-se",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        434,
+        354,
+        578,
+        599
+      ],
+      "raw": "atoms/tiya-sleeve-se-raw.png",
+      "rawSize": [
+        144,
+        245
+      ],
+      "logicalSize": [
+        35,
+        61
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-sleeve-se-1x.png",
+      "art4x": "atoms/tiya-sleeve-se-4x.png"
+    },
+    {
+      "id": "tiya-skirt-se",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        384,
+        621,
+        631,
+        1010
+      ],
+      "raw": "atoms/tiya-skirt-se-raw.png",
+      "rawSize": [
+        247,
+        389
+      ],
+      "logicalSize": [
+        50,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-skirt-se-1x.png",
+      "art4x": "atoms/tiya-skirt-se-4x.png"
+    },
+    {
+      "id": "tiya-torso-right",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        727,
+        11,
+        878,
+        343
+      ],
+      "raw": "atoms/tiya-torso-right-raw.png",
+      "rawSize": [
+        151,
+        332
+      ],
+      "logicalSize": [
+        36,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-torso-right-1x.png",
+      "art4x": "atoms/tiya-torso-right-4x.png"
+    },
+    {
+      "id": "tiya-sleeve-right",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        729,
+        354,
+        844,
+        601
+      ],
+      "raw": "atoms/tiya-sleeve-right-raw.png",
+      "rawSize": [
+        115,
+        247
+      ],
+      "logicalSize": [
+        28,
+        61
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-sleeve-right-1x.png",
+      "art4x": "atoms/tiya-sleeve-right-4x.png"
+    },
+    {
+      "id": "tiya-skirt-right",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        686,
+        619,
+        882,
+        1010
+      ],
+      "raw": "atoms/tiya-skirt-right-raw.png",
+      "rawSize": [
+        196,
+        391
+      ],
+      "logicalSize": [
+        40,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-skirt-right-1x.png",
+      "art4x": "atoms/tiya-skirt-right-4x.png"
+    },
+    {
+      "id": "tiya-torso-ne",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        973,
+        10,
+        1159,
+        340
+      ],
+      "raw": "atoms/tiya-torso-ne-raw.png",
+      "rawSize": [
+        186,
+        330
+      ],
+      "logicalSize": [
+        45,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-torso-ne-1x.png",
+      "art4x": "atoms/tiya-torso-ne-4x.png"
+    },
+    {
+      "id": "tiya-sleeve-ne",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        1016,
+        354,
+        1136,
+        599
+      ],
+      "raw": "atoms/tiya-sleeve-ne-raw.png",
+      "rawSize": [
+        120,
+        245
+      ],
+      "logicalSize": [
+        29,
+        61
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-sleeve-ne-1x.png",
+      "art4x": "atoms/tiya-sleeve-ne-4x.png"
+    },
+    {
+      "id": "tiya-skirt-ne",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        935,
+        620,
+        1167,
+        1010
+      ],
+      "raw": "atoms/tiya-skirt-ne-raw.png",
+      "rawSize": [
+        232,
+        390
+      ],
+      "logicalSize": [
+        47,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-skirt-ne-1x.png",
+      "art4x": "atoms/tiya-skirt-ne-4x.png"
+    },
+    {
+      "id": "tiya-torso-up",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        1235,
+        10,
+        1486,
+        330
+      ],
+      "raw": "atoms/tiya-torso-up-raw.png",
+      "rawSize": [
+        251,
+        320
+      ],
+      "logicalSize": [
+        62,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-torso-up-1x.png",
+      "art4x": "atoms/tiya-torso-up-4x.png"
+    },
+    {
+      "id": "tiya-sleeve-up",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        1301,
+        353,
+        1411,
+        603
+      ],
+      "raw": "atoms/tiya-sleeve-up-raw.png",
+      "rawSize": [
+        110,
+        250
+      ],
+      "logicalSize": [
+        27,
+        62
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-sleeve-up-1x.png",
+      "art4x": "atoms/tiya-sleeve-up-4x.png"
+    },
+    {
+      "id": "tiya-skirt-up",
+      "source": "source/tiya.png",
+      "sourceSha256": "22a1f99d28147cd4041963942f5adc194e942dedcc14357d3b2ba0f18898cd50",
+      "sourceRect": [
+        1224,
+        619,
+        1492,
+        1010
+      ],
+      "raw": "atoms/tiya-skirt-up-raw.png",
+      "rawSize": [
+        268,
+        391
+      ],
+      "logicalSize": [
+        54,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/tiya-skirt-up-1x.png",
+      "art4x": "atoms/tiya-skirt-up-4x.png"
+    }
+  ]
+}

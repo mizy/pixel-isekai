@@ -1,0 +1,178 @@
+{
+  "scope": "current main renderer advanced; 24 representative native frames separately retested, no formal registration; prior 696 full and 208 combined pages on earlier snapshot",
+  "priorPainter": {
+    "tools/workbench/live/wardrobe.js": "b87c3e85e492bbe20db08e2d9b5c197485630dc0a6bf813418f0ad948889e507",
+    "tools/workbench/live/wardrobe-sources.js": "830b9e5c06ae99d51e5caccf62840181892618a73aeb31f7fe7c4d787970cf06",
+    "src/assets/loading/assembly.ts": "6ebf620cb5cf876b793fd0d2a56680a050a91f682eeea35d4c3c396c4ba4aaf6",
+    "src/animation/skeletal/assembly.ts": "fe959f656cb838679d4c29754400e3d5151830748f8204927d10606db4e22c6f",
+    "src/animation/frames/directions.ts": "a926fbabc38c786748ff67d3ee6ed9602c2e0a289ebf4bc2405d3ceb6f5d1951"
+  },
+  "latestPainter": {
+    "tools/workbench/live/wardrobe.js": "58d6b0965009a3117d92677491ee577300c1e4157ec6b2d382324b56981fffd4",
+    "tools/workbench/live/wardrobe-sources.js": "0b4dba7b0a29902dec3547fa3d9d5f7bc2a487b1fa406ba47302d7e1ba459478",
+    "src/assets/loading/assembly.ts": "0206f9dd4e9394e9c084e16daef1195aadee8a3133325d60ecd987cacff83288",
+    "src/animation/skeletal/assembly.ts": "5e11203e0ca56dc602c23f76bb5a3c067ed373d851385f4f7688c4acd0eab0e3",
+    "src/animation/frames/directions.ts": "a926fbabc38c786748ff67d3ee6ed9602c2e0a289ebf4bc2405d3ceb6f5d1951"
+  },
+  "samples": [
+    {
+      "actor": "river_netmender-before",
+      "action": "idle",
+      "dir": "down",
+      "same": true
+    },
+    {
+      "actor": "river_netmender-before",
+      "action": "idle",
+      "dir": "se",
+      "same": true
+    },
+    {
+      "actor": "river_netmender-before",
+      "action": "idle",
+      "dir": "right",
+      "same": true
+    },
+    {
+      "actor": "river_netmender-before",
+      "action": "idle",
+      "dir": "up",
+      "same": true
+    },
+    {
+      "actor": "river_netmender-after",
+      "action": "idle",
+      "dir": "down",
+      "same": false
+    },
+    {
+      "actor": "river_netmender-after",
+      "action": "idle",
+      "dir": "se",
+      "same": true
+    },
+    {
+      "actor": "river_netmender-after",
+      "action": "idle",
+      "dir": "right",
+      "same": true
+    },
+    {
+      "actor": "river_netmender-after",
+      "action": "idle",
+      "dir": "up",
+      "same": true
+    },
+    {
+      "actor": "lake_watcher-before",
+      "action": "idle",
+      "dir": "down",
+      "same": true
+    },
+    {
+      "actor": "lake_watcher-before",
+      "action": "idle",
+      "dir": "se",
+      "same": true
+    },
+    {
+      "actor": "lake_watcher-before",
+      "action": "idle",
+      "dir": "right",
+      "same": true
+    },
+    {
+      "actor": "lake_watcher-before",
+      "action": "idle",
+      "dir": "up",
+      "same": true
+    },
+    {
+      "actor": "lake_watcher-after",
+      "action": "idle",
+      "dir": "down",
+      "same": true
+    },
+    {
+      "actor": "lake_watcher-after",
+      "action": "idle",
+      "dir": "se",
+      "same": true
+    },
+    {
+      "actor": "lake_watcher-after",
+      "action": "idle",
+      "dir": "right",
+      "same": true
+    },
+    {
+      "actor": "lake_watcher-after",
+      "action": "idle",
+      "dir": "up",
+      "same": true
+    },
+    {
+      "actor": "luna-before",
+      "action": "idle",
+      "dir": "down",
+      "same": true
+    },
+    {
+      "actor": "luna-before",
+      "action": "idle",
+      "dir": "se",
+      "same": true
+    },
+    {
+      "actor": "luna-before",
+      "action": "idle",
+      "dir": "right",
+      "same": true
+    },
+    {
+      "actor": "luna-before",
+      "action": "idle",
+      "dir": "up",
+      "same": true
+    },
+    {
+      "actor": "luna-after",
+      "action": "idle",
+      "dir": "down",
+      "same": false
+    },
+    {
+      "actor": "luna-after",
+      "action": "idle",
+      "dir": "se",
+      "same": true
+    },
+    {
+      "actor": "luna-after",
+      "action": "idle",
+      "dir": "right",
+      "same": true
+    },
+    {
+      "actor": "luna-after",
+      "action": "idle",
+      "dir": "up",
+      "same": true
+    }
+  ],
+  "changed": [
+    {
+      "actor": "river_netmender-after",
+      "action": "idle",
+      "dir": "down",
+      "same": false
+    },
+    {
+      "actor": "luna-after",
+      "action": "idle",
+      "dir": "down",
+      "same": false
+    }
+  ],
+  "visual": "Rena and Luna front were slightly different; reviewed actual comparison, no outfit disconnect, screenshot retained. Others byte-identical."
+}

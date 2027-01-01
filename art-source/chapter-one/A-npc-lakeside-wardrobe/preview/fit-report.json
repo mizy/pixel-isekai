@@ -1,0 +1,1401 @@
+{
+  "scope": "actual read-only main character factory, isolated kit and cast augmentation only, no main edits/formal registration",
+  "painter": {
+    "tools/workbench/live/wardrobe.js": "b87c3e85e492bbe20db08e2d9b5c197485630dc0a6bf813418f0ad948889e507",
+    "tools/workbench/live/wardrobe-sources.js": "830b9e5c06ae99d51e5caccf62840181892618a73aeb31f7fe7c4d787970cf06",
+    "src/assets/loading/assembly.ts": "6ebf620cb5cf876b793fd0d2a56680a050a91f682eeea35d4c3c396c4ba4aaf6",
+    "src/animation/skeletal/assembly.ts": "fe959f656cb838679d4c29754400e3d5151830748f8204927d10606db4e22c6f",
+    "src/animation/frames/directions.ts": "a926fbabc38c786748ff67d3ee6ed9602c2e0a289ebf4bc2405d3ceb6f5d1951"
+  },
+  "checks": [
+    {
+      "key": "river_netmender-before",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-before",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "river_netmender-after",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    }
+  ],
+  "screens": [
+    {
+      "key": "river_netmender-before",
+      "intercepts": [],
+      "errors": []
+    },
+    {
+      "key": "river_netmender-after",
+      "intercepts": [
+        "town-kit.json",
+        "cast.json",
+        "parts/dot-lakeside.webp"
+      ],
+      "errors": []
+    },
+    {
+      "key": "lake_watcher-before",
+      "intercepts": [],
+      "errors": []
+    },
+    {
+      "key": "lake_watcher-after",
+      "intercepts": [
+        "town-kit.json",
+        "cast.json",
+        "parts/dot-lakeside.webp"
+      ],
+      "errors": []
+    },
+    {
+      "key": "luna-before",
+      "intercepts": [],
+      "errors": []
+    },
+    {
+      "key": "luna-after",
+      "intercepts": [
+        "town-kit.json",
+        "cast.json",
+        "parts/dot-lakeside.webp"
+      ],
+      "errors": []
+    }
+  ],
+  "errors": []
+}
