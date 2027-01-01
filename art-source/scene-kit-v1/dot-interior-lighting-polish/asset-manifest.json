@@ -1,0 +1,422 @@
+{
+  "scope": "repair: original 8 furniture, 16 independent lighting masks and wall AO, NOT new scene atom count",
+  "light": "upper-left, shadows cast lower-right; contact and cast separate",
+  "items": [
+    {
+      "id": "dot-writing-desk",
+      "name": "蜂蜜木书桌",
+      "caster": "writing-desk-4x.png",
+      "casterSha256": "42542b226f6d8f68db504478dbc694f8d679a00e7f3930ad42fdc595b977bad7",
+      "anchor": [
+        32,
+        58
+      ],
+      "cast": {
+        "ref": "dot-shdw-writing-desk-ca",
+        "rect": [
+          4,
+          55,
+          68,
+          13
+        ],
+        "art4x": "shadows/writing-desk-cast-4x.png",
+        "art1x": "shadows/writing-desk-cast-1x.png",
+        "peakAlpha": 76,
+        "centroid": [
+          38.39199566801221,
+          62.05624200059073
+        ]
+      },
+      "contact": {
+        "ref": "dot-shdw-writing-desk-co",
+        "rect": [
+          -4,
+          48,
+          72,
+          17
+        ],
+        "art4x": "shadows/writing-desk-contact-4x.png",
+        "art1x": "shadows/writing-desk-contact-1x.png",
+        "peakAlpha": 88,
+        "centroid": [
+          31.75,
+          56.29426973087391
+        ]
+      },
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "projectedOffset": [
+        0.31,
+        0.19
+      ],
+      "groundDepth": 7,
+      "receiver": "surface under atom; same placement box"
+    },
+    {
+      "id": "dot-spindle-chair",
+      "name": "青绒曲背椅",
+      "caster": "spindle-chair-4x.png",
+      "casterSha256": "97c113a4a00a10ad7d1536f7077d1182a60401c030225c40d8636df340ad721a",
+      "anchor": [
+        32,
+        58
+      ],
+      "cast": {
+        "ref": "dot-shdw-spindle-chair-ca",
+        "rect": [
+          18,
+          55,
+          43,
+          14
+        ],
+        "art4x": "shadows/spindle-chair-cast-4x.png",
+        "art1x": "shadows/spindle-chair-cast-1x.png",
+        "peakAlpha": 66,
+        "centroid": [
+          39.492900689876464,
+          62.46378148564094
+        ]
+      },
+      "contact": {
+        "ref": "dot-shdw-spindle-chair-co",
+        "rect": [
+          14,
+          50,
+          36,
+          13
+        ],
+        "art4x": "shadows/spindle-chair-contact-4x.png",
+        "art1x": "shadows/spindle-chair-contact-1x.png",
+        "peakAlpha": 76,
+        "centroid": [
+          32.0,
+          56.788506613092245
+        ]
+      },
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "projectedOffset": [
+        0.27,
+        0.16
+      ],
+      "groundDepth": 5,
+      "receiver": "surface under atom; same placement box"
+    },
+    {
+      "id": "dot-cream-sideboard",
+      "name": "米白雕花边柜",
+      "caster": "cream-sideboard-4x.png",
+      "casterSha256": "06b1fd4367b6812ad5db2992f225d1f5849cb99e2c44b9280748e7b8fe479a04",
+      "anchor": [
+        32,
+        58
+      ],
+      "cast": {
+        "ref": "dot-shdw-cream-sideboard-ca",
+        "rect": [
+          4,
+          55,
+          71,
+          14
+        ],
+        "art4x": "shadows/cream-sideboard-cast-4x.png",
+        "art1x": "shadows/cream-sideboard-cast-1x.png",
+        "peakAlpha": 73,
+        "centroid": [
+          39.17524347969627,
+          62.33895262462859
+        ]
+      },
+      "contact": {
+        "ref": "dot-shdw-cream-sideboard-co",
+        "rect": [
+          -5,
+          48,
+          74,
+          17
+        ],
+        "art4x": "shadows/cream-sideboard-contact-4x.png",
+        "art1x": "shadows/cream-sideboard-contact-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          31.75,
+          56.34446316660755
+        ]
+      },
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "projectedOffset": [
+        0.3,
+        0.18
+      ],
+      "groundDepth": 7,
+      "receiver": "surface under atom; same placement box"
+    },
+    {
+      "id": "dot-arch-bookcase",
+      "name": "拱顶胡桃木书架",
+      "caster": "arch-bookcase-4x.png",
+      "casterSha256": "1ccbfec486bd2c8c8ae2a31c3c0c88f4023dfb4fa14e8d62e37a956076d5e087",
+      "anchor": [
+        32,
+        58
+      ],
+      "cast": {
+        "ref": "dot-shdw-arch-bookcase-ca",
+        "rect": [
+          9,
+          55,
+          62,
+          17
+        ],
+        "art4x": "shadows/arch-bookcase-cast-4x.png",
+        "art1x": "shadows/arch-bookcase-cast-1x.png",
+        "peakAlpha": 73,
+        "centroid": [
+          40.33103086473726,
+          63.32692139547084
+        ]
+      },
+      "contact": {
+        "ref": "dot-shdw-arch-bookcase-co",
+        "rect": [
+          2,
+          48,
+          59,
+          17
+        ],
+        "art4x": "shadows/arch-bookcase-contact-4x.png",
+        "art1x": "shadows/arch-bookcase-contact-1x.png",
+        "peakAlpha": 86,
+        "centroid": [
+          31.375,
+          56.30451968973747
+        ]
+      },
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "projectedOffset": [
+        0.32,
+        0.19
+      ],
+      "groundDepth": 7,
+      "receiver": "surface under atom; same placement box"
+    },
+    {
+      "id": "dot-ivory-fern",
+      "name": "象牙釉盆蕨",
+      "caster": "ivory-fern-4x.png",
+      "casterSha256": "96b5e33788c78ec95789734981485cf16999a35f53abdffd93549f7b483dbf5e",
+      "anchor": [
+        32,
+        58
+      ],
+      "cast": {
+        "ref": "dot-shdw-ivory-fern-ca",
+        "rect": [
+          9,
+          55,
+          61,
+          15
+        ],
+        "art4x": "shadows/ivory-fern-cast-4x.png",
+        "art1x": "shadows/ivory-fern-cast-1x.png",
+        "peakAlpha": 68,
+        "centroid": [
+          39.39870045807608,
+          62.939404501095396
+        ]
+      },
+      "contact": {
+        "ref": "dot-shdw-ivory-fern-co",
+        "rect": [
+          8,
+          49,
+          52,
+          15
+        ],
+        "art4x": "shadows/ivory-fern-contact-4x.png",
+        "art1x": "shadows/ivory-fern-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          33.625,
+          56.5406623647751
+        ]
+      },
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "projectedOffset": [
+        0.28,
+        0.18
+      ],
+      "groundDepth": 6,
+      "receiver": "surface under atom; same placement box"
+    },
+    {
+      "id": "dot-wildflower-vase",
+      "name": "暮紫花瓶",
+      "caster": "wildflower-vase-4x.png",
+      "casterSha256": "5ae773b58cf3d5fd651fe7c0bd51bb9bcaca9d64c030a30b26a9a35d5c51fec4",
+      "anchor": [
+        32,
+        58
+      ],
+      "cast": {
+        "ref": "dot-shdw-wildflower-vase-ca",
+        "rect": [
+          14,
+          55,
+          51,
+          14
+        ],
+        "art4x": "shadows/wildflower-vase-cast-4x.png",
+        "art1x": "shadows/wildflower-vase-cast-1x.png",
+        "peakAlpha": 62,
+        "centroid": [
+          38.69055595153243,
+          62.554419101924445
+        ]
+      },
+      "contact": {
+        "ref": "dot-shdw-wildflower-vase-co",
+        "rect": [
+          19,
+          53,
+          26,
+          10
+        ],
+        "art4x": "shadows/wildflower-vase-contact-4x.png",
+        "art1x": "shadows/wildflower-vase-contact-1x.png",
+        "peakAlpha": 96,
+        "centroid": [
+          31.996707356247992,
+          57.55444908448442
+        ]
+      },
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "projectedOffset": [
+        0.23,
+        0.16
+      ],
+      "groundDepth": 3,
+      "receiver": "surface under atom; same placement box"
+    },
+    {
+      "id": "dot-glazed-jars",
+      "name": "三色窑釉陶罐",
+      "caster": "glazed-jars-4x.png",
+      "casterSha256": "71c41693908b23613a180d38cda001c32211b673af29836892ee17e72212d903",
+      "anchor": [
+        32,
+        58
+      ],
+      "cast": {
+        "ref": "dot-shdw-glazed-jars-ca",
+        "rect": [
+          12,
+          55,
+          53,
+          15
+        ],
+        "art4x": "shadows/glazed-jars-cast-4x.png",
+        "art1x": "shadows/glazed-jars-cast-1x.png",
+        "peakAlpha": 60,
+        "centroid": [
+          37.20898234683281,
+          62.19868466597438
+        ]
+      },
+      "contact": {
+        "ref": "dot-shdw-glazed-jars-co",
+        "rect": [
+          9,
+          50,
+          50,
+          13
+        ],
+        "art4x": "shadows/glazed-jars-contact-4x.png",
+        "art1x": "shadows/glazed-jars-contact-1x.png",
+        "peakAlpha": 91,
+        "centroid": [
+          34.125,
+          56.78433904672458
+        ]
+      },
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "projectedOffset": [
+        0.23,
+        0.16
+      ],
+      "groundDepth": 5,
+      "receiver": "surface under atom; same placement box"
+    },
+    {
+      "id": "dot-embroidered-runner",
+      "name": "绣金蔷薇织毯",
+      "caster": "embroidered-runner-4x.png",
+      "casterSha256": "d291f30873fc72c18d58b60826a8ac9d79c5f7231b5d696ad2c6ab15d8e42af7",
+      "anchor": [
+        32,
+        58
+      ],
+      "cast": {
+        "ref": "dot-shdw-embroidered-runner-ca",
+        "rect": [
+          5,
+          29,
+          58,
+          31
+        ],
+        "art4x": "shadows/embroidered-runner-cast-4x.png",
+        "art1x": "shadows/embroidered-runner-cast-1x.png",
+        "peakAlpha": 43,
+        "centroid": [
+          33.91036125089863,
+          44.383258447160316
+        ]
+      },
+      "contact": {
+        "ref": "dot-shdw-embroidered-runner-co",
+        "rect": [
+          3,
+          28,
+          58,
+          32
+        ],
+        "art4x": "shadows/embroidered-runner-contact-4x.png",
+        "art1x": "shadows/embroidered-runner-contact-1x.png",
+        "peakAlpha": 56,
+        "centroid": [
+          31.960106093085784,
+          43.9729862296988
+        ]
+      },
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "projectedOffset": [
+        0.025,
+        0.02
+      ],
+      "groundDepth": 1,
+      "receiver": "surface under atom; same placement box"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "rooms": {
+    "dot-reading-nook": {
+      "off": "preview/kit-dot-reading-nook-shadow-off.png",
+      "on": "preview/kit-dot-reading-nook-shadow-on.png",
+      "motion": "preview/kit-dot-reading-nook-shadow-motion.png",
+      "spots": {
+        "fern": {
+          "objectBox": [
+            22,
+            206,
+            96,
+            96
+          ],
+          "castBox": [
+            36,
+            288,
+            93,
+            22
+          ]
+        },
+        "flowers": {
+          "objectBox": [
+            238,
+            113,
+            42,
+            42
+          ],
+          "castBox": [
+            247,
+            149,
+            34,
+            9
+          ]
+        }
+      }
+    },
+    "dot-resident-study": {
+      "off": "preview/kit-dot-resident-study-shadow-off.png",
+      "on": "preview/kit-dot-resident-study-shadow-on.png",
+      "motion": "preview/kit-dot-resident-study-shadow-motion.png",
+      "spots": {
+        "fern": {
+          "objectBox": [
+            348,
+            206,
+            96,
+            96
+          ],
+          "castBox": [
+            362,
+            288,
+            93,
+            22
+          ]
+        },
+        "flowers": {
+          "objectBox": [
+            197,
+            113,
+            40,
+            40
+          ],
+          "castBox": [
+            206,
+            147,
+            32,
+            9
+          ]
+        }
+      }
+    }
+  },
+  "motion": {
+    "fern": {
+      "file": "preview/fern-v2.webp",
+      "count": 120,
+      "size": [
+        256,
+        256
+      ],
+      "cols": 8,
+      "duration": 4800,
+      "static": "preview/fern-static.png",
+      "v1": {
+        "file": "../dot-interior-atoms-20270101/preview/fern-motion.webp",
+        "count": 100,
+        "duration": 4000,
+        "size": [
+          256,
+          256
+        ],
+        "cols": 8
+      },
+      "cast": {
+        "file": "preview/fern-cast.webp",
+        "count": 120,
+        "size": [
+          248,
+          60
+        ],
+        "cols": 8,
+        "rect": [
+          9,
+          55,
+          62,
+          15
+        ],
+        "staticSourceAlphaExact": true
+      }
+    },
+    "flowers": {
+      "file": "preview/flowers-v2.webp",
+      "count": 130,
+      "size": [
+        256,
+        256
+      ],
+      "cols": 8,
+      "duration": 5200,
+      "static": "preview/flowers-static.png",
+      "v1": {
+        "file": "../dot-interior-atoms-20270101/preview/flowers-motion.webp",
+        "count": 110,
+        "duration": 4400,
+        "size": [
+          256,
+          256
+        ],
+        "cols": 8
+      },
+      "cast": {
+        "file": "preview/flowers-cast.webp",
+        "count": 130,
+        "size": [
+          208,
+          56
+        ],
+        "cols": 8,
+        "rect": [
+          14,
+          55,
+          52,
+          14
+        ],
+        "staticSourceAlphaExact": true
+      }
+    }
+  },
+  "coverage": {
+    "dot-reading-nook": {
+      "originalOffPixelExact": true,
+      "changedPixels": 30847,
+      "darkenedShare": 0.9995461471131715,
+      "meaningfulDarkenedPixels": 13541,
+      "roomSize": [
+        480,
+        336
+      ]
+    },
+    "dot-resident-study": {
+      "originalOffPixelExact": true,
+      "changedPixels": 30814,
+      "darkenedShare": 0.9995781138443565,
+      "meaningfulDarkenedPixels": 14288,
+      "roomSize": [
+        480,
+        336
+      ]
+    }
+  }
+}

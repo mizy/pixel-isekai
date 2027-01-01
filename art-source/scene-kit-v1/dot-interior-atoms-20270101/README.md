@@ -11,3 +11,5 @@
 `kit.json`、`build-receipt.json` 和 `lamp-proof/actual-placement.json` 为真实工厂配方与实测。 `review.html` 是可交互审片（可点击原图放大、静/动态切换、同墙旧/新及实际坐标标记、房间组合）。便携版本嵌入所有素材，可离线打开。
 
 重建：运行 `pack.py`、`node tools/scenes/build.mjs <kit.json>`，另在植物目录以固定 MZ SDK b1b7de1 重建 `build.mjs`，运行 `collect.py`、`review.py [portable.html]`、`verify.mjs portable.html`。
+
+13:50 用户反馈缺少阴影。新版独立阴影及真实同机位 A/B：`../dot-interior-lighting-polish`，原图、原配方和候选保持不变。

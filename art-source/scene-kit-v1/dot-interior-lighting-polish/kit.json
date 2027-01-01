@@ -1,0 +1,2551 @@
+{
+  "schema": 1,
+  "seed": 20270104,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-writing-desk",
+        "label": "蜂蜜木书桌",
+        "group": "原子 · 室内家具",
+        "slot": "table",
+        "material": "蜂蜜橡木、黄铜",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/writing-desk-4x.png"
+      },
+      {
+        "id": "dot-spindle-chair",
+        "label": "青绒曲背椅",
+        "group": "原子 · 室内家具",
+        "slot": "chair",
+        "material": "橡木、青绒",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/spindle-chair-4x.png"
+      },
+      {
+        "id": "dot-cream-sideboard",
+        "label": "米白雕花边柜",
+        "group": "原子 · 室内家具",
+        "slot": "shelf",
+        "material": "彩漆、橡木",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/cream-sideboard-4x.png"
+      },
+      {
+        "id": "dot-arch-bookcase",
+        "label": "拱顶胡桃木书架",
+        "group": "原子 · 室内家具",
+        "slot": "shelf",
+        "material": "胡桃木、纸",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/arch-bookcase-4x.png"
+      },
+      {
+        "id": "dot-ivory-fern",
+        "label": "象牙釉盆蕨",
+        "group": "原子 · 室内家具",
+        "slot": "plant",
+        "material": "釉陶、蕨叶",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/ivory-fern-4x.png"
+      },
+      {
+        "id": "dot-wildflower-vase",
+        "label": "暮紫花瓶",
+        "group": "原子 · 室内家具",
+        "slot": "vase",
+        "material": "釉陶、花叶",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/wildflower-vase-4x.png"
+      },
+      {
+        "id": "dot-glazed-jars",
+        "label": "三色窑釉陶罐",
+        "group": "原子 · 室内家具",
+        "slot": "storage",
+        "material": "陶、釉",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/glazed-jars-4x.png"
+      },
+      {
+        "id": "dot-embroidered-runner",
+        "label": "绣金蔷薇织毯",
+        "group": "原子 · 室内家具",
+        "slot": "rug",
+        "material": "织物",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/embroidered-runner-4x.png"
+      },
+      {
+        "id": "dot-shdw-writing-desk-ca",
+        "label": "writing-desk cast 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/writing-desk-cast-4x.png"
+      },
+      {
+        "id": "dot-shdw-writing-desk-co",
+        "label": "writing-desk contact 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/writing-desk-contact-4x.png"
+      },
+      {
+        "id": "dot-shdw-spindle-chair-ca",
+        "label": "spindle-chair cast 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/spindle-chair-cast-4x.png"
+      },
+      {
+        "id": "dot-shdw-spindle-chair-co",
+        "label": "spindle-chair contact 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/spindle-chair-contact-4x.png"
+      },
+      {
+        "id": "dot-shdw-cream-sideboard-ca",
+        "label": "cream-sideboard cast 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/cream-sideboard-cast-4x.png"
+      },
+      {
+        "id": "dot-shdw-cream-sideboard-co",
+        "label": "cream-sideboard contact 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/cream-sideboard-contact-4x.png"
+      },
+      {
+        "id": "dot-shdw-arch-bookcase-ca",
+        "label": "arch-bookcase cast 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/arch-bookcase-cast-4x.png"
+      },
+      {
+        "id": "dot-shdw-arch-bookcase-co",
+        "label": "arch-bookcase contact 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/arch-bookcase-contact-4x.png"
+      },
+      {
+        "id": "dot-shdw-ivory-fern-ca",
+        "label": "ivory-fern cast 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/ivory-fern-cast-4x.png"
+      },
+      {
+        "id": "dot-shdw-ivory-fern-co",
+        "label": "ivory-fern contact 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/ivory-fern-contact-4x.png"
+      },
+      {
+        "id": "dot-shdw-wildflower-vase-ca",
+        "label": "wildflower-vase cast 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/wildflower-vase-cast-4x.png"
+      },
+      {
+        "id": "dot-shdw-wildflower-vase-co",
+        "label": "wildflower-vase contact 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/wildflower-vase-contact-4x.png"
+      },
+      {
+        "id": "dot-shdw-glazed-jars-ca",
+        "label": "glazed-jars cast 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/glazed-jars-cast-4x.png"
+      },
+      {
+        "id": "dot-shdw-glazed-jars-co",
+        "label": "glazed-jars contact 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/glazed-jars-contact-4x.png"
+      },
+      {
+        "id": "dot-shdw-embroidered-runner-ca",
+        "label": "embroidered-runner cast 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/embroidered-runner-cast-4x.png"
+      },
+      {
+        "id": "dot-shdw-embroidered-runner-co",
+        "label": "embroidered-runner contact 独立阴影",
+        "group": "已有家具 · 可选独立阴影层",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/embroidered-runner-contact-4x.png"
+      },
+      {
+        "id": "dot-wall-base-shadow",
+        "label": "墙脚接触遮蔽",
+        "group": "室内 · 可选阴影层",
+        "slot": "wall-shadow",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-interior-lighting-polish/shadows/wall-base-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-reading-nook-shadow-off",
+        "label": "晨星公会 · 阅读一隅 · 无投影",
+        "group": "原子 · 场景复用证据",
+        "slot": "interior-corner",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              0.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              2.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              5.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              7.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-embroidered-runner",
+            "box": [
+              3.4,
+              3.8,
+              3.2,
+              3.2
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-arch-bookcase",
+            "box": [
+              0.55,
+              0.55,
+              2.35,
+              2.35
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cream-sideboard",
+            "box": [
+              6.75,
+              1.2,
+              2.6,
+              2.6
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-glazed-jars",
+            "box": [
+              7.35,
+              0.95,
+              1.1,
+              1.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-writing-desk",
+            "box": [
+              3.35,
+              1.9,
+              3.05,
+              3.05
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-wildflower-vase",
+            "box": [
+              4.95,
+              2.35,
+              0.87,
+              0.87
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-spindle-chair",
+            "box": [
+              6.4,
+              3.7,
+              1.45,
+              1.45
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-ivory-fern",
+            "box": [
+              0.45,
+              4.3,
+              2.0,
+              2.0
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-reading-nook-shadow-on",
+        "label": "晨星公会 · 阅读一隅 · 有投影",
+        "group": "原子 · 场景复用证据",
+        "slot": "interior-corner",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              0.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              2.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              5.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              7.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wall-base-shadow",
+            "box": [
+              0,
+              1.91,
+              10,
+              0.3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-embroidered-runner-ca",
+            "box": [
+              3.65,
+              5.25,
+              2.9000000000000004,
+              1.55
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-embroidered-runner-co",
+            "box": [
+              3.55,
+              5.2,
+              2.9000000000000004,
+              1.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-embroidered-runner",
+            "box": [
+              3.4,
+              3.8,
+              3.2,
+              3.2
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-arch-bookcase-ca",
+            "box": [
+              0.8804687500000001,
+              2.56953125,
+              2.2765625000000003,
+              0.62421875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-arch-bookcase-co",
+            "box": [
+              0.6234375000000001,
+              2.3125,
+              2.16640625,
+              0.62421875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-arch-bookcase",
+            "box": [
+              0.55,
+              0.55,
+              2.35,
+              2.35
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-cream-sideboard-ca",
+            "box": [
+              6.9125,
+              3.434375,
+              2.884375,
+              0.56875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-cream-sideboard-co",
+            "box": [
+              6.546875,
+              3.1500000000000004,
+              3.00625,
+              0.690625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-cream-sideboard",
+            "box": [
+              6.75,
+              1.2,
+              2.6,
+              2.6
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-glazed-jars-ca",
+            "box": [
+              7.5562499999999995,
+              1.8953125000000002,
+              0.9109375000000001,
+              0.2578125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-glazed-jars-co",
+            "box": [
+              7.504687499999999,
+              1.8093750000000002,
+              0.8593750000000001,
+              0.2234375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-glazed-jars",
+            "box": [
+              7.35,
+              0.95,
+              1.1,
+              1.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-writing-desk-ca",
+            "box": [
+              3.540625,
+              4.52109375,
+              3.2406249999999996,
+              0.61953125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-writing-desk-co",
+            "box": [
+              3.1593750000000003,
+              4.1875,
+              3.43125,
+              0.8101562499999999
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-writing-desk",
+            "box": [
+              3.35,
+              1.9,
+              3.05,
+              3.05
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-wildflower-vase-ca",
+            "box": [
+              5.1403125,
+              3.09765625,
+              0.69328125,
+              0.1903125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-wildflower-vase-co",
+            "box": [
+              5.208281250000001,
+              3.07046875,
+              0.3534375,
+              0.1359375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wildflower-vase",
+            "box": [
+              4.95,
+              2.35,
+              0.87,
+              0.87
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-spindle-chair-ca",
+            "box": [
+              6.807812500000001,
+              4.94609375,
+              0.97421875,
+              0.3171875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-spindle-chair-co",
+            "box": [
+              6.7171875000000005,
+              4.8328125,
+              0.8156249999999999,
+              0.29453124999999997
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-spindle-chair",
+            "box": [
+              6.4,
+              3.7,
+              1.45,
+              1.45
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-ivory-fern-ca",
+            "box": [
+              0.73125,
+              6.01875,
+              1.90625,
+              0.46875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-ivory-fern-co",
+            "box": [
+              0.7,
+              5.83125,
+              1.625,
+              0.46875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-ivory-fern",
+            "box": [
+              0.45,
+              4.3,
+              2.0,
+              2.0
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-reading-nook-shadow-motion",
+        "label": "晨星公会 · 阅读一隅 · 实际动态基底",
+        "group": "原子 · 场景复用证据",
+        "slot": "interior-corner",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              0.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              2.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              5.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              7.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wall-base-shadow",
+            "box": [
+              0,
+              1.91,
+              10,
+              0.3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-embroidered-runner-ca",
+            "box": [
+              3.65,
+              5.25,
+              2.9000000000000004,
+              1.55
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-embroidered-runner-co",
+            "box": [
+              3.55,
+              5.2,
+              2.9000000000000004,
+              1.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-embroidered-runner",
+            "box": [
+              3.4,
+              3.8,
+              3.2,
+              3.2
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-arch-bookcase-ca",
+            "box": [
+              0.8804687500000001,
+              2.56953125,
+              2.2765625000000003,
+              0.62421875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-arch-bookcase-co",
+            "box": [
+              0.6234375000000001,
+              2.3125,
+              2.16640625,
+              0.62421875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-arch-bookcase",
+            "box": [
+              0.55,
+              0.55,
+              2.35,
+              2.35
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-cream-sideboard-ca",
+            "box": [
+              6.9125,
+              3.434375,
+              2.884375,
+              0.56875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-cream-sideboard-co",
+            "box": [
+              6.546875,
+              3.1500000000000004,
+              3.00625,
+              0.690625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-cream-sideboard",
+            "box": [
+              6.75,
+              1.2,
+              2.6,
+              2.6
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-glazed-jars-ca",
+            "box": [
+              7.5562499999999995,
+              1.8953125000000002,
+              0.9109375000000001,
+              0.2578125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-glazed-jars-co",
+            "box": [
+              7.504687499999999,
+              1.8093750000000002,
+              0.8593750000000001,
+              0.2234375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-glazed-jars",
+            "box": [
+              7.35,
+              0.95,
+              1.1,
+              1.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-writing-desk-ca",
+            "box": [
+              3.540625,
+              4.52109375,
+              3.2406249999999996,
+              0.61953125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-writing-desk-co",
+            "box": [
+              3.1593750000000003,
+              4.1875,
+              3.43125,
+              0.8101562499999999
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-writing-desk",
+            "box": [
+              3.35,
+              1.9,
+              3.05,
+              3.05
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-wildflower-vase-co",
+            "box": [
+              5.208281250000001,
+              3.07046875,
+              0.3534375,
+              0.1359375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-spindle-chair-ca",
+            "box": [
+              6.807812500000001,
+              4.94609375,
+              0.97421875,
+              0.3171875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-spindle-chair-co",
+            "box": [
+              6.7171875000000005,
+              4.8328125,
+              0.8156249999999999,
+              0.29453124999999997
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-spindle-chair",
+            "box": [
+              6.4,
+              3.7,
+              1.45,
+              1.45
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-ivory-fern-co",
+            "box": [
+              0.7,
+              5.83125,
+              1.625,
+              0.46875
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-resident-study-shadow-off",
+        "label": "异世界民居 · 小书房 · 无投影",
+        "group": "原子 · 场景复用证据",
+        "slot": "interior-corner",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              0.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              2.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              5.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              7.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-embroidered-runner",
+            "box": [
+              1.15,
+              3.7,
+              3.2,
+              3.2
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-cream-sideboard",
+            "box": [
+              0.6,
+              1.2,
+              2.65,
+              2.65
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-glazed-jars",
+            "box": [
+              1.35,
+              0.95,
+              1.1,
+              1.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-arch-bookcase",
+            "box": [
+              6.6,
+              0.55,
+              2.4,
+              2.4
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-writing-desk",
+            "box": [
+              3.7,
+              1.9,
+              3.1,
+              3.1
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-wildflower-vase",
+            "box": [
+              4.1,
+              2.36,
+              0.84,
+              0.84
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-spindle-chair",
+            "box": [
+              2.7,
+              3.7,
+              1.45,
+              1.45
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-ivory-fern",
+            "box": [
+              7.25,
+              4.3,
+              2.0,
+              2.0
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-resident-study-shadow-on",
+        "label": "异世界民居 · 小书房 · 有投影",
+        "group": "原子 · 场景复用证据",
+        "slot": "interior-corner",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              0.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              2.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              5.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              7.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wall-base-shadow",
+            "box": [
+              0,
+              1.91,
+              10,
+              0.3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-embroidered-runner-ca",
+            "box": [
+              1.4,
+              5.15,
+              2.9000000000000004,
+              1.55
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-embroidered-runner-co",
+            "box": [
+              1.2999999999999998,
+              5.1000000000000005,
+              2.9000000000000004,
+              1.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-embroidered-runner",
+            "box": [
+              1.15,
+              3.7,
+              3.2,
+              3.2
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-cream-sideboard-ca",
+            "box": [
+              0.765625,
+              3.47734375,
+              2.93984375,
+              0.5796875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-cream-sideboard-co",
+            "box": [
+              0.39296875,
+              3.1875,
+              3.0640625,
+              0.70390625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-cream-sideboard",
+            "box": [
+              0.6,
+              1.2,
+              2.65,
+              2.65
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-glazed-jars-ca",
+            "box": [
+              1.5562500000000001,
+              1.8953125000000002,
+              0.9109375000000001,
+              0.2578125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-glazed-jars-co",
+            "box": [
+              1.5046875000000002,
+              1.8093750000000002,
+              0.8593750000000001,
+              0.2234375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-glazed-jars",
+            "box": [
+              1.35,
+              0.95,
+              1.1,
+              1.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-arch-bookcase-ca",
+            "box": [
+              6.9375,
+              2.6125,
+              2.3249999999999997,
+              0.6375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-arch-bookcase-co",
+            "box": [
+              6.675,
+              2.3499999999999996,
+              2.2125,
+              0.6375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-arch-bookcase",
+            "box": [
+              6.6,
+              0.55,
+              2.4,
+              2.4
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-writing-desk-ca",
+            "box": [
+              3.8937500000000003,
+              4.5640625,
+              3.29375,
+              0.6296875000000001
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-writing-desk-co",
+            "box": [
+              3.50625,
+              4.225,
+              3.4875000000000003,
+              0.8234375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-writing-desk",
+            "box": [
+              3.7,
+              1.9,
+              3.1,
+              3.1
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-wildflower-vase-ca",
+            "box": [
+              4.2837499999999995,
+              3.0818749999999997,
+              0.6693749999999999,
+              0.18375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-wildflower-vase-co",
+            "box": [
+              4.349374999999999,
+              3.055625,
+              0.34125,
+              0.13125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wildflower-vase",
+            "box": [
+              4.1,
+              2.36,
+              0.84,
+              0.84
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-spindle-chair-ca",
+            "box": [
+              3.1078125,
+              4.94609375,
+              0.97421875,
+              0.3171875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-spindle-chair-co",
+            "box": [
+              3.0171875000000004,
+              4.8328125,
+              0.8156249999999999,
+              0.29453124999999997
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-spindle-chair",
+            "box": [
+              2.7,
+              3.7,
+              1.45,
+              1.45
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-ivory-fern-ca",
+            "box": [
+              7.53125,
+              6.01875,
+              1.90625,
+              0.46875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-ivory-fern-co",
+            "box": [
+              7.5,
+              5.83125,
+              1.625,
+              0.46875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-ivory-fern",
+            "box": [
+              7.25,
+              4.3,
+              2.0,
+              2.0
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-resident-study-shadow-motion",
+        "label": "异世界民居 · 小书房 · 实际动态基底",
+        "group": "原子 · 场景复用证据",
+        "slot": "interior-corner",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              0.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              2.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              5.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              7.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wall-base-shadow",
+            "box": [
+              0,
+              1.91,
+              10,
+              0.3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-embroidered-runner-ca",
+            "box": [
+              1.4,
+              5.15,
+              2.9000000000000004,
+              1.55
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-embroidered-runner-co",
+            "box": [
+              1.2999999999999998,
+              5.1000000000000005,
+              2.9000000000000004,
+              1.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-embroidered-runner",
+            "box": [
+              1.15,
+              3.7,
+              3.2,
+              3.2
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-cream-sideboard-ca",
+            "box": [
+              0.765625,
+              3.47734375,
+              2.93984375,
+              0.5796875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-cream-sideboard-co",
+            "box": [
+              0.39296875,
+              3.1875,
+              3.0640625,
+              0.70390625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-cream-sideboard",
+            "box": [
+              0.6,
+              1.2,
+              2.65,
+              2.65
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-glazed-jars-ca",
+            "box": [
+              1.5562500000000001,
+              1.8953125000000002,
+              0.9109375000000001,
+              0.2578125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-glazed-jars-co",
+            "box": [
+              1.5046875000000002,
+              1.8093750000000002,
+              0.8593750000000001,
+              0.2234375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-glazed-jars",
+            "box": [
+              1.35,
+              0.95,
+              1.1,
+              1.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-arch-bookcase-ca",
+            "box": [
+              6.9375,
+              2.6125,
+              2.3249999999999997,
+              0.6375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-arch-bookcase-co",
+            "box": [
+              6.675,
+              2.3499999999999996,
+              2.2125,
+              0.6375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-arch-bookcase",
+            "box": [
+              6.6,
+              0.55,
+              2.4,
+              2.4
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-writing-desk-ca",
+            "box": [
+              3.8937500000000003,
+              4.5640625,
+              3.29375,
+              0.6296875000000001
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-writing-desk-co",
+            "box": [
+              3.50625,
+              4.225,
+              3.4875000000000003,
+              0.8234375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-writing-desk",
+            "box": [
+              3.7,
+              1.9,
+              3.1,
+              3.1
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-wildflower-vase-co",
+            "box": [
+              4.349374999999999,
+              3.055625,
+              0.34125,
+              0.13125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-spindle-chair-ca",
+            "box": [
+              3.1078125,
+              4.94609375,
+              0.97421875,
+              0.3171875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-shdw-spindle-chair-co",
+            "box": [
+              3.0171875000000004,
+              4.8328125,
+              0.8156249999999999,
+              0.29453124999999997
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-spindle-chair",
+            "box": [
+              2.7,
+              3.7,
+              1.45,
+              1.45
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-shdw-ivory-fern-co",
+            "box": [
+              7.5,
+              5.83125,
+              1.625,
+              0.46875
+            ],
+            "swap": false
+          }
+        ]
+      }
+    ]
+  }
+}
