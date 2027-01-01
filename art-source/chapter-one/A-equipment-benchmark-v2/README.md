@@ -16,3 +16,16 @@
 - [当前真实八向代表帧](preview/equipment-native-visual-motion.png)
 
 复现：在项目根目录运行 node art-source/chapter-one/A-equipment-benchmark-v2/check-visual.mjs，再运行同目录 check-native-motion.mjs。
+
+## 量产一键复核（04:18 增量）
+已有高清原子准备完成后，一条命令依序做实际源/透明图尺寸及SHA确认、廉价1×拼装预检、完整原生静态与八向、与独立旧报告严格逐组回归：
+```sh
+node .agents/skills/pixel-benchmark/scripts/atom-equipment-production.mjs <新验证批次名> \
+  --batch=A-fourth-modular-sword-atoms:sword \
+  --batch=A-sixth-modular-focus-atoms:staff \
+  --baseline=A-sixth-modular-focus-atoms
+```
+新目录 `.verify/equipment-production/<新验证批次名>`，不覆盖历史证据、不写正式登记。静态或1×预检失败即停止全套原生；缺失原生组合、旧指标差异和候选源在运行期间变化均阻止候选通过。MZ已提交版本源码不允许脏改，独立 checkout 的安装依赖目录例外；测试代码和输入文件实际hash固定。
+
+实际同范围两次 R3/R4（无结果缓存）：完整28原子、272真实搭配、23,040真实帧，13.32/13.38秒，两个候选门禁、源hash、工具hash、预检、旧组事实逐项一致。旧第六批真实初版4个隐形拼接缝实际重放，1×预检不到3ms即拒，避免等待全套13秒；另外删去实际报告一组native记录，或者改动实际旧部件测量值，两种门禁均确实拒绝。117/117相关单测通过。这里测的是**已备源图之后的全库自动质量门禁**，并非生成图、修复和浏览器全流程提速。
+[两次实测](preview/production-repeat.json) · [真实负例](preview/production-negative-probes.json) · [原始门禁R3](preview/production-gate-r3.json) · [R4](preview/production-gate-r4.json)。

@@ -1,3 +1,4 @@
+import {equipmentOutput} from '../../../.agents/skills/pixel-benchmark/scripts/atom-equipment-output.mjs';
 import assert from 'node:assert/strict';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -6,7 +7,7 @@ const root=new URL('../',import.meta.url),args=process.argv.slice(2);
 if(args.length%2)throw Error('explicit asset batch folder and visual family pairs required');
 const extras=Array.from({length:args.length/2},(_,i)=>args.slice(2*i,2*i+2));
 if(extras.some(([folder,family])=>!/^A-[a-z0-9-]+$/i.test(folder)||!['sword','staff'].includes(family))||new Set(extras.map(x=>x[0])).size!==extras.length)throw Error('unique explicit asset batch folder and visual family required');
-const extra=extras.at(-1)?.[0],output=extra?new URL(extra+'/preview/',root):new URL('./preview/',import.meta.url);
+const extra=extras.at(-1)?.[0],output=equipmentOutput(process.env.DOT_EQUIPMENT_RUN,extra?new URL(extra+'/preview/',root):new URL('./preview/',import.meta.url));
 const batches=[['A-atomic-sword-ornaments','sword'],['A-atomic-magic-parts','staff'],['A-cc0-cethiel-weapon-atoms',null]];
 batches.push(...extras);
 const items=[],images=new Map(),time=performance.now();

@@ -1,0 +1,614 @@
+{
+  "schema": "equipment-production-receipt-v1",
+  "run": "dot-v2-equipment-production-r4",
+  "baseline": "A-sixth-modular-focus-atoms",
+  "batches": [
+    [
+      "A-fourth-modular-sword-atoms",
+      "sword"
+    ],
+    [
+      "A-sixth-modular-focus-atoms",
+      "staff"
+    ]
+  ],
+  "codeRevision": "3f8ba1fe03c6ffa3a496f6da488d0a8887b9ee2e",
+  "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+  "priorEvidenceHashes": [
+    "e9fd842059823d684e7af60428ddfeb5b86559f892255fd0533f4602fedf0c46",
+    "58f65ea95e252fda5b282a14aba856f06d96eb7faf451efb7cd7b739d5ca45bc"
+  ],
+  "toolHashes": {
+    ".agents/skills/pixel-benchmark/scripts/atom-equipment-production.mjs": "0d02922602bc6677474702bbb71c62e891e5a32ac111300acfd45e2f7500b3a4",
+    ".agents/skills/pixel-benchmark/scripts/atom-equipment-output.mjs": "b3f12de80ba7621aa872b3cb6ae3506a6f9bc43745ce33fdf09d48a251b97660",
+    ".agents/skills/pixel-benchmark/scripts/atom-equipment-visual.mjs": "c51616977d1eb829b9c6725176c80768618929abf038311df786f0fbee56c1ba",
+    "art-source/chapter-one/A-equipment-benchmark-v2/check-visual.mjs": "bbf3eef06dd5fbfe1cc2d85013e44686564cafcf6421776869fd5808ac8e3375",
+    "art-source/chapter-one/A-equipment-benchmark-v2/check-native-motion.mjs": "0a04deb9964f93b9506107e2bb204410d097490155ea75950dabe5b74b1ed4cc",
+    "src/animation/index.ts": "1a0733b929498352006f1016ed34fea80d12a2f98b8b4ba18f67b7ebdb34fc09"
+  },
+  "sources": [
+    {
+      "batch": "A-fourth-modular-sword-atoms",
+      "items": [
+        {
+          "id": "tideglass-prism",
+          "sourceSha256": "e8b1dd546b436c7221aa4213928b7cb11977e5fd8c57f8bb70b0b568d8e2ad78",
+          "rawSha256": "34b59dcaa5727c9ecf1b5c6b5db705cdb921ab01fb4b169cfe8b2b584d0b72a8",
+          "sourceSize": [
+            181,
+            746
+          ],
+          "sourcePixelsPerLogicalPixel": 29.125029804467346,
+          "files": [
+            {
+              "density": 1,
+              "sha256": "b30c7e83e0b16d0dd07e28fdb74719dd96087f7e4c11656d17bb788eae3c4d0a"
+            },
+            {
+              "density": 4,
+              "sha256": "6ac136c68a664bf505b951c8031a4f24978bd3819acea0ed53950a1b85e4dfa6"
+            },
+            {
+              "density": 8,
+              "sha256": "55e98798c20a1c1682a4d7278ad2ae07af8a1192dcb6c1a27d316a31327d4944"
+            },
+            {
+              "density": 16,
+              "sha256": "e2b09c2bc5da79d5bf517fda6c9c6e1123e80eb9f0d8c70237fbdd6461e30ef3"
+            }
+          ]
+        },
+        {
+          "id": "sunstone-crescent",
+          "sourceSha256": "e8b1dd546b436c7221aa4213928b7cb11977e5fd8c57f8bb70b0b568d8e2ad78",
+          "rawSha256": "e650c777666402d23cf7d223782b8951e9c6bb69ab96fb33bd3a7685c89b645b",
+          "sourceSize": [
+            208,
+            716
+          ],
+          "sourcePixelsPerLogicalPixel": 28.08920561750051,
+          "files": [
+            {
+              "density": 1,
+              "sha256": "b5125c04fc6a9f532e1d5a47e7ad66ffd7c56f109261241fefeed3fa1708e3e5"
+            },
+            {
+              "density": 4,
+              "sha256": "942af9defee48f34ac7bd72d9649a274436a951536e794f675d67593e9b289df"
+            },
+            {
+              "density": 8,
+              "sha256": "5e787fd66072a16e718696a8cfd958d781497979621214ef431d366bcb0f07cd"
+            },
+            {
+              "density": 16,
+              "sha256": "edf18d0605c721abef7bcd668a5ffcfcecd859a58f70db92d20b77a4cb3b4575"
+            }
+          ]
+        },
+        {
+          "id": "pearl-tide-guard",
+          "sourceSha256": "e8b1dd546b436c7221aa4213928b7cb11977e5fd8c57f8bb70b0b568d8e2ad78",
+          "rawSha256": "58a6be91307826c8ff1ce0ea86c6c0824dcf45e0dbe6911c7cf96906eb5735d9",
+          "sourceSize": [
+            432,
+            582
+          ],
+          "sourcePixelsPerLogicalPixel": 47.505920683636894,
+          "files": [
+            {
+              "density": 1,
+              "sha256": "5109d352257606511c23324bb19df82b63692d57e6e3965f80dc90a4a0888de6"
+            },
+            {
+              "density": 4,
+              "sha256": "c020ddade723b8d5fd39430b260b5e6c4c3103e99c9b7f14009b0379d381a450"
+            },
+            {
+              "density": 8,
+              "sha256": "30d528bbcbaf14f7376deafafe2237e5c7b052e4fe7d4fd286c5f3249bab58f3"
+            },
+            {
+              "density": 16,
+              "sha256": "b4bd86172fd46b0acf5108b8c4d544ab83c6f52df9df64900559a166688787bd"
+            }
+          ]
+        },
+        {
+          "id": "oak-sun-guard",
+          "sourceSha256": "e8b1dd546b436c7221aa4213928b7cb11977e5fd8c57f8bb70b0b568d8e2ad78",
+          "rawSha256": "acf1c393987e816efa683092934b915d90baf6167a532fb9a921df1dbd0d3fcd",
+          "sourceSize": [
+            453,
+            583
+          ],
+          "sourcePixelsPerLogicalPixel": 47.502631506054485,
+          "files": [
+            {
+              "density": 1,
+              "sha256": "0c85c521f09ee2a22a236de9c6f12856cfc1a84917f4ba554d04eb400575e86c"
+            },
+            {
+              "density": 4,
+              "sha256": "33da543ef9e82279351b57861bb98fb4c5588910df1db6b5b53701cefc671bb9"
+            },
+            {
+              "density": 8,
+              "sha256": "ef5b11a8d2c3ae09c0e2fa57075c3c4b4ba4a8b4b672c0a41ef90d98a2d1f6d4"
+            },
+            {
+              "density": 16,
+              "sha256": "2fab1e1bef8e3fa96f5c4fc1318ea3c1581513664dfee8cf4900886613bd4825"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "A-sixth-modular-focus-atoms",
+      "items": [
+        {
+          "id": "tide-coral-orbit",
+          "sourceSha256": "c4e1d9fa6f1468a6066164a0864f14f1d1bf08ee665436793db304b970196b3f",
+          "rawSha256": "397d6c02c31342f8de4a0af067c23aac36bcee139b77ecd0aecbc0002bd36557",
+          "sourceSize": [
+            497,
+            523
+          ],
+          "sourcePixelsPerLogicalPixel": 36.16705068920544,
+          "files": [
+            {
+              "density": 1,
+              "sha256": "90f51989f812916e16f5fd3e04637d34fb414c0809db8cfec0a30d8df3d2ee3b"
+            },
+            {
+              "density": 4,
+              "sha256": "974f3b7cf373519fbbeed3f7588047c67e6064892e42107493c8e6dc9fa45859"
+            },
+            {
+              "density": 8,
+              "sha256": "dec7eb26c6d05c256813de9dc201896154850a998f18a88dacdef69c2fe7f952"
+            },
+            {
+              "density": 16,
+              "sha256": "3990fa0f9622896262049c291be3257488bf5e579ab89605c0fc7d41ef0db543"
+            }
+          ]
+        },
+        {
+          "id": "opal-cathedral",
+          "sourceSha256": "c4e1d9fa6f1468a6066164a0864f14f1d1bf08ee665436793db304b970196b3f",
+          "rawSha256": "6286e497d3f7703096b74806da23cd134629abf8652f91a124839378fd409707",
+          "sourceSize": [
+            495,
+            510
+          ],
+          "sourcePixelsPerLogicalPixel": 35.41676470574666,
+          "files": [
+            {
+              "density": 1,
+              "sha256": "4a15a20582b48ffd3f4dc772ed4762c2087f3ceb1b11192b0ae855d87d9dc306"
+            },
+            {
+              "density": 4,
+              "sha256": "cf17fc26958f2f12407a4d4835e0442a01d9df365507552e2816754358073de3"
+            },
+            {
+              "density": 8,
+              "sha256": "4cb1130d216ec8714ec8e3f989ff1d646dd755323162e8d52f21c0ba80541c79"
+            },
+            {
+              "density": 16,
+              "sha256": "1df43a9400efa553960ec27d55366a63b0698a2ce12a17d4d2593ede356080b3"
+            }
+          ]
+        },
+        {
+          "id": "porcelain-birch-wrap",
+          "sourceSha256": "c4e1d9fa6f1468a6066164a0864f14f1d1bf08ee665436793db304b970196b3f",
+          "rawSha256": "0047120b9a203aa29b677c64fb4898e679210a36d884adfe6c56290ffad23999",
+          "sourceSize": [
+            81,
+            640
+          ],
+          "sourcePixelsPerLogicalPixel": 18.222560972461082,
+          "files": [
+            {
+              "density": 1,
+              "sha256": "c84a46a63f2e8be25997be6401cfa456fafe1b827843f27255e7a43b23706348"
+            },
+            {
+              "density": 4,
+              "sha256": "f7df583133a209b7fc0de43e9d062edcfb03b4f71babb147cf80d265d7c025fd"
+            },
+            {
+              "density": 8,
+              "sha256": "115a46accbcf652ba4dbc631f64e7cf0a58ac006232ad8c4198b81322cc8398d"
+            },
+            {
+              "density": 16,
+              "sha256": "5256a9ea8a236ea058321b1b070eb529f616c1111e09b07b0ab701fc2a011b19"
+            }
+          ]
+        },
+        {
+          "id": "amber-walnut-wrap",
+          "sourceSha256": "c4e1d9fa6f1468a6066164a0864f14f1d1bf08ee665436793db304b970196b3f",
+          "rawSha256": "1e547ea82caeaf47de5c571e6d4cb463bc0c56759b31bddc396869b064d25c39",
+          "sourceSize": [
+            83,
+            641
+          ],
+          "sourcePixelsPerLogicalPixel": 18.611194029666034,
+          "files": [
+            {
+              "density": 1,
+              "sha256": "95845c097a772b8c09f21379dc06d0069cd8d63d1a6531bdb6ba103bf7acbfd3"
+            },
+            {
+              "density": 4,
+              "sha256": "b495275e58638a8c1f9b3cd67637c78689030a85d2cbfb2485947f6282eb6926"
+            },
+            {
+              "density": 8,
+              "sha256": "5e50b5c5e9d31b4e28c9231d3727225f12547adf3e62cf0908fbb062f66c347d"
+            },
+            {
+              "density": 16,
+              "sha256": "6ccaeb7d0c5819e9102b00eae3ebe250e136cef2de25a3890d95a56197b4da73"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preflight": [
+    {
+      "batch": "A-fourth-modular-sword-atoms",
+      "count": 4,
+      "observed": 4,
+      "pairCount": 4,
+      "failedPairs": 0,
+      "rows": [
+        {
+          "id": "tideglass-prism",
+          "family": "sword",
+          "role": "blade",
+          "samples": [
+            {
+              "density": 1,
+              "shape": true,
+              "margin": 11,
+              "bounded": true,
+              "alphaPixels": 84,
+              "solidPixels": 84,
+              "bounds": [
+                29,
+                11,
+                35,
+                34
+              ],
+              "socketDistance": 0.7071067811865476,
+              "gripDistance": null,
+              "socketSupported": true,
+              "gripSupported": null
+            }
+          ],
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "geometry": true,
+          "texture": true,
+          "socket": true,
+          "grip": null,
+          "seam": true,
+          "pairs": 2,
+          "failedPairs": 0,
+          "densityBoundsSpread": 0
+        },
+        {
+          "id": "sunstone-crescent",
+          "family": "sword",
+          "role": "blade",
+          "samples": [
+            {
+              "density": 1,
+              "shape": true,
+              "margin": 10,
+              "bounded": true,
+              "alphaPixels": 93,
+              "solidPixels": 93,
+              "bounds": [
+                28,
+                10,
+                35,
+                34
+              ],
+              "socketDistance": 0.7071067811865476,
+              "gripDistance": null,
+              "socketSupported": true,
+              "gripSupported": null
+            }
+          ],
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "geometry": true,
+          "texture": true,
+          "socket": true,
+          "grip": null,
+          "seam": true,
+          "pairs": 2,
+          "failedPairs": 0,
+          "densityBoundsSpread": 0
+        },
+        {
+          "id": "pearl-tide-guard",
+          "family": "sword",
+          "role": "hilt",
+          "samples": [
+            {
+              "density": 1,
+              "shape": true,
+              "margin": 20,
+              "bounded": true,
+              "alphaPixels": 36,
+              "solidPixels": 35,
+              "bounds": [
+                28,
+                33,
+                36,
+                44
+              ],
+              "socketDistance": 0.7071067811865476,
+              "gripDistance": 0.7071067811865476,
+              "socketSupported": true,
+              "gripSupported": true
+            }
+          ],
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "geometry": true,
+          "texture": true,
+          "socket": true,
+          "grip": true,
+          "seam": true,
+          "pairs": 2,
+          "failedPairs": 0,
+          "densityBoundsSpread": 0
+        },
+        {
+          "id": "oak-sun-guard",
+          "family": "sword",
+          "role": "hilt",
+          "samples": [
+            {
+              "density": 1,
+              "shape": true,
+              "margin": 20,
+              "bounded": true,
+              "alphaPixels": 42,
+              "solidPixels": 40,
+              "bounds": [
+                28,
+                33,
+                37,
+                44
+              ],
+              "socketDistance": 0.7071067811865476,
+              "gripDistance": 0.7071067811865476,
+              "socketSupported": true,
+              "gripSupported": true
+            }
+          ],
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "geometry": true,
+          "texture": true,
+          "socket": true,
+          "grip": true,
+          "seam": true,
+          "pairs": 2,
+          "failedPairs": 0,
+          "densityBoundsSpread": 0
+        }
+      ],
+      "gate": "CANDIDATE"
+    },
+    {
+      "batch": "A-sixth-modular-focus-atoms",
+      "count": 4,
+      "observed": 4,
+      "pairCount": 4,
+      "failedPairs": 0,
+      "rows": [
+        {
+          "id": "tide-coral-orbit",
+          "family": "staff",
+          "role": "crown",
+          "samples": [
+            {
+              "density": 1,
+              "shape": true,
+              "margin": 9,
+              "bounded": true,
+              "alphaPixels": 128,
+              "solidPixels": 123,
+              "bounds": [
+                25,
+                9,
+                39,
+                24
+              ],
+              "socketDistance": 0.7071067811865476,
+              "gripDistance": null,
+              "socketSupported": true,
+              "gripSupported": null
+            }
+          ],
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "geometry": true,
+          "texture": true,
+          "socket": true,
+          "grip": null,
+          "seam": true,
+          "pairs": 2,
+          "failedPairs": 0,
+          "densityBoundsSpread": 0
+        },
+        {
+          "id": "opal-cathedral",
+          "family": "staff",
+          "role": "crown",
+          "samples": [
+            {
+              "density": 1,
+              "shape": true,
+              "margin": 10,
+              "bounded": true,
+              "alphaPixels": 127,
+              "solidPixels": 119,
+              "bounds": [
+                25,
+                10,
+                39,
+                24
+              ],
+              "socketDistance": 0.7071067811865476,
+              "gripDistance": null,
+              "socketSupported": true,
+              "gripSupported": null
+            }
+          ],
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "geometry": true,
+          "texture": true,
+          "socket": true,
+          "grip": null,
+          "seam": true,
+          "pairs": 2,
+          "failedPairs": 0,
+          "densityBoundsSpread": 0
+        },
+        {
+          "id": "porcelain-birch-wrap",
+          "family": "staff",
+          "role": "shaft",
+          "samples": [
+            {
+              "density": 1,
+              "shape": true,
+              "margin": 7,
+              "bounded": true,
+              "alphaPixels": 134,
+              "solidPixels": 116,
+              "bounds": [
+                29,
+                21,
+                35,
+                57
+              ],
+              "socketDistance": 0.7071067811865476,
+              "gripDistance": 0.7071067811865476,
+              "socketSupported": true,
+              "gripSupported": true
+            }
+          ],
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "geometry": true,
+          "texture": true,
+          "socket": true,
+          "grip": true,
+          "seam": true,
+          "pairs": 2,
+          "failedPairs": 0,
+          "densityBoundsSpread": 0
+        },
+        {
+          "id": "amber-walnut-wrap",
+          "family": "staff",
+          "role": "shaft",
+          "samples": [
+            {
+              "density": 1,
+              "shape": true,
+              "margin": 8,
+              "bounded": true,
+              "alphaPixels": 140,
+              "solidPixels": 134,
+              "bounds": [
+                29,
+                21,
+                35,
+                56
+              ],
+              "socketDistance": 0.7071067811865476,
+              "gripDistance": 0.7071067811865476,
+              "socketSupported": true,
+              "gripSupported": true
+            }
+          ],
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "geometry": true,
+          "texture": true,
+          "socket": true,
+          "grip": true,
+          "seam": true,
+          "pairs": 2,
+          "failedPairs": 0,
+          "densityBoundsSpread": 0
+        }
+      ],
+      "gate": "CANDIDATE"
+    }
+  ],
+  "steps": [
+    {
+      "name": "source-provenance",
+      "elapsedMs": 48.997125,
+      "exit": 0
+    },
+    {
+      "name": "cheap-1x-preflight",
+      "elapsedMs": 3.915999999999997,
+      "exit": 0
+    },
+    {
+      "name": "static",
+      "elapsedMs": 624.7849170000001,
+      "exit": 0
+    },
+    {
+      "name": "native",
+      "elapsedMs": 12633.587792,
+      "exit": 0
+    },
+    {
+      "name": "exact-prior-regression",
+      "elapsedMs": 54.12054199999875,
+      "exit": 0
+    }
+  ],
+  "elapsedMs": 13384.617541,
+  "gate": {
+    "status": "CANDIDATE_COMPLETE",
+    "errors": [],
+    "current": {
+      "parts": 28,
+      "pairs": 272,
+      "frames": 23040
+    },
+    "baseline": {
+      "parts": 28,
+      "pairs": 272,
+      "frames": 23040
+    },
+    "newParts": 0,
+    "newPairs": 0,
+    "newFrames": 0,
+    "note": "Post-source candidate quality only; formal runtime and art approval are separate."
+  },
+  "scope": "Actual complete post-source static and native candidate quality, no browser or creation time, no formal registration or approval."
+}

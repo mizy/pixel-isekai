@@ -1,3 +1,4 @@
+import {equipmentOutput} from '../../../.agents/skills/pixel-benchmark/scripts/atom-equipment-output.mjs';
 // Actual game renderer, purely fictional sprite replacement on candidate poses.
 // No changes to gameplay registry, existing art, animation runtime or weapon rules.
 import assert from 'node:assert/strict';
@@ -8,7 +9,7 @@ import {inspectMotion} from 'mz-animate';
 import {resolve} from 'node:path';
 const root=new URL('../',import.meta.url),extra=process.argv[2];
 if(extra&&!/^A-[a-z0-9-]+$/i.test(extra))throw Error('explicit asset batch folder required');
-const out=extra?new URL(extra+'/preview/',root):new URL('./preview/',import.meta.url);
+const out=equipmentOutput(process.env.DOT_EQUIPMENT_RUN,extra?new URL(extra+'/preview/',root):new URL('./preview/',import.meta.url));
 const manifest=JSON.parse(readFileSync(new URL('equipment-visual-quality.json',out)));
 const load=async p=>(await runnerImport(resolve(p),{configFile:false})).module;
 const {bindHero}=await load('src/assets/index.ts'),{sampleActorRig,drawSkin,sampleHeroAttack}=await load('src/animation/index.ts'),{WEAPON_BY_ID,weaponStage}=await load('src/data/index.ts');

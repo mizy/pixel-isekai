@@ -1,0 +1,71 @@
+{
+  "scope": "Two no-result-cache repeated complete post-source runs, same actual 28 parts/272 pairs/23040 frames, current code/source/provenance and exact baseline; no art creation or browser timing.",
+  "runs": [
+    {
+      "id": "dot-v2-equipment-production-r3",
+      "elapsedMs": 13320.505833,
+      "steps": [
+        {
+          "name": "source-provenance",
+          "elapsedMs": 47.591916,
+          "exit": 0
+        },
+        {
+          "name": "cheap-1x-preflight",
+          "elapsedMs": 3.7910839999999837,
+          "exit": 0
+        },
+        {
+          "name": "static",
+          "elapsedMs": 629.835416,
+          "exit": 0
+        },
+        {
+          "name": "native",
+          "elapsedMs": 12565.026458,
+          "exit": 0
+        },
+        {
+          "name": "exact-prior-regression",
+          "elapsedMs": 56.06604200000038,
+          "exit": 0
+        }
+      ],
+      "gate": "CANDIDATE_COMPLETE"
+    },
+    {
+      "id": "dot-v2-equipment-production-r4",
+      "elapsedMs": 13384.617541,
+      "steps": [
+        {
+          "name": "source-provenance",
+          "elapsedMs": 48.997125,
+          "exit": 0
+        },
+        {
+          "name": "cheap-1x-preflight",
+          "elapsedMs": 3.915999999999997,
+          "exit": 0
+        },
+        {
+          "name": "static",
+          "elapsedMs": 624.7849170000001,
+          "exit": 0
+        },
+        {
+          "name": "native",
+          "elapsedMs": 12633.587792,
+          "exit": 0
+        },
+        {
+          "name": "exact-prior-regression",
+          "elapsedMs": 54.12054199999875,
+          "exit": 0
+        }
+      ],
+      "gate": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "identicalGateAndFacts": true,
+  "candidateOnly": true
+}
