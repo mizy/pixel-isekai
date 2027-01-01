@@ -10,3 +10,11 @@ The newly measured left/right eye obstruction was a true assembly defect, not a 
 - Whole catalogue: 163/174 candidate-eligible, up from 162. Eleven still need inspection. Formal status remains PENDING until independent standard approval; no threshold was changed.
 
 Reproduce with `node art-source/chapter-one/A-atom-benchmark-v2-repair/check-aila.mjs`, then `pnpm benchmark atoms aila-repair full --asset=hair/dot-aila-hair --bodies=male,female,sturdy`.
+
+## Footwear: separate the shoe, sock and pair defects
+The [initial 20 exact worst native poses](preview/remaining-worst-native.png) and [four-way diagnostic](preview/footwear-four-way.png) reproduce real detached layers and distinguish individual atom defects from compatibility. Independent controls use existing candidate matched pairs, not newly approved standards.
+
+- Shoes alone swapped into candidate standard ranger pair: **0 detached** in the tested worst pose; swapping old Dawn trousers caused 12.88%, both shoes/socks 13.45–16.51%. Matched Dawn pair remained connected. Do not incorrectly blame the footwear texture alone or silently exempt these incompatible combinations. Dawn's original special fitted binding needs its mixed-gear interface examined separately.
+- Imported market perfumer socks separately caused 5.39% detached; with hunter shoes 5.53%. Tower scribe socks + Pip shoes caused 4.03% when neither isolated swap failed. Both were repaired with a 75% interpolation toward measured native shared garment binding boxes; original PNG/UV unchanged, explicit old/new boxes stored in the source importer.
+- After: [same four-way actual poses](preview/footwear-four-way-after.png), both problematic mixed pairs 0% detached across eight directions. [Actual two original full female recipes](preview/zip-sock-native-female.png) preserve every non-leg transform across 256 actual before/after samples, same art. The worst tiny detached alpha in intended recipes did not increase.
+- Initial library 167/178 → **171/178** with both socks and the implicated dot-forest_hunter-shoes and dot-pip-shoes now candidate-eligible. 7 remain; formal still PENDING. The native three-adult full scores for the repaired socks are 97.60 and 98.41. [Detailed reading](preview/sock-repair-benchmark.json).
