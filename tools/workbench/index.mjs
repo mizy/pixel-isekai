@@ -1,5 +1,6 @@
 import {readMix,saveMix} from './audio-mix.mjs';
 import { studioFiles, offlinePage } from './studio-server.mjs';
+import { qualityFiles } from './quality-server.mjs';
 import { catalog, resolveJob } from './catalog.mjs';
 import { run, history, result, latest, root } from './run.mjs';
 import { createServer } from 'node:http';
@@ -7,6 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 function serve() {
   let files = studioFiles();
+  const quality=qualityFiles();
   let screen;
   const server = createServer(async (req, res) => {
     const reply = (obj, status = 200) => {
@@ -32,6 +34,7 @@ function serve() {
           screen??=import('./screen.mjs').then(m=>m.screenHost(server)).catch(error=>{screen=null;throw error});
           return reply(await screen);
         }
+        if (quality(req.url,res)) return;
         if (await files(req.url, res)) return;
         if (req.url === '/history') return reply(history());
         if (req.url.startsWith('/result/')) {

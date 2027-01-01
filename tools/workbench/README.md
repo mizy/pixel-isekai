@@ -155,3 +155,9 @@ flowchart LR
 新曲目文件放在 `public/assets/audio/`，在配置的 tracks 中用稳定 ID 登记文件名、分组、标题和音量。场景仅引用 ID。素材中的原版合成曲同时用于文件不可用时的回退。游戏和工作台各自持有播放器，不跨页面保留试听。
 
 剧情验收使用 /review#opening 和 /review#main。美术在各工厂直接预览当前资产，临时报告不入库。
+
+### 原子质量检测（Benchmark V2）
+
+`pnpm benchmark atoms <批次> quick|batch|full` 后打开工作台导航中的「质量检测」或 `/quality`。页面只读取已存在的本机报告，按槽位、状态、候选/正式分和覆盖筛选，点击原子查看运行真实八向裁片、六维分、最差样本及缺测；不自行认定入库。候选标准未批准时只用于诊断。单个原子可用 `--asset=hair/dot-rosa-hair`，`--gate` 要求正式PASS。
+
+接口安全测试 `node --test tools/workbench/quality-server.test.mjs`；在独立 workbench 实例上浏览器检查 `node tools/workbench/check-quality.mjs http://127.0.0.1:5391 dot-v2-m4-final`。保留桌面/390px手机证据于 .verify/workbench/quality-ui。
