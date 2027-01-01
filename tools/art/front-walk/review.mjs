@@ -20,7 +20,7 @@ function serve(req, res, next) {
     res.setHeader("Content-Type", "text/javascript");
     return res.end(readFileSync(join(root, "hero", "atlas", req.url.slice(1))));
   }
-  const match = /^\/(hero|mira)\/(atlas.png|frames.json)$/.exec(req.url);
+  const match = /^\/(hero)\/(atlas.png|frames.json)$/.exec(req.url);
   if (!match) return next();
   res.setHeader(
     "Content-Type",
@@ -61,7 +61,7 @@ try {
     const { WebGpuRendererHost } = await import("/src/graphics/index.ts");
     const { createPixelIsekaiAtlas } = await import("/pixel-isekai.mjs");
     const actors = await Promise.all(
-      ["hero", "mira"].map(async (id) => {
+      ["hero"].map(async (id) => {
         const source = new Image();
         source.src = "/" + id + "/atlas.png";
         await source.decode();
@@ -93,7 +93,7 @@ try {
       scene.sprites = actors.map((actor, i) =>
         actor.sprite(clip, t, {
           id: "pair-" + i,
-          x: 300 + i * 600,
+          x: 600,
           y: 920,
           width: 592,
           height: 915,
@@ -121,7 +121,7 @@ try {
   await page.evaluate(() => window.finish());
   assert.equal(await screen.count(), 0);
   assert.deepEqual(errors, []);
-  console.log("WebGPU: two animated WorldSprites, clean teardown", dest);
+  console.log("WebGPU: one animated WorldSprite, clean teardown", dest);
 } finally {
   await browser?.close();
   await server.close();

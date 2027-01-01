@@ -16,7 +16,6 @@
 - studio.json 四个 `weapon` 条目都以原 `iron_sword` 为基础，复用现行共享武器族三连击与原8方向，不重复编写公共动作。
 - native.mjs 直接调用当前游戏正式 sampleActorRig/drawSkin、weaponForm/templateClips：原铁剑和4候选各952帧（八向、六动作：收势、移动、三连击分段、格挡），合计4760原生实样。实际握点最大误差0，计算尖端最大误差3.18e−14px，武器之外身体层漂移0，160×140完整画布无边缘裁切。帧图从真实原生渲染采样，WebP 仅审片编码。
 - factory-check.mjs 通过实际新版工厂候选路径，每把剑在844×390及568×320各跑8方向×三击+格挡×三个采样，共256方向动作组合，768浏览帧。实际试玩：8向 Shift 行走、默认奔跑、停下；真实三连、格挡、蓄力用跳跃取消并回到待机；双键顺序释放可能保留最后实际方向，记录 stopDir，非方向漂移。关闭特效看武器本体、实际练习恢复特效，零页面错误。
-- review.html 内嵌原生真实帧的两栏对比，支持4武器、8方向、6动作、原速/半速/四分之一速度/逐帧；原始图标及两宽工厂截图。原生和工厂分开记录。两宽浏览器审片逐帧、切方向、速度检查均通过。
+原生和工厂分开记录。
+两宽浏览器审片逐帧、切方向、速度检查均通过。
 - 目前为独立原稿和验收；所有正式数据、图集生成、掉落/购买/存档、实际游戏战斗等统一交由主会话审查与接入，禁止直接把建议数值当最终平衡。
-
-重建（游戏根目录）：`python3 art-source/chapter-one/A1/pack.py`、`node art-source/chapter-one/A1/native.mjs`、`DOT_CHROME=<已安装Chromium> node art-source/chapter-one/A1/factory-check.mjs`、`node art-source/chapter-one/A1/make-review.mjs`、`DOT_CHROME=<已安装Chromium> node art-source/chapter-one/A1/browser-check.cjs`。.native 中临时帧图不提交，完整审片已内嵌 review.html。

@@ -365,7 +365,7 @@ export function travelerHomecomingLines(outcome: ForestTravelerOutcome | undefin
 
 export function travelerTavernLine(outcome: ForestTravelerOutcome | undefined) {
   if(outcome === 'directed')return '酒馆西边那位归来的旅人叫梵恩，他说你替他指了路。他把旧地图留在林缘，今天我给他留了一碗热汤。';
-  if(outcome === 'rested')return '梵恩回来后说，你分给他药水，他也终于有机会给你留干粮。能互相照应，比谁多欠一枚金币重要。';
+  if(outcome === 'rested')return '梵恩回来后说，你分给他药水，他也终于有机会给你留干粮。能互相照应，比谁多欠一枚铜币重要。';
   if(outcome === 'helped')return '林边去了个照应过路人的旅人，等他肯回镇，我会给他留一碗热汤。';
   return null;
 }

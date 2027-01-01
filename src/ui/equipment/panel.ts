@@ -31,7 +31,7 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
     (title ? title.name + '·' : '') + g.name + (g.serial ? ' #' + g.serial : ''),
     (g.hunt ? huntQuality(g.hunt)+' · 猎装' : g.traits ? forgeQuality(g.traits) + ' · 近战' : g.family==='bow'?'远程直射':g.family==='fist'?'连段挑飞':g.family==='staff'?'长棍横扫':g.family === 'spear' ? '长枪' : '近战武器') +
       '  ·  ' +
-      (warning || (same ? (v.offhand?'剑盾 · 木盾':canEquipShield(g.id)?'单手 · 空副手':'双手占用') : g.owned ? '已持有' : g.price + ' 金币')),
+      (warning || (same ? (v.offhand?'剑盾 · 木盾':canEquipShield(g.id)?'单手 · 空副手':'双手占用') : g.owned ? '已持有' : g.price + ' 铜币')),
   );
   if (!bag && !same && g.serial && v.removal === g.serial) {
     p.label('分解获得凝胶 ×' + SPEAR_SALVAGE.gel, 263, 111, 12, j.loss);
@@ -108,7 +108,7 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
     p.button(A.equip, '装备此武器');
   }
   else if (!g.owned && !purchase) p.button(A.action, '前往铁匠铺', false);
-  else p.button(A.action, g.owned ? '装备此武器' : '购买并装备  ·  ' + g.price + ' 金币', !purchase?.error);
+  else p.button(A.action, g.owned ? '装备此武器' : '购买并装备  ·  ' + g.price + ' 铜币', !purchase?.error);
 }
 
 // Count the selected instance's pool, including the equipped item exactly once.
@@ -142,7 +142,7 @@ export function drawEquipment(p: Paint, v: InventoryView) {
       p.fill(x+6,y+38,32,2,j.accent);
     }
     const size = i === 1 || i === 2 ? 22 : 30;
-    p.icon(item.icon, x + 22 - size / 2, y + 19 - size / 2, size / 16, i ? item.name : v.current?.name);
+    p.icon(item.icon, x + 22 - size / 2, y + 19 - size / 2, size / 16, i ? item.name : v.current?.name,i?undefined:v.current?.id);
     if (item.equipped) p.label('✓', x + 2, y + 2, 10, teal);
   });
   if((index===1||index===2)&&v.kit)return drawKit(p,v.kit,v);
@@ -155,7 +155,7 @@ export function drawEquipment(p: Paint, v: InventoryView) {
       [x, y] = r;
     const color=g.hunt ? qualityColors[huntQuality(g.hunt)] : g.traits ? tint(g.traits) : g.owned ? teal : accent;
     socket(p,r,index===0 && start+i===v.choice,color);
-    p.icon(g.icon, x + 6, y + 7, 2, g.name);
+    p.icon(g.icon, x + 6, y + 7, 2, g.name,g.id);
     if (g.honor?.title) {
       p.fill(x+4,y+28,36,12,shade);
       p.label(g.honor.title.name,x+22,y+28,10,g.honor.title.color,'center');
@@ -220,7 +220,7 @@ export function drawBag(p: Paint, v: InventoryView) {
       item = grid[start + i];
     slot(p,r,!!item && cursor === start+i,item?.equipped?j.worn:item?j.paper:j.shade);
     if (!item) continue;
-    p.icon(item.icon, x + 6, y + 6, 2, item.name);
+    p.icon(item.icon, x + 6, y + 6, 2, item.name,item.gear?.id);
     if (item.equipped) {
       p.fill(x + 2, y + 2, 13, 13, j.teal);
       p.label('✓', x + 8, y + 2, 11, j.header, 'center');

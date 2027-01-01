@@ -1038,7 +1038,8 @@ flowchart TD
   Sheet --> Registered["14 位居民 · 每向八步和逐帧挂点"]
   Registered --> Registry["assets/atlases · 按角色格号与动作登记"]
   Registry --> Library["assets · 资源租期内的图集与骨骼只读索引"]
-  Enemies["assets/atlases/creatures.json · 按独立战斗身份登记"] --> Library
+  EnemySource["art-source/creatures + 章节工程"] --> EnemyExport["tools/art/chapter-one.mjs"]
+  EnemyExport --> Enemies["creatures.json 索引 + 八向骨架与纹理"] --> Library
   Core["data · 首领时钟、挑战位置和纸影条件"] --> Monsters["characters/monsters · 提交动作、更新与取消"]
   Factory["scripts/art-factory/boss-duels.mjs · 初始配装、位置和输入"] --> Sim["scripts/simulation · 原生战斗和画室碰撞"]
   Sim --> Monsters
@@ -1329,6 +1330,20 @@ flowchart LR
 
 `data/maps/pages.ts → application/sessions/pages.ts + relics.ts → scenes/overworld/pagePainting.ts` 表示数据流。场景通过 Presentation 查询 day 和 drawn(id)，不依赖 application。会话通过 saves 公开入口写入 v7 pages，旧档无标记。命令在模拟步内同步结算，场景更换清理受伤历史与延迟命中，未添加全局监听器。
 
+[山麓街与历史书的数据流](../decisions/016.md#山麓街的警情与世界历史书)沿用现有目录和依赖。下图列出参与这条路径的目录，箭头指向使用的公开协议。
+
+```mermaid
+flowchart LR
+  A[application/sessions] --> R[application/simulation-steps]
+  R --> C[characters/npcs]
+  R --> W[world/simulation]
+  A --> W
+  A --> S[saves/snapshots 与 migrations]
+  A --> P[scenes/overworld]
+  A --> U[ui/settings]
+  P --> U
+```
+
 ### 装备共鸣
 
 [数据流与取舍](../decisions/017.md) · [玩家获得表](../design/player-guide.md#共鸣技能与衣裤)
@@ -1343,3 +1358,7 @@ src/
   application/sessions/battleControls.ts  技能释放与命中提交
   scenes/overworld/bladePainting.ts      像素轨迹
 ```
+
+## 角色资产与场景调用
+
+[五层架构、源目录和运行包](../decisions/021.md)定义工厂、共享角色库、数据与使用场景的依赖方向。

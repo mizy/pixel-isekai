@@ -14,7 +14,5 @@
 
 ## 原人与实机证据
 - D14 赫克的24个既有路线中心、成熟菜叶、实际原土壤与农具接触均在新主线验证通过，复用其独立动作和原坐标。不额外让麦穗状态随劳作更改、不重复做人物。
-- 实际新场景工厂候选2项均在844×390/568×320实际检查 motion hash 随时间改变、still hash一致、浏览器错误0；独立 review.html 原生真实采样支持原速/半速/四分之一速、逐帧、局部放大，两宽均通过。不是正式游戏实景，待主会话统一审查接入。
+不是正式游戏实景，待主会话统一审查接入。
 - 源、轨道与原地图数据、双宽真实截图及原农夫审片链接均保留。草和麦使用原纹理或原创，而非几何线条；无新增风系统或改昼夜时钟。
-
-重建（游戏根目录）：pack.py、pack-grass.py、audit.mjs、build.mjs、build-grass.mjs（已有项目仅重新采样可给 --render-only）、设置 DOT_CHROME 运行 factory-check.mjs、pack-review.py、make-review.mjs、browser-check.cjs。原生画面内嵌在 review.html，中间帧 JSON 不提交。

@@ -409,3 +409,18 @@ test('charge checks the moved center only, excludes the perimeter and suppresses
   assert.equal(damage({x:first.x,y:first.y+radius+0.001}), null);
   assert.equal(damage(first,true), null);
 });
+
+test('实战弓箭与火球按各自射程索敌，背向也转身，墙后与超距脱锁',()=>{
+  let wall=false;
+  const enemy={x:-168,y:8,dead:false};
+  const s={player:{...origin,dir:'right'},monsters:[enemy],weaponDef:()=>({family:'bow'}),
+    actions:combat.createBattleActions(),get lockT(){return this.actions.remaining},
+    get lockTarget(){return this.actions.target},world:{isSolidAt:()=>wall},
+    pages:{blocked:()=>false},audio:{play(){}}};
+  Object.assign(s,createBattleControls(s));
+  s.updateAutoLock(0);assert.equal(s.aimVec().x,-1);
+  enemy.x=-169;s.updateAutoLock(.01);assert.equal(s.lockTarget,null);
+  s.pendingSkill={id:'fire'};enemy.x=-235;s.updateAutoLock(.01);assert.equal(s.lockTarget,enemy);
+  wall=true;s.updateAutoLock(.01);assert.equal(s.lockTarget,null);
+  wall=false;enemy.x=-236;s.updateAutoLock(.01);assert.equal(s.lockTarget,null);
+});

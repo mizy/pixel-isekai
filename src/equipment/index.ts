@@ -1,4 +1,4 @@
-import { canEquipShield,readOffhand,isBrushTone,type BrushTone,readLoadouts, type ActiveSkillId } from '../data';
+import { weaponBase, canEquipShield,readOffhand,isBrushTone,type BrushTone,readLoadouts, type ActiveSkillId } from '../data';
 import { bossKit, work, reforgeChoices } from './workshop';
 import {
   clothingBenefits, clothingName, HUNT_START, HUNT_CAPACITY, isHuntWeapon, rollHuntWeapon, type HuntWeapon,
@@ -30,7 +30,7 @@ export function weaponCandidates(current: WeaponId | ''): readonly WeaponId[] {
   // Keep legacy quick-swap order even when new shop weapons are appended.
   const shop = (w:typeof WEAPONS[number]) => w.id!==DEFAULT_WEAPON_ID && !isForgeWeapon(w.id);
   rest.sort((a,b)=>Number(shop(a))-Number(shop(b)));
-  return [...rest.filter(w => w.family === family), ...rest.filter(w => w.family !== family)].map(w => w.id);
+  return [...rest.filter(w => w.family === family), ...rest.filter(w => w.family !== family)].filter(w=>weaponBase(w.id)===w.id).map(w => w.id);
 }
 export function nextWeaponId(current: WeaponId | '', option: number): WeaponId {
   const candidates = weaponCandidates(current);
@@ -185,7 +185,7 @@ export function createEquipment() {
     state=snapshot({...state,equipment:{...e,offhand:plan.offhand,tone:plan.tone??'neutral',weapon,sheathed:false,kit,finds,copies}});
     return true;
   }
-  function workOnKit(action:KitAction|import('../data').Weave,draw:()=>number){
+  function workOnKit(action:KitAction|import('../data').ClothingPattern,draw:()=>number){
     const before=state,slot=selected;
     const update=work(before.equipment,slot,action,draw);
     if(typeof update==='string')return update;
@@ -348,6 +348,7 @@ export function createEquipment() {
       else list.push({ id });
     }
     for (const id of weaponCandidates(weapon)) list.push({ id });
+    if(weapon)for(const {id} of WEAPONS)if(id!==weapon&&weaponBase(id)!==id)list.push({id});
     return list;
   }
 

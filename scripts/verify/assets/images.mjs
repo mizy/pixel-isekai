@@ -55,6 +55,10 @@ export async function validateImages({ data: d, assets }, read = readFileSync) {
   let bundle;
   try {
     globalThis.fetch = async url => {
+      if (url.startsWith('/assets/actors/')) {
+        assert.match(url, /^\/assets\/actors\/(?:bodies\/(?:female|male)-base|cast|parts\/common|motions\/(?:male|female)|catalog)\.json$/);
+        return { ok: true, json: async () => JSON.parse(read('public' + url)) };
+      }
       assert.equal(url, '/assets/ai/env/env.json');
       const env = JSON.parse(read('public' + url));
       assert.equal(env.schema, 'pixel-isekai.ai-env-runtime.v2-hd');
@@ -99,7 +103,16 @@ export async function validateImages({ data: d, assets }, read = readFileSync) {
     for (const path of sizes.keys()) assert(seen.has(path), 'missing runtime image ' + path);
     const { cell, columns, castStart, foot } = d.ACTOR_ATLAS;
     assert(Number.isInteger(cell) && cell > foot && foot > 0, 'atlas foot');
-    for (const key of ['hero', 'skill', 'cast', 'castBack']) {
+    const skins=result.actors.skins;
+    for(const {cell,actorId} of assets.residentLooks){
+      const body=skins[cell];
+      assert(body,actorId+' missing shared parts');
+      assert.equal(body.sheet,skins[2].sheet);
+      for(const {head} of [body.front,body.side,body.back]){
+        assert(head.x>=0 && head.y>=0 && head.x+head.width<=body.sheet.width && head.y+head.height<=body.sheet.height,actorId+' invalid view');
+      }
+    }
+    for (const key of ['hero', 'skill']) {
       const image = result.actors[key];
       assert.deepEqual([image.width, image.height], [cell * columns, cell * columns], key + ' atlas');
     }

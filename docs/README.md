@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | 玩家的实际路径 | [玩家指南](design/player-guide.md) | 操作、路线和恢复提示 |
 | 玩法约束 | [游戏系统设计 V2](design/game-spec.md) | 十章完整目标，含装备、技能、同伴、事件、远征与家园 |
-| 世界与剧情 | [世界观设定集](design/world-bible.md) | 设定、角色动机、章节因果和用语 |
+| 世界与剧情 | [六章主线故事大纲](design/main-story.md) · [世界观设定集](design/world-bible.md) | 设定、角色动机、章节因果和用语 |
 | 地图与探索 | [地图工厂](../tools/maps/README.md) · [发现点与坐标](design/map-details-v1.4.md) · [扩图参考](design/expand-map-v2-2026-12-22.png) | 地点索引和历史坐标，实际落点以地图数据为准 |
 | 战斗与资源 | [敌人招式](design/enemy-combat.md) · [图集目录](design/monster-art-roster.md) | 前者维护招式与反制，后者维护素材、锚点和实战证据 |
 | 手机横屏 | [界面与输入](design/game-ui.md) | 尺寸、安全区、交互与误触恢复 |
@@ -29,7 +29,7 @@
 
 - [室内素材库](art/interior-isekai-art-library.md)定义通用尺寸、拼装和遮挡。[遗忘画室](art/forgotten-studio-art.md)只写该场景的环境语言和专属资源。
 - [角色骨骼](art/character-rigs.md)定义绑定，[四向骨骼动作库](../tools/art/hero-four/README.md)供新动作制作，[骨骼工坊](art/rig-studio.md)维护存量工程，[动画验收](art/web-animation-review.md)说明检查方法。
-- [AI 生产管线](art/ai-pipeline.md) · [参考图](art/style-key-v1-2026-12-22.png) · [风格参数](art/style-key-v1.json) · [晨曦提示词](art/dawn-prompts.json) · [半身像](art/cast-portraits.txt) · [背面](art/cast-back.txt)
+- [AI 生产管线](art/ai-pipeline.md) · [参考图](art/style-key-v1-2026-12-22.png) · [风格参数](art/style-key-v1.json) · [晨曦提示词](art/dawn-prompts.json) · [半身像](art/cast-portraits.txt)
 - [许可与署名](art/credits.md) · [逐项素材清单](art/asset-manifest.md)
 
 ## 工程与验证
@@ -61,6 +61,8 @@
 |[工程交付](../.agents/skills/pixel-delivery/SKILL.md)|运行项目门禁、核验生产构建、检查版本与部署证据|
 |[MZ Animate](../.agents/skills/mz-animate/SKILL.md)|[独立工具接入](../tools/art/hero-motion/README.md) · 分件装配、骨骼动画、网格形变、工作台与导出|
 |[世界地图](../.agents/skills/world-map/SKILL.md)|地表候选、河网山系、街巷、野外与通行审核|
+|[角色工厂](../.agents/skills/pixel-character-factory/SKILL.md)|五向拆件、统一角色配置、八向拼装与游戏对照|
 |[美术工厂](../.agents/skills/pixel-art-factory/SKILL.md)|分件、骨骼、动作、纹理与审片|
+|[特效工厂](../.agents/skills/pixel-vfx-factory/SKILL.md)|元素、粒子、流体和技能视觉原子|
 |[能力评测](../.agents/skills/pixel-benchmark/SKILL.md)|评测场景、反例、快照与退化|
 |[内容生产](../.agents/skills/pixel-content-production/SKILL.md)|按现有接口接入装备、怪物、任务和场景|

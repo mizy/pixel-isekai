@@ -96,7 +96,8 @@ const slimeCfg = {
 // ---------------- 生成角色精灵表 ----------------
 const sheets = {};
 for (const [name, cfg] of Object.entries(humans)) {
-  const sheet = name === 'goblin' ? makeHumanSheet(cfg) : makeHumanSheet(cfg);
+  if(name!=='hero' && name!=='goblin')continue;
+  const sheet = makeHumanSheet(cfg);
   sheets[name] = sheet;
   writePng(path.join(OUT_SPRITES, `${name}.png`), sheet);
 }
@@ -118,7 +119,7 @@ previewSheet('hero', sheets.hero, 3);
 previewSheet('slime', sheets.slime, 3);
 {
   // 角色队列：每个角色 4 个方向行走帧，2 倍放大
-  const names = ['hero', 'villager', 'guard', 'merchant', 'mage', 'innkeeper', 'awakened', 'goblin', 'slime'];
+  const names = Object.keys(sheets);
   const cell = 24 * 2, rowH = 32 * 2;
   const sheetW = 4 * cell, sheetH = names.length * rowH;
   const pv = fillBuf(sheetW + 16, sheetH + 16, '#1a1c2c');

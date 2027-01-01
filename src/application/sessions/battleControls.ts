@@ -10,7 +10,7 @@ import {
 } from '../../combat';
 import type { Monster } from '../../data';
 import {
-  patterns, isPattern, ACTION_SAMPLING, KICK_SECONDS,brushTiming,footworkSpeed,moonlit,onLake,ACTIVE_SKILL_BY_ID,
+  ARROW_RANGE,FIREBALL_RANGE,patterns, isPattern, ACTION_SAMPLING, KICK_SECONDS,brushTiming,footworkSpeed,moonlit,onLake,ACTIVE_SKILL_BY_ID,
   COLOR,
   DEFAULT_SKILL_SLOTS,
   SKILL_SLOT_KEYS,
@@ -112,12 +112,15 @@ export function createBattleControls(
   function updateAutoLock(dt: number): void {
     const p = session.player;
     const solid = activeCollision().isSolidAt;
+    const range=session.pendingSkill?.id==='fire'?FIREBALL_RANGE:
+      session.weaponDef?.()?.family==='bow'?ARROW_RANGE:LOCK_RANGE;
+    const cancel=range===LOCK_RANGE?LOCK_CANCEL_RANGE:range;
     const visible = session.activeMonsters().filter(m => !m.dead &&
       Math.abs(m.x-p.x) <= LOCK_CANCEL_RANGE && Math.abs(m.y-p.y) <= LOCK_CANCEL_RANGE + 32 &&
       clearStrike(p,m,solid));
     const lock = stepLock(
       p, facingVector(p), visible, lockView, session.lockTarget, session.lockT, dt,
-      { range: LOCK_RANGE, cancel: LOCK_CANCEL_RANGE, hold: LOCK_HOLD, switchWeight: LOCK_SWITCH_WEIGHT },
+      { range, cancel, hold: LOCK_HOLD, switchWeight: LOCK_SWITCH_WEIGHT },
     );
     session.actions.lock(lock.target, lock.remaining);
     if (lock.acquired) present(() => session.audio.play('lock'));
@@ -227,7 +230,7 @@ export function createCombatInput(session: FighterPort<
         return;
       }
       present(() => session.addFloater(p.x, p.y - 36, '手里没家伙', '#ffd98a'));
-      present(() => session.addToast('手里没家伙——先去铁匠铺找格伦（学徒短剑 12 金币）。', COLOR.gold));
+      present(() => session.addToast('手里没家伙——先去铁匠铺找格伦（学徒短剑 12 铜币）。', COLOR.gold));
       present(() => session.audio.play('menu'));
       return;
     }

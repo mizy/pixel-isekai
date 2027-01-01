@@ -47,7 +47,7 @@ export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<Inv
         icon: weapon?.icon ?? CONTROL_ICONS.attack,
         desc: weapon
           ? `基础伤害 ${facts.swordDamage}→${facts.nextSwordDamage} · 攻速 ×${weapon.speed}→×${next.speed} · 暴击 ${Math.round(weapon.crit * 100)}→${Math.round(next.crit * 100)}%`
-          : facts.equipment.sheathed ? '点击重新装备' : '未购置 · 铁匠铺格伦 12 金币（买后才能按 J）',
+          : facts.equipment.sheathed ? '点击重新装备' : '未购置 · 铁匠铺格伦 12 铜币（买后才能按 J）',
         equipped: !!weapon,
       },
       clothing(true),

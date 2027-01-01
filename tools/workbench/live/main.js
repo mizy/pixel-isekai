@@ -1,8 +1,13 @@
+import {actorPreview} from './wardrobe-sources.js';
+import {wardrobeRows} from './wardrobe-library.js';
+import {artwork} from './artwork.js';
+import {audioStudio} from './audio.js';
 import {mapLayouts,layoutPlayer} from './map-layouts.js';
 import {sceneAssets,sceneBranch,sceneLeaf,scenePlayer} from './scene-assets.js';
 import { weaponBranch } from './weapon-branches.js';
-import { formName } from './sword-templates.js';
+import { weaponFormName as formName } from './weapon-branches.js';
 import { joinCandidates } from './projects.js';
+import { review } from './review.js';
 import { cinema } from './cinema.js';
 import { domainPlayers } from './domains.js';
 import { entries, keyOf, category, assetTitle } from './library.js';
@@ -34,12 +39,12 @@ function link(parent, href, text) {
   return a;
 }
 for (const f of factories) link(nav, '/' + f.id, f.label).setAttribute('aria-current', String(id === f.id));
+const soundPage=['audio','bgm','sfx'].includes(id);
+if(!offline)link(nav,'/audio','声音').setAttribute('aria-current',String(soundPage));
 if(!offline)link(nav,'/cinema','演出').setAttribute('aria-current',String(id==='cinema'));
+if(!offline)link(nav,'/review#opening','剧情验收').setAttribute('aria-current',String(id==='review'));
 nav.querySelector('[aria-current=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
-let rows = [],
-  current,
-  serial = 0,
-  player,
+let rows = [], current, serial = 0, player, originals,
   paused = false,
   seconds = 0,
   dirty = false;
@@ -86,10 +91,20 @@ function branchForms(parent,branch,row){
 const match = (text) => text.toLowerCase().includes($('filter').value.trim().toLowerCase());
 function home() {
   $('grid').replaceChildren();
-  if(!offline&&match('演出工厂 第一幕 落入晨星镇 格伦授剑')){
+  if(!offline&&match('声音工厂 BGM 场景配乐 音效 战斗 环境声')){
+    const tile=link($('grid'),'/audio','');
+    tile.className='tile';
+    tile.innerHTML='<em>BGM · 音效</em><strong>声音工厂　↗</strong><span>场景配乐 · 战斗音效 · 环境声</span>';
+  }
+  if(!offline&&match('剧情验收 序章演出 主线任务 阶段试玩')){
+    const tile=link($('grid'),'/review#opening','');
+    tile.className='tile';
+    tile.innerHTML='<em>分段试玩 · 临时存档</em><strong>剧情验收　↗</strong><span>序章演出 · 主线任务</span>';
+  }
+  if(!offline&&match('演出工厂 第一章 二十枚铜币 格伦授剑')){
     const tile=link($('grid'),'/cinema','');
     tile.className='tile';
-    tile.innerHTML='<em>实机预演 · 25 fps</em><strong>演出工厂　↗</strong><span>落入晨星镇 · 格伦授剑</span>';
+    tile.innerHTML='<em>实机预演 · 25 fps</em><strong>演出工厂　↗</strong><span>二十枚铜币 · 格伦授剑</span>';
   }
   for (const f of factories) {
     const records = entries(f, rows);
@@ -135,16 +150,16 @@ function list() {
       groups.set(group, branch);
     }
     const leaf = document.createElement('button');
-    leaf.dataset.source = row.preview ? 'candidate' : row.builtin ? 'game' : 'archive';
+    leaf.dataset.source = row.preview&&!row.registered ? 'candidate' : row.builtin ? 'game' : 'archive';
     leaf.textContent = name;
     if(row.sceneAsset)sceneLeaf(leaf,row);
     if(row.layoutSpace)leaf.dataset.source='layout';
-    if(records.some(r=>r.preview)){
+    if(records.some(r=>r.preview&&!r.registered)){
       leaf.dataset.pending='true';
     }
     leaf.dataset.key = key;
     leaf.setAttribute('aria-current', String(active === key));
-    leaf.onclick = () => show(row);
+    leaf.onclick = () => show(primary(row));
     groups.get(group).append(leaf);
   }
   if (!library.children.length) library.textContent = '没有匹配的资产';
@@ -181,7 +196,7 @@ function list() {
     $('groups').hidden = types.size < 2;
   }
   for (const r of selected) {
-    const date = r.preview ? '候选' : new Date(r.time).toLocaleString('zh-CN', { hour12: false });
+    const date = r.registered?'已入库':r.preview ? '候选' : new Date(r.time).toLocaleString('zh-CN', { hour12: false });
     actions(
       runs,
       r.preview ? r.variant : (r.ok ? '' : '失败 · ') + title(factory, r.value),
@@ -190,6 +205,13 @@ function list() {
       r.run === current?.run,
     );
   }
+}
+function primary(row){
+  if(row.category==='城镇居民'||id!=='actor'||row.preview||row.creature||row.cell===0)return row;
+  const hd=rows.find(r=>r.preview?.kind==='hd'&&r.value===row.value);
+  if(hd)return hd;
+  const actions=rows.filter(r=>r.registered&&r.preview?.kind==='project'&&r.value===row.value);
+  return actions.find(r=>!r.run.includes('/D.A2'))??actions[0]??row;
 }
 function pause(value) {
   paused = value;
@@ -214,12 +236,9 @@ async function show(row) {
   $('controls').replaceChildren();
   $('hint').textContent = '正在读取资产…';
   $('name').textContent = assetTitle(factory, row);
-  const master = rows.find((r) => r.builtin && keyOf(r) === keyOf(row));
-  $('portrait').hidden = !master?.portrait;
-  if (master?.portrait) {
-    const path = '/assets/ai/portraits-hd/' + master.portrait + '.png';
-    $('portrait').src = window.studioFiles?.[path] ?? path;
-  }
+  artwork($('name').textContent,id==='actor'?row.preview?.originals??originals?.[keyOf(row)]:undefined);
+  const master = rows.find((r) => r.builtin && !r.preview && keyOf(r) === keyOf(row))??row;
+  $('portrait').hidden = true;
   const w = master?.weapon;
   $('facts').textContent = w
     ? w.desc + ' · 攻击 +' + w.atkBonus + ' · 攻速 ×' + w.speed
@@ -241,7 +260,7 @@ async function show(row) {
     return;
   }
   try {
-    const d = row.builtin ? row : await data('/source/' + row.run + '/recipe.json');
+    const d = row.builtin ? (offline?row:actorPreview(row,k=>refresh(k).catch(error))) : await data('/source/' + row.run + '/recipe.json');
     if (offline) {
       $('save').hidden = true;
       $('recipe').href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(d));
@@ -249,7 +268,7 @@ async function show(row) {
     const panel = document.createDocumentFragment();
     const ui = controls(panel);
     if (request !== serial) return;
-    if (id === 'dress' && row.preview?.kind!=='project') {
+    if (id === 'dress' && !['project','wardrobe'].includes(row.preview?.kind)) {
       if (!row.slot) {
         delete outfit.coatArt; delete outfit.trousersArt;
         outfit.cell = row.cell ?? 0;
@@ -259,8 +278,8 @@ async function show(row) {
         for (const piece of rows.filter((r) => r.slot && r.value === outfit.coat))
           outfit[piece.slot + 'Name'] = piece.name;
       } else {
-        outfit[row.slot+'Art']=row.preview;
-        outfit[row.slot] = row.preview ? 'base' : row.value;
+        outfit[row.slot+'Art']=row.pieceId;
+        outfit[row.slot] = row.art||row.preview ? 'base' : row.value;
         outfit[row.slot + 'Name'] = row.name;
         $('name').textContent = [outfit.coatName, outfit.trousersName].filter(Boolean).join(' · ');
       }
@@ -268,11 +287,11 @@ async function show(row) {
     const instance = row.layoutSpace ? await layoutPlayer(row,ui,panel,key=>show(rows.find(v=>v.run===key))) :
       row.sceneAsset ? await scenePlayer(row,ui,panel,()=>{if(serial===request)dirty=true}) : await (row.preview && !['effect','quest'].includes(row.preview.kind) ? visual : (row.builtin ? domainPlayers[id] : labs[id]) ?? visual)(d, ui, d.room ? d.motions : rows, outfit);
     if (serial !== request) return;
-    $('controls').replaceChildren(panel);
+    $('controls').replaceChildren(panel);if(d.preview?.kind==='wardrobe'){$('direction').value=d.preview.reference?'down':'';$('clip').value=d.preview.reference?'reception':d.preview.target?'idle':'run'}
     $('hint').textContent = '';
     const facts=$('facts').textContent;
     const describe=()=>{
-      $('mode').textContent = (row.preview ? '待审 · ' : '')+(instance.source ?? '实时渲染');
+      $('mode').textContent = (row.registered?'已入库 · ':row.preview ? '待审 · ' : '')+(instance.source ?? '实时渲染');
       $('facts').textContent=instance.summary??facts;
       $('facts').hidden=!$('facts').textContent;
     };
@@ -294,7 +313,7 @@ async function show(row) {
     describe();
     $('tip').hidden = !$('direction');
     $('transport').hidden = !instance.duration;
-    player = instance;
+    player = instance;instance.mount?.();
     $('practice').disabled = (id==='weapon'&&!instance.drawBase)||!!row.preview && (!instance.drawClip || !instance.clips?.length);
     dirty = true;
   } catch (e) {
@@ -315,6 +334,13 @@ function frame(now) {
       ctx.scale(2, 2);
       if(id==='weapon')player.playing=!paused;
       const caption = player.paint(ctx, t);
+      if(player.thumbnail){
+        const thumb=$('portrait');
+        thumb.hidden=false;
+        const g=thumb.getContext('2d');
+        g.clearRect(0,0,thumb.width,thumb.height);
+        player.thumbnail(g,t,thumb.width);
+      }
       $('count').textContent = (caption ?? '') + '　' + seconds.toFixed(2) + ' s';
       $('seek').value = Math.round(t * 1000);
       $('big').dataset.ready = current.run;
@@ -337,7 +363,7 @@ $('seek').oninput = () => {
 };
 $('controls').oninput = (e) => {
   dirty = true;
-  if (e.target.tagName === 'SELECT' && e.target.id !== 'direction') seconds = 0;
+  if (e.target.tagName === 'SELECT' && e.target.id !== 'direction' && !e.target.id.startsWith('wardrobe')) seconds = 0;
 };
 $('controls').onclick = () => (dirty = true);
 $('big').onpointerdown = (e) => {
@@ -363,13 +389,8 @@ window.addEventListener('keyup', (e) => held.delete(e.key.toLowerCase()));
 window.addEventListener('keydown', (e) => {
   const pick = $('direction'),
     key = e.key.toLowerCase();
-  if (
-    !pick ||
-    e.repeat ||
-    e.ctrlKey ||
-    e.metaKey ||
-    e.altKey ||
-    e.target.tagName === 'INPUT' ||
+  if (!pick || e.repeat || e.ctrlKey || e.metaKey ||
+    e.altKey || e.target.tagName === 'INPUT' ||
     document.body.classList.contains('playing')
   )
     return;
@@ -387,6 +408,7 @@ async function refresh(key) {
   rows.find(r=>r.releaseLayout)?.releaseLayout();
   const base = (factory ? [factory] : factories).flatMap(f=>official(f.id));
   const imports=offline ? {items:[],errors:[]} : await data('/submissions');
+  originals=imports.artwork;if(!offline&&id==='actor')base.unshift(...['female','male'].map(body=>({id:'actor',value:body+'-base',run:'actor-'+body+'-base',name:(body==='male'?'男':'女')+'性素体',category:'素体与换装',builtin:true,ok:true,variant:'标准素体',version:'换装对照',preview:{kind:'wardrobe',body,open:k=>refresh(k).catch(error)}})));
   $('status').textContent=imports.errors.join(' · ');
   const candidates=joinCandidates(base, imports.items.filter(r=>!factory || r.id===id));
   for (const room of base.filter(r=>r.room))
@@ -403,6 +425,8 @@ async function refresh(key) {
       if(target)key=target.run;
     }catch(e){$('status').textContent+=' 场景批次读取失败 '+e.message}
   }
+  if(!offline&&id==='actor')for(const item of wardrobeRows(rows,k=>refresh(k).catch(error),originals,imports.wardrobe))item.category==='试装候选'?rows.splice(1,0,item):rows.push(item);
+  if(!offline&&id==='dress')rows.push({id,value:'female-base',name:'角色服装库',run:'dress-wardrobe',category:'试穿组合',builtin:true,ok:true,variant:'分件库',version:'实时换装',preview:{kind:'wardrobe',originals:originals?.['female-base'],open:k=>location.assign('/actor#'+k)}});
   const ok = rows.filter((r) => r.ok);
   if (!factory) return home();
   const items = entries(factory, rows);
@@ -414,19 +438,19 @@ async function refresh(key) {
         ' 种组合'
       : items.length + (id === 'actor' ? ' 个角色' : ' 项资产');
   const row =
-    rows.find((r) => r.run === key) ??
+    rows.find((r) => r.run === (key||'actor-female-base')) ??
     items.find((r) => r.run === key) ??
     (key === 'practice' ? ok.find((r) => r.value === 'hero-sword') : undefined) ??
     items.find((r) => r.value === 'hero-four' || (id === 'weapon' && r.value === 'iron_sword')) ??
     items[0];
-  if (row) await show(row);
+  if (row) await show(key?row:primary(row));
   else {
     $('hint').textContent = '暂无可预览资产';
     list();
   }
 }
 $('filter').oninput = () => (factory ? list() : home());
-$('refresh').onclick = () => refresh(current?.run);
+$('refresh').onclick = async () => { (await import('./actors.js')).resetAssembly();return refresh(current?.run); };
 async function init() {
   if(!offline && id==='map' && !hash){
     window.addEventListener('hashchange',()=>location.reload());
@@ -445,6 +469,8 @@ async function init() {
     main.replaceChildren(frame);
     return;
   }
+  if(!offline&&id==='review')return review();
+  if(!offline&&soundPage)return audioStudio(id);
   if(!offline&&id==='cinema')return cinema().catch(e=>{ $('shot').textContent=e.message });
   if (!offline && !factory && (hash === 'practice' || catalog.some((f) => f.id === hash))) {
     location.replace(hash === 'practice' ? '/actor#practice' : '/' + hash);

@@ -1,3 +1,4 @@
+import {readMix,saveMix} from './audio-mix.mjs';
 import { studioFiles, offlinePage } from './studio-server.mjs';
 import { catalog, resolveJob } from './catalog.mjs';
 import { run, history, result, latest, root } from './run.mjs';
@@ -5,7 +6,7 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 function serve() {
-  const files = studioFiles();
+  let files = studioFiles();
   let screen;
   const server = createServer(async (req, res) => {
     const reply = (obj, status = 200) => {
@@ -18,6 +19,14 @@ function serve() {
     try {
       const host = '127.0.0.1:' + server.address().port;
       if (req.headers.host !== host) return reply({ error: '本机访问' }, 403);
+      if(req.url==='/audio-mix'){
+        if(req.method==='GET')return reply(readMix());
+        if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')
+          return reply({error:'仅允许本机工作台保存'},403);
+        const config=await saveMix(req);
+        files=studioFiles();
+        return reply(config);
+      }
       if (req.method === 'GET') {
         if(req.url==='/screen-host'){
           screen??=import('./screen.mjs').then(m=>m.screenHost(server)).catch(error=>{screen=null;throw error});
@@ -36,9 +45,20 @@ function serve() {
       return reply({ error: e.message }, 400);
     }
   });
-  server.listen(Number(process.env.STUDIO_PORT || 5219), '127.0.0.1', () =>
-    console.log('http://127.0.0.1:' + server.address().port),
-  );
+  server.listen(Number(process.env.STUDIO_PORT || 5219), '127.0.0.1', () => {
+    const origin='http://127.0.0.1:'+server.address().port;
+    console.log(origin);
+    // Optional migration for sessions with old bookmarks. No game or assets served here.
+    if(process.env.STUDIO_REVIEW_REDIRECT){
+      const redirect=createServer((req,res)=>{
+        const id=new URL(req.url,'http://127.0.0.1').searchParams.get('at');
+        const hash=id&&/^[a-z0-9-]+$/.test(id)?'#'+id:'';
+        res.writeHead(302,{Location:origin+'/review'+hash,'Cache-Control':'no-store'}).end();
+      });
+      redirect.listen(Number(process.env.STUDIO_REVIEW_REDIRECT),'127.0.0.1');
+      server.once('close',()=>redirect.close());
+    }
+  });
 }
 const [op = 'serve', id, value] = process.argv.slice(2);
 const log = (x) => console.log(JSON.stringify(x));

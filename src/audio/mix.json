@@ -1,0 +1,318 @@
+{
+  "tracks": {
+    "rooftops": {
+      "title": "屋檐下的晨光",
+      "group": "小镇主题",
+      "volume": 82,
+      "file": "rooftops.mp3"
+    },
+    "sky": {
+      "title": "云影慢行",
+      "group": "环境钢琴",
+      "volume": 82,
+      "file": "sky.mp3"
+    },
+    "morningstar": {
+      "title": "晨星初晴",
+      "group": "室内乐",
+      "volume": 85,
+      "file": "morningstar.mp3"
+    },
+    "field": {
+      "title": "越过山麓",
+      "group": "室内乐",
+      "volume": 80,
+      "file": "field.mp3"
+    },
+    "pixel": {
+      "title": "像素夜曲",
+      "group": "原版合成",
+      "volume": 65,
+      "file": ""
+    }
+  },
+  "routes": {
+    "title": "sky",
+    "town": "rooftops",
+    "guild": "sky",
+    "indoor": "sky",
+    "field": "sky",
+    "dungeon": "sky"
+  },
+  "effects": {
+    "slash": {
+      "group": "动作与战斗",
+      "title": "挥剑",
+      "volume": 100,
+      "source": "slash",
+      "kind": "once"
+    },
+    "hit": {
+      "group": "动作与战斗",
+      "title": "命中",
+      "volume": 100,
+      "source": "hit",
+      "kind": "once"
+    },
+    "hurt": {
+      "group": "动作与战斗",
+      "title": "受伤",
+      "volume": 100,
+      "source": "hurt",
+      "kind": "once"
+    },
+    "fireball": {
+      "group": "动作与战斗",
+      "title": "火球",
+      "volume": 100,
+      "source": "fireball",
+      "kind": "once"
+    },
+    "explode": {
+      "group": "动作与战斗",
+      "title": "爆裂",
+      "volume": 100,
+      "source": "explode",
+      "kind": "once"
+    },
+    "swing1": {
+      "group": "动作与战斗",
+      "title": "横斩",
+      "volume": 100,
+      "source": "swing1",
+      "kind": "once"
+    },
+    "swing2": {
+      "group": "动作与战斗",
+      "title": "反挑",
+      "volume": 100,
+      "source": "swing2",
+      "kind": "once"
+    },
+    "swing3": {
+      "group": "动作与战斗",
+      "title": "下劈",
+      "volume": 100,
+      "source": "swing3",
+      "kind": "once"
+    },
+    "heavy": {
+      "group": "动作与战斗",
+      "title": "重击",
+      "volume": 100,
+      "source": "heavy",
+      "kind": "once"
+    },
+    "crit": {
+      "group": "动作与战斗",
+      "title": "暴击",
+      "volume": 100,
+      "source": "crit",
+      "kind": "once"
+    },
+    "jump": {
+      "group": "动作与战斗",
+      "title": "起跳",
+      "volume": 100,
+      "source": "jump",
+      "kind": "once"
+    },
+    "land": {
+      "group": "动作与战斗",
+      "title": "落地",
+      "volume": 100,
+      "source": "land",
+      "kind": "once"
+    },
+    "shield": {
+      "group": "动作与战斗",
+      "title": "格挡",
+      "volume": 100,
+      "source": "shield",
+      "kind": "once"
+    },
+    "dash": {
+      "group": "动作与战斗",
+      "title": "疾冲",
+      "volume": 100,
+      "source": "dash",
+      "kind": "once"
+    },
+    "lock": {
+      "group": "动作与战斗",
+      "title": "锁定",
+      "volume": 100,
+      "source": "lock",
+      "kind": "once"
+    },
+    "death": {
+      "group": "动作与战斗",
+      "title": "倒地",
+      "volume": 100,
+      "source": "death",
+      "kind": "once"
+    },
+    "potion": {
+      "group": "交互与成长",
+      "title": "喝药",
+      "volume": 100,
+      "source": "potion",
+      "kind": "once"
+    },
+    "pickup": {
+      "group": "交互与成长",
+      "title": "拾取",
+      "volume": 100,
+      "source": "pickup",
+      "kind": "once"
+    },
+    "coin": {
+      "group": "交互与成长",
+      "title": "金币",
+      "volume": 100,
+      "source": "coin",
+      "kind": "once"
+    },
+    "levelup": {
+      "group": "交互与成长",
+      "title": "升级",
+      "volume": 100,
+      "source": "levelup",
+      "kind": "once"
+    },
+    "dialog": {
+      "group": "交互与成长",
+      "title": "对话",
+      "volume": 100,
+      "source": "dialog",
+      "kind": "once"
+    },
+    "menu": {
+      "group": "交互与成长",
+      "title": "菜单",
+      "volume": 100,
+      "source": "menu",
+      "kind": "once"
+    },
+    "trade": {
+      "group": "交互与成长",
+      "title": "交易",
+      "volume": 100,
+      "source": "trade",
+      "kind": "once"
+    },
+    "quest": {
+      "group": "交互与成长",
+      "title": "任务",
+      "volume": 100,
+      "source": "quest",
+      "kind": "once"
+    },
+    "scroll": {
+      "group": "交互与成长",
+      "title": "翻页",
+      "volume": 100,
+      "source": "scroll",
+      "kind": "once"
+    },
+    "reset": {
+      "group": "交互与成长",
+      "title": "重置",
+      "volume": 100,
+      "source": "reset",
+      "kind": "once"
+    },
+    "stomach": {
+      "group": "剧情与环境",
+      "title": "肚子叫",
+      "volume": 100,
+      "source": "stomach",
+      "kind": "once"
+    },
+    "arrival": {
+      "group": "剧情与环境",
+      "title": "坠落广场",
+      "volume": 100,
+      "source": "arrival",
+      "kind": "once"
+    },
+    "guild": {
+      "group": "剧情与环境",
+      "title": "公会人声",
+      "volume": 58,
+      "source": "guild",
+      "kind": "loop",
+      "file": "guild.mp3"
+    },
+    "swing-sword": {
+      "group": "武器挥动",
+      "title": "剑",
+      "volume": 100,
+      "source": "swing-sword",
+      "kind": "swing"
+    },
+    "swing-spear": {
+      "group": "武器挥动",
+      "title": "长兵器",
+      "volume": 100,
+      "source": "swing-spear",
+      "kind": "swing"
+    },
+    "swing-fist": {
+      "group": "武器挥动",
+      "title": "拳套",
+      "volume": 100,
+      "source": "swing-fist",
+      "kind": "swing"
+    },
+    "swing-staff": {
+      "group": "武器挥动",
+      "title": "魔杖",
+      "volume": 100,
+      "source": "swing-staff",
+      "kind": "swing"
+    },
+    "swing-bow": {
+      "group": "武器挥动",
+      "title": "弓箭",
+      "volume": 100,
+      "source": "swing-bow",
+      "kind": "swing"
+    },
+    "contact-fur": {
+      "group": "命中材质",
+      "title": "皮毛",
+      "volume": 100,
+      "source": "contact-fur",
+      "kind": "contact"
+    },
+    "contact-metal": {
+      "group": "命中材质",
+      "title": "金属",
+      "volume": 100,
+      "source": "contact-metal",
+      "kind": "contact"
+    },
+    "contact-stone": {
+      "group": "命中材质",
+      "title": "岩石",
+      "volume": 100,
+      "source": "contact-stone",
+      "kind": "contact"
+    },
+    "contact-gel": {
+      "group": "命中材质",
+      "title": "胶质",
+      "volume": 100,
+      "source": "contact-gel",
+      "kind": "contact"
+    },
+    "contact-body": {
+      "group": "命中材质",
+      "title": "躯体",
+      "volume": 100,
+      "source": "contact-body",
+      "kind": "contact"
+    }
+  }
+}

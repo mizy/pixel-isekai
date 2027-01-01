@@ -4,6 +4,14 @@ import type { SwordCandidate } from '../attacks/sword';
 export type SkillPoint = Readonly<{ x: number; y: number }>;
 export type SkillPower = Readonly<{ rank: number; level: number; atkBonus: number; growth?:PracticeGrowth }>;
 
+// Committed at takeoff/attack input. The recoil endpoint is independent of the arrow impact.
+export function airVolley(origin:SkillPoint,aim:SkillPoint,distance:number|undefined,remaining:number){
+  const range=Math.max(16,Math.min(138,distance??138));
+  const recoil=16*Math.min(1,remaining/.32);
+  return {tx:origin.x-aim.x*recoil,ty:origin.y-aim.y*recoil,radius:45,
+    volley:{x:origin.x+aim.x*range,y:origin.y+aim.y*range,angle:Math.atan2(aim.y,aim.x)}};
+}
+
 export function planJumpSlash(
   origin: SkillPoint,
   aim: SkillPoint,

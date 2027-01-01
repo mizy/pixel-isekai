@@ -1,9 +1,8 @@
+import weaponArt from './weapon-art.json';
 // Render each view once into the shared character texture. The rim and raised boss
 // have independent depth so they stay visible with the face almost edge-on.
 export function bindShield(c: CanvasRenderingContext2D, top: number) {
-  const iron = ['#1b1c32','#343850','#515970','#7b8595','#b1bac1','#ede4c8'];
-  const brass = ['#402537','#68402e','#956137','#c98b43','#efbc68','#ffe8a1'];
-  const oak = ['#321e30','#52303a','#704039','#92523a','#ae693e','#d28b50'];
+  const {iron,brass,oak}=weaponArt.shield;
   const shade = (colors:string[], n:number) => colors[Math.max(0,Math.min(5,Math.floor(n)))];
   function paint(slot:number, width:number, reverse=false) {
     const left=slot*48;

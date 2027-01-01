@@ -92,7 +92,7 @@ export function createPlayerMotion(arena: CpuArena) {
       if (!step) return stop();
       const point = resolveMove(collision, step.vx, step.vy, step.radius);
       if (!point) return false;
-      const stride = playerStride(Math.hypot(point.x - row.x, point.y - row.y), row.animT, mod.sprint);
+      const stride = playerStride(Math.hypot(point.x - row.x, point.y - row.y), row.animT);
       if (!Number.isFinite(stride.animT) || !relocate(point)) return false;
       row.moving = stride.moving;
       row.animT = stride.animT;

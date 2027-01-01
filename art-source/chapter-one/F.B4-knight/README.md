@@ -5,4 +5,4 @@
 - 落空、格挡反制、背面受击分别有可读姿态，原正面格挡不改。实际 roster 锁定后移开目标：0命中；实际前/背伤害6/11；原山谷挑战第58帧举盾，玩家60HP不掉血，真实 thrustResult=parried。持剑手与柄原0.05px差不变。
 - 真原生取样5520次，原四类集成测试共44/44通过。新版角色工厂双宽全轨八向 160 组合实际载入，独立HTML两宽原速/慢速/逐帧/八向全通过。
 - `native-real-state-pairs.png` 采用原真实状态选择器和原画危险提示相同坐标逐帧渲染；`actual-witness.json` 及原 replay 保留原始状态收据。并非已上线游戏。原运行时未锁目标时四向待机/恢复仍由主会话统一接入。
-- `review.html` 为可交互验收，`report.json`、`factory-check.json`、`browser-check.json`、`contact-check.json` 为收据。共享生成与核验脚本位于 `../F.B4-armored-shared/`。
+共享生成与核验脚本位于 `../F.B4-armored-shared/`。

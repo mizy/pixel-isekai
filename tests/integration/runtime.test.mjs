@@ -226,13 +226,10 @@ test('candidate masks round up, cap size, and skip empty batches', async () => {
   assert.throws(() => candidateLayout(10000000, 1000000), RangeError);
 });
 
-test('shared atlas samples use the eight back poses, idle sheet, outfit and jump cells', async () => {
+test('resident poses select only their bound sheet, hero keeps outfit and jump cells', async () => {
   const { sampleActorFrame } = await load('animation');
   const sheets = {
-    walkBack: {},
-    walk: {},
-    castBack: {},
-    cast: {},
+    skins: {8:{sheet:{}}},
     skill: {},
     royalSkill: {},
     hero: {},
@@ -241,10 +238,10 @@ test('shared atlas samples use the eight back poses, idle sheet, outfit and jump
   const pose = { dir: 'up', moving: true, stride: 0, time: 0, phase: 0 };
   for (let i = 0; i < 8; i++) {
     const cell = sampleActorFrame(sheets, 8, { ...pose, stride: i / 8 }, 0.85);
-    assert.equal(cell.sheet, sheets.walkBack);
-    assert.deepEqual([cell.sx, cell.sy], [96 * i, 768]);
+    assert.equal(cell.sheet, sheets.skins[8].sheet);
+    assert.deepEqual([cell.sx, cell.sy], [0, 0]);
   }
-  assert.equal(sampleActorFrame(sheets, 8, { ...pose, moving: false }, 0.85).sheet, sheets.castBack);
+  assert.equal(sampleActorFrame(sheets, 8, { ...pose, moving: false }, 0.85).sheet, sheets.skins[8].sheet);
   assert.equal(sampleActorFrame(sheets, 1, pose, 0.85).sheet, sheets.royal);
   const jump = sampleActorFrame(sheets, 1, { ...pose, jump: 0.5 }, 0.85);
   assert.equal(jump.sheet, sheets.royalSkill);

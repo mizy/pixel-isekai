@@ -1,3 +1,4 @@
+import {creditAt} from '../../scenes';
 import { Game } from './game';
 import { createSession } from './session';
 import { releaseAll } from './cleanup';
@@ -41,7 +42,7 @@ function sample(g: Game) {
   );
   return {
     mode: g.mode,
-    checkpoint: g.prologue?.arrival?.state.checkpoint ?? g.prologue?.phase ?? null,
+    checkpoint: g.prologue?.arrival?creditAt(g.prologue.arrival.state.creditFrame).shot:g.prologue?.phase ?? null,
     sceneSeconds: g.prologue?.arrival?.state.t ?? g.prologue?.transT ?? null,
     line: line?.text ?? null,
     speaker: line?.speaker ?? null,
@@ -107,7 +108,7 @@ export function trialPort(game: Game, runtime: Runtime) {
   });
 }
 
-export type TrialCue = 'canvas' | 'awaken' | 'recognize';
+export type TrialCue = 'canvas';
 
 export function restoreTrial(game: Game, text: string, cue?: TrialCue) {
   const parsed = parseSaveJson(text);
@@ -123,8 +124,6 @@ export function restoreTrial(game: Game, text: string, cue?: TrialCue) {
     scene.interact('canvas');
     scene.canvasBeat = 2;
     scene.startTransition(false);
-  } else if (scene.arrival?.state.checkpoint === 'fall' && (cue === 'awaken' || cue === 'recognize')) {
-    scene.arrival.state.t = cue === 'awaken' ? 6 : 21;
   } else throw Error('Invalid trial cue');
 }
 

@@ -17,3 +17,7 @@ export type { SceneDraw, Presentation } from './overworld/presentation';
 export { paintBattleArc } from './overworld/bladePainting';
 export { paintProtection } from './overworld/protection';
 export { paintSwordLesson } from './overworld/swordLesson';
+
+export {creditAt,creditFilm,creditStart,creditLocation} from './prologue/creditStory';
+export {daylight,streetStage} from './prologue/creditStreet';
+export {paintCredit} from './prologue/creditPainting';

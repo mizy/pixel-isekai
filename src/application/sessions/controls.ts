@@ -1,3 +1,5 @@
+import {creditLocation,creditAt} from '../../scenes';
+import { regionNameAt } from '../../world';
 import { sessionPort } from './ports';
 import { skillCooldownDuration } from '../../combat';
 import { BRUSH_TONES, brushTiming, ACTIVE_SKILL_BY_ID, SKILL_SLOT_KEYS, isInteriorId, type ActiveSkillId } from '../../data';
@@ -5,7 +7,7 @@ import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillSt
 import { freezesWorld } from './menuEnvironment';
 
 export const controlsPort = sessionPort(
-  ['entities','canUseProp','garden', 'updateInnPlay','questView', 'currentPrompt', 'pages', 'dungeonExitPrompt', 'areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
+  ['prologue','entities','canUseProp','garden', 'updateInnPlay','questView', 'currentPrompt', 'pages', 'dungeonExitPrompt', 'areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
     'input', 'pressed', 'saveNow', 'skillRank', 'rewriteCdDur', 'skillCdOf', 'skillCooldown',
     'activeSkillUnlocked', 'updateWorldAmbient', 'updateEffectsInMenus', 'updateTitle',
     'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue', 'updateFishing', 'updateTravelerChoice',
@@ -91,7 +93,16 @@ export function createControls(
     if(session.mode!=='play')session.actions?.cancelHold?.();
     session.uiTime += dt;
     if (!freezesWorld(session.mode)) session.time += dt;
-    session.audio.updateMusic();
+    const area=session.areas?.id();
+    const arrival=session.prologue?.arrival;
+    const scene=session.mode==='title'||session.mode==='slots'?'title':
+      session.mode==='prologue'?(arrival?creditLocation(creditAt(arrival.state.creditFrame).shot):'indoor'):
+      session.inDungeon?'dungeon':area==='morningstar-guild'&&!session.areas.inn()?.district?'guild':
+      area&&isInteriorId(area)?'indoor':area==='world'&&session.player&&regionNameAt(session.player.x,session.player.y,false)==='晨星镇'?'town':'field';
+    session.audio.updateMusic(scene);
+    session.audio.guild?.(scene==='guild'&&session.mode==='prologue'||
+      (session.areas.id()==='morningstar-guild'&&!session.areas.inn()?.district&&
+       (session.mode==='play'||session.mode==='dialogue')));
     const inRun =
       session.mode !== 'title' &&
       session.mode !== 'slots' &&

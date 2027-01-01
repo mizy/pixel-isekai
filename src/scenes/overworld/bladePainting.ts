@@ -1,5 +1,5 @@
 import { bloom, impact, sigil } from '../../effects';
-import { sampleActorRig, paintBladeTrail, type FramePose } from '../../animation';
+import { arrowRain,crescent,sampleActorRig, paintBladeTrail, type FramePose } from '../../animation';
 import { WORLD_ACTOR_SCALE } from './scene';
 import type { Presentation } from './presentation';
 
@@ -48,6 +48,30 @@ export function paintBattleArc(
   const alpha = 1 - prog * prog;
   const cx = a.x - camX;
   const cy = a.y - camY;
+  if(a.kind==='volley')return arrowRain(ctx,cx,cy,a.radius,a.maxT-a.t,a.angle,a.accent,lowDetail);
+  if(a.kind==='wave')return crescent(ctx,{x:cx,y:cy},a.angle,a.radius,prog,a.color);
+  if(a.kind==='pierce'||a.kind==='rain'){
+    ctx.save();ctx.translate(cx,cy);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=alpha;
+    if(a.kind==='pierce'){
+      ctx.rotate(a.angle);
+      const length=a.radius*Math.min(1,prog*5);
+      ctx.fillStyle=a.accent;ctx.fillRect(0,-1.4,length,2.8);
+      for(const side of [-1,1]){
+        ctx.beginPath();ctx.strokeStyle=a.color;
+        for(let i=0;i<=48;i++)ctx.lineTo(length*i/48,side*a.sweep*.5*Math.sin(i*.52-prog*14)*Math.sin(i*Math.PI/48));
+        ctx.stroke();
+      }
+    }else{
+      const age=a.maxT-a.t;
+      for(let i=0;i<15;i++){
+        const f=Math.min(1,Math.max(0,(age-i*.004)/(a.sweep-i*.002)));
+        const d=a.radius*Math.sqrt(i/15),x=Math.cos(i*2.4)*d,y=Math.sin(i*2.4)*d*.68-(1-f)*54;
+        ctx.strokeStyle=a.accent;ctx.beginPath();ctx.moveTo(x-5,y-17);ctx.lineTo(x,y);ctx.stroke();
+        ctx.fillStyle=a.color;ctx.fillRect(x-1,y-2,3,3);
+      }
+    }
+    ctx.restore();return;
+  }
   ctx.globalAlpha = alpha;
   if(['bolt','return','orbit','crystal','meteor','dial','hive','flame','needle'].includes(a.kind)){
     ctx.save();

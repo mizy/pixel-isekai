@@ -7,4 +7,4 @@
 - 16 个可编辑MZA方向工程（两人各8），48段真实正反例、1232实际MZA帧；5ms原生连续采样最大接触误差 0.0077px，固定脚底和桌面零漂移、提前与中断物体零位移。最新主线47da8f0c实际角色工厂两宽×两人×八向×三动作96项动态像素差异均通过；独立HTML两宽交互、角色切换、原速/慢速/逐帧与中断无页面/请求错误。证据为独立工厂与真实SDK，不冒称正式实装。
 - 原来购买8金币的情节、酒馆免费回复血蓝、已有动态蒸汽与柜台完整流程保持，实际交易、碰撞、真实顾客接触及正式地图的位置由主会话统一接入验证。
 
-复现：游戏根目录 python3 art-source/chapter-one/D06-D07/pack.py、node art-source/chapter-one/D06-D07/build.mjs（空项目路径）、python3 art-source/chapter-one/D06-D07/pack-review.py lily/rosa 分次、node art-source/chapter-one/D06-D07/make-review.mjs、DOT_CHROME=<Chromium> node art-source/chapter-one/D06-D07/browser-check.cjs 和 factory-check.mjs；最终重建HTML收录实际截图。中间帧不重复入库。
+中间帧不重复入库。

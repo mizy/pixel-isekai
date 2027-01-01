@@ -1,6 +1,11 @@
 // Pure sword-strike rules. The caller supplies combo parameters from its own
 // rule table and injects the random sample, so combat never reads a session.
 
+export function chargedReach(kind:'wave'|'pierce',power:number,range:number){
+  return kind==='wave'?{range:range*1.55,dot:.58,thrustWidth:undefined}
+    :{range:138*(1.3+.43*power),dot:0,thrustWidth:9+10*power};
+}
+
 export interface SwordAim {
   /** Attacker position in world pixels (feet). */
   readonly x: number;

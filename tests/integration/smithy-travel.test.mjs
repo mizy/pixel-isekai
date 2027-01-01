@@ -69,9 +69,10 @@ test('Geln uses original registration-dependent purchase and same forge includin
  assert.equal(g.mode,'dialogue');
  const lesson=g.dialogue.lines;
  assert.equal(lesson[0].portrait,g.heroPortrait());
- assert.match(lesson[0].text,/头一回/);
+ assert.match(lesson[0].text,/格伦师傅/);
+ assert.match(lesson[2].text,/头一回/);
  assert.equal(lesson[1].portrait,1);
- assert.match(lesson.map(l=>l.text).join(''),/握柄.*转腰.*横斩、反挑、下劈/);
+ assert.match(lesson.map(l=>l.text).join(''),/手松松.*转腰.*横着过去.*回挑.*下劈/);
  g.closeDialogue(true);assert.equal(g.mode,'play');assert.equal(g.items.coin,8);
  g.interactInn();g.closeDialogue(true);assert.equal(g.mode,'forge');assert.equal(g.items.coin,8);press('escape');assert.equal(g.mode,'play');
  g.motion.relocate({x:room.forge[0],y:room.forge[1]});g.interactInn();assert.equal(g.mode,'forge');assert.equal(g.items.coin,8);press('escape');

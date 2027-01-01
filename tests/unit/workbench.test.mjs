@@ -1,3 +1,4 @@
+import {serveCreatures} from '../creature-assets.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { asset, catalog, resolveJob } from '../../tools/workbench/catalog.mjs';
@@ -112,7 +113,8 @@ test('角色库按身份合并步态、武器和动作版本，区分米拉和�
   assert.equal(asset({ id: 'weapon', value: 'iron_sword' }).key, 'iron_sword');
 });
 
-test('正式怪物目录按身份加载，纹理缺失或尺寸不符时不借用其他角色', async () => {
+test('正式怪物目录按身份加载，纹理缺失或尺寸不符时不借用其他角色', async t=>{
+  serveCreatures(t);
   const { creatureIds, loadCreatureSheets, creatureSkin } = await load('assets');
   assert(Object.isFrozen(creatureIds));
   assert(creatureIds.includes('bristle_boar') && creatureIds.includes('stone_guardian'));

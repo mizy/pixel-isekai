@@ -88,6 +88,7 @@ type Frame = Readonly<{
   reviveFxT: number;
   cutsceneFlash: boolean;
   mapVisible: boolean;
+  book?:import('../../ui').PauseView['book'];
   pauseSel: number;
   pauseConfirm: number | null;
   endingSel: number;
@@ -108,7 +109,7 @@ type Frame = Readonly<{
     boss: Readonly<Monster> | null;
     monsters: readonly Readonly<Monster>[];
   }> | null;
-  jump: Readonly<{t: number; total: number; attack: boolean}> | null;
+  jump: Readonly<{t: number; total: number; attack: boolean; travelTime?:number;volley?:Readonly<{x:number;y:number;angle:number}>; radius?:number}> | null;
   dash: Readonly<{vx: number; vy: number}> | null;
   pendingSkill: PendingSkill | null;
   arcFx: readonly Readonly<{x:number; y:number; angle:number; radius:number; sweep:number; color:string;

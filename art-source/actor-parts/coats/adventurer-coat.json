@@ -1,0 +1,387 @@
+{
+  "slot": "coat",
+  "id": "adventurer-coat",
+  "name": "冒险者外衣",
+  "views": {
+    "down": {
+      "body": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          545,
+          5,
+          136,
+          145
+        ],
+        "box": [
+          -139,
+          0,
+          272,
+          290
+        ],
+        "mode": "replace",
+        "under": [
+          {
+            "page": "gear-adventurer-coat",
+            "uv": [
+              5,
+              5,
+              72,
+              63
+            ],
+            "box": [
+              98,
+              55,
+              144,
+              126
+            ],
+            "mode": "replace",
+            "tag": "scarf"
+          },
+          {
+            "page": "gear-adventurer-coat",
+            "uv": [
+              185,
+              5,
+              72,
+              149
+            ],
+            "box": [
+              -197,
+              195,
+              144,
+              298
+            ],
+            "mode": "replace",
+            "tag": "farCoat"
+          },
+          {
+            "page": "gear-adventurer-coat",
+            "uv": [
+              365,
+              5,
+              73,
+              152
+            ],
+            "box": [
+              48,
+              189,
+              146,
+              304
+            ],
+            "mode": "replace",
+            "tag": "nearCoat"
+          }
+        ]
+      },
+      "farArm": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          725,
+          5,
+          57,
+          76
+        ],
+        "box": [
+          -56,
+          -40,
+          114,
+          152
+        ],
+        "mode": "replace"
+      },
+      "nearArm": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          5,
+          249,
+          54,
+          76
+        ],
+        "box": [
+          -53,
+          -40,
+          108,
+          152
+        ],
+        "mode": "replace"
+      }
+    },
+    "se": {
+      "farArm": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          5,
+          737,
+          55,
+          76
+        ],
+        "box": [
+          -54,
+          -40,
+          110,
+          152
+        ],
+        "mode": "replace"
+      },
+      "body": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          185,
+          737,
+          146,
+          232
+        ],
+        "box": [
+          -168,
+          0,
+          292,
+          464
+        ],
+        "mode": "replace",
+        "under": [
+          {
+            "page": "gear-adventurer-coat",
+            "uv": [
+              725,
+              493,
+              72,
+              63
+            ],
+            "box": [
+              -195,
+              55,
+              144,
+              126
+            ],
+            "mode": "replace",
+            "tag": "scarf"
+          }
+        ]
+      },
+      "nearArm": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          365,
+          737,
+          55,
+          76
+        ],
+        "box": [
+          -54,
+          -40,
+          110,
+          152
+        ],
+        "mode": "replace"
+      }
+    },
+    "right": {
+      "farArm": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          185,
+          493,
+          52,
+          76
+        ],
+        "box": [
+          -51,
+          -40,
+          104,
+          152
+        ],
+        "mode": "replace"
+      },
+      "body": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          365,
+          493,
+          111,
+          232
+        ],
+        "box": [
+          -137,
+          0,
+          222,
+          464
+        ],
+        "mode": "replace",
+        "under": [
+          {
+            "page": "gear-adventurer-coat",
+            "uv": [
+              5,
+              493,
+              72,
+              63
+            ],
+            "box": [
+              -195,
+              55,
+              144,
+              126
+            ],
+            "mode": "replace",
+            "tag": "scarf"
+          }
+        ]
+      },
+      "nearArm": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          545,
+          493,
+          52,
+          76
+        ],
+        "box": [
+          -51,
+          -40,
+          104,
+          152
+        ],
+        "mode": "replace"
+      }
+    },
+    "ne": {
+      "farArm": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          725,
+          737,
+          53,
+          76
+        ],
+        "box": [
+          -53,
+          -40,
+          106,
+          152
+        ],
+        "mode": "replace"
+      },
+      "body": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          5,
+          981,
+          155,
+          232
+        ],
+        "box": [
+          -160,
+          0,
+          310,
+          464
+        ],
+        "mode": "replace",
+        "under": [
+          {
+            "page": "gear-adventurer-coat",
+            "uv": [
+              545,
+              737,
+              72,
+              63
+            ],
+            "box": [
+              -195,
+              55,
+              144,
+              126
+            ],
+            "mode": "replace",
+            "tag": "scarf"
+          }
+        ]
+      },
+      "nearArm": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          185,
+          981,
+          53,
+          76
+        ],
+        "box": [
+          -53,
+          -40,
+          106,
+          152
+        ],
+        "mode": "replace"
+      }
+    },
+    "up": {
+      "farArm": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          185,
+          249,
+          55,
+          76
+        ],
+        "box": [
+          -55,
+          -40,
+          110,
+          152
+        ],
+        "mode": "replace"
+      },
+      "nearArm": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          365,
+          249,
+          55,
+          76
+        ],
+        "box": [
+          -55,
+          -40,
+          110,
+          152
+        ],
+        "mode": "replace"
+      },
+      "body": {
+        "page": "gear-adventurer-coat",
+        "uv": [
+          545,
+          249,
+          170,
+          234
+        ],
+        "box": [
+          -170,
+          0,
+          340,
+          468
+        ],
+        "mode": "replace",
+        "under": [
+          {
+            "page": "gear-adventurer-coat",
+            "uv": [
+              725,
+              249,
+              72,
+              63
+            ],
+            "box": [
+              -221,
+              35,
+              144,
+              126
+            ],
+            "mode": "replace",
+            "tag": "scarf"
+          }
+        ]
+      }
+    }
+  },
+  "image": "chapter-one/A7-A8-adventurer/adventurer-coat.png"
+}

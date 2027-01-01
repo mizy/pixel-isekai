@@ -95,7 +95,7 @@ write('studio.json', [...rows, project]);
 const trace = JSON.parse(
   execFileSync(
     process.execPath,
-    ['tools/review/index.mjs', 'quest', 'sample', 'stage=1', 'take', 'stage=3', 'at=idle', 'take', 'take'],
+    ['tools/workbench/review.mjs', 'quest', 'sample', 'stage=1', 'take', 'stage=3', 'at=idle', 'take', 'take'],
     { env: { ...process.env, STUDIO_CHAPTER_ONE: out }, encoding: 'utf8' },
   ),
 );

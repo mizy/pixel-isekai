@@ -97,7 +97,7 @@ test('商店显示交易拒绝原因，触屏省略键号，默认桌面提示�
   const phone = draw({ touch: true });
   assert.equal(phone.at(-1), '点商品行交易 · 点击面板外离开');
   assert.ok(!phone.includes('[1]'));
-  assert.equal(draw({ msg: '金币不足' }).at(-1), '金币不足');
+  assert.equal(draw({ msg: '铜币不足' }).at(-1), '铜币不足');
   assert.ok(draw({}).includes('[1]'));
   assert.equal(draw({}).at(-1), '按 1 买药水 · 2/3/4 出售素材 · E / Esc 离开');
 });
@@ -122,15 +122,15 @@ test('熔炉预览、确认、取消互斥，空配方不确认，触摸右下�
 
 test('熔炉按报价展示库存与缺省说明，不修改材料或代为裁决', () => {
   const facts = Object.freeze({
-    labels: ['购买 · 剑'], sel: 0, tip: '', msg: '', error: '金币不足', touch: false,
+    labels: ['购买 · 剑'], sel: 0, tip: '', msg: '', error: '铜币不足', touch: false,
     cost: Object.freeze({ coin: 30 }), items: Object.freeze({ coin: 1 }), weapon: null,
   });
   const view = ui.forgePreview({ ...facts, preview: { next: { name: '剑', atkBonus: 1, speed: 2, crit: 0.17 } } });
   assert.deepEqual(view.details, ['无武器', '→ 剑  攻+1  速×2  暴17%']);
   assert.equal(view.rows[0].need, 30);
   assert.equal(view.rows[0].have, 1);
-  assert.equal(view.error, '金币不足');
-  assert.match(view.footer, /购买后自动装备.*预览不扣金币/);
+  assert.equal(view.error, '铜币不足');
+  assert.match(view.footer, /购买后自动装备.*预览不扣铜币/);
   assert.match(ui.forgePreview({ ...facts, preview: { goal: '', reward: '旅人靴' } }).footer, /接到清剿后，找格伦/);
   assert.equal(ui.forgePreview({ ...facts, preview: { potions: 3 } }).details[1], '药水库存 3 → 4');
 });
@@ -263,8 +263,8 @@ test('装备触控按钮与换目标命中区共用位置，消息只覆盖所�
     equips: [{ slot: '武器', equipped: true, name: '学徒短剑', icon: 4, desc: '' }],
   });
   const phone = canvas();
-  ui.drawInventoryPanel(phone.ctx, { panel: {}, icons: {} }, { ...view, touch: true, skillMsg: '金币不足' }, 0);
-  assert.equal(phone.labels().at(-1), '金币不足');
+  ui.drawInventoryPanel(phone.ctx, { panel: {}, icons: {} }, { ...view, touch: true, skillMsg: '铜币不足' }, 0);
+  assert.equal(phone.labels().at(-1), '铜币不足');
   assert.ok(phone.labels().includes('×'));
   assert.ok(!phone.labels().some(label => label.includes('关闭') || /^攻击 [0-9]/.test(label)));
   assert.ok(phone.labels().includes('攻击') && phone.labels().some(label => label.startsWith('防御 ')));
@@ -312,14 +312,14 @@ test('装备页按当前报价显示余额、缺口、购后结余，持有及�
     ui.drawInventoryPanel(screen.ctx, { panel: {}, icons: {} }, view, 0);
     return screen.labels();
   };
-  const short = render({ weaponBudget: { coin: 20, purchase: { error: '缺 金币4', remainingCoins: null } } });
-  assert.ok(short.includes('20') && short.includes('缺 金币4'));
+  const short = render({ weaponBudget: { coin: 20, purchase: { error: '缺 铜币4', remainingCoins: null } } });
+  assert.ok(short.includes('20') && short.includes('缺 铜币4'));
   assert.ok(!short.some(label => label.includes('可购')));
   const enough = render({ touch: true, weaponBudget: { coin: 24, purchase: { error: '', remainingCoins: 0 } } });
   assert.ok(enough.includes('24') && enough.includes('可购 · 余0金') && enough.includes('×'));
-  assert.ok(!enough.includes('缺 金币4'));
+  assert.ok(!enough.includes('缺 铜币4'));
   const held = render({ choices:[], weaponBudget: { coin: 0, purchase: null } });
-  assert.ok(held.includes('0') && !held.includes('缺 金币4') && !held.includes('可购 · 余0金'));
+  assert.ok(held.includes('0') && !held.includes('缺 铜币4') && !held.includes('可购 · 余0金'));
   const tab0 = render({ tab: 0, weaponBudget: { coin: 24, purchase: { error: '', remainingCoins: 0 } } });
   assert.ok(tab0.includes('共 0 项') && tab0.includes('24') && !tab0.includes('可购 · 余0金'));
 });
@@ -335,4 +335,17 @@ test('暂停保存失败显示重试，再画另一视图时无确认层或触�
   assert.ok(!desktop.labels().includes('取消'));
   assert.ok(desktop.labels().includes('音效：关'));
   assert.equal(desktop.labels().at(-1), 'W / S 选择 · Enter 确认 · Esc 继续');
+});
+
+test('历史书快捷键和触控共用入口，阅读时不穿透暂停菜单',()=>{
+ const open=ui.pauseIntent(pause,tap(240,217));
+ assert.equal(open.action,'history');
+ assert.deepEqual(open,ui.pauseIntent(pause,keys('h')));
+ assert.equal(open.sel,0);
+ const reading={...pause,book:{page:0,pages:2,lines:[]}};
+ assert.equal(ui.pauseIntent(reading,tap(240,96)).action,null);
+ assert.equal(ui.pauseIntent(reading,tap(240,226)).action,'closeBook');
+ assert.equal(ui.pauseIntent(reading,tap(360,226)).action,'next');
+ assert.equal(ui.pauseIntent(reading,keys('arrowleft')).action,'previous');
+ assert.equal(ui.pauseIntent(reading,tap(360,226,'escape')).action,'closeBook');
 });

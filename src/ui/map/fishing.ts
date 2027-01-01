@@ -28,7 +28,7 @@ export function drawFishing(ctx: CanvasRenderingContext2D, a: Assets, view: Fish
   drawPanel(ctx, a.panel, 48, 16, 384, 246);
   drawText(ctx, view.name, W / 2, 34, 17, COLOR.gold, 'center', 800);
   drawText(ctx, '观察水面 · 看到咬钩再收竿', W / 2, 57, 11, COLOR.text, 'center');
-  drawText(ctx, view.first ? '首次：月光草 ×1 + 金币 ×2' : '再次：月光草 ×1（首次金币已领取）', W / 2, 70, 9, COLOR.textDim, 'center');
+  drawText(ctx, view.first ? '首次：月光草 ×1 + 铜币 ×2' : '再次：月光草 ×1（首次铜币已领取）', W / 2, 70, 9, COLOR.textDim, 'center');
   // Simple pixel-art float over the moonlit ripples; the explicit state label
   // means no reliance on color or animation alone.
   drawInnerBox(ctx, 70, 83, 340, 53);

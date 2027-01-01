@@ -20,8 +20,8 @@ export function playerStep(mx: number, my: number, mod: WalkingModifiers, dt: nu
   return { vx: x * speed * dt, vy: y * speed * dt, radius: 5, dir: facing(x, y) } as const;
 }
 
-export function playerStride(distance: number, animT: number, sprint: boolean) {
-  const cycle = sprint ? ACTION_SAMPLING.runCycle : ACTION_SAMPLING.walkCycle;
+export function playerStride(distance: number, animT: number) {
+  const cycle = ACTION_SAMPLING.runCycle;
   return { moving: distance > 0.001, animT: animT + distance / cycle } as const;
 }
 

@@ -3,6 +3,7 @@ import { offset, type Position, type Blocked } from '../movement/step';
 export type LocalResident = Position & Readonly<{ vigilant: boolean; id: string }>;
 export type Attention = Readonly<{ glance: number; away: number }>;
 export type Surroundings = Readonly<{
+  destination?: Position;
   heading?: Position;
   neighbors?: readonly LocalResident[];
   attention?: Attention;

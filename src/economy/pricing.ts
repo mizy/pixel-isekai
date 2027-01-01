@@ -75,7 +75,7 @@ export function quoteAction(s: Economy, a: Action) {
       }
       cost = { [a.item]: 1 };
       items.coin += SELL_PRICES[a.item];
-      result = `卖出 ${RESOURCE[a.item]} +${SELL_PRICES[a.item]} 金币`;
+      result = `卖出 ${RESOURCE[a.item]} +${SELL_PRICES[a.item]} 铜币`;
       break;
     case 'brew':
     case 'potion':
@@ -156,7 +156,7 @@ export function quoteAction(s: Economy, a: Action) {
     items[key] -= count;
   }
   if (!error && missing.length) error = '缺 ' + missing.join('、');
-  if (!error && cost.coin && items.coin < s.reserve) error = `需留 ${s.reserve} 金币置办行头`;
+  if (!error && cost.coin && items.coin < s.reserve) error = `需留 ${s.reserve} 铜币置办行头`;
   if (!error && (!validInventory(s.items) || !validInventory(items))) error = '库存异常或已满';
   return {
     cost,

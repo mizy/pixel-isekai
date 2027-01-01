@@ -1,9 +1,10 @@
+import {weaponPose} from '../../data';
 import { canEquipShield } from '../../data';
 import { actorProduction } from '../../assets';
 import type { FramePose } from '../transitions/action';
 
 export function usesSingleSword(p: FramePose) {
-  return canEquipShield(p.weapon) && (p.weapon !== 'iron_sword' || !p.swordForm);
+  return canEquipShield(p.weapon) && (weaponPose(p.weapon).style!=='crescent' || !p.swordForm);
 }
 
 // The HD exporter consumes these same samples before resolving its part pivots.

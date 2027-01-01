@@ -25,5 +25,5 @@ export function drawValleyGate(ctx:CanvasRenderingContext2D,a:Assets,touch:boole
   drawText(ctx,touch?'点按进入':'Enter / 1',ENTER.x+ENTER.w/2,191,10,COLOR.textDim,'center');
   drawText(ctx,'先留在这一页',CANCEL.x+CANCEL.w/2,168,13,COLOR.gold,'center',700);
   drawText(ctx,touch?'点按取消':'Esc',CANCEL.x+CANCEL.w/2,191,10,COLOR.textDim,'center');
-  drawText(ctx,'不会消耗金币或墨。',W/2,229,10,COLOR.textDim,'center');
+  drawText(ctx,'不会消耗铜币或墨。',W/2,229,10,COLOR.textDim,'center');
 }

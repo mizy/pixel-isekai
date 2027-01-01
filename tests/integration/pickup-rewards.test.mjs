@@ -40,7 +40,7 @@ test('real slime drops keep their offsets, lifetime and feedback through collect
   const { gel, coin, herb, potion } = s.inventory.read();
   assert.deepEqual([gel, coin, herb, potion], [2, 2, 1, 0]);
   assert.equal(s.quests.read().herbsPicked, 1);
-  assert.deepEqual(s.floaters[0].slice(0, 3), [0, -10, '金币 +2']);
+  assert.deepEqual(s.floaters[0].slice(0, 3), [0, -10, '铜币 +2']);
   assert.deepEqual(s.sounds, ['pickup', 'pickup', 'coin', 'pickup']);
 });
 
@@ -127,7 +127,7 @@ test('invalid rewards leave the snapshot, quest and feedback untouched', () => {
   assert.equal(s.inventory.read(), before);
   assert.equal(s.quests.read().herbsPicked, 0);
   assert.deepEqual([s.sounds, s.toasts, s.floaters], [[], [], []]);
-  assert.equal(s.grantReward({ coin: 2, herb: -1, ink: 3 }), '金币 +2 · 墨 +3');
+  assert.equal(s.grantReward({ coin: 2, herb: -1, ink: 3 }), '铜币 +2 · 墨 +3');
 });
 
 const { createEquipment } = await load('equipment');

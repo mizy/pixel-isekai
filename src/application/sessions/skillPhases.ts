@@ -4,13 +4,13 @@ import { clearStrike } from './sight';
 import { sessionPort } from './ports';
 import { present } from './battleFeedback';
 import {
-  canChainSwing, DASH_BODY, distinctTargets, inSkillArea, independentJump, interruptSwing,
+  airVolley,canChainSwing, DASH_BODY, distinctTargets, inSkillArea, independentJump, interruptSwing,
   jumpApproach, jumpImpact, JUMP_RECOVERY, JUMP_RECOVERY_SECONDS, JUMP_SECONDS, landJumpTarget, liveTarget,
   planCrescent, planGust, planJumpSlash, planStarlight, type PendingSkill,
   swordHitDue, swingLunge,
 } from '../../combat';
 import type { Monster } from '../../data';
-import { FROST_RADIUS, frostDuration, strikePower, SKILL_SLOT_KEYS, ACTIVE_SKILL_BY_ID, DIR_VEC, weaponStage } from '../../data';
+import { VOLLEY_TAIL,FROST_RADIUS, frostDuration, strikePower, SKILL_SLOT_KEYS, ACTIVE_SKILL_BY_ID, DIR_VEC, weaponStage } from '../../data';
 import { COMBO_CANCEL_GRACE, facingVector } from './rules';
 
 export const skillPhasesPort = sessionPort(
@@ -68,17 +68,22 @@ export function createSkillPhases(
     const j = session.jump;
     if (!j || j.attack || !session.equipment.sword || !session.weaponDef()) return false;
     const p = session.player;
-    const plan = jumpAttackPlan(session.lockTarget);
+    const weapon=session.weaponDef();
+    const base=jumpAttackPlan(session.lockTarget);
+    const target=liveTarget(session.lockTarget,session.activeMonsters());
+    const volley=weapon?.family==='bow'?airVolley(p,session.aimVec(),
+      target?Math.hypot(target.x-p.x,session.monsterCenterY(target)-p.y+10):undefined,j.t):undefined;
+    const plan={...base,...volley};
     const landing = landJumpTarget({ x: p.x, y: p.y }, { x: plan.tx, y: plan.ty }, session.activeCollision().isSolidAt);
     // A late press has less time to travel. Never catch up a full leap in the last tick.
-    const reach = Math.min(1, j.t / 0.2);
+    const reach = volley?1:Math.min(1, j.t / plan.total);
     const armed = session.actions.armJumpAttack({
       sx: p.x, sy: p.y, tx: p.x + (landing.x-p.x)*reach, ty: p.y + (landing.y-p.y)*reach, dmg: plan.dmg, radius: plan.radius,
-      color: plan.color, accent: plan.accent, kind: 'jump_slash',
+      color: plan.color, accent: plan.accent, kind: 'jump_slash',volley:volley?.volley,
     });
     if (!armed) return false;
     session.motion.interrupt(interruptSwing('jump_slash', p.invulnT, true).invulnT);
-    present(() => session.addFloater(p.x, p.y - 42, session.weaponDef()?.family==='fist'?'跳砸！':'跳斩！', plan.color));
+    present(() => session.addFloater(p.x, p.y - 42, volley?'凌空箭雨':weapon?.family==='fist'?'跳砸！':weapon?.family==='sword'?'流星坠斩':'跳斩！', plan.color));
     return true;
   }
 
@@ -115,12 +120,12 @@ export function createSkillPhases(
       present(() => session.audio.play('land'));
       return;
     }
-    const angle = Math.atan2(j.ty - (j.sy ?? p.y), j.tx - (j.sx ?? p.x));
+    const angle = j.volley?.angle ?? Math.atan2(j.ty - (j.sy ?? p.y), j.tx - (j.sx ?? p.x));
     const { steps, stepX, stepY } = jumpApproach(p, { x: j.tx, y: j.ty });
     const collision = session.activeCollision();
     for (let i = 0; i < steps; i++) session.motion.displace(collision, stepX, stepY, 5);
-    const cx = p.x;
-    const cy = p.y - 10;
+    const cx = j.volley?.x ?? p.x;
+    const cy = (j.volley?.y ?? p.y) - 10;
     const practice=practiceAction('weapon');
     let hits = 0;
     for (const m of distinctTargets(session.activeMonsters())) {
@@ -136,14 +141,14 @@ export function createSkillPhases(
     }
     present(() => session.spawnSlashArc(
       cx,
-      cy,
+      j.volley?.y ?? cy,
       angle,
-      j.radius + 8,
+      j.volley ? j.radius : j.radius + 8,
       Math.PI * 2,
       j.color,
       j.accent,
-      0.32,
-      'ring',
+      j.volley ? VOLLEY_TAIL : .32,
+      j.volley ? 'volley' : 'ring',
     ));
     present(() => session.burst(cx, cy + 6, j.accent, hits > 0 ? 18 : 10));
     present(() => session.addHitstop(hits > 0 ? 0.07 : 0.03, 0.008));
@@ -276,13 +281,30 @@ export function createSkillPhases(
     }
 
     session.actions.advanceProtection?.(dt);
+    const rain=session.actions.advanceRain?.(dt);
+    if(rain){
+      const origin={x:rain.fromX,y:rain.fromY},solid=session.activeCollision().isSolidAt;
+      const generation=session.sceneGeneration();
+      for(const m of distinctTargets(session.activeMonsters())){
+        if(Math.hypot(m.x-rain.x,session.monsterCenterY(m)-rain.y)>rain.radius||!clearStrike(origin,m,solid))continue;
+        session.damageMonster(m,rain.damage,'sword',{crit:rain.crit,practice:rain.practice,kb:0,color:rain.color});
+        if(generation!==session.sceneGeneration())return;
+      }
+      present(()=>session.burst(rain.x,rain.y,rain.color,14));
+    }
     const leap = session.jump;
+    if(leap?.volley && leap.travelTime && leap.t>leap.travelTime*.52 && leap.t-dt<=leap.travelTime*.52)
+      present(()=>session.audio.battle?.({kind:'swing',family:'bow',stage:2,windup:.05}));
     const timeLeft = leap?.t ?? 0;
     if (session.actions.advanceJump(dt)) session.landJumpSlash();
     else if (leap?.attack && timeLeft > 0 && dt > 0) {
       // Ease toward the committed landing point using the same collision steps as landing.
       const duration = leap.travelTime ?? leap.total;
-      const remaining = (t: number) => t * t * (3 - 2 * t);
+      const dive=!leap.volley&&session.weaponDef()?.family==='sword'&&leap.travelTime;
+      const remaining = (t: number) => {
+        const u=dive?1-(1-t)**2:t;
+        return u*u*(3-2*u);
+      };
       const fraction = 1 - remaining(leap.t / duration) / remaining(timeLeft / duration);
       const { steps, stepX, stepY } = jumpApproach(p, {
         x: p.x + (leap.tx - p.x) * fraction, y: p.y + (leap.ty - p.y) * fraction,

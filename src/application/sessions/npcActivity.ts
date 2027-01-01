@@ -1,7 +1,7 @@
 import { createResidentSense } from './residentSense';
 import { sessionPort } from './ports';
 import { createActivitySchedule, isGardener } from '../../characters';
-import { townWeather, townRoutes, type Interactable } from '../../data';
+import { ST, townWeather, townRoutes, type Interactable } from '../../data';
 import type { PlayState } from './state';
 import { protectsStarterBridge } from './pages';
 
@@ -26,6 +26,7 @@ export function createNpcActivity(
     }
     const page=session.pages.nearest(p,session.capturedStrongholds().length,session.day,session.hours,
       protectsStarterBridge(session.quest.stage,session.flags.firstKill));
+    if(page?.id==='page_bridge'&&session.quest.stage<ST.DUNGEON_DOOR&&!session.pages.has('learn_bridge'))return;
     if(page)visit(page,Math.hypot(page.x-p.x,page.y-p.y));
   }
   function nearbyInteractions():readonly Offer[]{

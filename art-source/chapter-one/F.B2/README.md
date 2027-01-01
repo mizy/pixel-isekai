@@ -1,6 +1,8 @@
 # F.B2 怪物非战斗行为 · 六正式体型候选
 
-已完成独立候选自验，未正式实装。真实原六体型原生审计 original-audit.json / original-native.png 识别旧方向 down/right/up（left 原镜像），先沿用已有轨道，不重复生成。候选采用独立 SE、NE 相应真实纹理、几何投影、深度与 SW/NW 补偿，不把原四向改名。总 review.html 为完整独立索引，六份自包含离线互动审片均保留，实厂截图双宽且本地索引点击六项测试通过。
+已完成独立候选自验，未正式实装。
+真实原六体型原生审计 original-audit.json / original-native.png 识别旧方向 down/right/up（left 原镜像），先沿用已有轨道，不重复生成。
+候选采用独立 SE、NE 相应真实纹理、几何投影、深度与 SW/NW 补偿，不把原四向改名。
 
 | 正式 ID | 仅补的动作 | 沿用原轨道与体型 | 原生方向帧 |
 |---|---|---|---:|
@@ -19,4 +21,4 @@
 - 飞行两体型的地面影根和悬停机身水平锚点0漂移，新偏转翼根/翼尖层次有实际幅度、机身垂直升降、头颈偏转，原战斗选择器依旧 idle/attack/hurt。不是新 AI。
 - 斜向源保留透明原图、实际连通素材裁切和真实 atlas 追加，原 atlas 所有像素逐字节不变。生成素材透明边缘过滤低 alpha 棋盘/光晕，不保留背景。每体型原生静帧和纹理实际审图。仅 Bat 为已完成 F.B1 源复用，不重复计数。
 
-重建（游戏根目录）：node audit.mjs、node build-slime.mjs、python pack-diagonal.py、node build-beasts.mjs、node build-flight.mjs、DOT_CHROME 各 factory 脚本、python pack-slime.py / pack-beast.py、node make-slime-review.mjs / make-beast-review.mjs & make-index.mjs，实际 browser-check.cjs、beast-browser-check.cjs、index-check.cjs。中间帧不提交，全部原素材、配置、独立真实工厂和审片证据保留。
+中间帧不提交，全部原素材、配置、独立真实工厂和审片证据保留。

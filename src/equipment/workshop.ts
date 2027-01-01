@@ -1,4 +1,4 @@
-import { isWeave, reforgeOptions, reforgeValue, isReforgeAction, SPEAR_ROLLS, type WeaponFinds, type WeaponCopy, type SpearInstance, type KitItem, tuneHunt, MAX_REFINE, EMPTY_KIT, KIT_COST, KIT_SIZE, forgeQuality, forgeTraits, kitSwap, polish,
+import { isClothingPattern, reforgeOptions, reforgeValue, isReforgeAction, SPEAR_ROLLS, type WeaponFinds, type WeaponCopy, type SpearInstance, type KitItem, tuneHunt, MAX_REFINE, EMPTY_KIT, KIT_COST, KIT_SIZE, forgeQuality, forgeTraits, kitSwap, polish,
   type Kit, type KitAction, type KitStyle, type WeaponCopies } from '../data';
 
 export function emptySlot(kit:Kit){
@@ -56,10 +56,10 @@ function reforge(source:Source,slot:number,action:KitAction,draw:()=>number):Upd
   }
   return '装备状态已变化';
 }
-export function work(source:Source,selected:number,action:KitAction|import('../data').Weave,draw:()=>number):Update|string {
+export function work(source:Source,selected:number,action:KitAction|import('../data').ClothingPattern,draw:()=>number):Update|string {
   if(action==='reforge'||isReforgeAction(action))return reforge(source,selected,action,draw);
   const {kit:bag=EMPTY_KIT,copies}=source;
-  if(isWeave(action)){
+  if(isClothingPattern(action)){
     const slot=emptySlot(bag);
     if(!slot)return '衣裤栏已满';
     const item={slot,style:action,rank:0,traits:forgeTraits(draw())};

@@ -1,13 +1,13 @@
 # 正面行走候选与复核
 
-[定稿 V5](../../../art-source/hd-pair/front-walk-v5/README.md) 以冻结输入为准。需要恢复时，在独立 MZ Animate 仓库按定稿指南分别指定 hero/input.json 和 mira/input.json。制作新候选时从游戏根目录运行下列命令，使用相邻的 mz-animate 开发依赖。
+[定稿 V5](../../../art-source/characters/front-walk-v5/README.md) 以冻结输入为准。需要恢复时，在独立 MZ Animate 仓库按定稿指南指定 hero/input.json。米拉由角色工厂统一重建。制作新候选时从游戏根目录运行下列命令，使用相邻的 mz-animate 开发依赖。
 
 ```sh
 RUN=$(node tools/art/front-walk/build.mjs)
 node tools/art/front-walk/review.mjs "$RUN"
-for actor in hero mira; do
+for actor in hero; do
   for file in atlas.png frames.json; do
-    cmp "art-source/hd-pair/front-walk-v5/$actor/$file" "$RUN/$actor/atlas/$file" || exit 1
+    cmp "art-source/characters/front-walk-v5/$actor/$file" "$RUN/$actor/atlas/$file" || exit 1
   done
 done
 ```

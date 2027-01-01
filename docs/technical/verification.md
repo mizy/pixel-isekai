@@ -4,12 +4,13 @@
 
 ## 按阶段验收剧情
 
-运行 `pnpm review`，打开[验收目录](http://127.0.0.1:5220/tools/review/)。[吸入画布](http://127.0.0.1:5220/?at=canvas)从转场播放到广场，等待玩家按 E 或轻触补桥。米拉出现后可手动移动，也可按 E 或点按画面跟随。刷新从所选位置重来，F2 或浏览器返回可重选。目录仅由本机验收服务提供。
+运行 `pnpm workbench`，从 Pixel Studio 顶栏进入[剧情验收](http://127.0.0.1:5219/review#opening)。`pnpm review` 也启动同一工作台。自定义端口沿用 `STUDIO_PORT`。从[吸入画布](http://127.0.0.1:5219/review#canvas)进入《二十枚铜币》，按 E 或轻触推进。断桥在[主线任务](http://127.0.0.1:5219/review#main)的[小满与断桥](http://127.0.0.1:5219/review#bridge)单独验收。刷新或点重来恢复当前起点，点返回或按 F2 重选阶段。
 
 ```mermaid
 flowchart LR
   A[同一起点定义] --> B[临时存档与演出位置]
-  B --> C[浏览器真实游戏与输入]
+  B --> G[Studio 剧情验收]
+  G --> C[隔离预演环境中的游戏与输入]
   B --> D[Node 逐帧模拟与按键]
   C --> E[人工验收画面和手感]
   D --> F[JSON 记录字幕、补桥、任务和金币]
@@ -18,12 +19,12 @@ flowchart LR
 | 命令 | 用途 |
 |---|---|
 | `pnpm review list` | 查询当前起点 ID 和操作提示 |
-| `pnpm review run canvas auto` | 无界面通过正常按键补桥、跟随并推进公会对话 |
+| `pnpm review run canvas auto` | 无界面推进序章演出及对话，直到公会自由行动 |
 | `pnpm review run bridge 60 e 120` | 等待 60 帧，点按 E，再推进 120 帧。按住方向键 30 帧可写 `d:30` |
-| `pnpm review check` | 检查所有起点、等待输入时不补桥、开场顺序及关键主线交互 |
-| `node tools/review/check.mjs` | 手动检查运行中的验收服务，覆盖两种 Chrome 模拟触屏、刷新重置与存档隔离 |
+| `pnpm review check` | 检查所有起点、序章不自动补桥、主线补桥、开场顺序及关键主线交互 |
+| `node tools/workbench/check-review.mjs` | 手动检查运行中的 Studio，覆盖两种 Chrome 模拟触屏、刷新重置与存档隔离 |
 
-两条路径共用 [起点定义](../../tools/review/stages.js) 和内存槽位。主线起点按任务预置必要物品和状态，不读取玩家存档，不代表前序任务已通过。无界面模拟每秒 60 步，单次上限 180 秒。`auto` 处理落镇演出和当前对话，进入自由行动即停。普通推送不启动这些验收命令。
+两条路径共用 [起点定义](../../tools/workbench/review-stages.js) 和内存槽位。主线起点按任务预置必要物品和状态，不读取玩家存档，不代表前序任务已通过。无界面模拟每秒 60 步，单次上限 600 秒。`auto` 处理落镇演出和当前对话，进入自由行动即停。普通推送不启动这些验收命令。
 
 ## 其他开发命令
 

@@ -1,35 +1,19 @@
-// 角色共用脚底原点。角色设计顺序与 cast.webp 的 4×4 对话图集一致。
+// 只有主角保留无纹理绘制。居民统一由绑定部件或登记动作绘制。
 import type { ActorSheets } from '../../assets';
-import { ACTOR_ATLAS } from '../../data';
 import { sampleSkeleton } from '../skeletal/pose';
 import { drawActorFrames, type FramePose } from './directions';
 
 const cast = [
-  // 发色、发梢高光、主衣、衣褶、镶边、头饰
-  ['20203e', '525586', '107c92', '123653', '69f7e6', 'spikes'],
-  ['20203e', '525586', '314bc4', '202462', 'ffc952', 'spikes'],
-  ['942e34', 'e57551', '1558ab', '122e66', 'ffcd62', 'cap'],
-  ['422339', '9e5044', 'ae3346', '5a2241', 'ffcd68', 'helm'],
-  ['9b3926', 'ff8740', 'a04c31', '502737', 'ffa24e', 'goggles'],
-  ['542a82', 'b071ee', '7035ae', '352058', 'ffca68', 'witch'],
-  ['81243c', 'e05a68', 'a82d52', '571a42', 'fff0cc', 'lace'],
-  ['93bcec', 'efffff', '4c92d8', '354280', '69ffff', 'hood'],
-  ['65312b', 'ae5632', '23755a', '143647', 'f3ce72', 'cap'],
-  ['da8133', 'ffe88b', 'be3246', '751b43', 'fff5c5', 'cap'],
-  ['288879', '91f1ab', '308978', '154252', 'fff3ad', 'flower'],
-  ['542a35', '996043', '376947', '153340', 'ecc55d', 'hood'],
-  ['864133', 'f2a256', 'b97645', '643543', 'ffe5ac', 'spikes'],
-  ['a49ca2', 'fff1d2', '9a3548', '592444', 'ffd690', 'cap'],
-  ['b74824', 'ff9941', '147960', '154050', 'ffd35b', 'tails'],
-  ['201832', '464263', '38468d', '1c2449', 'ffbf5a', 'curls'],
+  // 发色、发梢高光、主衣、衣褶、镶边
+  ['20203e', '525586', '107c92', '123653', '69f7e6'],
+  ['20203e', '525586', '314bc4', '202462', 'ffc952'],
 ] as const;
-const palettes = cast.map(([hair, shine, coat, shade, trim, hat]) => ({
+const palettes = cast.map(([hair, shine, coat, shade, trim]) => ({
   hair: '#' + hair,
   shine: '#' + shine,
   coat: '#' + coat,
   shade: '#' + shade,
   trim: '#' + trim,
-  hat,
 }));
 const ink = '#110f28',
   gold = '#f9b643',
@@ -46,9 +30,9 @@ const head = (() => {
     c.width = 48;
     c.height = 46;
     const g = c.getContext('2d')!;
-    const { hair, shine, coat, shade, trim, hat } = palettes[id]!;
-    const skin = id === 15 ? '#b9684e' : '#ffd29b',
-      blush = id === 15 ? '#7b3934' : '#eb8768';
+    const { hair, shine } = palettes[id]!;
+    const skin = '#ffd29b',
+      blush = '#eb8768';
     function r(color: string, x: number, y: number, w: number, h: number) {
       g.fillStyle = color;
       g.fillRect(24 + x, y, w, h);
@@ -59,14 +43,6 @@ const head = (() => {
         r(color, x - a, y + i, 2 * a + 1, 1);
       }
     }
-    if (hat === 'tails' || hat === 'lace') {
-      for (const d of [-1, 1]) {
-        oval(ink, d * 14, 23, 6, 8);
-        oval(hair, d * 14, 23, 5, 7);
-        r(shine, d * 14 - 3, 18, 6, 3);
-        r(trim, d * 13 - 3, 17, 6, 3);
-      }
-    }
     oval(ink, 0, 26, 15, 14);
     oval(hair, 0, 25, 14, 13);
     r(ink, -12, 31, 25, 6);
@@ -75,13 +51,6 @@ const head = (() => {
     r(hair, -12, 30, 25, 6);
     r(hair, -9, 35, 19, 4);
     r(hair, -6, 39, 13, 2);
-    const hood = hat === 'hood';
-    if (hood) {
-      oval(shade, 0, 24, 16, 14);
-      oval(coat, 0, 24, 15, 14);
-      oval(trim, 0, 26, 14, 12);
-      oval(hair, 0, 27, 13, 12);
-    }
     if (!back) {
       const x = side ? 5 : 0;
       oval(ink, x, 31, 11, 10);
@@ -95,7 +64,7 @@ const head = (() => {
         }
         r(ink, a - 1, 29, 5, 2);
         r(ink, a, 30, 4, 6);
-        r(id === 7 ? '#6fffff' : id === 5 ? '#b461ff' : '#188da8', a + 1, 32, 2, 3);
+        r('#188da8', a + 1, 32, 2, 3);
         r('#80f3ff', a + 1, 34, 2, 1);
         r(white, a, 30, 2, 2);
         r(blush, a - 2, 36, 3, 1);
@@ -112,18 +81,6 @@ const head = (() => {
         r(blush, 0, 34, 4, 3);
         r(skin, 1, 34, 3, 2);
       }
-      if (id === 4 || id === 8 || id === 13) {
-        const b = side ? 10 : 0;
-        if (id === 4) {
-          oval(ink, b, 39, 9, 6);
-          oval(hair, b, 39, 8, 5);
-          r(shine, b - 4, 40, 3, 3);
-        }
-        r(hair, b - 7, 36, 15, 3);
-        r(hair, b - 9, 37, 4, 3);
-        r(hair, b + 6, 37, 4, 3);
-        r(shine, b - 4, 36, 4, 1);
-      }
     }
     // 不对称刘海与逆光发梢
     for (let i = 0; i < 6; i++) {
@@ -132,19 +89,17 @@ const head = (() => {
       for (let j = 0; j < len; j++)
         r(hair, x + Math.floor((len - j) * 0.34), 19 + j, Math.min(6, len - j + 1), 1);
     }
-    if (!hood) {
-      for (const [x, y, w] of [
-        [-12, 19, 6],
-        [-7, 16, 7],
-        [1, 16, 5],
-        [7, 18, 3],
-      ]) {
-        r(shine, x, y, w, 2);
-        r(shine, x - 1, y + 2, 2, 1);
-      }
-      r('#86cdf7', -12, 18, 2, 3);
-      r('#86cdf7', -14, 21, 2, 4);
+    for (const [x, y, w] of [
+      [-12, 19, 6],
+      [-7, 16, 7],
+      [1, 16, 5],
+      [7, 18, 3],
+    ]) {
+      r(shine, x, y, w, 2);
+      r(shine, x - 1, y + 2, 2, 1);
     }
+    r('#86cdf7', -12, 18, 2, 3);
+    r('#86cdf7', -14, 21, 2, 4);
     if (back) {
       for (let i = 0; i < 5; i++) {
         const a = i * 5 - 12;
@@ -153,89 +108,31 @@ const head = (() => {
       r(shine, -12, 25, 2, 4);
       r(shine, 10, 26, 2, 3);
     }
-    if (hat === 'spikes') {
-      for (const [x, y, d] of [
-        [-14, 24, -1],
-        [-12, 19, -1],
-        [-3, 15, 1],
-        [4, 16, 1],
-        [11, 22, 1],
-      ]) {
-        for (let i = 0; i < 6; i++) r(i === 0 ? shine : hair, x + d * i, y - i, 6 - i, 3);
-      }
-      for (const [x, y, w] of [
-        [-8, 14, 6],
-        [1, 13, 8],
-        [-12, 21, 5],
-        [3, 20, 8],
-        [-1, 25, 4],
-      ]) {
-        for (let i = 0; i < 4; i++) {
-          r(ink, x - i, y + i, w - i, 2);
-          r(shine, x - i + 1, y + i, w - i - 1, 1);
-        }
-      }
-      r(id === 12 ? '#ffc772' : '#938bc6', -6, 15, 4, 1);
-      r(shine, 9, 20, 3, 3);
-      r(hair, -13, 28, 4, 8);
-      r(shine, -12, 28, 1, 4);
-    } else if (hat === 'cap' || hat === 'witch' || hat === 'helm') {
-      const helm = hat === 'helm';
-      oval(ink, 0, 20, 16, 11);
-      oval(helm ? '#a8b9dc' : coat, 0, 20, 15, 10);
-      r(helm ? '#687399' : shade, -14, 20, 29, 7);
-      r(helm ? white : trim, -11, 14, 7, 2);
-      if (hat === 'witch') {
-        for (let i = 0; i < 15; i++) {
-          const x = Math.floor(i * 0.7);
-          r(ink, x - 14 + i, 16 - i, 30 - i * 2, 2);
-          r(coat, x - 12 + i, 16 - i, 26 - i * 2, 2);
-        }
-        r(shade, -22, 23, 44, 5);
-        r(trim, -21, 24, 42, 1);
-        r(trim, 8, 15, 2, 8);
-        r(white, 5, 18, 8, 2);
-      } else if (helm) {
-        r(ink, -14, 21, 30, 6);
-        r('#687399', -14, 22, 29, 3);
-        for (let i = -9; i < 14; i += 4) r(ink, i, 21, 2, 4);
-        r(white, -11, 19, 24, 2);
-        r(trim, 0, 11, 2, 9);
-        r('#bf2849', -5, 6, 9, 6);
-      } else {
-        for (let i = 0; i < 8; i++) r(shade, 6 + i, 13 + i, 3, 8 - i);
-        r(ink, -17, 23, 35, 4);
-        r(trim, -15, 22, 31, 2);
-        r(shade, -12, 26, 20, 2);
-        if (id !== 13) for (let i = 0; i < 12; i++) r(i % 3 ? trim : white, -9 - i, 21 - i, 4, 2);
-      }
-    } else if (hat === 'goggles') {
-      r(ink, -14, 19, 29, 5);
-      for (const x of [-7, 7]) {
-        oval(gold, x, 20, 6, 5);
-        oval(ink, x, 20, 5, 4);
-        r('#7de4ff', x - 3, 18, 4, 2);
-      }
-    } else if (hat === 'flower' || hat === 'lace' || hat === 'tails') {
-      for (let x = -12; x <= (hat === 'lace' ? 12 : -12); x += 4) {
-        const y = hat === 'lace' ? Math.floor(13 + (x * x) / 24) : 23;
-        r(trim, x - 4, y - 1, 8, 3);
-        r(white, x - 1, y - 4, 3, 8);
-        r(gold, x - 1, y - 1, 3, 3);
-      }
-    } else if (hood) {
-      r(trim, -1, 12, 3, 5);
-      r(white, -2, 14, 5, 1);
-    } else for (let i = 0; i < 6; i++) oval(hair, i * 4 - 10, 16 + (i % 2) * 2, 4, 4);
-    if (!back && [2, 5, 6, 7, 9, 10, 14].includes(id)) {
-      r(gold, -11, 35, 2, 4);
-      r(white, -11, 36, 2, 1);
-      if (!side) r(gold, 10, 35, 2, 4);
+    for (const [x, y, d] of [
+      [-14, 24, -1],
+      [-12, 19, -1],
+      [-3, 15, 1],
+      [4, 16, 1],
+      [11, 22, 1],
+    ]) {
+      for (let i = 0; i < 6; i++) r(i === 0 ? shine : hair, x + d * i, y - i, 6 - i, 3);
     }
-    if (id === 13 && !back) {
-      r(shine, -10, 27, 8, 2);
-      r(shine, 3, 27, 8, 2);
+    for (const [x, y, w] of [
+      [-8, 14, 6],
+      [1, 13, 8],
+      [-12, 21, 5],
+      [3, 20, 8],
+      [-1, 25, 4],
+    ]) {
+      for (let i = 0; i < 4; i++) {
+        r(ink, x - i, y + i, w - i, 2);
+        r(shine, x - i + 1, y + i, w - i - 1, 1);
+      }
     }
+    r('#938bc6', -6, 15, 4, 1);
+    r(shine, 9, 20, 3, 3);
+    r(hair, -13, 28, 4, 8);
+    r(shine, -12, 28, 1, 4);
     heads.set(key, c);
     return c;
   };
@@ -249,8 +146,8 @@ export interface Pose extends FramePose {
 // 关节在 1/2 逻辑像素坐标中连续求值。脚接地、摆臂和衣摆使用同一周期的不同相位。
 export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose, scale = 1) {
   if (pose.sheets && drawActorFrames(ctx, pose.sheets, id, x, y, pose, scale)) return;
-  if (!palettes[id]) id = ACTOR_ATLAS.fallbackCell;
-  const { coat, shade, trim, hair, shine } = palettes[id]!;
+  if (id !== 0 && id !== 1) return;
+  const { coat, shade, trim } = palettes[id]!;
   const rig = sampleSkeleton(pose);
   const { view, time: t, jump, cast, mirror } = rig.action;
   const side = view === 'side', back = view === 'back';
@@ -277,7 +174,7 @@ export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose
   ctx.ellipse(0, 0, 12 - 4 * jump, 3, 0, 0, Math.PI * 2);
   ctx.fill();
   if (pose.flash) ctx.filter = 'brightness(1.7) saturate(0.6)';
-  if (id === 1 || id === 5 || id === 7 || id === 11 || id === 3) {
+  if (id === 1) {
     const tail = Math.sin(t * 5) * 2 - (pose.moving ? 5 : 0);
     for (let i = 0; i < 16; i++) {
       const left = lean - 9 + (side ? (tail * i) / 9 : -i * 0.27),
@@ -301,15 +198,8 @@ export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose
     limb(ink, shoulder.x, shoulder.y, handX, handY, 8);
     limb(coat, shoulder.x, shoulder.y, handX, handY, 6);
     rect(trim, handX - 3, handY - 2, 6, 2);
-    rect(id === 15 ? '#ad5941' : '#ffc187', handX - 2, handY, 5, 4);
+    rect('#ffc187', handX - 2, handY, 5, 4);
     if (layer === 'far') return;
-    if (id === 5 || id === 7 || id === 3) {
-      const staff = side ? 10 : 16;
-      rect(ink, staff - 2, bodyY - 25, 4, 43);
-      rect(gold, staff - 1, bodyY - 25, 2, 42);
-      rect(trim, staff - 3, bodyY - 27, 6, 7);
-      rect(white, staff - 1, bodyY - 29, 2, 7);
-    }
     if (pose.sword) {
       ctx.save();
       ctx.translate(rig.weapon.x, rig.weapon.y);
@@ -326,29 +216,18 @@ export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose
   sleeve(rig.far);
   ctx.save();
   ctx.translate(lean, bodyY);
-  const skirt = [2, 5, 6, 7, 9, 10, 14].includes(id);
   rect(ink, -10, -7, 20, 18);
   rect(shade, -9, -6, 18, 16);
   rect(coat, -7, -6, 13, 15);
-  if (skirt) {
-    rect(shade, -11, 6, 22, 7);
-    rect(coat, -9, 5, 16, 7);
-    rect(trim, -10, 11, 20, 2);
-  }
   if (!back) {
-    rect(id === 6 || id === 9 ? white : shade, side ? 3 : -3, -4, 6, 14);
+    rect(shade, side ? 3 : -3, -4, 6, 14);
     rect(trim, side ? 4 : 0, -4, 1, 12);
     rect('#4a2834', -9, 4, 18, 3);
     rect(gold, side ? 4 : -2, 4, 5, 3);
-    if (id === 4 || id === 8) rect('#854537', -6, -3, 12, 13);
   }
   // 腰带、短外套、肩甲与职业物件
   rect(shade, -8, 5, 3, 5);
   rect(shade, 5, 6, 3, 4);
-  if (skirt) {
-    for (let i = -8; i <= 8; i += 5) rect(i === -8 ? trim : shade, i, 7, 2, 4);
-    if (id === 6 || id === 9) rect(white, -5, 5, 9, 6);
-  }
   if (id === 0) {
     rect('#15324a', -7, -4, 13, 9);
     rect('#48b5aa', -7, -4, 4, 8);
@@ -363,7 +242,7 @@ export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose
       rect('#f5904f', -4, 1, 8, 1);
       rect('#78cfcc', -5, -3, 10, 2);
     }
-  } else if (id === 1 || id === 3 || id === 11 || id === 15) {
+  } else {
     if (back) {
       rect(shade, -9, -6, 18, 17);
       rect(coat, -6, -6, 12, 16);
@@ -377,25 +256,6 @@ export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose
       rect('#783239', -9, 4, 5, 5);
       rect(trim, -8, 5, 3, 1);
     }
-    if (id === 3 || id === 15) {
-      rect('#8692c2', -12, -6, 7, 6);
-      rect(white, -12, -6, 6, 2);
-      rect(gold, -12, -1, 7, 1);
-    }
-  } else if (id === 4 || id === 8 || id === 12 || id === 13) {
-    rect('#4e2934', -7, 2, 14, 3);
-    rect(gold, 1, 2, 3, 2);
-    rect('#b06839', -6, 3, 5, 5);
-    rect('#eb9950', -6, 3, 5, 1);
-    if (id === 4) {
-      rect('#aeafb9', -10, 3, 3, 9);
-      rect('#dfd8bb', -13, 1, 9, 4);
-    }
-  }
-  if ([5, 7, 10, 14].includes(id)) {
-    for (let j = 0; j < 17; j++)
-      rect(j % 4 === 0 ? shine : hair, -11 + Math.sin(j * 0.45 + t * 3) * 1.5, -12 + j, 5, 1);
-    if (id === 10 || id === 14) rect(trim, -13, 3, 7, 3);
   }
   rect(trim, -10, -7, 20, 4);
   rect(white, -7, -7, 6, 1);
@@ -405,12 +265,12 @@ export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose
     rect('#51deff', -1, -5, 2, 3);
     rect(white, -1, -5, 1, 1);
   }
-  if (id === 1 || id === 3) rect(trim, -10, -4, 4, 6);
+  if (id === 1) rect(trim, -10, -4, 4, 6);
 
   const blink = (t * 1.19) % 4.1 < 0.11;
   ctx.drawImage(head(id, side, back, blink), -24, rig.head.y - bodyY);
   ctx.restore();
-  if (id === 1 || id === 3 || id === 11) {
+  if (id === 1) {
     for (let i = 0; i < 15; i++) {
       const tail = i;
       const flutter = Math.sin(t * 6 - i * 0.5) * (pose.moving ? 2 : 1);

@@ -21,12 +21,12 @@ counter=repo/'public/assets/ai/interiors/morningstar-guild/guild_reception_count
 Image.open(counter).convert('RGBA').save(s/'counter.png')
 receipt['counter']={'source':str(counter.relative_to(repo)),'size':Image.open(counter).size}
 # Record exact unchanged frozen front source and old resident parts rather than recreating them.
-for f in [repo/'art-source/hd-pair/front-walk-v5/mira/input.json',repo/'public/assets/actors/residents/2-parts.png',repo/'public/assets/ai/portraits-hd/mira.png',old,counter]:
+for f in [repo/'art-source/characters/front-walk-v5/mira/input.json',repo/'.verify/resident-input/2-parts.png',repo/'public/assets/ai/portraits-hd/mira.png',old,counter]:
     receipt[str(f.relative_to(repo))]={'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
 (p/'parts-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
 # Reuse the original frozen front HD part pixels in the profession action.
 # Keep the original full arms; subdivide at the actual sleeve turn for separate elbow and wrist.
-front=repo/'art-source/hd-pair/front-walk-v5/mira'
+front=repo/'art-source/characters/front-walk-v5/mira'
 frozen=json.loads((front/'input.json').read_text())
 scale=.08; actor_origin=[192,192]; native_foot=[352,1041]
 def wpos(x,y):return [actor_origin[0]+(x-native_foot[0])*scale,actor_origin[1]+(y-native_foot[1])*scale]

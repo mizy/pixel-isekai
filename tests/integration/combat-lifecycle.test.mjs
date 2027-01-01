@@ -1,3 +1,4 @@
+import {creaturePacks} from '../creature-assets.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -14,7 +15,7 @@ const { createCpuArena } = await load('memory');
 const { stepBoss, stepCharge } = await load('combat');
 const { creaturePose, departure, sampleDeparture } = await load('animation');
 const { simulationCreature, ELITE_STRIKE } = await load('data');
-const atlas = JSON.parse(readFileSync('src/assets/atlases/creatures.json'));
+const atlas = creaturePacks();
 const skin = (kind) => ({ kind, rig: atlas[kind].rig });
 const dt = 1 / 60;
 const rng = { behavior: () => 0.5, effects: () => 0.5 };
@@ -432,14 +433,27 @@ test('命中顿帧期间主角姿态和退场冻结在同一战斗步，环境�
   assert.equal(g.entities.paperAt().frame, 0);
 });
 
-test('画偶清场同帧呈现真身与纸影，回放单体查询不重复结算或移动主游标', () => {
+function galleryFight(seed,weapon){
   const { replay } = sim.run({
-    seed: 13, map: 'studio-gallery', seconds: 12,
+    seed, map: 'studio-gallery', seconds: 12,
     units: [
-      { type:'hero', team:'A', weapon:'hunting_bow', level:8, ai:'aggressive', at:[260,120] },
+      { type:'hero', team:'A', weapon, level:8, ai:'aggressive', at:[260,120] },
       { type:'faceless_puppet', team:'B', at:[224,120] },
     ],
   }, { replay:true });
+  return replay;
+}
+
+test('弓手先击杀纸影时，真身死亡不再重复清场',()=>{
+  const replay=galleryFight(13,'hunting_bow');
+  const echo=replay.events.find(e=>e.kind==='echo');
+  assert.ok(echo);
+  assert.equal(replay.events.filter(e=>e.kind==='death'&&e.target===echo.target).length,1);
+  assert.equal(replay.events.some(e=>e.kind==='dismiss'),false);
+});
+
+test('画偶清场同帧呈现真身与纸影，回放单体查询不重复结算或移动主游标', () => {
+  const replay=galleryFight(4,'iron_sword');
   const dismiss = replay.events.find(e=>e.kind==='dismiss');
   const { tick, target } = dismiss, clock = replay.frames[tick].clock;
   const reader = decode(replay);

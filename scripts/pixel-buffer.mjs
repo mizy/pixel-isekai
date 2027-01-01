@@ -28,7 +28,7 @@ function chunk(type, data) {
   crc.writeUInt32BE(crc32(td), 0);
   return Buffer.concat([len, td, crc]);
 }
-export function writePng(file, buf) {
+export function encodePng(buf) {
   const { w, h, data } = buf;
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(w, 0);
@@ -46,7 +46,10 @@ export function writePng(file, buf) {
     chunk('IDAT', zlib.deflateSync(raw, { level: 9 })),
     chunk('IEND', Buffer.alloc(0)),
   ]);
-  fs.writeFileSync(file, png);
+  return png;
+}
+export function writePng(file, buf) {
+  fs.writeFileSync(file,encodePng(buf));
 }
 
 // ---------------- pixel buffer helpers ----------------

@@ -1,5 +1,7 @@
-import { actorProduction } from '../../../src/assets/index.ts';
-import { image, timeline } from './controls.js';
+import { residentLook } from '../../../src/assets/index.ts';
+import {resident} from './actors.js';
+import { paintChapterFrame,assembleStory } from '../../../src/animation/index.ts';
+import { data, image, timeline } from './controls.js';
 
 export function joinCandidates(official, items) {
   return items.map((r) => {
@@ -25,7 +27,44 @@ export function joinCandidates(official, items) {
   });
 }
 
+// Registered projects already have foot-relative 25 fps transforms. Keep the
+// same framing for every view and frame, including clips with empty lead-in.
+async function publishedPlayer(key, ui, directions) {
+  const root = '/assets/chapter-one/' + key;
+  const project=await data(root+'.json');
+  const file=project.texture;
+  const {poses,cuts}=project;
+  const sheets=file?await resident(residentLook(project.actor==='traveler_forest'?'ranger':project.actor).cell):undefined;
+  const texture=await image('/assets/chapter-one/'+(file??key+'.png'));
+  const keys = Object.keys(poses);
+  const render = directions(ui, keys);
+  const clips = Object.entries(poses.down).map(([id, c]) => ({ id, name: id, duration: c.duration / 1000 }));
+  let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+  for (const view of Object.values(poses)) for (const clip of Object.values(view))
+    for (const frame of clip.frames) for (const [part, a, b, c, d, x, y] of frame) {
+      if(!cuts[part].length)continue;
+      const [, , w, h] = cuts[part];
+      left = Math.min(left, x + Math.min(0, a*w) + Math.min(0, c*h));
+      right = Math.max(right, x + Math.max(0, a*w) + Math.max(0, c*h));
+      top = Math.min(top, y + Math.min(0, b*w) + Math.min(0, d*h));
+      bottom = Math.max(bottom, y + Math.max(0, b*w) + Math.max(0, d*h));
+    }
+  if(file){left=Math.min(left,-48);right=Math.max(right,48);top=Math.min(top,-90);bottom=Math.max(bottom,2)}
+  const scale = Math.min(124 / (right - left), 128 / (bottom - top));
+  if (!(scale > 0 && Number.isFinite(scale))) throw Error('正式工程没有有效画面 ' + key);
+  const player = timeline(ui, clips, (ctx, clip, t, solo) => render(ctx, (dir, size) => {
+    const { frames } = poses[dir][clip.id];
+    const frame = frames[Math.min(frames.length - 1, Math.floor(t * frames.length))];
+    const zoom = size * scale;
+    const take=assembleStory(sheets,{ image:texture,cuts,frame,view:dir,actor:project.actor,joints:project.joints?.[dir] });
+    paintChapterFrame(ctx, take, -(left + right) * zoom / 2, -bottom * zoom, zoom);
+  }, solo));
+  player.source = '游戏正式资产 · ' + keys.length + ' 向 · ' + clips.length + ' 个动作';
+  return player;
+}
+
 export async function projectPlayer(d, ui, loadRig, directions) {
+  if (d.registered) return publishedPlayer(d.preview.key, ui, directions);
   const { views, feet } = d.preview;
   const rigs = Object.fromEntries(
     await Promise.all(Object.entries(views).map(async ([k, v]) => [k, await loadRig(v, true)])),
@@ -71,21 +110,6 @@ function region(source, values) {
   if (x < 0 || y < 0 || width <= 0 || height <= 0 || x + width > source.width || y + height > source.height)
     throw Error('分件超出源图范围');
   return { x, y, width, height, pivotX, pivotY };
-}
-export async function garmentParts(outfit) {
-  const parts = {};
-  for (const slot of ['coat', 'trousers']) {
-    const item = outfit[slot + 'Art'];
-    if (!item) continue;
-    const source = await image(item.image);
-    const entries = Object.entries(item.config.parts);
-    if (!entries.length) throw Error('缺服装分件');
-    for (const [id, part] of entries) {
-      if (actorProduction.parts[id]?.slot !== slot) throw Error('分件槽位不匹配 ' + id);
-      parts[id] = { source, ...region(source, part) };
-    }
-  }
-  return Object.keys(parts).length ? parts : undefined;
 }
 export async function heldArt(preview) {
   const source = await image(preview.image);

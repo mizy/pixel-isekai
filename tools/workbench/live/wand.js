@@ -1,7 +1,10 @@
-import { ACTIVE_SKILL_BY_ID, ACTION_SAMPLING, FROST_RADIUS } from '../../../src/data/index.ts';
+import { ACTIVE_SKILL_BY_ID, ACTION_SAMPLING, FROST_RADIUS, heavyPower } from '../../../src/data/index.ts';
 import { sampleActorRig, sampleHeroCast, drawSkin } from '../../../src/animation/index.ts';
-import { sigil, impact } from '../../../src/effects/index.ts';
+import { sigil } from '../../../src/effects/index.ts';
 import { heroSheets,resident } from './actors.js';
+import { chargeLight } from '../../../src/animation/index.ts';
+import { lightOrb } from './light-orb.js';
+import { fireball,rangedGroup } from './finishers.js';
 import { timeline } from './controls.js';
 import { sparringPartner } from './pursuit.js';
 import { sparring } from './sparring.js';
@@ -10,14 +13,32 @@ import { weaponBranch } from './weapon-branches.js';
 import { target } from '../../art/one-hand/feedback.js';
 
 const heading=dir=>['right','se','down','sw','left','nw','up','ne'].indexOf(dir)*Math.PI/4;
-export function staffClip(id){
-  const skill=ACTIVE_SKILL_BY_ID[id],ice=id==='frost';
-  const dur=skill.windup+Math.max(.52,ACTION_SAMPLING.releaseSeconds);
-  return {id:'cut0',stage:0,kind:'wand',name:formName(id),spell:skill.presentation,
-    duration:dur,dur,hitAt:skill.windup,flight:ice?0:.34,reach:ice?FROST_RADIUS-6:114,
-    radius:ice?FROST_RADIUS:0,distance:0,recoil:0,trait:{hold:0},color:skill.color,
-    reaction:ice?3:2,tier:1,last:true};
+export function staffClip(id,stage=0){
+  const neutral=id==='neutral',skill=neutral?{windup:.14,presentation:'neutral',color:'#a6deff'}:ACTIVE_SKILL_BY_ID[id],ice=id==='frost',last=ice||stage===2;
+  const hitAt=ice?skill.windup:[skill.windup,.11,.24][stage];
+  const flight=ice?0:[.16,.17,.27][stage];
+  const dur=hitAt+(ice?.52:flight+(last?.4:.15));
+  const name=ice?formName(id):neutral?['光弹','双重光弹','魔力爆发'][stage]:['引火','追焰','爆炎火球'][stage];
+  return {id:'cut'+stage,stage,kind:'wand',name,spell:skill.presentation,
+    duration:dur,dur,hitAt,flight,reach:ice?FROST_RADIUS-6:114,
+    radius:ice?FROST_RADIUS:last?65:0,distance:0,recoil:last&&!ice?24:0,trait:{hold:0},color:skill.color,
+    reaction:last?3:2,tier:stage,last};
 }
+export function wandHeavy(id){
+  const ice=id==='frost',step=staffClip(id,ice?0:2);
+  const profile={seconds:ice?.7:.84,name:ice?'霜裂冰环':id==='neutral'?'天降光球':'烈日爆炎'};
+  return {profile,
+    prepare(elapsed){return {...step,charging:true,power:Math.min(1,elapsed/profile.seconds)}},
+    release(elapsed){
+      const power=heavyPower(profile,elapsed);
+      if(!power)return;
+      const sky=id==='neutral',flight=sky?.42:step.flight;
+      const dur=step.dur-step.hitAt+.08+flight-step.flight;
+      return {...step,sky,flight,chargeTime:elapsed,heavy:true,power,name:profile.name,tier:2,hitAt:.08,dur,duration:dur,
+        radius:step.radius*(1+.42*power),recoil:step.recoil*(1+power)};
+    }};
+}
+const chain=id=>id!=='frost'?[0,1,2].map(i=>staffClip(id,i)):[staffClip(id)];
 
 function burst(c,clip,age,angle,tip,unit,hit,light){
   const color=clip.color;
@@ -37,25 +58,7 @@ function burst(c,clip,age,angle,tip,unit,hit,light){
       c.beginPath();c.moveTo(x-3,y);c.lineTo(x+Math.cos(a)*h*.34,y-h);c.lineTo(x+3,y);c.fill();
     }
   }else{
-    const x=tip.x/unit,y=tip.y/unit;
-    const distance=hit?(clip.range??clip.reach):155;
-    const vx=distance*Math.cos(angle)-x,vy=distance*Math.sin(angle)-38-y;
-    const u=age/clip.flight;
-    for(const a of [-.32,0,.32]){
-      if(hit&&!a&&u>=1){
-        if(light&&age-clip.flight<.14)impact(c,x+vx,y+vy,20,(age-clip.flight)/.14,color);
-        continue;
-      }
-      for(let i=light?7:0;i>=0;i--){
-        const f=u-i*.032;
-        if(f<0)continue;
-        const px=x+f*(vx*Math.cos(a)-vy*Math.sin(a)),py=y+f*(vy*Math.cos(a)+vx*Math.sin(a));
-        c.globalAlpha=(1-i/8)*Math.max(0,Math.min(1,(1.42-u)*3));
-        c.fillStyle=i?'#ff7635':color;
-        c.beginPath();c.arc(px,py,(a?4:5.5)*(1-i*.09),0,2*Math.PI);c.fill();
-        if(!i){c.fillStyle='#fff7c6';c.fillRect(px-2,py-2,4,4);}
-      }
-    }
+    (clip.spell==='neutral'?lightOrb:fireball)(c,clip,age,angle,{x:tip.x/unit,y:tip.y/unit},light);
   }
   c.restore();
 }
@@ -68,22 +71,23 @@ export async function wandPlayer(row,ui,render){
   const fx=ui.select('特效',['开启','关闭']);
   const enabled=()=>fx.value==='0';
   const [skin,hero,...others]=await Promise.all([sparringPartner(),heroSheets(),...row.cast.map(async a=>{
-    const {cast,castBack,skins}=await resident(a.cell);
-    return {cast,castBack,skins};
+    return resident(a.cell);
   })]);
   function rig(dir,pose,scale){
     const i=Number(role.value)-1;
     const sheets=i<0?hero:others[i];
     return sampleActorRig(sheets,row.cast[i]?.cell??0,{dir:'down',phase:0,time:0,aimAngle:heading(dir),
-      starStaff:ACTIVE_SKILL_BY_ID[pick.value].presentation,...pose},{x:0,y:0},scale).live;
+      starStaff:pick.value==='neutral'?'neutral':ACTIVE_SKILL_BY_ID[pick.value].presentation,...pose},{x:0,y:0},scale).live;
   }
-  const player=timeline(ui,[staffClip(pick.value)],(ctx,clip,t,solo)=>{
+  const player=timeline(ui,chain(pick.value),(ctx,clip,t,solo)=>{
     const seconds=t*clip.dur,age=seconds-clip.hitAt;
-    const cast=age<0?sampleHeroCast(0,-age,clip.hitAt):sampleHeroCast(ACTION_SAMPLING.releaseSeconds-age);
+    const start=clip.heavy?.88*clip.power:0;
+    const cast=clip.charging?ACTION_SAMPLING.castWindup*(.88+.035*Math.sin(clip.clock*7))*clip.power:
+      age<0?sampleHeroCast(0,-age*(1-start),clip.hitAt):sampleHeroCast(ACTION_SAMPLING.releaseSeconds-age);
     const hit=solo?clip.hit:result.value==='0';
     render(ctx,(dir,size)=>{
-      const angle=heading(dir),duel=!solo&&size===2&&Math.abs(Math.sin(angle))<.01;
-      const scale=solo?2.35:duel?4.4:size===1?1.45:3.1;
+      const angle=clip.heading??heading(dir),duel=!solo&&size===2&&Math.abs(Math.sin(angle))<.01;
+      const scale=solo?2.35:duel?3.8:size===1?1.45:3.1;
       const unit=scale/2.6;
       ctx.save();
       if(!solo&&size===1){
@@ -92,15 +96,23 @@ export async function wandPlayer(row,ui,render){
       if(!solo)ctx.translate(duel?-Math.cos(angle)*clip.reach*unit*.5:0,size===1?-28:-70);
       if(duel){
         ctx.save();ctx.scale(Math.cos(angle)*unit,unit);
-        target(ctx,{clip,distance:0,contact:0,release:0},(age-clip.flight)*1000,true,skin,hit,seconds*1000);
+        const part={clip,distance:0,contact:0,release:0},elapsed=(age-clip.flight)*1000;
+        if(clip.flight)rangedGroup(ctx,part,elapsed,skin,hit,seconds*1000);
+        else target(ctx,part,elapsed,true,skin,hit,seconds*1000);
         ctx.restore();
       }
-      const live=rig(dir,{cast},scale);
-      if(enabled()&&age<0)sigil(ctx,live.tip.x,live.tip.y,unit*(7+13*cast),cast*.6,clip.color);
+      const live=rig(dir,{cast,aimAngle:angle},scale);
+      if(enabled()&&age<0)sigil(ctx,live.tip.x,live.tip.y,unit*(7+13*cast),clip.charging?(clip.clock*.43)%1:cast*.6,clip.color);
       drawSkin(ctx,live);
-      if(age>=0){
-        const release=rig(dir,{cast:ACTION_SAMPLING.castWindup},scale);
-        burst(ctx,clip,age,angle,release.cast,unit,hit,enabled());
+      if(clip.charging&&enabled())chargeLight(ctx,live.tip,unit,clip.power,clip.color,clip.clock,'wand',angle);
+      if(clip.sky&&age<0)burst(ctx,clip,age,angle,live.tip,unit,hit,enabled());
+      if(clip.charging&&clip.spell==='neutral'){
+        burst(ctx,{...clip,sky:true,radius:clip.radius*(1+.42*clip.power)},0,angle,live.tip,unit,hit,enabled());
+      }else if(clip.shot?!clip.shot.paint:age>=0){
+        const release=rig(dir,{cast:ACTION_SAMPLING.castWindup,aimAngle:angle},scale);
+        const paint=(pen,elapsed,fx)=>burst(pen,clip,elapsed,angle,release.cast,unit,hit,fx);
+        if(clip.shot)clip.shot.paint=paint;
+        else paint(ctx,age,enabled());
       }
       ctx.restore();
     },solo);
@@ -108,8 +120,9 @@ export async function wandPlayer(row,ui,render){
   player.drawBase=(ctx,dir,pose)=>drawSkin(ctx,rig(dir,pose,2.35));
   player.canGuard=false;
   player.source='星辉法杖 · 实时渲染';
-  player.summary='遗物施法 · 左右放大查看对练 · 动作试玩按 J 施放所选招式';
+  player.heavy=()=>wandHeavy(pick.value);
+  Object.defineProperty(player,'summary',{get:()=>player.clips.map(c=>c.name).join(' → ')+' · 左右放大查看对练 · 自动索敌 · 长按 J 松手重击'});
   player.createTarget=()=>sparring(skin,player.clips,player.clips,()=>true,enabled);
-  pick.addEventListener('input',()=>player.setClips([staffClip(pick.value)]));
+  pick.addEventListener('input',()=>player.setClips(chain(pick.value)));
   return player;
 }

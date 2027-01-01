@@ -1,6 +1,8 @@
+import {paintChapter} from '../../animation';
+import {chapterCast} from '../overworld/chapterPainting';
 import { drawDungeonLevel } from './level';
 import { dungeonHud } from './hud';
-import { H, W } from '../../data';
+import { clothingCuts, H, W } from '../../data';
 import * as UI from '../../ui';
 import { drawDungeonDeadOverlay, drawDungeonHud } from '../../ui';
 import type { Presentation } from '../overworld/presentation';
@@ -8,7 +10,7 @@ import type { Presentation } from '../overworld/presentation';
 export function createDungeonPainting(
   session: Pick<
     Presentation,
-    | 'dungeon'
+    | 'dungeon' | 'defense' | 'jump' | 'pendingSkill' | 'dash' | 'suppressImpacts'
     | 'motionTime'
     | 'exits'
     | 'worldTransform'
@@ -21,6 +23,7 @@ export function createDungeonPainting(
     | 'player'
     | 'items'
     | 'heroPortrait'
+    | 'equipment'
     | 'assets'
     | 'drawHeroSprite'
     | 'renderSlash'
@@ -69,6 +72,9 @@ export function createDungeonPainting(
       width: d.data.width, height: d.data.height, staticCanvas: () => d.data.staticCanvas, lamps: d.data.lamps,
       player: session.player, boss: d.boss, monsters: d.monsters, exits: session.exits, motionTime: session.motionTime, sprites: session.assets.sprites,
     }, () => session.drawHeroSprite(ctx, camX, camY));
+    if(d.data.width===512&&d.data.height===320)
+      paintChapter(ctx,session.assets.actors,'dungeon_interior','down','dungeon_torches',session.time,256-camX,320-camY,.5);
+    chapterCast(ctx,session,camX,camY);
     session.renderLockOn(ctx, camX, camY);
     session.renderFloaters(ctx, camX, camY);
     session.panelTransform();
@@ -118,7 +124,7 @@ export function createDungeonPainting(
     });
     session.panelTransform();
     if (session.mode === 'dialogue' && session.dialogue)
-      UI.drawDialogue(ctx, session.assets, session.dialogue, session.time, session.input.touchMode);
+      UI.drawDialogue(ctx, session.assets, session.dialogue, session.time, session.input.touchMode, 'manual',clothingCuts(session.equipment?.kit));
     if (session.mode === 'pause') session.renderPause(ctx);
     if (session.mode === 'help') UI.drawHelpOverlay(ctx, session.assets, session.input.touchMode);
     if (session.mode === 'dead') drawDungeonDeadOverlay(ctx, session.assets, session.deathT);

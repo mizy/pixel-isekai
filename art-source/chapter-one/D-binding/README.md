@@ -18,8 +18,8 @@
 
 ## 看证据
 
-- [独立身份/近景审查](review.html)：20身份均列实际位置、原活动/候选路线、原阶段采样或候选对白、动作源目录、原头像/优先近景，含四共享槽截图、实际工厂近景。
+- [独立身份/近景审查](http://127.0.0.1:5219/review#art/chapter-one/D-binding/review)：20身份均列实际位置、原活动/候选路线、原阶段采样或候选对白、动作源目录、原头像/优先近景，含四共享槽截图、实际工厂近景。
 - 58图/79真实离线链接，于844×390、568×320检查所有图解码与过滤筛选20→15→1→4、原源文件存在、无页面错误。
-- 重建（项目根目录）：`node art-source/chapter-one/D-binding/build.mjs`，`node art-source/chapter-one/D-binding/portrait-framing.mjs`，再次 build.mjs 绑定新构图收据，之后 portrait-proof.mjs、factory-check.mjs、make-review.mjs、browser-check.cjs。只在独立美术路径写入结果。
+只在独立美术路径写入结果。
 
 正式运行时接入要求：以原NPC/POI身份为唯一键，先核对6个专用近景输出、共享槽4组的所有使用者，选择原正式登记接口，不盲目覆盖槽位或复制现存角色。审片验收后再写主线。

@@ -1,3 +1,4 @@
+import {weaponPose} from '../../data';
 import { chain } from './arm-chain';
 import { oblique,sampleAction,type FramePose } from '../transitions/action';
 import type { articulateHumanoid } from './humanoid';
@@ -16,7 +17,7 @@ export function carryPolearm(rig:Rig,p:FramePose,feet:Point):Rig{
   if(!front||!rear)return rig;
   const blade=layers[index],unit=Math.abs(blade.scaleX),sign=p.dir==='left'?-1:1;
   const diagonal=oblique(p),side=action.view==='side';
-  const staff=p.weapon==='oak_staff';
+  const staff=weaponPose(p.weapon).grip==='staff';
   const stage=p.stage??0;
   const angle=side?sign*(Math.PI/2+(diagonal==='ne'?-1:diagonal==='se'?1:0)*Math.PI/4)
     :p.dir==='up'?0:Math.PI;
@@ -28,12 +29,17 @@ export function carryPolearm(rig:Rig,p:FramePose,feet:Point):Rig{
     const drive=ease((t+.44)/.44)*(1-ease((t-.12)/.64));
     const sweep=staff?Math.sin(Math.PI*t)*[.96,-1.04,1.26][stage]:
       stage===2?Math.sin(Math.PI*t)*1.05:stage===1?-.11:.06;
-    const rotation=moving?sign*(.32+.06*Math.sin(action.phase*2*Math.PI)):
+    const requested=moving?sign*(.32+.06*Math.sin(action.phase*2*Math.PI)):
       angle*level+sign*sweep*level*(staff||stage===2?1:1-drive);
+    // Keep a rigid shaft in profile. Turn through the contact, then
+    // lift the point before the trailing end passes the supporting foot.
+    const maxDrop=Math.asin(Math.min(1,Math.max(0,(feet.y-front!.shoulder.y-length*.29-unit)/
+      (unit*(staff?2.42:2.72)*(blade.part.tipLength??blade.part.pivotY)))));
+    const rotation=side&&!diagonal?sign*Math.min(Math.PI/2+maxDrop,sign*requested):requested;
     const dx=Math.sin(rotation),dy=-Math.cos(rotation);
     const origin=front!.shoulder;
-    const hand={x:origin.x+length*sign*((side ? .72 : .36)*(1-level)+
-        (side ? .28+(staff ? .53 : .66)*drive : .18)*level),
+    const hand={x:origin.x+length*sign*((side ? .91 : .64)*(1-level)+
+        (side ? .19+(staff ? .62 : .75)*drive : .18)*level),
       y:origin.y+length*(-.31*(1-level)+level*(side?(stage===1 ? .28 : .09):.45*dy))};
     // Solve both wrist targets together. Translating the pair keeps both palms on
     // the shaft even as a three-quarter view separates the projected shoulders.

@@ -1,7 +1,7 @@
 import {reference} from './palette.mjs';
 import {render,recipe,actions} from './model.mjs';
 const host=document.querySelector('#producer');
-host.innerHTML='<button type="button">＋ 装配与生产</button> <a href="compare.html">同步审片 ↗</a>';
+host.innerHTML='<button type="button">＋ 装配与生产</button>';
 const panel=document.createElement('dialog');
 panel.id='assembly';
 document.body.append(panel);

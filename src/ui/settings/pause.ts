@@ -3,10 +3,11 @@ import type { Assets } from '../../assets';
 import { COLOR, H, W } from '../../data';
 import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 
-export const PAUSE_UI = Object.freeze({ px: 108, py: 6, pw: 264, ph: 236, rows: 85, bagX: 130, mapX: 244, quickY: 40, quickW: 106, quickH: 38 } as const);
+export const PAUSE_UI = Object.freeze({ px: 108, py: 6, pw: 264, ph: 258, rows: 85, bagX: 130, mapX: 244, quickY: 40, quickW: 106, quickH: 38 } as const);
 export const HELP_UI = Object.freeze({ px: 36, py: 12, pw: 408, ph: 246 } as const);
 
 export interface PauseView {
+  book?:Readonly<{page:number;pages:number;lines:readonly Readonly<{date:string;text:string}>[]}>;
   sel: number;
   mapVisible?: boolean;
   saveFailed: boolean;
@@ -26,12 +27,13 @@ export function pauseChoiceAt(x: number, y: number, confirm: boolean): number | 
   const step = confirm ? 28 : 30;
   if (x < left || x > W - left || dy < 0 || dy % step >= (confirm ? 24 : 25)) return null;
   const row = Math.floor(dy / step);
-  return row < (confirm ? 2 : 4) ? row : null;
+  return row < (confirm ? 2 : 5) ? row : null;
 }
 
 export function drawPauseMenu(ctx: CanvasRenderingContext2D, a: Assets, view: PauseView, time: number): void {
   ctx.fillStyle = 'rgba(5,7,18,0.74)';
   ctx.fillRect(0, 0, W, H);
+  if(view.book)return drawBook(ctx,a,view.book);
   const { px, py, pw, ph } = PAUSE_UI;
   drawPanel(ctx, a.panel, px, py, pw, ph);
   drawText(ctx, '菜单 · 已暂停', 130, py + 10, 13, COLOR.gold, 'left', 800);
@@ -47,7 +49,7 @@ export function drawPauseMenu(ctx: CanvasRenderingContext2D, a: Assets, view: Pa
   }
   quick(PAUSE_UI.bagX, view.touch ? '行囊' : '行囊  B', '装备 · 技能 · 角色', COLOR.gold);
   quick(PAUSE_UI.mapX, view.touch ? '小地图' : '小地图  M', view.mapVisible ? '已开启 · 可关闭' : '已关闭 · 可开启', COLOR.cyan);
-  const options = ['继续冒险', '操作说明', `音效：${view.audioOn ? '开' : '关'}`, '返回标题'];
+  const options = ['继续冒险', '操作说明', `音效：${view.audioOn ? '开' : '关'}`, '返回标题',view.touch?'世界历史书':'世界历史书  H'];
   for (let i = 0; i < options.length; i++) {
     const oy = PAUSE_UI.rows + i * 30;
     const sel = view.sel === i;
@@ -128,7 +130,7 @@ export function drawHelpOverlay(ctx: CanvasRenderingContext2D, a: Assets, touch 
       ]
     : [
         ['WASD / 方向键', '在晨星镇、野外与地牢内部移动'],
-        ['Shift', '按住慢走，松开跑步。普攻和技能优先对准最近目标（金色准星）'],
+        ['Shift', '按住加速跑，松开跑步。普攻和技能优先对准最近目标（金色准星）'],
         ['J', '三段连击（连段窗口 + 输入缓冲；第 3 段重击击退）'],
         ['K / L / U', '三个技能槽，F 键随时使用画笔（像素改写）'],
         ['E / 空格', '交谈、调查、采集、落墨、进地牢、推进对话'],
@@ -158,15 +160,22 @@ export function drawHelpOverlay(ctx: CanvasRenderingContext2D, a: Assets, touch 
 export type PauseResult = Readonly<{
   sel: number;
   confirm: 0 | 1 | null;
-  action: 'bag' | 'map' | 'resume' | 'help' | 'audio' | 'title' | null;
+  action: 'history'|'previous'|'next'|'closeBook'|'bag' | 'map' | 'resume' | 'help' | 'audio' | 'title' | null;
   /** 激活命令之前的菜单音次数，包括方向键移动、开启和取消确认。 */
   moves: number;
 }>;
 
 export function pauseIntent(
-  view: Readonly<Pick<PauseView, 'sel' | 'confirm'>>,
+  view: Readonly<Pick<PauseView, 'sel' | 'confirm' | 'book'>>,
   { click, pressed }: PanelInput,
 ): PauseResult {
+  if(view.book){
+    const hit=click&&click.y>=bookY&&click.y<bookY+36?
+      bookButtons.find(b=>click.x>=b.x&&click.x<b.x+108)?.action:undefined;
+    const action=pressed('escape')||pressed('p')||pressed('h')?'closeBook':
+      pressed('arrowleft')||pressed('a')?'previous':pressed('arrowright')||pressed('d')?'next':hit??null;
+    return {sel:view.sel,confirm:null,action,moves:action?1:0};
+  }
   const confirming = view.confirm !== null;
   const choice = click ? pauseChoiceAt(click.x, click.y, confirming) : null;
   const cancel = pressed('escape') || pressed('p');
@@ -185,6 +194,7 @@ export function pauseIntent(
       : { sel, confirm: null, action: null, moves: 1 };
   }
   if (!cancel) {
+    if(choice===4||pressed('h'))return {sel,confirm:null,action:'history',moves:0};
     const hit = (x: number) => click && click.x >= x && click.x < x + PAUSE_UI.quickW &&
       click.y >= PAUSE_UI.quickY && click.y < PAUSE_UI.quickY + PAUSE_UI.quickH;
     if (hit(PAUSE_UI.bagX) || pressed('b')) return { sel, confirm: null, action: 'bag', moves: 0 };
@@ -207,4 +217,30 @@ export function pauseIntent(
   return action
     ? { sel, confirm: null, action, moves }
     : { sel, confirm: 0, action: null, moves: moves + 1 };
+}
+
+const bookY=208;
+const bookButtons=[
+  {x:52,label:'◀ 上一页',action:'previous'},
+  {x:186,label:'返回菜单',action:'closeBook'},
+  {x:320,label:'下一页 ▶',action:'next'},
+] as const;
+
+function drawBook(ctx:CanvasRenderingContext2D,a:Assets,book:NonNullable<PauseView['book']>){
+  drawPanel(ctx,a.panel,20,10,440,250);
+  drawText(ctx,'世界历史书',42,24,15,COLOR.gold,'left',800);
+  drawText(ctx,'晨星镇 · 山麓街',240,27,12,COLOR.cyan,'center',700);
+  drawText(ctx,(book.page+1)+' / '+book.pages,436,27,12,COLOR.textDim,'right',600);
+  drawInnerBox(ctx,36,50,408,149,.65);
+  if(!book.lines.length)drawText(ctx,'街上还没有留下见闻',240,116,13,COLOR.textDim,'center',600);
+  book.lines.forEach(({date,text},i)=>{
+    const y=58+i*24;
+    drawText(ctx,date,46,y,10,COLOR.gold,'left',600);
+    drawText(ctx,text,142,y,12,'#fff6d8','left',600);
+  });
+  for(const b of bookButtons){
+    const dim=b.action==='previous'?book.page===0:b.action==='next'&&book.page+1===book.pages;
+    drawInnerBox(ctx,b.x,bookY,108,36,dim?.3:.85);
+    drawText(ctx,b.label,b.x+54,bookY+10,13,dim?COLOR.textDim:COLOR.gold,'center',700);
+  }
 }

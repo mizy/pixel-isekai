@@ -1,8 +1,9 @@
+import {chapterTasks,type Errands} from './errands';
 import { advanceQuest, normalizeQuest, type Branch, type QuestEvent, type QuestState } from './pond';
 import { isValleyChoice, type ValleyChoice, type MonsterRole } from '../data';
 import { advanceToEpilogue, ST } from '../story';
 
-type QuestProgress = { stage:number; kills:number; herbsPicked:number; totalKills:number; edgeTouched:number; portalUsed:boolean; valleyChoice?:ValleyChoice };
+type QuestProgress = { errands?:Errands; stage:number; kills:number; herbsPicked:number; totalKills:number; edgeTouched:number; portalUsed:boolean; valleyChoice?:ValleyChoice };
 export function dungeonSeal(stage: number, rewriteUnlocked: boolean) {
   if (stage === ST.ANCHORS) return rewriteUnlocked ? 'paint' : 'study';
   return stage >= ST.DUNGEON ? 'open' : null;
@@ -72,12 +73,14 @@ function questCommands(state: ReturnType<typeof initialQuest>) {
   function defeat(role: MonsterRole, inDungeon: boolean) {
     state.totalKills++;
     if (inDungeon || (role !== 'normal' && role !== 'guard') || state.stage !== ST.CLEAR) return null;
+    if(state.kills>=3)return null;
     state.kills++;
-    if (state.kills >= 3) {
-      state.stage = ST.DUNGEON_DOOR;
-      return { kills: state.kills, reward: { coin: 20, ink: 10 } } as const;
-    }
     return { kills: state.kills, reward: null } as const;
+  }
+
+  function settleClear(){
+    if(state.kills<3||!advance(ST.CLEAR,ST.DUNGEON_DOOR))return null;
+    return {coin:20,ink:10} as const;
   }
 
   function restore(snapshot: QuestSnapshot, restoredSide: QuestState = side) {
@@ -91,6 +94,7 @@ function questCommands(state: ReturnType<typeof initialQuest>) {
   }
 
   return {
+    errands:chapterTasks(state),
     read: (): QuestSnapshot => Object.freeze({ ...state }),
     readSide: (): QuestState => side,
     advanceSide,
@@ -134,6 +138,7 @@ function questCommands(state: ReturnType<typeof initialQuest>) {
     gatherHerbs(amount: number) {
       state.herbsPicked += amount;
     },
+    settleClear,
     defeat,
     reconcile,
   };

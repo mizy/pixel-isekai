@@ -1,10 +1,12 @@
+import {assembleStory} from '../../animation';
+import {appendMotion} from './chapterActors';
 import { paintProtection } from './protection';
 import { paintPages, paintRelics } from './pagePainting';
 import { paintRain, street } from './town';
 import { FOREST_TRAVELER_ID, forestTravelerPresentation, moonlit, townWeather } from '../../data';
 import { drawPickup } from '../../assets';
 import { bossChargePreview } from '../../combat';
-import { PLACES, POIS, PROJECTILE_TRAIL, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
+import { ST,PLACES, POIS, PROJECTILE_TRAIL, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
 import { paintBody, paintStone, paintStoneGrit, paintProjectiles } from '../../effects';
 import type { WorldSprite, SceneTextureRef } from '../../graphics';
 import { drawPoiSprite, paintMotion , wildernessCampPoiArt } from '../../world';
@@ -53,7 +55,7 @@ export function createWorldDetails(view: Pick<Presentation,
   'assets' | 'day' | 'world' | 'lowDetail' | 'dungeon' | 'player' | 'flags' | 'poiFound' | 'interactables' |
   'monsters' | 'pickups' | 'arcFx' | 'reviveFxT' | 'suppressImpacts' | 'hours' | 'nightFactor' |
   'renderSlash' | 'renderRespawnFx' | 'renderReviveFx' | 'renderStrongholdAnchors' | 'renderFinaleOmen'
-> & Partial<Pick<Presentation, 'drawn'|'prologue'>>) {
+> & Partial<Pick<Presentation, 'drawn'|'prologue'|'quest'>>) {
   const pages = new Map<string, { key: string; texture: SceneTextureRef }>();
   const motion = new Map<string, WorldSprite>();
   const glyphs = new Map<number, SceneTextureRef>();
@@ -107,15 +109,8 @@ export function createWorldDetails(view: Pick<Presentation,
           sprites.push({ id, x, y, sortY, width, height, anchorY: 0.5, texture: pages.get(id)!.texture });
         };
         const page: Paint = (ctx, left, top) => paintPages(ctx, left, top, drawn, day, hours, assets, time);
-        const stroke=view.prologue?.arrival?.stroke ?? 1;
-        tile('sketches',2548,2528,144,pageKey(drawn,sketchFlags)+'/'+stroke,(ctx,left,top)=>{
-          if(stroke===1)return page(ctx,left,top);
-          paintPages(ctx,left,top,id=>id!=='bridge'&&drawn(id),day,hours,assets,time);
-          if(stroke>0){
-            ctx.save();ctx.beginPath();ctx.rect(2530-left,2553-top,76*stroke,30);ctx.clip();
-            page(ctx,left,top);ctx.restore();
-          }
-        });
+        const showSketches=!view.quest||view.quest.stage>=ST.DUNGEON_DOOR||drawn('learn_bridge');
+        if(!view.prologue?.arrival&&showSketches)tile('sketches',2548,2528,144,pageKey(drawn,sketchFlags),page);
         tile('vine', 4200, 2652, 104, pageKey(drawn, caveFlags), page);
         if (moonlit(day, hours)) tile('moon', 3080, 996, 224, 'moon', page);
         tile('home', 2648, 2240, 80, String(drawn('pet')) + Math.floor(hours * 4), page);
@@ -222,6 +217,10 @@ export function createWorldDetails(view: Pick<Presentation,
         const kind = def.id === FOREST_TRAVELER_ID
           ? forestTravelerPresentation(discovery?.travelerOutcome).kind : def.kind;
         const id = 'poi:' + def.id;
+        if(def.id===FOREST_TRAVELER_ID&&kind==='traveler'){
+          const take=view.assets.actors?.chapter?.motion(def.id,'down',opened?'rest_sit':'map_read',time);
+          if(appendMotion(assembleStory(view.assets.actors??undefined,take),id,x,y+8,sprites,.43))continue;
+        }
         const key = id + ':' + kind + ':' + opened;
         let texture = trails.get(key);
         if (!texture) {
@@ -320,7 +319,13 @@ export function createWorldDetails(view: Pick<Presentation,
         width: 24, height: 24, anchorY: 0.5, sortY: pk.y });
     }
     if (!view.suppressImpacts) for (const arc of view.arcFx) {
+      // Falling shafts and tails extend well above the ground footprint.
       const size = 2 * Math.ceil(arc.radius + 24);
+      if(arc.kind==='volley'){
+        local('arc:' + i++,arc.x,arc.y-92,Math.max(272,size),arc.y+16,
+          (ctx,left,top)=>view.renderSlash(ctx,left,top,arc));
+        continue;
+      }
       local('arc:' + i++, arc.x, arc.y, size, arc.y + 16,
         (ctx, left, top) => view.renderSlash(ctx, left, top, arc));
     }

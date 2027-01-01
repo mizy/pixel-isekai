@@ -313,6 +313,17 @@ function actionPose(rig: CreatureRig, m: MotionSource, time: number): CreaturePo
     if(reaction&&elapsed>=0&&elapsed*reaction.fps<reaction.frames)
       return {clip:reaction.id,frame:elapsed*reaction.fps,dir:m.dir};
   }
+  if(base==='idle'&&!m.fieldBoss&&!m.wolfKing&&!m.wildReaction&&!(m.stunT!>0)){
+    const clock=time+Math.abs(m.x*.11+m.y*.07);
+    const age=clock%6;
+    const alternate=Math.floor(clock/6)%2;
+    const id=m.kind==='bristle_boar'?(alternate?'hoof_scrape':'root_ground'):
+      m.kind==='forest_wolf'?(alternate?'crouch_watch':'sniff'):
+      m.kind==='slime'?'observe':m.kind==='goblin'?'look_around':
+      m.kind==='paper_crane'||m.kind==='cave_bat'?'hover_turn':undefined;
+    const take=id&&rig.clips.find(c=>c.id===id);
+    if(take&&age*take.fps<take.frames)return {clip:take.id,frame:age*take.fps,dir:m.dir};
+  }
   const next=m.wolfKing&&m.secondPounce
     ? base==='windup'?'second_windup':base==='attack'?'second_attack':undefined
     : eliteMotion && base === 'windup' ? 'elite_windup' : undefined;

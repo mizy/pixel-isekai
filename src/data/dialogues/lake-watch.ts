@@ -21,5 +21,5 @@ export function lakeWatchDialogue(f: LakeWatchFacts): readonly string[] {
      : f.moonOpen?'看，湖正南岸中间那条月光路出现了！沿水心直向北，天亮前回到岸上；这条路不需要墨。'
      : '那条月光路不是普通的木桥。第一夜起，每三夜月圆，二十点后直到次日五点才出现。现在水上没路，别踩进去。';
   const route='村外草地和湖岸都有魔物巡游。去旧栈桥前备好药，受追击就先回村口；不必把所有发现一次做完。';
-  return [first,memory,route,timing];
+  return [first,memory,...(f.fishing?[]:['旧栈桥边还搁着一根老鱼竿。先等鱼漂有动静再收，早了晚了就再试一次。累了也可以先离开，别为一条鱼硬撑。']),route,timing];
 }

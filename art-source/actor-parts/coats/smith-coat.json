@@ -1,0 +1,387 @@
+{
+  "slot": "coat",
+  "id": "smith-coat",
+  "name": "铁匠围裙",
+  "views": {
+    "down": {
+      "body": {
+        "page": "gear-smith-coat",
+        "uv": [
+          627,
+          52,
+          146,
+          155
+        ],
+        "box": [
+          -149,
+          -10,
+          292,
+          310
+        ],
+        "mode": "replace",
+        "under": [
+          {
+            "page": "gear-smith-coat",
+            "uv": [
+              59,
+              93,
+              82,
+              73
+            ],
+            "box": [
+              88,
+              45,
+              164,
+              146
+            ],
+            "mode": "replace",
+            "tag": "scarf"
+          },
+          {
+            "page": "gear-smith-coat",
+            "uv": [
+              259,
+              50,
+              82,
+              159
+            ],
+            "box": [
+              -207,
+              185,
+              164,
+              318
+            ],
+            "mode": "replace",
+            "tag": "farCoat"
+          },
+          {
+            "page": "gear-smith-coat",
+            "uv": [
+              458,
+              49,
+              83,
+              162
+            ],
+            "box": [
+              38,
+              179,
+              166,
+              324
+            ],
+            "mode": "replace",
+            "tag": "nearCoat"
+          }
+        ]
+      },
+      "farArm": {
+        "page": "gear-smith-coat",
+        "uv": [
+          866,
+          87,
+          67,
+          86
+        ],
+        "box": [
+          -66,
+          -50,
+          134,
+          172
+        ],
+        "mode": "replace"
+      },
+      "nearArm": {
+        "page": "gear-smith-coat",
+        "uv": [
+          68,
+          347,
+          64,
+          86
+        ],
+        "box": [
+          -63,
+          -50,
+          128,
+          172
+        ],
+        "mode": "replace"
+      }
+    },
+    "se": {
+      "farArm": {
+        "page": "gear-smith-coat",
+        "uv": [
+          67,
+          867,
+          65,
+          86
+        ],
+        "box": [
+          -64,
+          -50,
+          130,
+          172
+        ],
+        "mode": "replace"
+      },
+      "body": {
+        "page": "gear-smith-coat",
+        "uv": [
+          222,
+          789,
+          156,
+          242
+        ],
+        "box": [
+          -178,
+          -10,
+          312,
+          484
+        ],
+        "mode": "replace",
+        "under": [
+          {
+            "page": "gear-smith-coat",
+            "uv": [
+              859,
+              613,
+              82,
+              73
+            ],
+            "box": [
+              -205,
+              45,
+              164,
+              146
+            ],
+            "mode": "replace",
+            "tag": "scarf"
+          }
+        ]
+      },
+      "nearArm": {
+        "page": "gear-smith-coat",
+        "uv": [
+          467,
+          867,
+          65,
+          86
+        ],
+        "box": [
+          -64,
+          -50,
+          130,
+          172
+        ],
+        "mode": "replace"
+      }
+    },
+    "right": {
+      "farArm": {
+        "page": "gear-smith-coat",
+        "uv": [
+          269,
+          607,
+          62,
+          86
+        ],
+        "box": [
+          -61,
+          -50,
+          124,
+          172
+        ],
+        "mode": "replace"
+      },
+      "body": {
+        "page": "gear-smith-coat",
+        "uv": [
+          439,
+          529,
+          121,
+          242
+        ],
+        "box": [
+          -147,
+          -10,
+          242,
+          484
+        ],
+        "mode": "replace",
+        "under": [
+          {
+            "page": "gear-smith-coat",
+            "uv": [
+              59,
+              613,
+              82,
+              73
+            ],
+            "box": [
+              -205,
+              45,
+              164,
+              146
+            ],
+            "mode": "replace",
+            "tag": "scarf"
+          }
+        ]
+      },
+      "nearArm": {
+        "page": "gear-smith-coat",
+        "uv": [
+          669,
+          607,
+          62,
+          86
+        ],
+        "box": [
+          -61,
+          -50,
+          124,
+          172
+        ],
+        "mode": "replace"
+      }
+    },
+    "ne": {
+      "farArm": {
+        "page": "gear-smith-coat",
+        "uv": [
+          868,
+          867,
+          63,
+          86
+        ],
+        "box": [
+          -63,
+          -50,
+          126,
+          172
+        ],
+        "mode": "replace"
+      },
+      "body": {
+        "page": "gear-smith-coat",
+        "uv": [
+          17,
+          1049,
+          165,
+          242
+        ],
+        "box": [
+          -170,
+          -10,
+          330,
+          484
+        ],
+        "mode": "replace",
+        "under": [
+          {
+            "page": "gear-smith-coat",
+            "uv": [
+              659,
+              873,
+              82,
+              73
+            ],
+            "box": [
+              -205,
+              45,
+              164,
+              146
+            ],
+            "mode": "replace",
+            "tag": "scarf"
+          }
+        ]
+      },
+      "nearArm": {
+        "page": "gear-smith-coat",
+        "uv": [
+          268,
+          1127,
+          63,
+          86
+        ],
+        "box": [
+          -63,
+          -50,
+          126,
+          172
+        ],
+        "mode": "replace"
+      }
+    },
+    "up": {
+      "farArm": {
+        "page": "gear-smith-coat",
+        "uv": [
+          267,
+          347,
+          65,
+          86
+        ],
+        "box": [
+          -65,
+          -50,
+          130,
+          172
+        ],
+        "mode": "replace"
+      },
+      "nearArm": {
+        "page": "gear-smith-coat",
+        "uv": [
+          467,
+          347,
+          65,
+          86
+        ],
+        "box": [
+          -65,
+          -50,
+          130,
+          172
+        ],
+        "mode": "replace"
+      },
+      "body": {
+        "page": "gear-smith-coat",
+        "uv": [
+          610,
+          268,
+          180,
+          244
+        ],
+        "box": [
+          -180,
+          -10,
+          360,
+          488
+        ],
+        "mode": "replace",
+        "under": [
+          {
+            "page": "gear-smith-coat",
+            "uv": [
+              859,
+              353,
+              82,
+              73
+            ],
+            "box": [
+              -231,
+              25,
+              164,
+              146
+            ],
+            "mode": "replace",
+            "tag": "scarf"
+          }
+        ]
+      }
+    }
+  },
+  "image": "chapter-one/A7-A8-smith/smith-coat.png"
+}

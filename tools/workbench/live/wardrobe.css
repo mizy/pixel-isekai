@@ -1,0 +1,6 @@
+.wardLibrary{width:100%;border-top:1px solid #34435c;padding-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;color:#dce7fb;font-size:13px}
+.wardLibrary>div{background:#142237;padding:8px 4px;border-radius:8px;text-align:center}
+.wardLibrary canvas{display:block;margin:0 auto 6px;width:58px;height:58px;image-rendering:pixelated}
+.wardLibrary small{display:block;color:#91b0ca;margin-bottom:4px}
+#controls:has(.wardLibrary) :is(label,select){max-width:100%;flex-wrap:wrap}
+#viewer:has(.wardLibrary) #stage{max-width:min(100%,86vh)}

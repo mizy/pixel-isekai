@@ -6,4 +6,4 @@
 - 新原创火焰纹理分成六块：蓄力火核、右向双叉弹体与青光前缘、尾焰、接触瞬闪、余烬、散烟。保留原始图生整张透明稿 `source/fire-effect-source.png` 和露娜斜向原稿 `source/luna-diagonal-head-source.png`。各方向直接旋转真实纹理且按目标坐标使用不同真实运动轨迹，不复制四向输出。
 - 用真实 MZ Animate SDK 生成/绑定/采样；八向×三个结果共512帧，实际发射点对杖尖锚定误差小于 1e-5 px。每方向验证接触事件 1/0/0、发射 1/1/0，无提前爆炸、无取消残留、挥空无命中。每个方向包含实际连续帧，原速/慢放/逐帧与方向切换，真实独立 HTML 844×390、568×320无页面请求错误。实际正式游戏接入和施法触控、目标移动及逻辑命中另行统一审核。
 - `studio.json` 按主会话当前候选解析约定注册 skill/project target fire，八向三结果；解析器实际返回0错误。最新主线 47da8f0c 的真实云端技能工厂实测两种窗口下八向×三结果（48 项动态采样），全部显示不同帧，见 factory-check.json 和六张工厂截图；不代表正式游戏接入。
-- 重建：游戏根目录 `python3 art-source/chapter-one/B03/pack.py`，在空项目目录运行 `node art-source/chapter-one/B03/build.mjs`、`python3 art-source/chapter-one/B03/pack-review.py`、`node art-source/chapter-one/B03/make-review.mjs`，实际浏览器测试后再次生成HTML。原始整图与工程内真实纹理全部保留；构建中间分件与 .frames/.review-data 不重复入库。
+原始整图与工程内真实纹理全部保留；构建中间分件与 .frames/.review-data 不重复入库。

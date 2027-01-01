@@ -1,3 +1,4 @@
+import {creaturePacks,serveCreatures} from '../creature-assets.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,7 +12,7 @@ const ports = (await runnerImport(resolve('tests/integration/creature-ports.ts')
   .module;
 // The Node runner does not inline the production Vite define for optional sheets.
 const { config } = await loadConfigFromFile({ command: 'build', mode: 'production' });
-const registry = JSON.parse(readFileSync('src/assets/atlases/creatures.json'));
+const registry = creaturePacks();
 test('every registered rig has a valid hierarchy and matches the staged texture bytes', () => {
   for (const [kind, entry] of Object.entries(registry)) {
     validateCreature(entry.rig);
@@ -19,7 +20,8 @@ test('every registered rig has a valid hierarchy and matches the staged texture 
   }
 });
 
-async function load(t, bad, runtime = ports) {
+async function load(t, bad, runtime = ports, entries = registry) {
+  serveCreatures(t,entries);
   for (const [key, value] of Object.entries({
     __FIELD_BOSS_SHEETS__: JSON.parse(config.define.__FIELD_BOSS_SHEETS__),
     document: { createElement: () => ({ getContext: () => ({ fillRect() {} }) }) },
@@ -164,7 +166,11 @@ test('骑士第 57 步断刃与锁定直刺同向，左右镜像只做一次，�
     close(angles[gpu.indexOf(blade)],blade.rotation);
     for (const change of [{attackT:.4},{attackT:0,stunT:.35},{attackT:0,castT:.5}]) {
       const p = ports.creaturePose(rig,{...m,...change},0);
-      assert.deepEqual(ports.creatureLayers(rig,p),ports.creatureLayers(rig,{clip:p.clip,dir,frame:p.frame}));
+      // Windup shows the diagonal. The thrust uses the cardinal body and turns the hilt independently.
+      const sector=Math.round(Math.atan2(Math.abs(dy),Math.abs(dx))*4/Math.PI);
+      const diagonal=change.castT&&sector===1;
+      const facing=diagonal?{dir:dx<0?'left':'right',diagonal:dy>0?'se':'ne'}:{dir};
+      assert.deepEqual(ports.creatureLayers(rig,p),ports.creatureLayers(rig,{clip:p.clip,...facing,frame:p.frame}));
     }
   }
 });
@@ -208,7 +214,7 @@ test('production snapshot and canvas share boss clocks, including unregistered o
       if(id.endsWith('/src/assets/atlases/creatures.json')) return JSON.stringify(entries);
     }}],
   });
-  const sprites = await load(t, null, runtime);
+  const sprites = await load(t, null, runtime, entries);
   const reader = runtime.createSnapshotReader();
   const king = monster(1,'goblin_king');
   const field = fieldBoss => monster(1,'goblin',{fieldBoss,elite:true});
@@ -337,4 +343,22 @@ test('主画布和深度渲染按同一受击时钟逐层叠亮，退场不带�
     assert.deepEqual(drawn,parts.map(p=>[p.additive?'lighter':'source-over',p.alpha??1]));
     assert.deepEqual([ctx.globalCompositeOperation,ctx.globalAlpha],['source-over',1]);
   }
+});
+
+test('正式索引只登记当前纹理，包缺失、错配或摘要过期时不加载其他版本',async t=>{
+  const {readdirSync}=await import('node:fs');
+  const {loadCreatureSheets,creatureSkin}=await import('./load.mjs').then(m=>m.load('assets'));
+  const index=JSON.parse(readFileSync('src/assets/atlases/creatures.json'));
+  assert.deepEqual(readdirSync('public/assets/monsters/rigs').filter(f=>/\.(png|webp)$/.test(f)).sort(),
+    Object.values(index).map(e=>e.file).sort());
+  for(const [id,{hash,file}] of Object.entries(registry))assert.deepEqual(index[id],{file,hash});
+  const entries={};
+  serveCreatures(t,entries);
+  let calls=0;
+  for(const pack of [null,registry.slime,{...registry.goblin,hash:'expired'}]){
+    entries.goblin=pack;
+    const loaded=await loadCreatureSheets('/assets/',async()=>{calls++;return null},'goblin');
+    assert.equal(creatureSkin(loaded,'goblin'),undefined);
+  }
+  assert.equal(calls,0);
 });

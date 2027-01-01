@@ -1,4 +1,5 @@
 // 第一幕绘制展示：现代 key art、热点、对话、回放/转场与终章裂隙闪回
+import {paintChapter} from '../../animation';
 import type { Assets } from '../../assets';
 import { COLOR, FONT_STACK, H, W } from '../../data';
 import { drawFade, drawGlitch, drawPanel, drawText, wrapText } from '../../ui';
@@ -71,7 +72,12 @@ export function drawProloguePresentation(
   ctx.scale(view.zoom, view.zoom);
   ctx.translate(-view.cropX, -H / 2);
   const art = a.modern?.keyart ?? null;
-  if (art) drawModernBackdrop(ctx, art, view.time);
+  if (art) {
+    drawModernBackdrop(ctx, art, view.time);
+    paintChapter(ctx,a.actors,'modern_room_curtain','down','room_curtain_breeze',view.time,W/2,H,.5);
+    if(view.canvasBeat===1&&view.strokeT<1.12)
+      paintChapter(ctx,a.actors,'modern_room_touch','down','prologue_touch_candidate',view.strokeT,W/2,H,.5);
+  }
   else {
     drawLegacyRoom(ctx, {
       time: view.time,

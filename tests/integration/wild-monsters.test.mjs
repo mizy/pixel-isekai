@@ -1,3 +1,4 @@
+import {creaturePacks} from '../creature-assets.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {load} from './load.mjs';
@@ -307,7 +308,7 @@ test('高清动作只消费已发生的撞停、实际减伤和侧行折返，�
   const {creaturePose}=await load('animation');
   const {resolveMonsterHit}=await load('combat');
   const {readFileSync}=await import('node:fs');
-  const skins=JSON.parse(readFileSync('src/assets/atlases/creatures.json','utf8'));
+  const skins=creaturePacks();
   const pose=m=>creaturePose(skins[m.kind].rig,m,0);
   const boar=scene('bristle_boar');
   for(let i=0;i<64;i++)boar.tick(x=>x>=34);

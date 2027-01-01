@@ -91,14 +91,19 @@ test('生产角色四向剑柄跟随手部或替换拳，未覆盖的角色动�
   const guard = (progress) =>
     sample(0, { dir: 'right', weapon: 'iron_sword', defense: { kind: 'guard', progress } });
   assert(guard(1).nearHand.y < guard(0).nearHand.y - 2);
-  assert.equal(sample(2, {}).layers[0].name, 'mira');
-  assert.equal(sample(0, {}).layers[0].name, 'hero');
+  assert(sample(2, {}).layers.every(l=>!l.source));
+  assert.equal(sampleActorRig({...sheets,skins:[]},2,pose,{x:0,y:0},1),null);
+  assert(!Object.hasOwn(actorProduction.clips, 'mira-front'));
+  assert(!actorProduction.parts.some(part => part.id === 'mira'));
+  const front=sample(0,{}).layers.map(l=>l.name);
+  assert(!front.includes('hero'));
+  for(const bone of ['head','body','nearHand','farHand'])assert(front.includes(bone));
   assert(!sample(0, {}, { ...sheets, production: undefined }).layers.some((l) => l.source));
   assert(!sample(2, { dir: 'up', weapon: 'iron_sword' }).layers.some((l) => l.source));
 });
 
 test('主角两套装束和 14 位居民共享单手剑重心、支撑脚和接触节奏', async () => {
-  const { bindHero, bindResidentSkin } = await load('assets');
+  const { bindHero, bindResidentLibrary } = await load('assets');
   const { sampleActorRig } = await load('animation');
   const hero = await loadImage('public/assets/web/dawn-hero.webp');
   const production = await loadImage('public/assets/actors/production.webp');
@@ -107,9 +112,7 @@ test('主角两套装束和 14 位居民共享单手剑重心、支撑脚和接�
   try {
     globalThis.document = { createElement: () => createCanvas(1, 1) };
     skins.push(bindHero(hero), bindHero(hero));
-    for (let i = 2; i < 16; i++) {
-      skins.push(bindResidentSkin(await loadImage('public/assets/actors/residents/' + i + '-parts.png'), i));
-    }
+    skins.push(...bindResidentLibrary(skins[0]).slice(2,16));
   } finally {
     if (original === undefined) delete globalThis.document;
     else globalThis.document = original;

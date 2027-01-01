@@ -1,3 +1,4 @@
+import {appendResident} from './chapterActors';
 import { wildKind,isInteriorId,type MonsterKind } from '../../data';
 import {
   visitSkin, monsterMotion, CREATURE_FLASH, creatureLayers, creaturePose, kingAction, type CreaturePose,
@@ -141,7 +142,7 @@ function appendActor(
     });
     return true;
   }
-  const size = frame.sourceSize ?? 96;
+  const size = 96;
   layers.push({
     id: actor.id,
     texture: { source: sheet, frame: { x: sx, y: sy, width: size, height: size } },
@@ -317,6 +318,7 @@ function convertWorldScene(
       if (!appendActor(actor, actors, heroCell, heroPose, sprites)) return null;
       continue;
     } else if (actor.kind === 'npc') {
+      if(appendResident(actors,actor,npcIdOf(actor),snapshot.time,snapshot.actors[0],sprites,.5*WORLD_ACTOR_SCALE))continue;
       const cell = npcCells.get(npcIdOf(actor));
       if (
         cell === undefined ||
@@ -330,6 +332,7 @@ function convertWorldScene(
             phase: actor.animation.phase,
             stride: actor.animation.animT,
             moving: actor.animation.moving,
+            aimAngle: actors.skins?.[cell] ? actor.moveAngle : undefined,
             customClip: actor.animation.customClip,
             flash: actor.animation.flashT > 0,
           },

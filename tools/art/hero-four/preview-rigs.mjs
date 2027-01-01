@@ -11,4 +11,4 @@ for (const dir of ['down','right','se','up','ne']) {
   rig.clips={};
   rigs[dir]=rig;
 }
-writeFileSync('tools/workbench/live/sword-rigs.json',JSON.stringify(rigs));
+writeFileSync('art-source/animation/rigs/sword-rigs.json',JSON.stringify(rigs));

@@ -114,10 +114,12 @@ export function createPlayerPanels(
       const prefix=session.input.touchMode?'':'[E] ';
       if(inn.district){
         const gate=inn.district.door(session.player);
-        return gate?prefix+gate.name:null;
+        return gate?prefix+gate.name:inn.district.canAid(session.player)?prefix+'协助巡卫 · 驱赶史莱姆':null;
       }
       if(inn.id==='morningstar-guild'&&atPassage(session.player))return prefix+'前往山麓街';
       const target=inn.data.target(session.player);
+      if(!target&&inn.id==='moon-deer-tavern'&&session.quest.errands?.tavern_lost_item==='ask_3'&&
+        Math.hypot(session.player.x-36,session.player.y-215)<=21)return prefix+'查看旅人包';
       return target?(session.input.touchMode?'':'[E] ')+({exit:'返回晨星镇',rosa:'罗莎 · 免费蘑菇汤',pip:'酒客 · 老皮',mira:'米拉 · 公会接待',board:'委托告示板',geln:'格伦 · 铁匠',anvil:'铁匠铺熔炉',luna:'露娜 · 魔法教学'})[target]:null;
     }
     if(session.pages.canUndo() && session.items.ink)return '交互 · 撤销伤势 1 墨';

@@ -70,7 +70,7 @@ function forge(c:Canvas,a:Assets,t:number) {
   }
 }
 
-export function paintSwordLesson(c:Canvas,a:Assets,d:DialogueState,touch=false,zoom=false) {
+export function paintSwordLesson(c:Canvas,a:Assets,d:DialogueState,touch=false,zoom=false,wardrobe?:readonly (string|undefined)[]) {
   const shot=d.lines[d.index]?.lesson;
   if(!shot)return;
   const t=d.charT,clock=d.lines.slice(0,d.index).reduce((n,l)=>n+(l.lesson?.duration??0),t);
@@ -80,13 +80,29 @@ export function paintSwordLesson(c:Canvas,a:Assets,d:DialogueState,touch=false,z
   const k=zoom?(focus===240?1.26:1.68):focus===240?1:1.17+.04*Math.min(1,t/shot.duration);
   c.translate(240,zoom?233:151);c.scale(k,k);c.translate(-focus,-151);
   forge(c,a,clock);
+  // The first stumble is the cue for the chalk mark. Follow the lesson clock even when scrubbing.
+  const mistake=d.lines.findIndex(line=>line.lesson?.cuts.some(cut=>cut[4]));
+  if(mistake>=0&&d.index>mistake){
+    const start=d.lines.slice(0,mistake+1).reduce((n,l)=>n+(l.lesson?.duration??0),0);
+    const sun=326-19*Math.min(12,Math.max(0,clock-start-8));
+    c.save();
+    c.fillStyle='#ffd27835';
+    c.beginPath();c.moveTo(sun-92,107);c.lineTo(sun-20,107);
+    c.lineTo(sun+94,174);c.lineTo(sun+8,174);c.fill();
+    for(let i=0;i<16;i++){
+      c.fillStyle=i%4?'#ffeec9cc':'#ffeec97c';
+      c.fillRect(332-i*.35,143+i,3+i%2,1);
+    }
+    c.restore();
+  }
+  const pupil=d.lines.find(line=>line.portrait!==1)?.portrait??16;
   function actor(who:Role,x:number){
     const master=who==='master';
     const cut=shot?.cuts.find(([role,,start,length])=>role===who&&t>=start&&t<start+length);
     const pose:FramePose={dir:master?'right':'left',phase:0,time:clock,stride:0,moving:false,
-      weapon:'apprentice_sword',stage:cut?.[1],strike:cut?2*(t-cut[2])/cut[3]-1:undefined,
+      wardrobe:master?undefined:wardrobe,weapon:'apprentice_sword',stage:cut?.[1],strike:cut?2*(t-cut[2])/cut[3]-1:undefined,
       swordForm:cut?.[4]?'stumble':undefined};
-    const cell=CAST_CELL[master?1:d.lines[0].portrait];
+    const cell=CAST_CELL[master?1:pupil];
     const live=a.actors&&sampleActorRig(a.actors,cell,pose,{x,y:151},master?3.6:3.2)?.live;
     if(!live)return;
     for(const r of [38,28,19]){
@@ -110,5 +126,5 @@ export function paintSwordLesson(c:Canvas,a:Assets,d:DialogueState,touch=false,z
   const shade=c.createRadialGradient(240,95,100,240,95,310);
   shade.addColorStop(0,'#130f2000');shade.addColorStop(1,'#09091aad');
   c.save();c.fillStyle=shade;c.fillRect(-120,-80,720,440);c.restore();
-  if(!zoom)drawDialogue(c,a,d,clock,touch,'auto');
+  if(!zoom)drawDialogue(c,a,d,clock,touch,'auto',wardrobe);
 }

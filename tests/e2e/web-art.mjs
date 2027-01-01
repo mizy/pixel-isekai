@@ -1,8 +1,8 @@
 // Production-build gallery and animation integrity checks for the web client.
+import { load } from '../../tools/workbench/frames.mjs';
 import { gallery, sampleGallery } from './art-gallery.mjs';
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
 
@@ -10,7 +10,7 @@ const dir = '.verify/web-art';
 await mkdir(dir, { recursive: true });
 const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } });
 const errors = [];
-let browser, reference;
+let browser, reference, galleryMarkup;
 try {
   browser = await chromium.launch({ channel: 'chrome' });
   for (const mode of ['webgpu', 'legacy-query']) {
@@ -19,17 +19,22 @@ try {
     page.on('response', (r) => {
       if (r.status() >= 400) errors.push(r.url());
     });
-    page.on('requestfailed', (r) => errors.push(r.url()));
+    page.on('requestfailed', (r) => errors.push([r.url(),r.failure()?.errorText]));
     page.on('console', (m) => {
       if (m.type() === 'error' || m.text().includes('ValidationError')) errors.push(m.text());
     });
     await page.goto(server.resolvedUrls.local[0] + (mode === 'legacy-query' ? '?renderer=canvas' : ''));
     await page.waitForFunction(() => window.__pixelIsekai?.game);
+    // Let the previous scene finish loading before replacing its resource lease.
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+    await page.waitForLoadState('networkidle');
     await page.evaluate(() => window.__pixelIsekai.game.debugNewGame(0, true));
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+    await page.waitForLoadState('networkidle');
     await page.evaluate(() => {
       const g = window.__pixelIsekai.game;
       const actors = g.assets.actors;
-      for (let cell = 2; cell < 16; cell++) {
+      for (let cell = 2; cell < 25; cell++) {
         const rig = actors.rigs.find(cell);
         if (!rig?.motion('greet') || rig.actorId !== actors.clips.owner(cell))
           throw Error('Missing town rig ' + cell);
@@ -39,8 +44,11 @@ try {
       if (mira.customClip?.id !== 'greet') throw Error('Missing greeting');
       g.residents.advanceMotions(1);
       if (mira.customClip) throw Error('Greeting did not finish');
-      g.debugNewGame(0, true);
     });
+    // Talking can start the town track. Don't abort its fetch with an immediate scene reset.
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(()=>window.__pixelIsekai.game.debugNewGame(0,true));
     async function capture(label) {
       await page.waitForFunction(
         (mode) => {
@@ -64,13 +72,19 @@ try {
         ['skill', a.actors.skill, 4, 4],
         ['royal', a.actors.royal, 4, 4],
         ['royalSkill', a.actors.royalSkill, 4, 4],
-        ...Array.from({ length: 14 }, (_, i) => {
+        ...Array.from({ length: 23 }, (_, i) => {
           const cell = i + 2;
           if (!a.actors.skins[cell]) throw Error('Missing parts for ' + cell);
-          return [a.actors.clips.owner(cell), a.actors.clips.find(cell, 'walk').sample('down', 0, 0).sheet, 8, 3];
+          const sheet=document.createElement('canvas');
+          sheet.width=768;sheet.height=768;
+          const ctx=sheet.getContext('2d');
+          for(const [row,dir] of ['right','right','down','left','left','left','up','right'].entries())for(let i=0;i<8;i++){
+            ctx.save();ctx.translate(i*96+7,row*96+10);ctx.scale(.5,.5);
+            window.__pixelIsekai.drawPose(ctx,cell,{dir,aimAngle:row*Math.PI/4,phase:0,stride:i/8,time:i/8,moving:true});
+            ctx.restore();
+          }
+          return [a.actors.clips.owner(cell),sheet,8,8];
         }),
-        ['walk', a.actors.walk, 8, 16],
-        ['walkBack', a.actors.walkBack, 8, 16],
         ['slime', a.sprites.slime, 16, 4],
         ['goblin', a.sprites.goblin, 16, 4],
       ]) {
@@ -107,17 +121,19 @@ try {
     await capture('day');
     await page.evaluate(() => window.__pixelIsekai.game.debugSetDayHour(2, 22));
     await capture('night');
+    await page.waitForLoadState('networkidle');
     await page.evaluate(() => window.__pixelIsekai.game.debugEnterDungeon());
     await capture('dungeon');
-    if (mode === 'legacy-query') await writeFile(dir + '/index.html', gallery(await page.evaluate(sampleGallery)));
+    await page.waitForLoadState('networkidle');
+    if (mode === 'legacy-query') galleryMarkup = gallery(await page.evaluate(sampleGallery,(await load('assets')).actorProduction));
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+    await page.waitForLoadState('networkidle');
     await page.close();
     let total = 0;
     for (const [key, { width, height, cells }] of Object.entries(report)) {
-      const stride = key.startsWith('walk');
       const enemy = ['slime', 'goblin'].includes(key);
       assert.deepEqual([width, height], [enemy ? 72 : 96, 96], key);
       for (const [index, row] of cells.entries()) {
-        if (stride && index < 2) continue;
         const name = mode + ' ' + key + ' row ' + index;
         assert.ok(
           row.every((c) => c.pixels > 250),
@@ -127,7 +143,7 @@ try {
         total += row.length;
       }
     }
-    assert.equal(total, 416 + 14 * 3 * 8);
+    assert.equal(total, 4 * 16 + 2 * 16 * 4 + 23 * 8 * 8);
     if (reference) assert.deepEqual(report, reference);
     reference = report;
     console.log(mode, total, 'active sprite cells');
@@ -136,41 +152,54 @@ try {
   const small = await browser.newPage({ serviceWorkers: 'block' });
   small.on('pageerror', (e) => errors.push(e.message));
   const invalid = [];
-  await small.route('**/assets/monsters/*.png', (route) => {
+  await small.route('**/assets/monsters/{slime,goblin}.png', (route) => {
     invalid.push(new URL(route.request().url()).pathname.split('/').at(-1));
     return route.fulfill({ contentType: 'image/png', body: 'damaged' });
   });
-  await small.route('**/assets/actors/residents/2.png', (route) =>
-    route.fulfill({ contentType: 'image/png', body: 'damaged' }),
-  );
   await small.goto(server.resolvedUrls.local[0] + '?renderer=canvas');
   await small.waitForFunction(() => window.__pixelIsekai?.game);
   assert.deepEqual(invalid.sort(), ['goblin.png', 'slime.png']);
   assert.deepEqual(
     await small.evaluate(() =>
-      Object.values(window.__pixelIsekai.assets.sprites).map((img) => [img.naturalWidth, img.naturalHeight]),
+      ['slime','goblin'].map(id=>{
+        const img=window.__pixelIsekai.assets.sprites[id];
+        return [img.naturalWidth,img.naturalHeight];
+      }),
     ),
     [
       [384, 128],
       [384, 128],
     ],
   );
-  assert.deepEqual(
-    await small.evaluate(() => {
-      const sheets = window.__pixelIsekai.assets.actors;
-      return [
-        !!sheets.clips.find(2, 'walk'),
-        !!sheets.clips.find(6, 'walk'),
-        sheets.walk.width,
-        sheets.walkBack.width,
-      ];
-    }),
-    [false, true, 768, 768],
-  );
+  assert.equal(await small.evaluate(()=>window.__pixelIsekai.assets.actors.skins.slice(2).filter(Boolean).length),23);
   await small.close();
+  const broken=await browser.newPage({serviceWorkers:'block'});
+  const atlas='**/assets/actors/parts/town.webp';
+  await broken.route(atlas,r=>r.fulfill({contentType:'image/webp',body:'damaged'}));
+  await broken.goto(server.resolvedUrls.local[0]);
+  const retry=broken.getByText('重新加载',{exact:true});
+  await retry.waitFor();
+  assert.equal(await broken.evaluate(()=>!!window.__pixelIsekai?.game),false);
+  await broken.unroute(atlas);
+  await retry.click();
+  await broken.waitForFunction(()=>window.__pixelIsekai?.game);
+  assert.equal(await broken.evaluate(()=>window.__pixelIsekai.assets.actors.skins.slice(2).filter(Boolean).length),23);
+  await broken.close();
+  // Required sheets have no small fallback. A damaged source must stop loading and offer retry.
+  const required=await browser.newPage({serviceWorkers:'block'});
+  await required.route('**/assets/monsters/*.png',r=>r.fulfill({contentType:'image/png',body:'damaged'}));
+  await required.goto(server.resolvedUrls.local[0]);
+  await required.getByText('重新加载',{exact:true}).waitFor();
+  assert.equal(await required.evaluate(()=>!!window.__pixelIsekai?.game),false);
+  await required.close();
   const galleryPage = await browser.newPage({ viewport: { width: 1080, height: 820 } });
   galleryPage.on('pageerror', (e) => errors.push(e.message));
-  await galleryPage.goto(pathToFileURL(dir + '/index.html').href);
+  for(const id of ['day','night','dungeon']){
+    const file='webgpu-'+id+'.png';
+    const bytes=await readFile(dir+'/'+file);
+    galleryMarkup=galleryMarkup.replace(file,'data:image/png;base64,'+bytes.toString('base64'));
+  }
+  await galleryPage.setContent(galleryMarkup);
   await galleryPage.click('#next');
   await galleryPage.click('#contact');
   assert.equal(await galleryPage.locator('article').count(), 40);

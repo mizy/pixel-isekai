@@ -5,6 +5,12 @@ import { freezeData } from '../schemas/catalog';
 import type { SpellElement } from '../effects/presets';
 
 export const FIREBALL_LIFETIME = 1.15;
+export const FIREBALL_SPEED = 205;
+export const ARROW_SPEED = 280;
+export const ARROW_LIFETIME = .6;
+export const FIREBALL_RANGE = FIREBALL_SPEED * Math.round(FIREBALL_LIFETIME * 1000) / 1000;
+export const ARROW_RANGE = ARROW_SPEED * ARROW_LIFETIME;
+export const VOLLEY_TAIL = .56;
 
 import { type Pattern, patterns, patternIds, patternMap } from './resonance';
 export type ActiveSkillId = Pattern | 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry' | 'dodge' | 'frost' | 'stone';

@@ -173,7 +173,8 @@ export function validateCreature(rig) {
     )
       fail('region');
   }
-  const views = ['down', 'right', 'up'];
+  const views = ['down', 'right', 'up', ...['se','ne','sw','nw','left'].filter(v=>rig.views[v])];
+  if(Object.keys(rig.views).some(v=>!views.includes(v)))fail('direction');
   const ids = views.map((v) => {
     const known = new Map();
     for (const b of rig.views[v]) {

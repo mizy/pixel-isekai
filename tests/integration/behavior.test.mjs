@@ -104,7 +104,7 @@ test('arrival samples before route override, overnight and alternating schedules
   assert.equal(samples, 23);
 });
 
-test('stick runs beyond the dead zone and Shift walks for keyboard and virtual input', async () => {
+test('stick runs beyond the dead zone and Shift boosts running for keyboard and virtual input', async () => {
   const { Input } = (await runnerImport(resolve('src/input/index.ts'), { configFile: false })).module;
   const input = Input();
   for (const [tilt, speed] of [[0.1, 0], [0.22, 48], [0.5, 48], [0.89, 48], [0.9, 48], [1, 48], [0, 0]]) {
@@ -113,26 +113,26 @@ test('stick runs beyond the dead zone and Shift walks for keyboard and virtual i
     const mod = { sprint: input.isSprinting(), boots: 0, stepBonus: 0, attacking: false };
     assert.equal(playerStep(x, y, mod, 1)?.vx ?? 0, speed);
     input.pressVirtual('shift');
-    assert.equal(playerStep(x, y, { ...mod, sprint: input.isSprinting() }, 1)?.vx ?? 0, speed / 2);
+    assert.equal(playerStep(x, y, { ...mod, sprint: input.isSprinting() }, 1)?.vx ?? 0, speed * 1.5);
     input.releaseVirtual('shift');
   }
   input.pressVirtual('d');
-  assert.equal(input.isSprinting(), true);
-  input.pressVirtual('shift');
   assert.equal(input.isSprinting(), false);
-  input.releaseVirtual('shift');
+  input.pressVirtual('shift');
   assert.equal(input.isSprinting(), true);
+  input.releaseVirtual('shift');
+  assert.equal(input.isSprinting(), false);
 });
 
 test('two speeds, diagonal normalization, collision and expiry of player effects', () => {
   const mod = { sprint: false, boots: 0, stepBonus: 0, attacking: false };
   assert.equal(playerStep(0, 0, mod, 1), null);
-  assert.equal(playerStep(0.5, 0, mod, 1).vx, 24);
+  assert.equal(playerStep(0.5, 0, mod, 1).vx, 48);
   const run = playerStep(1, 1, { sprint: true, boots: 0.1, stepBonus: 0.2, attacking: true }, 1);
   assert.equal(run.dir, 'down');
-  assert.equal(run.vx, (1 / Math.sqrt(2)) * (48 * 1.3 * 0.55));
-  assert.deepEqual(playerStride(0, 1, false), { moving: false, animT: 1 });
-  assert.deepEqual(playerStride(13, 1, false), { moving: true, animT: 1.5 });
+  assert.equal(run.vx, (1 / Math.sqrt(2)) * (72 * 1.3 * 0.55));
+  assert.deepEqual(playerStride(0, 1), { moving: false, animT: 1 });
+  assert.deepEqual(playerStride(16, 1), { moving: true, animT: 1.5 });
   const p = Object.freeze({
     hurtT: 1, flashT: 0, barrierT: 1, castT: 1, recoverT: 1, attackT: 1, attackHitDone: false,
     comboT: 1, comboNext: 2, starlightT: 1, starlightCharges: 3,

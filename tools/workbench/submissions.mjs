@@ -11,7 +11,7 @@ const formats = {
   scene: ['image', 'project'],
   quest: ['quest'],
 };
-export function submissions(root = resolve(process.env.STUDIO_CHAPTER_ONE || 'art-source/chapter-one')) {
+export function submissions(root = resolve(process.env.STUDIO_CHAPTER_ONE || 'art-source/chapter-one'), installed = new Set()) {
   const files = new Map(),
     items = [],
     errors = [],
@@ -41,6 +41,7 @@ export function submissions(root = resolve(process.env.STUDIO_CHAPTER_ONE || 'ar
             )
               throw Error('检查 factory、target、version、kind 和 name');
             const run = 'candidate/' + [batch, id, value, version].join('/');
+            if (installed.has(run)) continue;
             if (keys.has(run)) throw Error('重复版本 ' + run);
             const links = new Map();
             function url(file, type) {

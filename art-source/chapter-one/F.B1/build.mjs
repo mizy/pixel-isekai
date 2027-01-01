@@ -1,3 +1,4 @@
+import {creatureSources} from '../../creatures/source.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -7,8 +8,8 @@ import {runnerImport} from 'vite';
 const out=path.dirname(fileURLToPath(import.meta.url));
 const {sampleCreature,paintCreature}=(await runnerImport(path.resolve('src/animation/skeletal/creature.ts'),{configFile:false})).module;
 const {departure,sampleDeparture,paintDeparture}=(await runnerImport(path.resolve('src/animation/transitions/departure.ts'),{configFile:false})).module;
-const base=JSON.parse(fs.readFileSync('src/assets/atlases/creatures.json')).cave_bat;
-const source='public/assets/monsters/rigs/'+base.file;
+const base=creatureSources().cave_bat;
+const source='art-source/creatures/'+base.file;
 const originalImage=await loadImage(source);
 const image=await loadImage(path.join(out,'diagonal/extended-rig.png'));
 const subject={kind:'cave_bat',x:72,y:80,dir:'down'};

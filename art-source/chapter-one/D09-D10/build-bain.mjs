@@ -1,6 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';import {createCanvas,loadImage} from '@napi-rs/canvas';import {runnerImport} from 'vite';import {command,review,sample,draw} from '../../../../mz-animate/sdk/index.mjs';
-const root=path.dirname(fileURLToPath(import.meta.url)),out=path.join(root,'bain'),source=path.join(root,'source'),meta=JSON.parse(fs.readFileSync(path.join(root,'parts-receipt.json'))),atlasPath='public/assets/actors/residents/15-parts.png',atlas=await loadImage(atlasPath);
-globalThis.document={createElement:()=>createCanvas(1,1)};const {bindResidentSkin}=(await runnerImport(path.resolve('src/assets/atlases/hero-parts.ts'),{configFile:false})).module;const skin=bindResidentSkin(atlas,15);
+const root=path.dirname(fileURLToPath(import.meta.url)),out=path.join(root,'bain'),source=path.join(root,'source'),meta=JSON.parse(fs.readFileSync(path.join(root,'parts-receipt.json'))),atlasPath='.verify/resident-input/15-parts.png',atlas=await loadImage(atlasPath);
+globalThis.document={createElement:()=>createCanvas(1,1)};const {bindResidentSkin}=await import('../../../tools/skeleton/editor-resident.mjs');const skin=bindResidentSkin(atlas,15);
 const dirs=['down','se','right','ne','up','nw','left','sw'],frames={},results={},sha=b=>createHash('sha256').update(b).digest('hex'),rad=a=>a*Math.PI/180,point=(b,x,y)=>[b[0]+x*Math.cos(rad(b[2]))-y*Math.sin(rad(b[2])),b[1]+x*Math.sin(rad(b[2]))+y*Math.cos(rad(b[2]))];
 fs.mkdirSync(out,{recursive:true});
 for(const dir of dirs){

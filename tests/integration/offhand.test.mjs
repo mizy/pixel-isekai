@@ -4,9 +4,10 @@ import {load} from './load.mjs';
 
 const {createEquipment}=await load('equipment');
 const {defaultSave,normalizeSave}=await load('saves');
-const {WEAPONS,DEFAULT_SKILL_SLOTS}=await load('data');
+const {WEAPONS,weaponBase,DEFAULT_SKILL_SLOTS}=await load('data');
 const {sampleActorRig}=await load('animation');
-const {bindHero,bindResidentSkin}=await load('assets');
+import {readFileSync} from 'node:fs';
+const {bindHero,bindResidentLibrary,loadAssembly}=await load('assets');
 
 test('单手剑可空手或装盾，双刃和双手武器不能占用副手，配装独立保存',()=>{
   const gear=createEquipment(), current=()=>gear.read().equipment;
@@ -23,10 +24,16 @@ test('单手剑可空手或装盾，双刃和双手武器不能占用副手，�
   gear.toggleWeapon();
   assert.equal(current().offhand,'wood_shield');
   for(const {id} of WEAPONS){
-    if(['iron_sword','apprentice_sword'].includes(id))continue;
     gear.grantWeapon(id);
-    assert.equal(current().offhand,undefined,id);
-    assert.equal(gear.toggleShield(),false,id);
+    if(['iron_sword','apprentice_sword'].includes(weaponBase(id))){
+      assert.equal(current().offhand,'wood_shield',id);
+      assert.ok(gear.toggleShield(),id);
+      assert.equal(current().offhand,undefined,id);
+      assert.ok(gear.toggleShield(),id);
+    }else{
+      assert.equal(current().offhand,undefined,id);
+      assert.equal(gear.toggleShield(),false,id);
+    }
     assert.ok(gear.useLoadout('B'));
     assert.equal(current().offhand,'wood_shield');
   }
@@ -46,15 +53,16 @@ test('单手剑可空手或装盾，双刃和双手武器不能占用副手，�
   assert.equal(normalizeSave(defaultSave()).equipment.offhand,undefined);
 });
 
-test('主角与居民八向共用剑盾，空副手和双刃不画盾，格挡举盾且保留主手握点',t=>{
+test('主角与居民八向共用剑盾，空副手和双刃不画盾，格挡举盾且保留主手握点',async t=>{
   const before=globalThis.document;
   const ctx=new Proxy({},{get:()=>()=>{}});
   globalThis.document={createElement:()=>({getContext:()=>ctx})};
   t.after(()=>{if(before)globalThis.document=before;else delete globalThis.document});
   const hero=bindHero({width:384,height:384});
-  const npc=bindResidentSkin({naturalWidth:720,naturalHeight:144},2);
+  const npc=bindResidentLibrary(hero)[2];
   const atlas={width:4096,height:4096};
-  const sheets={hero:atlas,cast:atlas,skill:atlas,production:atlas,skins:[hero,null,npc]};
+  const assembly=await loadAssembly(()=>atlas,path=>JSON.parse(readFileSync("public/assets/"+path)));
+  const sheets={assembly,hero:atlas,cast:atlas,skill:atlas,production:atlas,skins:[hero,null,npc]};
   for(const id of [0,2])for(let i=0;i<8;i++){
     const sample=(extra)=>sampleActorRig(sheets,id,{weapon:'iron_sword',offhand:'wood_shield',
       dir:'down',aimAngle:i*Math.PI/4,phase:0,stride:0,moving:false,time:0,...extra},{x:100,y:100},1).live;

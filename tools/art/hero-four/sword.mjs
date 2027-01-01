@@ -1,12 +1,12 @@
-import { clip } from './motion.mjs';
-import { swordBody } from '../one-hand/body.mjs';
+import idle from '../../../art-source/animation/locomotion/hero/idle.json' with {type:'json'};
+import { swordBody } from '../../../art-source/animation/combat/sword/body.mjs';
 const rad = Math.PI / 180;
 export function swordClip(dir, stage, poses = swordBody[stage]) {
   const tracks = {},
     diagonal = dir === 'se' ? 1 : dir === 'ne' ? -1 : 0,
     side = dir === 'right' || diagonal !== 0,
     back = dir === 'up';
-  const rest = clip('idle', side ? 'right' : dir).tracks;
+  const rest = idle[side?'right':dir].tracks;
   for (let i = 0; i <= 20; i++) {
     const body = poses[i];
     const depth = diagonal ? Math.SQRT1_2 : 1;

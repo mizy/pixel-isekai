@@ -42,6 +42,7 @@ export interface SceneActorSnapshot {
   readonly x: number;
   readonly y: number;
   readonly facing: Dir;
+  readonly moveAngle?: number;
   readonly animation: Readonly<SnapshotAnimation>;
   /** Boss wind-up glow (goblin_king telegraph colour/eye flash). */
   readonly telegraph?: boolean;
@@ -171,6 +172,7 @@ function snapshotActor(
     x: e.x,
     y: e.y - (kind==='monster'?launchHeight(e as Monster):0),
     facing: e.dir,
+    ...(kind==='npc' && e.moving && {moveAngle:(e as Npc).moveAngle}),
     animation: snapshotAnimation(e),
     ...(kind === 'monster' && monsterSnapshot(e as Monster)),
     ...(fieldBoss && { fieldBoss }),
@@ -213,6 +215,7 @@ function readActor(
   const a = prior?.animation;
   if (prior && a && !actor.customClip && !a.customClip && prior.id === id && prior.kind === kind &&
       prior.type === type && prior.x === actor.x && prior.y === actor.y - (kind==='monster'?launchHeight(actor as Monster):0) && prior.facing === actor.dir &&
+      (kind !== 'npc' || !actor.moving || prior.moveAngle === (actor as Npc).moveAngle) &&
       (kind !== 'monster' || sameMonster(prior, actor as Monster)) &&
       prior.fieldBoss === fieldBoss && !!prior.wolfKing === wolfKing && !!prior.telegraph === telegraph && a.moving === actor.moving && a.animT === actor.animT &&
       a.attackT === actor.attackT && a.castT === actor.castT && a.hurtT === actor.hurtT &&

@@ -30,7 +30,9 @@ export function painter(c: CanvasRenderingContext2D, a: Assets, compact = false)
     tile({fill},[x+1,y+3,w-2,h-6],!active?'#132023':danger?'#4c2324':secondary?'#142525':'#fce6a4',3);
     label(s,x+w/2,y+h/2-7,s.length>9?10:12,!active?'#9ba7a5':danger||secondary?edge:'#162220','center');
   }
-  function icon(i: number, x: number, y: number, scale = 2, name = '') {
+  function icon(i: number, x: number, y: number, scale = 2, name = '',equipmentId?:string) {
+    const tile=equipmentId&&a.actors?.chapter?.icon(equipmentId);
+    if(tile){c.drawImage(tile.image,tile.x,tile.y,16,16,x,y,16*scale,16*scale);return;}
     const skin = name==='木盾' && a.actors?.skins?.[0];
     if(skin && skin.shield){
       const part=skin.shield.face;

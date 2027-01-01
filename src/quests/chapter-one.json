@@ -1,0 +1,372 @@
+{
+  "missing_herbs": {
+    "start": "offer",
+    "minStage": 1,
+    "labels": {
+      "accept": "接下薇拉的委托",
+      "herb_0": "实际采到第一处月光草",
+      "herb_1": "实际采到第二处月光草",
+      "herb_2": "实际采到第三处月光草",
+      "handover_3": "确认交还三株月光草",
+      "revisit": "回访薇拉"
+    },
+    "steps": [
+      {
+        "id": "offer",
+        "actor": "vera",
+        "motion": "talk",
+        "text": "昨夜替受伤的旅人配了几份药，储药罐已见底。药园里还有三处月光草。若你顺路，愿意帮我各采一株吗？",
+        "next": {
+          "accept": "collect_0"
+        }
+      },
+      {
+        "id": "collect_0",
+        "text": "从东门进园也行，南门也行。三处药畦各采一株；别把空苗床翻出来。",
+        "actor": "vera",
+        "motion": "",
+        "next": {
+          "herb_0": "collect_1",
+          "herb_1": "collect_2",
+          "herb_2": "collect_4"
+        }
+      },
+      {
+        "id": "collect_1",
+        "text": "已采 1/3 处。余下药畦仍在园里；采过的苗床让它休息。",
+        "actor": "vera",
+        "motion": "",
+        "next": {
+          "herb_1": "collect_3",
+          "herb_2": "collect_5"
+        }
+      },
+      {
+        "id": "collect_2",
+        "text": "已采 1/3 处。余下药畦仍在园里；采过的苗床让它休息。",
+        "actor": "vera",
+        "motion": "",
+        "next": {
+          "herb_0": "collect_3",
+          "herb_2": "collect_6"
+        }
+      },
+      {
+        "id": "collect_3",
+        "text": "已采 2/3 处。余下药畦仍在园里；采过的苗床让它休息。",
+        "actor": "vera",
+        "motion": "",
+        "next": {
+          "herb_2": "collect_7"
+        }
+      },
+      {
+        "id": "collect_4",
+        "text": "已采 1/3 处。余下药畦仍在园里；采过的苗床让它休息。",
+        "actor": "vera",
+        "motion": "",
+        "next": {
+          "herb_0": "collect_5",
+          "herb_1": "collect_6"
+        }
+      },
+      {
+        "id": "collect_5",
+        "text": "已采 2/3 处。余下药畦仍在园里；采过的苗床让它休息。",
+        "actor": "vera",
+        "motion": "",
+        "next": {
+          "herb_1": "collect_7"
+        }
+      },
+      {
+        "id": "collect_6",
+        "text": "已采 2/3 处。余下药畦仍在园里；采过的苗床让它休息。",
+        "actor": "vera",
+        "motion": "",
+        "next": {
+          "herb_0": "collect_7"
+        }
+      },
+      {
+        "id": "collect_7",
+        "text": "三处都记下了。到薇拉面前确认交还三株；若药草不足，委托先保留。",
+        "actor": "vera",
+        "motion": "talk",
+        "next": {
+          "handover_3": "returned"
+        }
+      },
+      {
+        "id": "returned",
+        "text": "这些够我给旅人熬下一锅药了。谢谢你帮我留着根。等下一轮新芽长起来，记得来看看。",
+        "actor": "vera",
+        "motion": "talk",
+        "next": {
+          "revisit": "closed"
+        }
+      },
+      {
+        "id": "closed",
+        "text": "你看，苗床又冒出了新叶。药罐可以空一阵，药园却不能永远空着。等你回来，我会准备好药茶。",
+        "actor": "vera",
+        "motion": "talk",
+        "next": {},
+        "complete": true
+      }
+    ]
+  },
+  "tavern_lost_item": {
+    "start": "offer",
+    "minStage": 1,
+    "labels": {
+      "accept": "接下罗莎的委托",
+      "ask_pip": "询问酒客老皮",
+      "ask_tom": "询问镇民托姆",
+      "inspect_pack": "从可达侧调查旅人包旁",
+      "return_clasp": "确认归还月纹铜扣",
+      "revisit": "回访罗莎"
+    },
+    "steps": [
+      {
+        "id": "offer",
+        "actor": "rosa",
+        "motion": "talk",
+        "text": "有位赶早路的旅人，把一枚小小的月纹铜扣托我保管。刚才收桌时却不见了。老皮坐得近，托姆也帮过忙；愿意帮我问问他们吗？",
+        "next": {
+          "accept": "ask_0"
+        }
+      },
+      {
+        "id": "ask_0",
+        "actor": "rosa",
+        "motion": "talk",
+        "text": "先问老皮和托姆，次序不限。老皮在酒馆桌边，托姆白天常沿镇里的路散步。",
+        "next": {
+          "ask_pip": "ask_1",
+          "ask_tom": "ask_2"
+        }
+      },
+      {
+        "id": "ask_1",
+        "actor": "pip",
+        "motion": "talk",
+        "text": "老皮：我记得那枚铜扣从桌边滚下去了。托姆早些时候搬过旅人的包，你去问问他。",
+        "next": {
+          "ask_tom": "ask_3"
+        }
+      },
+      {
+        "id": "ask_2",
+        "actor": "tom",
+        "motion": "talk",
+        "text": "托姆：我把旅人的包挪到了酒馆左下角靠墙的地方。当时听见一点叮响，老皮也许看清了。",
+        "next": {
+          "ask_pip": "ask_3"
+        }
+      },
+      {
+        "id": "ask_3",
+        "actor": "",
+        "motion": "",
+        "text": "两条线索都对上了：酒馆左下角的旅人包旁，沿可走的右侧靠近查看，不用挤进包的碰撞体。",
+        "next": {
+          "inspect_pack": "found"
+        }
+      },
+      {
+        "id": "found",
+        "actor": "",
+        "motion": "",
+        "text": "你在旅人包右侧的地面发现了一枚月纹铜扣。包仍留在原处；带着扣子回到罗莎的柜台，确认归还。",
+        "next": {
+          "return_clasp": "returned"
+        }
+      },
+      {
+        "id": "returned",
+        "actor": "rosa",
+        "motion": "talk",
+        "text": "是它！旅人说这枚扣子是老家留下的。我把它装进柜台的小信封里，等他回来再亲手给他。谢谢你。",
+        "next": {
+          "revisit": "closed"
+        }
+      },
+      {
+        "id": "closed",
+        "actor": "rosa",
+        "motion": "talk",
+        "text": "那枚铜扣已经收好了。下回旅人来喝汤，我会记得先把它还给他。",
+        "next": {},
+        "complete": true
+      }
+    ]
+  },
+  "ruin_folio": {
+    "start": "offer",
+    "minStage": 6,
+    "labels": {
+      "accept": "接下旧事",
+      "inspect_target": "确认已完整查看指定原地点（审样）",
+      "report": "返回本人报告",
+      "revisit": "回访"
+    },
+    "steps": [
+      {
+        "id": "offer",
+        "actor": "aila",
+        "motion": "talk",
+        "text": "听完艾拉讲画术后，她指向不远处的古代石碑：“碑脚还有一角我从前临摹的线。别动旧卷轴，也不必再学画术。能帮我辨认那段笔迹吗？”",
+        "next": {
+          "accept": "inspect"
+        }
+      },
+      {
+        "id": "inspect",
+        "actor": "aila",
+        "motion": "talk",
+        "text": "去遗迹西北的古代石碑。读完原碑文，观察碑脚错开的墨线；这是旧临摹的补充痕迹，不是墨锚，也不需要落墨。",
+        "next": {
+          "inspect_target": "report_ready"
+        }
+      },
+      {
+        "id": "report_ready",
+        "actor": "aila",
+        "motion": "talk",
+        "text": "辨认到两条笔触，一条止在折角，另一条向上接着石纹。回到艾拉身边，让她看看你记住的形状。",
+        "next": {
+          "report": "returned"
+        }
+      },
+      {
+        "id": "returned",
+        "actor": "aila",
+        "motion": "talk",
+        "text": "“这是我年轻时描过的第一段石纹。总想把每一格画满，后来才知道，留白也能让人记住路。”她把旧稿收好。谢谢你，没有去碰供主线用的卷轴。",
+        "next": {
+          "revisit": "closed"
+        }
+      },
+      {
+        "id": "closed",
+        "actor": "aila",
+        "motion": "talk",
+        "text": "“下次看见一块没画完的石头，可以先看它留了什么地方。我的旧稿已经找回来了，画术和墨锚的事仍照原本走。”",
+        "next": {},
+        "complete": true
+      }
+    ]
+  },
+  "merchant_boar": {
+    "start": "offer",
+    "minStage": 3,
+    "labels": {
+      "accept": "接下巴洛的委托",
+      "target_defeated": "确认已击败指定原野猪（审样）",
+      "report": "回到巴洛处确认报告",
+      "revisit": "回访巴洛"
+    },
+    "steps": [
+      {
+        "id": "offer",
+        "actor": "balo",
+        "motion": "talk",
+        "text": "进货车经过东南商路时，一头棘背野猪从林边猛冲过来，撞歪了车轮。我不敢再把货往那边送。你愿意帮忙清理那头吗？我的货摊照常开着。",
+        "next": {
+          "accept": "hunt"
+        }
+      },
+      {
+        "id": "hunt",
+        "actor": "balo",
+        "text": "去东南商路的林边找那头棘背野猪。别追进别的林地，也别让其他野猪的击败记录混进来。没遇到它就先回来，或等它按照原规则重新出现。",
+        "next": {
+          "target_defeated": "report_ready"
+        }
+      },
+      {
+        "id": "report_ready",
+        "actor": "balo",
+        "motion": "talk",
+        "text": "原商路那头野猪已经被击败。回到巴洛的货摊，向他报告这一次委托的结果。原本的主线清剿与掉落仍按原规则。",
+        "next": {
+          "report": "returned"
+        }
+      },
+      {
+        "id": "returned",
+        "actor": "balo",
+        "motion": "talk",
+        "text": "谢啦！这回我能把货车修好再上路。下次路过记得进摊看看，旧账就别再结一次了。",
+        "next": {
+          "revisit": "closed"
+        }
+      },
+      {
+        "id": "closed",
+        "actor": "balo",
+        "motion": "talk",
+        "text": "车轮修好了。商路仍有魔物，出门别忘了带药。不过这次委托已经结清，我们还是照常交易。",
+        "next": {},
+        "complete": true
+      }
+    ]
+  },
+  "mira_old_order": {
+    "start": "offer",
+    "minStage": 4,
+    "labels": {
+      "accept": "接下旧事",
+      "inspect_target": "确认已完整查看指定原地点（审样）",
+      "report": "返回本人报告",
+      "revisit": "回访"
+    },
+    "steps": [
+      {
+        "id": "offer",
+        "actor": "mira",
+        "motion": "talk",
+        "text": "“清剿委托的尾款已经结清啦。还有一页不算佣金的旧记录：我当冒险新人时，在溪畔旧营地留下过第一次巡路记号。你若刚好路过，替我看看木炭旁那道浅刻还在不在吧。”",
+        "next": {
+          "accept": "inspect"
+        }
+      },
+      {
+        "id": "inspect",
+        "actor": "mira",
+        "motion": "talk",
+        "text": "到西北溪畔的旧营地，按原营地交互休整或查看旧火塘。旧营地已去过也可以回访，不需要重复领取原物资；仅辨认浅刻。",
+        "next": {
+          "inspect_target": "report_ready"
+        }
+      },
+      {
+        "id": "report_ready",
+        "actor": "mira",
+        "motion": "talk",
+        "text": "旧火塘旁的浅刻依然模糊，不过那个歪斜的小星形还在。记下线条的样子，回公会告诉米拉。",
+        "next": {
+          "report": "returned"
+        }
+      },
+      {
+        "id": "returned",
+        "actor": "mira",
+        "motion": "talk",
+        "text": "“那是我第一次带队，明明拿着地图还是让大家绕了远路。后来我改做登记，把每个人的出发点写得更清楚。”她笑着翻过这页旧账。“谢谢你。这个不是新清剿委托，没有尾款，也不欠谁一笔。”",
+        "next": {
+          "revisit": "closed"
+        }
+      },
+      {
+        "id": "closed",
+        "actor": "mira",
+        "motion": "talk",
+        "text": "“你回来就好。那条记号还在的话，我就放心了。公会照常接待新人，旧记录已经合上。”",
+        "next": {},
+        "complete": true
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@ import { weaponBranch } from './weapon-branches.js';
 import { looks } from './official.js';
 import { WEAPONS } from '../../../src/data/index.ts';
 const slots = { set: '试穿组合', coat: '上装', trousers: '下装' };
-export const keyOf = (row) => (row.slot ? row.pieceId ?? (row.slot + '-' + row.value) : asset(row).key);
+export const keyOf = (row) => row.id==='actor'&&row.value==='hero-civil'?'hero':(row.slot ? row.pieceId ?? (row.slot + '-' + row.value) : asset(row).key);
 export function category(f, row) {
   if(f.id==='weapon'&&!row.offhand&&row.preview?.kind!=='project'){
     const branch=weaponBranch(row.base??row.value);

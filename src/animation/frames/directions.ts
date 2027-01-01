@@ -1,3 +1,7 @@
+import {weaponPose,readOffhand} from '../../data';
+import {costumeLayers,dressRig} from '../skeletal/assembly';
+import { boxingGuard } from '../skeletal/boxing';
+import { airborneGrip, jumpingSword } from '../skeletal/jump-strike';
 import { accentHeavy } from '../skeletal/heavy';
 import { channelStaff } from '../skeletal/star-staff';
 import { drawBow } from '../skeletal/bow';
@@ -8,8 +12,8 @@ import { productionPose } from '../skeletal/production';
 import { articulateHumanoid } from '../skeletal/humanoid';
 import { playRig, requestedMotion } from '../skeletal/playback';
 import { drawSkin } from '../skeletal/layers';
-import { ACTOR_ATLAS as atlas, canEquipShield, WEAPON_BY_ID } from '../../data';
-import type { ActorSheets } from '../../assets';
+import { ACTOR_ATLAS as atlas, canEquipShield, weaponBase, WEAPON_BY_ID } from '../../data';
+import { bodyProfile,type ActorSheets } from '../../assets';
 import { carryShield } from '../skeletal/shield';
 import { oblique, orientedPose, sampleAction, type FramePose } from '../transitions/action';
 import { drawCastRing, sampleCastRing } from '../attachments/cast';
@@ -29,23 +33,8 @@ function available(sheet: HTMLImageElement | HTMLCanvasElement | undefined, fram
 export function sampleActorFrame(sheets: ActorSheets, id: number, p: FramePose, scale: number) {
   const hero = id < 2;
   const action = sampleAction(p);
-  const { row, step, jump, cast } = action;
-  const w = (hero ? atlas.heroWidth : atlas.npcWidth) * (scale > 1 ? atlas.zoomFactor : 1);
-  if (sheets.ironPreview && id===0 && p.weapon==='iron_sword' && !p.offhand && !p.swordMotion && !p.customClip && !p.swordForm && p.kick===undefined) {
-    const key = action.action==='strike' ? ['slash','lift','heavy'][p.stage??0] :
-      action.action==='walk' ? 'run' : action.action==='idle' ? 'idle' : undefined;
-    const clip=key && sheets.ironPreview.get(key);
-    if(clip){
-      const row={down:0,left:2,up:4,right:6}[p.dir];
-      const col=action.action==='strike'? Math.max(0,Math.min(11,Math.round(6+6*(p.strike??0)))) :
-        Math.floor((action.action==='walk'?action.phase:((action.time*2/3)%1+1)%1)*12);
-      const at=row*12+col;
-      const anchor=([x,y]:number[])=>({x:x/2,y:y/2});
-      const width=48;
-      return {sheet:clip.sheet,custom:true,iron:true,sourceSize:clip.size,anchors:{nearHand:anchor(clip.hands[at]),farHand:anchor(clip.off[at]),cast:anchor(clip.tips[at])},
-        sx:col*192,sy:row*192,w:width,dx:0,rise:(137/192-atlas.foot/atlas.cell)*width,rotation:0,jump:0,cast:0};
-    }
-  }
+  const { row, jump, cast } = action;
+  const w = (hero ? atlas.heroWidth : atlas.npcWidth * (sheets.assembly?.cells[id]?bodyProfile(sheets.assembly.cells[id].body).size:1)) * (scale > 1 ? atlas.zoomFactor : 1);
   const motion = requestedMotion(sheets, id, p);
   if (motion)
     return {
@@ -61,11 +50,9 @@ export function sampleActorFrame(sheets: ActorSheets, id: number, p: FramePose, 
       jump,
       cast,
     };
-  // The requested package may be absent in a replacement resource batch.
-  const baseCell = id >= atlas.castCells ? atlas.fallbackCell : id;
-  let sheet: HTMLImageElement | HTMLCanvasElement = sheets.cast,
-    frame = baseCell,
-    cols: number = atlas.columns;
+  let sheet = sheets.skins?.[id]?.sheet as HTMLImageElement | HTMLCanvasElement | undefined;
+  let frame = 0;
+  const cols = atlas.columns;
   const combat = id === 1 ? sheets.royalSkill : sheets.skill;
   if (hero) {
     const outfit = id === 1 ? sheets.royal : sheets.hero;
@@ -75,18 +62,6 @@ export function sampleActorFrame(sheets: ActorSheets, id: number, p: FramePose, 
       sheet = available(outfit, 0) ? outfit : sheets.hero;
       frame = available(sheet, row * atlas.columns) ? row * atlas.columns : 0;
     }
-  } else if (p.dir === 'up' && sheets.castBack) {
-    // 朝上走用背面立绘/背面步态条；背面素材缺失时落回正面。
-    sheet = sheets.castBack;
-    if (p.moving && sheets.walkBack) {
-      sheet = sheets.walkBack;
-      cols = atlas.walkColumns;
-      frame = baseCell * cols + step;
-    }
-  } else if (p.moving) {
-    sheet = sheets.walk;
-    cols = atlas.walkColumns;
-    frame = baseCell * cols + step;
   }
   const { dx, rise, rotation } = sampleBakedRoot(p, action);
   const custom = p.customClip;
@@ -142,35 +117,55 @@ export function sampleActorRig(
   origin: Point,
   scale: number,
 ) {
+  if(pose.weapon){
+    const weapon=weaponBase(pose.weapon);
+    if(weapon!==pose.weapon)pose={...pose,weapon,heldArt:pose.heldArt??sheets.chapter?.held(pose.weapon)};
+  }
   pose = orientedPose(pose);
-  const frame = sampleActorFrame(sheets, id, pose, scale);
-  if (!frame.sheet) return null;
+  const sampled = sampleActorFrame(sheets, id, pose, scale);
+  if (!sampled.sheet) return null;
+  const frame = {...sampled,sheet:sampled.sheet};
   if (id < 2 && !frame.anchors && !('motion' in frame)) {
     const index = atlas.columns * (frame.sy / atlas.cell) + frame.sx / atlas.cell;
     if (!available(frame.sheet, index)) return null;
   }
   const action = sampleAction(pose).action;
-  const skin =
-    id < 2 || oblique(pose) || pose.starStaff || pose.weapon || (action !== 'idle' && action !== 'walk') ? sheets.skins?.[id] : undefined;
-  const hd = sheets.production && !('iron' in frame) && (id < 2 || (id === 2 && pose.dir === 'down'));
-  const shield = pose.offhand==='wood_shield' && canEquipShield(pose.weapon) && !pose.customClip;
-  const base = (hd && sheets.skins?.[id] ? productionPose(sheets.production!, sheets.skins[id]!, id, pose, origin, frame.w * scale) : undefined) ?? (
+  const skin = sheets.skins?.[id];
+  const hd = sheets.production && id<2;
+  const holding=weaponPose(pose.weapon).grip;
+  const shield = !!readOffhand(pose.weapon,pose.offhand).offhand && !pose.customClip;
+  const tracked='motion' in frame && frame.motion && pose.customClip?.id===frame.motion.clip.id && pose.customClip.id!=='greet';
+  const original = (hd && sheets.skins?.[id] ? productionPose(sheets.production!, sheets.skins[id]!, id, pose, origin, frame.w * scale) : undefined) ?? (
     (shield || pose.starStaff) && skin ? articulateHumanoid(skin, pose, origin, frame.w * scale) :
     'motion' in frame && frame.motion
-      ? playRig(frame.motion, pose, origin, frame.w * scale)
+      ? playRig(frame.motion, pose, origin, frame.w * scale, tracked?sheets.assembly:undefined)
       : skin && !('custom' in frame) && (oblique(pose) || (pose.starStaff && action==='cast') || ((pose.weapon || pose.kick!==undefined) && (action === 'walk' || action === 'idle')) || !sheets.clips?.find(id, action))
         ? articulateHumanoid(skin, pose, origin, frame.w * scale)
         : undefined);
-  const posed = base && pose.starStaff ? channelStaff(base,pose,origin) :
-    base && pose.weapon && WEAPON_BY_ID[pose.weapon]?.family==='bow' ? drawBow(base,pose) :
-    base && pose.weapon==='boxing_gloves' && pose.jumpAttack && pose.jump!==undefined
+  const recipe=tracked?undefined:sheets.assembly?.cells[id===1?0:id];
+  const anchors=id<2?original?.layers:undefined;
+  if(recipe&&!pose.wardrobe&&(pose.clothing||id===1)){
+    const coat=pose.clothing?.coat??(id===1?'silver':undefined);
+    const legs=pose.clothing?.trousers;
+    pose={...pose,wardrobe:[coat&&coat+'-coat',legs&&legs+'-trousers']};
+  }
+  const assembled=recipe&&sheets.assembly&&skin
+    ? costumeLayers(sheets.assembly,recipe,pose,origin,frame.w*scale,anchors):undefined;
+  const rig=assembled&&skin?(original??articulateHumanoid(skin,pose,origin,frame.w*scale)):undefined;
+  const base=assembled&&rig?dressRig(rig,assembled):original;
+  const grip=airborneGrip(pose);
+  const posed = base && pose.starStaff ? channelStaff(base,grip,origin) :
+    base && pose.weapon && WEAPON_BY_ID[pose.weapon]?.family==='bow' ? drawBow(base,grip) :
+    base && holding==='fist' && pose.jumpAttack && pose.jump!==undefined
     ? divingPunch(base,pose,pose.jump) :
-    base && (pose.weapon==='traveler_spear'||pose.weapon==='oak_staff') ? carryPolearm(base,pose,origin) :
-    base && pose.weapon==='gale_dualblade' ? pairedSwords(base,pose) : shield && skin && base ? carryShield(base,skin,pose,frame.w*scale) : base;
-  const live=posed&&pose.heavyPower!==undefined?accentHeavy(posed,pose):posed;
+    base && holding==='fist' && action!=='cast' ? boxingGuard(base,pose) :
+    base && (holding==='spear'||holding==='staff') ? carryPolearm(base,grip,origin) :
+    base && holding==='paired' ? pairedSwords(base,pose,origin) : shield && skin && base ? carryShield(base,skin,pose,frame.w*scale) : base;
+  const live=posed && pose.jumpAttack && pose.jump!==undefined && canEquipShield(pose.weapon)
+    ? jumpingSword(posed,pose,origin) : posed&&pose.heavyPower!==undefined?accentHeavy(posed,pose):posed;
   const placement = placeFrame(
     live ? { ...frame, dx: 0, rise: 0, rotation: 0 } : frame,
-    'iron' in frame ? 'down' : pose.dir,
+    pose.dir,
     origin,
     scale,
   );
@@ -228,7 +223,7 @@ export function drawActorFrames(
     c.drawImage(sheet, sx, sy, atlas.cell, atlas.cell, -w / 2 - 8, (-w * atlas.foot) / atlas.cell, w, w);
     c.globalAlpha = 1;
   }
-  const sourceSize=frame.sourceSize ?? atlas.cell;
+  const sourceSize=atlas.cell;
   c.drawImage(sheet, sx, sy, sourceSize, sourceSize, -w / 2, (-w * atlas.foot) / atlas.cell, w, w);
   c.restore();
   return true;

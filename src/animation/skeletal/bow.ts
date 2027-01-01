@@ -23,7 +23,7 @@ export function drawBow(rig:Rig,p:FramePose):Rig{
   const stage=p.stage??0;
   const pull=ease((t+.72)/(stage===2?.49:stage===1?.63:.56));
   const loose=ease(t/.12),recover=ease((t-.12)/.48);
-  const tension=pull*(1-loose);
+  const tension=pull*(1-loose)*(1-(p.heavyPower??0)*.015*(1+Math.sin(p.time*11)));
   const unit=Math.abs(bow.scaleX)*(p.heldArt?.density??1);
   // Turn the shoulder line into the shot. The front diagonal sprite has
   // its near shoulder on the trailing side before the torso opens.
@@ -32,8 +32,9 @@ export function drawBow(rig:Rig,p:FramePose):Rig{
   if(!front||!rear)return rig;
   const length=front.length;
   const s=front.shoulder,other=rear.shoulder;
-  const aim=Math.atan2(dy*(axial?1:.72),dx);
-  const relaxed={x:s.x+sign*length*.85,y:s.y+length*.49};
+  const dip=p.jumpAttack?.44*raise:0;
+  const aim=Math.atan2(dy*(axial?1:.72)+dip,dx);
+  const relaxed={x:s.x+sign*length*.88,y:s.y+length*.68};
   const reach=length*(.81+.18*pull-.05*loose);
   const goal={x:s.x+Math.cos(aim)*reach,y:s.y+Math.sin(aim)*reach-length*(axial?0:stage===1?.05:.18)};
   const hand=front.reachable(mix(relaxed,goal,raise));
@@ -42,7 +43,7 @@ export function drawBow(rig:Rig,p:FramePose):Rig{
   const width=unit*(short?5:8);
   const at=(distance:number)=>({x:hand.x+dx*distance,y:hand.y+dy*distance});
   const rest={x:other.x-sign*length*.32,y:other.y+rear.length*.89};
-  const anchor=at(-Math.max(width+unit*5,length*((short?1.12:1.27)+(stage===2?.1:0))));
+  const anchor=at(-Math.max(width+unit*5,length*((short?1.21:1.37)+(stage===2?.1:0))));
   const follow={x:anchor.x-dx*length*.26,y:anchor.y-dy*length*.26-length*.08};
   const target=mix(mix(at(-width),anchor,pull),follow,loose);
   const wrist=rear.reachable(mix(rest,target,ease((t+1)/.31)*(1-recover)));
@@ -68,7 +69,7 @@ export function drawBow(rig:Rig,p:FramePose):Rig{
     line('bow-top',nock,top,.85);
     line('bow-bottom',nock,bottom,.85);
   }
-  const tip={x:nock.x+dx*32*unit,y:nock.y+dy*32*unit};
+  const tip={x:nock.x+(dip?Math.cos(aim):dx)*32*unit,y:nock.y+(dip?Math.sin(aim):dy)*32*unit};
   if(t>=-.69&&t<=0&&!p.heldArt){
     line('shaft',nock,tip,1.4);
     for(const k of [-1,1])line('arrowhead',tip,{x:tip.x-unit*(dx*5+k*dy*2.5),y:tip.y-unit*(dy*5-k*dx*2.5)},1.5);

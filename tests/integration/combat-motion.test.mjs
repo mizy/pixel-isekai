@@ -16,7 +16,7 @@ function setup(t) {
   });
   const sheet = { width: 384, height: 384, complete: true };
   const skins = [assets.bindHero(sheet), assets.bindHero(sheet)];
-  for (const id of [2, 6]) skins[id] = assets.bindResidentSkin({ naturalWidth: 720, naturalHeight: 144 }, id);
+  for (const id of [2, 6]) skins[id] = assets.bindResidentLibrary(skins[0])[id];
   const actors = { ...FAKE_ASSETS.actors, hero: sheet, royal: sheet, skill: sheet, royalSkill: sheet, skins };
   return (id, fields) =>
     animation.sampleActorRig(actors, id, { ...pose, ...fields }, feet, scenes.WORLD_ACTOR_SCALE);
@@ -81,8 +81,8 @@ test('guard and dodge pose inputs are reversible, isolated from attack and never
     }
   }
   assert.deepEqual(feet, { x: 100, y: 130 });
-  assert.equal(rig(3, { strike: 0 }).live, undefined);
-  assert.equal(rig(2, { weapon: undefined, moving: true }).live, undefined);
+  assert.equal(rig(3, { strike: 0 }), null);
+  assert(rig(2, { weapon: undefined, moving: true }).live.layers.some(l=>l.name==='head'));
 });
 
 test('spear thrusts share live rig and contact clock while retaining straight tip and sweep distinction', t => {

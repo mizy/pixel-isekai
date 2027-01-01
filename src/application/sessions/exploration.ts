@@ -22,7 +22,7 @@ import { ST } from '../../story';
 import { REGION_NAMES, clockText } from './rules';
 
 export const explorationPort = sessionPort(
-  ['garden', 'areas','pages','hours', 'player', 'inDungeon', 'heroPortrait', 'strongholds', 'poiFound', 'exploredRows',
+  ['quests','garden', 'areas','pages','hours', 'player', 'inDungeon', 'heroPortrait', 'strongholds', 'poiFound', 'exploredRows',
     'seenRegions', 'audio', 'addToast', 'saveNow', 'vitals', 'markExplored', 'burst',
     'absTime', 'addFloater', 'regionName', 'grantReward', 'say', 'poiState', 'foundPoiCount',
     'discoverPoi', 'resolvePoi', 'input', 'pressed', 'motion', 'quest', 'flags', 'inventory'],
@@ -263,13 +263,16 @@ export function createExploration(
         st.opened ? undefined : () => session.resolvePoi(def));
       return;
     }
+    const inspect=()=>{
+      if(id==='camp_west'&&session.quests?.errands?.event('mira_old_order','inspect_target'))session.saveNow();
+    };
     const repeatable = (def.cooldownHours ?? 0) > 0;
     if (!repeatable && st.opened) {
       session.say(def.name, session.heroPortrait(), [def.doneText]);
       return;
     }
     if (repeatable && session.absTime() < st.usedAbs) {
-      session.say(def.name, session.heroPortrait(), [def.waitText ?? def.doneText]);
+      session.say(def.name, session.heroPortrait(), [def.waitText ?? def.doneText],id==='camp_west'?inspect:undefined);
       return;
     }
     if (def.kind === 'fishing') {
@@ -277,7 +280,7 @@ export function createExploration(
       else session.say(def.name, session.heroPortrait(), [...def.text], () => startFishing(def));
       return;
     }
-    session.say(def.name, session.heroPortrait(), [...def.text], () => session.resolvePoi(def));
+    session.say(def.name, session.heroPortrait(), [...def.text], () => {session.resolvePoi(def);inspect()});
   }
 
   function resolvePoi(def: PoiDef): void {

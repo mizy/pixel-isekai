@@ -24,13 +24,13 @@ export function channelStaff(rig:ReturnType<typeof articulateHumanoid>,p:FramePo
   const hd=layers.some(l=>l.name==='body');
   const transfer=hd?drive:0;
   const lean=dx*(transfer*(ice?.22:.17)-(hd?lift*.1:0));
-  const drop=unit*transfer*(ice?5:3);
+  const drop=unit*(transfer*(ice?5:3)+lift*1.6);
   const pivot=feet.y-28*unit;
   const move=(point:Point)=>({
     x:feet.x+(point.x-feet.x)*Math.cos(lean)-(point.y-pivot)*Math.sin(lean),
     y:pivot+drop+(point.x-feet.x)*Math.sin(lean)+(point.y-pivot)*Math.cos(lean),
   });
-  const step=(Math.abs(dx)>.1?dx:side*.65)*unit*transfer*(ice?9:11);
+  const step=(Math.abs(dx)>.1?dx:side*.65)*unit*(transfer*(ice?9:11)+lift*4);
   if(hd&&t>0){
     for(const key of ['near','far']){
       const thigh=layers.findIndex(l=>l.name===key),boot=layers.findIndex(l=>l.name===key+'Boot');
@@ -51,13 +51,13 @@ export function channelStaff(rig:ReturnType<typeof articulateHumanoid>,p:FramePo
   if(!arm)return rig;
   const s=arm.shoulder,r=arm.length;
   const hand=arm.reachable({
-    x:s.x+side*r*(.77-.08*lift+(ice?-.15:Math.abs(dx)*.25-.1)*drive),
-    y:s.y+r*(.46-1.16*lift+(ice?.29:dy*.52-.66)*drive),
+    x:s.x+side*r*(.8+.07*lift+(ice?-.15:Math.abs(dx)*.25-.1)*drive),
+    y:s.y+r*(.46-1.04*lift+(ice?.29:dy*.52-.66)*drive),
   });
   const nearElbow=arm.solve(hand,side);
   // Keep the shaft outside the head during windup. Ice plants the crown at
   // ground level, fire extends it along the projected direction of the shot.
-  const rotation=side*(.2-.18*lift+drive*(ice?2.78:1.15+dy*.84));
+  const rotation=side*(.28-.08*lift+drive*(ice?2.78:1.15+dy*.84));
   const height=staff.part.tipLength??staff.part.pivotY;
   const scaleY=Math.min(unit,(feet.y-hand.y)/Math.max(.01,-height*Math.cos(rotation)));
   const tip={x:hand.x+Math.sin(rotation)*scaleY*height,y:hand.y-Math.cos(rotation)*scaleY*height};

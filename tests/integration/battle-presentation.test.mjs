@@ -18,7 +18,7 @@ test('主角和薇拉共享手掌、镜像挂点和实际剑尖，动作结束�
   });
   const sheet = { width: 384, height: 384, complete: true };
   const skins = [assets.bindHero(sheet)];
-  skins[10] = assets.bindResidentSkin({ naturalWidth: 720, naturalHeight: 144 }, 10);
+  skins[10] = assets.bindResidentLibrary(skins[0])[10];
   const actors = { ...FAKE_ASSETS.actors, hero: sheet, skill: sheet, skins };
   for (const cell of [0, 10])
     for (const dir of ['left', 'right', 'down', 'up'])

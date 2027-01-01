@@ -59,8 +59,7 @@ for(const [task,id,folder,goal] of roles){
  });
  assert.equal(new Set(variants.map(v=>v.project)).size,8);
  assert(variants.every(v=>JSON.stringify(v.clips)===JSON.stringify(variants[0].clips)),[id,'clip contract differs by direction']);
- const b={task,id,goal,studio:rel(path.join(d,'studio.json')),review:rel(path.join(d,'review.html')),factoryVersion:s.version,variants,commonMotion:'D.A2 通用角色动作/交互为独立重定向候选；具体正式绑定由主会话处理，不自动登记。'};
- assert(fs.existsSync(path.join(root,b.review)),b.review);
+ const b={task,id,goal,studio:rel(path.join(d,'studio.json')),factoryVersion:s.version,variants,commonMotion:'D.A2 通用角色动作/交互为独立重定向候选；具体正式绑定由主会话处理，不自动登记。'};
  const s0=spawns.get(id);
  const portrait=studio.find(x=>x.factory==='actor'&&x.kind==='portrait'&&x.target===id);
  if(portrait){const f=path.join(d,portrait.image);assert(fs.existsSync(f),f);b.portraitCandidate={path:rel(f),sha256:sha(f),version:portrait.version};}

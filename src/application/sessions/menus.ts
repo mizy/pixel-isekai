@@ -6,7 +6,7 @@ import { createCamera, createMenuEnvironment, createWorldAmbient } from './menuE
 import { createPauseMenu } from './pauseMenu';
 import { createRevival } from './revival';
 export const menusPort = sessionPort(
-  ['sceneGeneration','areas', 'discardValley', 'inDungeon', 'dungeon', 'quest', 'occupation', 'equipment', 'hasAdventurerOutfit', 'levels', 'ownedWeapons',
+  ['chronicle','sceneGeneration','areas', 'discardValley', 'inDungeon', 'dungeon', 'quest', 'occupation', 'equipment', 'hasAdventurerOutfit', 'levels', 'ownedWeapons',
     'rng', 'deferUntilStable', 'gear', 'inventory', 'quests', 'strongholds', 'audio', 'saveNow', 'side', 'items',
     'motion', 'input', 'pressed','submitTrade', 'transact', 'forgeSel', 'focus', 'economy', 'weaponDef', 'pendingSkill', 'jump', 'dash',
     'conversation', 'updateWorldAmbient', 'pauseSel', 'addToast', 'backToTitle', 'actions',

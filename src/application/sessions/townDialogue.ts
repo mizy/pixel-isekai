@@ -44,7 +44,7 @@ export function createTownDialogue(
       firstPageFinalized,
       fireLearned: fireLearned satisfies boolean,
       rewriteUnlocked,
-      captured: n.id === 'aila' || (n.id === 'mira' && stage === ST.EPILOGUE && epilogue)
+      captured: n.id === 'aila' || ((n.id === 'mira'||n.id==='roland') && stage === ST.EPILOGUE && epilogue)
         ? session.capturedStrongholds().length : 0,
       coin,
       reserve: owed,
@@ -63,11 +63,36 @@ export function createTownDialogue(
       } : undefined,
       creekBridge: n.id===CREEK_BRIDGEKEEPER.id ? {stone:!!session.poiFound?.stele_west?.opened,chest:!!session.poiFound?.chest_west?.opened} : undefined,
       lakeWatch: n.id===LAKE_WATCHER.id ? {fishing:!!session.poiFound?.fishing_lake?.opened, stone:!!session.poiFound?.stele_lake_return?.opened, moon:session.pages.has('moon'), staff:session.pages.has('staff'), moonOpen:moonlit(session.day,session.hours)} : undefined,
-      forestTraveler: n.id === 'rosa' ? session.poiFound?.[FOREST_TRAVELER_ID]?.travelerOutcome : undefined,
+      travelerUnopened:n.id==='ranger'&&!session.poiFound?.[FOREST_TRAVELER_ID]?.opened,
+      forestTraveler: n.id === 'rosa'||n.id==='ranger' ? session.poiFound?.[FOREST_TRAVELER_ID]?.travelerOutcome : undefined,
       westMixedEncounter: n.id === 'roland' && WEST_MIXED_ENCOUNTER.every(spawn => session.world?.monsterSpawns?.some(m => m.tx === spawn.tx && m.tz === spawn.tz && m.kind === spawn.kind)),
       southRoad: { meadowEncounter: n.id==='south_keeper' && stage>=ST.ANCHORS && SOUTH_MEADOW_ENCOUNTER.every(spawn => session.world?.monsterSpawns?.some(m=>m.tx===spawn.tx&&m.tz===spawn.tz&&m.kind===spawn.kind)), chest: !!session.poiFound?.chest_south?.opened, fishing: !!session.poiFound?.fishing_river?.opened, camp: !!session.poiFound?.camp_south?.opened,
         encounter: SOUTH_BANK_ENCOUNTER.every(spawn => session.world?.monsterSpawns?.some(m => m.tx === spawn.tx && m.tz === spawn.tz && m.kind === spawn.kind)) },
     });
+    const task=session.quests?.errands?.talk(n.id);
+    if(task&&(plan.kind==='shop'||!plan.after||plan.after==='restore')){
+      const handover=task.key==='handover_3';
+      if(handover&&session.items.herb<3){
+        session.say(n.name,n.portrait,['还要三株月光草，等药园里的新芽长出来再来吧。']);
+        return;
+      }
+      const lines=task.key==='accept'?[task.text,task.change.text]:[task.change.text];
+      session.say(n.name,n.portrait,lines,()=>{
+        if(!task.change.valid()||(handover&&session.items.herb<3))return;
+        const changes:Change[]=[task.change];
+        if(handover)changes.push(session.inventory.prepare({...session.items,herb:session.items.herb-3}));
+        if(commit(changes)){
+          if(plan.kind!=='shop'&&plan.after==='restore')session.vitals.refill();
+          if(!session.saveNow()){
+            for(const c of changes.reverse())c.rollback();
+            session.addToast('保存失败，请重新交谈');
+            return;
+          }
+        }
+        if(plan.kind==='shop'&&townWeather(session.hours??12).open)session.openShop(plan.shop);
+      });
+      return;
+    }
     if (plan.kind === 'shop') {
       if (!townWeather(session.hours ?? 12).open && n.id === 'balo') {
         session.say(n.name,n.portrait,['收摊啦。明早七点，我在广场东边开张。']);
@@ -108,9 +133,19 @@ export function createTownDialogue(
         case 'coverGap': {
           const gap = owed - coin;
           session.inventory.grant({ coin: owed - session.items.coin });
-          session.addToast(`米拉垫付缺口：+${gap} 金币（够买齐缺的剑和衣服了）`, COLOR.gold);
+          session.addToast(`米拉垫付缺口：+${gap} 铜币（够买齐缺的剑和衣服了）`, COLOR.gold);
           session.audio.play('coin');
           session.saveNow();
+          return;
+        }
+        case 'settleClear': {
+          const reward=session.quests.settleClear();
+          if(!reward)return;
+          const gained=session.grantReward(reward);
+          session.saveNow();
+          session.audio.play('coin');
+          session.addToast('首单结清 · '+gained,COLOR.gold);
+          session.addToast('去街口断桥看看，桥下传来猫叫。',COLOR.cyan);
           return;
         }
         case 'startClear': {

@@ -46,3 +46,15 @@ test('lesson advances automatically, finishes once and leaves ordinary dialogue 
   assert.equal(conversation.advance(60,'wait').closed,false);
   assert.equal(conversation.advance(0,'next').closed,true);
 });
+
+test('剑课从生手的第一剑开始，先重复练习再学后两式',()=>{
+  const lines=TOWN_DIALOGUE.firstSwordLesson(16);
+  const cuts=lines.flatMap(l=>l.lesson.cuts);
+  const miss=cuts.findIndex(c=>c[4]);
+  const combo=cuts.findIndex(c=>c[1]===1);
+  assert.ok(miss>=0&&combo>miss);
+  assert.ok(cuts.slice(miss+1,combo).filter(c=>c[0]==='pupil'&&c[1]===0).length>=3);
+  assert.ok(lines.some(l=>l.text.includes('磨红')));
+  assert.ok(lines.some(l=>l.text.includes('回来再练')));
+  assert.ok(lines.every(l=>!l.text.includes('鼠标')));
+});

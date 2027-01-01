@@ -42,7 +42,7 @@ test('budget and investment projection matches real fortification, one purchase 
   const {game:g,saves}=setup(t);
   g.openAnchor('ruins');
   const initial=g.anchorView();
-  assert.match(initial.decision[0],/金币 60 · 墨 20/);
+  assert.match(initial.decision[0],/铜币 60 · 墨 20/);
   assert.match(initial.decision[1],/加固：每/);
   assert.deepEqual(initial.rows.map(row => row.key), ['1', '2', '3']);
   assert.equal(initial.rows[1].disabled, true);
@@ -52,8 +52,8 @@ test('budget and investment projection matches real fortification, one purchase 
   assert.equal(g.strongholds.ruins.anchorLevel,2);
   assert.equal(g.strongholds.ruins.stability,STABILITY_MAX[2]);
   const after=g.anchorView();
-  assert.match(after.decision[0],/金币 40 · 墨 16/);
-  assert.match(after.decision[1],new RegExp(`产墨 ${YIELD_AMOUNT[2].ink} 金币 ${YIELD_AMOUNT[2].coin}`));
+  assert.match(after.decision[0],/铜币 40 · 墨 16/);
+  assert.match(after.decision[1],new RegExp(`产墨 ${YIELD_AMOUNT[2].ink} 铜币 ${YIELD_AMOUNT[2].coin}`));
   assert.equal(after.rows[0].disabled,true); assert.equal(after.rows[1].disabled,false);
   assert.match(after.rows[1].label,/补给休整/);
   const n=saves.length;g.anchorPrimary('ruins');
@@ -67,7 +67,7 @@ test('actual canvas projection renders status for free destinations and affordab
     fillText(text,x,y){painted.push({text,x,y})}};
   g.openAnchor('ruins');
   drawAnchorPanel(ctx,{panel:{}},g.anchorView(),0);
-  assert.ok(painted.some(r=>r.text.includes('金币 60')));
+  assert.ok(painted.some(r=>r.text.includes('铜币 60')));
   assert.ok(painted.some(r=>r.text.includes('加固：每')));
   painted.length=0;
   g.openAnchor('gate');g.anchorRowAction('gate',2);

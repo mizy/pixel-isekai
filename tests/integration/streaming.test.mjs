@@ -323,7 +323,7 @@ test('the GPU switches the departed traveler to a sign and isolates first-page m
   } };
   const row = { opened: true, travelerOutcome: 'helped' };
   const build = scenes.createWorldDetails({
-    player: {}, flags: {}, world: { visitMotion(emit) { emit(64, 64, 1); } },
+    assets: FAKE_ASSETS, player: {}, flags: {}, world: { visitMotion(emit) { emit(64, 64, 1); } },
     poiFound: { [id]: row }, hours: 12, nightFactor: () => 0, lowDetail: false,
     pickups: [], interactables: [], monsters: [], arcFx: [],
   });

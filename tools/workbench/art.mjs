@@ -7,12 +7,13 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { load, json, canvas, checkSamples } from './frames.mjs';
 async function actor(v, out, inputs, options) {
+  if (v === "mira") return (await import("../../.agents/skills/pixel-character-factory/scripts/compare.mjs")).reviewWalk(v,checkSamples);
   if (v === 'hero-sword') return swordReview();
   if (v === 'stride') return (await import('./ensemble.mjs')).stride(out);
   if (['broken_thread_knight', 'bristle_boar'].includes(v))
     return (await import('./ensemble.mjs')).monster(v);
   if (v === 'hero-four') return (await import('../art/hero-four/build.mjs')).heroFour(out, options);
-  const root = resolve('art-source/hd-pair/front-walk-v5', v);
+  const root = resolve('art-source/characters/front-walk-v5', v);
   const project = join(out, 'edit'),
     dest = join(out, 'atlas');
   const input = json(join(root, 'input.json'));

@@ -1,5 +1,7 @@
 # 素材清单（asset-manifest）
 
+当前居民使用 [共享分件与绑定](character-rigs.md)。旧版人物整图、NPC 精灵和步态条已移除。已登记动态头像的居民共用一张表情底图。下文提到的历史参考仅用于记录原稿来源。
+
 ## Web 当前版本
 
 优先读取 `public/assets/monsters/{slime,goblin}.png`。两张均为 1152×384 透明图，每格 72×96。行按下、上、左、右排列，列按走 4、待机 2、攻击 4、施法 4、受击 2 排列。源文件为 `scripts/enemy-sprites.mjs`，由 `pnpm assets` 一并生成。旧版 `sprites` 下同名文件保留解码失败回退。
@@ -233,7 +235,6 @@
 沿用项目原有 ai/env/title.png 与 ai/modern 的四张 PNG，使用 cwebp -q 91 原尺寸转码至 public/assets/web/，原图保留，离线缓存仅收录这五张 WebP 运行副本。
 
 ## v1.8.0 角色
-- public/assets/web/cast.webp 为本次使用 OpenAI 内置生图创建的原创 4×4 对话头像图集，1254×1254，cwebp -q 94 转码。创作要求为深蓝背景、冷色轮廓光、像素赛璐璐、统一肩像比例。按行排列为现代主角、冒险主角、米拉、罗兰 / 格伦、露娜、罗莎、艾拉 / 巴洛、莉莉、薇拉、芬 / 托姆、老皮、妮可、贝恩。游戏按 CAST_CELL 选格。沿用生成服务使用条款。
 - src/actors.ts 为本项目编写的实时像素绘制代码。角色头部按方向和眨眼状态缓存，步态和武器动作实时计算。头像包不可用时对话回退到同一角色的程序化形象。原角色 PNG 保留为制作参考，不再预缓存。
 
 ### 1.9.0 晨星镇
@@ -242,7 +243,6 @@ a2d73cc2f4c265b5f116d6cfd81b2105b259bdc8e2c1e6bff5fd32e6b6b288cf  .verify/atlas/
 253afc635d8032bd10d211fc497ca6e91354fc6631d341e4d5a07d93a52fc47c  .verify/atlas/decor.png
 0762a5d43c3e20799d92871426e6d2f3c03dbdfa14541a3a696ccc6c7e85a083  .verify/atlas/hero.png
 8a5566685dc8ef0b6896ed34007864b5c720b6ed2a8800d334f67f688dbc8f31  .verify/atlas/skill.png
-2cfc11f84abb849b63cbbc1d1c768a5196153920cb08a40115f5de4fcd6b8a4f  public/assets/web/cast.webp
 
 场景布局参考日本网络小说的广场公会和喷泉市集描写，仅提取空间关系，未使用站点图片或文字。
 - https://ncode.syosetu.com/n2648kt/20/
@@ -257,15 +257,13 @@ a2d73cc2f4c265b5f116d6cfd81b2105b259bdc8e2c1e6bff5fd32e6b6b288cf  .verify/atlas/
 新增 paving.webp，来自 OpenAI image_gen。原始提示词、哈希及打包见 docs/art/paving.txt。
 
 ### 1.11.1 贴地与背面行走
-新增 dawn-cast-back.webp：16 角色背面立绘（与 dawn-cast 同序，豆包 Seedream 5.0 Flash 参考正面图生图），来源、原稿哈希与打包见 docs/art/cast-back.txt，打包脚本 scripts/pack-cast-back.mjs。
 
 ### 1.12.0 对话半身像与背面图集
 - `public/assets/ai/portraits-hd/{hero,hero-civil,mira,roland,geln,luna,rosa,aila,balo,lily,vera,ranger,tom,pip,nico,bain}.png`（16 张 512×512 RGBA 透明 PNG）：豆包网页版 Seedream 5.0 Flash（2026-12-25）参考 `public/assets/web/dawn-cast.webp` 放大铺品红底（1536×1536）生成 4×4 头肩像图集，经 `scripts/pack-cast-portraits.mjs` 品红去背、投影找格、各格 bbox 等比居中入 512 方图（3.5% 边距）。首轮误出全身稿弃用；采用原稿 SHA256 `cea07cf1ed1680681ffe22f06772fce60a078d6bf25bf06df971bebcce7d7378`，提示词、哈希见 `docs/art/cast-portraits.txt` 与 `docs/art/dawn-prompts.json#castPortraits`。`scene-12.png` / `scene-13.png` 保持原文件。**AI disclosure：16 张对话半身像由 AI 生成。**
-- `public/assets/web/dawn-cast-back.webp` 由 `scripts/pack-cast-back.mjs` 重打包：按正面 `dawn-cast.webp` 同格可见身高（中位 72px）与脚底行（93/94，格 96，脚底锚 94）对齐；16 格身高差最大 0px、脚底差最大 0px。产物 SHA256 `fba507741e9300842bc75c409acbc81f59a1ed70a0b518db7635b21211b17cd5`，见 `docs/art/cast-back.txt`。
 - 清理死素材：移除 `public/assets/ai/sprites/*`（12 张旧 12/21 四向表/动作表，共 968KB）；运行时自 v1.9 起改加载 `public/assets/web/dawn-*.webp`，src/scripts 无加载引用。`scripts/ai-art/*` 历史生成脚本、`src/asset-meta.json` 元数据与 `public/assets/ai/env/*` 缺图回退保留；`public/assets/ai/portraits.png` 旧 40×40 小表仍作非常规索引回退加载。
 - `royalSheet`（`src/assets.ts`）换色收窄到中低明度青蓝衣料色域（色相 183–216°、S≥0.33、V≤0.6），不再染蓝青色高光与 dawn-skill 里的青色光效。
 
 
 ## 主角八向分件
 
-[斜向分件表](../../art-source/hd-pair/hero-four/diagonal.png) 由 ImageGen 基于本项目 kit.png 与高清主角头像生成。只供制作使用。[角色导出器](../../tools/art/hero-four/publish.mjs) 通过 MZ Animate 采样，运行时加载原有 production.webp 和 production.json，详见[视角及验证](../../tools/art/hero-four/README.md#主角八向)。
+[斜向分件表](../../art-source/characters/hero-four/diagonal.png) 由 ImageGen 基于本项目 kit.png 与高清主角头像生成。只供制作使用。[角色导出器](../../tools/art/hero-four/publish.mjs) 通过 MZ Animate 采样，运行时加载原有 production.webp 和 production.json，详见[视角及验证](../../tools/art/hero-four/README.md#主角八向)。

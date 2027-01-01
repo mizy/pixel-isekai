@@ -4,12 +4,13 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { build } from './rig.mjs';
 
-const read = file => JSON.parse(readFileSync(file, 'utf8'));
+const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
 
 // Side-view cinematics reuse the production atlas and its ordered rigid part indices.
-export async function sceneMotion(name, clips) {
+export async function sceneMotion(name) {
   mkdirSync('.verify', { recursive: true });
   const root = mkdtempSync('.verify/' + name + '-') + '/right';
+  const clips = read('art-source/animation/story/' + name + '.json');
   const preview = await build('right', root, clips);
   const rig = read(root + '/runtime/runtime.json');
   const base = read('src/assets/atlases/production.json');
@@ -18,20 +19,20 @@ export async function sceneMotion(name, clips) {
     // The authored clips hold the final key for one 25 fps frame.
     const last = rig.clips[id].duration - 40;
     assert(Number.isSafeInteger(step) && step > 0 && last >= 0 && last % step === 0, id + ': missing final key');
-    return Array.from({length: last / step + 1}, (_, i) => {
+    return Array.from({ length: last / step + 1 }, (_, i) => {
       const pose = sample(rig, id, i * step);
       assert.deepEqual(pose.errors, [], id + ' @ ' + i * step);
-      return pose.layers.map(l => {
+      return pose.layers.map((l) => {
         assert(parts.has(l.id) && !l.xy, id + ': unsupported layer ' + l.id);
-        const row = [parts.get(l.id), ...l.m, l.matrix[0], l.matrix[3], l.px/2, l.py/2, l.color[3]];
+        const row = [parts.get(l.id), ...l.m, l.matrix[0], l.matrix[3], l.px / 2, l.py / 2, l.color[3]];
         assert(row.every(Number.isFinite), id + ': invalid transform ' + l.id);
-        return row.map(n => +n.toFixed(digits));
+        return row.map((n) => +n.toFixed(digits));
       });
     });
   }
   function save(data, directory = 'src/assets/atlases') {
-    mkdirSync(directory, {recursive:true});
+    mkdirSync(directory, { recursive: true });
     writeFileSync(join(directory, name + '.json'), JSON.stringify(data));
   }
-  return { root, preview, frames, save, base };
+  return { root, preview, frames, save, base, clips };
 }

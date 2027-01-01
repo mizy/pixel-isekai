@@ -116,11 +116,15 @@ export function residentIntent(
   const riskDistance =
     24 + 40 * caution + trend * 0.55 + (previous?.escaping && previous.last.id === last?.id ? 7 : 0);
   const urgent = !!danger && danger.distance < riskDistance && confirmed;
+  const goal=context.destination;
+  const inPath=first&&goal&&(first.x-n.x)*(goal.x-n.x)+(first.y-n.y)*(goal.y-n.y)>0
+    &&offset(n,first).distance<offset(n,goal).distance;
   const routineSafe =
     !!danger &&
     !!first &&
     confirmed &&
     !urgent &&
+    !(inPath&&caution>=.7) &&
     mobile &&
     (vigilant
       ? danger.distance > 64 && (memory?.observed ?? 0) > 3 && trend <= 1
@@ -131,7 +135,7 @@ export function residentIntent(
       Object.freeze({ action, score, reason, target: target && Object.freeze({ x: target.x, y: target.y }) }),
     );
   }
-  add('routine', 20);
+  add('routine', goal ? 55 : 20);
   add('attend', 50, !near ? '不在交谈视野' : !engage ? '已留意过路人' : '', engage ? player : undefined);
   add('wait', last && !routineSafe ? 60 : 5);
   add(

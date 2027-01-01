@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSimulator } from '../../scripts/simulation/engine.mjs';
 import { selectPlan, squadSnapshot } from '../../scripts/simulation/tactics.mjs';
-import { data as D } from '../../scripts/simulation/rules.mjs';
+import { data as D,combat as C } from '../../scripts/simulation/rules.mjs';
 import { trialPool, search } from '../../scripts/simulation/search.mjs';
 import { decode } from '../../tools/replay/decoder.mjs';
 
@@ -32,11 +32,9 @@ test('independent jump takes two inputs, keeps three slots, costs no mana and la
   assert.equal(r.roster[0].skillSlots.length, 3);
   assert.ok(!r.roster[0].skillSlots.includes('jump_slash'));
   assert.equal(r.events.filter((e) => e.kind === 'jump_attack' && e.tick < jump.tick + 20).length, 1);
-  assert.ok(
-    r.events.some(
-      (e) => e.kind === 'hit' && e.actor === 0 && e.tick > attack.tick && e.tick < jump.tick + 30,
-    ),
-  );
+  const landing=jump.tick+Math.ceil(C.JUMP_SECONDS*D.SIMULATION_HZ);
+  const strikes=r.events.filter(e=>e.kind==='hit'&&e.actor===0&&e.tick>attack.tick&&e.tick<=landing);
+  assert.deepEqual(strikes.map(e=>e.tick),[landing]);
   assert.ok(!r.events.some((e) => e.kind === 'rejected'));
   assert.ok(!duel({ tactic: 'duelist', weapon: 'hunting_bow' }).events.some((e) => e.kind === 'jump'));
 });

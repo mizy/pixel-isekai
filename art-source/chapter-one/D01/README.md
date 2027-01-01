@@ -6,4 +6,5 @@
 - 原公会柜台固定位置关系、原闭合绿金登记册及原羽毛笔像素保持，开放账本与活动书页为原风格原创独立透明纹理。开册、手指跟随页面、落页、抬头接待；中断在开册前收势，账本保持闭合，无页纹理残留。八向角色脚底、柜台、册脊、羽毛笔全程固定，于520–760ms逐10ms精确手指接触页面，5ms连续采样最大误差 0.702px（关键帧 5.684e-14px）。
 - 真MZ Animate 368帧；独立HTML双宽 Chromium验证八方向、原速、慢放、逐帧、中断；最新主线47da8f0c真实角色工厂同双宽×八方向×二动作32项动态像素变化通过，报告与截图已收录。独立工位审样非正式游戏场景，不把角色站位示意当作地图改动。
 - D01原接待登记、带路、公会段与已存在招手直接引用，不重做。工厂预览不写入正式存档，游戏真正剧情接入留给统一审查。
-- 重建：游戏根目录运行 python3 art-source/chapter-one/D01/pack.py、node art-source/chapter-one/D01/build.mjs（空工程目录）、python3 art-source/chapter-one/D01/pack-review.py、node art-source/chapter-one/D01/make-review.mjs、DOT_CHROME=<浏览器> node art-source/chapter-one/D01/browser-check.cjs。再次生成HTML含真浏览器截图。中间.frames/.review-data不重复入库。
+再次生成HTML含真浏览器截图。
+中间.frames/.review-data不重复入库。

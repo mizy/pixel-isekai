@@ -4,7 +4,10 @@
   "version": "1.16.0",
   "type": "module",
   "scripts": {
-    "review": "node tools/review/index.mjs",
+    "art:resident:diff": "node .agents/skills/pixel-character-factory/scripts/inspect-pixels.mjs",
+    "art:resident:verify": "node .agents/skills/pixel-character-factory/scripts/regression.mjs",
+    "art:resident": "node .agents/skills/pixel-character-factory/scripts/build.mjs",
+    "review": "node tools/workbench/review.mjs",
     "workbench": "node tools/workbench/index.mjs",
     "benchmark:impact": "node --test .agents/skills/pixel-world-rules/scripts/impact.test.mjs tests/integration/stone-impact.test.mjs",
     "skill:check": "node .agents/skills/pixel-architecture/scripts/check.mjs",

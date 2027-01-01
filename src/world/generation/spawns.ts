@@ -310,5 +310,11 @@ export function spawns(context: ReturnType<typeof settlement>) {
   });
   if(southMeadowOpen && npcSpawns.some(n=>n.id==='south_keeper'))
     monsterSpawns.push(...SOUTH_MEADOW_ENCOUNTER.map(spawn=>({...spawn})));
+  for(const [id,name,tx,tz,portrait] of [
+    ['farmer','农夫·赫克',218,151,19],['town_child','镇中儿童·小洛',158,160,10],
+    ['forest_hunter','猎人·洛奎',270,180,18],['ruins_scholar','遗迹调查员·伊芙琳',80,74,6],
+  ] as const){
+    if(!solid[tz*NS+tx])npcSpawns.push({id,name,tx,tz,portrait,sprite:'villager',wander:true,range:1,speed:12});
+  }
   return { ...context, npcSpawns, monsterSpawns };
 }

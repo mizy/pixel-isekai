@@ -103,7 +103,7 @@ node scripts/ai-art/verify-hd-shots.mjs http://localhost:5184
 
 - 精灵表：`1152×384 = 16 列 × 4 行`，单帧 `72×96`；行顺序 `down / up / left / right`；列 `0–3` 行走、`4–5` 待机、`6–9` 攻击（逻辑前冲 0/1/2/1 ×3）、`10–13` 施法（前方光球）、`14–15` 受击；脚底基线 `y=84`（逻辑 `28×3`），水平居中 `x=36`。
 - 左行由右行水平镜像；每张表 ≤32 色；alpha 只有 0/255；量化后背景色残留为 0；网格/bbox/基线校验全部通过。
-- 米拉与异世界主角用 [V5 正面分件](../../art-source/hd-pair/front-walk-v5/README.md) 的原始层级和坐标渲染头像。执行 `node scripts/ai-art/portrait-rig.mjs` 可单独重建，无需表情母图。保留分件原色与透明边缘，通用构建也优先使用此来源。
+- 米拉与异世界主角用 [V5 正面分件](../../art-source/characters/front-walk-v5/README.md) 的原始层级和坐标渲染头像。执行 `node scripts/ai-art/portrait-rig.mjs` 可单独重建，无需表情母图。保留分件原色与透明边缘，通用构建也优先使用此来源。
 - 其他高清对话头像：`portraits-hd/<id>.png` 512×512，透明背景，从 4×2 表情表选 `pick=1`（smile）格，按完整 bbox 等比入方图（留 3.5% 边距），**不裁脸/不裁帽子/不裁肩**；米拉/露娜此前的 40×40 裁切问题已修复。另有 `scene-12/13.png` 512 像素徽记。
 - 环境：tileset 384×192（48×48/格，24 格，≤64 色）；title 1440×810（≤160 色）；建筑/道具为逻辑尺寸 ×3 的 HD PNG；`env.json` 保留逻辑 `ox/oy` 并带 `hdScale:3`。
 - 验收：`pnpm typecheck`、`pnpm build`、`node scripts/playtest.mjs` 98 项全过 + 0 console/page errors；`verify-hd-shots.mjs` 20 项检查全过、33 张截图；证据 `.verify/hd-report.json`、`.shots/hd-*.png`。

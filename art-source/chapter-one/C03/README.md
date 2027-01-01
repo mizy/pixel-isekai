@@ -8,7 +8,7 @@
 - 建议一次性6金币，沿用游戏现有货币，主会话可调；没有回访额外奖励、不新增金币之外的机制。独立配置和预览绝不写游戏库存、任务、余额或存档。罗莎回访后结束。
 - 使用实际 sideRoute 函数验证两种询问顺序，以及违反前置/提前/重复/取消/错误地点/缺物/重复归还/回访后再提交等正反例。原 room 和 world collision 实际采样；离线HTML双尺寸操作、实际新版前的原工厂双尺寸步骤执行与前置拒绝证据。正式游戏进入酒馆、询问实际NPC、现场拾取和保存恢复的整体验收待统一审。
 
-复现：游戏根目录依次运行 node art-source/chapter-one/C03/route.mjs、check.mjs、render-room.mjs，python3 art-source/chapter-one/C03/pack.py、node make-review.mjs；设置 DOT_CHROME 运行 browser-check.cjs、factory-check.mjs；重新生成HTML收录截图。原场景和角色从游戏现有素材获取。
+原场景和角色从游戏现有素材获取。
 
 ## v1.16.0 主线复核
 044b3a3 实际源码重新验证：原酒馆8段路径、镇内巡游路线及两种问询顺序全部通过，记录与旧审样一致。见 rebase-044b3a3-route.json。

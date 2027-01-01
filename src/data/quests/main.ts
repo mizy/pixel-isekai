@@ -19,8 +19,8 @@ export const MAIN_QUEST = Object.freeze({
     landscapeRight: 142, // leave the right-hand quest tracker clear
   }),
   gear: Object.freeze({
-    sword: Object.freeze({ id: 'geln', label: '铁匠·格伦', hint: `短剑→格伦（${swordPrice} 金）` }),
-    outfit: Object.freeze({ id: 'lily', label: '杂货商·莉莉', hint: '旧装→莉莉（8 金）' }),
+    sword: Object.freeze({ id: 'geln', label: '铁匠·格伦', hint: `短剑→格伦（${swordPrice} 铜币）` }),
+    outfit: Object.freeze({ id: 'lily', label: '杂货商·莉莉', hint: '旧装→莉莉（8 铜币）' }),
     fireball: Object.freeze({ id: 'luna', label: '学徒·露娜', hint: '火球→露娜（免费）' }),
   }),
   targets: Object.freeze({
@@ -33,13 +33,13 @@ export const MAIN_QUEST = Object.freeze({
   }),
   wake: Object.freeze({
     title: '醒来于像素之中',
-    lines: Object.freeze(['去西北边蓝顶的冒险者公会找米拉登记。', '只穿着冲锋衣，没剑、没魔法、没金币。']),
+    lines: Object.freeze(['去西北边蓝顶的冒险者公会找米拉登记。', '只穿着冲锋衣，没剑、没魔法、没铜币。']),
     progress: '主线 0 / 9',
   }),
   prepare: Object.freeze({
     title: '置办行头',
     ready: '行头齐了，回公会找米拉。',
-    progress: (coin: number) => `主线 1 / 9 · 金币 ${coin}`,
+    progress: (coin: number) => `主线 1 / 9 · 铜币 ${coin}`,
   }),
   report: Object.freeze({
     title: '接清剿委托',

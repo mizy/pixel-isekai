@@ -1,3 +1,4 @@
+import {residentLook} from './resident-looks';
 import type { loadActorClips } from './clips';
 import type { HumanoidSkin } from './hero-parts';
 import type { ActorRigLibrary, ActorRigSource, BoundActorRig, RigBone } from './rig-model';
@@ -46,7 +47,8 @@ export async function loadActorRigs(
   const residents = new Map<string, number>();
   for (const source of rigs) {
     const { actorId, cell, resident, weapon, image } = source;
-    const base = skins[source.baseCell];
+    const look=residentLook(actorId);
+    const base = look?.cell===cell && look.baseCell===source.baseCell ? skins[cell]??skins[source.baseCell] : skins[source.baseCell];
     if (!base) continue;
     const parts = image ? await load(image) : null;
     if (image && !parts) continue;

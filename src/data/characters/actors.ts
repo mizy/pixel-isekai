@@ -56,6 +56,7 @@ export interface NpcSpawn {
 }
 
 export interface Npc extends AnimState {
+  moveAngle?: number;
   routeIndex?: number;
   id: string;
   name: string;

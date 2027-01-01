@@ -14,14 +14,10 @@ const SHEET = { naturalWidth: 384, naturalHeight: 128, width: 384, height: 128 }
 const FIREBALL = { fake: 'fireball' };
 const FAKE_ASSETS = {
   actors: {
-    cast: SHEET,
     hero: SHEET,
     skill: SHEET,
     royal: SHEET,
     royalSkill: SHEET,
-    walk: SHEET,
-    castBack: null,
-    walkBack: null,
   },
   sprites: { slime: SHEET, goblin: SHEET },
   fireball: FIREBALL,

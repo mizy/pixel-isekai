@@ -103,8 +103,7 @@ export function Input(enqueue?: (intent: PressIntent) => void, canAttack?: () =>
       return { x: this.axisX, y: this.axisY, mag: Math.hypot(this.axisX, this.axisY) };
     },
     isSprinting(): boolean {
-      // Movement and animation share the same gait, including virtual input.
-      return !this.isDown('shift');
+      return this.isDown('shift');
     },
     isDown(k: string): boolean {
       return (k === 'j' && pointer.attacking()) || this.down.has(k) || this.virtualDown.has(k);

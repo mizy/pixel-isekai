@@ -6,7 +6,7 @@
 - 统一原脚点 (48,94)，南/北/东×三视图源，西为原侧面镜像；东南、东北使用新绘制的三分之四头部，肩、胯、四肢分别采用独立绑定，西南、西北为独立镜像工程。每项目13个分件，包含1px透明护边，未平滑或重绘；独立姿势动作时长1840ms，25 FPS，非循环。
 - 动作：持剑警戒 → 空手抬臂示意止步 → 盘问与头部小幅转动 → 回落。持剑手位置跟踪，剑尖在脚点上方；靴锚不漂移。维持现有剧情文案，不新增剧情状态、战斗攻击或移动。
 - MZ Animate 原生 SDK 真实取样画像，八方向各46帧、42个不同实际渲染帧（共368帧），0 SDK issues。另验每帧持握点和靴锚误差、剑尖离地间隙（具体见 report.json）。无事件/碰撞算法验证，不把 SDK 空事件统计当游戏验证。
-- `review.html` 可离线播放、慢速和逐帧浏览；双尺寸实际浏览器截图另存，页中内嵌。对照帧是旧行走首帧（不是旧警戒动画）。
+对照帧是旧行走首帧（不是旧警戒动画）。
 - 八向候选均有独立可编辑工程。真实剧情触发、八向实装切换、场景遮挡、接入后实景对照仍待 Codex 负责。用户审片后再扩同类，不重做主会话共享系统。
 
 ## 重建
@@ -16,9 +16,6 @@
 ```sh
 node art-source/chapter-one/D02/build.mjs
 python3 art-source/chapter-one/D02/pack-sheets.py
-node art-source/chapter-one/D02/make-review.mjs
-DOT_CHROME=/path/to/chromium node art-source/chapter-one/D02/browser-check.cjs
-node art-source/chapter-one/D02/make-review.mjs
 ```
 
 项目JSON和引用纹理均随交付保存，临时 `.frames.json` / `.sheets.json` 不进入仓库。

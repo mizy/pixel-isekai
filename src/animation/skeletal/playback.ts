@@ -1,3 +1,4 @@
+import { costumeLayers } from './assembly';
 import type { ActorSheets, BoundActorRig, HumanoidPart, RigMotion } from '../../assets';
 import { ACTOR_ATLAS as atlas, type Dir } from '../../data';
 import { sampleAction, type FramePose } from '../transitions/action';
@@ -13,11 +14,7 @@ function timed(clip: RigMotion, seconds: number) {
 }
 
 // An exact baked clip wins. An idle fallback must never mask a newly authored gesture.
-export function requestedMotion(
-  sheets: ActorSheets,
-  cell: number,
-  pose: FramePose,
-): MotionSample | undefined {
+export function requestedMotion(sheets: ActorSheets, cell: number, pose: FramePose): MotionSample | undefined {
   const actor = sheets.rigs?.find(cell);
   if (!actor) return;
   const custom = pose.customClip;
@@ -77,13 +74,20 @@ export function playRig(
   input: FramePose,
   feet: Point,
   width: number,
+  library?: ActorSheets['assembly'],
 ): ReturnType<typeof articulateHumanoid> {
   const { actor, clip, frame, driven } = sample;
   const { dir } = input;
   const pose = driven
     ? { ...input, weapon: input.weapon ?? (actor.weapon === 'none' ? undefined : actor.weapon) }
     : undefined;
-  const { rig, order, solved, joints: j } = solveRigMotion(actor.skin, actor, clip, frame, dir, pose, input.aimAngle);
+  const {
+    rig,
+    order,
+    solved,
+    joints: j,
+    pose: rest,
+  } = solveRigMotion(actor.skin, actor, clip, frame, dir, pose, input.aimAngle);
   // One authored pixel must have the same world size in both package formats.
   // The 86px reference body is already scaled within the 96px game cell.
   const factor = width / atlas.cell;
@@ -91,9 +95,28 @@ export function playRig(
     x: feet.x + (p.x - rigOrigin.x) * factor,
     y: feet.y + (p.y - rigOrigin.y) * factor,
   });
+  const recipe = library?.cells[actor.cell === 1 ? 0 : actor.cell];
+  const atoms =
+    library && recipe
+      ? costumeLayers(library, recipe, { ...rest, wardrobe: input.wardrobe }, rigOrigin, RIG_REFERENCE_SIZE)
+      : undefined;
   const layers: SkinLayer[] = [];
   for (const name of order) {
     const node = solved.get(name)!;
+    if (atoms && node.layer && !node.definition.image && !name.endsWith('-blade')) {
+      if (!node.definition.hidden)
+        for (const atom of atoms) {
+          if (binding(atom.name) !== name) continue;
+          layers.push({
+            ...atom,
+            ...world(node.transform(atom)),
+            rotation: atom.rotation + node.delta,
+            scaleX: atom.scaleX * factor,
+            scaleY: atom.scaleY * factor,
+          });
+        }
+      continue;
+    }
     const part = partFor(node, dir);
     if (!part) continue;
     const sx = node.layer?.scaleX ?? ((dir === 'left' ? -1 : 1) * RIG_REFERENCE_SIZE) / atlas.cell;
@@ -149,4 +172,16 @@ export function playRig(
     flash: !!input.flash,
     trail: rig.trail * factor,
   };
+}
+
+function binding(name: string) {
+  if (['head', 'hair', 'hat'].includes(name)) return 'head';
+  if (name === 'body') return 'torso';
+  if (name.startsWith('skirt')) return 'coat';
+  const side = name.startsWith('near') ? 'near' : 'far';
+  return (
+    side +
+    '-' +
+    (name.endsWith('Arm') ? 'sleeve' : name.endsWith('Hand') ? 'glove' : name.includes('Boot') ? 'boot' : 'thigh')
+  );
 }

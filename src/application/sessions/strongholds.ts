@@ -13,7 +13,7 @@ import {
 import { ST } from '../../story';
 
 export const strongholdsPort = sessionPort(
-  ['lowDetail', 'quest', 'day', 'occupation', 'entities', 'particles', 'floaters',
+  ['chronicle','lowDetail', 'quest', 'day', 'occupation', 'entities', 'particles', 'floaters',
     'viewW', 'viewH', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'rng',
     'toasts', 'pendingIncome', 'quests', 'strongholds', 'audio', 'addToast',
     'capturedStrongholds', 'burst', 'absTime', 'suppressAroundStronghold', 'grantReward', 'monsters'],
@@ -81,6 +81,7 @@ export function createStrongholds(
   }
 
   function onNewDay(): void {
+    if(!session.flags.firstPageFinalized)session.chronicle.midnight();
     present(() => session.addToast(`第 ${session.day} 天 · 画布翻开了新的一页`, COLOR.textDim));
   }
 

@@ -1,4 +1,5 @@
 // Reusable architecture + furniture assembly demonstration, not a game room.
+import {residentReference} from './ai-art/bake-residents.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -7,7 +8,7 @@ const encode=(f,mime='image/png')=>'data:'+mime+';base64,'+fs.readFileSync(f).to
 export function interiorIsekaiHTML(dir=root,repo='.'){
  const spec=JSON.parse(fs.readFileSync(path.join(dir,'interior-art.json'),'utf8'));
  const assets=spec.assets.map(a=>({...a,data:encode(path.join(dir,a.file))}));
- const actor={hero:encode(path.join(repo,'public/assets/web/dawn-hero.webp'),'image/webp'),cast:encode(path.join(repo,'public/assets/web/dawn-cast.webp'),'image/webp')};
+ const actor={hero:encode(path.join(repo,'public/assets/web/dawn-hero.webp'),'image/webp'),cast:residentReference()};
  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>像素尽头 · 异世界室内素材库</title>
 <style>*{box-sizing:border-box}body{background:#121a29;color:#f8e7ce;margin:0;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.wrap{max-width:1240px;margin:auto;padding:12px}h1{margin:0 0 4px;font-size:21px}p{color:#b9cbd0;margin:6px 0;line-height:1.5}nav{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}button{font:inherit;border:1px solid #4c747b;background:#223746;color:#f8e7ce;border-radius:8px;min-height:44px;padding:0 12px;cursor:pointer}button[aria-pressed=true]{background:#2f7877;border-color:#cde4d1}.scene{background:#101726;border:1px solid #5a7d7d;border-radius:8px;overflow:hidden}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:auto}.full .wrap{max-width:none;padding:0}.full h1,.full p,.full nav{display:none}.full .scene{height:100vh;display:grid;place-items:center;border:0;border-radius:0}.full canvas{width:min(100vw,calc(100vh*16/9));max-height:100vh}.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.tile{border:1px solid #4c747b;border-radius:8px;text-align:center;background:#1b2c3a;padding:7px 7px 8px;min-width:0}.tile img{width:100%;height:92px;object-fit:contain;display:block;background:repeating-conic-gradient(#263b4b 0% 25%,#304654 0% 50%) 50%/12px 12px;border-radius:4px;margin-bottom:4px}.tile small{color:#bac5ce;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hide{display:none}</style>
 <div class="wrap"><h1>异世界 · 可复用室内素材库</h1><p>43 个共用素材 + 12 个酒馆专用素材 + 12 个公会专用素材。三层大厅为同一套素材的独立组合预览，不代表游戏楼层已实现。</p><nav id="tabs"></nav><section id="catalog" class="catalog hide"></section><div class="scene" id="frame"><canvas id="scene" width="1920" height="1080" aria-label="独立楼层地图美术样板"></canvas></div><p>16 px 逻辑网格 / 3× HD / 真实原角色图集的世界比例。楼梯、门和高低层连通仅表达美术意图，不创建实际碰撞或切层逻辑。</p></div>

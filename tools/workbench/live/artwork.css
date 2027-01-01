@@ -1,0 +1,21 @@
+.playing #artwork {display:none}
+#artViewer {
+  width:min(1120px,96vw);
+  height:94dvh;
+  max-width:96vw;
+  max-height:94dvh;
+  background:#121c2d;
+  color:#ecf2fe;
+  border:1px solid #384c68;
+  border-radius:14px;
+  padding:12px;
+}
+#artViewer[open] {display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px}
+#artViewer::backdrop {background:#030815d9}
+#artTabs {display:flex;gap:6px;overflow-x:auto}
+#artTabs button {flex:none}
+#artTabs [aria-pressed=true],#artwork {background:#193b3c;color:#92f4d4;border-color:#387268}
+#artSheet {overflow:auto;background:#23324a;border-radius:8px;position:relative}
+#artSheet img {display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+#artSheet.full img {width:auto;height:auto;max-width:none;margin:auto;cursor:zoom-out}
+#artSheet span {position:absolute;top:12px;left:12px}

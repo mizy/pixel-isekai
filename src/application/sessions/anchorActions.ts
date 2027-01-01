@@ -104,7 +104,7 @@ export function createAnchorActions(
         {
           key: '1',
           label: st.anchorLevel >= 2 ? '加固墨锚（已满级）' : '加固墨锚',
-          cost: st.anchorLevel >= 2 ? '—' : `${FORTIFY_COST.coin} 金币 + ${FORTIFY_COST.ink} 墨`,
+          cost: st.anchorLevel >= 2 ? '—' : `${FORTIFY_COST.coin} 铜币 + ${FORTIFY_COST.ink} 墨`,
           disabled:
             st.anchorLevel >= 2 ||
             session.items.coin < FORTIFY_COST.coin ||
@@ -136,10 +136,10 @@ export function createAnchorActions(
     }
     const level = st.anchorLevel >= 2 ? 2 : 1;
     const yields = YIELD_AMOUNT[level];
-    const resources = `持有 · 金币 ${session.items.coin} · 墨 ${session.items.ink}`;
+    const resources = `持有 · 铜币 ${session.items.coin} · 墨 ${session.items.ink}`;
     const benefit = level === 1
       ? `加固：每${YIELD_INTERVAL_HOURS}游戏小时墨${YIELD_AMOUNT[1].ink}→${YIELD_AMOUNT[2].ink} 金${YIELD_AMOUNT[1].coin}→${YIELD_AMOUNT[2].coin} · 免费补给`
-      : `已加固 · 每 ${YIELD_INTERVAL_HOURS} 游戏小时产墨 ${yields.ink} 金币 ${yields.coin} · 免费补给`;
+      : `已加固 · 每 ${YIELD_INTERVAL_HOURS} 游戏小时产墨 ${yields.ink} 铜币 ${yields.coin} · 免费补给`;
     const decision = captured ? (session.anchorTeleport
       ? ['免费传送至已占领墨锚或晨星镇', '加固后的据点可免费补给']
       : [resources, benefit]) : undefined;
@@ -280,7 +280,7 @@ export function createAnchorActions(
     session.anchorMsg = `落墨定稿！${def.name} 已成为据点。${firstEver ? '获得 1 技能点。' : ''}`;
     session.bannerT = 3.2;
     session.bannerTitle = `落墨定稿 · ${def.name}`;
-    session.bannerSub = `据点 ${session.capturedStrongholds().length}/${STRONGHOLDS.length} · 每 ${YIELD_INTERVAL_HOURS} 小时产出墨与金币`;
+    session.bannerSub = `据点 ${session.capturedStrongholds().length}/${STRONGHOLDS.length} · 每 ${YIELD_INTERVAL_HOURS} 小时产出墨与铜币`;
     session.audio.play('quest');
     session.glitchT = 0.5;
     settlePond(id);
@@ -297,7 +297,7 @@ export function createAnchorActions(
       return;
     }
     if (session.items.coin < FORTIFY_COST.coin || session.items.ink < FORTIFY_COST.ink) {
-      session.anchorMsg = `材料不足：加固需要 ${FORTIFY_COST.coin} 金币 + ${FORTIFY_COST.ink} 墨`;
+      session.anchorMsg = `材料不足：加固需要 ${FORTIFY_COST.coin} 铜币 + ${FORTIFY_COST.ink} 墨`;
       session.audio.play('menu');
       return;
     }

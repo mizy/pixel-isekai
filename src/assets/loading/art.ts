@@ -1,18 +1,20 @@
-import {loadIronPreview,type IronPreview} from './iron-preview';
+import {loadAssembly,type AssemblyLibrary} from './assembly';
+import {chapterArt,type ChapterArt} from './chapter-one';
 import { loadStudio, loadRooms, type RoomImages, type RoomSources, type RoomArtMap } from './room';
 import type { WildKind } from '../../data';
 import {loadCreatureSheets,type CreatureSheets} from './creatures';
 import { loadBossSheets, type BossSheets } from './bossSheets';
 import { monsterLight, lighting } from '../atlases/monster-light';
-import { bindResidentSkin, bindHero, type HumanoidSkin } from '../atlases/hero-parts';
-import { actorClips, loadActorClips } from '../atlases/clips';
+import { bindHero, type HumanoidSkin } from '../atlases/hero-parts';
+import {bindResidentLibrary,residentLooks,residentLook} from '../atlases/resident-looks';
+import { loadActorClips } from '../atlases/clips';
 import type { ActorRigLibrary, ActorRigSource } from '../atlases/rig-model';
 import { loadActorRigs } from '../atlases/rigs';
 import { createImageCache } from '../cache/images';
 import { createFireballTexture } from '../textures/fireball';
 import { createImageBatch, readImage } from './images';
 import { ACTOR_ATLAS, PORTRAIT_HD_SIZE } from '../../data';
-import { royalSheet, townWalk } from '../atlases/draw';
+import { royalSheet } from '../atlases/draw';
 export { drawEntitySprite, drawMonsterSprite, monsterSheetKey, drawSpriteFrame, entityFrameCol } from '../atlases/draw';
 export type { MonsterDrawOpts, SpriteDrawOpts } from '../atlases/draw';
 export interface EnvSprite {
@@ -106,26 +108,24 @@ export interface ModernAssets {
   window: HTMLImageElement | null;
 }
 export interface ActorSheets {
+  readonly assembly?: AssemblyLibrary;
+  readonly chapter?: ChapterArt;
   readonly production?: HTMLImageElement | null;
-  readonly ironPreview?: IronPreview;
   readonly skins?: readonly (HumanoidSkin | undefined)[];
   readonly clips?: Awaited<ReturnType<typeof loadActorClips>>;
   readonly rigs?: ActorRigLibrary;
-  cast: HTMLImageElement;
   hero: HTMLImageElement;
   skill: HTMLImageElement;
   royal: HTMLCanvasElement;
   royalSkill: HTMLCanvasElement;
-  walk: HTMLCanvasElement;
-  /** 背面（朝上走）的 16 格立绘与 8 步行走条；缺图时回退到正面 */
-  castBack?: HTMLImageElement | null;
-  walkBack?: HTMLCanvasElement | null;
 }
 /** Missing or unaudited resident packs keep the established portrait mapping. */
 export function residentCell(actors: ActorSheets | null, npc: Readonly<{ id: string; portrait: number }>) {
+  const look=residentLook(npc.id);
   return (
     actors?.clips?.residentCell?.(npc.id) ??
     actors?.rigs?.residentCell(npc.id) ??
+    (look && actors?.skins?.[look.cell] ? look.cell : undefined) ??
     CAST_CELL[npc.portrait] ??
     ACTOR_ATLAS.fallbackCell
   );
@@ -144,7 +144,6 @@ export interface Assets {
   portraits: HTMLImageElement;
   /** 高清对话头像 512×512（按角色 id） */
   portraitsHd: Record<string, HTMLImageElement>;
-  cast: HTMLImageElement | null;
   /** 第一幕现代高清美术；缺失时回退程序化出租屋 */
   modern: ModernAssets | null;
   atelier?:Readonly<Record<string,HTMLImageElement>>;
@@ -281,7 +280,6 @@ async function loadBundle(
     portraits,
     roomArt, districtArt, atelier, tileset,
     env,
-    cast,
     modernKeyart,
     modernPhone,
     modernCanvas,
@@ -295,15 +293,12 @@ async function loadBundle(
     forest_wolf,
     wolf_king,
     bossSheets, creatureSheets, blade, tassel,
-    people,
     hero,
     skill,
     decor,
     lanes,
     guild,
     paving,
-    castBack,
-    residents,
     ...hdImgs
   ] = await track([
     loadImage(`${base}ui/panel.png`),
@@ -318,7 +313,6 @@ async function loadBundle(
     loadFirst([`${base}ai/env/tileset.png`, `${base}tiles/tileset.png`]),
     // AI 环境清单：建筑/道具/标题全景；缺失时世界与标题回退程序化绘制
     loadEnvAssets(base, images),
-    loadOptional(`${base}web/cast.webp`),
     loadOptional(`${base}web/keyart.webp`),
     loadOptional(`${base}web/phone.webp`),
     loadOptional(`${base}web/canvas.webp`),
@@ -347,22 +341,12 @@ async function loadBundle(
     loadOptional(base + 'monsters/wolf_king.png'),
     loadBossSheets(base,loadOptional), loadCreatureSheets(base,loadOptional),
     loadOptional(base+'valley/blade-4x.png'), loadOptional(base+'valley/tassel-4x.png'),
-    loadOptional(base + 'web/dawn-cast.webp'),
     loadOptional(base + 'web/dawn-hero.webp'),
-    loadOptional(base + 'web/dawn-skill.webp'),
+    loadImage(base + 'web/dawn-skill.webp'),
     loadOptional(base + 'web/dawn-decor.webp'),
     loadOptional(base + 'web/lanes.webp'),
     loadOptional(base + 'web/guild.webp'),
     loadOptional(base + 'web/paving.webp'),
-    loadOptional(base + 'web/dawn-cast-back.webp'),
-    Promise.all(
-      actorClips
-        .filter((clip) => clip.parts)
-        .map(async ({ cell, parts }) => {
-          const image = await loadOptional(base + parts);
-          return { cell, skin: image ? bindResidentSkin(image, cell) : undefined };
-        }),
-    ),
     ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ] as const);
   const sprites = { ink_moth, brush_imp, hourglass, thread_soldier, chroma_leech, broken_mask,
@@ -373,14 +357,14 @@ async function loadBundle(
     wolf_king: wolf_king ?? forest_wolf, [lighting]: monsterLight(images.signal) };
   const royal = hero ? royalSheet(hero) : undefined;
   const skins = [hero ? bindHero(hero) : undefined, royal ? bindHero(royal) : undefined];
-  for (const { cell, skin } of residents) skins[cell] = skin;
+  const library=bindResidentLibrary(skins[0]);
+  if(hero && skill)for(const {cell,actorId} of residentLooks){
+    if(!library[cell])throw Error('居民分件缺失 '+actorId);
+    skins[cell]=library[cell];
+  }
   const imageForActor = (path: string) => loadOptional(base + path);
-  let loaded = 0;
-  const clips = people && hero && skill ? await loadActorClips(actorClips, async (path) => {
-    const image = await imageForActor(path);
-    report('clips', ++loaded, actorClips.length);
-    return image;
-  }) : undefined;
+  const clips = hero && skill ? await loadActorClips([],imageForActor,residentLooks) : undefined;
+  report('clips',1,1);
   const rigs =
     clips && rigSources.length ? await loadActorRigs(rigSources, skins, imageForActor, clips) : undefined;
   const portraitsHd: Record<string, HTMLImageElement> = {};
@@ -393,21 +377,22 @@ async function loadBundle(
     : null;
   return {
     actors:
-      people && hero && skill
+      hero && skill
         ? {
+            chapter: chapterArt(base,images),
+            assembly: await loadAssembly(imageForActor,async path=>{
+              const response=await fetch(base+path,{signal:images.signal});
+              if(!response.ok)throw Error(path);
+              return response.json();
+            }),
             production: await imageForActor('actors/production.webp'),
-            ironPreview: await loadIronPreview(),
             clips,
             rigs,
-            cast: people,
             hero,
             skill,
             royal: royal!,
             skins: Object.freeze(skins),
             royalSkill: royalSheet(skill),
-            walk: townWalk(people),
-            castBack: castBack ?? null,
-            walkBack: castBack ? townWalk(castBack) : null,
           }
         : null,
     decor,
@@ -420,7 +405,6 @@ async function loadBundle(
     icons,
     portraits,
     portraitsHd,
-    cast,
     modern,
     atelier, districtArt, roomArt, innArt:roomArt['moon-deer-tavern'], tileset,
     env,

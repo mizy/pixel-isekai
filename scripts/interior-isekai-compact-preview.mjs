@@ -1,5 +1,6 @@
 // Small-house art rehearsal for short wall-integrated floor links. Standalone
 // preview of the same unified library, not a room, route or floor-state system.
+import {residentReference} from './ai-art/bake-residents.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const root='art-source/interior-isekai-v1/baked';const encode=(file,mime='image/png')=>'data:'+mime+';base64,'+fs.readFileSync(file).toString('base64');
 export function compactIsekaiHTML(dir=root,repo='.',startMode='ground'){
@@ -9,7 +10,7 @@ export function compactIsekaiHTML(dir=root,repo='.',startMode='ground'){
  const layout=JSON.parse(fs.readFileSync(path.join(repo,'src/world/interiors/moon-deer-layout.json'),'utf8'));
  const guildLayout=JSON.parse(fs.readFileSync(path.join(repo,'art-source/interior-isekai-v1/layouts/morningstar-guild.json'),'utf8'));
  const smithyLayout=JSON.parse(fs.readFileSync(path.join(repo,'art-source/interior-isekai-v1/layouts/morningstar-smithy.json'),'utf8'));
- const atlas={hero:encode(path.join(repo,'public/assets/web/dawn-hero.webp'),'image/webp'),cast:encode(path.join(repo,'public/assets/web/dawn-cast.webp'),'image/webp')};
+ const atlas={hero:encode(path.join(repo,'public/assets/web/dawn-hero.webp'),'image/webp'),cast:residentReference()};
  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>像素尽头 · 共用室内美术与醉月鹿酒馆</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#14212d;color:#f2e4cf;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.wrap{max-width:1000px;margin:auto;padding:12px}h1{font-size:21px;margin:0 0 5px}p{color:#b6c8cf;margin:6px 0;line-height:1.6}nav{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}button{font:inherit;border:1px solid #537779;background:#203747;color:#f8e7ce;border-radius:9px;min-height:44px;padding:0 13px;cursor:pointer}button[aria-pressed=true]{background:#367879;border-color:#c0e3cf}.frame{background:#101727;border:1px solid #58797d;border-radius:8px;overflow:hidden}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:auto}.full .wrap{max-width:none;padding:0}.full h1,.full p,.full nav{display:none}.full .frame{height:100vh;display:grid;place-items:center;border:0;border-radius:0}.full canvas{width:min(100vw,calc(100vh*16/9));max-height:100vh}</style>
 <div class="wrap"><h1>异世界室内 · 共用建筑与醉月鹿酒馆</h1><p>短梯口、共用墙体与分房专用材质。同一素材库独立美术组合示范，非实际游戏房间。</p><nav id="tabs"></nav><div class="frame"><canvas id="scene" width="1440" height="810"></canvas></div><p>原角色尺度 45/42×0.85；两层独立显示，同一入口落点。角色姿态和 HUD 仅为示意，不实现互动、碰撞或楼层切换。</p></div>

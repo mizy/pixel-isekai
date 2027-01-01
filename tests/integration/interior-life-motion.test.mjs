@@ -15,7 +15,7 @@ test('real material textures for steam, wick and quench ripple change locally, w
  const c=makeFx();interiorDetail(c.c,'unknown',0,0,1,0);interiorDetail(c.c,'tavern_soup_cauldron',100,200,1,1);assert.deepEqual(c.calls,[]);
 });
 test('cloth rod and book binding stand still while the rest paints different source-position rows',()=>{
- for(const [room,id,count] of [['morningstar-guild','guild_compass_banner',2],['star-tower','tower_v2_open_tome',1]]){
+ for(const [room,id,count] of [['morningstar-guild','guild_compass_banner',3],['star-tower','tower_v2_open_tome',1]]){
   const a=make(),b=make(),old=make();const l=INTERIOR_ART_LAYOUTS[room],images=manifest[room];
   paintInteriorArt(a.c,images,l,[],{time:0,receptionNear:false});paintInteriorArt(b.c,images,l,[],{time:1,receptionNear:false});paintInteriorArt(old.c,images,l,[]);
   const select=s=>s.calls.filter(v=>v[0]==='image'&&v[1]===id);
