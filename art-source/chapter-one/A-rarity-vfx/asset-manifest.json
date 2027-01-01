@@ -1,0 +1,170 @@
+{
+  "base": "d1eba7ac2e3eb36b85f6bebb68c3b21a806fc32f",
+  "scope": "asset-only",
+  "qualityVfx": {
+    "普通": [],
+    "精良": [],
+    "稀有": [],
+    "史诗": [
+      "veil-weaver",
+      "amethyst-orbit",
+      "twilight-breath"
+    ],
+    "传奇": [
+      "solar-feather",
+      "amber-prism",
+      "ember-crown"
+    ]
+  },
+  "variants": [
+    {
+      "id": "veil-weaver",
+      "displayName": "紫绫流光",
+      "quality": "史诗",
+      "project": "projects/veil-weaver/project.json",
+      "clip": "equipment_loop",
+      "durationMs": 2400,
+      "loop": true,
+      "anchorLocal": [
+        64,
+        64
+      ],
+      "attachCandidates": [
+        "chest",
+        "hips",
+        "nearHand"
+      ],
+      "textures": [
+        "violet_ribbon",
+        "violet_comet"
+      ],
+      "renderOrder": "under opaque actor body; no hit/damage claims",
+      "previewOnly": true
+    },
+    {
+      "id": "amethyst-orbit",
+      "displayName": "紫晶回旋",
+      "quality": "史诗",
+      "project": "projects/amethyst-orbit/project.json",
+      "clip": "equipment_loop",
+      "durationMs": 2000,
+      "loop": true,
+      "anchorLocal": [
+        64,
+        64
+      ],
+      "attachCandidates": [
+        "chest",
+        "hips",
+        "nearHand"
+      ],
+      "textures": [
+        "amethyst_shard",
+        "violet_flare"
+      ],
+      "renderOrder": "under opaque actor body; no hit/damage claims",
+      "previewOnly": true
+    },
+    {
+      "id": "twilight-breath",
+      "displayName": "暮雾呼吸",
+      "quality": "史诗",
+      "project": "projects/twilight-breath/project.json",
+      "clip": "equipment_loop",
+      "durationMs": 2800,
+      "loop": true,
+      "anchorLocal": [
+        64,
+        64
+      ],
+      "attachCandidates": [
+        "chest",
+        "hips",
+        "nearHand"
+      ],
+      "textures": [
+        "twilight_mist",
+        "violet_dust"
+      ],
+      "renderOrder": "under opaque actor body; no hit/damage claims",
+      "previewOnly": true
+    },
+    {
+      "id": "solar-feather",
+      "displayName": "日曜羽光",
+      "quality": "传奇",
+      "project": "projects/solar-feather/project.json",
+      "clip": "equipment_loop",
+      "durationMs": 2200,
+      "loop": true,
+      "anchorLocal": [
+        64,
+        64
+      ],
+      "attachCandidates": [
+        "chest",
+        "hips",
+        "nearHand"
+      ],
+      "textures": [
+        "solar_feather",
+        "gold_leaf"
+      ],
+      "renderOrder": "under opaque actor body; no hit/damage claims",
+      "previewOnly": true
+    },
+    {
+      "id": "amber-prism",
+      "displayName": "琥珀星棱",
+      "quality": "传奇",
+      "project": "projects/amber-prism/project.json",
+      "clip": "equipment_loop",
+      "durationMs": 1800,
+      "loop": true,
+      "anchorLocal": [
+        64,
+        64
+      ],
+      "attachCandidates": [
+        "chest",
+        "hips",
+        "nearHand"
+      ],
+      "textures": [
+        "amber_prism",
+        "prism_burst"
+      ],
+      "renderOrder": "under opaque actor body; no hit/damage claims",
+      "previewOnly": true
+    },
+    {
+      "id": "ember-crown",
+      "displayName": "凤焰余烬",
+      "quality": "传奇",
+      "project": "projects/ember-crown/project.json",
+      "clip": "equipment_loop",
+      "durationMs": 2000,
+      "loop": true,
+      "anchorLocal": [
+        64,
+        64
+      ],
+      "attachCandidates": [
+        "chest",
+        "hips",
+        "nearHand"
+      ],
+      "textures": [
+        "phoenix_plume",
+        "ember_trail"
+      ],
+      "renderOrder": "under opaque actor body; no hit/damage claims",
+      "previewOnly": true
+    }
+  ],
+  "randomAppearanceProposal": {
+    "stableInstance": "仅建议主会话基于已保存的装备实例数据选外观与特效，不在读档中重抽；不改现有概率与结算",
+    "slotBinding": "同一造型上装/下装仍可混搭；紫、橙任选对应三种风格，禁止相同效果重复计新装备",
+    "future": "新外观应以真实剪裁、金属/织物、可换饰件、独立动效纹理扩充，而不是只换颜色"
+  }
+}
