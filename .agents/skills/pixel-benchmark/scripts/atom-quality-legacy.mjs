@@ -49,7 +49,7 @@ export function fromLegacy(report, { references = {}, extra = {}, provenance = {
       } else metrics.push(boolean('direction.native', false, sample, 'native sample missing'));
     }
     return scoreAtom({id,slot,measurements:[...metrics,...(extra[target]??[])],
-      reference:references[target]??null,
+      reference:references[target]??null,exclusions:references[target]?.exclusions??{},
       legacyHard:[...(!row.pass?[{metric:'ATM-003',reason:'legacy source/visibility gate'}]:[]),...(!tx.pass?[{metric:'ATM-009',reason:'legacy texture gate'}]:[])],
       durationMs:row.metrics.durationMs??null});
   });
@@ -66,9 +66,9 @@ export function fromLegacy(report, { references = {}, extra = {}, provenance = {
 export function qualityMarkdown(report) {
   const lines=['# 原子质量 V2 · 当前实测成绩单','',
     '正式总分需要批准的标准和全部适用指标；暂测分仅用于已测范围的诊断，不是入库成绩。','',
-    '| 原子 | 状态 | 正式分 | 暂测分 | 覆盖 | T | G | A | D | M | V | 硬失败 | 单件 ms |',
-    '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|'];
-  for(const a of report.assets)lines.push('| '+[a.detail?'['+a.slot+'/'+a.id+']('+a.detail+')':a.slot+'/'+a.id,a.status,a.score??'—',a.observedScore??'—',a.coverage+'%',
+    '| 原子 | 状态 | 正式分 | 全指标候选分 | 暂测分 | 覆盖 | T | G | A | D | M | V | 硬失败 | 单件 ms |',
+    '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|'];
+  for(const a of report.assets)lines.push('| '+[a.detail?'['+a.slot+'/'+a.id+']('+a.detail+')':a.slot+'/'+a.id,a.status,a.score??'—',a.candidateScore??'—',a.observedScore??'—',a.coverage+'%',
     ...Object.keys(dimensions).map(k=>a.dimensions[k].score??(a.dimensions[k].observed!==null?'部分 '+a.dimensions[k].observed:'—')),
     a.hardFailures.length,a.durationMs===null?'—':Math.round(a.durationMs)].join(' | ')+' |');
   return lines.join('\n')+'\n';

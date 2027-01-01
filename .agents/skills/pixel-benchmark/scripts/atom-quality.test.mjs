@@ -68,3 +68,10 @@ test('missing native sample is never counted as successful, missing source direc
   assert(a.hardFailures.some(f=>f.metric==='direction.source'));
   assert(a.hardFailures.some(f=>f.metric==='direction.native'));
 });
+
+test('candidate explicit slot exclusions and full observed coverage yield candidate-only score',()=>{
+ const exclusion={'assembly.connection':'no arm coverage for hair'};
+ const candidate={...ref,status:'candidate',exclusions:exclusion};
+ const r=single(all(92).filter(m=>m.id!=='assembly.connection'),candidate,{exclusions:exclusion});
+ assert.equal(r.candidateScore,92);assert.equal(r.candidateGrade,'A');assert.equal(r.score,null);assert.equal(r.status,'PENDING');
+});

@@ -11,7 +11,8 @@ export function writeQualityReport(folder,report){
     const rel='quality-details/'+asset.slot+'--'+asset.id+'.json.gz';
     writeFileSync(join(folder,rel),gzipSync(JSON.stringify(asset),{level:5}));
     const dimensions=Object.fromEntries(Object.entries(asset.dimensions).map(([k,d])=>[k,{...d,metrics:d.metrics.map(({measurements,...summary})=>summary)}]));
-    return {...asset,detail:rel,dimensions};
+    const reference=asset.reference?{...asset.reference,expectedSamples:undefined}:null;
+    return {...asset,reference,detail:rel,dimensions};
   });
   const result={...report,assets};
   writeFileSync(join(folder,'quality.json'),JSON.stringify(result,null,2)+'\n');

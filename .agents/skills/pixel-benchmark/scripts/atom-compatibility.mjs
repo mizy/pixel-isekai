@@ -23,7 +23,7 @@ export function pairMatrix(catalog,profile='quick'){
   return pairs;
 }
 export function compositeCompatibility(pairPixels,aPixels,bPixels,width,sample){
-  const a=silhouette(aPixels,width),b=silhouette(bPixels,width),combo=silhouette(pairPixels,width);
+  const a=aPixels?.area!==undefined?aPixels:silhouette(aPixels,width),b=bPixels?.area!==undefined?bPixels:silhouette(bPixels,width),combo=silhouette(pairPixels,width);
   if(!a.area||!b.area||!combo.area)return {pending:{sample,reason:'empty candidate or single-slot control silhouette'},a,b,combo};
   const delta=Math.max(0,combo.detached-Math.max(a.detached,b.detached))*100;
   // Preserve larger intentionally detached ornaments already present in either single-slot control.
@@ -32,4 +32,28 @@ export function compositeCompatibility(pairPixels,aPixels,bPixels,width,sample){
     score:lowerScore(delta,[.1,1,4]),unit:'percentage point excess detached alpha',reason:'candidate pair vs both single-slot controls'
   });
   return {measurement:m,a,b,combo};
+}
+
+// Keep the unified atom runner focused on the legacy/native rendering contract.
+export async function pairCompatibilityBench({lib,profile,hosts,render,directions,extra}) {
+  const matrix=pairMatrix(lib.catalog,profile),pairs=[],cache=new Map();
+  const start=performance.now();
+  function single(cell,slot,id,i){
+    const key=[cell,slot,id,i].join(':');
+    if(!cache.has(key))cache.set(key,silhouette(render(cell,{[slot]:id},i),192));
+    return cache.get(key);
+  }
+  for(const pair of matrix){
+    const a=pair.left,b=pair.right,slots={[a.slot]:a.id,[b.slot]:b.id};
+    const records=[];await lib.prepare(slots);
+    const views=profile==='quick'?[0,1,4]:[0,1,2,3,4,5,6,7];
+    for(const [k,cell] of hosts.entries())for(const i of views){
+      const body=['male','female'][k],tag=pair.key+'/'+body+'/'+directions[i]+'/run:.25';
+      const result=compositeCompatibility(render(cell,slots,i),single(cell,a.slot,a.id,i),single(cell,b.slot,b.id,i),192,tag);
+      if(result.measurement)for(const item of [a,b]){const key=item.slot+'/'+item.id;(extra[key]??=[]).push(result.measurement);}
+      records.push({host:body,direction:directions[i],...result});
+    }
+    pairs.push({...pair,records});
+  }
+  return {matrix,pairs,pairMs:performance.now()-start};
 }

@@ -76,16 +76,16 @@ export function scoreAtom({ id, slot, measurements, exclusions = {}, reference =
   for (const [id, spec] of Object.entries(metricSpecs)) {
     const rows = byMetric.get(id);
     const exclusion = exclusions[id];
-    if (exclusion) assert(approved && typeof exclusion === 'string' && exclusion.trim() && !rows, 'unapproved N/A ' + id);
+    if (exclusion) assert((approved || reference?.status==='candidate'&&reference.exclusions?.[id]===exclusion) && typeof exclusion === 'string' && exclusion.trim() && !rows, 'unapproved N/A ' + id);
     const expected = reference?.expectedSamples?.[id];
     if (approved && !exclusion)
       assert(Array.isArray(expected)&&expected.length&&new Set(expected).size===expected.length&&expected.every(x=>typeof x==='string'&&x),
         'approved contract missing sample plan '+id);
     const missingSamples=expected?.filter(sample=>!rows?.some(row=>row.sample===sample))??[];
     const result = rows ? {
-      id, status: missingSamples.length ? 'PARTIAL' : 'MEASURED', score: robustScore(rows.map((r) => r.score)),
+      id, status: missingSamples.length || expected?.length===0&&!exclusion ? 'PARTIAL' : 'MEASURED', score: robustScore(rows.map((r) => r.score)),
       samples: rows.length, expectedSamples:expected?.length??null,missingSamples,
-      coverage:expected?.length ? (expected.length-missingSamples.length)/expected.length : 1,
+      coverage:expected?.length ? (expected.length-missingSamples.length)/expected.length : expected?.length===0?0:1,
       worst: [...rows].sort((a, b) => a.score - b.score)[0],
       measurements: rows,
     } : { id, status: exclusion ? 'N/A' : 'PENDING', reason: exclusion ?? 'not measured',missingSamples,coverage:0 };
@@ -111,10 +111,11 @@ export function scoreAtom({ id, slot, measurements, exclusions = {}, reference =
     }
   }
   const observedScore = provisionalWeight ? round(weightedScore / provisionalWeight) : null;
-  const score = approved && possible > 0 && completedWeight === possible ? observedScore : null;
+  const candidateScore = possible > 0 && completedWeight === possible ? observedScore : null;
+  const score = approved ? candidateScore : null;
   const level = grade(score);
   const status = hardFailures.length ? 'FAIL' : score === null ? 'PENDING' : score >= 90 ? 'PASS' : score >= 80 ? 'REVIEW' : 'FAIL';
-  return { id, slot, reference, status, grade: level, score, observedScore,
+  return { id, slot, reference, status, grade: level, score, candidateScore, candidateGrade:grade(candidateScore), observedScore,
     coverage: possible ? round(provisionalWeight / possible * 100) : 0,
     durationMs, hardFailures, dimensions: summary };
 }
