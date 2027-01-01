@@ -1,0 +1,1662 @@
+{
+  "schema": "native-near-threshold-sweep-v1",
+  "scope": "16 new neighboring native poses distinct by both actual rendered RGBA and layer transforms; selected by phase proximity only before measurement, no refit; not continuous-motion guarantee.",
+  "fingerprint": {
+    "digest": "e11459a14a2bed9d3077d274196e85c55362c59e7a82e006983e4caf1ca9fb31",
+    "files": 75
+  },
+  "fitSha": "242f8f36376bcc7656bf95970ae275d372d6e454b0ec747adf611ed21149a013",
+  "rows": [
+    {
+      "id": "nico",
+      "dir": "se",
+      "action": "idle",
+      "requested": 0.8125,
+      "actualPhase": 0.8125,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0,
+        0.5,
+        0.875
+      ],
+      "oldPixelHashes": [
+        "eab1391eaa1218d159e887c602087a4556ea84f17c7a9f42dede91485f1e1400",
+        "da0ddca28132bb750208abe4b12ca21bb856d6d0e051347ddd27d72a3e77a142",
+        "37edb1b1105c752ea0c22c2193da00a758fd277f788aa9768b5505b6657f1187"
+      ],
+      "oldLayerHashes": [
+        "4fb131c4aed45526ef87982b66a70a8e1519b26957b0e572eb5d8cd02a76ac27",
+        "1d42bab14b79e108bc02c1e920f77c65b340955a201d99e8f319160103406898",
+        "dae5a744dbbf4042d8344dc0e777bfb31127424be769116bbc6ae18f6b11fe17"
+      ],
+      "pixelHash": "9ed518089a325f63e1b717f896497679d6665ddf0ba3b0368a6b8b25fb2e7f2c",
+      "layerHash": "0ece170e1f454d7e82eecd78c18bef1b50d03ad20fd53b93a926553cc5393e42",
+      "tests": [
+        {
+          "key": "nearEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "farEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 115,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 9.14876690533015,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 101,
+        "coverage": 99.01960784313727
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "se",
+      "action": "idle",
+      "requested": 0.9375,
+      "actualPhase": 0.9375,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0,
+        0.5,
+        0.875
+      ],
+      "oldPixelHashes": [
+        "eab1391eaa1218d159e887c602087a4556ea84f17c7a9f42dede91485f1e1400",
+        "da0ddca28132bb750208abe4b12ca21bb856d6d0e051347ddd27d72a3e77a142",
+        "37edb1b1105c752ea0c22c2193da00a758fd277f788aa9768b5505b6657f1187"
+      ],
+      "oldLayerHashes": [
+        "4fb131c4aed45526ef87982b66a70a8e1519b26957b0e572eb5d8cd02a76ac27",
+        "1d42bab14b79e108bc02c1e920f77c65b340955a201d99e8f319160103406898",
+        "dae5a744dbbf4042d8344dc0e777bfb31127424be769116bbc6ae18f6b11fe17"
+      ],
+      "pixelHash": "65d80b99dd894b1202e4f03a3577f093812b6ce78ca85fe432722da6e116905b",
+      "layerHash": "babac8a597358247d3eb443297627211196b56e5aec932c8bb7e284790fd977d",
+      "tests": [
+        {
+          "key": "nearEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "farEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 114,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 9.069212410501192,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 102,
+        "coverage": 100
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "se",
+      "action": "walk",
+      "requested": 0.625,
+      "actualPhase": 0.625,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0.125,
+        0.375,
+        0.75
+      ],
+      "oldPixelHashes": [
+        "cd8821f2d14500758ba89c4982d2591b62017090bc01eb8126271086341b8f9b",
+        "a2d05bb13f82c1a21957778104a54b20dc679c42e030d1c3824ec6485eaf942b",
+        "840c5da362d528ba93c44bd9ab0fe2b1e34493a6fc4da3befc9ce6589d932b49"
+      ],
+      "oldLayerHashes": [
+        "805924425f5291cb2a84b72d479a56271f25d6f7a40868f2af51565d2e671d23",
+        "b29e5eabae3332ba5204ebe414d519c05a1563efbdaa26c39f5b4e8ed0397098",
+        "15f53130444ce67867461cdbb0b897b77bbac1569d6796a83409d387ddbb0dc3"
+      ],
+      "pixelHash": "9ab2261152be9cb872b4713c6d0a9050e165ea6ee5280716e8fcd82216fdd637",
+      "layerHash": "e9012eb172ff88dad5667c6496f6dc071b283b32a21887ba82e9249c78eafe4f",
+      "tests": [
+        {
+          "key": "nearEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "farEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 117,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 9.307875894988067,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 102,
+        "coverage": 100
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "se",
+      "action": "walk",
+      "requested": 0.8125,
+      "actualPhase": 0.8125,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0.125,
+        0.375,
+        0.75
+      ],
+      "oldPixelHashes": [
+        "cd8821f2d14500758ba89c4982d2591b62017090bc01eb8126271086341b8f9b",
+        "a2d05bb13f82c1a21957778104a54b20dc679c42e030d1c3824ec6485eaf942b",
+        "840c5da362d528ba93c44bd9ab0fe2b1e34493a6fc4da3befc9ce6589d932b49"
+      ],
+      "oldLayerHashes": [
+        "805924425f5291cb2a84b72d479a56271f25d6f7a40868f2af51565d2e671d23",
+        "b29e5eabae3332ba5204ebe414d519c05a1563efbdaa26c39f5b4e8ed0397098",
+        "15f53130444ce67867461cdbb0b897b77bbac1569d6796a83409d387ddbb0dc3"
+      ],
+      "pixelHash": "0395f73decc69bb17a12cb85993ba4cfae6e5114320e2b526e2dd7b5bd9a79a5",
+      "layerHash": "8a7480117f88d0bc1e96364baf94420a34a4e1001f7411e93923c97431289d11",
+      "tests": [
+        {
+          "key": "nearEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "farEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 111,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 8.83054892601432,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 102,
+        "coverage": 100
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "se",
+      "action": "run",
+      "requested": 0.625,
+      "actualPhase": 0.625,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0.125,
+        0.375,
+        0.75
+      ],
+      "oldPixelHashes": [
+        "171622c3e1905f07116a93f1cf560d736e47a19f5e7671639bcfae9a4cadce10",
+        "525895742f022e07c13de3a607535505210bb4605db6dcbfa8079c38fc64a8cc",
+        "8fc583a9bdc4be3055e8da24b494c1114ee727821b5128e0085c184aeef92376"
+      ],
+      "oldLayerHashes": [
+        "ce6a96e375dae9fc23c42c9bd2f2d89bd1ba3ef3d2eb8a9d37908a9b4b948184",
+        "d691039452ba28ced493729fb524d6a445c39aa690a53e98e9938569520e70ac",
+        "49c04baf9a1f3c4f33eac9790259f34b04efc6476ecfd2218c7af8a4784c02e1"
+      ],
+      "pixelHash": "97fa3bbfc9372273abdb1716825ef08b99306cd077f31e43f01326ede7d7ceae",
+      "layerHash": "641fb214eff5cc248324dc59b4ce35916ed4831cd931b6c1511a20fcc9da6442",
+      "tests": [
+        {
+          "key": "nearEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "farEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 125,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 9.944311853619729,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 102,
+        "coverage": 100
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "se",
+      "action": "run",
+      "requested": 0.8125,
+      "actualPhase": 0.8125,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0.125,
+        0.375,
+        0.75
+      ],
+      "oldPixelHashes": [
+        "171622c3e1905f07116a93f1cf560d736e47a19f5e7671639bcfae9a4cadce10",
+        "525895742f022e07c13de3a607535505210bb4605db6dcbfa8079c38fc64a8cc",
+        "8fc583a9bdc4be3055e8da24b494c1114ee727821b5128e0085c184aeef92376"
+      ],
+      "oldLayerHashes": [
+        "ce6a96e375dae9fc23c42c9bd2f2d89bd1ba3ef3d2eb8a9d37908a9b4b948184",
+        "d691039452ba28ced493729fb524d6a445c39aa690a53e98e9938569520e70ac",
+        "49c04baf9a1f3c4f33eac9790259f34b04efc6476ecfd2218c7af8a4784c02e1"
+      ],
+      "pixelHash": "73d9c5b5fbeb8ef4c466aa2adbd1adcbfa604255cc4f392cd35c78009fbdc4cb",
+      "layerHash": "411b163ca223670c7a3d3bcead38b2567efbe2d4c69c3395bb298fc61928879b",
+      "tests": [
+        {
+          "key": "nearEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "farEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 87,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 6.921241050119331,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 102,
+        "coverage": 100
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "sw",
+      "action": "idle",
+      "requested": 0.8125,
+      "actualPhase": 0.8125,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0,
+        0.5,
+        0.875
+      ],
+      "oldPixelHashes": [
+        "c5ea0959d2ab2534b1cfdab036f8263c0e4f2fb85afb2118fbbd6913d320e47e",
+        "9596194de3d4f52c29cce6b92cbbad8aa59bd5c83daeedc81c7a90a84bfdecfa",
+        "013b92f67bc7f3333b8e3d3d5ae3665a2ec8a0f1abd50d59551f4c1cbd67b61e"
+      ],
+      "oldLayerHashes": [
+        "4856dd90ac52933e9736e049f08836d17a2c43b6b4f64f5af2a400d2444f3748",
+        "409405f86254c302d8af928a1993ee9a6e1822ae258637c45f9951ff0e254fda",
+        "ec7eaaf9aac339f4fde637e03500bb43fd77eb106bd80d6d452a39eaae923d4b"
+      ],
+      "pixelHash": "4d4252302edbef0554ff2a1ac7c4e4295029f05113b053c378fec7b19ea5e880",
+      "layerHash": "4030908ee440b6d74e3ab160b534574f5097b4275cd9ad332be7fc006372f589",
+      "tests": [
+        {
+          "key": "nearEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "farEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 115,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 9.14876690533015,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 101,
+        "coverage": 99.01960784313727
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "sw",
+      "action": "idle",
+      "requested": 0.9375,
+      "actualPhase": 0.9375,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0,
+        0.5,
+        0.875
+      ],
+      "oldPixelHashes": [
+        "c5ea0959d2ab2534b1cfdab036f8263c0e4f2fb85afb2118fbbd6913d320e47e",
+        "9596194de3d4f52c29cce6b92cbbad8aa59bd5c83daeedc81c7a90a84bfdecfa",
+        "013b92f67bc7f3333b8e3d3d5ae3665a2ec8a0f1abd50d59551f4c1cbd67b61e"
+      ],
+      "oldLayerHashes": [
+        "4856dd90ac52933e9736e049f08836d17a2c43b6b4f64f5af2a400d2444f3748",
+        "409405f86254c302d8af928a1993ee9a6e1822ae258637c45f9951ff0e254fda",
+        "ec7eaaf9aac339f4fde637e03500bb43fd77eb106bd80d6d452a39eaae923d4b"
+      ],
+      "pixelHash": "9fc489fce11bf58c3325eb3208f559408b35fec67a8609a1a51c1d9b81d3f9d1",
+      "layerHash": "1a532606bb5ed5862a405452b040bb0b43a7eb2b34a12685ef2d7325c3c090f6",
+      "tests": [
+        {
+          "key": "nearEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "farEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 114,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 9.069212410501192,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 102,
+        "coverage": 100
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "sw",
+      "action": "walk",
+      "requested": 0.625,
+      "actualPhase": 0.625,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0.125,
+        0.375,
+        0.75
+      ],
+      "oldPixelHashes": [
+        "af9f3fa5772864806419aaad586531eaa03773a1f4f14825630c041429901880",
+        "7525bc5426f67c8bbdf91eaadbfcb744030506527e87b604bb7fb8f12bb578b4",
+        "b1d117eccd757c8c69b7230ea4cc5415b71045c76fdc6a63607cd09f30d932db"
+      ],
+      "oldLayerHashes": [
+        "92fe607229b1f7dc097a42d192e6d0803e6eeb56e5786c3f1cbfc4f4279bf942",
+        "c3837a69f4111b4ebd1f672d759f9699b01950ebf4be5269b2e889854fbd7a3a",
+        "b71219cdf4e6cc145e202b3fa3779c7ac5f469896746dc30f2435eaebedb03e0"
+      ],
+      "pixelHash": "9b76fa2aadf02eabc30880943b0ccafb815eaf2c3a20c653b0e147386d43b37b",
+      "layerHash": "27b94ae774bf0fdae45f90cfff85f3fe1b6c4f629552b28f6a430cb33f9a6806",
+      "tests": [
+        {
+          "key": "nearEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "farEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 117,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 9.307875894988067,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 102,
+        "coverage": 100
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "sw",
+      "action": "walk",
+      "requested": 0.8125,
+      "actualPhase": 0.8125,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0.125,
+        0.375,
+        0.75
+      ],
+      "oldPixelHashes": [
+        "af9f3fa5772864806419aaad586531eaa03773a1f4f14825630c041429901880",
+        "7525bc5426f67c8bbdf91eaadbfcb744030506527e87b604bb7fb8f12bb578b4",
+        "b1d117eccd757c8c69b7230ea4cc5415b71045c76fdc6a63607cd09f30d932db"
+      ],
+      "oldLayerHashes": [
+        "92fe607229b1f7dc097a42d192e6d0803e6eeb56e5786c3f1cbfc4f4279bf942",
+        "c3837a69f4111b4ebd1f672d759f9699b01950ebf4be5269b2e889854fbd7a3a",
+        "b71219cdf4e6cc145e202b3fa3779c7ac5f469896746dc30f2435eaebedb03e0"
+      ],
+      "pixelHash": "2fe13d7ec15ab38808e57956144144be12268851ec79414cc2bed4c2cfaf0670",
+      "layerHash": "2cf37a6aec9e07c41336213d43e61511802abf1d17dfed3744a7b7c2e2e050c1",
+      "tests": [
+        {
+          "key": "nearEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "farEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 111,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 8.83054892601432,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 102,
+        "coverage": 100
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "sw",
+      "action": "run",
+      "requested": 0.625,
+      "actualPhase": 0.625,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0.125,
+        0.375,
+        0.75
+      ],
+      "oldPixelHashes": [
+        "0400c97c015f1601721d065e5abf17235d1a9ae67d0fac29193d472a38b787fe",
+        "c4699971f4a616554b2d6b2817931ae306da18d58563252164c868dc91d5f097",
+        "7b2d083c30b5b0cf731d1a36ef76c4a657c88e9d63059d06998ec82a5cf28717"
+      ],
+      "oldLayerHashes": [
+        "419bf671bdef19effdaf4401cb141a1852f96a242fe68cf4fea263e2bcd146a3",
+        "fd05b656a2f49100c83e40836d52126c5ae962ceeb7db2a78c25388b26068531",
+        "efbbe483d8372d707d0e6d1de808d391e2bb44ce6a47f188429ffdf81b388943"
+      ],
+      "pixelHash": "61c846cc9e147af7b09325f481b724de59d276192c536136ee9c468b57e503e4",
+      "layerHash": "e119e397746a6ef682503687ee0a3e7699c8b2423018e7231ed3b3f49bb0e8b8",
+      "tests": [
+        {
+          "key": "nearEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "farEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 125,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 9.944311853619729,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 102,
+        "coverage": 100
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "sw",
+      "action": "run",
+      "requested": 0.8125,
+      "actualPhase": 0.8125,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0.125,
+        0.375,
+        0.75
+      ],
+      "oldPixelHashes": [
+        "0400c97c015f1601721d065e5abf17235d1a9ae67d0fac29193d472a38b787fe",
+        "c4699971f4a616554b2d6b2817931ae306da18d58563252164c868dc91d5f097",
+        "7b2d083c30b5b0cf731d1a36ef76c4a657c88e9d63059d06998ec82a5cf28717"
+      ],
+      "oldLayerHashes": [
+        "419bf671bdef19effdaf4401cb141a1852f96a242fe68cf4fea263e2bcd146a3",
+        "fd05b656a2f49100c83e40836d52126c5ae962ceeb7db2a78c25388b26068531",
+        "efbbe483d8372d707d0e6d1de808d391e2bb44ce6a47f188429ffdf81b388943"
+      ],
+      "pixelHash": "8c0c0c025410fa52eb8b3f28f4e6152be5267a8bd979285ba736aeba2165f64c",
+      "layerHash": "6dcde7233b08e954b8920dfbc148df10e95eb444092b22b6cea2be019edac305",
+      "tests": [
+        {
+          "key": "nearEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "farEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 87,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 6.921241050119331,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 102,
+        "coverage": 100
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "lily",
+      "dir": "down",
+      "action": "idle",
+      "requested": 0.8125,
+      "actualPhase": 0.8125,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0,
+        0.5,
+        0.875
+      ],
+      "oldPixelHashes": [
+        "bce53047f0c96f9b11f7cd00172160b1dcc47e4fc0841ed1926e680058e707a7",
+        "52fd9849b9b540b55470fd2d3bfad39e01e6c985cfee61e32aaec82bbbb350b4",
+        "cc6a2904fa7600fb647ea8bda51628e2f81054e8fe85ed5a65576ef5e82d7227"
+      ],
+      "oldLayerHashes": [
+        "20ba1a97c0b80ee39753f49d3986776b563e9c577499fca35f53628bb44945c7",
+        "d658dc82a69259ec643a567f0884664e4745e2822a19d926958b1da273ac5a2e",
+        "3e68ad8df8b4234639f43e15a7834ae16e1cb8c07f9db81f706cc71dccfa4f97"
+      ],
+      "pixelHash": "4ff02055ef2f4b707f15f04b400819aa6e28d5f411ef58f033c7675e941d7c9d",
+      "layerHash": "553bea63dc101e2f1f15d33c9c9ce6461c2dc13ed657c3c49a50a6d5cb5be144",
+      "tests": [
+        {
+          "key": "leftEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "rightEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 102,
+        "coverage": 100
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "lily",
+      "dir": "down",
+      "action": "idle",
+      "requested": 0.9375,
+      "actualPhase": 0.9375,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0,
+        0.5,
+        0.875
+      ],
+      "oldPixelHashes": [
+        "bce53047f0c96f9b11f7cd00172160b1dcc47e4fc0841ed1926e680058e707a7",
+        "52fd9849b9b540b55470fd2d3bfad39e01e6c985cfee61e32aaec82bbbb350b4",
+        "cc6a2904fa7600fb647ea8bda51628e2f81054e8fe85ed5a65576ef5e82d7227"
+      ],
+      "oldLayerHashes": [
+        "20ba1a97c0b80ee39753f49d3986776b563e9c577499fca35f53628bb44945c7",
+        "d658dc82a69259ec643a567f0884664e4745e2822a19d926958b1da273ac5a2e",
+        "3e68ad8df8b4234639f43e15a7834ae16e1cb8c07f9db81f706cc71dccfa4f97"
+      ],
+      "pixelHash": "c44c6a92a8be57c5ec68f4096a8374326acaf8f06d2096990a07b633fd1b11b0",
+      "layerHash": "8d4ba1e73d2df66228717bf851ad33e99a680e9550a2953e11be8cf3f4586d15",
+      "tests": [
+        {
+          "key": "leftEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 5,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0.3977724741447892,
+          "pass": true
+        },
+        {
+          "key": "rightEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0.07955449482895784,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 100,
+        "coverage": 98.0392156862745
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "lily",
+      "dir": "down",
+      "action": "run",
+      "requested": 0.0625,
+      "actualPhase": 0.0625,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0.125,
+        0.375,
+        0.75
+      ],
+      "oldPixelHashes": [
+        "35d03f296fe453da74d364172e0c7e61bcbe2ab07a409631230bad71b7db190b",
+        "bdb6942279d5990bf3bb50ce58d29acfe834551eaac58a6c69f0671c6da354fb",
+        "765674253bb415c3a3df4d3effc2887537b1ca0007ea42b965bd312f14bb7f0a"
+      ],
+      "oldLayerHashes": [
+        "795f37017e302c12bfcd6075410f0ec7b9855578436365a0c42a056cdeff127e",
+        "55c21b512059140b5d38848c9b3b137826514f22e1ca0caf2880c80385365c76",
+        "99d8b15bb57a5d3d50994e7685a561883260bcda917dc600f9849e3133784df5"
+      ],
+      "pixelHash": "f7bff5b564fcfc4f6de29bcf44e81adebfca21353769c6f2d4b8fa72434da6c0",
+      "layerHash": "186f9cf5c1ed6338d604b7408614df4a46f8dbcc086db298eebe34a7b88534f9",
+      "tests": [
+        {
+          "key": "leftEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "rightEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0.07955449482895784,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 100,
+        "coverage": 98.0392156862745
+      },
+      "status": "OBSERVED"
+    },
+    {
+      "id": "lily",
+      "dir": "down",
+      "action": "run",
+      "requested": 0.1875,
+      "actualPhase": 0.1875,
+      "distinctFromOriginal": true,
+      "oldPhases": [
+        0.125,
+        0.375,
+        0.75
+      ],
+      "oldPixelHashes": [
+        "35d03f296fe453da74d364172e0c7e61bcbe2ab07a409631230bad71b7db190b",
+        "bdb6942279d5990bf3bb50ce58d29acfe834551eaac58a6c69f0671c6da354fb",
+        "765674253bb415c3a3df4d3effc2887537b1ca0007ea42b965bd312f14bb7f0a"
+      ],
+      "oldLayerHashes": [
+        "795f37017e302c12bfcd6075410f0ec7b9855578436365a0c42a056cdeff127e",
+        "55c21b512059140b5d38848c9b3b137826514f22e1ca0caf2880c80385365c76",
+        "99d8b15bb57a5d3d50994e7685a561883260bcda917dc600f9849e3133784df5"
+      ],
+      "pixelHash": "02fcc5cc67c0bbb9566bd870f8322f7322dcf06dd3ec71ab6e165694e23910a0",
+      "layerHash": "2f7e916bb8d877aebc999dbc5195304dc6affac08a63256c63c7be810545fc2d",
+      "tests": [
+        {
+          "key": "leftEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0.07955449482895784,
+          "pass": true
+        },
+        {
+          "key": "rightEye",
+          "total": 1257,
+          "support": 1257,
+          "covered": 14,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 1.1137629276054097,
+          "pass": true
+        },
+        {
+          "key": "mouth",
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0,
+          "pass": true
+        },
+        {
+          "key": "crown",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "upperScalp",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownLeft",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        },
+        {
+          "key": "crownRight",
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100,
+          "pass": true
+        }
+      ],
+      "scalpRim": {
+        "support": 102,
+        "covered": 100,
+        "coverage": 98.0392156862745
+      },
+      "status": "OBSERVED"
+    }
+  ],
+  "observed": 16,
+  "review": 0,
+  "notCovered": 0
+}

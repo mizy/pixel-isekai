@@ -1,0 +1,235 @@
+{
+  "scope": "Independent rerun from same compiled native files; prior evidence bytes not overwritten.",
+  "gate": {
+    "schema": "head-production-v1",
+    "status": "CANDIDATE_COMPLETE",
+    "targets": [
+      "face/dot-lily-face",
+      "face/dot-nico-face",
+      "hair/dot-lily-hair",
+      "hair/dot-nico-hair"
+    ],
+    "profiles": [
+      {
+        "profile": "batch",
+        "referenceDigest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+        "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "exactTargetSet": true,
+        "candidate": 4,
+        "formal": 0,
+        "rows": [
+          {
+            "id": "face/dot-lily-face",
+            "present": true,
+            "score": 96.8,
+            "eligible": true,
+            "coverage": 100,
+            "hard": 0,
+            "formal": false
+          },
+          {
+            "id": "face/dot-nico-face",
+            "present": true,
+            "score": 96.67,
+            "eligible": true,
+            "coverage": 100,
+            "hard": 0,
+            "formal": false
+          },
+          {
+            "id": "hair/dot-lily-hair",
+            "present": true,
+            "score": 99.05,
+            "eligible": true,
+            "coverage": 100,
+            "hard": 0,
+            "formal": false
+          },
+          {
+            "id": "hair/dot-nico-hair",
+            "present": true,
+            "score": 99.16,
+            "eligible": true,
+            "coverage": 100,
+            "hard": 0,
+            "formal": false
+          }
+        ]
+      },
+      {
+        "profile": "full",
+        "referenceDigest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+        "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "exactTargetSet": true,
+        "candidate": 4,
+        "formal": 0,
+        "rows": [
+          {
+            "id": "face/dot-lily-face",
+            "present": true,
+            "score": 96.8,
+            "eligible": true,
+            "coverage": 100,
+            "hard": 0,
+            "formal": false
+          },
+          {
+            "id": "face/dot-nico-face",
+            "present": true,
+            "score": 96.67,
+            "eligible": true,
+            "coverage": 100,
+            "hard": 0,
+            "formal": false
+          },
+          {
+            "id": "hair/dot-lily-hair",
+            "present": true,
+            "score": 99.05,
+            "eligible": true,
+            "coverage": 100,
+            "hard": 0,
+            "formal": false
+          },
+          {
+            "id": "hair/dot-nico-hair",
+            "present": true,
+            "score": 99.16,
+            "eligible": true,
+            "coverage": 100,
+            "hard": 0,
+            "formal": false
+          }
+        ]
+      }
+    ],
+    "stableReference": true,
+    "nativeRoles": {
+      "valid": [
+        "lily",
+        "nico"
+      ]
+    },
+    "portrait": {
+      "observed": [
+        "lily",
+        "nico"
+      ],
+      "probeCovered": [
+        "lily",
+        "nico"
+      ],
+      "missing": [],
+      "diagnosticOnly": true
+    },
+    "independentHoldout": {
+      "status": "OBSERVED",
+      "actors": [
+        {
+          "id": "lily",
+          "frames": 120,
+          "passed": 120
+        },
+        {
+          "id": "nico",
+          "frames": 120,
+          "passed": 120
+        }
+      ],
+      "frames": 240,
+      "failed": 0,
+      "pending": [],
+      "failures": [],
+      "note": "Independent actual hair visibility and top scalp contour, no change to six-axis scores or formal approval."
+    },
+    "note": "Only targeted candidate quality; run sealed full-catalogue and approved formal reference separately.",
+    "fingerprint": {
+      "digest": "e11459a14a2bed9d3077d274196e85c55362c59e7a82e006983e4caf1ca9fb31",
+      "files": 75
+    },
+    "expressions": [
+      {
+        "id": "lily",
+        "key": "face:dot-lily-face",
+        "valid": true,
+        "compiled": true
+      },
+      {
+        "id": "nico",
+        "key": "face:dot-nico-face",
+        "valid": true,
+        "compiled": true
+      }
+    ],
+    "steps": [
+      {
+        "stage": "independent-native-hair-holdout",
+        "elapsedMs": 1287.536875,
+        "exit": 0
+      },
+      {
+        "stage": "native-portrait",
+        "elapsedMs": 995.1140420000002,
+        "exit": 0
+      },
+      {
+        "stage": "native-role",
+        "elapsedMs": 1567.2157500000003,
+        "exit": 0
+      },
+      {
+        "stage": "profile-batch",
+        "elapsedMs": 3347.1621669999995,
+        "exit": 0
+      },
+      {
+        "stage": "profile-full",
+        "elapsedMs": 4381.814583,
+        "exit": 0
+      }
+    ],
+    "measuredStepMs": 11578.843417
+  },
+  "archivedEvidence": [
+    {
+      "file": "hair-holdout.json",
+      "original": "9fc30cad4e91025e1f446f3fff1d58e3812b0f4ffff3e25d13d985c7efaecddb",
+      "fresh": "9fc30cad4e91025e1f446f3fff1d58e3812b0f4ffff3e25d13d985c7efaecddb",
+      "exact": true
+    },
+    {
+      "file": "report.json",
+      "original": "d798c7d2ac8d02a0ece5dd186df5877433024241d2ecfa74872b4e720805bfe4",
+      "fresh": "d798c7d2ac8d02a0ece5dd186df5877433024241d2ecfa74872b4e720805bfe4",
+      "exact": true
+    },
+    {
+      "file": "native-role-comparison.png",
+      "original": "b3a767c0271d87c21d90790865b481acd687a7c3a02f04f80ca6035d397e070b",
+      "fresh": "b3a767c0271d87c21d90790865b481acd687a7c3a02f04f80ca6035d397e070b",
+      "exact": true
+    },
+    {
+      "file": "portraits/placement-report.json",
+      "original": "aa12dd653433076bcfc4b75becc050e1d4accb929a97dae9b127a71229d604b7",
+      "fresh": "aa12dd653433076bcfc4b75becc050e1d4accb929a97dae9b127a71229d604b7",
+      "exact": true
+    },
+    {
+      "file": "portraits/placement-probes.png",
+      "original": "07b60da0de46b452c91f0865df90a6019d160caa56efe17fad24ab555361be8b",
+      "fresh": "07b60da0de46b452c91f0865df90a6019d160caa56efe17fad24ab555361be8b",
+      "exact": true
+    }
+  ]
+}

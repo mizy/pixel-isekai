@@ -1,3 +1,4 @@
+import {headOutput} from '../../../.agents/skills/pixel-benchmark/scripts/atom-head-output.mjs';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {load} from '../../../tools/workbench/frames.mjs';
@@ -22,5 +23,5 @@ for(const id of ['lily','nico']){
  const eyes=rows.flatMap(r=>r.tests.filter(t=>t.key.toLowerCase().includes('eye'))),scalp=rows.flatMap(r=>r.tests.filter(t=>!t.key.toLowerCase().includes('eye')&&t.key!=='mouth'));
  results.push({id,frames:rows.length,passed:rows.filter(r=>r.pass).length,maxEye:Math.max(...eyes.map(t=>t.occluded??100)),minScalp:Math.min(...scalp.map(t=>t.occluded??0)),minRim:Math.min(...rows.map(r=>r.scalpRim.coverage)),rows});
 }
-writeFileSync(new URL('preview/hair-holdout.json',here),JSON.stringify({scope:'actual native eight rendered directions and five actions, source semantic ROI held out from fitting, no formal score',results,failures},null,2)+'\n');
+writeFileSync(headOutput(process.env.DOT_HEAD_RUN,new URL('preview/',here).pathname)+'/hair-holdout.json',JSON.stringify({scope:'actual native eight rendered directions and five actions, source semantic ROI held out from fitting, no formal score',results,failures},null,2)+'\n');
 console.log(results.map(({rows,...x})=>x));console.log('failures',failures.slice(0,3));if(failures.length)process.exitCode=1;

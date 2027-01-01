@@ -1,3 +1,4 @@
+import {headOutput} from '../../../.agents/skills/pixel-benchmark/scripts/atom-head-output.mjs';
 // Intended repo path art-source/chapter-one/A-fourth-heads-throughput-v2/native-check.mjs
 // Run in pixel-isekai root. Actual game renderer, same pose before/after; no cast mutation.
 import assert from 'node:assert/strict';
@@ -20,7 +21,7 @@ const directions=['down','se','right','ne','up','nw','left','sw'];
 const actual=['down','right','right','right','up','left','left','left'];
 const native=['down','se','right','ne','up','ne','right','se'];
 const actions={idle:[0,.5,.875],walk:[.125,.375,.75],run:[.125,.375,.75],attack:[0,.5,1],cast:[.15,.5,.85]};
-const out='art-source/chapter-one/A-fourth-heads-throughput-v2/preview';mkdirSync(out,{recursive:true});
+const out=headOutput(process.env.DOT_HEAD_RUN,'art-source/chapter-one/A-fourth-heads-throughput-v2/preview');mkdirSync(out,{recursive:true});
 const c=createCanvas(320,640),ctx=c.getContext('2d');
 const records=[],beforeAfter=createCanvas(8*112+160,ids.length*2*156),g=beforeAfter.getContext('2d');
 g.fillStyle='#20304a';g.fillRect(0,0,beforeAfter.width,beforeAfter.height);g.font='13px sans-serif';g.fillStyle='white';

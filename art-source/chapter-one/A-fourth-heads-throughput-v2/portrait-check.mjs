@@ -1,3 +1,4 @@
+import {headOutput} from '../../../.agents/skills/pixel-benchmark/scripts/atom-head-output.mjs';
 import assert from 'node:assert/strict';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
@@ -18,7 +19,7 @@ let skin;try{skin=bindHero(hero);}finally{if(previous===undefined)delete globalT
 const skins=bindResidentLibrary(skin);skins[0]=skin;
 const sheets={hero,skill:hero,production:await image('actors/production.webp'),assembly:lib,skins};
 const ids=['lily','nico'];
-const out='art-source/chapter-one/A-fourth-heads-throughput-v2/preview/portraits';mkdirSync(out,{recursive:true});
+const out=headOutput(process.env.DOT_HEAD_RUN,'art-source/chapter-one/A-fourth-heads-throughput-v2/preview')+'/portraits';mkdirSync(out,{recursive:true});
 const c=createCanvas(400,400),ctx=c.getContext('2d'), size=170,board=createCanvas(size*5+130,size*ids.length),g=board.getContext('2d');g.fillStyle='#20304a';g.fillRect(0,0,board.width,board.height);g.fillStyle='white';g.font='13px sans-serif';
 const blink=faceExpressions.motion.blink,clock=blink.start-blink.offset;
 const rows=[],placementRows=[];
