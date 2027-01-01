@@ -1,0 +1,73 @@
+{
+  "scope": "asset-only",
+  "base": "a046a931d5b533304a29242ee85de75a200f65ed",
+  "visualCombinationCount": 4,
+  "baseRig": "iron_sword",
+  "items": [
+    {
+      "id": "verdant-oath",
+      "displayName": "叶晶剑",
+      "slot": "main-hand",
+      "source": "source/verdant-oath.png",
+      "components": {
+        "blade": {
+          "1x": "verdant-oath/blade-1x.png",
+          "4x": "verdant-oath/blade-4x.png"
+        },
+        "hilt": {
+          "1x": "verdant-oath/hilt-1x.png",
+          "4x": "verdant-oath/hilt-4x.png"
+        },
+        "assembled": {
+          "1x": "verdant-oath/assembled-1x.png",
+          "4x": "verdant-oath/assembled-4x.png"
+        }
+      },
+      "config": {
+        "1x": "verdant-oath/assembled-1x.json",
+        "4x": "verdant-oath/assembled-4x.json"
+      },
+      "charm": "verdant-oath/charm.png",
+      "icon": "verdant-oath/icon.png",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "celestial-ruin",
+      "displayName": "月星剑",
+      "slot": "main-hand",
+      "source": "source/celestial-ruin.png",
+      "components": {
+        "blade": {
+          "1x": "celestial-ruin/blade-1x.png",
+          "4x": "celestial-ruin/blade-4x.png"
+        },
+        "hilt": {
+          "1x": "celestial-ruin/hilt-1x.png",
+          "4x": "celestial-ruin/hilt-4x.png"
+        },
+        "assembled": {
+          "1x": "celestial-ruin/assembled-1x.png",
+          "4x": "celestial-ruin/assembled-4x.png"
+        }
+      },
+      "config": {
+        "1x": "celestial-ruin/assembled-1x.json",
+        "4x": "celestial-ruin/assembled-4x.json"
+      },
+      "charm": "celestial-ruin/charm.png",
+      "icon": "celestial-ruin/icon.png",
+      "runtimeIntegrated": false
+    }
+  ],
+  "rareEffects": {
+    "epic": [
+      "amethyst-orbit",
+      "frost-moon-cut"
+    ],
+    "legendary": [
+      "solar-feather",
+      "solar-silk-cut"
+    ]
+  },
+  "registration": "main session owns actual IDs, loot instance and effect trigger; all source crops are game sprite art only"
+}
