@@ -1,0 +1,132 @@
+{
+  "source": {
+    "sha": "322a88d8b64432e09b2e02a4e75bd5b5e0d10a7d85a6fb72cb8695726533f934",
+    "size": [
+      1261,
+      1247
+    ]
+  },
+  "old": {
+    "sha": "f01aa9a78047a273e6327a1ac8f7b9043d36b679c3579ba19c2037adc8bfb433",
+    "size": [
+      336,
+      303
+    ]
+  },
+  "atlas": {
+    "sha": "d8a9accc3e2fe2e6891dd550851b53f03ce61997c65cd1fef77dbc72d9a34e54",
+    "size": [
+      336,
+      559
+    ]
+  },
+  "originalPixelsPreserved": true,
+  "parts": {
+    "se_head": {
+      "sourceCell": [
+        0,
+        0,
+        630,
+        623
+      ],
+      "crop": [
+        152,
+        118,
+        494,
+        470
+      ],
+      "size": [
+        35,
+        36
+      ],
+      "sha": "d2106e59d5f606f92f8a6a0b879062916bfaba63775b31f8bd876f589da7f29c",
+      "origin": {
+        "x": 0,
+        "y": 303,
+        "width": 35,
+        "height": 36,
+        "pivotX": 17.5,
+        "pivotY": 25.5
+      }
+    },
+    "ne_head": {
+      "sourceCell": [
+        "corrected",
+        "0fcc34d67c0b427a473e2a2ec386d529db463fd119d927ddf4ef920476844f06"
+      ],
+      "crop": [
+        585,
+        331,
+        936,
+        682
+      ],
+      "size": [
+        36,
+        36
+      ],
+      "sha": "f71e5dc4aa52a50d0d33c7e2a3e058b96596ab847721613998465e37c9a789d3",
+      "origin": {
+        "x": 128,
+        "y": 303,
+        "width": 36,
+        "height": 36,
+        "pivotX": 18.0,
+        "pivotY": 25.5
+      }
+    },
+    "se_chest": {
+      "sourceCell": [
+        0,
+        623,
+        630,
+        1247
+      ],
+      "crop": [
+        145,
+        116,
+        510,
+        464
+      ],
+      "size": [
+        37,
+        35
+      ],
+      "sha": "661ed4cfa0f190bc79b9c39d240e3066f442de7a8c0d19c5984cd6191432c115",
+      "origin": {
+        "x": 0,
+        "y": 431,
+        "width": 37,
+        "height": 35,
+        "pivotX": 18.5,
+        "pivotY": 13.73
+      }
+    },
+    "ne_chest": {
+      "sourceCell": [
+        630,
+        623,
+        1261,
+        1247
+      ],
+      "crop": [
+        133,
+        113,
+        489,
+        464
+      ],
+      "size": [
+        35,
+        35
+      ],
+      "sha": "e9fe3240aa3cc1f54b115d87e5267f925e6171aaea0264359169c34f904099c2",
+      "origin": {
+        "x": 128,
+        "y": 431,
+        "width": 35,
+        "height": 35,
+        "pivotX": 17.5,
+        "pivotY": 13.73
+      }
+    }
+  }
+}
