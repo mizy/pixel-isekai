@@ -1,0 +1,143 @@
+{
+  "batch": "18d0e96a1ab58de5",
+  "atoms": [
+    "dot-writing-desk",
+    "dot-spindle-chair",
+    "dot-cream-sideboard",
+    "dot-arch-bookcase",
+    "dot-ivory-fern",
+    "dot-wildflower-vase",
+    "dot-glazed-jars",
+    "dot-embroidered-runner"
+  ],
+  "modules": [
+    {
+      "id": "dot-reading-nook",
+      "exportHash": "45e3a0b29c6d057f45b508ec72d5aee4d844dc595b47f34f92013f322485da2d",
+      "size": [
+        480,
+        336
+      ]
+    },
+    {
+      "id": "dot-resident-study",
+      "exportHash": "fd4e3365cff1e482f22cd15d35ab48a5a4f957861e9a7ff1181b598a2767be61",
+      "size": [
+        480,
+        336
+      ]
+    },
+    {
+      "id": "dot-lamp-old-static-frame",
+      "exportHash": "e4fc1069707bbc26b5e8c93fcd1ccb1fcc27681637825ea9e36fa7ba90f1d2a9",
+      "size": [
+        192,
+        144
+      ]
+    },
+    {
+      "id": "dot-lamp-old-static-stone",
+      "exportHash": "fca81b21948282444e2c104d0dfa0f6fababcbd87d2c1360a794b7a3c45f60a6",
+      "size": [
+        192,
+        144
+      ]
+    },
+    {
+      "id": "dot-lamp-old-peak-frame",
+      "exportHash": "d2a3218ff1a342c780d78dddbef836eb2a7f7d6102b5071f98765635292f961f",
+      "size": [
+        192,
+        144
+      ]
+    },
+    {
+      "id": "dot-lamp-old-peak-stone",
+      "exportHash": "05e1e29f65b4317b19aa7d2b6b83fba3b29947cc56d4b1bd388fc8708bf10051",
+      "size": [
+        192,
+        144
+      ]
+    },
+    {
+      "id": "dot-lamp-old-mask",
+      "exportHash": "a77e48b6c099e0c50a13cb8338ffdd91807a72636a68c085c38526d28bf543c2",
+      "size": [
+        192,
+        144
+      ]
+    },
+    {
+      "id": "dot-lamp-centered-static-frame",
+      "exportHash": "02a9d262cc06f056bb13d7ce9e9f3b16d07c4856fc71d9defb3083aefaa3bff7",
+      "size": [
+        192,
+        144
+      ]
+    },
+    {
+      "id": "dot-lamp-centered-static-stone",
+      "exportHash": "b0ec9724157d9504bed507685ca7d93087aab8d2fe3f3ce6c9d61d8afd3f9b64",
+      "size": [
+        192,
+        144
+      ]
+    },
+    {
+      "id": "dot-lamp-centered-peak-frame",
+      "exportHash": "29c53c8e1826a825400a4e2bbce9a822fede462f13039bb5cb05d2112e29e98e",
+      "size": [
+        192,
+        144
+      ]
+    },
+    {
+      "id": "dot-lamp-centered-peak-stone",
+      "exportHash": "7365d6b09936d69c48d1f79511f3f7a42262e7e24ef4f5053deec0376a1e32ff",
+      "size": [
+        192,
+        144
+      ]
+    },
+    {
+      "id": "dot-lamp-centered-mask",
+      "exportHash": "57c1cbb6014d26212efa88d02b4bef9d8c58bee7c6276c62d69aff7d29ddca77",
+      "size": [
+        192,
+        144
+      ]
+    }
+  ],
+  "plantFactory": [
+    {
+      "candidate": "candidate/A-interior-plant-motion/scene/dot-ivory-fern/plant-sway-v1",
+      "static": true,
+      "dynamic": true
+    },
+    {
+      "candidate": "candidate/A-interior-plant-motion/scene/dot-wildflower-vase/plant-sway-v1",
+      "static": true,
+      "dynamic": true
+    }
+  ],
+  "html": [
+    {
+      "width": 1120,
+      "images": 18,
+      "plantStaticRestore": true,
+      "plantMotion": true,
+      "lampActualSwitch": true,
+      "errors": [],
+      "net": []
+    },
+    {
+      "width": 568,
+      "images": 18,
+      "plantStaticRestore": true,
+      "plantMotion": true,
+      "lampActualSwitch": true,
+      "errors": [],
+      "net": []
+    }
+  ]
+}
