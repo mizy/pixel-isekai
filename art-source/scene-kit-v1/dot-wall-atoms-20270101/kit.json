@@ -1,0 +1,539 @@
+{
+  "schema": 1,
+  "seed": 20270102,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-teal-lancet",
+        "label": "青晶尖拱窗",
+        "group": "原子 · 墙体部件",
+        "slot": "window",
+        "material": "青晶与米色石框",
+        "source": "art-source/scene-kit-v1/dot-wall-atoms-20270101/teal-lancet-4x.png"
+      },
+      {
+        "id": "dot-brass-oculus",
+        "label": "黄铜星轮圆窗",
+        "group": "原子 · 墙体部件",
+        "slot": "window",
+        "material": "黄铜与琉璃",
+        "source": "art-source/scene-kit-v1/dot-wall-atoms-20270101/brass-oculus-4x.png"
+      },
+      {
+        "id": "dot-amber-lattice",
+        "label": "琥珀木格窗",
+        "group": "原子 · 墙体部件",
+        "slot": "window",
+        "material": "木构与琥珀玻璃",
+        "source": "art-source/scene-kit-v1/dot-wall-atoms-20270101/amber-lattice-4x.png"
+      },
+      {
+        "id": "dot-rose-twin-arch",
+        "label": "蔷薇双拱窗",
+        "group": "原子 · 墙体部件",
+        "slot": "window",
+        "material": "白木与粉紫彩玻",
+        "source": "art-source/scene-kit-v1/dot-wall-atoms-20270101/rose-twin-arch-4x.png"
+      },
+      {
+        "id": "dot-ivory-pilaster",
+        "label": "象牙雕花壁柱",
+        "group": "原子 · 墙体部件",
+        "slot": "post",
+        "material": "浅色石材",
+        "source": "art-source/scene-kit-v1/dot-wall-atoms-20270101/ivory-pilaster-4x.png"
+      },
+      {
+        "id": "dot-oak-frieze",
+        "label": "橡木雕纹横梁",
+        "group": "原子 · 墙体部件",
+        "slot": "trim",
+        "material": "蜂蜜橡木",
+        "source": "art-source/scene-kit-v1/dot-wall-atoms-20270101/oak-frieze-4x.png"
+      },
+      {
+        "id": "dot-floral-lintel",
+        "label": "花纹石拱楣",
+        "group": "原子 · 墙体部件",
+        "slot": "wall-lintel",
+        "material": "浅色石材",
+        "source": "art-source/scene-kit-v1/dot-wall-atoms-20270101/floral-lintel-4x.png"
+      },
+      {
+        "id": "dot-book-sign",
+        "label": "书纹公会吊牌",
+        "group": "原子 · 墙体部件",
+        "slot": "sign",
+        "material": "铜与木",
+        "source": "art-source/scene-kit-v1/dot-wall-atoms-20270101/book-sign-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-teal-lancet-frame",
+        "label": "木构墙 · 青晶尖拱窗",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-teal-lancet",
+            "box": [
+              1.3,
+              0.48,
+              1.4,
+              1.4
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-teal-lancet-stone",
+        "label": "砌石墙 · 青晶尖拱窗",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-teal-lancet",
+            "box": [
+              1.3,
+              0.48,
+              1.4,
+              1.4
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-brass-oculus-frame",
+        "label": "木构墙 · 黄铜星轮圆窗",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-brass-oculus",
+            "box": [
+              1.3,
+              0.48,
+              1.4,
+              1.4
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-brass-oculus-stone",
+        "label": "砌石墙 · 黄铜星轮圆窗",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-brass-oculus",
+            "box": [
+              1.3,
+              0.48,
+              1.4,
+              1.4
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-amber-lattice-frame",
+        "label": "木构墙 · 琥珀木格窗",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-amber-lattice",
+            "box": [
+              1.3,
+              0.48,
+              1.4,
+              1.4
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-amber-lattice-stone",
+        "label": "砌石墙 · 琥珀木格窗",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-amber-lattice",
+            "box": [
+              1.3,
+              0.48,
+              1.4,
+              1.4
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-rose-twin-arch-frame",
+        "label": "木构墙 · 蔷薇双拱窗",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-rose-twin-arch",
+            "box": [
+              1.3,
+              0.48,
+              1.4,
+              1.4
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-rose-twin-arch-stone",
+        "label": "砌石墙 · 蔷薇双拱窗",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-rose-twin-arch",
+            "box": [
+              1.3,
+              0.48,
+              1.4,
+              1.4
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-ivory-pilaster-frame",
+        "label": "木构墙 · 象牙雕花壁柱",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-ivory-pilaster",
+            "box": [
+              0.05,
+              0.05,
+              2.85,
+              2.85
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-ivory-pilaster-stone",
+        "label": "砌石墙 · 象牙雕花壁柱",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-ivory-pilaster",
+            "box": [
+              0.05,
+              0.05,
+              2.85,
+              2.85
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-oak-frieze-frame",
+        "label": "木构墙 · 橡木雕纹横梁",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-oak-frieze",
+            "box": [
+              1.05,
+              -0.0,
+              1.9,
+              1.9
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-oak-frieze-stone",
+        "label": "砌石墙 · 橡木雕纹横梁",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-oak-frieze",
+            "box": [
+              1.05,
+              -0.0,
+              1.9,
+              1.9
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-floral-lintel-frame",
+        "label": "木构墙 · 花纹石拱楣",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-floral-lintel",
+            "box": [
+              1.05,
+              0.05,
+              1.9,
+              1.9
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-floral-lintel-stone",
+        "label": "砌石墙 · 花纹石拱楣",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-floral-lintel",
+            "box": [
+              1.05,
+              0.05,
+              1.9,
+              1.9
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-book-sign-frame",
+        "label": "木构墙 · 书纹公会吊牌",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-book-sign",
+            "box": [
+              2.05,
+              0.35,
+              1.45,
+              1.45
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-book-sign-stone",
+        "label": "砌石墙 · 书纹公会吊牌",
+        "group": "原子 · 墙体复用样例",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-book-sign",
+            "box": [
+              2.05,
+              0.35,
+              1.45,
+              1.45
+            ],
+            "swap": false
+          }
+        ]
+      }
+    ]
+  }
+}
