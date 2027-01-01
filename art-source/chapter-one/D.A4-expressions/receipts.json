@@ -1,0 +1,646 @@
+[
+  {
+    "id": "mira",
+    "index": 8,
+    "name": "米拉",
+    "neutral": "public/assets/ai/portraits-hd/mira.png",
+    "neutralSha256": "8db452511af2be5aa6fadac22e19c885d85f018d199df742698ec7c7a6fc8f7b",
+    "sheetSha256": "c13253a8e24c944626e44798dd058dce5fbe42c66234e15be1fd6e7eaa069149",
+    "rawSize": [
+      1254,
+      1254
+    ],
+    "originalBbox": [
+      31,
+      16,
+      480,
+      512
+    ],
+    "variants": [
+      {
+        "expression": "speak",
+        "label": "说话",
+        "path": "mira/speak.png",
+        "sha256": "4a41856f789bcdda521d37772c84b7c260663b2c8b81420d47a790519fc30c33",
+        "cellBbox": [
+          87,
+          10,
+          545,
+          552
+        ],
+        "packedBbox": [
+          46,
+          16,
+          465,
+          512
+        ]
+      },
+      {
+        "expression": "think",
+        "label": "思考",
+        "path": "mira/think.png",
+        "sha256": "816e1d8bd8136d7f2fbb60d9253220f9990662ab42882674cce3b2c4137539f0",
+        "cellBbox": [
+          87,
+          10,
+          545,
+          552
+        ],
+        "packedBbox": [
+          46,
+          16,
+          465,
+          512
+        ]
+      },
+      {
+        "expression": "surprise",
+        "label": "惊讶",
+        "path": "mira/surprise.png",
+        "sha256": "72f972ff4bdd86f2648ab18729fa6359e157b005c2976feab81c6b2b407ae582",
+        "cellBbox": [
+          86,
+          11,
+          545,
+          552
+        ],
+        "packedBbox": [
+          45,
+          16,
+          466,
+          512
+        ]
+      },
+      {
+        "expression": "comparison-neutral",
+        "label": "生成中性供比对",
+        "path": "mira/comparison-neutral.png",
+        "sha256": "78e75090798ec2ac8a781a329e24cf1c0247acb9d8d6b53f36244eb5fb7a4558",
+        "cellBbox": [
+          87,
+          11,
+          545,
+          552
+        ],
+        "packedBbox": [
+          46,
+          16,
+          466,
+          512
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roland",
+    "index": 2,
+    "name": "罗兰",
+    "neutral": "public/assets/ai/portraits-hd/roland.png",
+    "neutralSha256": "d12c9ea0465ab13ace5e3bd483ebd63ae8241d33e12803482d0350eb8f76ae7a",
+    "sheetSha256": "4d1c9068e26eb23aadcdf0d39d8c8dbc81b0c8420e61b40a44cf94ff3c7c40a1",
+    "rawSize": [
+      1254,
+      1254
+    ],
+    "originalBbox": [
+      37,
+      18,
+      475,
+      494
+    ],
+    "variants": [
+      {
+        "expression": "speak",
+        "label": "说话",
+        "path": "roland/speak.png",
+        "sha256": "acfcdd417eae07f63256485a49fbc0dc1f55d22554406b39411cee4b3d267bd2",
+        "cellBbox": [
+          77,
+          22,
+          571,
+          560
+        ],
+        "packedBbox": [
+          38,
+          18,
+          475,
+          494
+        ]
+      },
+      {
+        "expression": "think",
+        "label": "思考",
+        "path": "roland/think.png",
+        "sha256": "04fdd770376610cfea7a52db2ee9167bd17cbc33db87778386d0266d724f12fb",
+        "cellBbox": [
+          74,
+          22,
+          569,
+          560
+        ],
+        "packedBbox": [
+          37,
+          18,
+          475,
+          494
+        ]
+      },
+      {
+        "expression": "surprise",
+        "label": "惊讶",
+        "path": "roland/surprise.png",
+        "sha256": "dd427e955145a48f95a505bcca6ef4ac39a71ce9bac7a2fd26d81afb9159640d",
+        "cellBbox": [
+          77,
+          22,
+          571,
+          560
+        ],
+        "packedBbox": [
+          38,
+          18,
+          475,
+          494
+        ]
+      },
+      {
+        "expression": "comparison-neutral",
+        "label": "生成中性供比对",
+        "path": "roland/comparison-neutral.png",
+        "sha256": "754608a9570468feec42d9df6f08b25bf5ef8441920bba2d5144ae33f97f0a82",
+        "cellBbox": [
+          76,
+          22,
+          570,
+          560
+        ],
+        "packedBbox": [
+          38,
+          18,
+          475,
+          494
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geln",
+    "index": 1,
+    "name": "格伦",
+    "neutral": "public/assets/ai/portraits-hd/geln.png",
+    "neutralSha256": "abfcefa9ec59bb37f868cea444ee98c9df79484b619331b7526f6788a35de71d",
+    "sheetSha256": "5567fe3511cbc478e6f49f2244227c6d2227d693f46a683100597f0b816a183c",
+    "rawSize": [
+      1218,
+      1291
+    ],
+    "originalBbox": [
+      18,
+      22,
+      494,
+      490
+    ],
+    "variants": [
+      {
+        "expression": "speak",
+        "label": "说话",
+        "path": "geln/speak.png",
+        "sha256": "b88f35d7fd98033f98522987cb1e8b9fe1aa7694e55b09b6de0d5f2e7c98e348",
+        "cellBbox": [
+          33,
+          5,
+          591,
+          584
+        ],
+        "packedBbox": [
+          30,
+          22,
+          481,
+          490
+        ]
+      },
+      {
+        "expression": "think",
+        "label": "思考",
+        "path": "geln/think.png",
+        "sha256": "6e14eee159e8bf1a411cd82b52bdb7cbb6182a055c7944ce4a94e8c16e85d3d2",
+        "cellBbox": [
+          10,
+          4,
+          566,
+          584
+        ],
+        "packedBbox": [
+          32,
+          22,
+          481,
+          490
+        ]
+      },
+      {
+        "expression": "surprise",
+        "label": "惊讶",
+        "path": "geln/surprise.png",
+        "sha256": "8c6579282f0f4992f7767d0391aa37e6b5c14c4183050a91c78bb2e2da20b38b",
+        "cellBbox": [
+          33,
+          0,
+          591,
+          568
+        ],
+        "packedBbox": [
+          26,
+          22,
+          486,
+          490
+        ]
+      },
+      {
+        "expression": "comparison-neutral",
+        "label": "生成中性供比对",
+        "path": "geln/comparison-neutral.png",
+        "sha256": "a389a1b82cb12571f80450e377ef667f74c54479699919b8ffaa70a851880877",
+        "cellBbox": [
+          11,
+          0,
+          567,
+          568
+        ],
+        "packedBbox": [
+          27,
+          22,
+          485,
+          490
+        ]
+      }
+    ]
+  },
+  {
+    "id": "luna",
+    "index": 4,
+    "name": "露娜",
+    "neutral": "public/assets/ai/portraits-hd/luna.png",
+    "neutralSha256": "2ea40d94446c978667fca8a9130037a4c21888653dc514b8d37113c0a9cae9fd",
+    "sheetSha256": "17884395fab790581550eae661b516c5bd92095015bc6dc55e1563b901952d7e",
+    "rawSize": [
+      1254,
+      1254
+    ],
+    "originalBbox": [
+      19,
+      18,
+      493,
+      494
+    ],
+    "variants": [
+      {
+        "expression": "speak",
+        "label": "说话",
+        "path": "luna/speak.png",
+        "sha256": "48197533460eab67f410e1386b8036152a5a7e0c07ff30a9c26270a32f8a52c9",
+        "cellBbox": [
+          68,
+          27,
+          586,
+          550
+        ],
+        "packedBbox": [
+          20,
+          18,
+          491,
+          494
+        ]
+      },
+      {
+        "expression": "think",
+        "label": "思考",
+        "path": "luna/think.png",
+        "sha256": "cb9ccef833bcddd3332f678c535bebe0b3144ec609e3b41827460551a3d21c2e",
+        "cellBbox": [
+          52,
+          27,
+          568,
+          550
+        ],
+        "packedBbox": [
+          21,
+          18,
+          491,
+          494
+        ]
+      },
+      {
+        "expression": "surprise",
+        "label": "惊讶",
+        "path": "luna/surprise.png",
+        "sha256": "021cf93db5535d969c2177dd1f9a2c48b59ab70fbcf5d48f8a8ef765a6cf5b21",
+        "cellBbox": [
+          67,
+          21,
+          588,
+          546
+        ],
+        "packedBbox": [
+          20,
+          18,
+          492,
+          494
+        ]
+      },
+      {
+        "expression": "comparison-neutral",
+        "label": "生成中性供比对",
+        "path": "luna/comparison-neutral.png",
+        "sha256": "6d8e2b8ec068afd423d5b32f8d5ff84c23d1e7a493b1d765b8c7e304a7cf4dd1",
+        "cellBbox": [
+          50,
+          21,
+          570,
+          545
+        ],
+        "packedBbox": [
+          20,
+          18,
+          492,
+          494
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aila",
+    "index": 6,
+    "name": "艾拉",
+    "neutral": "public/assets/ai/portraits-hd/aila.png",
+    "neutralSha256": "0a809169499595f87e0eeaa8afe9c60787d06fdc962200607872fca5d8f564e1",
+    "sheetSha256": "012848612f61ada7343143b42e44ad2c1fb3baa3d2014c4f621c22d209e17bfd",
+    "rawSize": [
+      1261,
+      1247
+    ],
+    "originalBbox": [
+      18,
+      19,
+      494,
+      493
+    ],
+    "variants": [
+      {
+        "expression": "speak",
+        "label": "说话",
+        "path": "aila/speak.png",
+        "sha256": "cb780f4e576a43ca8e155f99f17082f11b8cae78d9b435bb91ef2296ae125014",
+        "cellBbox": [
+          57,
+          23,
+          585,
+          577
+        ],
+        "packedBbox": [
+          30,
+          19,
+          482,
+          493
+        ]
+      },
+      {
+        "expression": "think",
+        "label": "思考",
+        "path": "aila/think.png",
+        "sha256": "8f958f419443d2231b244edca0415b8177ff3fe96fef8ce08c1d4a5ddc51c9dc",
+        "cellBbox": [
+          44,
+          23,
+          574,
+          576
+        ],
+        "packedBbox": [
+          29,
+          19,
+          483,
+          493
+        ]
+      },
+      {
+        "expression": "surprise",
+        "label": "惊讶",
+        "path": "aila/surprise.png",
+        "sha256": "32ec77aa4fffd5374721c5a86834186a2ec1f0dbd2966a15a5434f5f8d2de717",
+        "cellBbox": [
+          57,
+          34,
+          585,
+          588
+        ],
+        "packedBbox": [
+          30,
+          19,
+          482,
+          493
+        ]
+      },
+      {
+        "expression": "comparison-neutral",
+        "label": "生成中性供比对",
+        "path": "aila/comparison-neutral.png",
+        "sha256": "8aaffc0c8416b20a16b4730fe297795e8b133a39b1752b08997fc09f94b013a2",
+        "cellBbox": [
+          43,
+          33,
+          575,
+          587
+        ],
+        "packedBbox": [
+          28,
+          19,
+          483,
+          493
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hero",
+    "index": 0,
+    "name": "主角 · 冒险装",
+    "neutral": "public/assets/ai/portraits-hd/hero.png",
+    "neutralSha256": "bb3d070cd892d0b80a6fc8e7fe1b57625214c98be206c7089c35bf443aa5b452",
+    "sheetSha256": "e9f1b2e3b0a66e68265db0b8ec1a3c810caf59470045e22d3c784560912c12f9",
+    "rawSize": [
+      1254,
+      1254
+    ],
+    "originalBbox": [
+      41,
+      16,
+      492,
+      512
+    ],
+    "variants": [
+      {
+        "expression": "speak",
+        "label": "说话",
+        "path": "hero/speak.png",
+        "sha256": "793cb58b22ece1ac8a5865746f31a3687e6c81dd82902c654d89d849d52b563a",
+        "cellBbox": [
+          97,
+          15,
+          551,
+          549
+        ],
+        "packedBbox": [
+          56,
+          16,
+          478,
+          512
+        ]
+      },
+      {
+        "expression": "think",
+        "label": "思考",
+        "path": "hero/think.png",
+        "sha256": "69deccac128b470df28ebdce2c3ed5533cf212e15f25f2a1958f0b021eb71fee",
+        "cellBbox": [
+          71,
+          15,
+          526,
+          549
+        ],
+        "packedBbox": [
+          55,
+          16,
+          478,
+          512
+        ]
+      },
+      {
+        "expression": "surprise",
+        "label": "惊讶",
+        "path": "hero/surprise.png",
+        "sha256": "3591fc5ef2e1fa647401ac068d14486e0edd871e953517c7c3f7bfdecf91d6e8",
+        "cellBbox": [
+          97,
+          16,
+          551,
+          548
+        ],
+        "packedBbox": [
+          55,
+          16,
+          478,
+          512
+        ]
+      },
+      {
+        "expression": "comparison-neutral",
+        "label": "生成中性供比对",
+        "path": "hero/comparison-neutral.png",
+        "sha256": "0d87a4d7bc28f4cde93f465f758f28e16cd2fea58b8f9db9f765e5c7487ee042",
+        "cellBbox": [
+          71,
+          16,
+          526,
+          548
+        ],
+        "packedBbox": [
+          54,
+          16,
+          478,
+          512
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hero-civil",
+    "index": 16,
+    "name": "主角 · 冲锋衣",
+    "neutral": "public/assets/ai/portraits-hd/hero-civil.png",
+    "neutralSha256": "8d4226df25c29108ab7e778e8f7572dec1da7b304e6b45b23a3be939de9b9c2e",
+    "sheetSha256": "e9ebc92990a666141103a284f011726c2a15860626a558e32fe558e731ac3d73",
+    "rawSize": [
+      1254,
+      1254
+    ],
+    "originalBbox": [
+      56,
+      18,
+      456,
+      494
+    ],
+    "variants": [
+      {
+        "expression": "speak",
+        "label": "说话",
+        "path": "hero-civil/speak.png",
+        "sha256": "01c02aabd22cad00102c74cd4e9267a9036885fc501e96b4c6a2e1fc7dde4f8f",
+        "cellBbox": [
+          106,
+          14,
+          543,
+          546
+        ],
+        "packedBbox": [
+          60,
+          18,
+          451,
+          494
+        ]
+      },
+      {
+        "expression": "think",
+        "label": "思考",
+        "path": "hero-civil/think.png",
+        "sha256": "6729bf83849729bc3409decc100a7bbf16c31ae479cca70cc15e236d759b32ea",
+        "cellBbox": [
+          92,
+          14,
+          529,
+          546
+        ],
+        "packedBbox": [
+          60,
+          18,
+          451,
+          494
+        ]
+      },
+      {
+        "expression": "surprise",
+        "label": "惊讶",
+        "path": "hero-civil/surprise.png",
+        "sha256": "9fe6061e87eeabcfbbdba9d5cf44db1e99bc2b59d5c3e8004ddd72e3823b04c3",
+        "cellBbox": [
+          106,
+          15,
+          543,
+          545
+        ],
+        "packedBbox": [
+          60,
+          18,
+          452,
+          494
+        ]
+      },
+      {
+        "expression": "comparison-neutral",
+        "label": "生成中性供比对",
+        "path": "hero-civil/comparison-neutral.png",
+        "sha256": "a2ed3a450c8144eb2f6bcdefe0701732f58d8c4f2eeab5b8d62082804b8e8e8c",
+        "cellBbox": [
+          93,
+          15,
+          530,
+          545
+        ],
+        "packedBbox": [
+          60,
+          18,
+          452,
+          494
+        ]
+      }
+    ]
+  }
+]
