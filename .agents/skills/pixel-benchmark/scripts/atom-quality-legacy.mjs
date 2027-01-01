@@ -68,7 +68,7 @@ export function qualityMarkdown(report) {
     '正式总分需要批准的标准和全部适用指标；暂测分仅用于已测范围的诊断，不是入库成绩。','',
     '| 原子 | 状态 | 正式分 | 暂测分 | 覆盖 | T | G | A | D | M | V | 硬失败 | 单件 ms |',
     '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|'];
-  for(const a of report.assets)lines.push('| '+[a.slot+'/'+a.id,a.status,a.score??'—',a.observedScore??'—',a.coverage+'%',
+  for(const a of report.assets)lines.push('| '+[a.detail?'['+a.slot+'/'+a.id+']('+a.detail+')':a.slot+'/'+a.id,a.status,a.score??'—',a.observedScore??'—',a.coverage+'%',
     ...Object.keys(dimensions).map(k=>a.dimensions[k].score??(a.dimensions[k].observed!==null?'部分 '+a.dimensions[k].observed:'—')),
     a.hardFailures.length,a.durationMs===null?'—':Math.round(a.durationMs)].join(' | ')+' |');
   return lines.join('\n')+'\n';

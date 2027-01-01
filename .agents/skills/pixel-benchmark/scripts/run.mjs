@@ -2,7 +2,7 @@ import {rulesDigest} from '../../../../scripts/simulation/evidence.mjs';
 import { runSuite } from './runner.mjs';
 if (process.argv[2] === "atoms") {
   const { benchmarkAtoms } = await import("./atoms.mjs");
-  await benchmarkAtoms(process.argv[3]);
+  await benchmarkAtoms(process.argv[3],process.argv[4]??'quick');
 } else {
 const before=rulesDigest();
 const { createSimulator }=await import('../../../../scripts/simulation/engine.mjs');

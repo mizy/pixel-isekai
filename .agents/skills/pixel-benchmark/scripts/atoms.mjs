@@ -5,13 +5,17 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { execFileSync } from 'node:child_process';
 import { load } from '../../../../tools/workbench/frames.mjs';
 import { silhouette, delta, eyelid, visible, validPiece } from './atom-metrics.mjs';
-import { fromLegacy, qualityMarkdown } from './atom-quality-legacy.mjs';
+import { fromLegacy } from './atom-quality-legacy.mjs';
+import { writeQualityReport } from './atom-quality-output.mjs';
 import { realpathSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { visibilitySampler, regionsFromExpression, visibilityMeasures } from './atom-visibility.mjs';
 import { rasterizer } from './atom-layers.mjs';
-import { registrationFacts, armConnectionFacts, atomShape, mirrorFacts } from './atom-registration.mjs';
-export async function benchmarkAtoms(name = 'latest') {
+import { registrationFacts, armConnectionFacts, atomShape, mirrorFacts, sourceMatch } from './atom-registration.mjs';
+import { motionProfiles, actionPose, phaseList, capturedResidual, motionSequence } from './atom-motion-quality.mjs';
+import { pairMatrix, compositeCompatibility } from './atom-compatibility.mjs';
+export async function benchmarkAtoms(name = 'latest', profile='quick') {
+  if(!Object.hasOwn(motionProfiles,profile))throw Error('invalid atoms profile: '+profile);
   const suiteStart=performance.now();
   if (!/^[a-z0-9_-]+$/i.test(name)) throw Error('仅接受批次名');
   const out = '.verify/atoms/' + name + '/';
@@ -150,6 +154,7 @@ export async function benchmarkAtoms(name = 'latest') {
       sprint: stride !== null,
       stride: stride ?? 0,
       time: frame.time ?? idle.time,
+      ...frame.pose,
     };
     return sampleActorRig({ ...sheets, assembly }, cell, pose, { x: frame.x, y: frame.y }, frame.scale).live;
   }
@@ -190,12 +195,22 @@ export async function benchmarkAtoms(name = 'latest') {
   const visibility = visibilitySampler(drawSkin);
   const semantic = JSON.parse(readFileSync(new URL('./atom-semantic-contracts.json',import.meta.url)));
   const semanticResults = {}, semanticExtra = {};
-  const structuralResults = {};
+  const structuralResults = {}, motionResults={};
+  const mz=await import('mz-animate/core');
+  const inspectMotion=mz.inspectMotion;
   const raster = rasterizer(drawSkin);
   const zoom = { x:160, y:600, scale:12, time:.43 };
   const controls = hosts.map((cell) => directions.map((_, i) => render(cell, {}, i)));
   const controlFrames=hosts.map(cell=>directions.map((_,i)=>raster(sample(cell,{},i,.25))));
   const nativeDirs=['down','se','right','ne','up','ne','right','se'];
+  // Cache actual bare-control frame by identical host/direction/action/phase.
+  const motionControl=new Map();
+  const motionPose=(cell,slots,i,action,phase,n)=>sample(cell,slots,i,null,{x:96,y:164,scale:3,pose:actionPose(action,phase,n)});
+  function controlAt(cell,i,action,phase,n){
+    const key=[cell,i,action,phase,n].join(':');
+    if(!motionControl.has(key))motionControl.set(key,motionPose(cell,{},i,action,phase,n));
+    return motionControl.get(key);
+  }
   const page = createCanvas(8 * 128 + 280, 12 * 138),
     pen = page.getContext('2d');
   let row = 0;
@@ -289,7 +304,28 @@ export async function benchmarkAtoms(name = 'latest') {
         else structuralMeasures.push(...m.measurements);
       }
       structuralResults[target]=structure;
-      semanticExtra[target]=[...(semanticExtra[target]??[]),...structuralMeasures];
+      const motionMeasures=[], motionPending=[],motionIssues=[];
+      let motionFrames=0;
+      if(typeof inspectMotion==='function'){
+        for(const [k,cell] of hosts.entries())for(let i=0;i<8;i++)for(const action of Object.keys(motionProfiles[profile])){
+          const body=['male','female'][k],d=report.directions[i];
+          const n=lib.bases[body].views[nativeDirs[i]].frames[action]?.length;
+          const tag=body+'/'+d+'/'+action;
+          if(!n){motionPending.push({sample:tag,reason:'native action absent'});continue;}
+          const phases=phaseList(action,profile,n),pieces=lib.items[nativeDirs[i]][slot][id];
+          const frames=phases.map(phase=>{
+            const rig=motionPose(cell,slots,i,action,phase,n),control=controlAt(cell,i,action,phase,n);
+            const residual=capturedResidual(rig,control,pieces);
+            const observedPieces=Object.values(pieces).filter(p=>rig.layers.some(l=>l.alpha>0&&sourceMatch(l,p))).length;
+            return {residual,totalPieces:Object.keys(pieces).length,observedPieces,tick:Math.round(phase*n/25*1000)};
+          });
+          motionFrames+=frames.length;
+          const result=motionSequence(inspectMotion,action,tag,frames);
+          motionMeasures.push(...result.measurements);motionPending.push(...result.pending);motionIssues.push(...result.issues);
+        }
+      } else motionPending.push({sample:'all',reason:'MZ Animate inspectMotion may not yet be exported; update isolated dependency to approved main'});
+      motionResults[target]={frames:motionFrames,pending:motionPending,issues:motionIssues};
+      semanticExtra[target]=[...(semanticExtra[target]??[]),...structuralMeasures,...motionMeasures];
       row++;
       if (row % 12 === 0) flush();
       check('ATM-003', target, !bad.length && hostCounts.every(visible), {
@@ -302,6 +338,33 @@ export async function benchmarkAtoms(name = 'latest') {
       });
     }
   if (row % 12) flush();
+  // Real adjacent-slot candidate combinations. Quick ensures reciprocal coverage;
+  // batch/full tests every adjacent pair. Single-slot silhouettes are cached for attribution.
+  const pairResults=[],pairCache=new Map();
+  const matrix=pairMatrix(lib.catalog,profile);
+  const pairStart=performance.now();
+  function pairPixels(cell,slot,id,i) {
+    const key=[cell,slot,id,i].join(':');
+    if(!pairCache.has(key))pairCache.set(key,render(cell,{[slot]:id},i));
+    return pairCache.get(key);
+  }
+  for(const pair of matrix){
+    const a=pair.left,b=pair.right,slots={[a.slot]:a.id,[b.slot]:b.id};
+    const records=[];
+    await lib.prepare(slots);
+    // A risk-based front/oblique/back sample in quick; complete eight directions in batch/full.
+    const directionsHere=profile==='quick'?[0,1,4]:[0,1,2,3,4,5,6,7];
+    for(const [k,cell] of hosts.entries())for(const i of directionsHere){
+      const body=['male','female'][k],tag=pair.key+'/'+body+'/'+report.directions[i]+'/run:.25';
+      const result=compositeCompatibility(render(cell,slots,i),pairPixels(cell,a.slot,a.id,i),pairPixels(cell,b.slot,b.id,i),192,tag);
+      if(result.measurement){
+        for(const item of [a,b]){const key=item.slot+'/'+item.id;(semanticExtra[key]??=[]).push(result.measurement);}
+      }
+      records.push({host:body,direction:report.directions[i],...result});
+    }
+    pairResults.push({...pair,records});
+  }
+  const pairMs=performance.now()-pairStart;
   const bodyBoard = createCanvas(8 * 128 + 200, Object.keys(lib.cells).length * 128);
   const bodyCtx = bodyBoard.getContext('2d');
   bodyCtx.fillStyle = '#20304a';
@@ -401,9 +464,10 @@ export async function benchmarkAtoms(name = 'latest') {
   } catch { /* explicit unknown dependency revision */ }
   writeFileSync(out+'semantic-visibility.json',JSON.stringify({schema:semantic.schema,results:semanticResults},null,2)+'\n');
   writeFileSync(out+'structural-registration.json',JSON.stringify({scope:'native pose control; diagnostic, not approved standard reference',results:structuralResults},null,2)+'\n');
-  const quality = fromLegacy(report,{extra:semanticExtra,provenance:{animationRevision,semanticSchema:semantic.schema,semanticReport:'semantic-visibility.json',structuralReport:'structural-registration.json',suiteMeasurementMs:performance.now()-suiteStart}});
-  writeFileSync(out + 'quality.json', JSON.stringify(quality,null,2)+'\n');
-  writeFileSync(out + 'quality.md', qualityMarkdown(quality));
+  writeFileSync(out+'motion-quality.json',JSON.stringify({profile,engine:'native game sampleActorRig + MZ Animate inspectMotion captured poses',dependency:animationRevision,results:motionResults},null,2)+'\n');
+  writeFileSync(out+'compatibility-quality.json',JSON.stringify({profile,scope:'diagnostic pairwise real native composite masks; declared-compatible semantics not yet approved',pairs:pairResults,pairMs},null,2)+'\n');
+  const quality = fromLegacy(report,{extra:semanticExtra,provenance:{animationRevision,semanticSchema:semantic.schema,semanticReport:'semantic-visibility.json',structuralReport:'structural-registration.json',motionReport:'motion-quality.json',compatibilityReport:'compatibility-quality.json',pairs:matrix.length,pairMs,profile,suiteMeasurementMs:performance.now()-suiteStart}});
+  writeQualityReport(out,quality);
   report.quality = {schema:quality.schema,counts:quality.counts,assetCount:quality.assetCount,approvedReferences:quality.approvedReferences,report:'quality.json'};
   rows.push('', '[单件质量 V2（暂测分与覆盖）](quality.md)');
   writeFileSync(out + 'report.md', rows.join('\n'));
