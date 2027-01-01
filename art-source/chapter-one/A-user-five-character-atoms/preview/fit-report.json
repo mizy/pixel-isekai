@@ -1,0 +1,2350 @@
+{
+  "scope": "actual read-only main character factory, isolated kit and cast augmentation only, no main edits/formal registration",
+  "painter": {
+    "tools/workbench/live/wardrobe.js": "80cf81dc07fc5f1273dd2ceddd2ce80e0fde75753eeade319617042406a8ba5b",
+    "tools/workbench/live/wardrobe-sources.js": "d46737e0bb57c93f5814654fb8ea69251951717878a87ebbd017c4f3482bbba6",
+    "src/assets/loading/assembly.ts": "3d739cdbfcda11198f8914a9da37e492b12b0c90f2c63e424249de91cc03575a",
+    "src/animation/skeletal/assembly.ts": "159d2345ce5032682939ace174706e9825ecab35ec211955a9cf18fb1bcc6838",
+    "src/animation/frames/directions.ts": "fb8c7baf9b4df770e6d7b5243a899e4841173c60776d8d69db820abd09f15a2f"
+  },
+  "checks": [
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-before",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "luna-after",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-before",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "nico-after",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    }
+  ],
+  "screens": [
+    {
+      "key": "rosa-before",
+      "intercepts": [],
+      "errors": []
+    },
+    {
+      "key": "rosa-after",
+      "intercepts": [
+        "catalog.json",
+        "cast.json",
+        "parts/face-user-five-npc-atoms.webp",
+        "parts/hair-user-five-npc-atoms.webp",
+        "parts/coat-user-five-npc-atoms.webp",
+        "parts/skirt-user-five-npc-atoms.webp",
+        "parts/socks-user-five-npc-atoms.webp",
+        "parts/shoes-user-five-npc-atoms.webp"
+      ],
+      "errors": []
+    },
+    {
+      "key": "luna-before",
+      "intercepts": [],
+      "errors": []
+    },
+    {
+      "key": "luna-after",
+      "intercepts": [
+        "catalog.json",
+        "cast.json",
+        "parts/face-user-five-npc-atoms.webp",
+        "parts/hair-user-five-npc-atoms.webp",
+        "parts/coat-user-five-npc-atoms.webp",
+        "parts/skirt-user-five-npc-atoms.webp",
+        "parts/socks-user-five-npc-atoms.webp",
+        "parts/shoes-user-five-npc-atoms.webp"
+      ],
+      "errors": []
+    },
+    {
+      "key": "vera-before",
+      "intercepts": [],
+      "errors": []
+    },
+    {
+      "key": "vera-after",
+      "intercepts": [
+        "catalog.json",
+        "cast.json",
+        "parts/face-user-five-npc-atoms.webp",
+        "parts/hair-user-five-npc-atoms.webp",
+        "parts/coat-user-five-npc-atoms.webp",
+        "parts/skirt-user-five-npc-atoms.webp",
+        "parts/socks-user-five-npc-atoms.webp",
+        "parts/shoes-user-five-npc-atoms.webp"
+      ],
+      "errors": []
+    },
+    {
+      "key": "nico-before",
+      "intercepts": [],
+      "errors": []
+    },
+    {
+      "key": "nico-after",
+      "intercepts": [
+        "catalog.json",
+        "cast.json",
+        "parts/face-user-five-npc-atoms.webp",
+        "parts/hair-user-five-npc-atoms.webp",
+        "parts/coat-user-five-npc-atoms.webp",
+        "parts/skirt-user-five-npc-atoms.webp",
+        "parts/socks-user-five-npc-atoms.webp",
+        "parts/shoes-user-five-npc-atoms.webp"
+      ],
+      "errors": []
+    },
+    {
+      "key": "portal_bookbinder-before",
+      "intercepts": [],
+      "errors": []
+    },
+    {
+      "key": "portal_bookbinder-after",
+      "intercepts": [
+        "catalog.json",
+        "cast.json",
+        "parts/face-user-five-npc-atoms.webp",
+        "parts/hair-user-five-npc-atoms.webp",
+        "parts/coat-user-five-npc-atoms.webp",
+        "parts/skirt-user-five-npc-atoms.webp",
+        "parts/socks-user-five-npc-atoms.webp",
+        "parts/shoes-user-five-npc-atoms.webp"
+      ],
+      "errors": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,41 @@
+{
+  "source": "actual current native categorized atom importer; no main writes",
+  "importerSHA": "a44a865ef2d22b61233b64716210ad33b76589dbc988d84576a0b9c162bde6bc",
+  "inputHashes": {
+    "catalog.json": "1fcc072057f110f73bcb2cdb64cdf858ebcc7e50c54bebc189f5f863eb34af39",
+    "cast.json": "ff1b3e3d0c33850755298df0b28bde7d8b5ed220b617b10a7e59796cc5a3caaf",
+    "parts/common.json": "aa675d38b39876af643d35ec537f55359fd409430e1946a73a5833eb121de98d",
+    "parts/common.webp": "6e303389191cb1925bffe1bd5b74e45f0889467706816b4c24f21b2f63a1ada5",
+    "parts/town.webp": "5bab8d3ca72d11004d8ad6a96e1500bcc3f3c916d1938b8e60cc4e38bccad765",
+    "bodies/male-base.json": "69479b7e858ff17677b2ab5cc176b70ef4bb165f72a037597df93769870326d3",
+    "bodies/female-base.json": "fa577c546ea9f846e51475360cb64102338781df447f17c80929153c73ef44c5",
+    "bodies/male-base.webp": "df3e05d1d00b267e26d0bffc35cc8351e1fcdd0176e2f21bfe79d28481a6edb3",
+    "bodies/female-base.webp": "cef425a38f5caa9f15967a4cb4d047d6d29a07b823f1ef5f8f7304246f8ef843",
+    "motions/male.json": "6cc3d5a6d78d96554d421c0391f6a099fa73f14cee36ed9d7faecc8f1dd8c36a",
+    "motions/female.json": "356635196a668507e37dda053a6007f3dadfcbcfb4acb9813cd8816f6b8e8d97"
+  },
+  "pages": [
+    "face-dot-female-npc-heads",
+    "hair-dot-female-npc-heads"
+  ],
+  "recipes": {
+    "rosa": {
+      "face": "dot-rosa-face",
+      "hair": "dot-rosa-hair"
+    },
+    "vera": {
+      "face": "dot-vera-face",
+      "hair": "dot-vera-hair"
+    },
+    "aila": {
+      "face": "dot-aila-face",
+      "hair": "dot-aila-hair"
+    },
+    "lake_watcher": {
+      "face": "dot-tiya-face",
+      "hair": "dot-tiya-hair"
+    }
+  },
+  "atoms": 8,
+  "sourceViews": 40
+}
