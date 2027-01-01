@@ -1,12 +1,21 @@
 import { sessionBoundaries } from './session-boundaries.mjs';
 import { checkActorWrites } from './actor-writes.mjs';
-import { execFileSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { inspect } from './inspect.mjs';
 import { domains, allowed } from './domains.mjs';
 
-const list = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], {encoding: 'utf8'});
-const files = [...new Set(list.split('\0'))].filter(f => f && existsSync(f) && statSync(f).isFile());
+const listing = spawn('git', ['ls-files', '-co', '--exclude-standard', '-z'], {stdio:['ignore','pipe','inherit']});
+const listed = new Promise(resolve => listing.once('close', code => resolve(code === 0)));
+const names = new Set();
+let pending = '';
+for await (const chunk of listing.stdout.setEncoding('utf8')) {
+  const paths = (pending+chunk).split('\0');
+  pending = paths.pop();
+  for (const path of paths) names.add(path);
+}
+if (!await listed || pending) throw Error('无法完整读取 Git 文件列表');
+const files = [...names].filter(f => f && existsSync(f) && statSync(f).isFile());
 const read = path => readFileSync(path, 'utf8');
 const issues = inspect(process.cwd(), files);
 for (const file of files) {
