@@ -16,3 +16,7 @@
 1. 本目录 `python pack.py`（Pillow、NumPy、SciPy）。仓库根执行 `node tools/scenes/build.mjs art-source/scene-kit-v1/dot-seamless-terrain-20270101/kit.json` 生成实际场景批次。
 2. 本目录执行 `python shadows.py <native batch-dir>` 可重新从真实旧物件生成独立投影，重跑 pack 和 build，保存实际 build receipt。
 3. 本目录 `python review.py <portable-html>` 读取真实批次，采集像素证据和制作便携 HTML。仓库根执行 `node art-source/scene-kit-v1/dot-seamless-terrain-20270101/verify.mjs <portable-html>`。
+
+## Benchmark V2 静态地表独立诊断（2027-01-02）
+实际读取场景工厂现有57个地表构件在1x/4x的114张输出PNG，而非相信生产脚本自身的 edgeCheck 回执。独立逐件验证尺寸、不透明地表及N/E/S/W兼容掩码的对边RGB/A，3,312条有向边关系全对齐，57/57静态结构候选（含3个明确标明的草地派生变化，不冒充新原创）。另报告边界内侧梯度差，避免完全相同边界像素掩盖紧邻的可见条纹。真实故障注入：连接边改坏1像素触发8条边失败；透明针孔硬拒绝；仅改第二列让边界仍完全相同，梯度异常14.22→74.35，诊断可见。静态结构分只代表20%尺寸、20%纹理不透明、60%精确接边；不等同于角色六维分或环境光影/美学/正式地图验收。
+复现：node art-source/scene-kit-v1/dot-seamless-terrain-20270101/check-v2-terrain.mjs 。[实际逐件检查](benchmark-v2-terrain.json) · [真实坏边与条纹对比](benchmark-v2-terrain-negative.png)。

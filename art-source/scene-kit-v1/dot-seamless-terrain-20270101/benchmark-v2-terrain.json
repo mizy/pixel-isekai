@@ -1,0 +1,4031 @@
+{
+  "schema": "terrain-structural-diagnostic-v1",
+  "count": 57,
+  "observed": 57,
+  "failed": 0,
+  "rows": [
+    {
+      "id": "meadow",
+      "kind": "material",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 4,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 2,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.9375
+          },
+          "gradientWorst": 13.9375,
+          "meanGradientMismatch": 12.13888888888889
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 2,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.244791666666664
+        }
+      ]
+    },
+    {
+      "id": "earth",
+      "kind": "material",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 4,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 2,
+          "bad": 0,
+          "worst": {
+            "other": "earth",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 12.92361111111111
+          },
+          "gradientWorst": 12.92361111111111,
+          "meanGradientMismatch": 11.753472222222221
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 2,
+          "bad": 0,
+          "worst": {
+            "other": "earth",
+            "side": "S",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 16.744791666666668
+          },
+          "gradientWorst": 16.744791666666668,
+          "meanGradientMismatch": 15.848958333333334
+        }
+      ]
+    },
+    {
+      "id": "cobble",
+      "kind": "material",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 4,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 2,
+          "bad": 0,
+          "worst": {
+            "other": "cobble",
+            "side": "E",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 29.40972222222222
+          },
+          "gradientWorst": 29.40972222222222,
+          "meanGradientMismatch": 28.006944444444443
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 2,
+          "bad": 0,
+          "worst": {
+            "other": "cobble",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 22.51736111111111
+          },
+          "gradientWorst": 22.51736111111111,
+          "meanGradientMismatch": 21.55902777777778
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "kind": "material",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 4,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 2,
+          "bad": 0,
+          "worst": {
+            "other": "bank",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 19.930555555555557
+          },
+          "gradientWorst": 19.930555555555557,
+          "meanGradientMismatch": 17.083333333333336
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 2,
+          "bad": 0,
+          "worst": {
+            "other": "bank",
+            "side": "S",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 19.994791666666668
+          },
+          "gradientWorst": 19.994791666666668,
+          "meanGradientMismatch": 19.17795138888889
+        }
+      ]
+    },
+    {
+      "id": "shallows",
+      "kind": "material",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 4,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 2,
+          "bad": 0,
+          "worst": {
+            "other": "shallows",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 29.96527777777778
+          },
+          "gradientWorst": 29.96527777777778,
+          "meanGradientMismatch": 21.885416666666668
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 2,
+          "bad": 0,
+          "worst": {
+            "other": "shallows",
+            "side": "S",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 17.515625
+          },
+          "gradientWorst": 17.515625,
+          "meanGradientMismatch": 12.993055555555555
+        }
+      ]
+    },
+    {
+      "id": "deepwater",
+      "kind": "material",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 4,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 2,
+          "bad": 0,
+          "worst": {
+            "other": "deepwater",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 30.041666666666668
+          },
+          "gradientWorst": 30.041666666666668,
+          "meanGradientMismatch": 19.631944444444443
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 2,
+          "bad": 0,
+          "worst": {
+            "other": "deepwater",
+            "side": "S",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.644097222222221
+          },
+          "gradientWorst": 13.644097222222221,
+          "meanGradientMismatch": 9.908854166666666
+        }
+      ]
+    },
+    {
+      "id": "meadow-v1",
+      "kind": "variant",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 8,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 4,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.9375
+          },
+          "gradientWorst": 13.9375,
+          "meanGradientMismatch": 12.13888888888889
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 4,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.244791666666664
+        }
+      ]
+    },
+    {
+      "id": "meadow-v2",
+      "kind": "variant",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 8,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 4,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.9375
+          },
+          "gradientWorst": 13.9375,
+          "meanGradientMismatch": 12.13888888888889
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 4,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.244791666666664
+        }
+      ]
+    },
+    {
+      "id": "meadow-v3",
+      "kind": "variant",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 8,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 4,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.9375
+          },
+          "gradientWorst": 13.9375,
+          "meanGradientMismatch": 12.13888888888889
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 4,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.244791666666664
+        }
+      ]
+    },
+    {
+      "id": "earth-0",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 72,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 36,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.215277777777779
+          },
+          "gradientWorst": 14.215277777777779,
+          "meanGradientMismatch": 12.144868827160497
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 36,
+          "bad": 0,
+          "worst": {
+            "other": "earth-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.24479166666668
+        }
+      ]
+    },
+    {
+      "id": "earth-1",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 70,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "earth-10",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.958333333333334
+          },
+          "gradientWorst": 13.958333333333334,
+          "meanGradientMismatch": 11.993650793650794
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "earth-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.32157738095239
+        }
+      ]
+    },
+    {
+      "id": "earth-2",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 70,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.222222222222221
+          },
+          "gradientWorst": 14.222222222222221,
+          "meanGradientMismatch": 12.144444444444451
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "earth-0",
+            "side": "W",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 16.943700396825406
+        }
+      ]
+    },
+    {
+      "id": "earth-3",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "earth-10",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.95138888888889
+          },
+          "gradientWorst": 13.95138888888889,
+          "meanGradientMismatch": 12.005310457516343
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "earth-0",
+            "side": "W",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.013071895424844
+        }
+      ]
+    },
+    {
+      "id": "earth-4",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 70,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.215277777777779
+          },
+          "gradientWorst": 14.215277777777779,
+          "meanGradientMismatch": 12.006547619047616
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "earth-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.32142857142858
+        }
+      ]
+    },
+    {
+      "id": "earth-5",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "earth-6",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.597222222222221
+          },
+          "gradientWorst": 13.597222222222221,
+          "meanGradientMismatch": 11.846813725490197
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "earth-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.40272671568628
+        }
+      ]
+    },
+    {
+      "id": "earth-6",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.222222222222221
+          },
+          "gradientWorst": 14.222222222222221,
+          "meanGradientMismatch": 12.013684640522872
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "earth-0",
+            "side": "W",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.012918709150327
+        }
+      ]
+    },
+    {
+      "id": "earth-7",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 66,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "earth-6",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.604166666666666
+          },
+          "gradientWorst": 13.604166666666666,
+          "meanGradientMismatch": 11.838173400673401
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "earth-0",
+            "side": "W",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.088173400673405
+        }
+      ]
+    },
+    {
+      "id": "earth-8",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 70,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.222222222222221
+          },
+          "gradientWorst": 14.222222222222221,
+          "meanGradientMismatch": 12.143650793650798
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "earth-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 16.943650793650807
+        }
+      ]
+    },
+    {
+      "id": "earth-9",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "earth-10",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.95138888888889
+          },
+          "gradientWorst": 13.95138888888889,
+          "meanGradientMismatch": 11.989174836601311
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "earth-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.01261233660132
+        }
+      ]
+    },
+    {
+      "id": "earth-10",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.229166666666666
+          },
+          "gradientWorst": 14.229166666666666,
+          "meanGradientMismatch": 12.143178104575163
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "earth-8",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 17.15451388888889
+          },
+          "gradientWorst": 17.15451388888889,
+          "meanGradientMismatch": 16.6248468137255
+        }
+      ]
+    },
+    {
+      "id": "earth-11",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 66,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "earth-10",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.944444444444445
+          },
+          "gradientWorst": 13.944444444444445,
+          "meanGradientMismatch": 11.98253367003367
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "earth-8",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 17.15451388888889
+          },
+          "gradientWorst": 17.15451388888889,
+          "meanGradientMismatch": 16.68750000000001
+        }
+      ]
+    },
+    {
+      "id": "earth-12",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.222222222222221
+          },
+          "gradientWorst": 14.222222222222221,
+          "meanGradientMismatch": 11.987745098039216
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "earth-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.01327614379085
+        }
+      ]
+    },
+    {
+      "id": "earth-13",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 66,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "earth-6",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.604166666666666
+          },
+          "gradientWorst": 13.604166666666666,
+          "meanGradientMismatch": 11.836069023569024
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "earth-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.0881207912458
+        }
+      ]
+    },
+    {
+      "id": "earth-14",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 66,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.229166666666666
+          },
+          "gradientWorst": 14.229166666666666,
+          "meanGradientMismatch": 11.99705387205387
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "earth-8",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 17.15451388888889
+          },
+          "gradientWorst": 17.15451388888889,
+          "meanGradientMismatch": 16.68734217171718
+        }
+      ]
+    },
+    {
+      "id": "earth-15",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 64,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 32,
+          "bad": 0,
+          "worst": {
+            "other": "earth-6",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 13.61111111111111
+          },
+          "gradientWorst": 13.61111111111111,
+          "meanGradientMismatch": 11.82682291666667
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 32,
+          "bad": 0,
+          "worst": {
+            "other": "earth-8",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 17.15451388888889
+          },
+          "gradientWorst": 17.15451388888889,
+          "meanGradientMismatch": 16.753906250000007
+        }
+      ]
+    },
+    {
+      "id": "cobble-0",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 72,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 36,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.215277777777779
+          },
+          "gradientWorst": 14.215277777777779,
+          "meanGradientMismatch": 12.144868827160497
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 36,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.24479166666668
+        }
+      ]
+    },
+    {
+      "id": "cobble-1",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 70,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-12",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 22.875
+          },
+          "gradientWorst": 22.875,
+          "meanGradientMismatch": 14.123611111111114
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.734672619047632
+        }
+      ]
+    },
+    {
+      "id": "cobble-2",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 70,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-13",
+            "side": "E",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 23.15972222222222
+          },
+          "gradientWorst": 23.15972222222222,
+          "meanGradientMismatch": 15.122023809523817
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-12",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 20.23611111111111
+          },
+          "gradientWorst": 20.23611111111111,
+          "meanGradientMismatch": 17.64692460317461
+        }
+      ]
+    },
+    {
+      "id": "cobble-3",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-13",
+            "side": "E",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 23.15277777777778
+          },
+          "gradientWorst": 23.15277777777778,
+          "meanGradientMismatch": 17.25898692810458
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-12",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 20.23263888888889
+          },
+          "gradientWorst": 20.23263888888889,
+          "meanGradientMismatch": 18.16222426470589
+        }
+      ]
+    },
+    {
+      "id": "cobble-4",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 70,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-9",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 22.958333333333332
+          },
+          "gradientWorst": 22.958333333333332,
+          "meanGradientMismatch": 14.141865079365077
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.73447420634921
+        }
+      ]
+    },
+    {
+      "id": "cobble-5",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-9",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 22.958333333333332
+          },
+          "gradientWorst": 22.958333333333332,
+          "meanGradientMismatch": 16.23754084967321
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 18.253165849673202
+        }
+      ]
+    },
+    {
+      "id": "cobble-6",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-13",
+            "side": "E",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 23.083333333333332
+          },
+          "gradientWorst": 23.083333333333332,
+          "meanGradientMismatch": 17.24754901960785
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-12",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 20.241319444444443
+          },
+          "gradientWorst": 20.241319444444443,
+          "meanGradientMismatch": 18.16487949346405
+        }
+      ]
+    },
+    {
+      "id": "cobble-7",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 66,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-13",
+            "side": "E",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 23.131944444444443
+          },
+          "gradientWorst": 23.131944444444443,
+          "meanGradientMismatch": 19.51999158249159
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-12",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 20.23611111111111
+          },
+          "gradientWorst": 20.23611111111111,
+          "meanGradientMismatch": 18.710227272727273
+        }
+      ]
+    },
+    {
+      "id": "cobble-8",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 70,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-2",
+            "side": "W",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 23.145833333333332
+          },
+          "gradientWorst": 23.145833333333332,
+          "meanGradientMismatch": 15.118650793650799
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-6",
+            "side": "W",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 20.23611111111111
+          },
+          "gradientWorst": 20.23611111111111,
+          "meanGradientMismatch": 17.647023809523827
+        }
+      ]
+    },
+    {
+      "id": "cobble-9",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-2",
+            "side": "W",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 23.145833333333332
+          },
+          "gradientWorst": 23.145833333333332,
+          "meanGradientMismatch": 17.260212418300657
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-6",
+            "side": "W",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 20.229166666666668
+          },
+          "gradientWorst": 20.229166666666668,
+          "meanGradientMismatch": 18.159875408496745
+        }
+      ]
+    },
+    {
+      "id": "cobble-10",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-13",
+            "side": "E",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 23.15972222222222
+          },
+          "gradientWorst": 23.15972222222222,
+          "meanGradientMismatch": 18.27083333333334
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-12",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 20.23611111111111
+          },
+          "gradientWorst": 20.23611111111111,
+          "meanGradientMismatch": 18.072814542483673
+        }
+      ]
+    },
+    {
+      "id": "cobble-11",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 66,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-2",
+            "side": "W",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 23.15277777777778
+          },
+          "gradientWorst": 23.15277777777778,
+          "meanGradientMismatch": 20.55492424242425
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-12",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 20.23611111111111
+          },
+          "gradientWorst": 20.23611111111111,
+          "meanGradientMismatch": 18.617476851851865
+        }
+      ]
+    },
+    {
+      "id": "cobble-12",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-2",
+            "side": "W",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 23.11111111111111
+          },
+          "gradientWorst": 23.11111111111111,
+          "meanGradientMismatch": 17.25449346405229
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-6",
+            "side": "W",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 20.241319444444443
+          },
+          "gradientWorst": 20.241319444444443,
+          "meanGradientMismatch": 18.16334763071895
+        }
+      ]
+    },
+    {
+      "id": "cobble-13",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 66,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-2",
+            "side": "W",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 23.15972222222222
+          },
+          "gradientWorst": 23.15972222222222,
+          "meanGradientMismatch": 19.51515151515152
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-6",
+            "side": "W",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 20.23611111111111
+          },
+          "gradientWorst": 20.23611111111111,
+          "meanGradientMismatch": 18.7103324915825
+        }
+      ]
+    },
+    {
+      "id": "cobble-14",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 66,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-2",
+            "side": "W",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 23.15277777777778
+          },
+          "gradientWorst": 23.15277777777778,
+          "meanGradientMismatch": 20.57512626262627
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-12",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 20.23611111111111
+          },
+          "gradientWorst": 20.23611111111111,
+          "meanGradientMismatch": 18.617266414141415
+        }
+      ]
+    },
+    {
+      "id": "cobble-15",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 64,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 32,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-2",
+            "side": "W",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 23.15972222222222
+          },
+          "gradientWorst": 23.15972222222222,
+          "meanGradientMismatch": 23.002604166666668
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 32,
+          "bad": 0,
+          "worst": {
+            "other": "cobble-12",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 20.23611111111111
+          },
+          "gradientWorst": 20.23611111111111,
+          "meanGradientMismatch": 19.19596354166667
+        }
+      ]
+    },
+    {
+      "id": "river-0",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 72,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 36,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.215277777777779
+          },
+          "gradientWorst": 14.215277777777779,
+          "meanGradientMismatch": 12.144868827160499
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 36,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 17.24479166666668
+        }
+      ]
+    },
+    {
+      "id": "river-1",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 70,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "river-12",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 24.229166666666668
+          },
+          "gradientWorst": 24.229166666666668,
+          "meanGradientMismatch": 14.405555555555559
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 16.886607142857155
+        }
+      ]
+    },
+    {
+      "id": "river-2",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 70,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.222222222222221
+          },
+          "gradientWorst": 14.222222222222221,
+          "meanGradientMismatch": 12.411706349206355
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "W",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 15.66036706349207
+        }
+      ]
+    },
+    {
+      "id": "river-3",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "river-12",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 24.20138888888889
+          },
+          "gradientWorst": 24.20138888888889,
+          "meanGradientMismatch": 14.752042483660134
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "W",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 15.245863970588243
+        }
+      ]
+    },
+    {
+      "id": "river-4",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 70,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "river-9",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 24.22222222222222
+          },
+          "gradientWorst": 24.22222222222222,
+          "meanGradientMismatch": 14.418055555555554
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 16.88670634920636
+        }
+      ]
+    },
+    {
+      "id": "river-5",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "river-12",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 24.22222222222222
+          },
+          "gradientWorst": 24.22222222222222,
+          "meanGradientMismatch": 16.810457516339877
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 16.50745506535949
+        }
+      ]
+    },
+    {
+      "id": "river-6",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "river-9",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 24.194444444444443
+          },
+          "gradientWorst": 24.194444444444443,
+          "meanGradientMismatch": 14.742647058823527
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "W",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 15.244332107843139
+        }
+      ]
+    },
+    {
+      "id": "river-7",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 66,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "river-12",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 24.23611111111111
+          },
+          "gradientWorst": 24.23611111111111,
+          "meanGradientMismatch": 17.235479797979803
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "W",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 14.804661195286199
+        }
+      ]
+    },
+    {
+      "id": "river-8",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 70,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.215277777777779
+          },
+          "gradientWorst": 14.215277777777779,
+          "meanGradientMismatch": 12.406547619047622
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 35,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 15.660416666666674
+        }
+      ]
+    },
+    {
+      "id": "river-9",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "river-12",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 24.38888888888889
+          },
+          "gradientWorst": 24.38888888888889,
+          "meanGradientMismatch": 14.789215686274517
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 15.246323529411775
+        }
+      ]
+    },
+    {
+      "id": "river-10",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "meadow",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.222222222222221
+          },
+          "gradientWorst": 14.222222222222221,
+          "meanGradientMismatch": 12.688929738562091
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "N",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 16.15451388888889
+          },
+          "gradientWorst": 16.15451388888889,
+          "meanGradientMismatch": 13.9827920751634
+        }
+      ]
+    },
+    {
+      "id": "river-11",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 66,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "river-12",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 24.243055555555557
+          },
+          "gradientWorst": 24.243055555555557,
+          "meanGradientMismatch": 15.102904040404043
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "S",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 16.15451388888889
+          },
+          "gradientWorst": 16.15451388888889,
+          "meanGradientMismatch": 13.504050925925927
+        }
+      ]
+    },
+    {
+      "id": "river-12",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 68,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "river-9",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 24.38888888888889
+          },
+          "gradientWorst": 24.38888888888889,
+          "meanGradientMismatch": 14.774101307189541
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 34,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 15.242749183006538
+        }
+      ]
+    },
+    {
+      "id": "river-13",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 66,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "river-12",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 24.23611111111111
+          },
+          "gradientWorst": 24.23611111111111,
+          "meanGradientMismatch": 17.232533670033668
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "E",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 18.335069444444443
+          },
+          "gradientWorst": 18.335069444444443,
+          "meanGradientMismatch": 14.804713804713812
+        }
+      ]
+    },
+    {
+      "id": "river-14",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 66,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "river-9",
+            "side": "S",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 24.208333333333332
+          },
+          "gradientWorst": 24.208333333333332,
+          "meanGradientMismatch": 15.117003367003372
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 33,
+          "bad": 0,
+          "worst": {
+            "other": "river-0",
+            "side": "N",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 16.15451388888889
+          },
+          "gradientWorst": 16.15451388888889,
+          "meanGradientMismatch": 13.504156144781145
+        }
+      ]
+    },
+    {
+      "id": "river-15",
+      "kind": "route",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "compatibilityEdges": 64,
+      "badEdges": 0,
+      "densities": [
+        {
+          "density": 1,
+          "shape": {
+            "expected": [
+              48,
+              48
+            ],
+            "actual": [
+              48,
+              48
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 32,
+          "bad": 0,
+          "worst": {
+            "other": "river-12",
+            "side": "N",
+            "pixels": 48,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 24.243055555555557
+          },
+          "gradientWorst": 24.243055555555557,
+          "meanGradientMismatch": 17.682291666666664
+        },
+        {
+          "density": 4,
+          "shape": {
+            "expected": [
+              192,
+              192
+            ],
+            "actual": [
+              192,
+              192
+            ],
+            "dimensions": true,
+            "transparent": 0,
+            "empty": 0,
+            "opaque": true
+          },
+          "checks": 32,
+          "bad": 0,
+          "worst": {
+            "other": "river-6",
+            "side": "N",
+            "pixels": 192,
+            "maxChannelDifference": 0,
+            "totalDifference": 0,
+            "gradientMismatchMean": 14.453125
+          },
+          "gradientWorst": 14.453125,
+          "meanGradientMismatch": 12.995496961805554
+        }
+      ]
+    }
+  ],
+  "note": "Separate static structural score, not character six-axis score or artistic/lighting certification. Gradient mismatch is reported for review; no uncalibrated hard threshold.",
+  "loadedMs": 50.023792,
+  "measuredMs": 18.66354199999998,
+  "sourceFiles": 114,
+  "derivedVariants": 3,
+  "realNegatives": [
+    {
+      "id": "earth-2/1",
+      "kind": "actual RGB edge mutation",
+      "expected": "FAIL",
+      "before": "OBSERVED",
+      "after": "FAIL",
+      "badEdges": 8,
+      "detected": true
+    },
+    {
+      "id": "meadow-v1/4",
+      "kind": "actual alpha hole",
+      "expected": "FAIL",
+      "after": "FAIL",
+      "detected": true
+    },
+    {
+      "id": "earth-2/1",
+      "kind": "second-column stripe preserves boundary",
+      "exactSeamUnchanged": true,
+      "beforeGradientWorst": 14.222222222222221,
+      "afterGradientWorst": 74.34722222222223,
+      "expected": "diagnostic only",
+      "detected": true
+    }
+  ],
+  "scope": "Actual scene factory tile images, native PNG readback independently of pack.py edgeCheck. Static structural score only, no artistic, cast shadow, perspective or runtime-map acceptance."
+}
