@@ -1,0 +1,200 @@
+{
+  "source": "Original factory duel echo spawn and dismissal; actual paintMonsterAction, departure/sampleDeparture/paintDeparture, two neutral background colors",
+  "echoTick": 67,
+  "dismissTick": 459,
+  "duration": 0.6071428571428571,
+  "rows": [
+    {
+      "skin": "old",
+      "background": "#223548",
+      "metrics": [
+        {
+          "name": "true actual",
+          "expected": null,
+          "max": 255,
+          "sum": 475053
+        },
+        {
+          "name": "echo actual",
+          "expected": null,
+          "max": 250,
+          "sum": 309154
+        },
+        {
+          "name": "fade 0",
+          "expected": 0.48,
+          "max": 233,
+          "sum": 321474
+        },
+        {
+          "name": "fade 0.25",
+          "expected": 0.40499999999999997,
+          "max": 238,
+          "sum": 270689
+        },
+        {
+          "name": "fade 0.5",
+          "expected": 0.24,
+          "max": 190,
+          "sum": 176989
+        },
+        {
+          "name": "fade 0.85",
+          "expected": 0.029160000000000037,
+          "max": 28,
+          "sum": 24489
+        },
+        {
+          "name": "fade 1",
+          "expected": 0,
+          "max": 0,
+          "sum": 0
+        }
+      ]
+    },
+    {
+      "skin": "old",
+      "background": "#dbcdb0",
+      "metrics": [
+        {
+          "name": "true actual",
+          "expected": null,
+          "max": 255,
+          "sum": 475053
+        },
+        {
+          "name": "echo actual",
+          "expected": null,
+          "max": 250,
+          "sum": 309154
+        },
+        {
+          "name": "fade 0",
+          "expected": 0.48,
+          "max": 233,
+          "sum": 321474
+        },
+        {
+          "name": "fade 0.25",
+          "expected": 0.40499999999999997,
+          "max": 238,
+          "sum": 270689
+        },
+        {
+          "name": "fade 0.5",
+          "expected": 0.24,
+          "max": 190,
+          "sum": 176989
+        },
+        {
+          "name": "fade 0.85",
+          "expected": 0.029160000000000037,
+          "max": 28,
+          "sum": 24489
+        },
+        {
+          "name": "fade 1",
+          "expected": 0,
+          "max": 0,
+          "sum": 0
+        }
+      ]
+    },
+    {
+      "skin": "new",
+      "background": "#223548",
+      "metrics": [
+        {
+          "name": "true actual",
+          "expected": null,
+          "max": 255,
+          "sum": 475053
+        },
+        {
+          "name": "echo actual",
+          "expected": null,
+          "max": 250,
+          "sum": 309154
+        },
+        {
+          "name": "fade 0",
+          "expected": 0.48,
+          "max": 233,
+          "sum": 321474
+        },
+        {
+          "name": "fade 0.25",
+          "expected": 0.40499999999999997,
+          "max": 238,
+          "sum": 270689
+        },
+        {
+          "name": "fade 0.5",
+          "expected": 0.24,
+          "max": 190,
+          "sum": 176989
+        },
+        {
+          "name": "fade 0.85",
+          "expected": 0.029160000000000037,
+          "max": 28,
+          "sum": 24489
+        },
+        {
+          "name": "fade 1",
+          "expected": 0,
+          "max": 0,
+          "sum": 0
+        }
+      ]
+    },
+    {
+      "skin": "new",
+      "background": "#dbcdb0",
+      "metrics": [
+        {
+          "name": "true actual",
+          "expected": null,
+          "max": 255,
+          "sum": 475053
+        },
+        {
+          "name": "echo actual",
+          "expected": null,
+          "max": 250,
+          "sum": 309154
+        },
+        {
+          "name": "fade 0",
+          "expected": 0.48,
+          "max": 233,
+          "sum": 321474
+        },
+        {
+          "name": "fade 0.25",
+          "expected": 0.40499999999999997,
+          "max": 238,
+          "sum": 270689
+        },
+        {
+          "name": "fade 0.5",
+          "expected": 0.24,
+          "max": 190,
+          "sum": 176989
+        },
+        {
+          "name": "fade 0.85",
+          "expected": 0.029160000000000037,
+          "max": 28,
+          "sum": 24489
+        },
+        {
+          "name": "fade 1",
+          "expected": 0,
+          "max": 0,
+          "sum": 0
+        }
+      ]
+    }
+  ]
+}
