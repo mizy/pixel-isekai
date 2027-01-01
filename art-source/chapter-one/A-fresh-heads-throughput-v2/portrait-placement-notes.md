@@ -13,3 +13,5 @@ node art-source/chapter-one/A-fresh-heads-throughput-v2/portrait-check.mjs --pla
 ```
 
 新增输出 `preview/portraits/placement-report.json`。对原生 400px 同姿态帧检测三个言语相位，报告目标区覆盖、保护区变化、越界、停顿、眨眼和独立画面状态。扰动必须实际改变 native 渲染，模块隔离导致的无效注入标 NOT_COVERED，不能当成成功检出。源裁片身份改变要求重新核查语义区域。当前 Mac 离线，实际 native 诊断与扰动尚未跑，实例数据待实测校准；不把合成单测当作原生验收。不修改质量总分、正式门禁或批准状态。
+
+01:48 Mac 恢复后真实原生复验：采用单个 Vite module graph 使内存扰动确实到达原生 renderer（首次隔离 import 未生效，已如实 NOT_COVERED，现已解决，不修改 runtime）。2位角色 × 3真实发音相位，6/6 OBSERVED，保护区及越界变化均为0，停顿0变化、眨眼2/2。诺伊左右笑纹覆盖71.43%/70.19%、中心97.44%；榆川中心76.43%–78.57%，所有胡须保护区零变化。实际六种扰动均成功进入渲染：独立判断的5种有害错位/过宽/遗漏笑纹全部REVIEW；另1种榆川较窄但功能区内的可用变化OBSERVED，避免强制不同设计使用统一嘴宽。视觉核验实图： [原生前后与扰动图](preview/portraits/placement-probes.png) · [机器可读测量](preview/portraits/placement-report.json)。仅诊断，不改变正式审批或六维分。

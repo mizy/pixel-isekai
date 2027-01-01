@@ -4,9 +4,13 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {inverseFaceTransform,measureSpeechPlacement} from '../../../.agents/skills/pixel-benchmark/scripts/atom-portrait-placement.mjs';
 import {load} from '../../../tools/workbench/frames.mjs';
+import {runnerImport} from 'vite';
+import {fileURLToPath} from 'node:url';
 import {delta,eyelid} from '../../../.agents/skills/pixel-benchmark/scripts/atom-metrics.mjs';
-const {loadAssembly,bindHero,bindResidentLibrary,withRecipe,faceExpressions}=await load('assets');
-const {paintActorPortrait,sampleActorRig,facePose}=await load('animation');
+const placement=process.argv.includes('--placement')||process.argv.includes('--placement-probes');
+const shared=placement?(await runnerImport(fileURLToPath(new URL('./portrait-native-adapter.ts',import.meta.url)),{configFile:false})).module:null;
+const {loadAssembly,bindHero,bindResidentLibrary,withRecipe,faceExpressions}=shared??await load('assets');
+const {paintActorPortrait,sampleActorRig,facePose}=shared??await load('animation');
 const image=p=>loadImage('public/assets/'+p),json=p=>JSON.parse(readFileSync('public/assets/'+p));
 const hero=await image('web/dawn-hero.webp'),lib=await loadAssembly(image,json);
 const previous=globalThis.document;globalThis.document={createElement:()=>createCanvas(1,1)};
@@ -18,10 +22,18 @@ const out='art-source/chapter-one/A-fresh-heads-throughput-v2/preview/portraits'
 const c=createCanvas(400,400),ctx=c.getContext('2d'), size=170,board=createCanvas(size*5+130,size*ids.length),g=board.getContext('2d');g.fillStyle='#20304a';g.fillRect(0,0,board.width,board.height);g.fillStyle='white';g.font='13px sans-serif';
 const blink=faceExpressions.motion.blink,clock=blink.start-blink.offset;
 const rows=[],placementRows=[];
-const placement=process.argv.includes('--placement')||process.argv.includes('--placement-probes');
 const probes=process.argv.includes('--placement-probes');
 const placementContracts=placement?JSON.parse(readFileSync(new URL('./portrait-placement-contracts.json',import.meta.url))).actors:{};
 const speechPhases=[.018,.075,.090];
+const probeSize=220,probeBoard=probes?createCanvas(4*probeSize,2*(probeSize+76)):null,pg=probeBoard?.getContext('2d');
+if(pg){pg.fillStyle='#20304a';pg.fillRect(0,0,probeBoard.width,probeBoard.height);}
+function drawProbe(row,col,label){
+ if(!pg)return;
+ const x=col*probeSize,y=row*(probeSize+76);
+ pg.drawImage(c,x,y,probeSize,probeSize);
+ pg.drawImage(c,142,202,116,56,x+32,y+probeSize,158,60);
+ pg.fillStyle='white';pg.font='12px sans-serif';pg.fillText(label,x+8,y+probeSize+72);
+}
 for(const [j,id] of ids.entries()){
  const cell=+Object.keys(lib.cells).find(k=>lib.cells[k].id===id),base=lib.cells[cell];
  const recipe={...base,slots:{...base.slots,face:'dot-'+id+'-face',hair:'dot-'+id+'-hair'}};
@@ -66,12 +78,18 @@ for(const [j,id] of ids.entries()){
    // Perturb the actual in-process authored feature array, never the source
    // or formal actor recipe. Some module loaders isolate imports: detect that
    // explicitly instead of treating an unchanged frame as a valid negative.
-   const original=anchors.slice(),baseline=frame('speak',.075,speakClock);
+   const original=anchors.slice(),baseline=frame('speak',.075,speakClock);drawProbe(j,0,id+' normal');
+   let variantColumn=1;
    for(const [kind,index,value] of [['narrow',7,4],['wide',7,Math.max(45,original[7]*1.5)],['shifted',0,original[0]+25]]){
     try{
      anchors[index]=value;
      const mutated=frame('speak',.075,speakClock),applied=delta(baseline,mutated)>3;
-     negatives.push({kind,applied,...(applied?measure(mutated):{status:'NOT_COVERED',reason:'native renderer did not receive anchor perturbation'})});
+     const observed=applied?measure(mutated):{status:'NOT_COVERED',reason:'native renderer did not receive anchor perturbation'};
+     // A narrow goatee-control is intentionally a legal smaller functional
+     // lip patch; avoid treating every perturbation as a known visual fault.
+     const expected=id==='creek_bridgekeeper'&&kind==='narrow'?'OBSERVED':'REVIEW';
+     negatives.push({kind,applied,expected,matched:applied&&observed.status===expected,...observed});
+     drawProbe(j,variantColumn++,kind);
     }catch(error){negatives.push({kind,applied:false,status:'NOT_COVERED',reason:String(error)});}
     finally{if(anchors[index]!==original[index])anchors[index]=original[index];}
    }
@@ -82,6 +100,7 @@ for(const [j,id] of ids.entries()){
  g.fillText(id,8,j*size+40);
 }
 if(placement){
+ if(probeBoard)writeFileSync(out+'/placement-probes.png',probeBoard.toBuffer('image/png'));
  writeFileSync(out+'/placement-report.json',JSON.stringify({schema:'portrait-placement-diagnostic-v1',rows:placementRows,note:'Actual native renderer; fixed source-annotated regions, neutral and multiple speaking phases, optional native anchor probes. Review only; old portrait receipt and six-axis formal score untouched.'},null,2)+'\n');
  console.log(placementRows.map(r=>({id:r.id,status:r.status,probes:r.negatives.map(n=>({kind:n.kind,applied:n.applied,status:n.status}))})));
 }else{
