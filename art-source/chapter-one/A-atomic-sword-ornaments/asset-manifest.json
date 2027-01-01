@@ -1,0 +1,796 @@
+{
+  "scope": "4 independent fantasy 2D sprite atoms; no gameplay, real-world design or skill effects",
+  "items": [
+    {
+      "id": "astral-glass",
+      "name": "星璃晶刃",
+      "role": "blade",
+      "source": "source/sheet.png",
+      "sourceSha256": "98d60c7951c9f73c86bc1658730412d8489b79500ec965271f6d9cd2d117cc54",
+      "sourceRect": [
+        230,
+        35,
+        480,
+        570
+      ],
+      "sourceCrop": [
+        46,
+        36,
+        200,
+        514
+      ],
+      "sourceSize": [
+        154,
+        478
+      ],
+      "sourceVisualPoints": [
+        [
+          352,
+          73
+        ],
+        [
+          352,
+          545
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 19.666666666666668,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        34
+      ],
+      "gripAnchor": [
+        32,
+        38
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/astral-glass/raw.png",
+      "art": {
+        "1": "parts/astral-glass/art-1x.png",
+        "4": "parts/astral-glass/art-4x.png",
+        "8": "parts/astral-glass/art-8x.png",
+        "16": "parts/astral-glass/art-16x.png"
+      }
+    },
+    {
+      "id": "tidecrest",
+      "name": "潮涌晶刃",
+      "role": "blade",
+      "source": "source/sheet.png",
+      "sourceSha256": "98d60c7951c9f73c86bc1658730412d8489b79500ec965271f6d9cd2d117cc54",
+      "sourceRect": [
+        825,
+        30,
+        1115,
+        570
+      ],
+      "sourceCrop": [
+        49,
+        32,
+        240,
+        519
+      ],
+      "sourceSize": [
+        191,
+        487
+      ],
+      "sourceVisualPoints": [
+        [
+          987,
+          65
+        ],
+        [
+          949,
+          545
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 20.06257571809872,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        34
+      ],
+      "gripAnchor": [
+        32,
+        38
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/tidecrest/raw.png",
+      "art": {
+        "1": "parts/tidecrest/art-1x.png",
+        "4": "parts/tidecrest/art-4x.png",
+        "8": "parts/tidecrest/art-8x.png",
+        "16": "parts/tidecrest/art-16x.png"
+      }
+    },
+    {
+      "id": "lily-crescent",
+      "name": "百合金月柄",
+      "role": "hilt",
+      "source": "source/sheet.png",
+      "sourceSha256": "98d60c7951c9f73c86bc1658730412d8489b79500ec965271f6d9cd2d117cc54",
+      "sourceRect": [
+        125,
+        610,
+        570,
+        1125
+      ],
+      "sourceCrop": [
+        33,
+        41,
+        409,
+        488
+      ],
+      "sourceSize": [
+        376,
+        447
+      ],
+      "sourceVisualPoints": [
+        [
+          350,
+          815
+        ],
+        [
+          350,
+          936
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 30.25,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        34
+      ],
+      "gripAnchor": [
+        32,
+        38
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/lily-crescent/raw.png",
+      "art": {
+        "1": "parts/lily-crescent/art-1x.png",
+        "4": "parts/lily-crescent/art-4x.png",
+        "8": "parts/lily-crescent/art-8x.png",
+        "16": "parts/lily-crescent/art-16x.png"
+      }
+    },
+    {
+      "id": "pearl-moon",
+      "name": "珠贝银月柄",
+      "role": "hilt",
+      "source": "source/sheet.png",
+      "sourceSha256": "98d60c7951c9f73c86bc1658730412d8489b79500ec965271f6d9cd2d117cc54",
+      "sourceRect": [
+        725,
+        610,
+        1190,
+        1125
+      ],
+      "sourceCrop": [
+        26,
+        38,
+        424,
+        487
+      ],
+      "sourceSize": [
+        398,
+        449
+      ],
+      "sourceVisualPoints": [
+        [
+          951,
+          816
+        ],
+        [
+          951,
+          933
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 29.25,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        34
+      ],
+      "gripAnchor": [
+        32,
+        38
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/pearl-moon/raw.png",
+      "art": {
+        "1": "parts/pearl-moon/art-1x.png",
+        "4": "parts/pearl-moon/art-4x.png",
+        "8": "parts/pearl-moon/art-8x.png",
+        "16": "parts/pearl-moon/art-16x.png"
+      }
+    }
+  ],
+  "blades": [
+    "astral-glass",
+    "tidecrest",
+    "verdant-oath",
+    "celestial-ruin"
+  ],
+  "hilts": [
+    "lily-crescent",
+    "pearl-moon",
+    "verdant-oath",
+    "celestial-ruin"
+  ],
+  "labels": {
+    "astral-glass": "星璃晶刃",
+    "tidecrest": "潮涌晶刃",
+    "lily-crescent": "百合金月柄",
+    "pearl-moon": "珠贝银月柄",
+    "verdant-oath": "叶晶（旧）",
+    "celestial-ruin": "月星（旧）"
+  },
+  "combinations": [
+    {
+      "blade": "astral-glass",
+      "hilt": "lily-crescent",
+      "density": 1,
+      "overlap": 14,
+      "sha": "5a61d6fedbebefe3122ac5568a7088edc009406b88ac886a2d2b5bd22afce56b",
+      "bodyBounds": [
+        26,
+        11,
+        38,
+        43
+      ]
+    },
+    {
+      "blade": "astral-glass",
+      "hilt": "pearl-moon",
+      "density": 1,
+      "overlap": 16,
+      "sha": "4d8b7eebfbedeb002a12a2544a4e8c80b04599cbbdfd8eb257aefede804623d8",
+      "bodyBounds": [
+        25,
+        11,
+        39,
+        43
+      ]
+    },
+    {
+      "blade": "astral-glass",
+      "hilt": "verdant-oath",
+      "density": 1,
+      "overlap": 31,
+      "sha": "26b00a4bbd99b971db6f4e2c0b2f402529a3c16cd78a8c77351e4da823349b3e",
+      "bodyBounds": [
+        25,
+        11,
+        40,
+        44
+      ]
+    },
+    {
+      "blade": "astral-glass",
+      "hilt": "celestial-ruin",
+      "density": 1,
+      "overlap": 20,
+      "sha": "6fe167ad0667e5e080a1057850f3b8d61a1cd184a43d3a12e4bd454a498a2d49",
+      "bodyBounds": [
+        24,
+        11,
+        39,
+        43
+      ]
+    },
+    {
+      "blade": "tidecrest",
+      "hilt": "lily-crescent",
+      "density": 1,
+      "overlap": 8,
+      "sha": "daa7be8dc5cb7fd2e99939b86a0b7487eb99c9c2d4cddba541747d6fcd828c51",
+      "bodyBounds": [
+        26,
+        10,
+        38,
+        43
+      ]
+    },
+    {
+      "blade": "tidecrest",
+      "hilt": "pearl-moon",
+      "density": 1,
+      "overlap": 10,
+      "sha": "89cd009cee709cda20976449574b659612b5f4af2d8929d63af66803bb4b7f20",
+      "bodyBounds": [
+        25,
+        10,
+        39,
+        43
+      ]
+    },
+    {
+      "blade": "tidecrest",
+      "hilt": "verdant-oath",
+      "density": 1,
+      "overlap": 23,
+      "sha": "71a21abec03515c1031b9e2d6d0b995ef39b49d1162330b14549695c41da44c0",
+      "bodyBounds": [
+        25,
+        10,
+        40,
+        44
+      ]
+    },
+    {
+      "blade": "tidecrest",
+      "hilt": "celestial-ruin",
+      "density": 1,
+      "overlap": 15,
+      "sha": "7a6c4a44e5bad92c12fd098f325290f4502341ca85462767e7b50ced47e6d2d7",
+      "bodyBounds": [
+        24,
+        10,
+        39,
+        43
+      ]
+    },
+    {
+      "blade": "verdant-oath",
+      "hilt": "lily-crescent",
+      "density": 1,
+      "overlap": 5,
+      "sha": "f3739e794b8ef5193ccdaa88d539003beae74aa3fb5584edc7f0278d33cb933d",
+      "bodyBounds": [
+        26,
+        11,
+        38,
+        43
+      ]
+    },
+    {
+      "blade": "verdant-oath",
+      "hilt": "pearl-moon",
+      "density": 1,
+      "overlap": 6,
+      "sha": "f9b71a0ba067b7654e113e015652e5876ce38c5b108e2ccbcada6c50b2de241d",
+      "bodyBounds": [
+        25,
+        11,
+        39,
+        43
+      ]
+    },
+    {
+      "blade": "verdant-oath",
+      "hilt": "verdant-oath",
+      "density": 1,
+      "overlap": 20,
+      "sha": "a4c5b6887f3d1bc9226f8ef5bade13ee111beedafcc970cdd725bf0d6ce4d5b6",
+      "bodyBounds": [
+        25,
+        11,
+        40,
+        44
+      ]
+    },
+    {
+      "blade": "verdant-oath",
+      "hilt": "celestial-ruin",
+      "density": 1,
+      "overlap": 10,
+      "sha": "cbb0c33720a248dc62d64064c384d28663cfca56da179e7cfe96693347d7259d",
+      "bodyBounds": [
+        24,
+        11,
+        39,
+        43
+      ]
+    },
+    {
+      "blade": "celestial-ruin",
+      "hilt": "lily-crescent",
+      "density": 1,
+      "overlap": 4,
+      "sha": "108ae15cb6e9fb5916ee4c0b70af7f15a7a289319fc08906e8eecf184c76b70d",
+      "bodyBounds": [
+        26,
+        10,
+        38,
+        43
+      ]
+    },
+    {
+      "blade": "celestial-ruin",
+      "hilt": "pearl-moon",
+      "density": 1,
+      "overlap": 7,
+      "sha": "096fb65f21793496ad633005f2f0009edfbe0d92f11ddf3bea4a9d2766cb4f35",
+      "bodyBounds": [
+        25,
+        10,
+        39,
+        43
+      ]
+    },
+    {
+      "blade": "celestial-ruin",
+      "hilt": "verdant-oath",
+      "density": 1,
+      "overlap": 22,
+      "sha": "c4d52c50399eadd6019f6690627f685f707089d325037202d2012da44ad5ab85",
+      "bodyBounds": [
+        25,
+        10,
+        40,
+        44
+      ]
+    },
+    {
+      "blade": "celestial-ruin",
+      "hilt": "celestial-ruin",
+      "density": 1,
+      "overlap": 12,
+      "sha": "c0827c23bf7e6061a83e9c3476a2785b91bd9e1cfde546118f734e79b512840b",
+      "bodyBounds": [
+        24,
+        10,
+        39,
+        43
+      ]
+    },
+    {
+      "blade": "astral-glass",
+      "hilt": "lily-crescent",
+      "density": 4,
+      "overlap": 271,
+      "sha": "2654238b5734c78f86c139ab5131c86ca60493ce77b10cb35bde40a0afc46de3",
+      "bodyBounds": [
+        103,
+        40,
+        152,
+        173
+      ]
+    },
+    {
+      "blade": "astral-glass",
+      "hilt": "pearl-moon",
+      "density": 4,
+      "overlap": 320,
+      "sha": "22df7f4b2583ce993d23d36cceb5d0e03d6187d531626b3105fec088e8c81b66",
+      "bodyBounds": [
+        101,
+        40,
+        155,
+        174
+      ]
+    },
+    {
+      "blade": "astral-glass",
+      "hilt": "verdant-oath",
+      "density": 4,
+      "overlap": 479,
+      "sha": "5f69be1feb8795832379a26d77c0ab0b3857d9b700ffa7893f872845518597dc",
+      "bodyBounds": [
+        97,
+        40,
+        160,
+        177
+      ]
+    },
+    {
+      "blade": "astral-glass",
+      "hilt": "celestial-ruin",
+      "density": 4,
+      "overlap": 377,
+      "sha": "bfcaaacca46e554c865ba6c822ee1d1da8d67c058b630ff581ed13e14a102de2",
+      "bodyBounds": [
+        95,
+        40,
+        160,
+        177
+      ]
+    },
+    {
+      "blade": "tidecrest",
+      "hilt": "lily-crescent",
+      "density": 4,
+      "overlap": 200,
+      "sha": "489686ca2c3f435ae0aaaea7f498d76c886075876e47648644051eb1bc675cbf",
+      "bodyBounds": [
+        103,
+        40,
+        152,
+        173
+      ]
+    },
+    {
+      "blade": "tidecrest",
+      "hilt": "pearl-moon",
+      "density": 4,
+      "overlap": 212,
+      "sha": "ae5b012bdb42957d6626e2a9c4d9819212caafb5b57bdf63d64c3983cecba497",
+      "bodyBounds": [
+        101,
+        40,
+        155,
+        174
+      ]
+    },
+    {
+      "blade": "tidecrest",
+      "hilt": "verdant-oath",
+      "density": 4,
+      "overlap": 372,
+      "sha": "21635b6dddf084d911dcc02c5b819b322a3bda6693bd8072175e1ca06b8ec8bb",
+      "bodyBounds": [
+        97,
+        40,
+        160,
+        177
+      ]
+    },
+    {
+      "blade": "tidecrest",
+      "hilt": "celestial-ruin",
+      "density": 4,
+      "overlap": 315,
+      "sha": "d35de0add1b409b6d4060fd5bdf7558e692e16b194c7496e268f3389bf7fe7d4",
+      "bodyBounds": [
+        95,
+        40,
+        160,
+        177
+      ]
+    },
+    {
+      "blade": "verdant-oath",
+      "hilt": "lily-crescent",
+      "density": 4,
+      "overlap": 83,
+      "sha": "e53a4faf28f6f74919978b79b762bcc76cdc47f9f0ef9d938690c8d7cb4dbd6b",
+      "bodyBounds": [
+        103,
+        39,
+        152,
+        173
+      ]
+    },
+    {
+      "blade": "verdant-oath",
+      "hilt": "pearl-moon",
+      "density": 4,
+      "overlap": 102,
+      "sha": "8d744a09aa1b740c8eb2a6698729c1b79cc8c62ea14d34eb4b565fa4c046897c",
+      "bodyBounds": [
+        101,
+        39,
+        155,
+        174
+      ]
+    },
+    {
+      "blade": "verdant-oath",
+      "hilt": "verdant-oath",
+      "density": 4,
+      "overlap": 278,
+      "sha": "9acb59bd53307a913b6f17b2e565a521248b398361f89401d07f4eceaccf5ea7",
+      "bodyBounds": [
+        97,
+        39,
+        160,
+        177
+      ]
+    },
+    {
+      "blade": "verdant-oath",
+      "hilt": "celestial-ruin",
+      "density": 4,
+      "overlap": 155,
+      "sha": "533ae0757c17c838b710d1582ac6dc41833145bb12643d1bbfa953eac66db82d",
+      "bodyBounds": [
+        95,
+        39,
+        160,
+        177
+      ]
+    },
+    {
+      "blade": "celestial-ruin",
+      "hilt": "lily-crescent",
+      "density": 4,
+      "overlap": 120,
+      "sha": "1b4cf4bf821e139eeea3919cc3f33f2cb6e15a655ec2aa1a530b34455d05e590",
+      "bodyBounds": [
+        103,
+        40,
+        152,
+        173
+      ]
+    },
+    {
+      "blade": "celestial-ruin",
+      "hilt": "pearl-moon",
+      "density": 4,
+      "overlap": 131,
+      "sha": "07f44c5e56447318daddcfb890c49cb1274f83934a990ab2a76a515bdf6ae5c2",
+      "bodyBounds": [
+        101,
+        40,
+        155,
+        174
+      ]
+    },
+    {
+      "blade": "celestial-ruin",
+      "hilt": "verdant-oath",
+      "density": 4,
+      "overlap": 355,
+      "sha": "c6f4c951eb4ba52a6095ce6a05d9b8c9da0c4b92a229237bc97ffa57d264b6ee",
+      "bodyBounds": [
+        97,
+        40,
+        160,
+        177
+      ]
+    },
+    {
+      "blade": "celestial-ruin",
+      "hilt": "celestial-ruin",
+      "density": 4,
+      "overlap": 235,
+      "sha": "c3bb581853ef49dd4d08c1e55158d7f0c00f93c91800616ff1902ca1f764cf02",
+      "bodyBounds": [
+        95,
+        40,
+        160,
+        177
+      ]
+    },
+    {
+      "blade": "astral-glass",
+      "hilt": "lily-crescent",
+      "density": 8,
+      "overlap": 1076,
+      "sha": "d6823493e8b159a44572b219671d655ba9544e71c52933c890dfb15e83332174",
+      "bodyBounds": [
+        205,
+        79,
+        305,
+        347
+      ]
+    },
+    {
+      "blade": "astral-glass",
+      "hilt": "pearl-moon",
+      "density": 8,
+      "overlap": 1251,
+      "sha": "ac7da5eec364be84ffd65be0fe7399a6e0cd0222319eb528c07dc839dd780d6c",
+      "bodyBounds": [
+        201,
+        79,
+        310,
+        348
+      ]
+    },
+    {
+      "blade": "tidecrest",
+      "hilt": "lily-crescent",
+      "density": 8,
+      "overlap": 797,
+      "sha": "e13b9490a429461587fcbcc91c2082381a49304f600322ad9374fe7066b02816",
+      "bodyBounds": [
+        205,
+        79,
+        305,
+        347
+      ]
+    },
+    {
+      "blade": "tidecrest",
+      "hilt": "pearl-moon",
+      "density": 8,
+      "overlap": 837,
+      "sha": "aad0a9735f02a62111c8d106188980462aec4ed0d7b87faeb44b3be454c4a0f1",
+      "bodyBounds": [
+        201,
+        79,
+        310,
+        348
+      ]
+    },
+    {
+      "blade": "astral-glass",
+      "hilt": "lily-crescent",
+      "density": 16,
+      "overlap": 4375,
+      "sha": "1357ba40c1ce782a96dcab5051b50de287325506648c1957dc9cc84c0a14dc89",
+      "bodyBounds": [
+        411,
+        159,
+        609,
+        694
+      ]
+    },
+    {
+      "blade": "astral-glass",
+      "hilt": "pearl-moon",
+      "density": 16,
+      "overlap": 5045,
+      "sha": "5b25c71c1e2e02641bfe0e2ffe44986699352a13a16c7d8a743d0d9082e5aca2",
+      "bodyBounds": [
+        403,
+        159,
+        620,
+        698
+      ]
+    },
+    {
+      "blade": "tidecrest",
+      "hilt": "lily-crescent",
+      "density": 16,
+      "overlap": 3182,
+      "sha": "f1290845f0d1837090ff73d220399dbed6a45f50adc2052a3ea8dec87cbaa0d9",
+      "bodyBounds": [
+        411,
+        158,
+        609,
+        694
+      ]
+    },
+    {
+      "blade": "tidecrest",
+      "hilt": "pearl-moon",
+      "density": 16,
+      "overlap": 3316,
+      "sha": "ae75ded3cb16a4d2bc07167338fbb9175525f04281873724b6f2e69a68eae307",
+      "bodyBounds": [
+        403,
+        158,
+        620,
+        698
+      ]
+    }
+  ],
+  "logicalCanvas": [
+    64,
+    64
+  ],
+  "gripAnchor": [
+    32,
+    38
+  ],
+  "visualSocket": [
+    32,
+    34
+  ],
+  "visualTipLength": 28
+}

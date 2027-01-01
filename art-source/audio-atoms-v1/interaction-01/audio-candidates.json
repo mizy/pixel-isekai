@@ -1,0 +1,101 @@
+{
+  "scope": "REJECTED: user review 2027-01-01 14:12; history only; do not register. Replacement: ../cc0-foley-01.",
+  "suggestions": [
+    {
+      "id": "dot-door-open-wood",
+      "title": "木门开启",
+      "group": "scene",
+      "kind": "once",
+      "source": "door-open-wood",
+      "sourceFile": "wav/door-open-wood.wav",
+      "eventSuggestion": "door-open",
+      "fileWhenRegistered": "dot-interaction-01/door-open-wood.wav",
+      "volume": 80,
+      "registration": "rejected by user; history only"
+    },
+    {
+      "id": "dot-door-close-wood",
+      "title": "木门合拢",
+      "group": "scene",
+      "kind": "once",
+      "source": "door-close-wood",
+      "sourceFile": "wav/door-close-wood.wav",
+      "eventSuggestion": "door-close",
+      "fileWhenRegistered": "dot-interaction-01/door-close-wood.wav",
+      "volume": 80,
+      "registration": "rejected by user; history only"
+    },
+    {
+      "id": "dot-footstep-wood",
+      "title": "木地板脚步",
+      "group": "scene",
+      "kind": "once",
+      "source": "footstep-wood",
+      "sourceFile": "wav/footstep-wood.wav",
+      "eventSuggestion": "footstep-wood",
+      "fileWhenRegistered": "dot-interaction-01/footstep-wood.wav",
+      "volume": 80,
+      "registration": "rejected by user; history only"
+    },
+    {
+      "id": "dot-footstep-stone",
+      "title": "石板路脚步",
+      "group": "scene",
+      "kind": "once",
+      "source": "footstep-stone",
+      "sourceFile": "wav/footstep-stone.wav",
+      "eventSuggestion": "footstep-stone",
+      "fileWhenRegistered": "dot-interaction-01/footstep-stone.wav",
+      "volume": 80,
+      "registration": "rejected by user; history only"
+    },
+    {
+      "id": "dot-scroll-turn-paper",
+      "title": "纸页翻动",
+      "group": "interaction",
+      "kind": "once",
+      "source": "scroll-turn-paper",
+      "sourceFile": "wav/scroll-turn-paper.wav",
+      "eventSuggestion": "scroll",
+      "fileWhenRegistered": "dot-interaction-01/scroll-turn-paper.wav",
+      "volume": 80,
+      "registration": "rejected by user; history only"
+    },
+    {
+      "id": "dot-coin-pouch",
+      "title": "金币收纳",
+      "group": "interaction",
+      "kind": "once",
+      "source": "coin-pouch",
+      "sourceFile": "wav/coin-pouch.wav",
+      "eventSuggestion": "coin",
+      "fileWhenRegistered": "dot-interaction-01/coin-pouch.wav",
+      "volume": 80,
+      "registration": "rejected by user; history only"
+    },
+    {
+      "id": "dot-equip-leather-buckle",
+      "title": "皮革装备扣合",
+      "group": "equipment",
+      "kind": "once",
+      "source": "equip-leather-buckle",
+      "sourceFile": "wav/equip-leather-buckle.wav",
+      "eventSuggestion": "equip",
+      "fileWhenRegistered": "dot-interaction-01/equip-leather-buckle.wav",
+      "volume": 80,
+      "registration": "rejected by user; history only"
+    },
+    {
+      "id": "dot-cork-potion",
+      "title": "药瓶拔塞",
+      "group": "interaction",
+      "kind": "once",
+      "source": "cork-potion",
+      "sourceFile": "wav/cork-potion.wav",
+      "eventSuggestion": "potion",
+      "fileWhenRegistered": "dot-interaction-01/cork-potion.wav",
+      "volume": 80,
+      "registration": "rejected by user; history only"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "base": "published main hero rig (not the pending 2.8-head character rebuild)",
+  "families": {
+    "sword": {
+      "samples": 4608,
+      "groups": 1536,
+      "maxGrip": 0,
+      "maxTip": 3.1776437161565096e-14,
+      "maxBodyDrift": 0,
+      "actions": [
+        "idle",
+        "walk",
+        "cut0",
+        "cut1",
+        "cut2",
+        "guard"
+      ],
+      "dirs": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ]
+    },
+    "staff": {
+      "samples": 1536,
+      "groups": 512,
+      "maxGrip": 0,
+      "maxTip": 7.105427357601002e-15,
+      "maxBodyDrift": 0,
+      "actions": [
+        "fire",
+        "ice"
+      ],
+      "dirs": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ]
+    }
+  },
+  "mainNoRuntimeChanges": true
+}

@@ -1,0 +1,951 @@
+{
+  "schema": 1,
+  "seed": 20270103,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-writing-desk",
+        "label": "蜂蜜木书桌",
+        "group": "原子 · 室内家具",
+        "slot": "table",
+        "material": "蜂蜜橡木、黄铜",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/writing-desk-4x.png"
+      },
+      {
+        "id": "dot-spindle-chair",
+        "label": "青绒曲背椅",
+        "group": "原子 · 室内家具",
+        "slot": "chair",
+        "material": "橡木、青绒",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/spindle-chair-4x.png"
+      },
+      {
+        "id": "dot-cream-sideboard",
+        "label": "米白雕花边柜",
+        "group": "原子 · 室内家具",
+        "slot": "shelf",
+        "material": "彩漆、橡木",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/cream-sideboard-4x.png"
+      },
+      {
+        "id": "dot-arch-bookcase",
+        "label": "拱顶胡桃木书架",
+        "group": "原子 · 室内家具",
+        "slot": "shelf",
+        "material": "胡桃木、纸",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/arch-bookcase-4x.png"
+      },
+      {
+        "id": "dot-ivory-fern",
+        "label": "象牙釉盆蕨",
+        "group": "原子 · 室内家具",
+        "slot": "plant",
+        "material": "釉陶、蕨叶",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/ivory-fern-4x.png"
+      },
+      {
+        "id": "dot-wildflower-vase",
+        "label": "暮紫花瓶",
+        "group": "原子 · 室内家具",
+        "slot": "vase",
+        "material": "釉陶、花叶",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/wildflower-vase-4x.png"
+      },
+      {
+        "id": "dot-glazed-jars",
+        "label": "三色窑釉陶罐",
+        "group": "原子 · 室内家具",
+        "slot": "storage",
+        "material": "陶、釉",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/glazed-jars-4x.png"
+      },
+      {
+        "id": "dot-embroidered-runner",
+        "label": "绣金蔷薇织毯",
+        "group": "原子 · 室内家具",
+        "slot": "rug",
+        "material": "织物",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/embroidered-runner-4x.png"
+      },
+      {
+        "id": "dot-lamp-proof-static",
+        "label": "V2壁灯·静态控制",
+        "group": "已有壁灯实际摆位QA，不计新增",
+        "slot": "light",
+        "material": "已有MZ原生帧",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/lamp-proof/static.png"
+      },
+      {
+        "id": "dot-lamp-proof-peak",
+        "label": "V2壁灯·实际峰值帧",
+        "group": "已有壁灯实际摆位QA，不计新增",
+        "slot": "light",
+        "material": "已有MZ原生帧",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/lamp-proof/peak.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-reading-nook",
+        "label": "晨星公会 · 阅读一隅",
+        "group": "原子 · 场景复用证据",
+        "slot": "interior-corner",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              0.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              2.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              5.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "frame",
+            "box": [
+              7.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-embroidered-runner",
+            "box": [
+              3.4,
+              3.8,
+              3.2,
+              3.2
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-arch-bookcase",
+            "box": [
+              0.55,
+              0.55,
+              2.35,
+              2.35
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cream-sideboard",
+            "box": [
+              6.75,
+              1.2,
+              2.6,
+              2.6
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-glazed-jars",
+            "box": [
+              7.35,
+              0.95,
+              1.1,
+              1.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-writing-desk",
+            "box": [
+              3.35,
+              1.9,
+              3.05,
+              3.05
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-wildflower-vase",
+            "box": [
+              4.95,
+              2.35,
+              0.87,
+              0.87
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-spindle-chair",
+            "box": [
+              6.4,
+              3.7,
+              1.45,
+              1.45
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-ivory-fern",
+            "box": [
+              0.45,
+              4.3,
+              2.0,
+              2.0
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-resident-study",
+        "label": "异世界民居 · 小书房",
+        "group": "原子 · 场景复用证据",
+        "slot": "interior-corner",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              0.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              2.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              5.0,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "stone",
+            "box": [
+              7.5,
+              0,
+              2.5,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-embroidered-runner",
+            "box": [
+              1.15,
+              3.7,
+              3.2,
+              3.2
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-cream-sideboard",
+            "box": [
+              0.6,
+              1.2,
+              2.65,
+              2.65
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-glazed-jars",
+            "box": [
+              1.35,
+              0.95,
+              1.1,
+              1.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-arch-bookcase",
+            "box": [
+              6.6,
+              0.55,
+              2.4,
+              2.4
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-writing-desk",
+            "box": [
+              3.7,
+              1.9,
+              3.1,
+              3.1
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-wildflower-vase",
+            "box": [
+              4.1,
+              2.36,
+              0.84,
+              0.84
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-spindle-chair",
+            "box": [
+              2.7,
+              3.7,
+              1.45,
+              1.45
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-ivory-fern",
+            "box": [
+              7.25,
+              4.3,
+              2.0,
+              2.0
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-old-static-frame",
+        "label": "壁灯 old static frame",
+        "group": "原子 · 场景复用证据",
+        "slot": "lamp-wall-qa",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-lamp-proof-static",
+            "box": [
+              1.38,
+              0.48,
+              1.05,
+              1.05
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-old-static-stone",
+        "label": "壁灯 old static stone",
+        "group": "原子 · 场景复用证据",
+        "slot": "lamp-wall-qa",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-lamp-proof-static",
+            "box": [
+              1.38,
+              0.48,
+              1.05,
+              1.05
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-old-peak-frame",
+        "label": "壁灯 old peak frame",
+        "group": "原子 · 场景复用证据",
+        "slot": "lamp-wall-qa",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-lamp-proof-peak",
+            "box": [
+              1.38,
+              0.48,
+              1.05,
+              1.05
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-old-peak-stone",
+        "label": "壁灯 old peak stone",
+        "group": "原子 · 场景复用证据",
+        "slot": "lamp-wall-qa",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-lamp-proof-peak",
+            "box": [
+              1.38,
+              0.48,
+              1.05,
+              1.05
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-old-mask",
+        "label": "壁灯实际摆位透明测量 old",
+        "group": "原子 · 场景复用证据",
+        "slot": "lamp-wall-qa",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "dot-lamp-proof-static",
+            "box": [
+              1.38,
+              0.48,
+              1.05,
+              1.05
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-centered-static-frame",
+        "label": "壁灯 centered static frame",
+        "group": "原子 · 场景复用证据",
+        "slot": "lamp-wall-qa",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-lamp-proof-static",
+            "box": [
+              1.49,
+              0.48,
+              1.05,
+              1.05
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-centered-static-stone",
+        "label": "壁灯 centered static stone",
+        "group": "原子 · 场景复用证据",
+        "slot": "lamp-wall-qa",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-lamp-proof-static",
+            "box": [
+              1.49,
+              0.48,
+              1.05,
+              1.05
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-centered-peak-frame",
+        "label": "壁灯 centered peak frame",
+        "group": "原子 · 场景复用证据",
+        "slot": "lamp-wall-qa",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-lamp-proof-peak",
+            "box": [
+              1.49,
+              0.48,
+              1.05,
+              1.05
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-centered-peak-stone",
+        "label": "壁灯 centered peak stone",
+        "group": "原子 · 场景复用证据",
+        "slot": "lamp-wall-qa",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-lamp-proof-peak",
+            "box": [
+              1.49,
+              0.48,
+              1.05,
+              1.05
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-centered-mask",
+        "label": "壁灯实际摆位透明测量 centered",
+        "group": "原子 · 场景复用证据",
+        "slot": "lamp-wall-qa",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "dot-lamp-proof-static",
+            "box": [
+              1.49,
+              0.48,
+              1.05,
+              1.05
+            ],
+            "swap": false
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,578 @@
+{
+  "events": 8,
+  "variants": 27,
+  "licenseReceipts": [
+    "kenney",
+    "tinyworlds",
+    "fantozzi",
+    "vehicle"
+  ],
+  "offline": [
+    {
+      "width": 1120,
+      "decoded": [
+        {
+          "id": "door-open-wood-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 44110,
+          "peakDbFS": -7.000285831957087,
+          "rmsDbFS": -28.25586396625818,
+          "active": 43961
+        },
+        {
+          "id": "door-open-wood-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 67387,
+          "peakDbFS": -7.000285831957087,
+          "rmsDbFS": -30.8570945920715,
+          "active": 67138
+        },
+        {
+          "id": "door-close-wood-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 23360,
+          "peakDbFS": -6.000212255387195,
+          "rmsDbFS": -23.36458112573527,
+          "active": 23212
+        },
+        {
+          "id": "door-close-wood-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 26830,
+          "peakDbFS": -6.000212255387195,
+          "rmsDbFS": -22.775650509557252,
+          "active": 26712
+        },
+        {
+          "id": "door-close-wood-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 34269,
+          "peakDbFS": -6.000477743319013,
+          "rmsDbFS": -21.090321808243058,
+          "active": 34177
+        },
+        {
+          "id": "door-close-wood-v04",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 26209,
+          "peakDbFS": -6.000212255387195,
+          "rmsDbFS": -24.442696025215117,
+          "active": 26068
+        },
+        {
+          "id": "footstep-wood-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 11600,
+          "peakDbFS": -10.308130153657105,
+          "rmsDbFS": -26.972411563401423,
+          "active": 11528
+        },
+        {
+          "id": "footstep-wood-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 11600,
+          "peakDbFS": -15.21744557829975,
+          "rmsDbFS": -29.653407053207005,
+          "active": 11515
+        },
+        {
+          "id": "footstep-wood-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 15260,
+          "peakDbFS": -9.999861718418826,
+          "rmsDbFS": -29.11975259457321,
+          "active": 15241
+        },
+        {
+          "id": "footstep-stone-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 17900,
+          "peakDbFS": -9.999861718418826,
+          "rmsDbFS": -30.27539537771487,
+          "active": 17663
+        },
+        {
+          "id": "footstep-stone-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 17120,
+          "peakDbFS": -9.999861718418826,
+          "rmsDbFS": -31.023971138969458,
+          "active": 16965
+        },
+        {
+          "id": "footstep-stone-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 15919,
+          "peakDbFS": -9.999861718418826,
+          "rmsDbFS": -29.455658264209138,
+          "active": 15752
+        },
+        {
+          "id": "footstep-stone-v04",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 14087,
+          "peakDbFS": -9.999861718418826,
+          "rmsDbFS": -35.01107105800329,
+          "active": 14031
+        },
+        {
+          "id": "scroll-turn-paper-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 66251,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -28.9041653087699,
+          "active": 65900
+        },
+        {
+          "id": "scroll-turn-paper-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 34766,
+          "peakDbFS": -7.999851738687134,
+          "rmsDbFS": -24.68381357800431,
+          "active": 34528
+        },
+        {
+          "id": "scroll-turn-paper-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 33634,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -37.86886920223809,
+          "active": 32985
+        },
+        {
+          "id": "scroll-turn-paper-v04",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 20661,
+          "peakDbFS": -7.999851738687134,
+          "rmsDbFS": -35.596411406735996,
+          "active": 20425
+        },
+        {
+          "id": "coin-pouch-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 43301,
+          "peakDbFS": -7.000285831957087,
+          "rmsDbFS": -35.55982694866462,
+          "active": 40460
+        },
+        {
+          "id": "coin-pouch-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 37427,
+          "peakDbFS": -7.0005506829029605,
+          "rmsDbFS": -35.37237319259228,
+          "active": 36184
+        },
+        {
+          "id": "coin-pouch-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 16234,
+          "peakDbFS": -7.0005506829029605,
+          "rmsDbFS": -29.255325664943307,
+          "active": 16067
+        },
+        {
+          "id": "equip-leather-buckle-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 34086,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -34.95749382981744,
+          "active": 33881
+        },
+        {
+          "id": "equip-leather-buckle-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 28083,
+          "peakDbFS": -7.999851738687134,
+          "rmsDbFS": -31.55903405280746,
+          "active": 27901
+        },
+        {
+          "id": "equip-leather-buckle-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 13246,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -32.198668748774004,
+          "active": 12981
+        },
+        {
+          "id": "equip-leather-buckle-v04",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 13127,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -30.591627034220522,
+          "active": 12898
+        },
+        {
+          "id": "cork-potion-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 16066,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -26.393795876589202,
+          "active": 15730
+        },
+        {
+          "id": "cork-potion-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 22981,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -22.329996038178468,
+          "active": 22780
+        },
+        {
+          "id": "cork-potion-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 14502,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -26.449979958113868,
+          "active": 12761
+        }
+      ],
+      "played": [
+        "door-open-wood-v01",
+        "door-open-wood-v02",
+        "door-close-wood-v01",
+        "door-close-wood-v02",
+        "door-close-wood-v03",
+        "door-close-wood-v04",
+        "footstep-wood-v01",
+        "footstep-wood-v02",
+        "footstep-wood-v03",
+        "footstep-stone-v01",
+        "footstep-stone-v02",
+        "footstep-stone-v03",
+        "footstep-stone-v04",
+        "scroll-turn-paper-v01",
+        "scroll-turn-paper-v02",
+        "scroll-turn-paper-v03",
+        "scroll-turn-paper-v04",
+        "coin-pouch-v01",
+        "coin-pouch-v02",
+        "coin-pouch-v03",
+        "equip-leather-buckle-v01",
+        "equip-leather-buckle-v02",
+        "equip-leather-buckle-v03",
+        "equip-leather-buckle-v04",
+        "cork-potion-v01",
+        "cork-potion-v02",
+        "cork-potion-v03"
+      ],
+      "materialCombination": true,
+      "tradeCombination": true,
+      "perGroupSequence": true,
+      "volume": true,
+      "errors": [],
+      "network": []
+    },
+    {
+      "width": 568,
+      "decoded": [
+        {
+          "id": "door-open-wood-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 44110,
+          "peakDbFS": -7.000285831957087,
+          "rmsDbFS": -28.25586396625818,
+          "active": 43961
+        },
+        {
+          "id": "door-open-wood-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 67387,
+          "peakDbFS": -7.000285831957087,
+          "rmsDbFS": -30.8570945920715,
+          "active": 67138
+        },
+        {
+          "id": "door-close-wood-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 23360,
+          "peakDbFS": -6.000212255387195,
+          "rmsDbFS": -23.36458112573527,
+          "active": 23212
+        },
+        {
+          "id": "door-close-wood-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 26830,
+          "peakDbFS": -6.000212255387195,
+          "rmsDbFS": -22.775650509557252,
+          "active": 26712
+        },
+        {
+          "id": "door-close-wood-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 34269,
+          "peakDbFS": -6.000477743319013,
+          "rmsDbFS": -21.090321808243058,
+          "active": 34177
+        },
+        {
+          "id": "door-close-wood-v04",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 26209,
+          "peakDbFS": -6.000212255387195,
+          "rmsDbFS": -24.442696025215117,
+          "active": 26068
+        },
+        {
+          "id": "footstep-wood-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 11600,
+          "peakDbFS": -10.308130153657105,
+          "rmsDbFS": -26.972411563401423,
+          "active": 11528
+        },
+        {
+          "id": "footstep-wood-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 11600,
+          "peakDbFS": -15.21744557829975,
+          "rmsDbFS": -29.653407053207005,
+          "active": 11515
+        },
+        {
+          "id": "footstep-wood-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 15260,
+          "peakDbFS": -9.999861718418826,
+          "rmsDbFS": -29.11975259457321,
+          "active": 15241
+        },
+        {
+          "id": "footstep-stone-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 17900,
+          "peakDbFS": -9.999861718418826,
+          "rmsDbFS": -30.27539537771487,
+          "active": 17663
+        },
+        {
+          "id": "footstep-stone-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 17120,
+          "peakDbFS": -9.999861718418826,
+          "rmsDbFS": -31.023971138969458,
+          "active": 16965
+        },
+        {
+          "id": "footstep-stone-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 15919,
+          "peakDbFS": -9.999861718418826,
+          "rmsDbFS": -29.455658264209138,
+          "active": 15752
+        },
+        {
+          "id": "footstep-stone-v04",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 14087,
+          "peakDbFS": -9.999861718418826,
+          "rmsDbFS": -35.01107105800329,
+          "active": 14031
+        },
+        {
+          "id": "scroll-turn-paper-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 66251,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -28.9041653087699,
+          "active": 65900
+        },
+        {
+          "id": "scroll-turn-paper-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 34766,
+          "peakDbFS": -7.999851738687134,
+          "rmsDbFS": -24.68381357800431,
+          "active": 34528
+        },
+        {
+          "id": "scroll-turn-paper-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 33634,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -37.86886920223809,
+          "active": 32985
+        },
+        {
+          "id": "scroll-turn-paper-v04",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 20661,
+          "peakDbFS": -7.999851738687134,
+          "rmsDbFS": -35.596411406735996,
+          "active": 20425
+        },
+        {
+          "id": "coin-pouch-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 43301,
+          "peakDbFS": -7.000285831957087,
+          "rmsDbFS": -35.55982694866462,
+          "active": 40460
+        },
+        {
+          "id": "coin-pouch-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 37427,
+          "peakDbFS": -7.0005506829029605,
+          "rmsDbFS": -35.37237319259228,
+          "active": 36184
+        },
+        {
+          "id": "coin-pouch-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 16234,
+          "peakDbFS": -7.0005506829029605,
+          "rmsDbFS": -29.255325664943307,
+          "active": 16067
+        },
+        {
+          "id": "equip-leather-buckle-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 34086,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -34.95749382981744,
+          "active": 33881
+        },
+        {
+          "id": "equip-leather-buckle-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 28083,
+          "peakDbFS": -7.999851738687134,
+          "rmsDbFS": -31.55903405280746,
+          "active": 27901
+        },
+        {
+          "id": "equip-leather-buckle-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 13246,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -32.198668748774004,
+          "active": 12981
+        },
+        {
+          "id": "equip-leather-buckle-v04",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 13127,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -30.591627034220522,
+          "active": 12898
+        },
+        {
+          "id": "cork-potion-v01",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 16066,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -26.393795876589202,
+          "active": 15730
+        },
+        {
+          "id": "cork-potion-v02",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 22981,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -22.329996038178468,
+          "active": 22780
+        },
+        {
+          "id": "cork-potion-v03",
+          "channels": 1,
+          "rate": 48000,
+          "frames": 14502,
+          "peakDbFS": -8.000117030469568,
+          "rmsDbFS": -26.449979958113868,
+          "active": 12761
+        }
+      ],
+      "played": [
+        "door-open-wood-v01",
+        "door-open-wood-v02",
+        "door-close-wood-v01",
+        "door-close-wood-v02",
+        "door-close-wood-v03",
+        "door-close-wood-v04",
+        "footstep-wood-v01",
+        "footstep-wood-v02",
+        "footstep-wood-v03",
+        "footstep-stone-v01",
+        "footstep-stone-v02",
+        "footstep-stone-v03",
+        "footstep-stone-v04",
+        "scroll-turn-paper-v01",
+        "scroll-turn-paper-v02",
+        "scroll-turn-paper-v03",
+        "scroll-turn-paper-v04",
+        "coin-pouch-v01",
+        "coin-pouch-v02",
+        "coin-pouch-v03",
+        "equip-leather-buckle-v01",
+        "equip-leather-buckle-v02",
+        "equip-leather-buckle-v03",
+        "equip-leather-buckle-v04",
+        "cork-potion-v01",
+        "cork-potion-v02",
+        "cork-potion-v03"
+      ],
+      "materialCombination": true,
+      "tradeCombination": true,
+      "perGroupSequence": true,
+      "volume": true,
+      "errors": [],
+      "network": []
+    }
+  ]
+}

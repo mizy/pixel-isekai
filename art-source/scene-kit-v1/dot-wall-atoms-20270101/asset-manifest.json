@@ -1,0 +1,336 @@
+{
+  "scope": "asset-only",
+  "batch": "wall-atoms-1",
+  "sourceDensity": "actual downsampled master not enlarged production image",
+  "items": [
+    {
+      "id": "dot-teal-lancet",
+      "name": "青晶尖拱窗",
+      "slot": "window",
+      "material": "青晶与米色石框",
+      "source": "source/windows.png",
+      "sourceSha256": "259fcb5fe53231697ec6428c53d8018e2ad62b665b619190bad4d4a7669eaa7e",
+      "cell": 0,
+      "crop": [
+        234,
+        1,
+        526,
+        486
+      ],
+      "sourceSize": [
+        292,
+        485
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "logicalSize": [
+        28,
+        48
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "density": [
+        1,
+        4
+      ],
+      "art1x": "teal-lancet-1x.png",
+      "art4x": "teal-lancet-4x.png",
+      "targetLogicalMax": 48,
+      "actualLogicalMax": 48,
+      "runtimeIntegrated": false,
+      "note": "Front wall visual component only; physical openings/collision not inferred."
+    },
+    {
+      "id": "dot-brass-oculus",
+      "name": "黄铜星轮圆窗",
+      "slot": "window",
+      "material": "黄铜与琉璃",
+      "source": "source/windows.png",
+      "sourceSha256": "259fcb5fe53231697ec6428c53d8018e2ad62b665b619190bad4d4a7669eaa7e",
+      "cell": 1,
+      "crop": [
+        171,
+        41,
+        593,
+        457
+      ],
+      "sourceSize": [
+        422,
+        416
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "logicalSize": [
+        48,
+        47
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "density": [
+        1,
+        4
+      ],
+      "art1x": "brass-oculus-1x.png",
+      "art4x": "brass-oculus-4x.png",
+      "targetLogicalMax": 48,
+      "actualLogicalMax": 48,
+      "runtimeIntegrated": false,
+      "note": "Front wall visual component only; physical openings/collision not inferred."
+    },
+    {
+      "id": "dot-amber-lattice",
+      "name": "琥珀木格窗",
+      "slot": "window",
+      "material": "木构与琥珀玻璃",
+      "source": "source/windows.png",
+      "sourceSha256": "259fcb5fe53231697ec6428c53d8018e2ad62b665b619190bad4d4a7669eaa7e",
+      "cell": 2,
+      "crop": [
+        142,
+        41,
+        628,
+        481
+      ],
+      "sourceSize": [
+        486,
+        440
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "logicalSize": [
+        48,
+        43
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "density": [
+        1,
+        4
+      ],
+      "art1x": "amber-lattice-1x.png",
+      "art4x": "amber-lattice-4x.png",
+      "targetLogicalMax": 48,
+      "actualLogicalMax": 48,
+      "runtimeIntegrated": false,
+      "note": "Front wall visual component only; physical openings/collision not inferred."
+    },
+    {
+      "id": "dot-rose-twin-arch",
+      "name": "蔷薇双拱窗",
+      "slot": "window",
+      "material": "白木与粉紫彩玻",
+      "source": "source/windows.png",
+      "sourceSha256": "259fcb5fe53231697ec6428c53d8018e2ad62b665b619190bad4d4a7669eaa7e",
+      "cell": 3,
+      "crop": [
+        162,
+        10,
+        600,
+        479
+      ],
+      "sourceSize": [
+        438,
+        469
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "logicalSize": [
+        44,
+        48
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "density": [
+        1,
+        4
+      ],
+      "art1x": "rose-twin-arch-1x.png",
+      "art4x": "rose-twin-arch-4x.png",
+      "targetLogicalMax": 48,
+      "actualLogicalMax": 48,
+      "runtimeIntegrated": false,
+      "note": "Front wall visual component only; physical openings/collision not inferred."
+    },
+    {
+      "id": "dot-ivory-pilaster",
+      "name": "象牙雕花壁柱",
+      "slot": "post",
+      "material": "浅色石材",
+      "source": "source/details.png",
+      "sourceSha256": "30dceb640cc78fa14a37a8d8da72be9f393d302e6a979ba205075a4f9ebd48f9",
+      "cell": 0,
+      "crop": [
+        296,
+        15,
+        472,
+        500
+      ],
+      "sourceSize": [
+        176,
+        485
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "logicalSize": [
+        19,
+        53
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "density": [
+        1,
+        4
+      ],
+      "art1x": "ivory-pilaster-1x.png",
+      "art4x": "ivory-pilaster-4x.png",
+      "targetLogicalMax": 53,
+      "actualLogicalMax": 53,
+      "runtimeIntegrated": false,
+      "note": "Front wall visual component only; physical openings/collision not inferred."
+    },
+    {
+      "id": "dot-oak-frieze",
+      "name": "橡木雕纹横梁",
+      "slot": "trim",
+      "material": "蜂蜜橡木",
+      "source": "source/details.png",
+      "sourceSha256": "30dceb640cc78fa14a37a8d8da72be9f393d302e6a979ba205075a4f9ebd48f9",
+      "cell": 1,
+      "crop": [
+        33,
+        167,
+        736,
+        373
+      ],
+      "sourceSize": [
+        703,
+        206
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "logicalSize": [
+        56,
+        16
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "density": [
+        1,
+        4
+      ],
+      "art1x": "oak-frieze-1x.png",
+      "art4x": "oak-frieze-4x.png",
+      "targetLogicalMax": 56,
+      "actualLogicalMax": 56,
+      "runtimeIntegrated": false,
+      "note": "Front wall visual component only; physical openings/collision not inferred."
+    },
+    {
+      "id": "dot-floral-lintel",
+      "name": "花纹石拱楣",
+      "slot": "wall-lintel",
+      "material": "浅色石材",
+      "source": "source/details.png",
+      "sourceSha256": "30dceb640cc78fa14a37a8d8da72be9f393d302e6a979ba205075a4f9ebd48f9",
+      "cell": 2,
+      "crop": [
+        44,
+        112,
+        723,
+        417
+      ],
+      "sourceSize": [
+        679,
+        305
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "logicalSize": [
+        56,
+        25
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "density": [
+        1,
+        4
+      ],
+      "art1x": "floral-lintel-1x.png",
+      "art4x": "floral-lintel-4x.png",
+      "targetLogicalMax": 56,
+      "actualLogicalMax": 56,
+      "runtimeIntegrated": false,
+      "note": "Front wall visual component only; physical openings/collision not inferred."
+    },
+    {
+      "id": "dot-book-sign",
+      "name": "书纹公会吊牌",
+      "slot": "sign",
+      "material": "铜与木",
+      "source": "source/details.png",
+      "sourceSha256": "30dceb640cc78fa14a37a8d8da72be9f393d302e6a979ba205075a4f9ebd48f9",
+      "cell": 3,
+      "crop": [
+        129,
+        23,
+        637,
+        483
+      ],
+      "sourceSize": [
+        508,
+        460
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "logicalSize": [
+        48,
+        43
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "density": [
+        1,
+        4
+      ],
+      "art1x": "book-sign-1x.png",
+      "art4x": "book-sign-4x.png",
+      "targetLogicalMax": 48,
+      "actualLogicalMax": 48,
+      "runtimeIntegrated": false,
+      "note": "Front wall visual component only; physical openings/collision not inferred."
+    }
+  ],
+  "reuse": "8 original atoms, 16 wall combinations are not additional atoms; no gameplay registration"
+}

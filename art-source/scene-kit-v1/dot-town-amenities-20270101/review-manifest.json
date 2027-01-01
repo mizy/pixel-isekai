@@ -1,0 +1,114 @@
+{
+  "batch": "e3d449e099f2c8e9",
+  "coverage": {
+    "market": {
+      "changedPixels": 17560,
+      "darkenedShare": 1.0,
+      "meaningfulDarkenedPixels": 10354
+    },
+    "garden": {
+      "changedPixels": 16219,
+      "darkenedShare": 0.9985819101054318,
+      "meaningfulDarkenedPixels": 8552
+    }
+  },
+  "rooms": {
+    "market": {
+      "off": "preview/kit-dot-town-market-off.png",
+      "on": "preview/kit-dot-town-market-on.png",
+      "motion": "preview/kit-dot-town-market-motion.png",
+      "spots": {
+        "planter": {
+          "objectBox": [
+            432,
+            206,
+            96,
+            96
+          ],
+          "castBox": [
+            436,
+            288,
+            94,
+            16
+          ]
+        },
+        "pennant": {
+          "objectBox": [
+            239,
+            72,
+            69,
+            69
+          ]
+        }
+      }
+    },
+    "garden": {
+      "off": "preview/kit-dot-town-garden-off.png",
+      "on": "preview/kit-dot-town-garden-on.png",
+      "motion": "preview/kit-dot-town-garden-motion.png",
+      "spots": {
+        "planter": {
+          "objectBox": [
+            67,
+            211,
+            101,
+            101
+          ],
+          "castBox": [
+            72,
+            298,
+            99,
+            17
+          ]
+        },
+        "pennant": {
+          "objectBox": [
+            149,
+            116,
+            67,
+            67
+          ]
+        }
+      }
+    }
+  },
+  "motion": {
+    "planter": {
+      "file": "preview/planter-motion.webp",
+      "count": 120,
+      "size": [
+        256,
+        256
+      ],
+      "cols": 8,
+      "duration": 4800,
+      "static": "preview/planter-static.png",
+      "cast": {
+        "file": "preview/planter-cast.webp",
+        "count": 120,
+        "size": [
+          252,
+          44
+        ],
+        "cols": 8,
+        "rect": [
+          3,
+          55,
+          63,
+          11
+        ]
+      }
+    },
+    "pennant": {
+      "file": "preview/pennant-motion.webp",
+      "count": 110,
+      "size": [
+        256,
+        256
+      ],
+      "cols": 8,
+      "duration": 4400,
+      "static": "preview/pennant-static.png"
+    }
+  }
+}

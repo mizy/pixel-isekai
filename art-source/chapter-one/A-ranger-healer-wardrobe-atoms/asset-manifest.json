@@ -1,0 +1,1537 @@
+{
+  "scope": "independent candidate textures and preview-only retarget boxes against unpublished female wardrobe snapshot, not runtime registration",
+  "snapshot": {
+    "layersJsonSha256": "78898e0e91e7a705969e4d6cb5dac635488922b348eef08d41c60d69852346c5",
+    "layersWebpSha256": "098cf0ba42496b333d59ceb5b9f82b5599b3f52a9b07ead5cbac08c4f6d40f39",
+    "baseSize": [
+      4096,
+      2416
+    ]
+  },
+  "candidates": [
+    {
+      "id": "trail-vest",
+      "name": "森径蜡布马甲",
+      "slot": "coat",
+      "material": "waxed cloth, leather",
+      "views": {
+        "down": {
+          "body": {
+            "texture": "atoms/trail-vest-body-down-raw.png",
+            "box": [
+              -100,
+              -1,
+              200,
+              245
+            ],
+            "referenceBox": [
+              -100,
+              -1,
+              200,
+              245
+            ],
+            "mode": "coat",
+            "hideBelow": 22
+          },
+          "farArm": {
+            "texture": "atoms/trail-vest-sleeve-down-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          },
+          "nearArm": {
+            "texture": "atoms/trail-vest-sleeve-down-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          }
+        },
+        "se": {
+          "body": {
+            "texture": "atoms/trail-vest-body-se-raw.png",
+            "box": [
+              -93.5,
+              -1,
+              187,
+              245
+            ],
+            "referenceBox": [
+              -93.5,
+              -1,
+              187,
+              245
+            ],
+            "mode": "coat",
+            "hideBelow": 22
+          },
+          "farArm": {
+            "texture": "atoms/trail-vest-sleeve-se-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          },
+          "nearArm": {
+            "texture": "atoms/trail-vest-sleeve-se-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          }
+        },
+        "right": {
+          "body": {
+            "texture": "atoms/trail-vest-body-right-raw.png",
+            "box": [
+              -74,
+              -1,
+              148,
+              245
+            ],
+            "referenceBox": [
+              -74,
+              -1,
+              148,
+              245
+            ],
+            "mode": "coat",
+            "hideBelow": 22
+          },
+          "farArm": {
+            "texture": "atoms/trail-vest-sleeve-right-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          },
+          "nearArm": {
+            "texture": "atoms/trail-vest-sleeve-right-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          }
+        },
+        "ne": {
+          "body": {
+            "texture": "atoms/trail-vest-body-ne-raw.png",
+            "box": [
+              -93.5,
+              -1,
+              187,
+              245
+            ],
+            "referenceBox": [
+              -93.5,
+              -1,
+              187,
+              245
+            ],
+            "mode": "coat",
+            "hideBelow": 22
+          },
+          "farArm": {
+            "texture": "atoms/trail-vest-sleeve-ne-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          },
+          "nearArm": {
+            "texture": "atoms/trail-vest-sleeve-ne-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          }
+        },
+        "up": {
+          "body": {
+            "texture": "atoms/trail-vest-body-up-raw.png",
+            "box": [
+              -100,
+              -1,
+              200,
+              245
+            ],
+            "referenceBox": [
+              -100,
+              -1,
+              200,
+              245
+            ],
+            "mode": "coat",
+            "hideBelow": 22
+          },
+          "farArm": {
+            "texture": "atoms/trail-vest-sleeve-up-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          },
+          "nearArm": {
+            "texture": "atoms/trail-vest-sleeve-up-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "trail-skirt",
+      "name": "森径野外裙",
+      "slot": "skirt",
+      "material": "layered wool, leather",
+      "views": {
+        "down": {
+          "skirt": {
+            "texture": "atoms/trail-skirt-skirt-down-raw.png",
+            "box": [
+              0,
+              0,
+              296,
+              191
+            ],
+            "referenceBox": [
+              0,
+              0,
+              296,
+              191
+            ],
+            "mode": "replace"
+          }
+        },
+        "se": {
+          "skirt": {
+            "texture": "atoms/trail-skirt-skirt-se-raw.png",
+            "box": [
+              0,
+              0,
+              292,
+              191
+            ],
+            "referenceBox": [
+              0,
+              0,
+              292,
+              191
+            ],
+            "mode": "replace"
+          }
+        },
+        "right": {
+          "skirt": {
+            "texture": "atoms/trail-skirt-skirt-right-raw.png",
+            "box": [
+              0,
+              0,
+              238,
+              191
+            ],
+            "referenceBox": [
+              0,
+              0,
+              238,
+              191
+            ],
+            "mode": "replace"
+          }
+        },
+        "ne": {
+          "skirt": {
+            "texture": "atoms/trail-skirt-skirt-ne-raw.png",
+            "box": [
+              0,
+              0,
+              280,
+              191
+            ],
+            "referenceBox": [
+              0,
+              0,
+              280,
+              191
+            ],
+            "mode": "replace"
+          }
+        },
+        "up": {
+          "skirt": {
+            "texture": "atoms/trail-skirt-skirt-up-raw.png",
+            "box": [
+              0,
+              0,
+              306,
+              191
+            ],
+            "referenceBox": [
+              0,
+              0,
+              306,
+              191
+            ],
+            "mode": "replace"
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "moon-blouse",
+      "name": "月华医师上衣",
+      "slot": "coat",
+      "material": "ivory linen, lavender sash",
+      "views": {
+        "down": {
+          "body": {
+            "texture": "atoms/moon-blouse-body-down-raw.png",
+            "box": [
+              -100,
+              -1,
+              200,
+              245
+            ],
+            "referenceBox": [
+              -100,
+              -1,
+              200,
+              245
+            ],
+            "mode": "coat",
+            "hideBelow": 22
+          },
+          "farArm": {
+            "texture": "atoms/moon-blouse-sleeve-down-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          },
+          "nearArm": {
+            "texture": "atoms/moon-blouse-sleeve-down-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          }
+        },
+        "se": {
+          "body": {
+            "texture": "atoms/moon-blouse-body-se-raw.png",
+            "box": [
+              -93.5,
+              -1,
+              187,
+              245
+            ],
+            "referenceBox": [
+              -93.5,
+              -1,
+              187,
+              245
+            ],
+            "mode": "coat",
+            "hideBelow": 22
+          },
+          "farArm": {
+            "texture": "atoms/moon-blouse-sleeve-se-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          },
+          "nearArm": {
+            "texture": "atoms/moon-blouse-sleeve-se-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          }
+        },
+        "right": {
+          "body": {
+            "texture": "atoms/moon-blouse-body-right-raw.png",
+            "box": [
+              -74,
+              -1,
+              148,
+              245
+            ],
+            "referenceBox": [
+              -74,
+              -1,
+              148,
+              245
+            ],
+            "mode": "coat",
+            "hideBelow": 22
+          },
+          "farArm": {
+            "texture": "atoms/moon-blouse-sleeve-right-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          },
+          "nearArm": {
+            "texture": "atoms/moon-blouse-sleeve-right-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          }
+        },
+        "ne": {
+          "body": {
+            "texture": "atoms/moon-blouse-body-ne-raw.png",
+            "box": [
+              -93.5,
+              -1,
+              187,
+              245
+            ],
+            "referenceBox": [
+              -93.5,
+              -1,
+              187,
+              245
+            ],
+            "mode": "coat",
+            "hideBelow": 22
+          },
+          "farArm": {
+            "texture": "atoms/moon-blouse-sleeve-ne-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          },
+          "nearArm": {
+            "texture": "atoms/moon-blouse-sleeve-ne-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          }
+        },
+        "up": {
+          "body": {
+            "texture": "atoms/moon-blouse-body-up-raw.png",
+            "box": [
+              -100,
+              -1,
+              200,
+              245
+            ],
+            "referenceBox": [
+              -100,
+              -1,
+              200,
+              245
+            ],
+            "mode": "coat",
+            "hideBelow": 22
+          },
+          "farArm": {
+            "texture": "atoms/moon-blouse-sleeve-up-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          },
+          "nearArm": {
+            "texture": "atoms/moon-blouse-sleeve-up-raw.png",
+            "box": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "referenceBox": [
+              -43,
+              -33,
+              86,
+              101
+            ],
+            "mode": "over"
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "moon-skirt",
+      "name": "月华织物裙",
+      "slot": "skirt",
+      "material": "woven fabric, embroidery",
+      "views": {
+        "down": {
+          "skirt": {
+            "texture": "atoms/moon-skirt-skirt-down-raw.png",
+            "box": [
+              0,
+              0,
+              296,
+              191
+            ],
+            "referenceBox": [
+              0,
+              0,
+              296,
+              191
+            ],
+            "mode": "replace"
+          }
+        },
+        "se": {
+          "skirt": {
+            "texture": "atoms/moon-skirt-skirt-se-raw.png",
+            "box": [
+              0,
+              0,
+              292,
+              191
+            ],
+            "referenceBox": [
+              0,
+              0,
+              292,
+              191
+            ],
+            "mode": "replace"
+          }
+        },
+        "right": {
+          "skirt": {
+            "texture": "atoms/moon-skirt-skirt-right-raw.png",
+            "box": [
+              0,
+              0,
+              238,
+              191
+            ],
+            "referenceBox": [
+              0,
+              0,
+              238,
+              191
+            ],
+            "mode": "replace"
+          }
+        },
+        "ne": {
+          "skirt": {
+            "texture": "atoms/moon-skirt-skirt-ne-raw.png",
+            "box": [
+              0,
+              0,
+              280,
+              191
+            ],
+            "referenceBox": [
+              0,
+              0,
+              280,
+              191
+            ],
+            "mode": "replace"
+          }
+        },
+        "up": {
+          "skirt": {
+            "texture": "atoms/moon-skirt-skirt-up-raw.png",
+            "box": [
+              0,
+              0,
+              306,
+              191
+            ],
+            "referenceBox": [
+              0,
+              0,
+              306,
+              191
+            ],
+            "mode": "replace"
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "trail-vest-body-down",
+      "view": "down",
+      "part": "body",
+      "set": "trail-vest",
+      "slot": "coat",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        79,
+        34,
+        274,
+        361
+      ],
+      "sourceSize": [
+        195,
+        327
+      ],
+      "logicalSize": [
+        47,
+        80
+      ],
+      "raw": "atoms/trail-vest-body-down-raw.png",
+      "art1x": "atoms/trail-vest-body-down-1x.png",
+      "art4x": "atoms/trail-vest-body-down-4x.png"
+    },
+    {
+      "id": "trail-vest-sleeve-down",
+      "view": "down",
+      "part": "sleeve",
+      "set": "trail-vest",
+      "slot": "coat",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        90,
+        827,
+        271,
+        986
+      ],
+      "sourceSize": [
+        181,
+        159
+      ],
+      "logicalSize": [
+        45,
+        39
+      ],
+      "raw": "atoms/trail-vest-sleeve-down-raw.png",
+      "art1x": "atoms/trail-vest-sleeve-down-1x.png",
+      "art4x": "atoms/trail-vest-sleeve-down-4x.png"
+    },
+    {
+      "id": "trail-vest-body-se",
+      "view": "se",
+      "part": "body",
+      "set": "trail-vest",
+      "slot": "coat",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        392,
+        34,
+        587,
+        361
+      ],
+      "sourceSize": [
+        195,
+        327
+      ],
+      "logicalSize": [
+        47,
+        80
+      ],
+      "raw": "atoms/trail-vest-body-se-raw.png",
+      "art1x": "atoms/trail-vest-body-se-1x.png",
+      "art4x": "atoms/trail-vest-body-se-4x.png"
+    },
+    {
+      "id": "trail-vest-sleeve-se",
+      "view": "se",
+      "part": "sleeve",
+      "set": "trail-vest",
+      "slot": "coat",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        397,
+        826,
+        557,
+        987
+      ],
+      "sourceSize": [
+        160,
+        161
+      ],
+      "logicalSize": [
+        39,
+        40
+      ],
+      "raw": "atoms/trail-vest-sleeve-se-raw.png",
+      "art1x": "atoms/trail-vest-sleeve-se-1x.png",
+      "art4x": "atoms/trail-vest-sleeve-se-4x.png"
+    },
+    {
+      "id": "trail-vest-body-right",
+      "view": "right",
+      "part": "body",
+      "set": "trail-vest",
+      "slot": "coat",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        699,
+        34,
+        858,
+        356
+      ],
+      "sourceSize": [
+        159,
+        322
+      ],
+      "logicalSize": [
+        39,
+        80
+      ],
+      "raw": "atoms/trail-vest-body-right-raw.png",
+      "art1x": "atoms/trail-vest-body-right-1x.png",
+      "art4x": "atoms/trail-vest-body-right-4x.png"
+    },
+    {
+      "id": "trail-vest-sleeve-right",
+      "view": "right",
+      "part": "sleeve",
+      "set": "trail-vest",
+      "slot": "coat",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        700,
+        824,
+        821,
+        986
+      ],
+      "sourceSize": [
+        121,
+        162
+      ],
+      "logicalSize": [
+        29,
+        40
+      ],
+      "raw": "atoms/trail-vest-sleeve-right-raw.png",
+      "art1x": "atoms/trail-vest-sleeve-right-1x.png",
+      "art4x": "atoms/trail-vest-sleeve-right-4x.png"
+    },
+    {
+      "id": "trail-vest-body-ne",
+      "view": "ne",
+      "part": "body",
+      "set": "trail-vest",
+      "slot": "coat",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        969,
+        35,
+        1155,
+        356
+      ],
+      "sourceSize": [
+        186,
+        321
+      ],
+      "logicalSize": [
+        46,
+        80
+      ],
+      "raw": "atoms/trail-vest-body-ne-raw.png",
+      "art1x": "atoms/trail-vest-body-ne-1x.png",
+      "art4x": "atoms/trail-vest-body-ne-4x.png"
+    },
+    {
+      "id": "trail-vest-sleeve-ne",
+      "view": "ne",
+      "part": "sleeve",
+      "set": "trail-vest",
+      "slot": "coat",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        972,
+        826,
+        1130,
+        987
+      ],
+      "sourceSize": [
+        158,
+        161
+      ],
+      "logicalSize": [
+        39,
+        40
+      ],
+      "raw": "atoms/trail-vest-sleeve-ne-raw.png",
+      "art1x": "atoms/trail-vest-sleeve-ne-1x.png",
+      "art4x": "atoms/trail-vest-sleeve-ne-4x.png"
+    },
+    {
+      "id": "trail-vest-body-up",
+      "view": "up",
+      "part": "body",
+      "set": "trail-vest",
+      "slot": "coat",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        1268,
+        35,
+        1459,
+        356
+      ],
+      "sourceSize": [
+        191,
+        321
+      ],
+      "logicalSize": [
+        47,
+        80
+      ],
+      "raw": "atoms/trail-vest-body-up-raw.png",
+      "art1x": "atoms/trail-vest-body-up-1x.png",
+      "art4x": "atoms/trail-vest-body-up-4x.png"
+    },
+    {
+      "id": "trail-vest-sleeve-up",
+      "view": "up",
+      "part": "sleeve",
+      "set": "trail-vest",
+      "slot": "coat",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        1264,
+        827,
+        1441,
+        987
+      ],
+      "sourceSize": [
+        177,
+        160
+      ],
+      "logicalSize": [
+        44,
+        39
+      ],
+      "raw": "atoms/trail-vest-sleeve-up-raw.png",
+      "art1x": "atoms/trail-vest-sleeve-up-1x.png",
+      "art4x": "atoms/trail-vest-sleeve-up-4x.png"
+    },
+    {
+      "id": "trail-skirt-skirt-down",
+      "view": "down",
+      "part": "skirt",
+      "set": "trail-skirt",
+      "slot": "skirt",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        39,
+        454,
+        316,
+        724
+      ],
+      "sourceSize": [
+        277,
+        270
+      ],
+      "logicalSize": [
+        69,
+        67
+      ],
+      "raw": "atoms/trail-skirt-skirt-down-raw.png",
+      "art1x": "atoms/trail-skirt-skirt-down-1x.png",
+      "art4x": "atoms/trail-skirt-skirt-down-4x.png"
+    },
+    {
+      "id": "trail-skirt-skirt-se",
+      "view": "se",
+      "part": "skirt",
+      "set": "trail-skirt",
+      "slot": "skirt",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        359,
+        454,
+        615,
+        724
+      ],
+      "sourceSize": [
+        256,
+        270
+      ],
+      "logicalSize": [
+        63,
+        67
+      ],
+      "raw": "atoms/trail-skirt-skirt-se-raw.png",
+      "art1x": "atoms/trail-skirt-skirt-se-1x.png",
+      "art4x": "atoms/trail-skirt-skirt-se-4x.png"
+    },
+    {
+      "id": "trail-skirt-skirt-right",
+      "view": "right",
+      "part": "skirt",
+      "set": "trail-skirt",
+      "slot": "skirt",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        663,
+        454,
+        871,
+        721
+      ],
+      "sourceSize": [
+        208,
+        267
+      ],
+      "logicalSize": [
+        51,
+        66
+      ],
+      "raw": "atoms/trail-skirt-skirt-right-raw.png",
+      "art1x": "atoms/trail-skirt-skirt-right-1x.png",
+      "art4x": "atoms/trail-skirt-skirt-right-4x.png"
+    },
+    {
+      "id": "trail-skirt-skirt-ne",
+      "view": "ne",
+      "part": "skirt",
+      "set": "trail-skirt",
+      "slot": "skirt",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        934,
+        454,
+        1186,
+        723
+      ],
+      "sourceSize": [
+        252,
+        269
+      ],
+      "logicalSize": [
+        62,
+        67
+      ],
+      "raw": "atoms/trail-skirt-skirt-ne-raw.png",
+      "art1x": "atoms/trail-skirt-skirt-ne-1x.png",
+      "art4x": "atoms/trail-skirt-skirt-ne-4x.png"
+    },
+    {
+      "id": "trail-skirt-skirt-up",
+      "view": "up",
+      "part": "skirt",
+      "set": "trail-skirt",
+      "slot": "skirt",
+      "source": "source/trail.png",
+      "sourceSha256": "5d84564ef9f30dff12503758d451665c5dafcb24f6071f1b770bef5d29f53ff7",
+      "sourceRect": [
+        1229,
+        456,
+        1498,
+        723
+      ],
+      "sourceSize": [
+        269,
+        267
+      ],
+      "logicalSize": [
+        67,
+        66
+      ],
+      "raw": "atoms/trail-skirt-skirt-up-raw.png",
+      "art1x": "atoms/trail-skirt-skirt-up-1x.png",
+      "art4x": "atoms/trail-skirt-skirt-up-4x.png"
+    },
+    {
+      "id": "moon-blouse-body-down",
+      "view": "down",
+      "part": "body",
+      "set": "moon-blouse",
+      "slot": "coat",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        81,
+        25,
+        281,
+        368
+      ],
+      "sourceSize": [
+        200,
+        343
+      ],
+      "logicalSize": [
+        46,
+        80
+      ],
+      "raw": "atoms/moon-blouse-body-down-raw.png",
+      "art1x": "atoms/moon-blouse-body-down-1x.png",
+      "art4x": "atoms/moon-blouse-body-down-4x.png"
+    },
+    {
+      "id": "moon-blouse-sleeve-down",
+      "view": "down",
+      "part": "sleeve",
+      "set": "moon-blouse",
+      "slot": "coat",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        72,
+        782,
+        291,
+        997
+      ],
+      "sourceSize": [
+        219,
+        215
+      ],
+      "logicalSize": [
+        54,
+        53
+      ],
+      "raw": "atoms/moon-blouse-sleeve-down-raw.png",
+      "art1x": "atoms/moon-blouse-sleeve-down-1x.png",
+      "art4x": "atoms/moon-blouse-sleeve-down-4x.png"
+    },
+    {
+      "id": "moon-blouse-body-se",
+      "view": "se",
+      "part": "body",
+      "set": "moon-blouse",
+      "slot": "coat",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        401,
+        25,
+        601,
+        367
+      ],
+      "sourceSize": [
+        200,
+        342
+      ],
+      "logicalSize": [
+        46,
+        80
+      ],
+      "raw": "atoms/moon-blouse-body-se-raw.png",
+      "art1x": "atoms/moon-blouse-body-se-1x.png",
+      "art4x": "atoms/moon-blouse-body-se-4x.png"
+    },
+    {
+      "id": "moon-blouse-sleeve-se",
+      "view": "se",
+      "part": "sleeve",
+      "set": "moon-blouse",
+      "slot": "coat",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        380,
+        780,
+        569,
+        997
+      ],
+      "sourceSize": [
+        189,
+        217
+      ],
+      "logicalSize": [
+        47,
+        54
+      ],
+      "raw": "atoms/moon-blouse-sleeve-se-raw.png",
+      "art1x": "atoms/moon-blouse-sleeve-se-1x.png",
+      "art4x": "atoms/moon-blouse-sleeve-se-4x.png"
+    },
+    {
+      "id": "moon-blouse-body-right",
+      "view": "right",
+      "part": "body",
+      "set": "moon-blouse",
+      "slot": "coat",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        689,
+        26,
+        864,
+        361
+      ],
+      "sourceSize": [
+        175,
+        335
+      ],
+      "logicalSize": [
+        41,
+        80
+      ],
+      "raw": "atoms/moon-blouse-body-right-raw.png",
+      "art1x": "atoms/moon-blouse-body-right-1x.png",
+      "art4x": "atoms/moon-blouse-body-right-4x.png"
+    },
+    {
+      "id": "moon-blouse-sleeve-right",
+      "view": "right",
+      "part": "sleeve",
+      "set": "moon-blouse",
+      "slot": "coat",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        683,
+        781,
+        830,
+        998
+      ],
+      "sourceSize": [
+        147,
+        217
+      ],
+      "logicalSize": [
+        36,
+        54
+      ],
+      "raw": "atoms/moon-blouse-sleeve-right-raw.png",
+      "art1x": "atoms/moon-blouse-sleeve-right-1x.png",
+      "art4x": "atoms/moon-blouse-sleeve-right-4x.png"
+    },
+    {
+      "id": "moon-blouse-body-ne",
+      "view": "ne",
+      "part": "body",
+      "set": "moon-blouse",
+      "slot": "coat",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        971,
+        27,
+        1163,
+        350
+      ],
+      "sourceSize": [
+        192,
+        323
+      ],
+      "logicalSize": [
+        47,
+        80
+      ],
+      "raw": "atoms/moon-blouse-body-ne-raw.png",
+      "art1x": "atoms/moon-blouse-body-ne-1x.png",
+      "art4x": "atoms/moon-blouse-body-ne-4x.png"
+    },
+    {
+      "id": "moon-blouse-sleeve-ne",
+      "view": "ne",
+      "part": "sleeve",
+      "set": "moon-blouse",
+      "slot": "coat",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        948,
+        781,
+        1139,
+        998
+      ],
+      "sourceSize": [
+        191,
+        217
+      ],
+      "logicalSize": [
+        47,
+        54
+      ],
+      "raw": "atoms/moon-blouse-sleeve-ne-raw.png",
+      "art1x": "atoms/moon-blouse-sleeve-ne-1x.png",
+      "art4x": "atoms/moon-blouse-sleeve-ne-4x.png"
+    },
+    {
+      "id": "moon-blouse-body-up",
+      "view": "up",
+      "part": "body",
+      "set": "moon-blouse",
+      "slot": "coat",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        1262,
+        25,
+        1461,
+        350
+      ],
+      "sourceSize": [
+        199,
+        325
+      ],
+      "logicalSize": [
+        48,
+        80
+      ],
+      "raw": "atoms/moon-blouse-body-up-raw.png",
+      "art1x": "atoms/moon-blouse-body-up-1x.png",
+      "art4x": "atoms/moon-blouse-body-up-4x.png"
+    },
+    {
+      "id": "moon-blouse-sleeve-up",
+      "view": "up",
+      "part": "sleeve",
+      "set": "moon-blouse",
+      "slot": "coat",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        1246,
+        782,
+        1469,
+        997
+      ],
+      "sourceSize": [
+        223,
+        215
+      ],
+      "logicalSize": [
+        55,
+        53
+      ],
+      "raw": "atoms/moon-blouse-sleeve-up-raw.png",
+      "art1x": "atoms/moon-blouse-sleeve-up-1x.png",
+      "art4x": "atoms/moon-blouse-sleeve-up-4x.png"
+    },
+    {
+      "id": "moon-skirt-skirt-down",
+      "view": "down",
+      "part": "skirt",
+      "set": "moon-skirt",
+      "slot": "skirt",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        44,
+        403,
+        322,
+        732
+      ],
+      "sourceSize": [
+        278,
+        329
+      ],
+      "logicalSize": [
+        67,
+        80
+      ],
+      "raw": "atoms/moon-skirt-skirt-down-raw.png",
+      "art1x": "atoms/moon-skirt-skirt-down-1x.png",
+      "art4x": "atoms/moon-skirt-skirt-down-4x.png"
+    },
+    {
+      "id": "moon-skirt-skirt-se",
+      "view": "se",
+      "part": "skirt",
+      "set": "moon-skirt",
+      "slot": "skirt",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        367,
+        403,
+        623,
+        727
+      ],
+      "sourceSize": [
+        256,
+        324
+      ],
+      "logicalSize": [
+        63,
+        80
+      ],
+      "raw": "atoms/moon-skirt-skirt-se-raw.png",
+      "art1x": "atoms/moon-skirt-skirt-se-1x.png",
+      "art4x": "atoms/moon-skirt-skirt-se-4x.png"
+    },
+    {
+      "id": "moon-skirt-skirt-right",
+      "view": "right",
+      "part": "skirt",
+      "set": "moon-skirt",
+      "slot": "skirt",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        655,
+        403,
+        876,
+        724
+      ],
+      "sourceSize": [
+        221,
+        321
+      ],
+      "logicalSize": [
+        55,
+        80
+      ],
+      "raw": "atoms/moon-skirt-skirt-right-raw.png",
+      "art1x": "atoms/moon-skirt-skirt-right-1x.png",
+      "art4x": "atoms/moon-skirt-skirt-right-4x.png"
+    },
+    {
+      "id": "moon-skirt-skirt-ne",
+      "view": "ne",
+      "part": "skirt",
+      "set": "moon-skirt",
+      "slot": "skirt",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        919,
+        403,
+        1184,
+        729
+      ],
+      "sourceSize": [
+        265,
+        326
+      ],
+      "logicalSize": [
+        65,
+        80
+      ],
+      "raw": "atoms/moon-skirt-skirt-ne-raw.png",
+      "art1x": "atoms/moon-skirt-skirt-ne-1x.png",
+      "art4x": "atoms/moon-skirt-skirt-ne-4x.png"
+    },
+    {
+      "id": "moon-skirt-skirt-up",
+      "view": "up",
+      "part": "skirt",
+      "set": "moon-skirt",
+      "slot": "skirt",
+      "source": "source/moon.png",
+      "sourceSha256": "073db8b493ac2aac00de2323b6f6db3d54752dd393f2e9f898dff2c64f89248b",
+      "sourceRect": [
+        1223,
+        403,
+        1496,
+        731
+      ],
+      "sourceSize": [
+        273,
+        328
+      ],
+      "logicalSize": [
+        66,
+        80
+      ],
+      "raw": "atoms/moon-skirt-skirt-up-raw.png",
+      "art1x": "atoms/moon-skirt-skirt-up-1x.png",
+      "art4x": "atoms/moon-skirt-skirt-up-4x.png"
+    }
+  ]
+}

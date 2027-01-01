@@ -1,0 +1,375 @@
+{
+  "scope": "Four editable reusable fantasy visual effect atoms; 8 original texture components; no gameplay or runtime integration.",
+  "items": [
+    {
+      "id": "flame-impact",
+      "name": "焰金命中",
+      "source": "source/core-atlas.png",
+      "sourceSha256": "92a7d0254ea1deba9bbd5b5d705af2e9669e15a9c1f96efbf261ab7a9787ee9f",
+      "sourceRect": [
+        0,
+        0,
+        638,
+        564
+      ],
+      "cropBeforeRotation": [
+        23,
+        16,
+        630,
+        546
+      ],
+      "rotation": 0,
+      "sourceSize": [
+        607,
+        530
+      ],
+      "sourcePixelsPerLogicalPixel": 10.453781512605042,
+      "pivot": [
+        128,
+        128
+      ],
+      "logicalPivot": [
+        32.0,
+        32.0
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "raw": "textures/flame-impact-raw.png",
+      "texture": "textures/flame-impact-4x.png",
+      "production": "textures/flame-impact-1x.png"
+    },
+    {
+      "id": "arcane-charge",
+      "name": "星涡蓄力",
+      "source": "source/core-atlas.png",
+      "sourceSha256": "92a7d0254ea1deba9bbd5b5d705af2e9669e15a9c1f96efbf261ab7a9787ee9f",
+      "sourceRect": [
+        638,
+        0,
+        1269,
+        552
+      ],
+      "cropBeforeRotation": [
+        13,
+        19,
+        609,
+        528
+      ],
+      "rotation": 0,
+      "sourceSize": [
+        596,
+        509
+      ],
+      "sourcePixelsPerLogicalPixel": 10.184873949579833,
+      "pivot": [
+        128,
+        128
+      ],
+      "logicalPivot": [
+        32.0,
+        32.0
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "raw": "textures/arcane-charge-raw.png",
+      "texture": "textures/arcane-charge-4x.png",
+      "production": "textures/arcane-charge-1x.png"
+    },
+    {
+      "id": "frost-boundary",
+      "name": "霜晶范围",
+      "source": "source/core-atlas.png",
+      "sourceSha256": "92a7d0254ea1deba9bbd5b5d705af2e9669e15a9c1f96efbf261ab7a9787ee9f",
+      "sourceRect": [
+        0,
+        684,
+        662,
+        1150
+      ],
+      "cropBeforeRotation": [
+        16,
+        41,
+        626,
+        428
+      ],
+      "rotation": -21,
+      "sourceSize": [
+        641,
+        307
+      ],
+      "sourcePixelsPerLogicalPixel": 10.773109243697478,
+      "pivot": [
+        128,
+        128
+      ],
+      "logicalPivot": [
+        32.0,
+        32.0
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "raw": "textures/frost-boundary-raw.png",
+      "texture": "textures/frost-boundary-4x.png",
+      "production": "textures/frost-boundary-1x.png"
+    },
+    {
+      "id": "legend-loot",
+      "name": "金辉掉落",
+      "source": "source/core-atlas.png",
+      "sourceSha256": "92a7d0254ea1deba9bbd5b5d705af2e9669e15a9c1f96efbf261ab7a9787ee9f",
+      "sourceRect": [
+        692,
+        550,
+        1269,
+        1240
+      ],
+      "cropBeforeRotation": [
+        29,
+        29,
+        478,
+        669
+      ],
+      "rotation": 0,
+      "sourceSize": [
+        449,
+        640
+      ],
+      "sourcePixelsPerLogicalPixel": 14.967741935483872,
+      "pivot": [
+        128,
+        216
+      ],
+      "logicalPivot": [
+        32.0,
+        54.0
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "raw": "textures/legend-loot-raw.png",
+      "texture": "textures/legend-loot-4x.png",
+      "production": "textures/legend-loot-1x.png"
+    },
+    {
+      "id": "ember-shards",
+      "name": "炽金碎芒",
+      "source": "source/accent-atlas.png",
+      "sourceSha256": "c510983a02ff39274db12f9b0f60567de7e767c1bf61595553f855baf44c4b74",
+      "sourceRect": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "cropBeforeRotation": [
+        178,
+        58,
+        657,
+        415
+      ],
+      "rotation": 0,
+      "sourceSize": [
+        479,
+        357
+      ],
+      "sourcePixelsPerLogicalPixel": 8.050420168067227,
+      "pivot": [
+        128,
+        128
+      ],
+      "logicalPivot": [
+        32.0,
+        32.0
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "raw": "textures/ember-shards-raw.png",
+      "texture": "textures/ember-shards-4x.png",
+      "production": "textures/ember-shards-1x.png"
+    },
+    {
+      "id": "arc-wisp",
+      "name": "弧光游丝",
+      "source": "source/accent-atlas.png",
+      "sourceSha256": "c510983a02ff39274db12f9b0f60567de7e767c1bf61595553f855baf44c4b74",
+      "sourceRect": [
+        768,
+        0,
+        1536,
+        512
+      ],
+      "cropBeforeRotation": [
+        91,
+        76,
+        617,
+        458
+      ],
+      "rotation": 0,
+      "sourceSize": [
+        526,
+        382
+      ],
+      "sourcePixelsPerLogicalPixel": 8.840336134453782,
+      "pivot": [
+        128,
+        128
+      ],
+      "logicalPivot": [
+        32.0,
+        32.0
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "raw": "textures/arc-wisp-raw.png",
+      "texture": "textures/arc-wisp-4x.png",
+      "production": "textures/arc-wisp-1x.png"
+    },
+    {
+      "id": "ice-shard",
+      "name": "冰晶飞屑",
+      "source": "source/accent-atlas.png",
+      "sourceSha256": "c510983a02ff39274db12f9b0f60567de7e767c1bf61595553f855baf44c4b74",
+      "sourceRect": [
+        0,
+        512,
+        768,
+        1024
+      ],
+      "cropBeforeRotation": [
+        182,
+        42,
+        644,
+        392
+      ],
+      "rotation": 0,
+      "sourceSize": [
+        462,
+        350
+      ],
+      "sourcePixelsPerLogicalPixel": 7.764705882352941,
+      "pivot": [
+        128,
+        128
+      ],
+      "logicalPivot": [
+        32.0,
+        32.0
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "raw": "textures/ice-shard-raw.png",
+      "texture": "textures/ice-shard-4x.png",
+      "production": "textures/ice-shard-1x.png"
+    },
+    {
+      "id": "gold-glint",
+      "name": "星芒微光",
+      "source": "source/accent-atlas.png",
+      "sourceSha256": "c510983a02ff39274db12f9b0f60567de7e767c1bf61595553f855baf44c4b74",
+      "sourceRect": [
+        768,
+        512,
+        1536,
+        1024
+      ],
+      "cropBeforeRotation": [
+        158,
+        32,
+        571,
+        412
+      ],
+      "rotation": 0,
+      "sourceSize": [
+        413,
+        380
+      ],
+      "sourcePixelsPerLogicalPixel": 6.9411764705882355,
+      "pivot": [
+        128,
+        128
+      ],
+      "logicalPivot": [
+        32.0,
+        32.0
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "raw": "textures/gold-glint-raw.png",
+      "texture": "textures/gold-glint-4x.png",
+      "production": "textures/gold-glint-1x.png"
+    }
+  ],
+  "effects": [
+    {
+      "id": "flame-impact",
+      "name": "焰金命中",
+      "kind": "瞬间命中 / 480ms",
+      "secondary": "ember-shards",
+      "duration": 480,
+      "loop": false,
+      "usage": "普攻、暴击、弹体命中、破盾反馈",
+      "purpose": "先闪再散，接触点对齐；无持续遮挡。",
+      "anchor": [
+        192,
+        188
+      ]
+    },
+    {
+      "id": "arcane-charge",
+      "name": "星涡蓄力",
+      "kind": "聚能 / 960ms",
+      "secondary": "arc-wisp",
+      "duration": 960,
+      "loop": false,
+      "usage": "蓄力、引导、施法完成、精英预警",
+      "purpose": "旋涡向瞄准点收束；游丝错相吸入。",
+      "anchor": [
+        192,
+        192
+      ]
+    },
+    {
+      "id": "frost-boundary",
+      "name": "霜晶范围",
+      "kind": "开放中心 / 1120ms",
+      "secondary": "ice-shard",
+      "duration": 1120,
+      "loop": false,
+      "usage": "区域预警、持续伤害、冻结场、陷阱",
+      "purpose": "地面投影保持，中心清晰可读，轮廓从显现到消散。",
+      "anchor": [
+        192,
+        208
+      ]
+    },
+    {
+      "id": "legend-loot",
+      "name": "金辉掉落",
+      "kind": "持续循环 / 1600ms",
+      "secondary": "gold-glint",
+      "duration": 1600,
+      "loop": true,
+      "usage": "稀有掉落、开箱、宝藏标记、传送点",
+      "purpose": "光柱脚点固定，独立上升粒子错相闪烁。",
+      "anchor": [
+        192,
+        273
+      ]
+    }
+  ]
+}

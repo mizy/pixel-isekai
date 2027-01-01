@@ -1,0 +1,52 @@
+{
+  "factory": [
+    {
+      "run": "candidate/A-elemental-vfx-lab-v1/skill/fire-flow/elemental-v1",
+      "animation": true,
+      "combination": true
+    },
+    {
+      "run": "candidate/A-elemental-vfx-lab-v1/skill/water-wave/elemental-v1",
+      "animation": true,
+      "combination": true
+    },
+    {
+      "run": "candidate/A-elemental-vfx-lab-v1/skill/thunder-chain/elemental-v1",
+      "animation": true,
+      "combination": true
+    },
+    {
+      "run": "candidate/A-elemental-vfx-lab-v1/skill/earth-shatter/elemental-v1",
+      "animation": true,
+      "combination": true
+    }
+  ],
+  "offline": [
+    {
+      "width": 1100,
+      "items": 4,
+      "combination": true,
+      "zoom": true,
+      "playback": true,
+      "slow": true,
+      "contextBackground": true,
+      "anchor": true,
+      "multiEffectContext": true,
+      "errors": [],
+      "net": []
+    },
+    {
+      "width": 390,
+      "items": 4,
+      "combination": true,
+      "zoom": true,
+      "playback": true,
+      "slow": true,
+      "contextBackground": true,
+      "anchor": true,
+      "multiEffectContext": true,
+      "errors": [],
+      "net": []
+    }
+  ]
+}

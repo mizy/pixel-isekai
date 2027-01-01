@@ -1,0 +1,335 @@
+{
+  "scope": "8 independent artwork atoms; 16 combinations not counted separately",
+  "basis": "Existing A-more-magic-foci shared 64x64 cosmetic slot and nearHand starStaff bone",
+  "items": [
+    {
+      "id": "pearl-shell",
+      "role": "crown",
+      "source": "source/crowns.png",
+      "sourceCell": 0,
+      "sourceCrop": [
+        67,
+        14,
+        572,
+        571
+      ],
+      "sourceSize": [
+        505,
+        557
+      ],
+      "sourceSha256": "f9002bfa4a4b5c5ccd57f139743965705f06c989683ecd08c3ab67a2dd47107c",
+      "raw": "pearl-shell/raw.png",
+      "density": [
+        1,
+        4,
+        8
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "handPivot": [
+        32,
+        40
+      ],
+      "logicalTipLength": 30,
+      "renderCanvas": [
+        64,
+        64
+      ],
+      "files": {
+        "1x": "pearl-shell/crown-1x.png",
+        "4x": "pearl-shell/crown-4x.png",
+        "8x": "pearl-shell/crown-8x.png"
+      }
+    },
+    {
+      "id": "floating-tome",
+      "role": "crown",
+      "source": "source/crowns.png",
+      "sourceCell": 1,
+      "sourceCrop": [
+        30,
+        17,
+        584,
+        571
+      ],
+      "sourceSize": [
+        554,
+        554
+      ],
+      "sourceSha256": "f9002bfa4a4b5c5ccd57f139743965705f06c989683ecd08c3ab67a2dd47107c",
+      "raw": "floating-tome/raw.png",
+      "density": [
+        1,
+        4,
+        8
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "handPivot": [
+        32,
+        40
+      ],
+      "logicalTipLength": 30,
+      "renderCanvas": [
+        64,
+        64
+      ],
+      "files": {
+        "1x": "floating-tome/crown-1x.png",
+        "4x": "floating-tome/crown-4x.png",
+        "8x": "floating-tome/crown-8x.png"
+      }
+    },
+    {
+      "id": "frost-bloom",
+      "role": "crown",
+      "source": "source/crowns.png",
+      "sourceCell": 2,
+      "sourceCrop": [
+        73,
+        19,
+        562,
+        605
+      ],
+      "sourceSize": [
+        489,
+        586
+      ],
+      "sourceSha256": "f9002bfa4a4b5c5ccd57f139743965705f06c989683ecd08c3ab67a2dd47107c",
+      "raw": "frost-bloom/raw.png",
+      "density": [
+        1,
+        4,
+        8
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "handPivot": [
+        32,
+        40
+      ],
+      "logicalTipLength": 30,
+      "renderCanvas": [
+        64,
+        64
+      ],
+      "files": {
+        "1x": "frost-bloom/crown-1x.png",
+        "4x": "frost-bloom/crown-4x.png",
+        "8x": "frost-bloom/crown-8x.png"
+      }
+    },
+    {
+      "id": "ember-onyx",
+      "role": "crown",
+      "source": "source/crowns.png",
+      "sourceCell": 3,
+      "sourceCrop": [
+        28,
+        21,
+        557,
+        605
+      ],
+      "sourceSize": [
+        529,
+        584
+      ],
+      "sourceSha256": "f9002bfa4a4b5c5ccd57f139743965705f06c989683ecd08c3ab67a2dd47107c",
+      "raw": "ember-onyx/raw.png",
+      "density": [
+        1,
+        4,
+        8
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "handPivot": [
+        32,
+        40
+      ],
+      "logicalTipLength": 30,
+      "renderCanvas": [
+        64,
+        64
+      ],
+      "files": {
+        "1x": "ember-onyx/crown-1x.png",
+        "4x": "ember-onyx/crown-4x.png",
+        "8x": "ember-onyx/crown-8x.png"
+      }
+    },
+    {
+      "id": "tide-driftwood",
+      "role": "shaft",
+      "source": "source/shafts.png",
+      "sourceCell": 0,
+      "sourceCrop": [
+        278,
+        11,
+        372,
+        636
+      ],
+      "sourceSize": [
+        94,
+        625
+      ],
+      "sourceSha256": "78fa9b5eaf82bb622a521fc1edaf532868cea39a8fd8221f4c777ff961eff4b9",
+      "raw": "tide-driftwood/raw.png",
+      "density": [
+        1,
+        4,
+        8
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "handPivot": [
+        32,
+        40
+      ],
+      "logicalTipLength": 30,
+      "renderCanvas": [
+        64,
+        64
+      ],
+      "files": {
+        "1x": "tide-driftwood/shaft-1x.png",
+        "4x": "tide-driftwood/shaft-4x.png",
+        "8x": "tide-driftwood/shaft-8x.png"
+      }
+    },
+    {
+      "id": "brass-burgundy",
+      "role": "shaft",
+      "source": "source/shafts.png",
+      "sourceCell": 1,
+      "sourceCrop": [
+        261,
+        11,
+        312,
+        635
+      ],
+      "sourceSize": [
+        51,
+        624
+      ],
+      "sourceSha256": "78fa9b5eaf82bb622a521fc1edaf532868cea39a8fd8221f4c777ff961eff4b9",
+      "raw": "brass-burgundy/raw.png",
+      "density": [
+        1,
+        4,
+        8
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "handPivot": [
+        32,
+        40
+      ],
+      "logicalTipLength": 30,
+      "renderCanvas": [
+        64,
+        64
+      ],
+      "files": {
+        "1x": "brass-burgundy/shaft-1x.png",
+        "4x": "brass-burgundy/shaft-4x.png",
+        "8x": "brass-burgundy/shaft-8x.png"
+      }
+    },
+    {
+      "id": "glacier-handle",
+      "role": "shaft",
+      "source": "source/shafts.png",
+      "sourceCell": 2,
+      "sourceCrop": [
+        277,
+        10,
+        337,
+        642
+      ],
+      "sourceSize": [
+        60,
+        632
+      ],
+      "sourceSha256": "78fa9b5eaf82bb622a521fc1edaf532868cea39a8fd8221f4c777ff961eff4b9",
+      "raw": "glacier-handle/raw.png",
+      "density": [
+        1,
+        4,
+        8
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "handPivot": [
+        32,
+        40
+      ],
+      "logicalTipLength": 30,
+      "renderCanvas": [
+        64,
+        64
+      ],
+      "files": {
+        "1x": "glacier-handle/shaft-1x.png",
+        "4x": "glacier-handle/shaft-4x.png",
+        "8x": "glacier-handle/shaft-8x.png"
+      }
+    },
+    {
+      "id": "nightwood-vines",
+      "role": "shaft",
+      "source": "source/shafts.png",
+      "sourceCell": 3,
+      "sourceCrop": [
+        260,
+        10,
+        316,
+        642
+      ],
+      "sourceSize": [
+        56,
+        632
+      ],
+      "sourceSha256": "78fa9b5eaf82bb622a521fc1edaf532868cea39a8fd8221f4c777ff961eff4b9",
+      "raw": "nightwood-vines/raw.png",
+      "density": [
+        1,
+        4,
+        8
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "handPivot": [
+        32,
+        40
+      ],
+      "logicalTipLength": 30,
+      "renderCanvas": [
+        64,
+        64
+      ],
+      "files": {
+        "1x": "nightwood-vines/shaft-1x.png",
+        "4x": "nightwood-vines/shaft-4x.png",
+        "8x": "nightwood-vines/shaft-8x.png"
+      }
+    }
+  ],
+  "runtimeIntegrated": false
+}

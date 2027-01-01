@@ -1,0 +1,1087 @@
+{
+  "scope": "independent candidate textures and preview-only retarget boxes against unpublished female wardrobe snapshot, not runtime registration",
+  "snapshot": {
+    "layersJsonSha256": "0fe989844490b6acd966678842a9eb8037ba63beb2b4f0ae2e3d415d49919d0c",
+    "layersWebpSha256": "5f0d8e9ad31d10478ceeb046ebcac33599f00a256dc775dd672434c7c6d97771",
+    "baseSize": [
+      4096,
+      2238
+    ]
+  },
+  "candidates": [
+    {
+      "id": "trail-hat",
+      "name": "森径皮帽",
+      "slot": "hat",
+      "material": "leather",
+      "views": {
+        "down": {
+          "head": {
+            "texture": "atoms/trail-hat-down-raw.png",
+            "box": [
+              -158,
+              -414,
+              317,
+              255
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -189,
+              -371,
+              378,
+              199
+            ]
+          }
+        },
+        "se": {
+          "head": {
+            "texture": "atoms/trail-hat-se-raw.png",
+            "box": [
+              -161,
+              -414,
+              303,
+              255
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -198,
+              -371,
+              378,
+              199
+            ]
+          }
+        },
+        "right": {
+          "head": {
+            "texture": "atoms/trail-hat-right-raw.png",
+            "box": [
+              -169,
+              -414,
+              303,
+              255
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -206,
+              -371,
+              378,
+              199
+            ]
+          }
+        },
+        "ne": {
+          "head": {
+            "texture": "atoms/trail-hat-ne-raw.png",
+            "box": [
+              -153,
+              -414,
+              303,
+              255
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -191,
+              -371,
+              378,
+              199
+            ]
+          }
+        },
+        "up": {
+          "head": {
+            "texture": "atoms/trail-hat-up-raw.png",
+            "box": [
+              -149,
+              -414,
+              299,
+              255
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -189,
+              -371,
+              378,
+              199
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "moon-cap",
+      "name": "月华亚麻帽",
+      "slot": "hat",
+      "material": "linen",
+      "views": {
+        "down": {
+          "head": {
+            "texture": "atoms/moon-cap-down-raw.png",
+            "box": [
+              -149,
+              -397,
+              299,
+              285
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -189,
+              -371,
+              378,
+              199
+            ]
+          }
+        },
+        "se": {
+          "head": {
+            "texture": "atoms/moon-cap-se-raw.png",
+            "box": [
+              -152,
+              -397,
+              287,
+              285
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -198,
+              -371,
+              378,
+              199
+            ]
+          }
+        },
+        "right": {
+          "head": {
+            "texture": "atoms/moon-cap-right-raw.png",
+            "box": [
+              -170,
+              -397,
+              306,
+              285
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -206,
+              -371,
+              378,
+              199
+            ]
+          }
+        },
+        "ne": {
+          "head": {
+            "texture": "atoms/moon-cap-ne-raw.png",
+            "box": [
+              -154,
+              -397,
+              303,
+              285
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -191,
+              -371,
+              378,
+              199
+            ]
+          }
+        },
+        "up": {
+          "head": {
+            "texture": "atoms/moon-cap-up-raw.png",
+            "box": [
+              -143,
+              -397,
+              287,
+              285
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -189,
+              -371,
+              378,
+              199
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "trail-boots",
+      "name": "森径系带靴",
+      "slot": "shoes",
+      "material": "leather",
+      "views": {
+        "down": {
+          "far": {
+            "texture": "atoms/trail-boots-down-raw.png",
+            "box": [
+              -37,
+              291,
+              72,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -46,
+              291,
+              90,
+              109
+            ]
+          },
+          "near": {
+            "texture": "atoms/trail-boots-down-raw.png",
+            "box": [
+              -37,
+              291,
+              72,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -46,
+              291,
+              90,
+              109
+            ]
+          }
+        },
+        "se": {
+          "farBoot": {
+            "texture": "atoms/trail-boots-se-raw.png",
+            "box": [
+              -43,
+              129,
+              104,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -53,
+              129,
+              123,
+              109
+            ]
+          },
+          "nearBoot": {
+            "texture": "atoms/trail-boots-se-raw.png",
+            "box": [
+              -43,
+              129,
+              104,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -53,
+              129,
+              123,
+              109
+            ]
+          }
+        },
+        "right": {
+          "farBoot": {
+            "texture": "atoms/trail-boots-right-raw.png",
+            "box": [
+              -52,
+              129,
+              131,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -59,
+              129,
+              146,
+              109
+            ]
+          },
+          "nearBoot": {
+            "texture": "atoms/trail-boots-right-raw.png",
+            "box": [
+              -52,
+              129,
+              131,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -59,
+              129,
+              146,
+              109
+            ]
+          }
+        },
+        "ne": {
+          "farBoot": {
+            "texture": "atoms/trail-boots-ne-raw.png",
+            "box": [
+              -41,
+              129,
+              99,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -53,
+              129,
+              123,
+              109
+            ]
+          },
+          "nearBoot": {
+            "texture": "atoms/trail-boots-ne-raw.png",
+            "box": [
+              -41,
+              129,
+              99,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -53,
+              129,
+              123,
+              109
+            ]
+          }
+        },
+        "up": {
+          "far": {
+            "texture": "atoms/trail-boots-up-raw.png",
+            "box": [
+              -36,
+              291,
+              71,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -46,
+              291,
+              90,
+              109
+            ]
+          },
+          "near": {
+            "texture": "atoms/trail-boots-up-raw.png",
+            "box": [
+              -36,
+              291,
+              71,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -46,
+              291,
+              90,
+              109
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "moon-boots",
+      "name": "月华软革鞋",
+      "slot": "shoes",
+      "material": "soft leather",
+      "views": {
+        "down": {
+          "far": {
+            "texture": "atoms/moon-boots-down-raw.png",
+            "box": [
+              -35,
+              291,
+              68,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -46,
+              291,
+              90,
+              109
+            ]
+          },
+          "near": {
+            "texture": "atoms/moon-boots-down-raw.png",
+            "box": [
+              -35,
+              291,
+              68,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -46,
+              291,
+              90,
+              109
+            ]
+          }
+        },
+        "se": {
+          "farBoot": {
+            "texture": "atoms/moon-boots-se-raw.png",
+            "box": [
+              -47,
+              129,
+              112,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -53,
+              129,
+              123,
+              109
+            ]
+          },
+          "nearBoot": {
+            "texture": "atoms/moon-boots-se-raw.png",
+            "box": [
+              -47,
+              129,
+              112,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -53,
+              129,
+              123,
+              109
+            ]
+          }
+        },
+        "right": {
+          "farBoot": {
+            "texture": "atoms/moon-boots-right-raw.png",
+            "box": [
+              -58,
+              129,
+              144,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -59,
+              129,
+              146,
+              109
+            ]
+          },
+          "nearBoot": {
+            "texture": "atoms/moon-boots-right-raw.png",
+            "box": [
+              -58,
+              129,
+              144,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -59,
+              129,
+              146,
+              109
+            ]
+          }
+        },
+        "ne": {
+          "farBoot": {
+            "texture": "atoms/moon-boots-ne-raw.png",
+            "box": [
+              -46,
+              129,
+              108,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -53,
+              129,
+              123,
+              109
+            ]
+          },
+          "nearBoot": {
+            "texture": "atoms/moon-boots-ne-raw.png",
+            "box": [
+              -46,
+              129,
+              108,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -53,
+              129,
+              123,
+              109
+            ]
+          }
+        },
+        "up": {
+          "far": {
+            "texture": "atoms/moon-boots-up-raw.png",
+            "box": [
+              -40,
+              291,
+              77,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -46,
+              291,
+              90,
+              109
+            ]
+          },
+          "near": {
+            "texture": "atoms/moon-boots-up-raw.png",
+            "box": [
+              -40,
+              291,
+              77,
+              109
+            ],
+            "mode": "boot",
+            "referenceBox": [
+              -46,
+              291,
+              90,
+              109
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "trail-hat-down",
+      "view": "down",
+      "set": "trail-hat",
+      "slot": "hat",
+      "source": "source/hats.png",
+      "sourceSha256": "aacdf932dbe26d2d24020755cc4aabf62d082f0885ebf89a36ceb091c165b382",
+      "sourceRect": [
+        34,
+        112,
+        347,
+        364
+      ],
+      "sourceSize": [
+        313,
+        252
+      ],
+      "logicalSize": [
+        64,
+        51
+      ],
+      "raw": "atoms/trail-hat-down-raw.png",
+      "art1x": "atoms/trail-hat-down-1x.png",
+      "art4x": "atoms/trail-hat-down-4x.png"
+    },
+    {
+      "id": "trail-hat-se",
+      "view": "se",
+      "set": "trail-hat",
+      "slot": "hat",
+      "source": "source/hats.png",
+      "sourceSha256": "aacdf932dbe26d2d24020755cc4aabf62d082f0885ebf89a36ceb091c165b382",
+      "sourceRect": [
+        387,
+        113,
+        701,
+        377
+      ],
+      "sourceSize": [
+        314,
+        264
+      ],
+      "logicalSize": [
+        64,
+        53
+      ],
+      "raw": "atoms/trail-hat-se-raw.png",
+      "art1x": "atoms/trail-hat-se-1x.png",
+      "art4x": "atoms/trail-hat-se-4x.png"
+    },
+    {
+      "id": "trail-hat-right",
+      "view": "right",
+      "set": "trail-hat",
+      "slot": "hat",
+      "source": "source/hats.png",
+      "sourceSha256": "aacdf932dbe26d2d24020755cc4aabf62d082f0885ebf89a36ceb091c165b382",
+      "sourceRect": [
+        727,
+        113,
+        1042,
+        378
+      ],
+      "sourceSize": [
+        315,
+        265
+      ],
+      "logicalSize": [
+        64,
+        53
+      ],
+      "raw": "atoms/trail-hat-right-raw.png",
+      "art1x": "atoms/trail-hat-right-1x.png",
+      "art4x": "atoms/trail-hat-right-4x.png"
+    },
+    {
+      "id": "trail-hat-ne",
+      "view": "ne",
+      "set": "trail-hat",
+      "slot": "hat",
+      "source": "source/hats.png",
+      "sourceSha256": "aacdf932dbe26d2d24020755cc4aabf62d082f0885ebf89a36ceb091c165b382",
+      "sourceRect": [
+        1073,
+        114,
+        1390,
+        381
+      ],
+      "sourceSize": [
+        317,
+        267
+      ],
+      "logicalSize": [
+        64,
+        53
+      ],
+      "raw": "atoms/trail-hat-ne-raw.png",
+      "art1x": "atoms/trail-hat-ne-1x.png",
+      "art4x": "atoms/trail-hat-ne-4x.png"
+    },
+    {
+      "id": "trail-hat-up",
+      "view": "up",
+      "set": "trail-hat",
+      "slot": "hat",
+      "source": "source/hats.png",
+      "sourceSha256": "aacdf932dbe26d2d24020755cc4aabf62d082f0885ebf89a36ceb091c165b382",
+      "sourceRect": [
+        1426,
+        113,
+        1741,
+        382
+      ],
+      "sourceSize": [
+        315,
+        269
+      ],
+      "logicalSize": [
+        64,
+        54
+      ],
+      "raw": "atoms/trail-hat-up-raw.png",
+      "art1x": "atoms/trail-hat-up-1x.png",
+      "art4x": "atoms/trail-hat-up-4x.png"
+    },
+    {
+      "id": "moon-cap-down",
+      "view": "down",
+      "set": "moon-cap",
+      "slot": "hat",
+      "source": "source/hats.png",
+      "sourceSha256": "aacdf932dbe26d2d24020755cc4aabf62d082f0885ebf89a36ceb091c165b382",
+      "sourceRect": [
+        41,
+        518,
+        342,
+        805
+      ],
+      "sourceSize": [
+        301,
+        287
+      ],
+      "logicalSize": [
+        64,
+        61
+      ],
+      "raw": "atoms/moon-cap-down-raw.png",
+      "art1x": "atoms/moon-cap-down-1x.png",
+      "art4x": "atoms/moon-cap-down-4x.png"
+    },
+    {
+      "id": "moon-cap-se",
+      "view": "se",
+      "set": "moon-cap",
+      "slot": "hat",
+      "source": "source/hats.png",
+      "sourceSha256": "aacdf932dbe26d2d24020755cc4aabf62d082f0885ebf89a36ceb091c165b382",
+      "sourceRect": [
+        391,
+        515,
+        694,
+        816
+      ],
+      "sourceSize": [
+        303,
+        301
+      ],
+      "logicalSize": [
+        64,
+        63
+      ],
+      "raw": "atoms/moon-cap-se-raw.png",
+      "art1x": "atoms/moon-cap-se-1x.png",
+      "art4x": "atoms/moon-cap-se-4x.png"
+    },
+    {
+      "id": "moon-cap-right",
+      "view": "right",
+      "set": "moon-cap",
+      "slot": "hat",
+      "source": "source/hats.png",
+      "sourceSha256": "aacdf932dbe26d2d24020755cc4aabf62d082f0885ebf89a36ceb091c165b382",
+      "sourceRect": [
+        718,
+        516,
+        1041,
+        817
+      ],
+      "sourceSize": [
+        323,
+        301
+      ],
+      "logicalSize": [
+        64,
+        59
+      ],
+      "raw": "atoms/moon-cap-right-raw.png",
+      "art1x": "atoms/moon-cap-right-1x.png",
+      "art4x": "atoms/moon-cap-right-4x.png"
+    },
+    {
+      "id": "moon-cap-ne",
+      "view": "ne",
+      "set": "moon-cap",
+      "slot": "hat",
+      "source": "source/hats.png",
+      "sourceSha256": "aacdf932dbe26d2d24020755cc4aabf62d082f0885ebf89a36ceb091c165b382",
+      "sourceRect": [
+        1072,
+        515,
+        1389,
+        813
+      ],
+      "sourceSize": [
+        317,
+        298
+      ],
+      "logicalSize": [
+        64,
+        60
+      ],
+      "raw": "atoms/moon-cap-ne-raw.png",
+      "art1x": "atoms/moon-cap-ne-1x.png",
+      "art4x": "atoms/moon-cap-ne-4x.png"
+    },
+    {
+      "id": "moon-cap-up",
+      "view": "up",
+      "set": "moon-cap",
+      "slot": "hat",
+      "source": "source/hats.png",
+      "sourceSha256": "aacdf932dbe26d2d24020755cc4aabf62d082f0885ebf89a36ceb091c165b382",
+      "sourceRect": [
+        1437,
+        515,
+        1730,
+        806
+      ],
+      "sourceSize": [
+        293,
+        291
+      ],
+      "logicalSize": [
+        64,
+        63
+      ],
+      "raw": "atoms/moon-cap-up-raw.png",
+      "art1x": "atoms/moon-cap-up-1x.png",
+      "art4x": "atoms/moon-cap-up-4x.png"
+    },
+    {
+      "id": "trail-boots-down",
+      "view": "down",
+      "set": "trail-boots",
+      "slot": "shoes",
+      "source": "source/shoes.png",
+      "sourceSha256": "6841cf663c70661807d257c16189daf2705f02b1e7b4ed2e054420aa0a1e6fb8",
+      "sourceRect": [
+        90,
+        118,
+        270,
+        389
+      ],
+      "sourceSize": [
+        180,
+        271
+      ],
+      "logicalSize": [
+        42,
+        64
+      ],
+      "raw": "atoms/trail-boots-down-raw.png",
+      "art1x": "atoms/trail-boots-down-1x.png",
+      "art4x": "atoms/trail-boots-down-4x.png"
+    },
+    {
+      "id": "trail-boots-se",
+      "view": "se",
+      "set": "trail-boots",
+      "slot": "shoes",
+      "source": "source/shoes.png",
+      "sourceSha256": "6841cf663c70661807d257c16189daf2705f02b1e7b4ed2e054420aa0a1e6fb8",
+      "sourceRect": [
+        393,
+        118,
+        651,
+        389
+      ],
+      "sourceSize": [
+        258,
+        271
+      ],
+      "logicalSize": [
+        60,
+        64
+      ],
+      "raw": "atoms/trail-boots-se-raw.png",
+      "art1x": "atoms/trail-boots-se-1x.png",
+      "art4x": "atoms/trail-boots-se-4x.png"
+    },
+    {
+      "id": "trail-boots-right",
+      "view": "right",
+      "set": "trail-boots",
+      "slot": "shoes",
+      "source": "source/shoes.png",
+      "sourceSha256": "6841cf663c70661807d257c16189daf2705f02b1e7b4ed2e054420aa0a1e6fb8",
+      "sourceRect": [
+        740,
+        129,
+        1043,
+        381
+      ],
+      "sourceSize": [
+        303,
+        252
+      ],
+      "logicalSize": [
+        64,
+        53
+      ],
+      "raw": "atoms/trail-boots-right-raw.png",
+      "art1x": "atoms/trail-boots-right-1x.png",
+      "art4x": "atoms/trail-boots-right-4x.png"
+    },
+    {
+      "id": "trail-boots-ne",
+      "view": "ne",
+      "set": "trail-boots",
+      "slot": "shoes",
+      "source": "source/shoes.png",
+      "sourceSha256": "6841cf663c70661807d257c16189daf2705f02b1e7b4ed2e054420aa0a1e6fb8",
+      "sourceRect": [
+        1148,
+        123,
+        1387,
+        385
+      ],
+      "sourceSize": [
+        239,
+        262
+      ],
+      "logicalSize": [
+        58,
+        64
+      ],
+      "raw": "atoms/trail-boots-ne-raw.png",
+      "art1x": "atoms/trail-boots-ne-1x.png",
+      "art4x": "atoms/trail-boots-ne-4x.png"
+    },
+    {
+      "id": "trail-boots-up",
+      "view": "up",
+      "set": "trail-boots",
+      "slot": "shoes",
+      "source": "source/shoes.png",
+      "sourceSha256": "6841cf663c70661807d257c16189daf2705f02b1e7b4ed2e054420aa0a1e6fb8",
+      "sourceRect": [
+        1509,
+        121,
+        1683,
+        389
+      ],
+      "sourceSize": [
+        174,
+        268
+      ],
+      "logicalSize": [
+        41,
+        64
+      ],
+      "raw": "atoms/trail-boots-up-raw.png",
+      "art1x": "atoms/trail-boots-up-1x.png",
+      "art4x": "atoms/trail-boots-up-4x.png"
+    },
+    {
+      "id": "moon-boots-down",
+      "view": "down",
+      "set": "moon-boots",
+      "slot": "shoes",
+      "source": "source/shoes.png",
+      "sourceSha256": "6841cf663c70661807d257c16189daf2705f02b1e7b4ed2e054420aa0a1e6fb8",
+      "sourceRect": [
+        92,
+        534,
+        264,
+        808
+      ],
+      "sourceSize": [
+        172,
+        274
+      ],
+      "logicalSize": [
+        40,
+        64
+      ],
+      "raw": "atoms/moon-boots-down-raw.png",
+      "art1x": "atoms/moon-boots-down-1x.png",
+      "art4x": "atoms/moon-boots-down-4x.png"
+    },
+    {
+      "id": "moon-boots-se",
+      "view": "se",
+      "set": "moon-boots",
+      "slot": "shoes",
+      "source": "source/shoes.png",
+      "sourceSha256": "6841cf663c70661807d257c16189daf2705f02b1e7b4ed2e054420aa0a1e6fb8",
+      "sourceRect": [
+        391,
+        540,
+        656,
+        799
+      ],
+      "sourceSize": [
+        265,
+        259
+      ],
+      "logicalSize": [
+        64,
+        62
+      ],
+      "raw": "atoms/moon-boots-se-raw.png",
+      "art1x": "atoms/moon-boots-se-1x.png",
+      "art4x": "atoms/moon-boots-se-4x.png"
+    },
+    {
+      "id": "moon-boots-right",
+      "view": "right",
+      "set": "moon-boots",
+      "slot": "shoes",
+      "source": "source/shoes.png",
+      "sourceSha256": "6841cf663c70661807d257c16189daf2705f02b1e7b4ed2e054420aa0a1e6fb8",
+      "sourceRect": [
+        731,
+        554,
+        1041,
+        788
+      ],
+      "sourceSize": [
+        310,
+        234
+      ],
+      "logicalSize": [
+        64,
+        48
+      ],
+      "raw": "atoms/moon-boots-right-raw.png",
+      "art1x": "atoms/moon-boots-right-1x.png",
+      "art4x": "atoms/moon-boots-right-4x.png"
+    },
+    {
+      "id": "moon-boots-ne",
+      "view": "ne",
+      "set": "moon-boots",
+      "slot": "shoes",
+      "source": "source/shoes.png",
+      "sourceSha256": "6841cf663c70661807d257c16189daf2705f02b1e7b4ed2e054420aa0a1e6fb8",
+      "sourceRect": [
+        1146,
+        552,
+        1393,
+        801
+      ],
+      "sourceSize": [
+        247,
+        249
+      ],
+      "logicalSize": [
+        61,
+        62
+      ],
+      "raw": "atoms/moon-boots-ne-raw.png",
+      "art1x": "atoms/moon-boots-ne-1x.png",
+      "art4x": "atoms/moon-boots-ne-4x.png"
+    },
+    {
+      "id": "moon-boots-up",
+      "view": "up",
+      "set": "moon-boots",
+      "slot": "shoes",
+      "source": "source/shoes.png",
+      "sourceSha256": "6841cf663c70661807d257c16189daf2705f02b1e7b4ed2e054420aa0a1e6fb8",
+      "sourceRect": [
+        1505,
+        550,
+        1688,
+        808
+      ],
+      "sourceSize": [
+        183,
+        258
+      ],
+      "logicalSize": [
+        45,
+        64
+      ],
+      "raw": "atoms/moon-boots-up-raw.png",
+      "art1x": "atoms/moon-boots-up-1x.png",
+      "art4x": "atoms/moon-boots-up-4x.png"
+    }
+  ]
+}

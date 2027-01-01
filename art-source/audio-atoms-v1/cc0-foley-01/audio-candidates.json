@@ -1,0 +1,301 @@
+{
+  "scope": "handoff-only, not mix.json; no runtime registration",
+  "groups": [
+    {
+      "id": "dot-cc0-door-open-wood",
+      "title": "木门开启",
+      "group": "scene",
+      "kind": "once",
+      "eventSuggestion": "door-open",
+      "variants": [
+        {
+          "sourceFile": "wav/door-open-wood-v01.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/door-open-wood-v01.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "cd1ccb51e33a0bd7b071169b810598d18daab898b1b1d43b892d4b52490c4979"
+        },
+        {
+          "sourceFile": "wav/door-open-wood-v02.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/door-open-wood-v02.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "c816ea534219c6b5726e4c6fbe2417c174287f15ba3e8bf4bdffb44652a9bc46"
+        }
+      ],
+      "registration": "candidate-only; formal source selection and event integration owned by main"
+    },
+    {
+      "id": "dot-cc0-door-close-wood",
+      "title": "木门合拢",
+      "group": "scene",
+      "kind": "once",
+      "eventSuggestion": "door-close",
+      "variants": [
+        {
+          "sourceFile": "wav/door-close-wood-v01.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/door-close-wood-v01.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "8c001b3bcdab28263e079adde9a12c18e8a937a732392bce2412942bfdf55e82"
+        },
+        {
+          "sourceFile": "wav/door-close-wood-v02.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/door-close-wood-v02.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "0d327d1ac88829247ce597864e56641b646b8fb58815e4e5aae7528a793132c8"
+        },
+        {
+          "sourceFile": "wav/door-close-wood-v03.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/door-close-wood-v03.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "ca2ba16d819888e21d77978fd9290f0e65536295a518c0dd41c1d6e5bd530609"
+        },
+        {
+          "sourceFile": "wav/door-close-wood-v04.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/door-close-wood-v04.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "bb29beb70231d39260f791b70db9ba0c9be0ed18be2c7461e2b5886e1093e8bc"
+        }
+      ],
+      "registration": "candidate-only; formal source selection and event integration owned by main"
+    },
+    {
+      "id": "dot-cc0-footstep-wood",
+      "title": "木板脚步",
+      "group": "scene",
+      "kind": "once",
+      "eventSuggestion": "footstep-wood",
+      "variants": [
+        {
+          "sourceFile": "wav/footstep-wood-v01.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/footstep-wood-v01.wav",
+          "author": "TinyWorlds",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+          "sha256": "c4a6b821ad813c5fbf15a8190dc470e09fe74d163e9fc05c21dd5e0ed4fc619a"
+        },
+        {
+          "sourceFile": "wav/footstep-wood-v02.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/footstep-wood-v02.wav",
+          "author": "TinyWorlds",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+          "sha256": "4c4ef4c0b1024469996c4ccb9a428d3787988690be278c310377f87d5cabe577"
+        },
+        {
+          "sourceFile": "wav/footstep-wood-v03.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/footstep-wood-v03.wav",
+          "author": "TinyWorlds",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+          "sha256": "fa77368b62c124d4b4338c963ee81e40e3d0557b26c1418dbf3acc78d55db215"
+        }
+      ],
+      "registration": "candidate-only; formal source selection and event integration owned by main"
+    },
+    {
+      "id": "dot-cc0-footstep-stone",
+      "title": "石板脚步",
+      "group": "scene",
+      "kind": "once",
+      "eventSuggestion": "footstep-stone",
+      "variants": [
+        {
+          "sourceFile": "wav/footstep-stone-v01.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/footstep-stone-v01.wav",
+          "author": "Fantozzi (submitted by qubodup)",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+          "sha256": "f68e171dbf29fa8f8e10ba4b3b27ad3349bfda30ccf62ecc7deeb0540b3a5cc0"
+        },
+        {
+          "sourceFile": "wav/footstep-stone-v02.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/footstep-stone-v02.wav",
+          "author": "Fantozzi (submitted by qubodup)",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+          "sha256": "af4a2866e4522d882325af6192e305830732faacf7fa73b4c514c7b6d3c846d6"
+        },
+        {
+          "sourceFile": "wav/footstep-stone-v03.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/footstep-stone-v03.wav",
+          "author": "Fantozzi (submitted by qubodup)",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+          "sha256": "8d8afa9e372be244ad08ac548f27e075ce4297459856f9fd35fed7c856cb17aa"
+        },
+        {
+          "sourceFile": "wav/footstep-stone-v04.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/footstep-stone-v04.wav",
+          "author": "TinyWorlds",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+          "sha256": "1ee221053fe6452c884de9774ea1a54254e2e8415fae23c8c0ac56c6915b95a5"
+        }
+      ],
+      "registration": "candidate-only; formal source selection and event integration owned by main"
+    },
+    {
+      "id": "dot-cc0-scroll-turn-paper",
+      "title": "纸页翻动",
+      "group": "interaction",
+      "kind": "once",
+      "eventSuggestion": "scroll",
+      "variants": [
+        {
+          "sourceFile": "wav/scroll-turn-paper-v01.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/scroll-turn-paper-v01.wav",
+          "author": "Vehicle / Jan Schupke",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+          "sha256": "16af55ab18b6e73d680c8c8173718278277ef990d7485a8951e910f096898dd3"
+        },
+        {
+          "sourceFile": "wav/scroll-turn-paper-v02.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/scroll-turn-paper-v02.wav",
+          "author": "Vehicle / Jan Schupke",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+          "sha256": "a776a2b5c509da22ee3be449f1ed6b4d3d5b53f97db5360b5287a05f024baf46"
+        },
+        {
+          "sourceFile": "wav/scroll-turn-paper-v03.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/scroll-turn-paper-v03.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "32463fdd7401de45ab987ed75477742f013f2923a9f2800baf21b1678566d9cc"
+        },
+        {
+          "sourceFile": "wav/scroll-turn-paper-v04.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/scroll-turn-paper-v04.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "9793d320d2185e23ffafecdd05e767289dd6cc40de7db6c6bf1ca9d1dcec9603"
+        }
+      ],
+      "registration": "candidate-only; formal source selection and event integration owned by main"
+    },
+    {
+      "id": "dot-cc0-coin-pouch",
+      "title": "金币收纳",
+      "group": "interaction",
+      "kind": "once",
+      "eventSuggestion": "coin",
+      "variants": [
+        {
+          "sourceFile": "wav/coin-pouch-v01.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/coin-pouch-v01.wav",
+          "author": "Vehicle / Jan Schupke",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+          "sha256": "bdeae44002c08b5fb6c80d1608e0b4397a21e0acde360d5f79a856419eca6469"
+        },
+        {
+          "sourceFile": "wav/coin-pouch-v02.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/coin-pouch-v02.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "bd8eacc4abe6a73b79159daf4727de2b7772c301363d8fec8c799fc157d917b6"
+        },
+        {
+          "sourceFile": "wav/coin-pouch-v03.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/coin-pouch-v03.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "99de0b151cb6af32eff360e3eb95f22f3750eff220c43dabc7232f70bed9120f"
+        }
+      ],
+      "registration": "candidate-only; formal source selection and event integration owned by main"
+    },
+    {
+      "id": "dot-cc0-equip-leather-buckle",
+      "title": "装备 / 皮革扣件",
+      "group": "equipment",
+      "kind": "once",
+      "eventSuggestion": "equip",
+      "variants": [
+        {
+          "sourceFile": "wav/equip-leather-buckle-v01.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/equip-leather-buckle-v01.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "6e2d679e8e7e2a382add3e7daf294da609b87819927e0eff868e798d86196794"
+        },
+        {
+          "sourceFile": "wav/equip-leather-buckle-v02.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/equip-leather-buckle-v02.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "516d6345c50f5aa5cf3f7a41b24517817a63596782c981f193b7c093084ffbe3"
+        },
+        {
+          "sourceFile": "wav/equip-leather-buckle-v03.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/equip-leather-buckle-v03.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "94ce7963d640b7643c60b0a8c120016a4dca6bd25b33da11520d2109f175721f"
+        },
+        {
+          "sourceFile": "wav/equip-leather-buckle-v04.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/equip-leather-buckle-v04.wav",
+          "author": "Kenney Vleugels",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/50-rpg-sound-effects",
+          "sha256": "241751bd66c5e4d72696a526b1ea61c819a25ba6a1bdc34417f20022fa0684ed"
+        }
+      ],
+      "registration": "candidate-only; formal source selection and event integration owned by main"
+    },
+    {
+      "id": "dot-cc0-cork-potion",
+      "title": "药瓶拔塞",
+      "group": "interaction",
+      "kind": "once",
+      "eventSuggestion": "potion",
+      "variants": [
+        {
+          "sourceFile": "wav/cork-potion-v01.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/cork-potion-v01.wav",
+          "author": "Vehicle / Jan Schupke",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+          "sha256": "dfb3a1a5a487ee5a935de266395b19d46987ac605fd7fa5c0d129a9f82748216"
+        },
+        {
+          "sourceFile": "wav/cork-potion-v02.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/cork-potion-v02.wav",
+          "author": "Vehicle / Jan Schupke",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+          "sha256": "ca9be0ae57d7dabd16e272d58f86ff25a026002757762eea27ab57be82257db7"
+        },
+        {
+          "sourceFile": "wav/cork-potion-v03.wav",
+          "recommendedFileWhenRegistered": "dot-cc0-foley-01/cork-potion-v03.wav",
+          "author": "Vehicle / Jan Schupke",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+          "sha256": "905a044e16f9cd35969237c4b1b7d6db12b06ebf3ef2bdee8ecb94959a27eb53"
+        }
+      ],
+      "registration": "candidate-only; formal source selection and event integration owned by main"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "scope": "optional scene animation; originals unchanged",
+  "sourceRefs": {
+    "rose-twin-arch-4x.png": {
+      "sha256": "5b861dca5759e3c5c3fe0ab3bce64340d5e4a603db07e1ed6b897ba40e1747e4",
+      "original": "art-source/scene-kit-v1/dot-wall-atoms-20270101/rose-twin-arch-4x.png"
+    },
+    "book-sign-4x.png": {
+      "sha256": "57f5e062db69880a3653ed02b18186084b48286852c307db837ea4a73e300260",
+      "original": "art-source/scene-kit-v1/dot-wall-atoms-20270101/book-sign-4x.png"
+    },
+    "amber-lattice-4x.png": {
+      "sha256": "65234c5672008207201f94fe1d06e43cda5d328e88d8969115fc5f4fd53071ce",
+      "original": "art-source/scene-kit-v1/dot-wall-atoms-20270101/amber-lattice-4x.png"
+    },
+    "brass-oculus-4x.png": {
+      "sha256": "71f868bdea3bc8848275b539e56cd1e23f4fccb46b87338156fbea84d9b14b13",
+      "original": "art-source/scene-kit-v1/dot-wall-atoms-20270101/brass-oculus-4x.png"
+    },
+    "frame-4x.png": {
+      "sha256": "26335de4185e60de5148392908dc264caacd7e3b45d1dbbfca7c61849c9e1971",
+      "original": "art-source/scene-kit-v1/dot-blue-crystal-lamp/frame-4x.png"
+    },
+    "wall-frame.png": {
+      "sha256": "2772c451c3ed48065da21ea218c57c076d9b8813775a6485dabb709901b33445",
+      "original": "scene factory existing wall source preview"
+    },
+    "teal-lancet-4x.png": {
+      "sha256": "a11420e12ebe528a04eb1238db23dde122c0529d74b66c5a32fe6bb98319cce1",
+      "original": "art-source/scene-kit-v1/dot-wall-atoms-20270101/teal-lancet-4x.png"
+    },
+    "core-4x.png": {
+      "sha256": "aea35cb7ac8b97d1de5868e8e3eab71098116c76fc6c415697812067d148d7f3",
+      "original": "art-source/scene-kit-v1/dot-blue-crystal-lamp/core-4x.png"
+    },
+    "glow-4x.png": {
+      "sha256": "d4f67a9851023706e0ffa9d467f3b22167299b4ec5690bf4d566a2aae0035f7e",
+      "original": "art-source/scene-kit-v1/dot-blue-crystal-lamp/glow-4x.png"
+    },
+    "wall-stone.png": {
+      "sha256": "6e35adbeafadd80e8a7a4d2e1cede205c45f782477ebea4be9dac3dbf7db2874",
+      "original": "scene factory existing wall source preview"
+    }
+  },
+  "items": [
+    {
+      "id": "lamp",
+      "baseAtom": "dot-blue-crystal-lamp",
+      "project": "projects/lamp/project.json",
+      "staticClip": "static",
+      "dynamicClip": "dynamic",
+      "baseParts": [
+        "core",
+        "frame"
+      ],
+      "optionalLayer": "glow",
+      "oneFixedView": true,
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "teal-lancet",
+      "baseAtom": "dot-teal-lancet",
+      "project": "projects/teal-lancet/project.json",
+      "staticClip": "static",
+      "dynamicClip": "dynamic",
+      "baseParts": [
+        "teal-lancet"
+      ],
+      "optionalLayer": "teal-caustic",
+      "oneFixedView": true,
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "brass-oculus",
+      "baseAtom": "dot-brass-oculus",
+      "project": "projects/brass-oculus/project.json",
+      "staticClip": "static",
+      "dynamicClip": "dynamic",
+      "baseParts": [
+        "brass-oculus"
+      ],
+      "optionalLayer": "star-glint",
+      "oneFixedView": true,
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "amber-lattice",
+      "baseAtom": "dot-amber-lattice",
+      "project": "projects/amber-lattice/project.json",
+      "staticClip": "static",
+      "dynamicClip": "dynamic",
+      "baseParts": [
+        "amber-lattice"
+      ],
+      "optionalLayer": "amber-reflection",
+      "oneFixedView": true,
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "rose-twin-arch",
+      "baseAtom": "dot-rose-twin-arch",
+      "project": "projects/rose-twin-arch/project.json",
+      "staticClip": "static",
+      "dynamicClip": "dynamic",
+      "baseParts": [
+        "rose-twin-arch"
+      ],
+      "optionalLayer": "rose-refraction",
+      "oneFixedView": true,
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "book-sign",
+      "baseAtom": "dot-book-sign",
+      "project": "projects/book-sign/project.json",
+      "staticClip": "static",
+      "dynamicClip": "dynamic",
+      "baseParts": [
+        "book-sign"
+      ],
+      "optionalLayer": "amber-reflection",
+      "oneFixedView": true,
+      "runtimeIntegrated": false
+    }
+  ],
+  "counting": "Six optional animations for existing scene atoms, not six new scene atoms; four new illumination textures are environment overlays, not added to first-stage scene atom targets to avoid double counting."
+}

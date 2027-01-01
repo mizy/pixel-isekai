@@ -45,4 +45,6 @@ pnpm art:review
 
 ## 专项入口
 
+制作元素、粒子、流体、波动与技能视觉原子时，转到独立[特效工厂 Skill](../pixel-vfx-factory/SKILL.md)，不在角色或场景配方重复特效规则。
+
 运行 `pnpm skill:check art-factory`。范围见[测试清单](check.json)，加 `--list` 只查看文件。专项不能替代完整门禁。

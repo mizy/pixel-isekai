@@ -1,0 +1,787 @@
+{
+  "method": "2D conservative shallow-water mass and horizontal momentum finite volume: Rusanov numerical flux, adaptive CFL, visual weak friction. Foam is artistic transported scalar and material approximation.",
+  "scope": "offline visual lookdev, not engineering validation or runtime game physics",
+  "seed": 1729,
+  "grid": [
+    256,
+    256
+  ],
+  "baselineDepth": 0.21,
+  "gravity": 5.3,
+  "substepsPerFrame": 10,
+  "frames": [
+    {
+      "frame": 0,
+      "time": 0.6963664023049236,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.1543302407435505,
+      "maxDepth": 1.0956722916782482,
+      "maxSpeed": 1.0406465537891776,
+      "weightedWaveRadius": 11.558491304844429,
+      "wetCoverage": 0,
+      "maxEncodedDisplacement": 0.0,
+      "hashes": {
+        "surface": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f",
+        "distortion": "538c459a94c6a78ab16c2f6e7170cb2143ade462a403b5b57c29c56871e4f047",
+        "normal": "55a2811521ec2a7881b0c531a2b770f314c1e3eb8c78ac3bdf1831a175b5c847"
+      }
+    },
+    {
+      "frame": 1,
+      "time": 1.3926910286004877,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.1652032532083451,
+      "maxDepth": 0.8896960350869665,
+      "maxSpeed": 1.102245101707432,
+      "weightedWaveRadius": 12.339355269644217,
+      "wetCoverage": 3136,
+      "maxEncodedDisplacement": 37.0,
+      "hashes": {
+        "surface": "986a6c64c01bcaf68bd96baf3bbbd9ffde8a315d5f49dda432eb1b7ddefc8a9e",
+        "distortion": "d428c35dc74c72cdc771863a543dadd4132f610b67d26b47abe33d9dd44cea0c",
+        "normal": "9afecaf2997859f09d54864c971b39761dbb6d5e8503358bb1704f817542c828"
+      }
+    },
+    {
+      "frame": 2,
+      "time": 2.0989786029959308,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.179989826198887,
+      "maxDepth": 0.7291256703368975,
+      "maxSpeed": 1.2049930887117728,
+      "weightedWaveRadius": 13.219203266910647,
+      "wetCoverage": 3315,
+      "maxEncodedDisplacement": 72.0,
+      "hashes": {
+        "surface": "0597572bb6cf09542a0ef5b26a4122be43bf472dbfb422a70d4755069ec7fcf2",
+        "distortion": "54bc4c5854a58fc016539fb99f20c407ddb07716d85f32be509cfd63a183755f",
+        "normal": "b3f6f9d229d60c6eb60c347075ba104ded0ee588c9826712da96aa62acb175b4"
+      }
+    },
+    {
+      "frame": 3,
+      "time": 2.821125854809556,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.19396343745081238,
+      "maxDepth": 0.6383096231154406,
+      "maxSpeed": 1.2821371375900863,
+      "weightedWaveRadius": 14.263141902321596,
+      "wetCoverage": 3298,
+      "maxEncodedDisplacement": 67.0,
+      "hashes": {
+        "surface": "628ae952c99d8c3fc43b6be4a510434b9fd44e54b3b4384eeb8fed96ea083e05",
+        "distortion": "7dee10617ff5445dea100fd48b2515f836b611062a634820a335bd575ec4029a",
+        "normal": "fcd9921dab957b6e6e5e839c0be2d9766d84a00850ecca20a24f6eb3efd5dd23"
+      }
+    },
+    {
+      "frame": 4,
+      "time": 3.5538950072273705,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.20042766782141727,
+      "maxDepth": 0.5767343667474076,
+      "maxSpeed": 1.3291214648523564,
+      "weightedWaveRadius": 15.548013328231587,
+      "wetCoverage": 3329,
+      "maxEncodedDisplacement": 65.0,
+      "hashes": {
+        "surface": "c8230ab9792b488d5ca6ddd62cd1adf2762fb9c891b3477c705d40094470454f",
+        "distortion": "cd0891394300741de25f574d21fe8851e58971c8b58f71f51810051a2205a34d",
+        "normal": "4d9b999666b7ff486526a64d46fdb23c69c1d230faf94a5d65ae7464840b41a1"
+      }
+    },
+    {
+      "frame": 5,
+      "time": 4.291828215378247,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.20446600180308147,
+      "maxDepth": 0.5202737150528347,
+      "maxSpeed": 1.3856046199277654,
+      "weightedWaveRadius": 17.131422994653047,
+      "wetCoverage": 3457,
+      "maxEncodedDisplacement": 63.0,
+      "hashes": {
+        "surface": "5cbbfe9cdc0ad80f073454f5524fab29370c90c7f00d44b6559bcc2a7fa4615b",
+        "distortion": "bf7acf05b6956b2cf2ecec8f30acf537bb56d517fb4026a615f131e09849569c",
+        "normal": "d59964552ac489ab595ed5060f9581ccf31a5bedd90d69b0b594ada5c01b4b66"
+      }
+    },
+    {
+      "frame": 6,
+      "time": 5.035441417022135,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.20745713747769698,
+      "maxDepth": 0.47014039543574937,
+      "maxSpeed": 1.4093355832960748,
+      "weightedWaveRadius": 19.03411663131859,
+      "wetCoverage": 3721,
+      "maxEncodedDisplacement": 62.0,
+      "hashes": {
+        "surface": "608060afec5d16f1b7759a5e68af9437ea05a341caa9e704b217022cb62716f8",
+        "distortion": "7270c239001d2e9f72e142d350199784694841500a442f539e3f0d4f9e3e359e",
+        "normal": "31eb3c8af054c104434af45784fcb83aba1d9d219c4ab3e347644df46869689c"
+      }
+    },
+    {
+      "frame": 7,
+      "time": 5.78927721969037,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.20926884918420247,
+      "maxDepth": 0.44071192227306605,
+      "maxSpeed": 1.3943807883908828,
+      "weightedWaveRadius": 21.231668601428762,
+      "wetCoverage": 4034,
+      "maxEncodedDisplacement": 61.0,
+      "hashes": {
+        "surface": "592401848f5c2c94bc66d330ebb5cc28fe1a17632049798fab04b1868bf6da18",
+        "distortion": "226fd537023449cdd15e06423787edc1d9e5d812c4130ae7b83757be65d8c278",
+        "normal": "e1301125e48e7ed1e1ee102d039dce05abaea539d2f7dc2b963b23e06ca786cf"
+      }
+    },
+    {
+      "frame": 8,
+      "time": 6.556912682729459,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.20999957455347304,
+      "maxDepth": 0.440403707569439,
+      "maxSpeed": 1.3855148596639209,
+      "weightedWaveRadius": 23.640225752837505,
+      "wetCoverage": 4371,
+      "maxEncodedDisplacement": 61.0,
+      "hashes": {
+        "surface": "bb4ea44d1365966d880affbd08a7130d78a80cb9be052c690ce1b060bef3f821",
+        "distortion": "64d9ff316408cd5d0d133e2974bd409e155c8facf5438d71bea4bd821a54efbb",
+        "normal": "85e148c865acc2f11e224e3973e5cf3c2c5b2ca182369d356d1059c6211f0b3b"
+      }
+    },
+    {
+      "frame": 9,
+      "time": 7.338270100192223,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.20999964579139233,
+      "maxDepth": 0.43980170331982577,
+      "maxSpeed": 1.3671908842624803,
+      "weightedWaveRadius": 26.122166915904028,
+      "wetCoverage": 4720,
+      "maxEncodedDisplacement": 60.0,
+      "hashes": {
+        "surface": "113de40aa1568028a4776262a149f69ef65b6d495db3f6a73dd5e59f483cba60",
+        "distortion": "0efa476a0ecd6245a98c885403ac1a93c652bc17e4fe84461337e4a77e935f8c",
+        "normal": "e0f58815591b032f9c481eb30236a917b2b4e607814eb744b41b88740d48efae"
+      }
+    },
+    {
+      "frame": 10,
+      "time": 8.135618820592928,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.20999971061952813,
+      "maxDepth": 0.4379742074208239,
+      "maxSpeed": 1.3255294500810504,
+      "weightedWaveRadius": 28.542918107195984,
+      "wetCoverage": 5085,
+      "maxEncodedDisplacement": 59.0,
+      "hashes": {
+        "surface": "f9723798334b612b91170a46cbfc509d32a9f69956ac756248b2462e6ca08bc5",
+        "distortion": "089e8bdb78cd796903a7c3989a96149502c2f356a0fab3915b83e8ca08aae505",
+        "normal": "f2d8df3902f7941d5b0792871f18fb22cabaf46bb7f6dae1a80a76930d934aa1"
+      }
+    },
+    {
+      "frame": 11,
+      "time": 8.953558125095121,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.20999976275263363,
+      "maxDepth": 0.4334090887653128,
+      "maxSpeed": 1.2661127767011224,
+      "weightedWaveRadius": 30.80664651317603,
+      "wetCoverage": 5472,
+      "maxEncodedDisplacement": 58.0,
+      "hashes": {
+        "surface": "de1370b9c0c873b796982dea9f8ab9977ddb38d0eb1f6f5d968a915122e81039",
+        "distortion": "52603cd2518a4f2ae2814de66f6ca9d4988b524a28f1111687a07ae7a657c026",
+        "normal": "452dbf3a97bb56d8cf9af0fbe75bb0e940027f29cf8308e8e299aaf797fb78cd"
+      }
+    },
+    {
+      "frame": 12,
+      "time": 9.796380039988376,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.20999980650930739,
+      "maxDepth": 0.42713383126827603,
+      "maxSpeed": 1.1920166460446815,
+      "weightedWaveRadius": 32.86207196623408,
+      "wetCoverage": 5869,
+      "maxEncodedDisplacement": 57.0,
+      "hashes": {
+        "surface": "579b0bcffc639a2d4b42fa8d2e1b3d786bcd80e5d8a873b01fbf08f2185576aa",
+        "distortion": "6bc691ef304dcee86bb364e35d41434ec20b3a4c4ca0e33c54e97251ff6921ff",
+        "normal": "040b44c4ad772ea34d8cf5b0da9e3ec29b9f4874744983852d5e725974aa0d7c"
+      }
+    },
+    {
+      "frame": 13,
+      "time": 10.663353265401767,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.1980055689530192,
+      "maxDepth": 0.4408640331705138,
+      "maxSpeed": 1.1101345052735643,
+      "weightedWaveRadius": 34.7208284501138,
+      "wetCoverage": 6439,
+      "maxEncodedDisplacement": 56.0,
+      "hashes": {
+        "surface": "a010bdc67333e8b17a4ab9b892f1669370846ea3f277e6a49a5cf48b9c47f2de",
+        "distortion": "682c08166c5cb3e5fb5f3a9bdbcc31b3717b63381b3ef1dc69bce86d5e0f8232",
+        "normal": "9e02ce1061b03a1f44a4c51554ebc4b310654df2ce50e31b085488e3bc2cef8b"
+      }
+    },
+    {
+      "frame": 14,
+      "time": 11.55272339877444,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.19879120882249188,
+      "maxDepth": 0.4114858503178512,
+      "maxSpeed": 1.0260644203130662,
+      "weightedWaveRadius": 36.26679369833943,
+      "wetCoverage": 6854,
+      "maxEncodedDisplacement": 54.0,
+      "hashes": {
+        "surface": "ca23c82524969dd03063bac0de9aa0612d4af1a7855938a2e37e4124bb467a2e",
+        "distortion": "9f41588508db4d29fbd594966422a127d1502ee0ccf7d31e723c51e83363be6f",
+        "normal": "a91bb39179887a20ab9cfca6d4b2be9d768d0b4c48a346abf814578c6778ca21"
+      }
+    },
+    {
+      "frame": 15,
+      "time": 12.46222738320363,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.1893067118816983,
+      "maxDepth": 0.40591969561703667,
+      "maxSpeed": 0.9420607645270666,
+      "weightedWaveRadius": 37.698362887614344,
+      "wetCoverage": 7298,
+      "maxEncodedDisplacement": 53.0,
+      "hashes": {
+        "surface": "c0d09e399a2494cc244337b8dbd80d325e5be42f87e1625dc8879b1e6dbd644d",
+        "distortion": "9a7c945153021ef7d9b7be7359de1dbac0dc2a7c7ce4d8855d65b800068802ca",
+        "normal": "1501868f86bc94aa7352fc902c9c7ae7982a5ff8f6678aed8cac0371f29f238b"
+      }
+    },
+    {
+      "frame": 16,
+      "time": 13.394565832566606,
+      "mass": 14394.061249345583,
+      "massRelativeError": 1.263708255811789e-16,
+      "minDepth": 0.17896727698270837,
+      "maxDepth": 0.4043692053702554,
+      "maxSpeed": 0.8594228902841846,
+      "weightedWaveRadius": 39.13713212454523,
+      "wetCoverage": 8006,
+      "maxEncodedDisplacement": 51.0,
+      "hashes": {
+        "surface": "4a4ddec86d021e707c58d89812e0a9dee2f039d3fd0fb819e75255dd06f07b60",
+        "distortion": "a883d569fd119e98218b0e66bbd9f866c437d8211788c846472a92dd58466206",
+        "normal": "63409389e60ae7404234afd145b17260449414666a48e6849e21db1fb7e80116"
+      }
+    },
+    {
+      "frame": 17,
+      "time": 14.344261182248983,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.1683515721638726,
+      "maxDepth": 0.393792143248892,
+      "maxSpeed": 0.8283443786088829,
+      "weightedWaveRadius": 40.517873466676186,
+      "wetCoverage": 8467,
+      "maxEncodedDisplacement": 50.0,
+      "hashes": {
+        "surface": "50fd62f4390337dca5052d2fccc1fdbb9d433fbb87d5483295a3e59cddaa13cd",
+        "distortion": "f9c3cf077d56f9060f57b0fe9f05b32e5f6f6e142cc3a0074980541ad3de0240",
+        "normal": "ea6c7ae6b25d0590924bebe1bda5c7ba7c5449357920e1255d3be82811f85570"
+      }
+    },
+    {
+      "frame": 18,
+      "time": 15.311092383583478,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.15827983262913434,
+      "maxDepth": 0.38724480368317354,
+      "maxSpeed": 0.7954499235034254,
+      "weightedWaveRadius": 41.93717812651257,
+      "wetCoverage": 8973,
+      "maxEncodedDisplacement": 48.0,
+      "hashes": {
+        "surface": "bb6c0cdd612e139674476a68cd830fe1809bf6da9bc84382274400b1075a0164",
+        "distortion": "e975a76720edc66d29e2839b74de7b9a581dcbee4a113201df94a83412cabd7b",
+        "normal": "8cbc87dfe9b973081b31f509d3781b4fac418e93d7f767c62327a345278ce356"
+      }
+    },
+    {
+      "frame": 19,
+      "time": 16.293795470383944,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.14916748729437745,
+      "maxDepth": 0.38070390254911896,
+      "maxSpeed": 0.7603060333940239,
+      "weightedWaveRadius": 43.40296776784917,
+      "wetCoverage": 9877,
+      "maxEncodedDisplacement": 47.0,
+      "hashes": {
+        "surface": "ac1632412d023f7967d54f139d35e51eb816ee362d92e8661025321f3426be6a",
+        "distortion": "d18c98bb72141f0fb03a34dfa5bde3007bba535aaa19a73d744e3c21d01fd62a",
+        "normal": "6e08ceddc9380971d15d6eae1f823f17e3e57a9a353e52aefa26c43e0c193020"
+      }
+    },
+    {
+      "frame": 20,
+      "time": 17.29214377484997,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.14098817556510107,
+      "maxDepth": 0.3742991960601034,
+      "maxSpeed": 0.733857563831825,
+      "weightedWaveRadius": 44.8697907879282,
+      "wetCoverage": 10384,
+      "maxEncodedDisplacement": 46.0,
+      "hashes": {
+        "surface": "89569068ba6b8d6eb0ba144b0ec395f82a216b61fa595e15bbdadb397ea8920d",
+        "distortion": "00543d974445fdd975084be68070cc7781bf343740325720b08630303b931a33",
+        "normal": "b327ae2f70f7ce92f9115f5c84f7eeff6ca70770e6ac65cad574b9824e124a6e"
+      }
+    },
+    {
+      "frame": 21,
+      "time": 18.306984738289927,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.13363943822204918,
+      "maxDepth": 0.3679956726753884,
+      "maxSpeed": 0.7104845423607891,
+      "weightedWaveRadius": 46.39194658120036,
+      "wetCoverage": 10915,
+      "maxEncodedDisplacement": 45.0,
+      "hashes": {
+        "surface": "35ab1bede7b41e3731977a6f244d5c469ea1badb01a49f24d1780a397df0cc04",
+        "distortion": "e06b50fcb7a69c424e2aa1765f9a34c80c11a646b42ba6d5f637ac5f690201bc",
+        "normal": "eb3e4eee8108eb89355666f44f8add330b0d0e766bd2eee6af69d09ca8e11e1c"
+      }
+    },
+    {
+      "frame": 22,
+      "time": 19.339779050633066,
+      "mass": 14394.061249345583,
+      "massRelativeError": 1.263708255811789e-16,
+      "minDepth": 0.12700144945831168,
+      "maxDepth": 0.3618473718142719,
+      "maxSpeed": 0.6780839501062587,
+      "weightedWaveRadius": 47.93991667134819,
+      "wetCoverage": 11474,
+      "maxEncodedDisplacement": 46.0,
+      "hashes": {
+        "surface": "17c70932d72a6c58bf29c55baf570602b253834789389c7fcbaa750f39989c04",
+        "distortion": "6bc69d40c447cdc8eba0955e0fab2e199aa56c7d77cd993bfe6caa2514181f5f",
+        "normal": "6b316486291a3d65f1789a846e2bb653682cdc98da4a67dab61805955d91138a"
+      }
+    },
+    {
+      "frame": 23,
+      "time": 20.390973024241426,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.12065588269328247,
+      "maxDepth": 0.35597597484458743,
+      "maxSpeed": 0.6611819023461194,
+      "weightedWaveRadius": 49.51526014469149,
+      "wetCoverage": 12446,
+      "maxEncodedDisplacement": 49.0,
+      "hashes": {
+        "surface": "b0b0bc6374d5f27b022df41085650e8913b1a5c11b0f5a2a2469c6f9715e4e5b",
+        "distortion": "0675e4dd5e4979cccd390b6d30f0dcaa6c68bcc01269934895f4beafc6fc2b2d",
+        "normal": "23b10a7663333980b7041de0abee8df8671855c987f88865984d999632c62802"
+      }
+    },
+    {
+      "frame": 24,
+      "time": 21.46022859171451,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.11484235612129785,
+      "maxDepth": 0.35045190942842763,
+      "maxSpeed": 0.6349359564269526,
+      "weightedWaveRadius": 51.07083709278048,
+      "wetCoverage": 13034,
+      "maxEncodedDisplacement": 50.0,
+      "hashes": {
+        "surface": "1a33a154b10452b87ebd958cd222bcec2ef896b2a4acf480af0cb3841c2dd94d",
+        "distortion": "a80036395ba8a782afc569d4052e71be0c1121c5e2ad3e40750a6a7f14f6b890",
+        "normal": "f5114f9e2ab4c95a02e88626ddb0ac83d8e7104b4c0b8df0477c54115d56bb4a"
+      }
+    },
+    {
+      "frame": 25,
+      "time": 22.50006725522407,
+      "mass": 14394.061249345583,
+      "massRelativeError": 1.263708255811789e-16,
+      "minDepth": 0.10966497240007218,
+      "maxDepth": 0.3723092867294996,
+      "maxSpeed": 0.790941853585344,
+      "weightedWaveRadius": 52.57142988728596,
+      "wetCoverage": 13652,
+      "maxEncodedDisplacement": 49.0,
+      "hashes": {
+        "surface": "2e35733dd76b9b7a9c84e2dbce10471e933294a1e3e5c9cf204ffb40f063674d",
+        "distortion": "c5fdcf0e31f7e30257dcc137220284bb4fb6f6da82ccfe4fc258b39b740c1440",
+        "normal": "06c8432a10adb36d08240ec339bbd29e1143a350e35d61fd66c603ebea8681fe"
+      }
+    },
+    {
+      "frame": 26,
+      "time": 23.55577081460676,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.10479479182150064,
+      "maxDepth": 0.3424368631990261,
+      "maxSpeed": 0.7914747176717954,
+      "weightedWaveRadius": 54.06509128990729,
+      "wetCoverage": 14260,
+      "maxEncodedDisplacement": 46.0,
+      "hashes": {
+        "surface": "d2e4ffc3898c37b48cb46f4a1e86de1030413b5a35288f7bf073229f5884f8ac",
+        "distortion": "0ceb317943047b4cf89912074ee0ff283242583834d46951e3e779f8622fc9bf",
+        "normal": "7adf9d46cf894a7fbc15a777c6150f26cdb3691d145bf58092c39f7a66bd6fcb"
+      }
+    },
+    {
+      "frame": 27,
+      "time": 24.6061597816684,
+      "mass": 14394.061249345583,
+      "massRelativeError": 1.263708255811789e-16,
+      "minDepth": 0.10026068506487149,
+      "maxDepth": 0.3400270740678549,
+      "maxSpeed": 0.8214257471911434,
+      "weightedWaveRadius": 55.58722488682328,
+      "wetCoverage": 14883,
+      "maxEncodedDisplacement": 42.0,
+      "hashes": {
+        "surface": "8dba88c18670a831018cc1546b6756ddb05d2dcb7506d0b880927383b1a4d4a5",
+        "distortion": "86cea4a889b07fb85241fc8a1943142d591ca6181b1cfc2257de8eb6861857e3",
+        "normal": "38224221bfef79b5734f74221115476d5590ce5d6a8f8a16463dc956a11a4df8"
+      }
+    },
+    {
+      "frame": 28,
+      "time": 25.68044440338144,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.09588054219119842,
+      "maxDepth": 0.3370202161486109,
+      "maxSpeed": 0.7586658739662869,
+      "weightedWaveRadius": 57.19687790557708,
+      "wetCoverage": 15515,
+      "maxEncodedDisplacement": 42.0,
+      "hashes": {
+        "surface": "15c3d1d1c07ca639238011869ff2f12f2b04a9d2b9b7f6315ef3b2875a579288",
+        "distortion": "e69ea22f806d41a098855e59f69d2745ed5711dcaed0d1c072229bb34bf83b8d",
+        "normal": "a51cbfbaea2d5f0e69967281a2f6cb47a481eced2e6a9468086529a4505c6cf0"
+      }
+    },
+    {
+      "frame": 29,
+      "time": 26.77835758824152,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.09170001632944144,
+      "maxDepth": 0.33607654468887377,
+      "maxSpeed": 0.6885171946770777,
+      "weightedWaveRadius": 58.81002218040295,
+      "wetCoverage": 16179,
+      "maxEncodedDisplacement": 42.0,
+      "hashes": {
+        "surface": "a9c0ca77528a7cffdd6c992a67f4b7448cdb323b91baae907b1c749c725d96ed",
+        "distortion": "4ef892bbf03ee437a6ca38fe19a8143b6701c3567101ec102e3f66af66ade929",
+        "normal": "93e84cc54d98f64e2c9222e6dd2a78a963ecd24c3373a69701cd71b8c2a880c8"
+      }
+    },
+    {
+      "frame": 30,
+      "time": 27.89825941670493,
+      "mass": 14394.061249345583,
+      "massRelativeError": 1.263708255811789e-16,
+      "minDepth": 0.08781382912307083,
+      "maxDepth": 0.3338695569907694,
+      "maxSpeed": 0.6222962507421111,
+      "weightedWaveRadius": 60.42058302486709,
+      "wetCoverage": 16862,
+      "maxEncodedDisplacement": 39.0,
+      "hashes": {
+        "surface": "85505f39bcb29d2ef72c3e11555e9712f7ebbd4800152418c6a4554172f1136e",
+        "distortion": "ae932d0f8d9dd91897639ec0f60d6104cec5db351c45c493d27ee73ffe396606",
+        "normal": "26fe4f366f6bc98bbe197b363b60f6425460bfa7c2da1818f947c1a1b9f849e1"
+      }
+    },
+    {
+      "frame": 31,
+      "time": 29.037898555335477,
+      "mass": 14394.061249345583,
+      "massRelativeError": 1.263708255811789e-16,
+      "minDepth": 0.08421105407063868,
+      "maxDepth": 0.3304630241330815,
+      "maxSpeed": 0.6009271726013596,
+      "weightedWaveRadius": 62.0349884279308,
+      "wetCoverage": 17603,
+      "maxEncodedDisplacement": 37.0,
+      "hashes": {
+        "surface": "135eedbb669d16bb012c679c2a59142884c09c50496a40996a47e27415518564",
+        "distortion": "29e1eb3496e9ef4ddad7db4c7e6c792b7bcfb5a4f1cc8e23566cfb0cd3d3adbc",
+        "normal": "7b51c2074580d6a6cdd74c3fc54d880dcd4ad915a36a951f2cf52f2c1017364f"
+      }
+    },
+    {
+      "frame": 32,
+      "time": 30.195408646100525,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.08092322574531922,
+      "maxDepth": 0.3262937011676627,
+      "maxSpeed": 0.6067223857659234,
+      "weightedWaveRadius": 63.657270335039584,
+      "wetCoverage": 18361,
+      "maxEncodedDisplacement": 37.0,
+      "hashes": {
+        "surface": "c876eaec54de1dc492b5217fbe3870903f5433acd15dd8df84b34b497a4276b1",
+        "distortion": "96f483521c1deb75d235f0fb2041b7fc0b9574937ef24e7518a21dfb17dffb40",
+        "normal": "9217a387732d1de7072365d323668c9c4be22c9e2063decbd8774b2ddd9467cc"
+      }
+    },
+    {
+      "frame": 33,
+      "time": 31.369818076616628,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.07794718756968631,
+      "maxDepth": 0.32178800378431105,
+      "maxSpeed": 0.5879526569929642,
+      "weightedWaveRadius": 65.28896114119802,
+      "wetCoverage": 19159,
+      "maxEncodedDisplacement": 36.0,
+      "hashes": {
+        "surface": "e5aa59cc760d2323270599f8628fa1e55a7705c758c0d5a3833f917dad9d8a64",
+        "distortion": "cdfc760cc6f24f6d8a458127d3c1d0294a115778b971700f5ff5987ddb7e9a35",
+        "normal": "7a7fc2f1dd43b4a6a10b5739e08444df1d79a28db93d1a5a89d143d51a433d47"
+      }
+    },
+    {
+      "frame": 34,
+      "time": 32.5606758551507,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.07527477387740711,
+      "maxDepth": 0.31725515171773966,
+      "maxSpeed": 0.5527252936417203,
+      "weightedWaveRadius": 66.92823784875392,
+      "wetCoverage": 19993,
+      "maxEncodedDisplacement": 34.0,
+      "hashes": {
+        "surface": "14268f9125aba4b3daa03fa89cfce760a72c3c673145342b9137aa309c4e7790",
+        "distortion": "fefde05978ad1a0c10ee548b17585e16b663d1dd2b086c24e569d36e5a610377",
+        "normal": "cb523016b6fed66a4d037b31eac2a8bd7d6a3f510214e6c443034ce55df798ab"
+      }
+    },
+    {
+      "frame": 35,
+      "time": 33.767863231986986,
+      "mass": 14394.061249345583,
+      "massRelativeError": 1.263708255811789e-16,
+      "minDepth": 0.07290072534983741,
+      "maxDepth": 0.31291637526194,
+      "maxSpeed": 0.5085638896584137,
+      "weightedWaveRadius": 68.57166248814063,
+      "wetCoverage": 20777,
+      "maxEncodedDisplacement": 29.0,
+      "hashes": {
+        "surface": "175580c3359c592edc1a30325f6f2ca4a17b09c6e9f29d72e4d5ef8ac7cb88f2",
+        "distortion": "f251b2efaa6f3ae1c7f72cd5de76d9cea3145601e28bb160280a57e3463d5d76",
+        "normal": "3bc833f05a8421c5db922bbec80e3c8f64bacde149682c00621a42beab913882"
+      }
+    },
+    {
+      "frame": 36,
+      "time": 34.99135553495411,
+      "mass": 14394.061249345583,
+      "massRelativeError": 1.263708255811789e-16,
+      "minDepth": 0.07085017706358909,
+      "maxDepth": 0.308738854121987,
+      "maxSpeed": 0.4622041880944766,
+      "weightedWaveRadius": 70.21804739613792,
+      "wetCoverage": 21599,
+      "maxEncodedDisplacement": 24.0,
+      "hashes": {
+        "surface": "1efb059e074615446116b2c091436c0aea944ad283c3a220908b6223ad0bc545",
+        "distortion": "c1f7ec18f805028337f763abe19f662db9c2fe5a9202b53328271d2bf665fd73",
+        "normal": "ee55fe6144cf36ed0872f592a35b7037480d1c89a380b1c8f0b77bc84031b03e"
+      }
+    },
+    {
+      "frame": 37,
+      "time": 36.230850615836225,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.06914859566302196,
+      "maxDepth": 0.30479545094117566,
+      "maxSpeed": 0.4442939503271997,
+      "weightedWaveRadius": 71.8652766067448,
+      "wetCoverage": 22411,
+      "maxEncodedDisplacement": 19.0,
+      "hashes": {
+        "surface": "3b3d5f8331595aebadd2c06e0954e0fbc10617da6a69854b553086a12745dbe1",
+        "distortion": "e52ccf2976c85aff8926f5b978d1d3915e78a8972ad2c02f90a719c893406975",
+        "normal": "79caba5b786e255b14ac9f6635998b541081ff54e7481d9ecb259407141fec52"
+      }
+    },
+    {
+      "frame": 38,
+      "time": 37.484852039982165,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.06784393225052132,
+      "maxDepth": 0.3011955827288987,
+      "maxSpeed": 0.4272315133970017,
+      "weightedWaveRadius": 73.50927132284382,
+      "wetCoverage": 23202,
+      "maxEncodedDisplacement": 15.0,
+      "hashes": {
+        "surface": "88d0796fdfb623c681fd41d73db7ee223fb6387c173bb4464dcb24f73efa7622",
+        "distortion": "f517d591ed754c56a889a6183179f1570d3ba755f34e49ea1e6d234c41d5c258",
+        "normal": "ba8c3ba8beae6e5119ed97a3aadfe1ab0ba1896c06d9bd1b0fe3e308673f78d9"
+      }
+    },
+    {
+      "frame": 39,
+      "time": 38.75316997833902,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.06701879042485458,
+      "maxDepth": 0.2986498270927369,
+      "maxSpeed": 0.41147229526263707,
+      "weightedWaveRadius": 75.14840147298027,
+      "wetCoverage": 23950,
+      "maxEncodedDisplacement": 11.0,
+      "hashes": {
+        "surface": "3cdc5e42520a9dd11fb32d4bf762903217724d03bf9a87b55528ef2d32740dbe",
+        "distortion": "0a56b1d030669c7dcc96a55f42b26485018ad72a7b4ae10163b7e01e9a5923e3",
+        "normal": "3ec24c18a2b216ca930733222b7dcd2882485ca2b887dc53bd2b1f44b0d4ea18"
+      }
+    },
+    {
+      "frame": 40,
+      "time": 40.03579455011725,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.06682484144692917,
+      "maxDepth": 0.2957625400797262,
+      "maxSpeed": 0.39787856020768825,
+      "weightedWaveRadius": 76.78312386085096,
+      "wetCoverage": 24512,
+      "maxEncodedDisplacement": 7.0,
+      "hashes": {
+        "surface": "1c02f29c141f6a55668ffc36d7e30df0bd8444f90e5495a2983ead16fe913e29",
+        "distortion": "378a8299c4a6cd4a0b2df6698c407d4df8c31854a5ab5ef31bee0a7bdf8296c9",
+        "normal": "fcb75c3c8fa4221c5f6382c9d272392bd178ff37d8a4e7bc9b2086ab55e1da4b"
+      }
+    },
+    {
+      "frame": 41,
+      "time": 41.332651364762555,
+      "mass": 14394.061249345583,
+      "massRelativeError": 1.263708255811789e-16,
+      "minDepth": 0.06757727678403803,
+      "maxDepth": 0.2928954103664684,
+      "maxSpeed": 0.38502732760919617,
+      "weightedWaveRadius": 78.4176313554037,
+      "wetCoverage": 0,
+      "maxEncodedDisplacement": 4.0,
+      "hashes": {
+        "surface": "6613c456220430a47df569f02fe47206c11e5a6a7282c7ece1349b622988f84f",
+        "distortion": "1592c538f98d9e105543aeacb1897ce8fd865732cefe3824ee094f7cf4cafa1c",
+        "normal": "3df2b230d695703c5c798fde9500aed48a36927c36e52b43e6097b07c50b39cf"
+      }
+    },
+    {
+      "frame": 42,
+      "time": 42.64359951313279,
+      "mass": 14394.061249345581,
+      "massRelativeError": 0.0,
+      "minDepth": 0.07004997998378014,
+      "maxDepth": 0.29011102926744936,
+      "maxSpeed": 0.3728268267153091,
+      "weightedWaveRadius": 80.05851465020704,
+      "wetCoverage": 0,
+      "maxEncodedDisplacement": 0.0,
+      "hashes": {
+        "surface": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f",
+        "distortion": "9b6dddd585487e29eb4991c4a315172f8b58a98c4abc854ac8c906481e7f17e7",
+        "normal": "8fbdb4fe8a30d633fbe7322675f509afb79983759cd56763fea76c885f0d04e8"
+      }
+    }
+  ],
+  "secondaryLandingImpulses": [
+    {
+      "frame": 13,
+      "gridX": -35,
+      "gridY": -18,
+      "amplitude": 0.2
+    },
+    {
+      "frame": 16,
+      "gridX": 42,
+      "gridY": 22,
+      "amplitude": 0.2
+    },
+    {
+      "frame": 19,
+      "gridX": -57,
+      "gridY": 16,
+      "amplitude": 0.17
+    },
+    {
+      "frame": 23,
+      "gridX": 63,
+      "gridY": -24,
+      "amplitude": 0.16
+    },
+    {
+      "frame": 25,
+      "gridX": 30,
+      "gridY": 45,
+      "amplitude": 0.15
+    },
+    {
+      "frame": 27,
+      "gridX": -20,
+      "gridY": -44,
+      "amplitude": 0.14
+    }
+  ],
+  "maxCfl": 0.42000000000000004,
+  "maxRelativeMassError": 1.263708255811789e-16,
+  "projectionY": 0.6,
+  "displacementEncoding": "RG signed around 128, B surface height perturbation encoded, A water coverage; neutral transparent outside; scale chosen by consumer"
+}

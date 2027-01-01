@@ -1,0 +1,4767 @@
+{
+  "scope": "six independent candidate groups; preview-only native Roland male rig, no formal production registration",
+  "snapshot": {
+    "indexSha256": "8ba1e4b15c842b1b06d3e7c8490a2b9a9e1b27ae89ad66d1b321c8b828dce2b9",
+    "role": "roland",
+    "body": "male",
+    "slotReferenceSha256": "9bb654303b4557495c35389e5ea2eb4d4c2794f4242e12712918c34c9600bbcb"
+  },
+  "candidates": [
+    {
+      "id": "dawnsteel-coat",
+      "name": "晨钢层甲",
+      "slot": "coat",
+      "body": "male",
+      "views": {
+        "down": {
+          "body": {
+            "texture": "atoms/dawnsteel-body-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              152,
+              198
+            ],
+            "mirrored": false,
+            "anchor": [
+              576,
+              641.779,
+              0
+            ],
+            "pivot": [
+              71.5,
+              0
+            ],
+            "referenceSize": [
+              143,
+              117
+            ]
+          },
+          "nearArm": {
+            "texture": "atoms/dawnsteel-upper-sleeve-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              108,
+              175
+            ],
+            "mirrored": false,
+            "anchor": [
+              697.763,
+              701.862,
+              -4
+            ],
+            "pivot": [
+              27.306,
+              22.632
+            ],
+            "referenceSize": [
+              56,
+              86
+            ]
+          },
+          "farArm": {
+            "texture": "atoms/dawnsteel-upper-sleeve-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              108,
+              175
+            ],
+            "mirrored": true,
+            "anchor": [
+              454.237,
+              701.862,
+              4
+            ],
+            "pivot": [
+              28.694,
+              22.632
+            ],
+            "referenceSize": [
+              56,
+              86
+            ]
+          },
+          "nearHand": {
+            "texture": "atoms/dawnsteel-lower-sleeve-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              76,
+              181
+            ],
+            "mirrored": false,
+            "anchor": [
+              705.275,
+              809.295,
+              -4
+            ],
+            "pivot": [
+              27.306,
+              9.653
+            ],
+            "referenceSize": [
+              56,
+              101
+            ]
+          },
+          "farHand": {
+            "texture": "atoms/dawnsteel-lower-sleeve-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              76,
+              181
+            ],
+            "mirrored": true,
+            "anchor": [
+              446.725,
+              809.295,
+              4
+            ],
+            "pivot": [
+              28.694,
+              9.653
+            ],
+            "referenceSize": [
+              56,
+              101
+            ]
+          }
+        },
+        "se": {
+          "body": {
+            "texture": "atoms/dawnsteel-body-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              150,
+              198
+            ],
+            "mirrored": false,
+            "anchor": [
+              576,
+              642.996,
+              0
+            ],
+            "pivot": [
+              66.5,
+              0
+            ],
+            "referenceSize": [
+              133,
+              114
+            ]
+          },
+          "nearArm": {
+            "texture": "atoms/dawnsteel-upper-sleeve-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              110,
+              180
+            ],
+            "mirrored": false,
+            "anchor": [
+              483.004,
+              703.018,
+              3
+            ],
+            "pivot": [
+              27.55,
+              22.614
+            ],
+            "referenceSize": [
+              57,
+              87
+            ]
+          },
+          "farArm": {
+            "texture": "atoms/dawnsteel-upper-sleeve-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              110,
+              180
+            ],
+            "mirrored": false,
+            "anchor": [
+              668.996,
+              703.018,
+              3
+            ],
+            "pivot": [
+              27.55,
+              22.614
+            ],
+            "referenceSize": [
+              57,
+              87
+            ]
+          },
+          "nearHand": {
+            "texture": "atoms/dawnsteel-lower-sleeve-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              77,
+              178
+            ],
+            "mirrored": false,
+            "anchor": [
+              477.314,
+              811.588,
+              -9
+            ],
+            "pivot": [
+              27.55,
+              9.611
+            ],
+            "referenceSize": [
+              57,
+              100
+            ]
+          },
+          "farHand": {
+            "texture": "atoms/dawnsteel-lower-sleeve-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              77,
+              178
+            ],
+            "mirrored": false,
+            "anchor": [
+              663.306,
+              811.588,
+              -9
+            ],
+            "pivot": [
+              27.55,
+              9.611
+            ],
+            "referenceSize": [
+              57,
+              100
+            ]
+          }
+        },
+        "right": {
+          "body": {
+            "texture": "atoms/dawnsteel-body-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              119,
+              196
+            ],
+            "mirrored": false,
+            "anchor": [
+              576,
+              643.013,
+              0
+            ],
+            "pivot": [
+              55,
+              0
+            ],
+            "referenceSize": [
+              110,
+              118
+            ]
+          },
+          "nearArm": {
+            "texture": "atoms/dawnsteel-upper-sleeve-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              102,
+              183
+            ],
+            "mirrored": false,
+            "anchor": [
+              555.533,
+              702.989,
+              3
+            ],
+            "pivot": [
+              28.017,
+              22.621
+            ],
+            "referenceSize": [
+              57,
+              82
+            ]
+          },
+          "farArm": {
+            "texture": "atoms/dawnsteel-upper-sleeve-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              102,
+              183
+            ],
+            "mirrored": false,
+            "anchor": [
+              596.467,
+              702.989,
+              3
+            ],
+            "pivot": [
+              28.017,
+              22.621
+            ],
+            "referenceSize": [
+              57,
+              82
+            ]
+          },
+          "nearHand": {
+            "texture": "atoms/dawnsteel-lower-sleeve-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              69,
+              181
+            ],
+            "mirrored": false,
+            "anchor": [
+              550.321,
+              802.434,
+              -9
+            ],
+            "pivot": [
+              28.017,
+              9.609
+            ],
+            "referenceSize": [
+              57,
+              104
+            ]
+          },
+          "farHand": {
+            "texture": "atoms/dawnsteel-lower-sleeve-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              69,
+              181
+            ],
+            "mirrored": false,
+            "anchor": [
+              591.255,
+              802.434,
+              -9
+            ],
+            "pivot": [
+              28.017,
+              9.609
+            ],
+            "referenceSize": [
+              57,
+              104
+            ]
+          }
+        },
+        "ne": {
+          "body": {
+            "texture": "atoms/dawnsteel-body-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              131,
+              195
+            ],
+            "mirrored": false,
+            "anchor": [
+              576,
+              641.896,
+              0
+            ],
+            "pivot": [
+              66.5,
+              0
+            ],
+            "referenceSize": [
+              133,
+              121
+            ]
+          },
+          "nearArm": {
+            "texture": "atoms/dawnsteel-upper-sleeve-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              107,
+              179
+            ],
+            "mirrored": false,
+            "anchor": [
+              668.949,
+              701.979,
+              3
+            ],
+            "pivot": [
+              27.306,
+              22.632
+            ],
+            "referenceSize": [
+              56,
+              86
+            ]
+          },
+          "farArm": {
+            "texture": "atoms/dawnsteel-upper-sleeve-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              107,
+              179
+            ],
+            "mirrored": false,
+            "anchor": [
+              483.051,
+              701.979,
+              3
+            ],
+            "pivot": [
+              27.306,
+              22.632
+            ],
+            "referenceSize": [
+              56,
+              86
+            ]
+          },
+          "nearHand": {
+            "texture": "atoms/dawnsteel-lower-sleeve-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              70,
+              179
+            ],
+            "mirrored": false,
+            "anchor": [
+              663.312,
+              809.527,
+              -9
+            ],
+            "pivot": [
+              27.306,
+              9.653
+            ],
+            "referenceSize": [
+              56,
+              101
+            ]
+          },
+          "farHand": {
+            "texture": "atoms/dawnsteel-lower-sleeve-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              70,
+              179
+            ],
+            "mirrored": false,
+            "anchor": [
+              477.415,
+              809.527,
+              -9
+            ],
+            "pivot": [
+              27.306,
+              9.653
+            ],
+            "referenceSize": [
+              56,
+              101
+            ]
+          }
+        },
+        "up": {
+          "body": {
+            "texture": "atoms/dawnsteel-body-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              150,
+              197
+            ],
+            "mirrored": false,
+            "anchor": [
+              576,
+              630.913,
+              0
+            ],
+            "pivot": [
+              71.75,
+              0
+            ],
+            "referenceSize": [
+              144,
+              114
+            ]
+          },
+          "nearArm": {
+            "texture": "atoms/dawnsteel-upper-sleeve-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              116,
+              178
+            ],
+            "mirrored": false,
+            "anchor": [
+              697.933,
+              690.828,
+              -4
+            ],
+            "pivot": [
+              27.55,
+              22.581
+            ],
+            "referenceSize": [
+              57,
+              88
+            ]
+          },
+          "farArm": {
+            "texture": "atoms/dawnsteel-upper-sleeve-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              116,
+              178
+            ],
+            "mirrored": true,
+            "anchor": [
+              454.067,
+              690.828,
+              4
+            ],
+            "pivot": [
+              28.95,
+              22.581
+            ],
+            "referenceSize": [
+              57,
+              88
+            ]
+          },
+          "nearHand": {
+            "texture": "atoms/dawnsteel-lower-sleeve-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              74,
+              181
+            ],
+            "mirrored": false,
+            "anchor": [
+              705.661,
+              801.343,
+              -4
+            ],
+            "pivot": [
+              27.55,
+              9.624
+            ],
+            "referenceSize": [
+              57,
+              99
+            ]
+          },
+          "farHand": {
+            "texture": "atoms/dawnsteel-lower-sleeve-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              74,
+              181
+            ],
+            "mirrored": true,
+            "anchor": [
+              446.339,
+              801.343,
+              4
+            ],
+            "pivot": [
+              28.95,
+              9.624
+            ],
+            "referenceSize": [
+              57,
+              99
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "dawnsteel-skirt",
+      "name": "晨钢腰甲",
+      "slot": "skirt",
+      "body": "male",
+      "views": {
+        "down": {
+          "skirt0": {
+            "texture": "atoms/dawnsteel-waist-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              178,
+              33
+            ],
+            "mirrored": false,
+            "anchor": [
+              433,
+              860.571,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              143,
+              16
+            ]
+          },
+          "skirt1": {
+            "texture": "atoms/dawnsteel-waist-down-raw.png",
+            "sourceRange": [
+              0,
+              31,
+              178,
+              65
+            ],
+            "mirrored": false,
+            "anchor": [
+              433,
+              891.238,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              143,
+              16
+            ]
+          },
+          "skirt2": {
+            "texture": "atoms/dawnsteel-waist-down-raw.png",
+            "sourceRange": [
+              0,
+              63,
+              178,
+              96
+            ],
+            "mirrored": false,
+            "anchor": [
+              433,
+              921.905,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              143,
+              16
+            ]
+          },
+          "skirt3": {
+            "texture": "atoms/dawnsteel-waist-down-raw.png",
+            "sourceRange": [
+              0,
+              95,
+              178,
+              128
+            ],
+            "mirrored": false,
+            "anchor": [
+              433,
+              952.571,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              143,
+              16
+            ]
+          },
+          "skirt4": {
+            "texture": "atoms/dawnsteel-waist-down-raw.png",
+            "sourceRange": [
+              0,
+              126,
+              178,
+              160
+            ],
+            "mirrored": false,
+            "anchor": [
+              433,
+              983.238,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              143,
+              16
+            ]
+          },
+          "skirt5": {
+            "texture": "atoms/dawnsteel-waist-down-raw.png",
+            "sourceRange": [
+              0,
+              158,
+              178,
+              190
+            ],
+            "mirrored": false,
+            "anchor": [
+              433,
+              1013.905,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              143,
+              16
+            ]
+          }
+        },
+        "se": {
+          "skirt0": {
+            "texture": "atoms/dawnsteel-waist-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              160,
+              32
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              855.904,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              16
+            ]
+          },
+          "skirt1": {
+            "texture": "atoms/dawnsteel-waist-se-raw.png",
+            "sourceRange": [
+              0,
+              30,
+              160,
+              63
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              887.404,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              17
+            ]
+          },
+          "skirt2": {
+            "texture": "atoms/dawnsteel-waist-se-raw.png",
+            "sourceRange": [
+              0,
+              61,
+              160,
+              94
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              918.904,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              17
+            ]
+          },
+          "skirt3": {
+            "texture": "atoms/dawnsteel-waist-se-raw.png",
+            "sourceRange": [
+              0,
+              92,
+              160,
+              125
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              950.404,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              17
+            ]
+          },
+          "skirt4": {
+            "texture": "atoms/dawnsteel-waist-se-raw.png",
+            "sourceRange": [
+              0,
+              123,
+              160,
+              156
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              981.904,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              17
+            ]
+          },
+          "skirt5": {
+            "texture": "atoms/dawnsteel-waist-se-raw.png",
+            "sourceRange": [
+              0,
+              154,
+              160,
+              185
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              1013.404,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              16
+            ]
+          }
+        },
+        "right": {
+          "skirt0": {
+            "texture": "atoms/dawnsteel-waist-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              126,
+              31
+            ],
+            "mirrored": false,
+            "anchor": [
+              466,
+              863.678,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              110,
+              16
+            ]
+          },
+          "skirt1": {
+            "texture": "atoms/dawnsteel-waist-right-raw.png",
+            "sourceRange": [
+              0,
+              29,
+              126,
+              61
+            ],
+            "mirrored": false,
+            "anchor": [
+              466,
+              893.845,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              110,
+              16
+            ]
+          },
+          "skirt2": {
+            "texture": "atoms/dawnsteel-waist-right-raw.png",
+            "sourceRange": [
+              0,
+              59,
+              126,
+              90
+            ],
+            "mirrored": false,
+            "anchor": [
+              466,
+              924.011,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              110,
+              16
+            ]
+          },
+          "skirt3": {
+            "texture": "atoms/dawnsteel-waist-right-raw.png",
+            "sourceRange": [
+              0,
+              89,
+              126,
+              120
+            ],
+            "mirrored": false,
+            "anchor": [
+              466,
+              954.178,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              110,
+              16
+            ]
+          },
+          "skirt4": {
+            "texture": "atoms/dawnsteel-waist-right-raw.png",
+            "sourceRange": [
+              0,
+              118,
+              126,
+              150
+            ],
+            "mirrored": false,
+            "anchor": [
+              466,
+              984.345,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              110,
+              16
+            ]
+          },
+          "skirt5": {
+            "texture": "atoms/dawnsteel-waist-right-raw.png",
+            "sourceRange": [
+              0,
+              148,
+              126,
+              178
+            ],
+            "mirrored": false,
+            "anchor": [
+              466,
+              1014.511,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              110,
+              16
+            ]
+          }
+        },
+        "ne": {
+          "skirt0": {
+            "texture": "atoms/dawnsteel-waist-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              152,
+              31
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              868.624,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              15
+            ]
+          },
+          "skirt1": {
+            "texture": "atoms/dawnsteel-waist-ne-raw.png",
+            "sourceRange": [
+              0,
+              29,
+              152,
+              60
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              897.957,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              16
+            ]
+          },
+          "skirt2": {
+            "texture": "atoms/dawnsteel-waist-ne-raw.png",
+            "sourceRange": [
+              0,
+              59,
+              152,
+              90
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              927.291,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              15
+            ]
+          },
+          "skirt3": {
+            "texture": "atoms/dawnsteel-waist-ne-raw.png",
+            "sourceRange": [
+              0,
+              88,
+              152,
+              119
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              956.624,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              15
+            ]
+          },
+          "skirt4": {
+            "texture": "atoms/dawnsteel-waist-ne-raw.png",
+            "sourceRange": [
+              0,
+              118,
+              152,
+              149
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              985.957,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              16
+            ]
+          },
+          "skirt5": {
+            "texture": "atoms/dawnsteel-waist-ne-raw.png",
+            "sourceRange": [
+              0,
+              147,
+              152,
+              177
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              1015.291,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              15
+            ]
+          }
+        },
+        "up": {
+          "skirt0": {
+            "texture": "atoms/dawnsteel-waist-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              181,
+              31
+            ],
+            "mirrored": false,
+            "anchor": [
+              432.5,
+              843.44,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              144,
+              16
+            ]
+          },
+          "skirt1": {
+            "texture": "atoms/dawnsteel-waist-up-raw.png",
+            "sourceRange": [
+              0,
+              30,
+              181,
+              61
+            ],
+            "mirrored": false,
+            "anchor": [
+              432.5,
+              874.94,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              144,
+              17
+            ]
+          },
+          "skirt2": {
+            "texture": "atoms/dawnsteel-waist-up-raw.png",
+            "sourceRange": [
+              0,
+              60,
+              181,
+              91
+            ],
+            "mirrored": false,
+            "anchor": [
+              432.5,
+              906.44,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              144,
+              17
+            ]
+          },
+          "skirt3": {
+            "texture": "atoms/dawnsteel-waist-up-raw.png",
+            "sourceRange": [
+              0,
+              90,
+              181,
+              121
+            ],
+            "mirrored": false,
+            "anchor": [
+              432.5,
+              937.94,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              144,
+              17
+            ]
+          },
+          "skirt4": {
+            "texture": "atoms/dawnsteel-waist-up-raw.png",
+            "sourceRange": [
+              0,
+              120,
+              181,
+              151
+            ],
+            "mirrored": false,
+            "anchor": [
+              432.5,
+              969.44,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              144,
+              17
+            ]
+          },
+          "skirt5": {
+            "texture": "atoms/dawnsteel-waist-up-raw.png",
+            "sourceRange": [
+              0,
+              150,
+              181,
+              180
+            ],
+            "mirrored": false,
+            "anchor": [
+              432.5,
+              1000.94,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              144,
+              16
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "dawnsteel-legs",
+      "name": "晨钢护胫靴",
+      "slot": "legs",
+      "body": "male",
+      "views": {
+        "down": {
+          "near": {
+            "texture": "atoms/dawnsteel-leg-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              72,
+              266
+            ],
+            "mirrored": false,
+            "anchor": [
+              631.769,
+              966,
+              0
+            ],
+            "pivot": [
+              27.787,
+              0
+            ],
+            "referenceSize": [
+              57,
+              177
+            ]
+          },
+          "far": {
+            "texture": "atoms/dawnsteel-leg-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              72,
+              266
+            ],
+            "mirrored": true,
+            "anchor": [
+              520.231,
+              966,
+              0
+            ],
+            "pivot": [
+              28.713,
+              0
+            ],
+            "referenceSize": [
+              57,
+              177
+            ]
+          }
+        },
+        "se": {
+          "near": {
+            "texture": "atoms/dawnsteel-leg-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              88,
+              136
+            ],
+            "mirrored": false,
+            "anchor": [
+              538.802,
+              966.888,
+              0
+            ],
+            "pivot": [
+              25.471,
+              0
+            ],
+            "referenceSize": [
+              57,
+              91
+            ]
+          },
+          "nearBoot": {
+            "texture": "atoms/dawnsteel-leg-se-raw.png",
+            "sourceRange": [
+              0,
+              109,
+              88,
+              266
+            ],
+            "mirrored": false,
+            "anchor": [
+              538.802,
+              1131.098,
+              0
+            ],
+            "pivot": [
+              25.471,
+              9.049
+            ],
+            "referenceSize": [
+              57,
+              104
+            ]
+          },
+          "far": {
+            "texture": "atoms/dawnsteel-leg-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              88,
+              136
+            ],
+            "mirrored": false,
+            "anchor": [
+              613.198,
+              966.888,
+              0
+            ],
+            "pivot": [
+              25.471,
+              0
+            ],
+            "referenceSize": [
+              57,
+              91
+            ]
+          },
+          "farBoot": {
+            "texture": "atoms/dawnsteel-leg-se-raw.png",
+            "sourceRange": [
+              0,
+              109,
+              88,
+              266
+            ],
+            "mirrored": false,
+            "anchor": [
+              613.198,
+              1131.098,
+              0
+            ],
+            "pivot": [
+              25.471,
+              9.049
+            ],
+            "referenceSize": [
+              57,
+              104
+            ]
+          }
+        },
+        "right": {
+          "near": {
+            "texture": "atoms/dawnsteel-leg-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              95,
+              139
+            ],
+            "mirrored": false,
+            "anchor": [
+              582.512,
+              966.655,
+              0
+            ],
+            "pivot": [
+              21.303,
+              0
+            ],
+            "referenceSize": [
+              57,
+              93
+            ]
+          },
+          "nearBoot": {
+            "texture": "atoms/dawnsteel-leg-right-raw.png",
+            "sourceRange": [
+              0,
+              112,
+              95,
+              266
+            ],
+            "mirrored": false,
+            "anchor": [
+              582.512,
+              1134.133,
+              0
+            ],
+            "pivot": [
+              21.303,
+              9.067
+            ],
+            "referenceSize": [
+              57,
+              102
+            ]
+          },
+          "far": {
+            "texture": "atoms/dawnsteel-leg-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              95,
+              139
+            ],
+            "mirrored": false,
+            "anchor": [
+              569.488,
+              966.655,
+              0
+            ],
+            "pivot": [
+              21.303,
+              0
+            ],
+            "referenceSize": [
+              57,
+              93
+            ]
+          },
+          "farBoot": {
+            "texture": "atoms/dawnsteel-leg-right-raw.png",
+            "sourceRange": [
+              0,
+              112,
+              95,
+              266
+            ],
+            "mirrored": false,
+            "anchor": [
+              569.488,
+              1134.133,
+              0
+            ],
+            "pivot": [
+              21.303,
+              9.067
+            ],
+            "referenceSize": [
+              57,
+              102
+            ]
+          }
+        },
+        "ne": {
+          "near": {
+            "texture": "atoms/dawnsteel-leg-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              90,
+              115
+            ],
+            "mirrored": false,
+            "anchor": [
+              613.179,
+              966.117,
+              0
+            ],
+            "pivot": [
+              24.082,
+              0
+            ],
+            "referenceSize": [
+              57,
+              77
+            ]
+          },
+          "nearBoot": {
+            "texture": "atoms/dawnsteel-leg-ne-raw.png",
+            "sourceRange": [
+              0,
+              88,
+              90,
+              265
+            ],
+            "mirrored": false,
+            "anchor": [
+              613.179,
+              1102.154,
+              0
+            ],
+            "pivot": [
+              24.082,
+              9.077
+            ],
+            "referenceSize": [
+              57,
+              118
+            ]
+          },
+          "far": {
+            "texture": "atoms/dawnsteel-leg-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              90,
+              115
+            ],
+            "mirrored": false,
+            "anchor": [
+              538.821,
+              966.117,
+              0
+            ],
+            "pivot": [
+              24.082,
+              0
+            ],
+            "referenceSize": [
+              57,
+              77
+            ]
+          },
+          "farBoot": {
+            "texture": "atoms/dawnsteel-leg-ne-raw.png",
+            "sourceRange": [
+              0,
+              88,
+              90,
+              265
+            ],
+            "mirrored": false,
+            "anchor": [
+              538.821,
+              1102.154,
+              0
+            ],
+            "pivot": [
+              24.082,
+              9.077
+            ],
+            "referenceSize": [
+              57,
+              118
+            ]
+          }
+        },
+        "up": {
+          "near": {
+            "texture": "atoms/dawnsteel-leg-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              77,
+              266
+            ],
+            "mirrored": false,
+            "anchor": [
+              631.847,
+              967,
+              0
+            ],
+            "pivot": [
+              28.033,
+              0
+            ],
+            "referenceSize": [
+              57,
+              177
+            ]
+          },
+          "far": {
+            "texture": "atoms/dawnsteel-leg-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              77,
+              266
+            ],
+            "mirrored": true,
+            "anchor": [
+              520.153,
+              967,
+              0
+            ],
+            "pivot": [
+              28.967,
+              0
+            ],
+            "referenceSize": [
+              57,
+              177
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "duskleaf-coat",
+      "name": "暮叶皮布上衣",
+      "slot": "coat",
+      "body": "male",
+      "views": {
+        "down": {
+          "body": {
+            "texture": "atoms/duskleaf-body-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              186,
+              223
+            ],
+            "mirrored": false,
+            "anchor": [
+              576,
+              641.779,
+              0
+            ],
+            "pivot": [
+              71.5,
+              0
+            ],
+            "referenceSize": [
+              143,
+              117
+            ]
+          },
+          "nearArm": {
+            "texture": "atoms/duskleaf-upper-sleeve-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              143,
+              176
+            ],
+            "mirrored": false,
+            "anchor": [
+              697.763,
+              701.862,
+              -4
+            ],
+            "pivot": [
+              27.306,
+              22.632
+            ],
+            "referenceSize": [
+              56,
+              86
+            ]
+          },
+          "farArm": {
+            "texture": "atoms/duskleaf-upper-sleeve-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              143,
+              176
+            ],
+            "mirrored": true,
+            "anchor": [
+              454.237,
+              701.862,
+              4
+            ],
+            "pivot": [
+              28.694,
+              22.632
+            ],
+            "referenceSize": [
+              56,
+              86
+            ]
+          },
+          "nearHand": {
+            "texture": "atoms/duskleaf-lower-sleeve-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              105,
+              232
+            ],
+            "mirrored": false,
+            "anchor": [
+              705.275,
+              809.295,
+              -4
+            ],
+            "pivot": [
+              27.306,
+              9.653
+            ],
+            "referenceSize": [
+              56,
+              101
+            ]
+          },
+          "farHand": {
+            "texture": "atoms/duskleaf-lower-sleeve-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              105,
+              232
+            ],
+            "mirrored": true,
+            "anchor": [
+              446.725,
+              809.295,
+              4
+            ],
+            "pivot": [
+              28.694,
+              9.653
+            ],
+            "referenceSize": [
+              56,
+              101
+            ]
+          }
+        },
+        "se": {
+          "body": {
+            "texture": "atoms/duskleaf-body-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              177,
+              224
+            ],
+            "mirrored": false,
+            "anchor": [
+              576,
+              642.996,
+              0
+            ],
+            "pivot": [
+              66.5,
+              0
+            ],
+            "referenceSize": [
+              133,
+              114
+            ]
+          },
+          "nearArm": {
+            "texture": "atoms/duskleaf-upper-sleeve-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              137,
+              178
+            ],
+            "mirrored": false,
+            "anchor": [
+              483.004,
+              703.018,
+              3
+            ],
+            "pivot": [
+              27.55,
+              22.614
+            ],
+            "referenceSize": [
+              57,
+              87
+            ]
+          },
+          "farArm": {
+            "texture": "atoms/duskleaf-upper-sleeve-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              137,
+              178
+            ],
+            "mirrored": false,
+            "anchor": [
+              668.996,
+              703.018,
+              3
+            ],
+            "pivot": [
+              27.55,
+              22.614
+            ],
+            "referenceSize": [
+              57,
+              87
+            ]
+          },
+          "nearHand": {
+            "texture": "atoms/duskleaf-lower-sleeve-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              132,
+              231
+            ],
+            "mirrored": false,
+            "anchor": [
+              477.314,
+              811.588,
+              -9
+            ],
+            "pivot": [
+              27.55,
+              9.611
+            ],
+            "referenceSize": [
+              57,
+              100
+            ]
+          },
+          "farHand": {
+            "texture": "atoms/duskleaf-lower-sleeve-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              132,
+              231
+            ],
+            "mirrored": false,
+            "anchor": [
+              663.306,
+              811.588,
+              -9
+            ],
+            "pivot": [
+              27.55,
+              9.611
+            ],
+            "referenceSize": [
+              57,
+              100
+            ]
+          }
+        },
+        "right": {
+          "body": {
+            "texture": "atoms/duskleaf-body-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              129,
+              220
+            ],
+            "mirrored": false,
+            "anchor": [
+              576,
+              643.013,
+              0
+            ],
+            "pivot": [
+              55,
+              0
+            ],
+            "referenceSize": [
+              110,
+              118
+            ]
+          },
+          "nearArm": {
+            "texture": "atoms/duskleaf-upper-sleeve-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              111,
+              178
+            ],
+            "mirrored": false,
+            "anchor": [
+              555.533,
+              702.989,
+              3
+            ],
+            "pivot": [
+              28.017,
+              22.621
+            ],
+            "referenceSize": [
+              57,
+              82
+            ]
+          },
+          "farArm": {
+            "texture": "atoms/duskleaf-upper-sleeve-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              111,
+              178
+            ],
+            "mirrored": false,
+            "anchor": [
+              596.467,
+              702.989,
+              3
+            ],
+            "pivot": [
+              28.017,
+              22.621
+            ],
+            "referenceSize": [
+              57,
+              82
+            ]
+          },
+          "nearHand": {
+            "texture": "atoms/duskleaf-lower-sleeve-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              89,
+              232
+            ],
+            "mirrored": false,
+            "anchor": [
+              550.321,
+              802.434,
+              -9
+            ],
+            "pivot": [
+              28.017,
+              9.609
+            ],
+            "referenceSize": [
+              57,
+              104
+            ]
+          },
+          "farHand": {
+            "texture": "atoms/duskleaf-lower-sleeve-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              89,
+              232
+            ],
+            "mirrored": false,
+            "anchor": [
+              591.255,
+              802.434,
+              -9
+            ],
+            "pivot": [
+              28.017,
+              9.609
+            ],
+            "referenceSize": [
+              57,
+              104
+            ]
+          }
+        },
+        "ne": {
+          "body": {
+            "texture": "atoms/duskleaf-body-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              174,
+              223
+            ],
+            "mirrored": false,
+            "anchor": [
+              576,
+              641.896,
+              0
+            ],
+            "pivot": [
+              66.5,
+              0
+            ],
+            "referenceSize": [
+              133,
+              121
+            ]
+          },
+          "nearArm": {
+            "texture": "atoms/duskleaf-upper-sleeve-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              129,
+              176
+            ],
+            "mirrored": false,
+            "anchor": [
+              668.949,
+              701.979,
+              3
+            ],
+            "pivot": [
+              27.306,
+              22.632
+            ],
+            "referenceSize": [
+              56,
+              86
+            ]
+          },
+          "farArm": {
+            "texture": "atoms/duskleaf-upper-sleeve-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              129,
+              176
+            ],
+            "mirrored": false,
+            "anchor": [
+              483.051,
+              701.979,
+              3
+            ],
+            "pivot": [
+              27.306,
+              22.632
+            ],
+            "referenceSize": [
+              56,
+              86
+            ]
+          },
+          "nearHand": {
+            "texture": "atoms/duskleaf-lower-sleeve-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              130,
+              229
+            ],
+            "mirrored": false,
+            "anchor": [
+              663.312,
+              809.527,
+              -9
+            ],
+            "pivot": [
+              27.306,
+              9.653
+            ],
+            "referenceSize": [
+              56,
+              101
+            ]
+          },
+          "farHand": {
+            "texture": "atoms/duskleaf-lower-sleeve-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              130,
+              229
+            ],
+            "mirrored": false,
+            "anchor": [
+              477.415,
+              809.527,
+              -9
+            ],
+            "pivot": [
+              27.306,
+              9.653
+            ],
+            "referenceSize": [
+              56,
+              101
+            ]
+          }
+        },
+        "up": {
+          "body": {
+            "texture": "atoms/duskleaf-body-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              190,
+              224
+            ],
+            "mirrored": false,
+            "anchor": [
+              576,
+              630.913,
+              0
+            ],
+            "pivot": [
+              71.75,
+              0
+            ],
+            "referenceSize": [
+              144,
+              114
+            ]
+          },
+          "nearArm": {
+            "texture": "atoms/duskleaf-upper-sleeve-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              160,
+              176
+            ],
+            "mirrored": false,
+            "anchor": [
+              697.933,
+              690.828,
+              -4
+            ],
+            "pivot": [
+              27.55,
+              22.581
+            ],
+            "referenceSize": [
+              57,
+              88
+            ]
+          },
+          "farArm": {
+            "texture": "atoms/duskleaf-upper-sleeve-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              160,
+              176
+            ],
+            "mirrored": true,
+            "anchor": [
+              454.067,
+              690.828,
+              4
+            ],
+            "pivot": [
+              28.95,
+              22.581
+            ],
+            "referenceSize": [
+              57,
+              88
+            ]
+          },
+          "nearHand": {
+            "texture": "atoms/duskleaf-lower-sleeve-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              109,
+              231
+            ],
+            "mirrored": false,
+            "anchor": [
+              705.661,
+              801.343,
+              -4
+            ],
+            "pivot": [
+              27.55,
+              9.624
+            ],
+            "referenceSize": [
+              57,
+              99
+            ]
+          },
+          "farHand": {
+            "texture": "atoms/duskleaf-lower-sleeve-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              109,
+              231
+            ],
+            "mirrored": true,
+            "anchor": [
+              446.339,
+              801.343,
+              4
+            ],
+            "pivot": [
+              28.95,
+              9.624
+            ],
+            "referenceSize": [
+              57,
+              99
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "duskleaf-skirt",
+      "name": "暮叶腰封",
+      "slot": "skirt",
+      "body": "male",
+      "views": {
+        "down": {
+          "skirt0": {
+            "texture": "atoms/duskleaf-waist-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              224,
+              28
+            ],
+            "mirrored": false,
+            "anchor": [
+              433,
+              860.571,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              143,
+              16
+            ]
+          },
+          "skirt1": {
+            "texture": "atoms/duskleaf-waist-down-raw.png",
+            "sourceRange": [
+              0,
+              27,
+              224,
+              55
+            ],
+            "mirrored": false,
+            "anchor": [
+              433,
+              891.238,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              143,
+              16
+            ]
+          },
+          "skirt2": {
+            "texture": "atoms/duskleaf-waist-down-raw.png",
+            "sourceRange": [
+              0,
+              54,
+              224,
+              82
+            ],
+            "mirrored": false,
+            "anchor": [
+              433,
+              921.905,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              143,
+              16
+            ]
+          },
+          "skirt3": {
+            "texture": "atoms/duskleaf-waist-down-raw.png",
+            "sourceRange": [
+              0,
+              81,
+              224,
+              109
+            ],
+            "mirrored": false,
+            "anchor": [
+              433,
+              952.571,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              143,
+              16
+            ]
+          },
+          "skirt4": {
+            "texture": "atoms/duskleaf-waist-down-raw.png",
+            "sourceRange": [
+              0,
+              108,
+              224,
+              136
+            ],
+            "mirrored": false,
+            "anchor": [
+              433,
+              983.238,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              143,
+              16
+            ]
+          },
+          "skirt5": {
+            "texture": "atoms/duskleaf-waist-down-raw.png",
+            "sourceRange": [
+              0,
+              135,
+              224,
+              162
+            ],
+            "mirrored": false,
+            "anchor": [
+              433,
+              1013.905,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              143,
+              16
+            ]
+          }
+        },
+        "se": {
+          "skirt0": {
+            "texture": "atoms/duskleaf-waist-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              190,
+              29
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              855.904,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              16
+            ]
+          },
+          "skirt1": {
+            "texture": "atoms/duskleaf-waist-se-raw.png",
+            "sourceRange": [
+              0,
+              27,
+              190,
+              56
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              887.404,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              17
+            ]
+          },
+          "skirt2": {
+            "texture": "atoms/duskleaf-waist-se-raw.png",
+            "sourceRange": [
+              0,
+              55,
+              190,
+              84
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              918.904,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              17
+            ]
+          },
+          "skirt3": {
+            "texture": "atoms/duskleaf-waist-se-raw.png",
+            "sourceRange": [
+              0,
+              82,
+              190,
+              111
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              950.404,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              17
+            ]
+          },
+          "skirt4": {
+            "texture": "atoms/duskleaf-waist-se-raw.png",
+            "sourceRange": [
+              0,
+              110,
+              190,
+              139
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              981.904,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              17
+            ]
+          },
+          "skirt5": {
+            "texture": "atoms/duskleaf-waist-se-raw.png",
+            "sourceRange": [
+              0,
+              137,
+              190,
+              165
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              1013.404,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              16
+            ]
+          }
+        },
+        "right": {
+          "skirt0": {
+            "texture": "atoms/duskleaf-waist-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              135,
+              29
+            ],
+            "mirrored": false,
+            "anchor": [
+              466,
+              863.678,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              110,
+              16
+            ]
+          },
+          "skirt1": {
+            "texture": "atoms/duskleaf-waist-right-raw.png",
+            "sourceRange": [
+              0,
+              27,
+              135,
+              57
+            ],
+            "mirrored": false,
+            "anchor": [
+              466,
+              893.845,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              110,
+              16
+            ]
+          },
+          "skirt2": {
+            "texture": "atoms/duskleaf-waist-right-raw.png",
+            "sourceRange": [
+              0,
+              55,
+              135,
+              84
+            ],
+            "mirrored": false,
+            "anchor": [
+              466,
+              924.011,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              110,
+              16
+            ]
+          },
+          "skirt3": {
+            "texture": "atoms/duskleaf-waist-right-raw.png",
+            "sourceRange": [
+              0,
+              83,
+              135,
+              112
+            ],
+            "mirrored": false,
+            "anchor": [
+              466,
+              954.178,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              110,
+              16
+            ]
+          },
+          "skirt4": {
+            "texture": "atoms/duskleaf-waist-right-raw.png",
+            "sourceRange": [
+              0,
+              110,
+              135,
+              140
+            ],
+            "mirrored": false,
+            "anchor": [
+              466,
+              984.345,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              110,
+              16
+            ]
+          },
+          "skirt5": {
+            "texture": "atoms/duskleaf-waist-right-raw.png",
+            "sourceRange": [
+              0,
+              138,
+              135,
+              166
+            ],
+            "mirrored": false,
+            "anchor": [
+              466,
+              1014.511,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              110,
+              16
+            ]
+          }
+        },
+        "ne": {
+          "skirt0": {
+            "texture": "atoms/duskleaf-waist-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              177,
+              28
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              868.624,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              15
+            ]
+          },
+          "skirt1": {
+            "texture": "atoms/duskleaf-waist-ne-raw.png",
+            "sourceRange": [
+              0,
+              26,
+              177,
+              55
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              897.957,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              16
+            ]
+          },
+          "skirt2": {
+            "texture": "atoms/duskleaf-waist-ne-raw.png",
+            "sourceRange": [
+              0,
+              53,
+              177,
+              82
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              927.291,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              15
+            ]
+          },
+          "skirt3": {
+            "texture": "atoms/duskleaf-waist-ne-raw.png",
+            "sourceRange": [
+              0,
+              80,
+              177,
+              109
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              956.624,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              15
+            ]
+          },
+          "skirt4": {
+            "texture": "atoms/duskleaf-waist-ne-raw.png",
+            "sourceRange": [
+              0,
+              107,
+              177,
+              136
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              985.957,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              16
+            ]
+          },
+          "skirt5": {
+            "texture": "atoms/duskleaf-waist-ne-raw.png",
+            "sourceRange": [
+              0,
+              134,
+              177,
+              161
+            ],
+            "mirrored": false,
+            "anchor": [
+              443,
+              1015.291,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              133,
+              15
+            ]
+          }
+        },
+        "up": {
+          "skirt0": {
+            "texture": "atoms/duskleaf-waist-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              212,
+              29
+            ],
+            "mirrored": false,
+            "anchor": [
+              432.5,
+              843.44,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              144,
+              16
+            ]
+          },
+          "skirt1": {
+            "texture": "atoms/duskleaf-waist-up-raw.png",
+            "sourceRange": [
+              0,
+              27,
+              212,
+              56
+            ],
+            "mirrored": false,
+            "anchor": [
+              432.5,
+              874.94,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              144,
+              17
+            ]
+          },
+          "skirt2": {
+            "texture": "atoms/duskleaf-waist-up-raw.png",
+            "sourceRange": [
+              0,
+              54,
+              212,
+              83
+            ],
+            "mirrored": false,
+            "anchor": [
+              432.5,
+              906.44,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              144,
+              17
+            ]
+          },
+          "skirt3": {
+            "texture": "atoms/duskleaf-waist-up-raw.png",
+            "sourceRange": [
+              0,
+              81,
+              212,
+              110
+            ],
+            "mirrored": false,
+            "anchor": [
+              432.5,
+              937.94,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              144,
+              17
+            ]
+          },
+          "skirt4": {
+            "texture": "atoms/duskleaf-waist-up-raw.png",
+            "sourceRange": [
+              0,
+              108,
+              212,
+              137
+            ],
+            "mirrored": false,
+            "anchor": [
+              432.5,
+              969.44,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              144,
+              17
+            ]
+          },
+          "skirt5": {
+            "texture": "atoms/duskleaf-waist-up-raw.png",
+            "sourceRange": [
+              0,
+              135,
+              212,
+              163
+            ],
+            "mirrored": false,
+            "anchor": [
+              432.5,
+              1000.94,
+              0
+            ],
+            "pivot": [
+              0,
+              0
+            ],
+            "referenceSize": [
+              144,
+              16
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "duskleaf-legs",
+      "name": "暮叶旅行靴",
+      "slot": "legs",
+      "body": "male",
+      "views": {
+        "down": {
+          "near": {
+            "texture": "atoms/duskleaf-leg-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              101,
+              321
+            ],
+            "mirrored": false,
+            "anchor": [
+              631.769,
+              966,
+              0
+            ],
+            "pivot": [
+              27.787,
+              0
+            ],
+            "referenceSize": [
+              57,
+              177
+            ]
+          },
+          "far": {
+            "texture": "atoms/duskleaf-leg-down-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              101,
+              321
+            ],
+            "mirrored": true,
+            "anchor": [
+              520.231,
+              966,
+              0
+            ],
+            "pivot": [
+              28.713,
+              0
+            ],
+            "referenceSize": [
+              57,
+              177
+            ]
+          }
+        },
+        "se": {
+          "near": {
+            "texture": "atoms/duskleaf-leg-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              116,
+              166
+            ],
+            "mirrored": false,
+            "anchor": [
+              538.802,
+              966.888,
+              0
+            ],
+            "pivot": [
+              25.471,
+              0
+            ],
+            "referenceSize": [
+              57,
+              91
+            ]
+          },
+          "nearBoot": {
+            "texture": "atoms/duskleaf-leg-se-raw.png",
+            "sourceRange": [
+              0,
+              133,
+              116,
+              323
+            ],
+            "mirrored": false,
+            "anchor": [
+              538.802,
+              1131.098,
+              0
+            ],
+            "pivot": [
+              25.471,
+              9.049
+            ],
+            "referenceSize": [
+              57,
+              104
+            ]
+          },
+          "far": {
+            "texture": "atoms/duskleaf-leg-se-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              116,
+              166
+            ],
+            "mirrored": false,
+            "anchor": [
+              613.198,
+              966.888,
+              0
+            ],
+            "pivot": [
+              25.471,
+              0
+            ],
+            "referenceSize": [
+              57,
+              91
+            ]
+          },
+          "farBoot": {
+            "texture": "atoms/duskleaf-leg-se-raw.png",
+            "sourceRange": [
+              0,
+              133,
+              116,
+              323
+            ],
+            "mirrored": false,
+            "anchor": [
+              613.198,
+              1131.098,
+              0
+            ],
+            "pivot": [
+              25.471,
+              9.049
+            ],
+            "referenceSize": [
+              57,
+              104
+            ]
+          }
+        },
+        "right": {
+          "near": {
+            "texture": "atoms/duskleaf-leg-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              121,
+              167
+            ],
+            "mirrored": false,
+            "anchor": [
+              582.512,
+              966.655,
+              0
+            ],
+            "pivot": [
+              21.303,
+              0
+            ],
+            "referenceSize": [
+              57,
+              93
+            ]
+          },
+          "nearBoot": {
+            "texture": "atoms/duskleaf-leg-right-raw.png",
+            "sourceRange": [
+              0,
+              135,
+              121,
+              319
+            ],
+            "mirrored": false,
+            "anchor": [
+              582.512,
+              1134.133,
+              0
+            ],
+            "pivot": [
+              21.303,
+              9.067
+            ],
+            "referenceSize": [
+              57,
+              102
+            ]
+          },
+          "far": {
+            "texture": "atoms/duskleaf-leg-right-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              121,
+              167
+            ],
+            "mirrored": false,
+            "anchor": [
+              569.488,
+              966.655,
+              0
+            ],
+            "pivot": [
+              21.303,
+              0
+            ],
+            "referenceSize": [
+              57,
+              93
+            ]
+          },
+          "farBoot": {
+            "texture": "atoms/duskleaf-leg-right-raw.png",
+            "sourceRange": [
+              0,
+              135,
+              121,
+              319
+            ],
+            "mirrored": false,
+            "anchor": [
+              569.488,
+              1134.133,
+              0
+            ],
+            "pivot": [
+              21.303,
+              9.067
+            ],
+            "referenceSize": [
+              57,
+              102
+            ]
+          }
+        },
+        "ne": {
+          "near": {
+            "texture": "atoms/duskleaf-leg-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              107,
+              139
+            ],
+            "mirrored": false,
+            "anchor": [
+              613.179,
+              966.117,
+              0
+            ],
+            "pivot": [
+              24.082,
+              0
+            ],
+            "referenceSize": [
+              57,
+              77
+            ]
+          },
+          "nearBoot": {
+            "texture": "atoms/duskleaf-leg-ne-raw.png",
+            "sourceRange": [
+              0,
+              106,
+              107,
+              320
+            ],
+            "mirrored": false,
+            "anchor": [
+              613.179,
+              1102.154,
+              0
+            ],
+            "pivot": [
+              24.082,
+              9.077
+            ],
+            "referenceSize": [
+              57,
+              118
+            ]
+          },
+          "far": {
+            "texture": "atoms/duskleaf-leg-ne-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              107,
+              139
+            ],
+            "mirrored": false,
+            "anchor": [
+              538.821,
+              966.117,
+              0
+            ],
+            "pivot": [
+              24.082,
+              0
+            ],
+            "referenceSize": [
+              57,
+              77
+            ]
+          },
+          "farBoot": {
+            "texture": "atoms/duskleaf-leg-ne-raw.png",
+            "sourceRange": [
+              0,
+              106,
+              107,
+              320
+            ],
+            "mirrored": false,
+            "anchor": [
+              538.821,
+              1102.154,
+              0
+            ],
+            "pivot": [
+              24.082,
+              9.077
+            ],
+            "referenceSize": [
+              57,
+              118
+            ]
+          }
+        },
+        "up": {
+          "near": {
+            "texture": "atoms/duskleaf-leg-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              101,
+              322
+            ],
+            "mirrored": false,
+            "anchor": [
+              631.847,
+              967,
+              0
+            ],
+            "pivot": [
+              28.033,
+              0
+            ],
+            "referenceSize": [
+              57,
+              177
+            ]
+          },
+          "far": {
+            "texture": "atoms/duskleaf-leg-up-raw.png",
+            "sourceRange": [
+              0,
+              0,
+              101,
+              322
+            ],
+            "mirrored": true,
+            "anchor": [
+              520.153,
+              967,
+              0
+            ],
+            "pivot": [
+              28.967,
+              0
+            ],
+            "referenceSize": [
+              57,
+              177
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "dawnsteel-body-down",
+      "set": "dawnsteel-coat",
+      "part": "body",
+      "view": "down",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        107,
+        35,
+        259,
+        233
+      ],
+      "sourceSize": [
+        152,
+        198
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        37,
+        49
+      ],
+      "raw": "atoms/dawnsteel-body-down-raw.png",
+      "art1x": "atoms/dawnsteel-body-down-1x.png",
+      "art4x": "atoms/dawnsteel-body-down-4x.png"
+    },
+    {
+      "id": "dawnsteel-body-se",
+      "set": "dawnsteel-coat",
+      "part": "body",
+      "view": "se",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        351,
+        35,
+        501,
+        233
+      ],
+      "sourceSize": [
+        150,
+        198
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        37,
+        49
+      ],
+      "raw": "atoms/dawnsteel-body-se-raw.png",
+      "art1x": "atoms/dawnsteel-body-se-1x.png",
+      "art4x": "atoms/dawnsteel-body-se-4x.png"
+    },
+    {
+      "id": "dawnsteel-body-right",
+      "set": "dawnsteel-coat",
+      "part": "body",
+      "view": "right",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        582,
+        34,
+        701,
+        230
+      ],
+      "sourceSize": [
+        119,
+        196
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        29,
+        49
+      ],
+      "raw": "atoms/dawnsteel-body-right-raw.png",
+      "art1x": "atoms/dawnsteel-body-right-1x.png",
+      "art4x": "atoms/dawnsteel-body-right-4x.png"
+    },
+    {
+      "id": "dawnsteel-body-ne",
+      "set": "dawnsteel-coat",
+      "part": "body",
+      "view": "ne",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        787,
+        35,
+        918,
+        230
+      ],
+      "sourceSize": [
+        131,
+        195
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        32,
+        48
+      ],
+      "raw": "atoms/dawnsteel-body-ne-raw.png",
+      "art1x": "atoms/dawnsteel-body-ne-1x.png",
+      "art4x": "atoms/dawnsteel-body-ne-4x.png"
+    },
+    {
+      "id": "dawnsteel-body-up",
+      "set": "dawnsteel-coat",
+      "part": "body",
+      "view": "up",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        1004,
+        36,
+        1154,
+        233
+      ],
+      "sourceSize": [
+        150,
+        197
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        37,
+        49
+      ],
+      "raw": "atoms/dawnsteel-body-up-raw.png",
+      "art1x": "atoms/dawnsteel-body-up-1x.png",
+      "art4x": "atoms/dawnsteel-body-up-4x.png"
+    },
+    {
+      "id": "dawnsteel-upper-sleeve-down",
+      "set": "dawnsteel-coat",
+      "part": "upper-sleeve",
+      "view": "down",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        120,
+        276,
+        228,
+        451
+      ],
+      "sourceSize": [
+        108,
+        175
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        26,
+        43
+      ],
+      "raw": "atoms/dawnsteel-upper-sleeve-down-raw.png",
+      "art1x": "atoms/dawnsteel-upper-sleeve-down-1x.png",
+      "art4x": "atoms/dawnsteel-upper-sleeve-down-4x.png"
+    },
+    {
+      "id": "dawnsteel-upper-sleeve-se",
+      "set": "dawnsteel-coat",
+      "part": "upper-sleeve",
+      "view": "se",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        358,
+        276,
+        468,
+        456
+      ],
+      "sourceSize": [
+        110,
+        180
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        27,
+        45
+      ],
+      "raw": "atoms/dawnsteel-upper-sleeve-se-raw.png",
+      "art1x": "atoms/dawnsteel-upper-sleeve-se-1x.png",
+      "art4x": "atoms/dawnsteel-upper-sleeve-se-4x.png"
+    },
+    {
+      "id": "dawnsteel-upper-sleeve-right",
+      "set": "dawnsteel-coat",
+      "part": "upper-sleeve",
+      "view": "right",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        581,
+        275,
+        683,
+        458
+      ],
+      "sourceSize": [
+        102,
+        183
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        25,
+        45
+      ],
+      "raw": "atoms/dawnsteel-upper-sleeve-right-raw.png",
+      "art1x": "atoms/dawnsteel-upper-sleeve-right-1x.png",
+      "art4x": "atoms/dawnsteel-upper-sleeve-right-4x.png"
+    },
+    {
+      "id": "dawnsteel-upper-sleeve-ne",
+      "set": "dawnsteel-coat",
+      "part": "upper-sleeve",
+      "view": "ne",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        803,
+        276,
+        910,
+        455
+      ],
+      "sourceSize": [
+        107,
+        179
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        26,
+        44
+      ],
+      "raw": "atoms/dawnsteel-upper-sleeve-ne-raw.png",
+      "art1x": "atoms/dawnsteel-upper-sleeve-ne-1x.png",
+      "art4x": "atoms/dawnsteel-upper-sleeve-ne-4x.png"
+    },
+    {
+      "id": "dawnsteel-upper-sleeve-up",
+      "set": "dawnsteel-coat",
+      "part": "upper-sleeve",
+      "view": "up",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        1021,
+        276,
+        1137,
+        454
+      ],
+      "sourceSize": [
+        116,
+        178
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        28,
+        44
+      ],
+      "raw": "atoms/dawnsteel-upper-sleeve-up-raw.png",
+      "art1x": "atoms/dawnsteel-upper-sleeve-up-1x.png",
+      "art4x": "atoms/dawnsteel-upper-sleeve-up-4x.png"
+    },
+    {
+      "id": "dawnsteel-lower-sleeve-down",
+      "set": "dawnsteel-coat",
+      "part": "lower-sleeve",
+      "view": "down",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        141,
+        497,
+        217,
+        678
+      ],
+      "sourceSize": [
+        76,
+        181
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        18,
+        45
+      ],
+      "raw": "atoms/dawnsteel-lower-sleeve-down-raw.png",
+      "art1x": "atoms/dawnsteel-lower-sleeve-down-1x.png",
+      "art4x": "atoms/dawnsteel-lower-sleeve-down-4x.png"
+    },
+    {
+      "id": "dawnsteel-lower-sleeve-se",
+      "set": "dawnsteel-coat",
+      "part": "lower-sleeve",
+      "view": "se",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        370,
+        499,
+        447,
+        677
+      ],
+      "sourceSize": [
+        77,
+        178
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        19,
+        44
+      ],
+      "raw": "atoms/dawnsteel-lower-sleeve-se-raw.png",
+      "art1x": "atoms/dawnsteel-lower-sleeve-se-1x.png",
+      "art4x": "atoms/dawnsteel-lower-sleeve-se-4x.png"
+    },
+    {
+      "id": "dawnsteel-lower-sleeve-right",
+      "set": "dawnsteel-coat",
+      "part": "lower-sleeve",
+      "view": "right",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        589,
+        498,
+        658,
+        679
+      ],
+      "sourceSize": [
+        69,
+        181
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        17,
+        45
+      ],
+      "raw": "atoms/dawnsteel-lower-sleeve-right-raw.png",
+      "art1x": "atoms/dawnsteel-lower-sleeve-right-1x.png",
+      "art4x": "atoms/dawnsteel-lower-sleeve-right-4x.png"
+    },
+    {
+      "id": "dawnsteel-lower-sleeve-ne",
+      "set": "dawnsteel-coat",
+      "part": "lower-sleeve",
+      "view": "ne",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        814,
+        499,
+        884,
+        678
+      ],
+      "sourceSize": [
+        70,
+        179
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        17,
+        44
+      ],
+      "raw": "atoms/dawnsteel-lower-sleeve-ne-raw.png",
+      "art1x": "atoms/dawnsteel-lower-sleeve-ne-1x.png",
+      "art4x": "atoms/dawnsteel-lower-sleeve-ne-4x.png"
+    },
+    {
+      "id": "dawnsteel-lower-sleeve-up",
+      "set": "dawnsteel-coat",
+      "part": "lower-sleeve",
+      "view": "up",
+      "slot": "coat",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        1039,
+        499,
+        1113,
+        680
+      ],
+      "sourceSize": [
+        74,
+        181
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        18,
+        45
+      ],
+      "raw": "atoms/dawnsteel-lower-sleeve-up-raw.png",
+      "art1x": "atoms/dawnsteel-lower-sleeve-up-1x.png",
+      "art4x": "atoms/dawnsteel-lower-sleeve-up-4x.png"
+    },
+    {
+      "id": "dawnsteel-waist-down",
+      "set": "dawnsteel-skirt",
+      "part": "waist",
+      "view": "down",
+      "slot": "skirt",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        97,
+        720,
+        275,
+        910
+      ],
+      "sourceSize": [
+        178,
+        190
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        44,
+        47
+      ],
+      "raw": "atoms/dawnsteel-waist-down-raw.png",
+      "art1x": "atoms/dawnsteel-waist-down-1x.png",
+      "art4x": "atoms/dawnsteel-waist-down-4x.png"
+    },
+    {
+      "id": "dawnsteel-waist-se",
+      "set": "dawnsteel-skirt",
+      "part": "waist",
+      "view": "se",
+      "slot": "skirt",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        340,
+        721,
+        500,
+        906
+      ],
+      "sourceSize": [
+        160,
+        185
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        39,
+        46
+      ],
+      "raw": "atoms/dawnsteel-waist-se-raw.png",
+      "art1x": "atoms/dawnsteel-waist-se-1x.png",
+      "art4x": "atoms/dawnsteel-waist-se-4x.png"
+    },
+    {
+      "id": "dawnsteel-waist-right",
+      "set": "dawnsteel-skirt",
+      "part": "waist",
+      "view": "right",
+      "slot": "skirt",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        561,
+        722,
+        687,
+        900
+      ],
+      "sourceSize": [
+        126,
+        178
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        31,
+        44
+      ],
+      "raw": "atoms/dawnsteel-waist-right-raw.png",
+      "art1x": "atoms/dawnsteel-waist-right-1x.png",
+      "art4x": "atoms/dawnsteel-waist-right-4x.png"
+    },
+    {
+      "id": "dawnsteel-waist-ne",
+      "set": "dawnsteel-skirt",
+      "part": "waist",
+      "view": "ne",
+      "slot": "skirt",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        766,
+        722,
+        918,
+        899
+      ],
+      "sourceSize": [
+        152,
+        177
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        37,
+        44
+      ],
+      "raw": "atoms/dawnsteel-waist-ne-raw.png",
+      "art1x": "atoms/dawnsteel-waist-ne-1x.png",
+      "art4x": "atoms/dawnsteel-waist-ne-4x.png"
+    },
+    {
+      "id": "dawnsteel-waist-up",
+      "set": "dawnsteel-skirt",
+      "part": "waist",
+      "view": "up",
+      "slot": "skirt",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        981,
+        719,
+        1162,
+        899
+      ],
+      "sourceSize": [
+        181,
+        180
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        45,
+        44
+      ],
+      "raw": "atoms/dawnsteel-waist-up-raw.png",
+      "art1x": "atoms/dawnsteel-waist-up-1x.png",
+      "art4x": "atoms/dawnsteel-waist-up-4x.png"
+    },
+    {
+      "id": "dawnsteel-leg-down",
+      "set": "dawnsteel-legs",
+      "part": "leg",
+      "view": "down",
+      "slot": "legs",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        148,
+        940,
+        220,
+        1206
+      ],
+      "sourceSize": [
+        72,
+        266
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        17,
+        66
+      ],
+      "raw": "atoms/dawnsteel-leg-down-raw.png",
+      "art1x": "atoms/dawnsteel-leg-down-1x.png",
+      "art4x": "atoms/dawnsteel-leg-down-4x.png"
+    },
+    {
+      "id": "dawnsteel-leg-se",
+      "set": "dawnsteel-legs",
+      "part": "leg",
+      "view": "se",
+      "slot": "legs",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        371,
+        940,
+        459,
+        1206
+      ],
+      "sourceSize": [
+        88,
+        266
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        21,
+        66
+      ],
+      "raw": "atoms/dawnsteel-leg-se-raw.png",
+      "art1x": "atoms/dawnsteel-leg-se-1x.png",
+      "art4x": "atoms/dawnsteel-leg-se-4x.png"
+    },
+    {
+      "id": "dawnsteel-leg-right",
+      "set": "dawnsteel-legs",
+      "part": "leg",
+      "view": "right",
+      "slot": "legs",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        590,
+        939,
+        685,
+        1205
+      ],
+      "sourceSize": [
+        95,
+        266
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        23,
+        66
+      ],
+      "raw": "atoms/dawnsteel-leg-right-raw.png",
+      "art1x": "atoms/dawnsteel-leg-right-1x.png",
+      "art4x": "atoms/dawnsteel-leg-right-4x.png"
+    },
+    {
+      "id": "dawnsteel-leg-ne",
+      "set": "dawnsteel-legs",
+      "part": "leg",
+      "view": "ne",
+      "slot": "legs",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        806,
+        940,
+        896,
+        1205
+      ],
+      "sourceSize": [
+        90,
+        265
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        22,
+        66
+      ],
+      "raw": "atoms/dawnsteel-leg-ne-raw.png",
+      "art1x": "atoms/dawnsteel-leg-ne-1x.png",
+      "art4x": "atoms/dawnsteel-leg-ne-4x.png"
+    },
+    {
+      "id": "dawnsteel-leg-up",
+      "set": "dawnsteel-legs",
+      "part": "leg",
+      "view": "up",
+      "slot": "legs",
+      "source": "source/dawnsteel.png",
+      "sourceSha256": "0c85331209e28238c425f7cee895120bf449429f8ac4e82332158b9a319e3597",
+      "sourceRect": [
+        1031,
+        940,
+        1108,
+        1206
+      ],
+      "sourceSize": [
+        77,
+        266
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        19,
+        66
+      ],
+      "raw": "atoms/dawnsteel-leg-up-raw.png",
+      "art1x": "atoms/dawnsteel-leg-up-1x.png",
+      "art4x": "atoms/dawnsteel-leg-up-4x.png"
+    },
+    {
+      "id": "duskleaf-body-down",
+      "set": "duskleaf-coat",
+      "part": "body",
+      "view": "down",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        63,
+        22,
+        249,
+        245
+      ],
+      "sourceSize": [
+        186,
+        223
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        45,
+        55
+      ],
+      "raw": "atoms/duskleaf-body-down-raw.png",
+      "art1x": "atoms/duskleaf-body-down-1x.png",
+      "art4x": "atoms/duskleaf-body-down-4x.png"
+    },
+    {
+      "id": "duskleaf-body-se",
+      "set": "duskleaf-coat",
+      "part": "body",
+      "view": "se",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        328,
+        21,
+        505,
+        245
+      ],
+      "sourceSize": [
+        177,
+        224
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        44,
+        56
+      ],
+      "raw": "atoms/duskleaf-body-se-raw.png",
+      "art1x": "atoms/duskleaf-body-se-1x.png",
+      "art4x": "atoms/duskleaf-body-se-4x.png"
+    },
+    {
+      "id": "duskleaf-body-right",
+      "set": "duskleaf-coat",
+      "part": "body",
+      "view": "right",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        581,
+        25,
+        710,
+        245
+      ],
+      "sourceSize": [
+        129,
+        220
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        32,
+        55
+      ],
+      "raw": "atoms/duskleaf-body-right-raw.png",
+      "art1x": "atoms/duskleaf-body-right-1x.png",
+      "art4x": "atoms/duskleaf-body-right-4x.png"
+    },
+    {
+      "id": "duskleaf-body-ne",
+      "set": "duskleaf-coat",
+      "part": "body",
+      "view": "ne",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        787,
+        22,
+        961,
+        245
+      ],
+      "sourceSize": [
+        174,
+        223
+      ],
+      "orientationCorrected": true,
+      "logicalSize": [
+        42,
+        55
+      ],
+      "raw": "atoms/duskleaf-body-ne-raw.png",
+      "art1x": "atoms/duskleaf-body-ne-1x.png",
+      "art4x": "atoms/duskleaf-body-ne-4x.png"
+    },
+    {
+      "id": "duskleaf-body-up",
+      "set": "duskleaf-coat",
+      "part": "body",
+      "view": "up",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        1019,
+        21,
+        1209,
+        245
+      ],
+      "sourceSize": [
+        190,
+        224
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        47,
+        56
+      ],
+      "raw": "atoms/duskleaf-body-up-raw.png",
+      "art1x": "atoms/duskleaf-body-up-1x.png",
+      "art4x": "atoms/duskleaf-body-up-4x.png"
+    },
+    {
+      "id": "duskleaf-upper-sleeve-down",
+      "set": "duskleaf-coat",
+      "part": "upper-sleeve",
+      "view": "down",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        85,
+        275,
+        228,
+        451
+      ],
+      "sourceSize": [
+        143,
+        176
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        35,
+        44
+      ],
+      "raw": "atoms/duskleaf-upper-sleeve-down-raw.png",
+      "art1x": "atoms/duskleaf-upper-sleeve-down-1x.png",
+      "art4x": "atoms/duskleaf-upper-sleeve-down-4x.png"
+    },
+    {
+      "id": "duskleaf-upper-sleeve-se",
+      "set": "duskleaf-coat",
+      "part": "upper-sleeve",
+      "view": "se",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        339,
+        273,
+        476,
+        451
+      ],
+      "sourceSize": [
+        137,
+        178
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        33,
+        44
+      ],
+      "raw": "atoms/duskleaf-upper-sleeve-se-raw.png",
+      "art1x": "atoms/duskleaf-upper-sleeve-se-1x.png",
+      "art4x": "atoms/duskleaf-upper-sleeve-se-4x.png"
+    },
+    {
+      "id": "duskleaf-upper-sleeve-right",
+      "set": "duskleaf-coat",
+      "part": "upper-sleeve",
+      "view": "right",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        586,
+        273,
+        697,
+        451
+      ],
+      "sourceSize": [
+        111,
+        178
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        27,
+        44
+      ],
+      "raw": "atoms/duskleaf-upper-sleeve-right-raw.png",
+      "art1x": "atoms/duskleaf-upper-sleeve-right-1x.png",
+      "art4x": "atoms/duskleaf-upper-sleeve-right-4x.png"
+    },
+    {
+      "id": "duskleaf-upper-sleeve-ne",
+      "set": "duskleaf-coat",
+      "part": "upper-sleeve",
+      "view": "ne",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        803,
+        275,
+        932,
+        451
+      ],
+      "sourceSize": [
+        129,
+        176
+      ],
+      "orientationCorrected": true,
+      "logicalSize": [
+        32,
+        44
+      ],
+      "raw": "atoms/duskleaf-upper-sleeve-ne-raw.png",
+      "art1x": "atoms/duskleaf-upper-sleeve-ne-1x.png",
+      "art4x": "atoms/duskleaf-upper-sleeve-ne-4x.png"
+    },
+    {
+      "id": "duskleaf-upper-sleeve-up",
+      "set": "duskleaf-coat",
+      "part": "upper-sleeve",
+      "view": "up",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        1032,
+        275,
+        1192,
+        451
+      ],
+      "sourceSize": [
+        160,
+        176
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        40,
+        44
+      ],
+      "raw": "atoms/duskleaf-upper-sleeve-up-raw.png",
+      "art1x": "atoms/duskleaf-upper-sleeve-up-1x.png",
+      "art4x": "atoms/duskleaf-upper-sleeve-up-4x.png"
+    },
+    {
+      "id": "duskleaf-lower-sleeve-down",
+      "set": "duskleaf-coat",
+      "part": "lower-sleeve",
+      "view": "down",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        100,
+        475,
+        205,
+        707
+      ],
+      "sourceSize": [
+        105,
+        232
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        26,
+        58
+      ],
+      "raw": "atoms/duskleaf-lower-sleeve-down-raw.png",
+      "art1x": "atoms/duskleaf-lower-sleeve-down-1x.png",
+      "art4x": "atoms/duskleaf-lower-sleeve-down-4x.png"
+    },
+    {
+      "id": "duskleaf-lower-sleeve-se",
+      "set": "duskleaf-coat",
+      "part": "lower-sleeve",
+      "view": "se",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        335,
+        475,
+        467,
+        706
+      ],
+      "sourceSize": [
+        132,
+        231
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        32,
+        57
+      ],
+      "raw": "atoms/duskleaf-lower-sleeve-se-raw.png",
+      "art1x": "atoms/duskleaf-lower-sleeve-se-1x.png",
+      "art4x": "atoms/duskleaf-lower-sleeve-se-4x.png"
+    },
+    {
+      "id": "duskleaf-lower-sleeve-right",
+      "set": "duskleaf-coat",
+      "part": "lower-sleeve",
+      "view": "right",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        586,
+        475,
+        675,
+        707
+      ],
+      "sourceSize": [
+        89,
+        232
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        22,
+        58
+      ],
+      "raw": "atoms/duskleaf-lower-sleeve-right-raw.png",
+      "art1x": "atoms/duskleaf-lower-sleeve-right-1x.png",
+      "art4x": "atoms/duskleaf-lower-sleeve-right-4x.png"
+    },
+    {
+      "id": "duskleaf-lower-sleeve-ne",
+      "set": "duskleaf-coat",
+      "part": "lower-sleeve",
+      "view": "ne",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        794,
+        475,
+        924,
+        704
+      ],
+      "sourceSize": [
+        130,
+        229
+      ],
+      "orientationCorrected": true,
+      "logicalSize": [
+        32,
+        57
+      ],
+      "raw": "atoms/duskleaf-lower-sleeve-ne-raw.png",
+      "art1x": "atoms/duskleaf-lower-sleeve-ne-1x.png",
+      "art4x": "atoms/duskleaf-lower-sleeve-ne-4x.png"
+    },
+    {
+      "id": "duskleaf-lower-sleeve-up",
+      "set": "duskleaf-coat",
+      "part": "lower-sleeve",
+      "view": "up",
+      "slot": "coat",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        1060,
+        475,
+        1169,
+        706
+      ],
+      "sourceSize": [
+        109,
+        231
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        26,
+        57
+      ],
+      "raw": "atoms/duskleaf-lower-sleeve-up-raw.png",
+      "art1x": "atoms/duskleaf-lower-sleeve-up-1x.png",
+      "art4x": "atoms/duskleaf-lower-sleeve-up-4x.png"
+    },
+    {
+      "id": "duskleaf-waist-down",
+      "set": "duskleaf-skirt",
+      "part": "waist",
+      "view": "down",
+      "slot": "skirt",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        43,
+        735,
+        267,
+        897
+      ],
+      "sourceSize": [
+        224,
+        162
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        56,
+        40
+      ],
+      "raw": "atoms/duskleaf-waist-down-raw.png",
+      "art1x": "atoms/duskleaf-waist-down-1x.png",
+      "art4x": "atoms/duskleaf-waist-down-4x.png"
+    },
+    {
+      "id": "duskleaf-waist-se",
+      "set": "duskleaf-skirt",
+      "part": "waist",
+      "view": "se",
+      "slot": "skirt",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        321,
+        732,
+        511,
+        897
+      ],
+      "sourceSize": [
+        190,
+        165
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        47,
+        40
+      ],
+      "raw": "atoms/duskleaf-waist-se-raw.png",
+      "art1x": "atoms/duskleaf-waist-se-1x.png",
+      "art4x": "atoms/duskleaf-waist-se-4x.png"
+    },
+    {
+      "id": "duskleaf-waist-right",
+      "set": "duskleaf-skirt",
+      "part": "waist",
+      "view": "right",
+      "slot": "skirt",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        563,
+        730,
+        698,
+        896
+      ],
+      "sourceSize": [
+        135,
+        166
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        33,
+        41
+      ],
+      "raw": "atoms/duskleaf-waist-right-raw.png",
+      "art1x": "atoms/duskleaf-waist-right-1x.png",
+      "art4x": "atoms/duskleaf-waist-right-4x.png"
+    },
+    {
+      "id": "duskleaf-waist-ne",
+      "set": "duskleaf-skirt",
+      "part": "waist",
+      "view": "ne",
+      "slot": "skirt",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        770,
+        732,
+        947,
+        893
+      ],
+      "sourceSize": [
+        177,
+        161
+      ],
+      "orientationCorrected": true,
+      "logicalSize": [
+        44,
+        40
+      ],
+      "raw": "atoms/duskleaf-waist-ne-raw.png",
+      "art1x": "atoms/duskleaf-waist-ne-1x.png",
+      "art4x": "atoms/duskleaf-waist-ne-4x.png"
+    },
+    {
+      "id": "duskleaf-waist-up",
+      "set": "duskleaf-skirt",
+      "part": "waist",
+      "view": "up",
+      "slot": "skirt",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        1005,
+        732,
+        1217,
+        895
+      ],
+      "sourceSize": [
+        212,
+        163
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        53,
+        40
+      ],
+      "raw": "atoms/duskleaf-waist-up-raw.png",
+      "art1x": "atoms/duskleaf-waist-up-1x.png",
+      "art4x": "atoms/duskleaf-waist-up-4x.png"
+    },
+    {
+      "id": "duskleaf-leg-down",
+      "set": "duskleaf-legs",
+      "part": "leg",
+      "view": "down",
+      "slot": "legs",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        98,
+        917,
+        199,
+        1238
+      ],
+      "sourceSize": [
+        101,
+        321
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        25,
+        80
+      ],
+      "raw": "atoms/duskleaf-leg-down-raw.png",
+      "art1x": "atoms/duskleaf-leg-down-1x.png",
+      "art4x": "atoms/duskleaf-leg-down-4x.png"
+    },
+    {
+      "id": "duskleaf-leg-se",
+      "set": "duskleaf-legs",
+      "part": "leg",
+      "view": "se",
+      "slot": "legs",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        336,
+        916,
+        452,
+        1239
+      ],
+      "sourceSize": [
+        116,
+        323
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        28,
+        80
+      ],
+      "raw": "atoms/duskleaf-leg-se-raw.png",
+      "art1x": "atoms/duskleaf-leg-se-1x.png",
+      "art4x": "atoms/duskleaf-leg-se-4x.png"
+    },
+    {
+      "id": "duskleaf-leg-right",
+      "set": "duskleaf-legs",
+      "part": "leg",
+      "view": "right",
+      "slot": "legs",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        579,
+        918,
+        700,
+        1237
+      ],
+      "sourceSize": [
+        121,
+        319
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        29,
+        79
+      ],
+      "raw": "atoms/duskleaf-leg-right-raw.png",
+      "art1x": "atoms/duskleaf-leg-right-1x.png",
+      "art4x": "atoms/duskleaf-leg-right-4x.png"
+    },
+    {
+      "id": "duskleaf-leg-ne",
+      "set": "duskleaf-legs",
+      "part": "leg",
+      "view": "ne",
+      "slot": "legs",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        809,
+        918,
+        916,
+        1238
+      ],
+      "sourceSize": [
+        107,
+        320
+      ],
+      "orientationCorrected": true,
+      "logicalSize": [
+        26,
+        80
+      ],
+      "raw": "atoms/duskleaf-leg-ne-raw.png",
+      "art1x": "atoms/duskleaf-leg-ne-1x.png",
+      "art4x": "atoms/duskleaf-leg-ne-4x.png"
+    },
+    {
+      "id": "duskleaf-leg-up",
+      "set": "duskleaf-legs",
+      "part": "leg",
+      "view": "up",
+      "slot": "legs",
+      "source": "source/duskleaf.png",
+      "sourceSha256": "4f5a33265ca30d2ecb543e6ce94448e7c37889bbe44ac11fcc151ed97ea5c488",
+      "sourceRect": [
+        1063,
+        916,
+        1164,
+        1238
+      ],
+      "sourceSize": [
+        101,
+        322
+      ],
+      "orientationCorrected": false,
+      "logicalSize": [
+        25,
+        80
+      ],
+      "raw": "atoms/duskleaf-leg-up-raw.png",
+      "art1x": "atoms/duskleaf-leg-up-1x.png",
+      "art4x": "atoms/duskleaf-leg-up-4x.png"
+    }
+  ]
+}

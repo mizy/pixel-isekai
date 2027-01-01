@@ -1,0 +1,110 @@
+{
+  "batch": "6ec4be8796e4a0cb",
+  "shadows": [
+    "dot-shdw-writing-desk-ca",
+    "dot-shdw-writing-desk-co",
+    "dot-shdw-spindle-chair-ca",
+    "dot-shdw-spindle-chair-co",
+    "dot-shdw-cream-sideboard-ca",
+    "dot-shdw-cream-sideboard-co",
+    "dot-shdw-arch-bookcase-ca",
+    "dot-shdw-arch-bookcase-co",
+    "dot-shdw-ivory-fern-ca",
+    "dot-shdw-ivory-fern-co",
+    "dot-shdw-wildflower-vase-ca",
+    "dot-shdw-wildflower-vase-co",
+    "dot-shdw-glazed-jars-ca",
+    "dot-shdw-glazed-jars-co",
+    "dot-shdw-embroidered-runner-ca",
+    "dot-shdw-embroidered-runner-co",
+    "dot-wall-base-shadow"
+  ],
+  "modules": [
+    {
+      "id": "dot-reading-nook-shadow-off",
+      "hash": "4511545bd32b7f4d87893873273c805f4bd8ecc2893b06d56e0c7fef434ecfe3"
+    },
+    {
+      "id": "dot-reading-nook-shadow-on",
+      "hash": "54156f1762775dd3054af49dda7950ee68482546acd1eb00ad77d539dd6f6cb1"
+    },
+    {
+      "id": "dot-reading-nook-shadow-motion",
+      "hash": "d72debce83d0bfae0280035e6ff65cf5bec5563befedaeb6fd6b6ac677d8fdd8"
+    },
+    {
+      "id": "dot-resident-study-shadow-off",
+      "hash": "2fbea3c36fbd7a3d0e6cb23e9dfd1c514d56125a088548eb31e6bc7f30151f7c"
+    },
+    {
+      "id": "dot-resident-study-shadow-on",
+      "hash": "e78129d7fe40f6795cdef8e5a0a7022dbc29569f35239869227e58eaf35232ae"
+    },
+    {
+      "id": "dot-resident-study-shadow-motion",
+      "hash": "4cda6f4e89f0da0d459ee0383bc45fa5a61555c06aa60355a6c245eb478a8ca7"
+    }
+  ],
+  "plantFactory": [
+    {
+      "candidate": "candidate/A-interior-plant-polish/scene/dot-ivory-fern/plant-sway-v2",
+      "static": true,
+      "animated": true
+    },
+    {
+      "candidate": "candidate/A-interior-plant-polish/scene/dot-wildflower-vase/plant-sway-v2",
+      "static": true,
+      "animated": true
+    }
+  ],
+  "offline": [
+    {
+      "width": 1120,
+      "rooms": [
+        {
+          "id": "reading",
+          "initialMAE": 0.043798053075396824,
+          "largeChannelDiffShare": 0.0008975074404761904,
+          "animation": true,
+          "staticRestored": true
+        },
+        {
+          "id": "study",
+          "initialMAE": 0.23722098214285714,
+          "largeChannelDiffShare": 0.010303509424603174,
+          "animation": true,
+          "staticRestored": true
+        }
+      ],
+      "nativePlayback": true,
+      "staticExact": true,
+      "allShadowToggles": true,
+      "errors": [],
+      "net": []
+    },
+    {
+      "width": 568,
+      "rooms": [
+        {
+          "id": "reading",
+          "initialMAE": 0.043798053075396824,
+          "largeChannelDiffShare": 0.0008975074404761904,
+          "animation": true,
+          "staticRestored": true
+        },
+        {
+          "id": "study",
+          "initialMAE": 0.23722098214285714,
+          "largeChannelDiffShare": 0.010303509424603174,
+          "animation": true,
+          "staticRestored": true
+        }
+      ],
+      "nativePlayback": true,
+      "staticExact": true,
+      "allShadowToggles": true,
+      "errors": [],
+      "net": []
+    }
+  ]
+}

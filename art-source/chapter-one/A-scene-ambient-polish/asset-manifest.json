@@ -1,0 +1,190 @@
+{
+  "status": "V2 review candidate, V1 was rejected by user",
+  "runtimeIntegrated": false,
+  "centering": "Static alpha bbox center at (192,144) on 384x288 preview; same transform for static and dynamic. Actual emitter and installation anchor are separate.",
+  "items": [
+    {
+      "id": "lamp",
+      "atom": "dot-blue-crystal-lamp",
+      "project": "projects/lamp/project.json",
+      "sourceDensityCanvas": 384,
+      "static": "static",
+      "dynamic": "dynamic",
+      "staticSourceDiff": 0,
+      "bounds": [
+        92,
+        36,
+        285,
+        348
+      ],
+      "emitter": [
+        236,
+        244
+      ],
+      "layers": [
+        {
+          "layer": "spill",
+          "texture": "soft-spill"
+        },
+        {
+          "layer": "refraction",
+          "texture": "crystal-refraction"
+        },
+        {
+          "layer": "star",
+          "texture": "fine-star"
+        },
+        {
+          "layer": "motes",
+          "texture": "sapphire-motes"
+        }
+      ]
+    },
+    {
+      "id": "teal-lancet",
+      "atom": "dot-teal-lancet",
+      "project": "projects/teal-lancet/project.json",
+      "sourceDensityCanvas": 256,
+      "static": "static",
+      "dynamic": "dynamic",
+      "staticSourceDiff": 0,
+      "bounds": [
+        72,
+        32,
+        184,
+        224
+      ],
+      "emitter": [
+        128,
+        125
+      ],
+      "layers": [
+        {
+          "layer": "reflection",
+          "texture": "teal-sweep"
+        },
+        {
+          "layer": "glint",
+          "texture": "fine-star"
+        }
+      ]
+    },
+    {
+      "id": "brass-oculus",
+      "atom": "dot-brass-oculus",
+      "project": "projects/brass-oculus/project.json",
+      "sourceDensityCanvas": 256,
+      "static": "static",
+      "dynamic": "dynamic",
+      "staticSourceDiff": 0,
+      "bounds": [
+        32,
+        32,
+        224,
+        220
+      ],
+      "emitter": [
+        128,
+        128
+      ],
+      "layers": [
+        {
+          "layer": "reflection",
+          "texture": "gold-stars"
+        },
+        {
+          "layer": "glint",
+          "texture": "fine-star"
+        }
+      ]
+    },
+    {
+      "id": "amber-lattice",
+      "atom": "dot-amber-lattice",
+      "project": "projects/amber-lattice/project.json",
+      "sourceDensityCanvas": 256,
+      "static": "static",
+      "dynamic": "dynamic",
+      "staticSourceDiff": 0,
+      "bounds": [
+        32,
+        40,
+        224,
+        212
+      ],
+      "emitter": [
+        128,
+        131
+      ],
+      "layers": [
+        {
+          "layer": "reflection",
+          "texture": "amber-sheen"
+        },
+        {
+          "layer": "glint",
+          "texture": "gold-stars"
+        }
+      ]
+    },
+    {
+      "id": "rose-twin-arch",
+      "atom": "dot-rose-twin-arch",
+      "project": "projects/rose-twin-arch/project.json",
+      "sourceDensityCanvas": 256,
+      "static": "static",
+      "dynamic": "dynamic",
+      "staticSourceDiff": 0,
+      "bounds": [
+        40,
+        32,
+        216,
+        224
+      ],
+      "emitter": [
+        128,
+        132
+      ],
+      "layers": [
+        {
+          "layer": "reflection",
+          "texture": "rose-petal"
+        },
+        {
+          "layer": "glint",
+          "texture": "fine-star"
+        }
+      ]
+    },
+    {
+      "id": "book-sign",
+      "atom": "dot-book-sign",
+      "project": "projects/book-sign/project.json",
+      "sourceDensityCanvas": 256,
+      "static": "static",
+      "dynamic": "dynamic",
+      "staticSourceDiff": 0,
+      "bounds": [
+        32,
+        40,
+        224,
+        212
+      ],
+      "emitter": [
+        136,
+        154
+      ],
+      "layers": [
+        {
+          "layer": "reflection",
+          "texture": "amber-sheen"
+        },
+        {
+          "layer": "glint",
+          "texture": "gold-stars"
+        }
+      ]
+    }
+  ],
+  "newAtomCount": 0
+}
