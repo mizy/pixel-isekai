@@ -1,0 +1,694 @@
+{
+  "simulation": "offline visual fields, not in-game CFD",
+  "grid": [
+    256,
+    256
+  ],
+  "seed": 50127,
+  "fps": 25,
+  "fire": {
+    "substepsPerFrame": 4,
+    "method": "FFT projection and semi-Lagrangian advection, buoyancy, injection and dissipation",
+    "frames": [
+      {
+        "frame": 0,
+        "sha": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f",
+        "fluidMass": 80.74636840820312,
+        "centroidY": 192.20703125,
+        "meanSpeed": 0.06215766444802284,
+        "spectralRelativeDivergence": 5.518282439643071e-06
+      },
+      {
+        "frame": 1,
+        "sha": "6417be54fffeb3c3c7f81ab643f1c6f2f37ccaa2543ea88f356f453166a700dc",
+        "fluidMass": 245.04580688476562,
+        "centroidY": 191.2608642578125,
+        "meanSpeed": 0.11997532844543457,
+        "spectralRelativeDivergence": 4.709196272942026e-06
+      },
+      {
+        "frame": 2,
+        "sha": "348339e9fc3f9f68f019b6aaa4a41a02a5541610388d148f6ecdef80f30be4f2",
+        "fluidMass": 467.0639343261719,
+        "centroidY": 189.83203125,
+        "meanSpeed": 0.17767378687858582,
+        "spectralRelativeDivergence": 5.012988142968983e-06
+      },
+      {
+        "frame": 3,
+        "sha": "1c7dcc5a958afbda041850ba6d5df0c0039b8fba156a873fee0efbb67cb56c83",
+        "fluidMass": 727.9672241210938,
+        "centroidY": 187.7872314453125,
+        "meanSpeed": 0.23727774620056152,
+        "spectralRelativeDivergence": 5.978350548630965e-06
+      },
+      {
+        "frame": 4,
+        "sha": "9cba135f4e69440fa7777aade77c1790bd54ba2dc9b43a3cf4ed4f787b5f2279",
+        "fluidMass": 992.0703125,
+        "centroidY": 185.07066345214844,
+        "meanSpeed": 0.2978209853172302,
+        "spectralRelativeDivergence": 8.350343397707794e-06
+      },
+      {
+        "frame": 5,
+        "sha": "8cb162abdcd5dfea571c967931d903796528db8ba79a954faa43fef97a1e901d",
+        "fluidMass": 1263.7706298828125,
+        "centroidY": 181.7654571533203,
+        "meanSpeed": 0.3592870831489563,
+        "spectralRelativeDivergence": 8.501577597209763e-06
+      },
+      {
+        "frame": 6,
+        "sha": "bc8d32d91028da9bc236b4a146ab63418b458011a9a0f0f318e94094cd49f18d",
+        "fluidMass": 1537.518310546875,
+        "centroidY": 178.11956787109375,
+        "meanSpeed": 0.42231762409210205,
+        "spectralRelativeDivergence": 1.0177415177108156e-05
+      },
+      {
+        "frame": 7,
+        "sha": "677991e34a6f95b785eac77f9214b71029f391cff3765c32be82c1f112612b02",
+        "fluidMass": 1795.1417236328125,
+        "centroidY": 174.35397338867188,
+        "meanSpeed": 0.4826918840408325,
+        "spectralRelativeDivergence": 1.220670616362488e-05
+      },
+      {
+        "frame": 8,
+        "sha": "1d2c657e56ab2bce89545b6b6b5af214f6b8c68f9f7414fcf46264b5283a13e4",
+        "fluidMass": 2023.846435546875,
+        "centroidY": 170.4994354248047,
+        "meanSpeed": 0.5364605188369751,
+        "spectralRelativeDivergence": 1.3465613548190795e-05
+      },
+      {
+        "frame": 9,
+        "sha": "2af078d61469cd7f525ce4512448e04e525adc3c57b675117805d3c895e654f7",
+        "fluidMass": 2215.25830078125,
+        "centroidY": 166.4468994140625,
+        "meanSpeed": 0.5826091170310974,
+        "spectralRelativeDivergence": 1.5085508871280751e-05
+      },
+      {
+        "frame": 10,
+        "sha": "b60c2275a34dc70064c1400e461b3d57a012bf37038f1ba88f3381279348aa65",
+        "fluidMass": 2361.244384765625,
+        "centroidY": 162.09307861328125,
+        "meanSpeed": 0.6199675798416138,
+        "spectralRelativeDivergence": 1.0915080368092626e-05
+      },
+      {
+        "frame": 11,
+        "sha": "607fdd2bad0bdf76f9ca606514d9380140b1d261c2400e5bfc6417a3ed6945f5",
+        "fluidMass": 2453.706298828125,
+        "centroidY": 157.44439697265625,
+        "meanSpeed": 0.648957371711731,
+        "spectralRelativeDivergence": 9.198319115127388e-06
+      },
+      {
+        "frame": 12,
+        "sha": "9368f5afab96ef530e68960063ee59327ba311ff9000597eec5ef8c151f03e35",
+        "fluidMass": 2488.81396484375,
+        "centroidY": 152.53866577148438,
+        "meanSpeed": 0.6687490344047546,
+        "spectralRelativeDivergence": 6.5606605515616975e-06
+      },
+      {
+        "frame": 13,
+        "sha": "0883ee83e60b353ef99c0036bfe8cb477b232803724d1bfecae8c10faa389bbf",
+        "fluidMass": 2462.80908203125,
+        "centroidY": 147.32749938964844,
+        "meanSpeed": 0.6804037094116211,
+        "spectralRelativeDivergence": 7.650607211917013e-06
+      },
+      {
+        "frame": 14,
+        "sha": "32a2bdb6cabc5088fdd5bb0e101bd79644a09d7713d06ccec7745ecdf7744737",
+        "fluidMass": 2371.71875,
+        "centroidY": 141.616455078125,
+        "meanSpeed": 0.6844171285629272,
+        "spectralRelativeDivergence": 9.938747200328336e-06
+      },
+      {
+        "frame": 15,
+        "sha": "dfb386738aba5e8112869d0bdd96678400a70517120ec3552c972157222e7610",
+        "fluidMass": 2204.1025390625,
+        "centroidY": 135.01571655273438,
+        "meanSpeed": 0.6815117597579956,
+        "spectralRelativeDivergence": 1.2722099799031082e-05
+      },
+      {
+        "frame": 16,
+        "sha": "2b034cfe4aa36704d61829007bd982aeab149305989cac8a3eb3b79310cbb6ae",
+        "fluidMass": 1978.21728515625,
+        "centroidY": 127.38800811767578,
+        "meanSpeed": 0.6742904186248779,
+        "spectralRelativeDivergence": 1.0583222761867488e-05
+      },
+      {
+        "frame": 17,
+        "sha": "4715b23dd244514d97a387644091fc38ce94ef5e1d99029ae277ff1159b46132",
+        "fluidMass": 1778.298828125,
+        "centroidY": 120.64175415039062,
+        "meanSpeed": 0.6693806648254395,
+        "spectralRelativeDivergence": 7.096255036707165e-06
+      },
+      {
+        "frame": 18,
+        "sha": "9cb5f5bf3bf7e252a8f4bbf79605b57da26a7143538f1a98f31282031d703c30",
+        "fluidMass": 1599.680908203125,
+        "centroidY": 114.73902893066406,
+        "meanSpeed": 0.6643189191818237,
+        "spectralRelativeDivergence": 6.965417242316051e-06
+      },
+      {
+        "frame": 19,
+        "sha": "d9008989d51dfc6420e18d868c7683681f5f119bc43481704bb0385f11babf88",
+        "fluidMass": 1439.162109375,
+        "centroidY": 109.67341613769531,
+        "meanSpeed": 0.6565924286842346,
+        "spectralRelativeDivergence": 8.396383062117092e-06
+      },
+      {
+        "frame": 20,
+        "sha": "6a25a4f37a747e21196b17e63986623a27df9675c2e230b0afa2f923f136d90c",
+        "fluidMass": 1293.637451171875,
+        "centroidY": 105.43314361572266,
+        "meanSpeed": 0.6453261375427246,
+        "spectralRelativeDivergence": 1.0831501214591525e-05
+      },
+      {
+        "frame": 21,
+        "sha": "0ed7efa0df9548358c0a34671ab24b6e07bffd7edd9da1fff0926c0375563875",
+        "fluidMass": 1161.3157958984375,
+        "centroidY": 101.88228607177734,
+        "meanSpeed": 0.6305168271064758,
+        "spectralRelativeDivergence": 1.1790421981014143e-05
+      },
+      {
+        "frame": 22,
+        "sha": "85c7cd835d080607f56d599a5a698a048639e212fb48e2e0b74a55d63760746e",
+        "fluidMass": 1041.873291015625,
+        "centroidY": 98.92842864990234,
+        "meanSpeed": 0.6116719245910645,
+        "spectralRelativeDivergence": 1.5836095316877735e-05
+      },
+      {
+        "frame": 23,
+        "sha": "edb15c43bf8bcf113df8e0da497c7360052c9ce03565a765d94f8f21dcbeaaa1",
+        "fluidMass": 934.8648681640625,
+        "centroidY": 96.48343658447266,
+        "meanSpeed": 0.5888174772262573,
+        "spectralRelativeDivergence": 1.649821110722609e-05
+      },
+      {
+        "frame": 24,
+        "sha": "a4789c6b0e00332dec9e1370d0076c09d3b4d559f2e26be2a2f1ff69efa93da8",
+        "fluidMass": 838.9923095703125,
+        "centroidY": 94.41380310058594,
+        "meanSpeed": 0.5641376376152039,
+        "spectralRelativeDivergence": 1.6470479856907847e-05
+      },
+      {
+        "frame": 25,
+        "sha": "0775b2d83bbee9982ab71d138e6b61bf023f697eb1f233771e4574823fcd0096",
+        "fluidMass": 752.6663818359375,
+        "centroidY": 92.58476257324219,
+        "meanSpeed": 0.5400773882865906,
+        "spectralRelativeDivergence": 1.5069296977765241e-05
+      },
+      {
+        "frame": 26,
+        "sha": "a2dacc11583e52cb902e9491c66f0a9bd77b7491a3311df27a768dc2041e1e3a",
+        "fluidMass": 674.8409423828125,
+        "centroidY": 90.90126037597656,
+        "meanSpeed": 0.5182362794876099,
+        "spectralRelativeDivergence": 1.131079906313668e-05
+      },
+      {
+        "frame": 27,
+        "sha": "8c20c72832876fbe6089d8129ee7ba2384e95ad7b5ac5cafafd4af2a439b82d9",
+        "fluidMass": 605.002197265625,
+        "centroidY": 89.22701263427734,
+        "meanSpeed": 0.4998531639575958,
+        "spectralRelativeDivergence": 6.058529181119111e-06
+      },
+      {
+        "frame": 28,
+        "sha": "fbb3d5bb503f7ba16052c4b9a441746392761f88b1d362cb39f083322c57fd4c",
+        "fluidMass": 542.683837890625,
+        "centroidY": 87.49480438232422,
+        "meanSpeed": 0.48567265272140503,
+        "spectralRelativeDivergence": 6.833009014326313e-06
+      },
+      {
+        "frame": 29,
+        "sha": "582742f79091ba1484d2a18300a24e0f89a6ef416bb5e833920d6e1b74c21d72",
+        "fluidMass": 487.109130859375,
+        "centroidY": 85.71949005126953,
+        "meanSpeed": 0.4754706025123596,
+        "spectralRelativeDivergence": 6.9805385214361345e-06
+      },
+      {
+        "frame": 30,
+        "sha": "9d6c82395fce7af2b75636e8913eb0cdc020c27de3a0824b525be52e2e9199ae",
+        "fluidMass": 437.37322998046875,
+        "centroidY": 83.9283218383789,
+        "meanSpeed": 0.4685170352458954,
+        "spectralRelativeDivergence": 7.89302565014754e-06
+      },
+      {
+        "frame": 31,
+        "sha": "37dfaa05368a2adc27373b1077e282791c06cc881a5df7e3b8b5e6fdd845568a",
+        "fluidMass": 392.8191833496094,
+        "centroidY": 82.1604995727539,
+        "meanSpeed": 0.46361398696899414,
+        "spectralRelativeDivergence": 7.948478758102785e-06
+      },
+      {
+        "frame": 32,
+        "sha": "bb03019e1c39ad31e44eac7117a0bdb321c3691208bbd7aadcce6f70bee4e7ed",
+        "fluidMass": 353.1104736328125,
+        "centroidY": 80.51219177246094,
+        "meanSpeed": 0.45929116010665894,
+        "spectralRelativeDivergence": 8.627606728742724e-06
+      },
+      {
+        "frame": 33,
+        "sha": "4cf3dfc6fa10e9d2a304330054063668d7dcd84282dba38b69f151c803662688",
+        "fluidMass": 317.7502136230469,
+        "centroidY": 79.07730865478516,
+        "meanSpeed": 0.45279186964035034,
+        "spectralRelativeDivergence": 8.063183650312924e-06
+      },
+      {
+        "frame": 34,
+        "sha": "4167829e1c55eaf207402d646e4c11b4d8f22726184894f817997e74c4ec8aad",
+        "fluidMass": 285.9557800292969,
+        "centroidY": 77.84674072265625,
+        "meanSpeed": 0.4418489634990692,
+        "spectralRelativeDivergence": 6.8990504125505204e-06
+      },
+      {
+        "frame": 35,
+        "sha": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f",
+        "fluidMass": 257.2332763671875,
+        "centroidY": 76.79454040527344,
+        "meanSpeed": 0.42740610241889954,
+        "spectralRelativeDivergence": 6.69829908089738e-06
+      }
+    ]
+  },
+  "wave": {
+    "substepsPerFrame": 5,
+    "method": "explicit damped second-order discrete 2D wave, ground projection",
+    "speedGridPerStep": 0.55,
+    "damping": 0.012,
+    "frames": [
+      {
+        "frame": 0,
+        "sha": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f",
+        "energy": 77.51673889160156,
+        "weightedRadius": 8.942801475524902
+      },
+      {
+        "frame": 1,
+        "sha": "3bdeeafe93259bddf576ec3ff1fe55ed03cab2ea3d0dd84de3f6ef42c1df76be",
+        "energy": 47.01145553588867,
+        "weightedRadius": 13.22120475769043
+      },
+      {
+        "frame": 2,
+        "sha": "199aa5272571db71fd0a77323e12bb691d4b292e98d19dca3c52e6dd9a7e9e8d",
+        "energy": 35.424530029296875,
+        "weightedRadius": 12.258231163024902
+      },
+      {
+        "frame": 3,
+        "sha": "1e254bdde0df0e57943d78cdcdb22d9a96ac80badd7307eb786600ab829f2867",
+        "energy": 35.29640579223633,
+        "weightedRadius": 12.525813102722168
+      },
+      {
+        "frame": 4,
+        "sha": "d6e6992e252d61025127f2c253c5fcaee103b410a61f4e9524ec51ae7e0dd241",
+        "energy": 35.87165832519531,
+        "weightedRadius": 14.826040267944336
+      },
+      {
+        "frame": 5,
+        "sha": "a26fdb7f370a293cda0edf7ec2920d90e04b208c3a409f64c6b6a481dfa1a63d",
+        "energy": 35.05995559692383,
+        "weightedRadius": 17.683639526367188
+      },
+      {
+        "frame": 6,
+        "sha": "0e468c42a7ae11835c5bcdfc3a3fbc2f1b4a319849e2da164a2e41b99a9473e8",
+        "energy": 33.575950622558594,
+        "weightedRadius": 20.475793838500977
+      },
+      {
+        "frame": 7,
+        "sha": "26c3a1e558f2fcc8f7a42008551563ffb2363884bc3ad4b884c58143b1a77faf",
+        "energy": 31.90110969543457,
+        "weightedRadius": 23.195058822631836
+      },
+      {
+        "frame": 8,
+        "sha": "f2de3425127771c2dd40768cc41160686255848c33af552f445144f449cdcebb",
+        "energy": 30.205215454101562,
+        "weightedRadius": 25.90166473388672
+      },
+      {
+        "frame": 9,
+        "sha": "217f594c48658c2bc51db746c9a168df779da7cf6d98037bac3fb3ec8ee96e3c",
+        "energy": 28.5487117767334,
+        "weightedRadius": 28.612258911132812
+      },
+      {
+        "frame": 10,
+        "sha": "97affed9db93cbe3665fd172684f5b61e3afc93cc6a84f43496ebbd7508cf887",
+        "energy": 26.95576286315918,
+        "weightedRadius": 31.32890510559082
+      },
+      {
+        "frame": 11,
+        "sha": "3cea2783a46622794e7099f8e709b2313b62e4cb4333a5e77cf48a4a061b8d42",
+        "energy": 25.43610382080078,
+        "weightedRadius": 34.051048278808594
+      },
+      {
+        "frame": 12,
+        "sha": "48759cfaf0188fd7d88290e900acc9da6b45723fd8fb933b951e75979847bfeb",
+        "energy": 23.992856979370117,
+        "weightedRadius": 36.77781295776367
+      },
+      {
+        "frame": 13,
+        "sha": "7fc59dab89156e20d7cfdeaf239b89e4d51bc2a559c38429f1d9b7afbbfe8566",
+        "energy": 22.62588119506836,
+        "weightedRadius": 39.50836944580078
+      },
+      {
+        "frame": 14,
+        "sha": "353cb691d61410a78531812e75ad62e0b18c790f521ebb553b04c8455cc40151",
+        "energy": 21.333351135253906,
+        "weightedRadius": 42.24203872680664
+      },
+      {
+        "frame": 15,
+        "sha": "3b09c2eb07512be94ae3fd740493e459f4fd58af69004fb70a8f034751fa0f52",
+        "energy": 20.11257553100586,
+        "weightedRadius": 44.978267669677734
+      },
+      {
+        "frame": 16,
+        "sha": "67fc3c3d61e2e4a4914625cd4ceadcf6df1ff62f8cbffff9b4543691bf3c9c8b",
+        "energy": 18.9604434967041,
+        "weightedRadius": 47.71664047241211
+      },
+      {
+        "frame": 17,
+        "sha": "c4dd5a048f91ee0af7020a4a832e6c82223df446ec3afde89df09cfe86d676b8",
+        "energy": 17.87366485595703,
+        "weightedRadius": 50.456783294677734
+      },
+      {
+        "frame": 18,
+        "sha": "5a92e78e35a18475d15405ed6c22fafa31229881af4de34d855bead2cb09f01b",
+        "energy": 16.848913192749023,
+        "weightedRadius": 53.19845199584961
+      },
+      {
+        "frame": 19,
+        "sha": "5d37690cbaa85b1e224a1c7659a4503c8e9c70f74864b3e95cb3a86f18598095",
+        "energy": 15.882905960083008,
+        "weightedRadius": 55.941402435302734
+      },
+      {
+        "frame": 20,
+        "sha": "ead6753059337534087f3c0e1153bb28759fa2095edf227bf289bd45cbb61aa9",
+        "energy": 14.972452163696289,
+        "weightedRadius": 58.68546676635742
+      },
+      {
+        "frame": 21,
+        "sha": "b3cb88cd911d11cb998205fc4448518ee00730f929681b92301aa128b45fb01c",
+        "energy": 14.114477157592773,
+        "weightedRadius": 61.43046951293945
+      },
+      {
+        "frame": 22,
+        "sha": "cb0ca33575ad8d7492b918a76ca96bf64d135f04a4df306a77ed251414e24498",
+        "energy": 13.306044578552246,
+        "weightedRadius": 64.17630767822266
+      },
+      {
+        "frame": 23,
+        "sha": "b58df2b4b615dd33d1ef2c30308cadbf85698c1cf02df07bc0c86a4110705eb7",
+        "energy": 12.544351577758789,
+        "weightedRadius": 66.92286682128906
+      },
+      {
+        "frame": 24,
+        "sha": "09db032ad32741fb9a2d122b1bc3fc7b25a7678f80649691ee7e824bded3c651",
+        "energy": 11.826740264892578,
+        "weightedRadius": 69.6700668334961
+      },
+      {
+        "frame": 25,
+        "sha": "0c4ef72cc198fa6f01c9324f5eb4f6cfc655dd7b4b68d604b00306c897e57a80",
+        "energy": 11.150688171386719,
+        "weightedRadius": 72.4178466796875
+      },
+      {
+        "frame": 26,
+        "sha": "ebe2b66422bebceb87b4960fc2645464c7fcd948ec1478651076ee4cb051fbcd",
+        "energy": 10.513805389404297,
+        "weightedRadius": 75.1661148071289
+      },
+      {
+        "frame": 27,
+        "sha": "36e0c310000a2b69a12b843d79dc9176f84cfd97c768cb998e6faf5e03f2203c",
+        "energy": 9.913836479187012,
+        "weightedRadius": 77.91483306884766
+      },
+      {
+        "frame": 28,
+        "sha": "37a822ea8ee7c080cb0c0eacc62bd13fa5c1650ea33052ef9a5a1e36bd1db557",
+        "energy": 9.348650932312012,
+        "weightedRadius": 80.66395568847656
+      },
+      {
+        "frame": 29,
+        "sha": "645f25b454647bed1316b3754a3540064512df0e069aa222709d000199d02334",
+        "energy": 8.816237449645996,
+        "weightedRadius": 83.4134292602539
+      },
+      {
+        "frame": 30,
+        "sha": "aaa4f79f626b7186ae5e0f01b92de5245423e2fa268c0a99eb3fe64dc5dc5cd5",
+        "energy": 8.314695358276367,
+        "weightedRadius": 86.16323852539062
+      },
+      {
+        "frame": 31,
+        "sha": "991d50caaaf3ca2c6be71f65d7f00d62c1a3c5af666da14d36d3683bb773c714",
+        "energy": 7.842236518859863,
+        "weightedRadius": 88.91316986083984
+      },
+      {
+        "frame": 32,
+        "sha": "d420102164cf18167df92febcb4c2c97497ee42885a1d369c2abc5a94f34f453",
+        "energy": 7.397166728973389,
+        "weightedRadius": 91.66065979003906
+      },
+      {
+        "frame": 33,
+        "sha": "d1af280742ddffb89a5a1050d03c842b2de51ddca474a4738715692a0a4cccbe",
+        "energy": 6.977807998657227,
+        "weightedRadius": 94.38258361816406
+      },
+      {
+        "frame": 34,
+        "sha": "f70bfcdb647652f0720d4d713b1db2fa95d30b2f54cddcc7d6cb44009b7b3c76",
+        "energy": 6.5815582275390625,
+        "weightedRadius": 96.95901489257812
+      },
+      {
+        "frame": 35,
+        "sha": "a2670dbe94176a59ac715fae3f4c97fb20d4f83428d8dc0f4adcd9269d4c9875",
+        "energy": 6.198099136352539,
+        "weightedRadius": 99.07300567626953
+      },
+      {
+        "frame": 36,
+        "sha": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f",
+        "energy": 5.78173828125,
+        "weightedRadius": 100.4416732788086
+      }
+    ]
+  },
+  "dust": {
+    "method": "seeded artistic scalar advection with outward velocity impulse and dissipation",
+    "frames": [
+      {
+        "frame": 0,
+        "sha": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f",
+        "densityMass": 443.146240234375,
+        "weightedRadius": 15.34255599975586
+      },
+      {
+        "frame": 1,
+        "sha": "a1d77d0cd58060b805eab1edb188b93ce9c4ad8c1a1e49b7e7c20b492a8c38d5",
+        "densityMass": 2607.041015625,
+        "weightedRadius": 22.760786056518555
+      },
+      {
+        "frame": 2,
+        "sha": "1b779c593129872b6b31488f6233dbecc37be59dc9ae96facb89fc47bd3ed01e",
+        "densityMass": 9312.677734375,
+        "weightedRadius": 34.290565490722656
+      },
+      {
+        "frame": 3,
+        "sha": "0ffa02e79909491c4e7dc406270e3a5581178fd6109595b7d9aa003ac7c37b7e",
+        "densityMass": 15920.1337890625,
+        "weightedRadius": 45.6057014465332
+      },
+      {
+        "frame": 4,
+        "sha": "85789dae63ac65cdfbe76c065ad16c416bd43296405ea926e5880058bcc1e150",
+        "densityMass": 18975.99609375,
+        "weightedRadius": 53.438507080078125
+      },
+      {
+        "frame": 5,
+        "sha": "39cc6ac24f3441b35d38d407eff2e9cbdf812ece009c11797f2537582d5ed3cc",
+        "densityMass": 19627.611328125,
+        "weightedRadius": 58.94492721557617
+      },
+      {
+        "frame": 6,
+        "sha": "a063bb9ff84e79f26043cb3164a3eb253f07ff54ad49ae83427fb94ef9f0f07d",
+        "densityMass": 18886.03125,
+        "weightedRadius": 62.87487030029297
+      },
+      {
+        "frame": 7,
+        "sha": "7397bebf54815d7833e8d130d95f04cbf88c7ae18589445dc66cfd4c8917eb05",
+        "densityMass": 17409.830078125,
+        "weightedRadius": 65.70088195800781
+      },
+      {
+        "frame": 8,
+        "sha": "e40e58c1e4639bf5039cdbadce99d58b33bcf2cefcaf93a00273c818155ecc32",
+        "densityMass": 15628.0390625,
+        "weightedRadius": 67.76425170898438
+      },
+      {
+        "frame": 9,
+        "sha": "16cd5485b718c04b53250e263a031b1ddc5dc68370002ed44bd1baf86b265cb5",
+        "densityMass": 13765.787109375,
+        "weightedRadius": 69.25408935546875
+      },
+      {
+        "frame": 10,
+        "sha": "aaa62e1be9d04b435e68e976e0607681115ac0c4f75267e8c7296c347b9915ca",
+        "densityMass": 11949.6689453125,
+        "weightedRadius": 70.24768829345703
+      },
+      {
+        "frame": 11,
+        "sha": "510b5968d745ff509784cfb6ef1b0728bdcc256176c7342e3dcf6d11106aecf1",
+        "densityMass": 10283.615234375,
+        "weightedRadius": 70.88661193847656
+      },
+      {
+        "frame": 12,
+        "sha": "28c91c4233b739cb10df2212a02423e30887efac2ad5b6b0a8822fd2799a8cc4",
+        "densityMass": 8812.990234375,
+        "weightedRadius": 71.32962799072266
+      },
+      {
+        "frame": 13,
+        "sha": "83905ee9fca5c6382ecee4e1bdc17b86b66fd9487c0214e9e72dbf6e37445dba",
+        "densityMass": 7529.97021484375,
+        "weightedRadius": 71.66326141357422
+      },
+      {
+        "frame": 14,
+        "sha": "087c1ab08fd05cde8215d617c1c077ec1e6c7d4a61fd504603d579a1c41140d5",
+        "densityMass": 6412.85107421875,
+        "weightedRadius": 71.91971588134766
+      },
+      {
+        "frame": 15,
+        "sha": "5f2ab4a941fda0b53028a7e4d51d09319ed852ccde9903c38e687d700a0114a6",
+        "densityMass": 5448.8603515625,
+        "weightedRadius": 72.13541412353516
+      },
+      {
+        "frame": 16,
+        "sha": "41b1c7fed67ca36c2c6366c006ee33ff6762c05f4aaf7662bea5ce0815fcfd1f",
+        "densityMass": 4624.2939453125,
+        "weightedRadius": 72.33522033691406
+      },
+      {
+        "frame": 17,
+        "sha": "1db3646ca24011e7a00ea97742215e37e2d9c23969d49bb0b9bd5ca8a4239139",
+        "densityMass": 3909.11865234375,
+        "weightedRadius": 72.41026306152344
+      },
+      {
+        "frame": 18,
+        "sha": "1e666df1dacdce2d52720f8a2f4aa5b61e0b8a932925f69e2a4cd8209a0a9764",
+        "densityMass": 3289.07568359375,
+        "weightedRadius": 72.32524871826172
+      },
+      {
+        "frame": 19,
+        "sha": "e79e62fc32bc98f54c61ad8a62975136111815a21f54cd6a9fc0092c9a60c9e2",
+        "densityMass": 2759.571044921875,
+        "weightedRadius": 72.1572494506836
+      },
+      {
+        "frame": 20,
+        "sha": "3ad5f4a84257693a8cc5f5ef9758810165c59f94a38ba08cd773fc2f02512a8c",
+        "densityMass": 2311.3681640625,
+        "weightedRadius": 71.95990753173828
+      },
+      {
+        "frame": 21,
+        "sha": "b9dc43a6a6ef4ba9a6d38328ecc24c9b4ecd41982938cf827f98a08dd8d812c9",
+        "densityMass": 1936.74169921875,
+        "weightedRadius": 71.77616119384766
+      },
+      {
+        "frame": 22,
+        "sha": "252806644cad956326fcdf789f4fae5c5b52d13629658df563ed0f538fbcd509",
+        "densityMass": 1626.3577880859375,
+        "weightedRadius": 71.65193176269531
+      },
+      {
+        "frame": 23,
+        "sha": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f",
+        "densityMass": 1369.5858154296875,
+        "weightedRadius": 71.6136703491211
+      },
+      {
+        "frame": 24,
+        "sha": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f",
+        "densityMass": 1154.5374755859375,
+        "weightedRadius": 71.60979461669922
+      },
+      {
+        "frame": 25,
+        "sha": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f",
+        "densityMass": 972.9462280273438,
+        "weightedRadius": 71.57876586914062
+      }
+    ]
+  }
+}
