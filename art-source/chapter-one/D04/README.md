@@ -8,4 +8,4 @@
 - 八方向两段真实MZ Animate 344帧。独立HTML真实Chromium双幅，八方向/逐帧/原速/慢速/中断、无遮挡出界、无请求错误；最新47da8f0c云端实际角色工厂两宽×八方向×两动作32项动态变化验证通过，含单向与全方向截图。
 - 正式剧情、书本道具、魔法学习、伤害和统一场景验证由主会话负责，未修改游戏规则。
 
-复现：游戏根目录 node art-source/chapter-one/D04/build.mjs（空项目目录）、python3 art-source/chapter-one/D04/pack-review.py、node art-source/chapter-one/D04/make-review.mjs、DOT_CHROME=<Chromium路径> node art-source/chapter-one/D04/browser-check.cjs；再生成HTML收录截图。中间帧不重复入库。
+中间帧不重复入库。

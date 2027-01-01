@@ -170,7 +170,7 @@ export function createFighter(build: Build, host: Host) {
     mode: 'play' as const,
     input: {
       axis: () => ({ x: input.x ?? 0, y: input.y ?? 0, mag: Math.hypot(input.x ?? 0, input.y ?? 0) }),
-      isSprinting: () => true,
+      isSprinting: () => false,
     },
     down: (key: string) => !!input.hold && key === SKILL_SLOT_KEYS[skillSlots.indexOf('parry')],
     pressed: () => false,

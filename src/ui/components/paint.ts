@@ -1,5 +1,5 @@
 // 统一 UI 绘制基元：9-slice 面板、文本、进度条、头像裁剪与图标，绘制在 480×270 逻辑画布上。
-// 公开入口：drawPanel / drawInnerBox / drawCastPortrait / drawText / wrapText / textWidth / drawBar / drawInkIcon / drawItemIcon。
+// 公开入口：drawPanel / drawInnerBox / drawText / wrapText / textWidth / drawBar / drawInkIcon / drawItemIcon。
 // 状态归属：无状态，纯绘制副作用（写入传入的 2D context）。
 import { drawIcon } from '../../assets';
 import { COLOR, FONT_STACK } from '../../data';
@@ -58,24 +58,6 @@ export function drawInnerBox(
   ctx.fillRect(x, y, w, 1);
   ctx.fillStyle = 'rgba(0,0,0,0.35)';
   ctx.fillRect(x, y + h - 1, w, 1);
-}
-
-/** 从 4×4 高清图集中裁出单格头像（内缩 2px 去缝），平滑缩放到指定尺寸。 */
-export function drawCastPortrait(
-  ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
-  cell: number,
-  x: number,
-  y: number,
-  size: number,
-): void {
-  const w = img.naturalWidth / 4,
-    h = img.naturalHeight / 4;
-  ctx.save();
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, (cell % 4) * w + 2, Math.floor(cell / 4) * h + 2, w - 4, h - 4, x, y, size, size);
-  ctx.restore();
 }
 
 // ---------- 文本 ----------

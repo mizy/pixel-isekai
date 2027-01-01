@@ -1,4 +1,5 @@
 import { patternMap } from '../../data';
+import {readStreet} from '../snapshots/street';
 import {readOffhand,readPractice,isBrushTone,readLoadouts} from '../../data';
 import { STUDIO, ENDINGS, endingAvailable, type StudioKey } from '../../data';
 import { normalizeGarden } from './garden';
@@ -21,7 +22,7 @@ import {
   type WeaponId,
 } from '../../data';
 import { ITEM_LIMITS } from '../../inventory';
-import { normalizeQuest } from '../../quests';
+import { readErrands, normalizeQuest } from '../../quests';
 import { type SaveData, SAVE_VERSION, SLOT_COUNT, defaultSave, validSlot } from '../snapshots/slots';
 import { isRecord, num, int, bool, str, rec } from '../validation/fields';
 
@@ -41,6 +42,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   /** v1/v2 旧档是 96×96 单页坐标；v3 起世界扩成 384×384 格，旧坐标统一落回新晨星广场 */
   const fromOldMap = raw.version < 3;
   const d = defaultSave(int(raw.slot, slot, 0, SLOT_COUNT - 1));
+  if(raw.street)d.street=readStreet(raw.street);
   d.version = SAVE_VERSION;
   d.savedAt = int(raw.savedAt, Date.now(), 0);
   d.playTime = num(raw.playTime, 0, 0, 1e9);
@@ -65,6 +67,8 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   d.prologueMode =
     raw.prologueMode === 'watched' || raw.prologueMode === 'skipped' ? raw.prologueMode : 'none';
   d.prologueSeen = bool(raw.prologueSeen, d.prologueMode !== 'none') || d.prologueMode !== 'none';
+  if(!d.prologueSeen && raw.arrival==='fall' && typeof raw.creditFrame==='number'
+    && Number.isFinite(raw.creditFrame)&&raw.creditFrame>=0)d.creditFrame=raw.creditFrame;
   if(!d.prologueSeen && (raw.arrival==='fall'||raw.arrival==='bridge'||raw.arrival==='after'||
     raw.arrival==='escort'||raw.arrival==='guild'))d.arrival=raw.arrival;
   if (d.prologueSeen && d.prologueMode === 'none') d.prologueMode = 'watched';
@@ -179,6 +183,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   d.quest = {
     stage: Math.max(0, Math.min(10, mappedStage === 7 ? ST.DUNGEON : mappedStage)),
     kills: int(q.kills, 0, 0, 9999),
+    ...readErrands(q.errands,mappedStage),
     herbsPicked: int(q.herbsPicked, 0, 0, 1e6),
     totalKills: int(q.totalKills, 0, 0, 1e7),
     edgeTouched: int(q.edgeTouched, 0, 0, 99),

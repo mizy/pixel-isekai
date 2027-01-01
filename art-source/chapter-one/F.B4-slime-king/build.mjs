@@ -1,5 +1,6 @@
+import {creatureSources} from '../../creatures/source.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {runnerImport} from 'vite';import {createCanvas,loadImage} from '@napi-rs/canvas';
-const root=path.dirname(fileURLToPath(import.meta.url)),load=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module,{sampleCreature,paintCreature,creaturePose}=await load('src/animation/skeletal/creature.ts'),a=JSON.parse(fs.readFileSync('src/assets/atlases/creatures.json')).slime_king,orig=a.rig,file='public/assets/monsters/rigs/'+a.file,image=await loadImage(file),sha=b=>createHash('sha256').update(b).digest('hex');assert.equal(sha(fs.readFileSync(file)),a.hash);
+const root=path.dirname(fileURLToPath(import.meta.url)),load=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module,{sampleCreature,paintCreature,creaturePose}=await load('src/animation/skeletal/creature.ts'),a=creatureSources().slime_king,orig=a.rig,file='art-source/creatures/'+a.file,image=await loadImage(file),sha=b=>createHash('sha256').update(b).digest('hex');assert.equal(sha(fs.readFileSync(file)),a.hash);
 function diagonal(back){const v=orig.views[back?'up':'down'].map(b=>({...b}));for(const b of v){
  if(b.id==='core'){b.x=back?-1.05:1.4;b.y=-8.3;b.angle=back?-5:6;b.part=back?'up_core':'right_core';}
  if(b.id==='inner'){b.x=back?-.55:.7;b.angle=back?-2:3;b.part=back?'up_inner':'right_inner';}

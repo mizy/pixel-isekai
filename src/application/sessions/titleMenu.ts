@@ -24,12 +24,13 @@ export function createTitleMenu(
     session.audio.setMusic(true);
     session.addToast(`欢迎来到晨星镇，异乡人（${session.clockLabel()}）`, COLOR.gold);
     session.addToast('先往西北走，到蓝顶的冒险者公会找米拉（小地图金色标记 / 金色箭头）', COLOR.text);
-    session.addToast('你身上只有一件现代冲锋衣——没有剑、没有魔法、也没有金币', COLOR.textDim);
+    session.addToast('你身上只有一件现代冲锋衣——没有剑、没有魔法、也没有铜币', COLOR.textDim);
   }
 
   /** 由 main.ts 在首次按键/点击时调用，解锁 WebAudio（需用户手势） */
   function unlockAudio(): void {
     session.audio.unlock();
+    if(session.mode==='title'||session.mode==='slots')session.audio.setMusic(true);
   }
 
   // ---------- 存档 / 槽位 / 序章 ----------

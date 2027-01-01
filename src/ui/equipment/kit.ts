@@ -1,6 +1,6 @@
 import { journal as j } from '../inventory/journal';
 import { socket } from './frame';
-import { patterns, isWeave, weaves, isReforgeAction, REFORGE_COST, reforgeText, BRUSH_TONES,HUNT_CAPACITY,WEAPON_BY_ID, ACTIVE_SKILL_BY_ID, HUNT_TUNES, tuneHunt, type HuntTune, KIT_COST, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
+import { garments, patterns, isWeave, weaves, isReforgeAction, REFORGE_COST, reforgeText, BRUSH_TONES,HUNT_CAPACITY,WEAPON_BY_ID, ACTIVE_SKILL_BY_ID, HUNT_TUNES, tuneHunt, type HuntTune, KIT_COST, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
   type KitAction, type KitView, type ForgeTraits } from '../../data';
 import { teal, muted, accent, ink, type Paint } from '../inventory/paint';
 import type { InventoryView, Rect } from '../inventory/view';
@@ -122,7 +122,7 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
       continue;
     }
     const active=bag.armor===item.slot||bag.ring===item.slot;
-    p.icon(armorStyle(item.style)?12:14,x+10,y+5,2,clothingName(item.style));
+    p.icon(armorStyle(item.style)?12:14,x+10,y+5,2,clothingName(item.style),garments[item.style].id);
     p.label(clothingName(item.style)+'+'+item.rank,x+26,y+40,9,tint(item.traits),'center');
     if(active)p.label('✓',x+4,y+3,10,teal);
     if(item.locked)p.label('锁',x+39,y+3,9,accent);
@@ -218,7 +218,7 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     const before=v.worn??total,after=v.swap??next;
     const color=tint(item.traits);
     socket(p,[256,56,39,39],false,color);
-    p.icon(armorStyle(item.style)?12:14,259,59,2,clothingName(item.style));
+    p.icon(armorStyle(item.style)?12:14,259,59,2,clothingName(item.style),garments[item.style].id);
     p.label(clothingName(item.style)+' +'+item.rank,302,57,14,color);
     p.label(forgeQuality(item.traits)+' · '+(worn(k)?'已穿戴':'可穿戴'),458,60,10,color,'right');
     p.label('攻+'+stats.attack+'  防+'+stats.guard+'  火+'+stats.spell+'  蓝+'+(stats.mana/10)+'/秒',302,80,10,ink);

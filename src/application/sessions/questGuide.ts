@@ -1,11 +1,11 @@
-import { KNIGHT_MARK, STUDIO, studioProgress } from '../../data';
+import { sketches, ST, MAIN_QUEST, KNIGHT_MARK, STUDIO, studioProgress } from '../../data';
 import { sessionPort } from './ports';
 import { anchorPatrol, mainQuestGuide, mainQuestTarget, mainQuestView } from '../../quests';
 import { questGuideView, type QuestGuide } from '../../ui';
 
 
 export const questGuidePort = sessionPort(
-  ['pages','quest', 'valley', 'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'portrait',
+  ['assets','world','pages','quest', 'valley', 'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'portrait',
     'equipment', 'flags', 'hasAdventurerOutfit', 'strongholds', 'monsters', 'items',
     'capturedStrongholds', 'nearestAnchorPos', 'questTargetPos'],
   [],
@@ -17,6 +17,7 @@ export function createQuestGuide(
   function facts() {
     return {
       stage: session.quest.stage,
+      kills:session.quest.kills,
       rewriteUnlocked: session.flags.rewriteUnlocked,
       hasSword: Boolean(session.equipment.sword),
       hasOutfit: session.hasAdventurerOutfit(),
@@ -24,14 +25,25 @@ export function createQuestGuide(
     };
   }
 
+  function guildDoor(){
+    return session.assets?.roomArt?.['morningstar-guild']&&session.world.objectInteractables.find(o=>o.id==='guild_door');
+  }
+  function bridge(){
+    if(session.quest.stage!==ST.DUNGEON_DOOR||!session.pages||session.pages.has('learn_bridge'))return;
+    return sketches.find(s=>s.id==='bridge');
+  }
   function questTargetPos() {
-    return mainQuestTarget({
+    const cat=bridge();
+    if(cat)return {x:cat.x,y:cat.y,label:'断桥下的猫叫'};
+    const target=mainQuestTarget({
       ...facts(),
       player: session.player,
       npcs: session.npcs,
       monsters: session.monsters,
       nearestAnchor: () => session.nearestAnchorPos(true),
     });
+    const gate=target?.label===MAIN_QUEST.targets.guild.label&&guildDoor();
+    return gate?{x:gate.x,y:gate.y,label:'公会大厅 · 米拉'}:target;
   }
 
   function postgamePatrol() {
@@ -39,7 +51,7 @@ export function createQuestGuide(
     return anchorPatrol({
       stage: session.quest.stage, epilogue: session.flags.epilogue,
       rewarded: session.flags.anchorPatrolRewarded, player: session.player,
-      captured: session.capturedStrongholds(), mira: session.npcs.find(n => n.id === 'mira') ?? null,
+      captured: session.capturedStrongholds(), mira: guildDoor()??session.npcs.find(n => n.id === 'mira') ?? null,
     });
   }
 
@@ -72,6 +84,7 @@ export function createQuestGuide(
         progress:choice?(session.pages.has(KNIGHT_MARK)?'断剑西南 · 前往画室':'渡口东南 · 挑战残线骑士'):'还剩一笔颜色 · 可返回',
       };
     }
+    if(bridge())return {title:'去街口断桥找小满',lines:['沿水渠回到面包铺附近，听听桥底的声音。'],progress:'主线 4 / 9'};
     return postgamePatrol()?.view ?? mainQuestView({
       ...facts(),
       capturedCount: session.capturedStrongholds().length,

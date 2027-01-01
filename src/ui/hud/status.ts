@@ -166,7 +166,7 @@ export function drawHud(
     ctx.fillRect(0, 246, W, 1);
     drawText(
       ctx,
-      'WASD 跑步 · Shift 慢走 · J 普攻 · K/L/U 技能 · F 画笔 · H 药水 · E 交互 · B 行囊 · Esc 暂停',
+      'WASD 跑步 · Shift 加速跑 · J 普攻 · K/L/U 技能 · F 画笔 · H 药水 · E 交互 · B 行囊 · Esc 暂停',
       8,
       253,
       10,

@@ -188,3 +188,22 @@ test('暂停和二级帮助只推进界面时钟，恢复不追赶暂停时间',
   g.update(0.125);
   assert.deepEqual([g.time, g.uiTime], [1.125, 3.125]);
 });
+
+test('序章按实际画面切换工厂配乐，不使用底层地图位置',async()=>{
+  const {createControls}=await application('sessions/controls');
+  const scenes=[];
+  const g={
+    mode:'prologue',prologue:{arrival:null},areas:{id:()=>'world'},
+    time:0,uiTime:0,simTick:0,saveTimer:9,
+    audio:{updateMusic:scene=>scenes.push(scene)},updatePrologue(){},
+    input:{endFrame(){}},updateEffectsInMenus(){},
+  };
+  const controls=createControls(g);
+  controls.update(1/60);
+  const {creditStart}=await application('../scenes/index');
+  for(const checkpoint of ['street','meet','inn','sign']){
+    g.prologue.arrival={state:{creditFrame:creditStart(checkpoint)}};
+    controls.update(1/60);
+  }
+  assert.deepEqual(scenes,['indoor','town','town','indoor','guild']);
+});

@@ -308,9 +308,71 @@ test('空跳最后一帧补攻击只走剩余行程，不会瞬移整段',()=>{
     moveWithCollision(p,dx,dy){p.x+=dx;p.y+=dy;},
   });
   assert.ok(session.startJump());
-  session.updateCombat(0.31);
+  session.updateCombat(combat.JUMP_SECONDS - 0.01);
   assert.ok(session.armJumpAttack());
   session.updateCombat(1/60);
   assert.ok(player.x>0 && player.x<4);
   assert.equal(player.invulnT,0);
+});
+
+test('凌空箭雨后跳，命中前方落点，重复输入、墙壁、取消和重置均不重复结算',()=>{
+  const front={...monster(138),y:10},rear={...monster(-16),y:10};
+  for(const mode of ['clear','wall','cancel','reset']){
+    const {session,player,log}=fixture([front,rear,front]);
+    session.weaponDef=()=>({family:'bow',atkBonus:1});
+    session.activeCollision=()=>({
+      isSolidAt:x=>mode==='wall'&&x>56,
+      moveWithCollision(p,dx,dy){p.x+=dx;p.y+=dy},
+    });
+    assert.ok(session.startJump());
+    session.updateCombat(.17);
+    assert.ok(session.armJumpAttack());
+    assert.equal(session.armJumpAttack(),false);
+    if(mode==='cancel')session.cancelJump();
+    if(mode==='reset')session.actions.reset();
+    for(let i=0;i<50;i++)session.updateCombat(1/60);
+    assert.deepEqual(log.filter(([id])=>id==='damage').map(row=>row[1]),mode==='clear'?[front]:[]);
+    if(mode==='clear'){
+      assert.ok(player.x<0);
+      const arc=log.find(row=>row[0]==='arc');
+      assert.equal(arc.at(-1),'volley');
+      assert.deepEqual(arc.slice(1,3),[front.x,front.y]);
+    }
+  }
+});
+
+test('箭雨遵守飞行时间和遮挡，落地只命中一次，离场清除',()=>{
+  const target={...monster(72),y:10};
+  for(const mode of ['clear','wall','reset']){
+    const {session,log}=fixture([target,target]);
+    session.activeCollision=()=>({isSolidAt:x=>mode==='wall'&&x>30});
+    session.actions.launchRain({x:72,y:0,fromX:0,fromY:10,damage:19,radius:59},.18);
+    session.updateCombat(.17);
+    assert.equal(log.some(([id])=>id==='damage'),false);
+    if(mode==='reset')session.actions.reset();
+    session.updateCombat(.02);session.updateCombat(.1);
+    assert.equal(log.filter(([id])=>id==='damage').length,mode==='clear'?1:0);
+  }
+});
+
+test('贯星箭八向贯穿只结算一次，不命中侧后方或墙后目标',async()=>{
+  const {createWeaponStrikes}=await load('src/application/sessions/attackResolution.ts');
+  const {WEAPON_BY_ID}=await load('src/data/index.ts');
+  for(let i=0;i<8;i++){
+    const x=Math.cos(i*Math.PI/4),y=Math.sin(i*Math.PI/4);
+    const at=(d,side=0)=>({x:x*d-y*side,y:10+y*d+x*side,centerY:y*d+x*side});
+    const first=at(26),next=at(95);
+    const {session,player,log}=fixture([first,first,next,at(60,31),at(-21),at(166)]);
+    Object.assign(session,{
+      aimVec:()=>({x,y}),weaponDef:()=>WEAPON_BY_ID.hunting_bow,
+      activeCollision:()=>({isSolidAt:(a,b)=>a*x+(b-10)*y>120}),
+      swordDamage:()=>18,rng:{combat:()=>.99},
+    });
+    player.attackStage=2;
+    session.actions.holdAttack('hunting_bow',false,0);
+    session.actions.advanceHold(1);
+    session.actions.beginSwing();
+    createWeaponStrikes(session).applySwordHit();
+    assert.deepEqual(log.filter(([id])=>id==='damage').map(row=>row[1]),[first,next]);
+  }
 });

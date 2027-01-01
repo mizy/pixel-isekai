@@ -64,7 +64,7 @@ test('new runs reset progress and commit skipped or watched at the same world ti
     assert.equal(session.prologueSeen, false);
     assert.equal(session.prologueMode, 'none');
     assert.ok(session.prologue);
-    assert.deepEqual(effects, ['silent', 'save']);
+    assert.deepEqual(effects, ['music', 'save']);
     session.prologue = {
       update(dt, input, finish) {
         assert.equal(dt, 0.1);
@@ -113,7 +113,12 @@ test('toggle precedes confirm, cancel overrides confirm, click overrides cancel 
   assert.deepEqual(effects, ['menu', 'quest', 'toast', 'toast', 'toast', 'save']);
 });
 
-test('gap ignores clicks and right button returns to title only after a successful save', () => {
+test('gap ignores clicks and right button restores title audio only after a successful save', async () => {
+  const { createTitleMenu } = (await runnerImport(resolve('src/application/sessions/titleMenu.ts'), { configFile: false })).module;
+  const title = game();
+  title.session.mode = 'title';
+  createTitleMenu(title.session).unlockAudio();
+  assert.deepEqual(title.effects.slice(-1), ['music']);
   const { btnGap, btnY } = ENDING_UI;
   const gap = game([], { x: W / 2, y: btnY });
   gap.session.updateEnding();
@@ -126,11 +131,11 @@ test('gap ignores clicks and right button returns to title only after a successf
     assert.equal(session.mode, ok ? 'title' : 'ending');
     assert.equal(session.pauseConfirm, ok ? null : 'title');
     assert.equal(session.flags.epilogue, false);
-    assert.deepEqual(effects, ok ? ['save', 'leave', 'silent', 'menu'] : ['save']);
+    assert.deepEqual(effects, ok ? ['save', 'leave', ...title.effects.slice(-1), 'menu'] : ['save']);
   }
 });
 
-test('entering the painting waits for one free stroke, then escorts the player before registration', () => {
+test('first five days save by scene and reach registration without painting a bridge', () => {
   const {session, effects}=game();
   let pressed='',held='',painted=0;
   session.screenH=270;
@@ -155,35 +160,21 @@ test('entering the painting waits for one free stroke, then escorts the player b
   session.updatePrologue(3);
   const state=session.prologue.arrival.state;
   assert.equal(state.checkpoint,'fall');
+  assert.equal(state.creditFrame,0);
+  session.updatePrologue(3.6);
+  assert.match(session.prologue.arrival.caption().text,/车/);
+  pressed='e';
+  session.updatePrologue(.01);
+  assert.equal(state.creditFrame,217);
+  assert.equal(effects.at(-1),'save');
+  pressed='';
+  session.updatePrologue(.4);
+  assert.match(session.prologue.arrival.caption().text,/还好/);
+  assert.equal(effects.includes('mira'),false);
   held='escape';
   session.updatePrologue(1.1);
-  held='';
-  session.updatePrologue(60);
-  assert.equal(state.checkpoint,'bridge');
   assert.equal(painted,0);
-  pressed='e';
-  session.updatePrologue(.01);
-  session.updatePrologue(.01);
-  assert.equal(painted,1);
-  pressed='';
-  session.updatePrologue(21);
-  assert.equal(state.checkpoint,'escort');
-  for(let i=0;i<120;i++)session.updatePrologue(.05);
-  assert.equal(state.mira.moving,false);
-  assert.equal(state.checkpoint,'escort');
-  pressed='e';
-  for(let i=0;i<140&&state.checkpoint==='escort';i++)session.updatePrologue(.05);
-  assert.equal(state.checkpoint,'guild');
-  assert.equal(effects.includes('mira'),false);
-  session.updatePrologue(14);
-  assert.equal(effects.includes('mira'),false);
-  assert.match(session.prologue.arrival.caption().text,/口袋/);
-  session.updatePrologue(25);
-  assert.match(session.prologue.arrival.caption().text,/谋生/);
-  session.updatePrologue(26);
-  assert.match(session.prologue.arrival.caption().text,/登记/);
-  assert.equal(effects.includes('mira'),false);
-  session.updatePrologue(3);
+  assert.equal(session.day,5);
   assert.equal(session.prologueMode,'watched');
   assert.equal(effects.at(-1),'mira');
   assert.equal(effects.includes('toast'),false);

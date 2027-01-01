@@ -32,7 +32,7 @@ export function routePlayer(d, ui) {
   });
   ui.button('复位', () => update(route.start));
   return {
-    source: '支线候选 · 独立状态',
+    source: d.registered?'游戏支线 · 独立模拟':'支线候选 · 独立状态',
     paint(ctx) {
       const s = route.step(stages.value);
       label(ctx, d.name, 270, 54, 22, '#92f1cf');

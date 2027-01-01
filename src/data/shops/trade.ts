@@ -7,7 +7,7 @@ type Labels = Record<TradeResource, string>;
 export const SHOP = Object.freeze({
   potion: 10,
   sell,
-  names: Object.freeze({ gel: '凝胶', ear: '哥布林耳', herb: '月光草', coin: '金币' } as const satisfies Labels),
+  names: Object.freeze({ gel: '凝胶', ear: '哥布林耳', herb: '月光草', coin: '铜币' } as const satisfies Labels),
   sources: Object.freeze({
     gel: '农田史莱姆',
     ear: '遗迹哥布林',

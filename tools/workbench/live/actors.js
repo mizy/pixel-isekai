@@ -1,24 +1,32 @@
 import {
+  loadAssembly,
   bindHero,
-  bindResidentSkin,
+  bindResidentLibrary,
   royalSheet,
-  actorClips,
+  residentLooks,
   loadActorClips,
   loadActorRigs,
   townRigs,
   loadCreatureSheets,
   creatureSkin,
 } from '../../../src/assets/index.ts';
+
 import { WEAPON_BY_ID } from '../../../src/data/index.ts';
 import { drawActor, paintCreature, sampleDeparture } from '../../../src/animation/index.ts';
-import { image, timeline, label } from './controls.js';
+import { data, image, timeline, label } from './controls.js';
 
 const texture = (path) => image('/assets/' + path);
+let library;
+export function resetAssembly(){library=undefined;}
+export function sharedAssembly(){
+  return library??=loadAssembly(texture,path=>data('/assets/'+path)).catch(e=>{library=undefined;throw e});
+}
 export async function heroSheets(royal = false) {
   const hero = await texture('web/dawn-hero.webp'),
     alt = royal ? royalSheet(hero) : hero;
   return {
     hero,
+    assembly:await sharedAssembly(),
     royal: alt,
     skill: hero,
     royalSkill: alt,
@@ -33,16 +41,13 @@ export async function resident(cell, extra = [], weapon) {
     for (const key of clip.keys) {
       if (!bones?.some((b) => b.id === key.bone)) throw Error('未登记的骨骼 ' + key.bone);
     }
-  const src = actorClips.find((r) => r.cell === cell);
-  const skins = [];
-  const [clips, cast, castBack, parts, production] = await Promise.all([
-    loadActorClips([src], texture),
-    texture('web/dawn-cast.webp'),
-    texture('web/dawn-cast-back.webp'),
-    texture(src.parts),
-    cell === 2 ? texture('actors/production.webp') : null,
+  const src = residentLooks.find((r) => r.cell === cell);
+  const [clips, parts, assembly] = await Promise.all([
+    loadActorClips([], texture, [src]),
+    texture('web/dawn-hero.webp'),
+    sharedAssembly(),
   ]);
-  skins[cell] = bindResidentSkin(parts, cell);
+  const skins=bindResidentLibrary(bindHero(parts));
   const rigs = await loadActorRigs(
     townRigs
       .filter((r) => r.cell === cell)
@@ -55,7 +60,7 @@ export async function resident(cell, extra = [], weapon) {
     texture,
     clips,
   );
-  return { clips, cast, castBack, walk: cast, skins, rigs, production };
+  return { clips, skins, rigs, assembly };
 }
 const names = {
   idle: '待机',
@@ -65,7 +70,7 @@ const names = {
   hurt: '受击',
   death: '倒地',
   windup: '蓄力',
-  greet: '招手',
+  greet: '招手', bow:'鞠躬', cheer:'欢呼', recover:'恢复', cut0:'横斩', cut1:'反挑', cut2:'蓄力下劈',
   guard: '格挡',
   kick: '踢击',
   dash: '闪避',
@@ -143,12 +148,12 @@ export async function officialActor(d, ui, render, views) {
   }
   const hero = d.cell === 0;
   const extra = d.preview?.config?.clips ?? [];
-  if (!hero && !actorClips.some((a) => a.cell === d.cell)) throw Error('需要已登记角色或 base 骨架');
-  const sheets = hero ? await heroSheets() : await resident(d.cell, extra, d.preview?.config.weapon);
+  if (!hero && !residentLooks.some((a) => a.cell === d.cell)) throw Error('需要已登记角色或 base 骨架');
+  const sheets = hero ? await heroSheets() : await resident(d.cell, extra, d.preview?.config?.weapon);
   const grid = render(true);
   const compare =
     d.value === 'mira' && !d.preview && ui.select('对照', ['米拉', '主角、米拉与罗兰'], 'compare');
-  const roland = actorClips.find((r) => r.actorId === 'roland');
+  const roland = residentLooks.find((r) => r.actorId === 'roland');
   const group = compare && (await Promise.all([heroSheets(), sheets, resident(roland.cell)]));
   const motions = hero
     ? []
@@ -191,7 +196,8 @@ export async function officialActor(d, ui, render, views) {
           if (id === 'jump') pose.jump = t;
           if (id === 'cast') pose.cast = t;
           if (id === 'hurt') pose.hurt = 1 - t;
-          drawActor(ctx, d.cell, 0, 0, pose, (hero ? 3 : 2.8) * size);
+          const zoom = hero ? 3 : 2.8;
+          drawActor(ctx, d.cell, 0, 0, pose, zoom * size);
         },
         solo,
       );
@@ -199,9 +205,7 @@ export async function officialActor(d, ui, render, views) {
   );
   player.source = hero
     ? '高清八向'
-    : d.cell === 2
-      ? '八向骨骼样例 · 正面高清行走 · 斜向沿用侧面分件'
-      : '八向骨骼 · 斜向沿用侧面分件';
+    : '八向原子部件';
   if (compare) {
     return {
       ...player,
@@ -213,12 +217,13 @@ export async function officialActor(d, ui, render, views) {
         const dir = document.getElementById('direction').value || views[Math.floor(t * 8) % 8];
         const angle = ((2 - views.indexOf(dir)) * Math.PI) / 4;
         const id = document.getElementById('clip').value;
-        const moving = id === 'walk' || (!id && t >= 0.5);
+        const moving = id === 'walk' || id === 'run' || (!id && t >= 0.5);
         const pose = {
           time: t * 6.4,
           phase: 0,
           stride: (t * 8) % 1,
           moving,
+          sprint:id==='run',
           aimAngle: angle,
           dir: dir.length === 2 ? (dir.endsWith('w') ? 'left' : 'right') : dir,
         };

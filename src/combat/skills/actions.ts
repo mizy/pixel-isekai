@@ -6,7 +6,7 @@ import type { planGust } from './strikes';
 
 export const DODGE_SECONDS=0.15;
 export const PARRY_SECONDS=0.2;
-export const JUMP_SECONDS=0.32;
+export const JUMP_SECONDS=0.78;
 export const JUMP_RECOVERY_SECONDS=0.14;
 /** 地面独立跳跃：原地起落，无位移、无全程无敌；空中按普攻才触发对应武器跳攻。 */
 export type Jump = Readonly<{
@@ -22,6 +22,7 @@ export type Jump = Readonly<{
   color: string;
   accent: string;
   kind?: 'jump_slash';
+  volley?: Readonly<{x:number;y:number;angle:number}>;
   travelTime?: number;
   sx?: number;
   sy?: number;
@@ -38,6 +39,9 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
   type Hold=Readonly<{id:WeaponId;shield:boolean;epoch:number;profile:HeavyProfile;elapsed:number}>;
   let charging:Hold|undefined;
   let heavy:Readonly<{id:WeaponId;profile:HeavyProfile;power:number}>|undefined;
+  type Rain=Readonly<{x:number;y:number;fromX:number;fromY:number;radius:number;damage:number;crit:boolean;
+    practice:Readonly<{channel:'weapon'|'spell'|'defense';weight:number}>;color:string}>;
+  let rain:Rain|undefined,rainTime=0;
   let buffered = false;
   let contact: Readonly<{ elapsed: number; critical: boolean; angle?: number; freeze: number }> | null = null;
   let shieldTime = 0, raised = false, spent = false;
@@ -54,6 +58,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     resolved = new WeakSet();
     initiator = null;
     crowdTime = 0;
+    rain=undefined;rainTime=0;
     charging=heavy=undefined;
     spell = undefined;
     lowerShield();
@@ -87,6 +92,14 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     get buffered() { return buffered; },
     get freeze() { return freeze; },
     get hits() { return hits; },
+    launchRain(mark:Rain,flight:number){
+      if(closed||rain)return false;
+      rain=Object.freeze({...mark});rainTime=flight;return true;
+    },
+    advanceRain(dt:number){
+      if(!rain||(rainTime-=dt)>0)return;
+      const mark=rain;rain=undefined;return mark;
+    },
     recordSwing: history.start,
     weaponContact: history.contact,
     counterWindow: history.parried,

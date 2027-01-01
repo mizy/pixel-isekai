@@ -18,7 +18,7 @@ export function weaponTitle(id: WeaponId, deed: unknown) {
   if (!isWeaponDeed(id, deed)) return;
   if (deed === 'pierce') return Object.freeze({ name: '贯月', color: '#b3eeff', trigger: '穿透两敌时留下银光' });
   if (deed === 'riposte') return Object.freeze({ name: '回牙', color: '#76fadd', trigger: '盾反后追刺时留下双牙' });
-  if (id === 'apprentice_sword' || id === 'traveler_spear') return;
+  if (!isHuntWeapon(id) && id!=='iron_sword' && id!=='gale_dualblade') return;
   const [name, color] = isHuntWeapon(id) ? huntHonor(id) : finishers[id];
   return Object.freeze({ name, color, trigger: '第三击命中时留下锋光' });
 }

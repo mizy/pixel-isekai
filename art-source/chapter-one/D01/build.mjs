@@ -6,7 +6,7 @@ import {createCanvas, loadImage} from '@napi-rs/canvas';
 import {runnerImport} from 'vite';
 import {command,review,sample,draw} from '../../../../mz-animate/sdk/index.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),source=path.join(root,'source'),meta=JSON.parse(fs.readFileSync(path.join(root,'parts-receipt.json')));
-const atlasPath='public/assets/actors/residents/2-parts.png',atlas=await loadImage(atlasPath),{bindResidentSkin}=(await runnerImport(path.resolve('src/assets/atlases/hero-parts.ts'),{configFile:false})).module;
+const atlasPath='.verify/resident-input/2-parts.png',atlas=await loadImage(atlasPath),{bindResidentSkin}=await import('../../../tools/skeleton/editor-resident.mjs');
 globalThis.document={createElement:()=>createCanvas(1,1)};
 const skin=bindResidentSkin(atlas,2),dirs=['down','se','right','ne','up','nw','left','sw'],size=[384,384],base=[192,192],offset=[144,98],frames={},results={};
 const r=a=>a*Math.PI/180,d=a=>a*180/Math.PI,p=(b,x,y)=>[b[0]+x*Math.cos(r(b[2]))-y*Math.sin(r(b[2])),b[1]+x*Math.sin(r(b[2]))+y*Math.cos(r(b[2]))],hyp=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);

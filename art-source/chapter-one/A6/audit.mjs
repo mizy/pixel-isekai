@@ -1,10 +1,10 @@
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createCanvas,loadImage} from '@napi-rs/canvas';import {runnerImport} from 'vite';
-const root='art-source/chapter-one/A6',sourcePath='art-source/equipment/reed-shortbow-v1/source/reed_shortbow-grip.png';
+const root='art-source/chapter-one/A6',sourcePath='art-source/weapons/bows/reed-shortbow-v1/source/reed_shortbow-grip.png';
 globalThis.document={createElement:()=>createCanvas(1,1)};
 const m=async f=>(await runnerImport(path.resolve(f),{configFile:false})).module;
 const {bindHero}=await m('src/assets/index.ts'),{sampleActorRig,drawSkin}=await m('src/animation/index.ts'),{WEAPON_BY_ID}=await m('src/data/index.ts'),{weaponBranch}=await m('tools/workbench/live/weapon-branches.js'),{weaponForm}=await m('tools/workbench/live/weapon-moves.js'),{templateClips}=await m('tools/workbench/live/sword-templates.js');
 const hero=await loadImage('public/assets/web/dawn-hero.webp'),production=await loadImage('public/assets/actors/production.webp'),sheets={hero,skill:hero,skins:[bindHero(hero)],production};
-const source=await loadImage(sourcePath);const cfg=JSON.parse(fs.readFileSync('art-source/equipment/reed-shortbow-v1/source/bow-art.json'));
+const source=await loadImage(sourcePath);const cfg=JSON.parse(fs.readFileSync('art-source/weapons/bows/reed-shortbow-v1/source/bow-art.json'));
 const heldArt={source,density:1,part:{x:0,y:0,width:source.width,height:source.height,pivotX:7,pivotY:24,u:0,v:0,tipLength:cfg.tipLength}};
 const dir=['down','se','right','ne','up','nw','left','sw'],W=150,H=138,canvas=createCanvas(W*8,H*6),ctx=canvas.getContext('2d'),report=[];
 for(const id of ['hunting_bow','reed_shortbow']){

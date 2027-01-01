@@ -1,7 +1,9 @@
+import { listAssets } from '../../../art-source/weapons/swords/two-handed.mjs';
+import { chapterGear } from '../../../src/assets/index.ts';
 import { weaponBranch } from './weapon-branches.js';
 import { domainRows } from './domains.js';
 import { createWorldQuery } from '../../../src/world/index.ts';
-import { creatureIds, CAST_CELL } from '../../../src/assets/index.ts';
+import { creatureIds, CAST_CELL, residentLook } from '../../../src/assets/index.ts';
 import {
   FIELD_BOSSES,
   monsterBase,
@@ -23,7 +25,7 @@ export function actors() {
   const rows = [
     item('actor', 'hero-four', '主角', '主角', { portrait: 'hero-civil', cell: 0 }),
     ...npcSpawns.map((n) =>
-      item('actor', n.id, n.name, '城镇居民', { portrait: n.id, cell: CAST_CELL[n.portrait] }),
+      item('actor', n.id, n.name, '城镇居民', { portrait: ({south_keeper:'traveler_forest',river_netmender:'nico',portal_bookbinder:'tom',creek_bridgekeeper:'tom'})[n.id]??n.id, cell: residentLook(n.id)?.cell ?? CAST_CELL[n.portrait] }),
     ),
   ];
   const spawns = new Map(monsterSpawns.filter((m) => m.name).map((m) => [creatureId(m), m]));
@@ -51,7 +53,7 @@ export function wardrobe() {
   const rows = OUTFITS.map((o) =>
     item('dress', o.id, o.name + (o.available ? '' : '（预留）'), '游戏时装', {
       outfit: o,
-      cell: CAST_CELL[o.portrait],
+      cell: residentLook(o.id)?.cell ?? CAST_CELL[o.portrait],
     }),
   );
   for (const style of KIT_STYLES) {
@@ -60,7 +62,8 @@ export function wardrobe() {
       item('dress', tone, name, slot === 'coat' ? '上装' : '下装', {
         slot,
         style, pieceId,
-        run: 'dress-' + slot + '-' + tone,
+        run: 'dress-' + pieceId,
+        art:{id:pieceId},
       }),
     );
   }
@@ -74,6 +77,10 @@ export function wardrobe() {
     );
   return rows;
 }
+function equipmentArt(id){
+  const config=chapterGear(id);
+  if(config)return {config,image:'/assets/chapter-one/'+id+'.png'};
+}
 export function official(id) {
   switch (id) {
     case 'actor':
@@ -83,8 +90,15 @@ export function official(id) {
     case 'weapon': {
       const cast = actors().filter(a => a.cell >= 2);
       return [
-        ...WEAPONS.map(w => item(id, w.id, w.name, weaponBranch(w.id).name, { weapon: w, cast })),
+        ...WEAPONS.map(w => item(id, w.id, w.name, weaponBranch(w.id).name, { weapon: w, cast,art:equipmentArt(w.id),base:chapterGear(w.id)?.base })),
         item(id, 'star_staff', '星辉法杖', '魔杖', { cast }),
+        ...listAssets().map((a) =>
+          item(id, a.id, a.name, '双手刀剑', {
+            cast,
+            twoHanded: true,
+            templateId: a.defaultTemplateId,
+          }),
+        ),
         item(id, 'wood_shield', '木盾', '副手', { base:'iron_sword', offhand:'wood_shield', cast }),
       ];
     }

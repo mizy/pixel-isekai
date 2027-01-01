@@ -1,6 +1,8 @@
 import type { BattleSound } from '../../data';
 import { createBattleMix } from './battle';
-import { createMusicSchedule } from '../music/schedule';
+import { createScore, type MusicScene } from '../music/score';
+import mixConfig from '../mix.json';
+import {audioClips} from '../ambience/clips';
 import { createNoiseBed } from '../ambience/noise';
 // 程序化 8-bit 音频：WebAudio 合成音效 + 循环 BGM（无外部素材、无网络请求）
 export type SfxName =
@@ -39,17 +41,27 @@ const STORE_KEY = 'pixel-isekai-audio';
 export type AudioEngine = ReturnType<typeof AudioEngine>;
 export interface AudioDevices {
   storage(): Pick<Storage, 'getItem' | 'setItem'> | null;
+  previewOutput?: AudioNode;
   openAudio(): AudioContext | null;
 }
 export function AudioEngine(devices?: AudioDevices) {
   const mix = createBattleMix();
-  const music = createMusicSchedule();
+  const music = createScore();
+  const volume = (id:keyof typeof mixConfig.effects) => devices?.previewOutput ? 1 : mixConfig.effects[id].volume/100;
+  // One lookup per event. Selecting a shared sound never chains through another event.
+  function source(id:keyof typeof mixConfig.effects){
+    return devices?.previewOutput ? id : mixConfig.effects[id].source;
+  }
+  let level = 1;
   const sceneSources = new Set<AudioScheduledSourceNode>();
   function track(source: AudioScheduledSourceNode) {
     sceneSources.add(source);
     source.onended = () => { sceneSources.delete(source); };
   }
+  const ambience=audioClips();
+  let crowd:AudioBufferSourceNode|undefined;
   function stopScene() {
+    crowd=undefined;
     mix.reset();
     for (const source of sceneSources) {
       source.onended = null;
@@ -93,7 +105,7 @@ export function AudioEngine(devices?: AudioDevices) {
         if (!ctx) return;
         const master = ctx.createGain();
         master.gain.value = this.enabled && !hidden ? 0.9 : 0;
-        master.connect(ctx.destination);
+        master.connect(devices?.previewOutput ?? ctx.destination);
         const music = ctx.createGain();
         music.gain.value = 0.55;
         music.connect(master);
@@ -112,10 +124,10 @@ export function AudioEngine(devices?: AudioDevices) {
       }
     },
     setMusic(on: boolean) {
-      music.setMusic(on, self.ctx);
+      music.setMusic(on);
     },
-    updateMusic() {
-      if (!hidden) music.updateMusic(self.ctx, self.musicGain, tone);
+    updateMusic(scene:MusicScene='dungeon',preview?:keyof typeof mixConfig.tracks) {
+      if (!hidden && self.enabled) music.update(self.ctx, self.musicGain, tone, scene, preview);
     },
     tone(
       type: OscillatorType,
@@ -135,7 +147,7 @@ export function AudioEngine(devices?: AudioDevices) {
       osc.frequency.setValueAtTime(Math.max(20, freq), t);
       if (sweepTo !== undefined) osc.frequency.exponentialRampToValueAtTime(Math.max(20, sweepTo), t + dur);
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), t + 0.008);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain * (dest ? 1 : level)), t + 0.008);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       osc.connect(g);
       g.connect(dest ?? this.sfxGain ?? ctx.destination);
@@ -154,7 +166,7 @@ export function AudioEngine(devices?: AudioDevices) {
       filter.frequency.setValueAtTime(f0, t);
       filter.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
       const g = ctx.createGain();
-      g.gain.setValueAtTime(gain, t);
+      g.gain.setValueAtTime(gain * level, t);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       src.connect(filter);
       filter.connect(g);
@@ -167,7 +179,9 @@ export function AudioEngine(devices?: AudioDevices) {
       const ctx = this.ctx;
       if (hidden || !ctx || !this.enabled || ctx.state !== 'running') return;
       const t = ctx.currentTime;
-      switch (name) {
+      level = volume(name);
+      if (!level) return;
+      switch (source(name)) {
         case 'slash':
           this.hiss(0.12, 0.22, 'bandpass', 2200, 500, t);
           this.tone('triangle', 720, 0.08, 0.05, t, undefined, 320);
@@ -295,7 +309,7 @@ export function AudioEngine(devices?: AudioDevices) {
     setHidden(value: boolean) {
       if (disposed || value === hidden) return;
       hidden = value;
-      if (hidden) stopScene();
+      if (hidden) {stopScene();music.stop()}
       if (self.master && self.ctx)
         self.master.gain.setTargetAtTime(!hidden && self.enabled ? 0.9 : 0, self.ctx.currentTime, 0.02);
     },
@@ -304,9 +318,34 @@ export function AudioEngine(devices?: AudioDevices) {
     setMusic: self.setMusic.bind(self),
     updateMusic: self.updateMusic.bind(self),
     play: self.play.bind(self),
+    guild(active:boolean){
+      const ctx=self.ctx;
+      if(!active||hidden||disposed||!self.enabled||!ctx||!self.sfxGain||ctx.state!=='running'){
+        if(crowd){crowd.stop();crowd=undefined}
+        return;
+      }
+      if(crowd)return;
+      const bed=ambience.get(ctx,mixConfig.effects.guild.file);
+      if(typeof bed==='string')return;
+      crowd=ctx.createBufferSource();
+      crowd.buffer=bed;
+      crowd.loop=true;
+      const gain=ctx.createGain();
+      gain.gain.value=volume('guild');
+      crowd.connect(gain);
+      gain.connect(self.sfxGain);
+      track(crowd);
+      crowd.start();
+    },
     battle(cue: BattleSound) {
       if (disposed || hidden || !self.enabled || self.ctx?.state !== 'running' || sceneSources.size >= 40) return;
-      mix.play(self, cue, self.ctx.currentTime);
+      const id = cue.kind==='swing' ? `swing-${cue.family}` as const : `contact-${cue.material}` as const;
+      level = volume(id);
+      if (!level) return;
+      const sound=source(id);
+      if(sound===id)mix.play(self,cue,self.ctx.currentTime);
+      else if(cue.kind==='swing')mix.play(self,{...cue,family:sound.slice(6) as typeof cue.family},self.ctx.currentTime);
+      else mix.play(self,{...cue,material:sound.slice(8) as typeof cue.material},self.ctx.currentTime);
     },
     get isEnabled() {
       return self.isEnabled;
@@ -314,8 +353,10 @@ export function AudioEngine(devices?: AudioDevices) {
     dispose() {
       if (disposed) return;
       disposed = true;
+      music.dispose();
       stopScene();
       const ctx = self.ctx;
+      ambience.dispose();
       self.noiseBuf = null;
       self.master = self.musicGain = self.sfxGain = null;
       self.ctx = null;

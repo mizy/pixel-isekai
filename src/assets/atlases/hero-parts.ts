@@ -2,8 +2,7 @@
 // 重叠边缘用作关节余量，遮挡下的底色在加载时补齐。运行时绝不改写纹理。
 import { bindShield } from './shield';
 import { bindCloth, CLOTH_ROWS } from './cloth';
-import { WEAPONS, weaponFamily, type WeaponId } from '../../data';
-import { residentParts } from './humanoid-residents';
+import { WEAPONS, weaponPose, weaponFamily, type WeaponId } from '../../data';
 
 export type HeroView = 'front' | 'back' | 'side';
 export type HeroPart = Readonly<{
@@ -68,72 +67,10 @@ const side = pattern(
   cut(46, 84, 59, 94, 49, 85),
 );
 
-const blades = Object.freeze({
-  apprentice_sword: Object.freeze(['#4d6282', '#c6e5ed', '#f5ffff', 24] as const),
-  iron_sword: Object.freeze(['#594760', '#d89956', '#fff1bc', 28] as const),
-  gale_dualblade: Object.freeze(['#196971', '#46c9ab', '#e2ffbf', 20] as const),
-  traveler_spear: Object.freeze(['#41716a', '#a8ddc7', '#f0fbc5', 28] as const),
-  boxing_gloves: ['#432339','#e15038','#ffcf73',6],
-  oak_staff: ['#3d212c','#995630','#ffd570',26],
-  hunting_bow: ['#542435','#d99746','#ffedaf',18],
-} as const satisfies Partial<Record<WeaponId,readonly [string,string,string,number]>>);
-
-// Optional authored grip pixels, relative to the same 15×46 cell as the default bow.
+import weaponArt from './weapon-art.json';
+const blades:Readonly<Record<string,readonly [string,string,string,number]>>=weaponArt.palettes as unknown as Record<string,[string,string,string,number]>;
 type BowArt = Readonly<{rows:readonly string[]; palette:Readonly<Record<string,string>>; tipLength:number}>;
-const bowArt:Readonly<Partial<Record<WeaponId,BowArt>>> = Object.freeze({
-  reed_shortbow: {
-    rows: [
-      '...............',
-      '...............',
-      '...............',
-      '...............',
-      '...............',
-      '...............',
-      '...............',
-      '..oao..........',
-      '.oLbdo.........',
-      '..olBdo........',
-      '..qolbdo.......',
-      '..q...olbdo....',
-      '..q....oLbdo...',
-      '..q.....olbdo..',
-      '..q.....olBdo..',
-      '..q.....olBdo..',
-      '..q.....olBdo..',
-      '..q....olbdo...',
-      '..q....olbdo...',
-      '..q...olBdo....',
-      '..q...oabdo....',
-      '..q..oabdo.....',
-      '..q..ohTto.....',
-      '..q..ohTto.....',
-      '..q..ohhto.....',
-      '..q..ohTto.....',
-      '..q..ohTto.....',
-      '..q..oabdo.....',
-      '..q...oabdo....',
-      '..q...oLBdo....',
-      '..q....olBdo...',
-      '..q....olBdo...',
-      '..q.....olBdo..',
-      '..q.....oLBdo..',
-      '..q....olBdo...',
-      '..q....olBdo...',
-      '..q...olBdo....',
-      '..q..olBdo.....',
-      '..olBdo........',
-      '.olBdo.........',
-      '..oao..........',
-      '...............',
-      '...............',
-      '...............',
-      '...............',
-      '...............',
-    ],
-    palette: {"o": "#332535", "d": "#80533e", "b": "#b67b46", "B": "#c49253", "l": "#edbd76", "L": "#ffe0a2", "q": "#e1d6ac", "t": "#244c55", "T": "#3b8180", "h": "#80bfad", "a": "#ce9f5a"},
-    tipLength: 17,
-  },
-});
+const bowArt:Readonly<Partial<Record<WeaponId,BowArt>>> = weaponArt.bows;
 for (const [id, art] of Object.entries(bowArt)) {
   if (weaponFamily(id)!=='bow' || art.rows.length!==46 || !(art.tipLength>0 && art.tipLength<=24) ||
       art.rows.some(row=>row.length!==15 || [...row].some(k=>k!=='.' && !Object.hasOwn(art.palette,k))) ||
@@ -156,7 +93,7 @@ function weapon(c: CanvasRenderingContext2D, id: WeaponId) {
     c.fillStyle = color;
     c.fillRect(x, y, w, h);
   };
-  if (id==='gale_dualblade') {
+  if (weaponPose(id).grip==='paired') {
     // One tapered short sword per grip. Only the final two pixels form the point.
     box('#142237',-2,-len+2,5,len+3);
     box(edge,-2,-len+2,5,len-6);
@@ -199,7 +136,7 @@ function weapon(c: CanvasRenderingContext2D, id: WeaponId) {
     box(light,2,-3,4,6);
     return;
   }
-  if (id === 'traveler_spear') {
+  if (weaponFamily(id)==='spear') {
     // Slender shaft and leaf-shaped steel point. The rig sets the full shaft length.
     box('#231c29',-1,-23,3,36);
     box('#bc8050',0,-23,1,35);
@@ -347,27 +284,16 @@ export function bindHero(source: HTMLImageElement | HTMLCanvasElement) {
   return bindSheet((c, row, view) => buildView(c, source, row, { front, back, side }[view]));
 }
 
-export function bindResidentSkin(source: HTMLImageElement, cell: number): HeroSkin | undefined {
-  const width = source.naturalWidth ?? source.width;
-  const height = source.naturalHeight ?? source.height;
-  if (width !== 720 || height !== 144) return;
-  const parts = residentParts(cell);
-  if (!parts) return;
-  return bindSheet((_, _row, view) => parts[view], source);
-}
-
 function bindSheet(
   body: (c: CanvasRenderingContext2D, row: number, view: HeroView) => ReturnType<typeof buildView>,
-  image?: HTMLImageElement,
 ) {
   const sheet = document.createElement('canvas');
   sheet.width = 48 * (15 + WEAPONS.length - 3);
   const height = 48 * 3 + 12;
-  sheet.height = height + (image ? 0 : CLOTH_ROWS) + 48;
+  sheet.height = height + CLOTH_ROWS + 48;
   const c = sheet.getContext('2d');
   if (!c || typeof c.clip !== 'function') return;
   c.imageSmoothingEnabled = false;
-  if (image) c.drawImage(image, 0, 0);
   c.fillStyle = '#100b2699';
   c.beginPath();
   c.ellipse(21, 150, 21, 6, 0, 0, Math.PI * 2);
@@ -382,6 +308,6 @@ function bindSheet(
     return binding;
   }
   const front = view(0, 'front'), back = view(1, 'back'), side = view(2, 'side');
-  const dress = image ? undefined : bindCloth<HeroPart>(c, [front, back, side], height);
+  const dress = bindCloth<HeroPart>(c, [front, back, side], height);
   return Object.freeze({ sheet, shield:bindShield(c,sheet.height-48), shadow, front, back, side, ...(dress && { dress }) });
 }

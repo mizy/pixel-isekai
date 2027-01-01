@@ -1,12 +1,12 @@
 import { airborneHeight,LAUNCH_TIME } from '../../../src/data/index.ts';
 import { paintCreature } from '../../../src/animation/index.ts';
-import { travel } from './advance.mjs';
+import { travel } from '../../../art-source/animation/combat/sword/advance.mjs';
 function easeOut(u){return 1-(1-Math.max(0,Math.min(1,u)))**3}
 export function target(c,part,age,test,skin,hit,t){
   const i=part.clip.kind?part.clip.reaction:part.clip.stage;
   const ms=[193,213,251,340][i];
   const launch=hit&&part.clip.kind==='fist'&&part.clip.last;
-  const duration=launch?Math.max(1,(part.clip.dur+part.clip.trait.hold-part.clip.hitAt)*1000/.86):ms;
+  const duration=launch?Math.max(1,part.clip.duration*1000*(1-part.clip.hitAt/(part.clip.dur+part.clip.trait.hold))):ms;
   const hurt=hit&&age>=0&&age<(test?duration:250);
   const delay=test?(part.release-part.contact)*.65:0;
   const u=hurt?Math.max(0,age-delay)/((test?duration:250)-delay):0;

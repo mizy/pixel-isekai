@@ -6,19 +6,19 @@
   "floor": [
     16,
     80,
-    384,
-    160
+    576,
+    256
   ],
   "door": {
     "at": [
       184,
-      240
+      336
     ],
     "width": 48
   },
   "entry": [
     184,
-    219
+    315
   ],
   "service": [
     198,
@@ -39,15 +39,11 @@
       151.2,
       154.4
     ],
-    "mira": [
-      154,
-      155.2
-    ],
     "questBoard": [
       155,
       158.5
     ],
-    "note": "Original guild door and receptionist are outdoors; candidate room does not add floor transition or quest logic."
+    "note": "门外为公会入口，米拉在大厅内接待。"
   },
   "walls": [
     [
@@ -73,6 +69,22 @@
     [
       "wall_north_run",
       32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
     ],
     [
       "wall_north_panel",
@@ -113,6 +125,26 @@
       ],
       "color": "#466e88",
       "art": "guild_rug_waiting_v1"
+    },
+    {
+      "rect": [
+        395,
+        196,
+        153,
+        99
+      ],
+      "color": "#385b91",
+      "art": "guild_rug_waiting_v1"
+    },
+    {
+      "rect": [
+        163,
+        230,
+        72,
+        95
+      ],
+      "color": "#385b91",
+      "art": "guild_rug_compass_v1"
     }
   ],
   "wallHangs": [
@@ -161,6 +193,22 @@
       "id": "wall_lantern",
       "at": [
         386,
+        97
+      ],
+      "scale": 0.8
+    },
+    {
+      "id": "guild_compass_banner",
+      "at": [
+        518,
+        86
+      ],
+      "scale": 1
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        572,
         97
       ],
       "scale": 0.8
@@ -223,20 +271,23 @@
         {
           "id": "guild_registration_ledger",
           "at": [
-            180,
-            130
+            181,
+            142
           ],
-          "art": "guild_v2_closed_ledger"
+          "art": "guild_v2_closed_ledger",
+          "scale": 0.76
         },
         {
           "id": "guild_sealed_dispatch",
           "at": [
-            223,
-            131
+            214,
+            142
           ],
-          "art": "guild_v2_desk_bell"
+          "art": "guild_v2_desk_bell",
+          "scale": 0.76
         }
-      ]
+      ],
+      "scale": 0.64
     },
     {
       "id": "guild_scroll_archive",
@@ -290,17 +341,117 @@
         266,
         227
       ]
+    },
+    {
+      "id": "round_table",
+      "at": [
+        84,
+        290
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        55,
+        296
+      ]
+    },
+    {
+      "id": "bench",
+      "at": [
+        97,
+        324
+      ],
+      "art": "guild_v2_waiting_bench"
+    },
+    {
+      "id": "guild_floor_lantern",
+      "at": [
+        142,
+        321
+      ]
+    },
+    {
+      "id": "guild_floor_lantern",
+      "at": [
+        246,
+        321
+      ]
+    },
+    {
+      "id": "guild_dispatch_chest",
+      "at": [
+        318,
+        313
+      ],
+      "art": "guild_v2_dispatch_crate"
+    },
+    {
+      "id": "guild_training_display",
+      "at": [
+        449,
+        126
+      ]
+    },
+    {
+      "id": "guild_scroll_archive",
+      "at": [
+        527,
+        121
+      ],
+      "art": "guild_v2_scroll_archive"
+    },
+    {
+      "id": "guild_map_basket",
+      "at": [
+        566,
+        154
+      ]
+    },
+    {
+      "id": "round_table",
+      "at": [
+        448,
+        246
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        476,
+        253
+      ]
+    },
+    {
+      "id": "bench",
+      "at": [
+        437,
+        278
+      ],
+      "art": "guild_v2_waiting_bench"
+    },
+    {
+      "id": "guild_floor_lantern",
+      "at": [
+        565,
+        299
+      ]
+    },
+    {
+      "id": "bench",
+      "at": [
+        532,
+        310
+      ],
+      "art": "guild_v2_waiting_bench"
     }
   ],
   "notes": [
-    "Main floor art proposal; do not assume upper floors or actual interactable board moved.",
-    "Retain original Mira quest/registration owner and exterior coordinates.",
-    "Main passage remains free; ground and wall props independent, table top follows parent depth.",
-    "The shield and blue-gold compass star are guild identity, not Moon Deer tavern."
+    "Reception and original furniture retain their world-space feet. The east wing and south aisle are part of the same hall."
   ],
   "canvasSize": [
-    416,
-    256
+    608,
+    352
   ],
   "previewOffset": [
     32,
@@ -309,7 +460,7 @@
   "actors": {
     "mira": [
       199,
-      126
+      139
     ]
   },
   "floorMaterial": "floor_honey_wood",

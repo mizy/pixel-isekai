@@ -4,3 +4,4 @@ export * from './snapshots/slots';
 export { normalizeSave } from './migrations/normalize';
 export { parseSaveJson } from './validation/parse';
 export { createMemorySlots } from './slots/memory';
+export {streetFacts,type StreetFact,type StreetEntry,type StreetSave} from './snapshots/street';

@@ -5,7 +5,7 @@ import { bosses } from './units.mjs';
 
 export function trialPool(seed) {
   const draw = createRandomStreams(seed).loot;
-  const pieces = D.KIT_STYLES.filter(style=>!D.isWeave(style)).map((style, i) => ({
+  const pieces = D.KIT_STYLES.filter(style=>!D.isClothingPattern(style)).map((style, i) => ({
     slot: i + 1,
     style,
     rank: 0,

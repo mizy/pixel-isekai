@@ -1,5 +1,6 @@
+import {creatureSources} from '../../creatures/source.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {runnerImport} from 'vite';import {createCanvas,loadImage} from '@napi-rs/canvas';
-const root=path.dirname(fileURLToPath(import.meta.url)),load=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module,{sampleCreature,paintCreature,creaturePose}=await load('src/animation/skeletal/creature.ts'),a=JSON.parse(fs.readFileSync('src/assets/atlases/creatures.json')).slime,orig=a.rig,file='public/assets/monsters/rigs/'+a.file,image=await loadImage(file),sha=b=>createHash('sha256').update(b).digest('hex');
+const root=path.dirname(fileURLToPath(import.meta.url)),load=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module,{sampleCreature,paintCreature,creaturePose}=await load('src/animation/skeletal/creature.ts'),a=creatureSources().slime,orig=a.rig,file='art-source/creatures/'+a.file,image=await loadImage(file),sha=b=>createHash('sha256').update(b).digest('hex');
 assert.equal(sha(fs.readFileSync(file)),a.hash);
 // The gel creature is volumetrically symmetric; three-quarter views are
 // reassembled from original transparent material parts, with distinct depth

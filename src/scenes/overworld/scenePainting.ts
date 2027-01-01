@@ -5,7 +5,7 @@ import { homeWindow } from './pagePainting';
 import { paintKnightApproach, paintValleyStory } from './valleyPainting';
 import { paintInn } from './innPainting';
 import { paintStudio } from './studioPainting';
-import { VALLEY,H, W, WORLD,isInteriorId } from '../../data';
+import { VALLEY,clothingCuts, H, W, WORLD,isInteriorId } from '../../data';
 import { drawModernInset } from '../prologue/inset';
 import { sceneCamera } from '../dungeon/camera';
 import type { EndingView, PauseView, ShopView } from '../../ui';
@@ -35,6 +35,7 @@ export function createScenePainting(
     | 'saveFailed'
     | 'mode'
     | 'panelTransform'
+    | 'equipment'
     | 'assets'
     | 'day'
     | 'drawn'
@@ -86,6 +87,7 @@ export function createScenePainting(
     | 'renderPause'
     | 'deathT'
     | 'mapVisible'
+    | 'book'
     | 'pauseSel'
     | 'clockLabel'
     | 'regionName'
@@ -176,7 +178,7 @@ export function createScenePainting(
     session.panelTransform();
     ctx.imageSmoothingEnabled = false;
     if (session.mode === 'dialogue' && session.dialogue?.lines[session.dialogue.index]?.lesson) {
-      paintSwordLesson(ctx,session.assets,session.dialogue,session.input.touchMode);
+      paintSwordLesson(ctx,session.assets,session.dialogue,session.input.touchMode,false,clothingCuts(session.equipment?.kit));
       return;
     }
     if (session.mode === 'title') {
@@ -320,7 +322,7 @@ export function createScenePainting(
       }
       if(session.dialogue.lines[0]?.speaker==='窗台上的小满')
         homeWindow(ctx,session.hours,session.uiTime,session.drawn('tail'));
-      UI.drawDialogue(ctx, session.assets, session.dialogue, session.uiTime, session.input.touchMode);
+      UI.drawDialogue(ctx, session.assets, session.dialogue, session.uiTime, session.input.touchMode, 'manual',clothingCuts(session.equipment?.kit));
     }
     if (session.mode === 'fishing') {
       const fishing = session.fishingView();
@@ -343,6 +345,7 @@ export function createScenePainting(
 
   function renderPause(ctx: CanvasRenderingContext2D): void {
     const pause: PauseView = {
+      book:session.book,
       sel: session.pauseSel,
       mapVisible: session.mapVisible,
       clockLabel: session.clockLabel(),
@@ -357,7 +360,7 @@ export function createScenePainting(
 
   function buildShopView(): ShopView {
     const lines: Record<string, string> = {
-      balo: '「用金币来换，童叟无欺！」',
+      balo: '「用铜币来换，童叟无欺！」',
       lily: '「药水管够，素材按个儿收！」',
     };
     const names: Record<string, string> = { balo: '行商·巴洛', lily: '杂货商·莉莉' };

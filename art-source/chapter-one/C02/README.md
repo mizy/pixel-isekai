@@ -8,4 +8,4 @@
 - 接取后只有实际成功采集对应现有对象才可能 dispatch；重生后可以继续正常采集但不得重复推进本委托。交还需当前库存≥3，游戏拥有者负责原子扣除三株、写入阶段与失败回滚，未满足不得派发 handover_3；回访只对白不再发奖励。候选不改主线，不伪造真实游戏存档。
 - 真实 sideRoute 测试六种顺序与负例；当前47da8f0c真实云端任务工厂 844×390 和568×320，前置拒绝、采集与回访路线、重复事件隐藏、完成按钮失效、复位均验证。独立HTML同两宽实际Chromium测试接取、采集、缺料、交还一次、回访、完成后拒绝、复位；零页面/请求错误。截图分别标记真实工厂/独立模拟，不称正式实装。
 
-复现：在游戏根目录执行 node art-source/chapter-one/C02/route.mjs、node art-source/chapter-one/C02/check.mjs、node art-source/chapter-one/C02/make-review.mjs、DOT_CHROME=<Chromium路径> node art-source/chapter-one/C02/browser-check.cjs。重建 HTML 收录截图。
+重建 HTML 收录截图。

@@ -1,3 +1,4 @@
+import {weaponPose} from '../../data';
 import type { FramePose, sampleAction } from '../transitions/action';
 import { ACTION_SAMPLING, WEAPON_BY_ID, weaponStage } from '../../data';
 
@@ -198,7 +199,7 @@ export function combatMotion(p: Readonly<FramePose>, a: Action) {
   const isThrust = !casting && !!weaponStage(p.weapon ? WEAPON_BY_ID[p.weapon] : null, stage).thrustWidth;
   const keys = casting ? (p.starStaff==="ice" ? icePlant : channelSpell) : family==='fist' ? boxing[stage] : family==='staff' ? pole[stage]
     : family==='bow' ? archery[stage] : isThrust ? (stage===1?spearReturn:thrust) : family==="spear" ? spearSweep
-    : p.weapon==='iron_sword' && p.swordForm==='crescent' ? crescent[stage] : cuts[stage];
+    : weaponPose(p.weapon).style==='crescent' && p.swordForm==='crescent' ? crescent[stage] : cuts[stage];
   const channel = curve(keys, t);
   const weight = Math.min(1, (1 + t) * 2.4, (1 - t) * 2.4);
   const axis = back ? 0 : side ? Math.PI / 2 : Math.PI;
@@ -209,7 +210,7 @@ export function combatMotion(p: Readonly<FramePose>, a: Action) {
   const direction = stage === 1 && !isThrust && !casting ? -1 : 1;
   const draw = family==='bow' ? Math.min(1, (t+1)*2, Math.max(0,1-t*4)) : 0;
   const foot = casting ? 10 : family==='bow' ? 6 : stage===2 ? 18 : 14;
-  const dual = p.weapon==='gale_dualblade' && !casting;
+  const dual = weaponPose(p.weapon).grip==='paired' && !casting;
   return {
     load: channel(1),
     dip: channel(2),

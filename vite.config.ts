@@ -17,7 +17,6 @@ export default defineConfig({
       output: {
         // Stable cache key for the rig registry across changes in motion code.
         manualChunks(id) {
-          if (id.endsWith("/src/assets/atlases/creatures.json")) return "creature-rigs";
         },
       },
       input: {

@@ -1,3 +1,4 @@
+import {createChronicle} from './chronicle';
 import { createPropHistory } from './propHistory';
 import { createAccount } from '../../economy';
 import { createDrops } from '../../loot';
@@ -168,6 +169,7 @@ export function initialState(
     resetPlayer() {
       currentPlayer = actors.reset(world.playerSpawn);
     },
+    chronicle:createChronicle(worldClock),
     propHistory: createPropHistory(),
     garden: createGarden(),
     residents: createResidents(arena, Math.max(1, world.npcSpawns?.length ?? 0), preview),

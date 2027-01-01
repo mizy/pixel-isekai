@@ -17,8 +17,8 @@
 
 ## 证据与重建
 
-[review.html](review.html) 可离线切换全部39、修正30、保留9、16/22/32与暗底/选中底；所有原源图、原16取样及新小图标均可放大复核。131图、55真实链接，844×390和568×320两宽实测，零页面错误。P5统一总账有新增补充项（不增加50装备目标）。
+131图、55真实链接，844×390和568×320两宽实测，零页面错误。
+P5统一总账有新增补充项（不增加50装备目标）。
 
 项目根目录运行：
-`node art-source/chapter-one/A-icon-qc/build.mjs` → `refine.mjs` → `bag-proof.mjs` → `make-review.mjs` → `DOT_CHROME=… node art-source/chapter-one/A-icon-qc/browser-check.cjs`。
 实际改变仅在独立素材目录内，正式接入须经主会话统一审查。

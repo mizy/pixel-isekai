@@ -1,5 +1,6 @@
+import {creatureSources} from '../../creatures/source.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {runnerImport} from 'vite';import {createCanvas,loadImage} from '@napi-rs/canvas';
-const scriptDir=path.dirname(fileURLToPath(import.meta.url)),dir=process.env.FB3_BATCH?path.join(path.dirname(scriptDir),process.env.FB3_BATCH):scriptDir,parent=path.dirname(dir),repo=JSON.parse(fs.readFileSync('src/assets/atlases/creatures.json')),load=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module,{paintCreature,sampleCreature}=await load('src/animation/skeletal/creature.ts'),{sampleRigKey}=await load('src/animation/skeletal/tracks.ts'),sha=b=>createHash('sha256').update(b).digest('hex');
+const scriptDir=path.dirname(fileURLToPath(import.meta.url)),dir=process.env.FB3_BATCH?path.join(path.dirname(scriptDir),process.env.FB3_BATCH):scriptDir,parent=path.dirname(dir),repo=creatureSources(),load=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module,{paintCreature,sampleCreature}=await load('src/animation/skeletal/creature.ts'),{sampleRigKey}=await load('src/animation/skeletal/tracks.ts'),sha=b=>createHash('sha256').update(b).digest('hex');
 const defs={
  slime:['F.B2/slime.json',null, '史莱姆','gel'],
  forest_wolf:['F.B2/wolf/candidate.json','F.B2/wolf/extended-rig.png','森林灰狼','head'],
@@ -47,7 +48,7 @@ function change(id,b,v,f,n){const e=tweaks[id][b];if(!e)return {};const u=(f===0
 const alt=(id,c,b,f,v)=>add(sampleRigKey(c,b,f,v),c.id===targetClip(id)?change(id,b,v,f,c.frames):{});
 const lerp=(r,a,t)=>({x:r.x*(1-t)+a.x*t,y:r.y*(1-t)+a.y*t,angle:r.angle+((((a.angle-r.angle)+540)%360)-180)*t});
 for(const id of (ids.length?ids:Object.keys(defs).filter(id=>process.env.FB3_BATCH==='F.B3-studio'?id in studio:process.env.FB3_BATCH==='F.B3-elite'?id in elites:process.env.FB3_BATCH==='F.B3-ecosystem'?id in ecosystem:!(id in ecosystem)&&!(id in elites)&&!(id in studio)))){
- const [prevCfg,prevPng,title,center,extraCfg]=defs[id],p=path.join(dir,id),a=repo[id],orig=a.rig,origFile='public/assets/monsters/rigs/'+a.file,cfg=JSON.parse(fs.readFileSync(path.join(parent,prevCfg))),more=extraCfg?JSON.parse(fs.readFileSync(path.join(parent,extraCfg))).clips:[],newFile=prevPng?path.join(parent,prevPng):origFile;
+ const [prevCfg,prevPng,title,center,extraCfg]=defs[id],p=path.join(dir,id),a=repo[id],orig=a.rig,origFile='art-source/creatures/'+a.file,cfg=JSON.parse(fs.readFileSync(path.join(parent,prevCfg))),more=extraCfg?JSON.parse(fs.readFileSync(path.join(parent,extraCfg))).clips:[],newFile=prevPng?path.join(parent,prevPng):origFile;
  fs.mkdirSync(p,{recursive:true});assert.equal(sha(fs.readFileSync(origFile)),a.hash);const image=await loadImage(newFile),oldImage=await loadImage(origFile),old={kind:id,rig:orig,image:oldImage};
  if(prevPng){if(path.resolve(newFile)!==path.resolve(p,'atlas.png'))fs.copyFileSync(newFile,path.join(p,'atlas.png'));assert.equal(sha(fs.readFileSync(path.join(p,'atlas.png'))),sha(fs.readFileSync(newFile)));}
  const origClips=orig.clips.map(c=>{

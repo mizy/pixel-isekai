@@ -9,4 +9,4 @@
 - 儿童：待机/步行/交谈、快跑两步与布球；320ms由实际手部释放，600ms接触示意地面，960ms回到实际手掌，提前取消时全程握球，绝不假释放。球回弹只是独立动作审样，不新增游戏物理或物品规则。步态按更短身材和更快节奏独立采样，双脚交替支撑。
 - 两人各8真实方向、各6段原生MZA序列，总计2312个原生SDK样本（含端点）；支撑脚0漂移，农夫两掌握锄5ms最大0.01334px、农夫/儿童实际接触示意锚点最大2.85e-14px。取消正反例独立；真实游戏的数值与输入需主会话正式接入后验证。
 
-复现：根目录运行 pack.py farmer / child，check-placement.mjs 核对正式地图；空工程目录运行 build.mjs（也可分别 farmer、child），pack-review.py farmer / child，make-review.mjs。设置 DOT_CHROME 运行 browser-check.cjs / factory-check.mjs，再生成审片HTML收录真实双尺寸截图。原始图生源和原材质出处见 parts-receipt.json；不重复入库中间帧集合。
+原始图生源和原材质出处见 parts-receipt.json；不重复入库中间帧集合。

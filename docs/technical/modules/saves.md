@@ -101,6 +101,8 @@ normalizeSave 把旧 skills.rewrite 的 0–3 点返还到 skillPoints（上限 
 
 验证用 [ownership-recovery](../../../tests/e2e/ownership-recovery.mjs)。在项目根目录构建后执行 `node tests/e2e/ownership-recovery.mjs`，可追加构建输出路径。脚本使用独立 Chrome 上下文和受控角色，真实触屏保存与换装，刷新后检查锁定、技能和实例序号，再于页面启动前注入损坏主档，验证继续游戏与再次写入。结果留在 `.verify/ownership-recovery/receipt.json`，不代表自然掉落概率或物理设备性能。
 
+`SaveData.street?: StreetSave` 独立于玩家所在 region。旧档缺省为空。entries 保存日期、小时、StreetFact，最多 64 条，按日和种类去重。visit 保存步号、余时、巡卫冷却、遭遇标记与动态实体字段。normalizeSave 过滤未知事实、非法数值与非白名单字段，异常访问快照可丢弃，保留有效记载。静态房屋、装备与工作关系由应用按地图重建。沿用 saves 入口，无运行时世界依赖和订阅副作用。
+
 ## [技能与衣裤共鸣](../../decisions/017.md)
 
 沿用 v7。skills 的新等级键缺省为 0，限制 0–3。skillCooldowns 沿用每个技能的基础冷却上限，技能换槽不清空计时。equipment.kit 仍以 style 标识款式、slot 标识实例。旧四款保持原值，不保存共鸣布尔值或额外计时器。

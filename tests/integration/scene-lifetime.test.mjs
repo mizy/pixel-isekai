@@ -122,7 +122,7 @@ test('入画投影不能修改演出进度或把镜头改动传给另一绘制�
   for(let step=0;step<180&&!g.prologue.arrival;step++)
     runtime.advance(1/60,(_,dt)=>g.update(dt));
   const view=a.prologue.arrival;
-  assert.deepEqual(Reflect.ownKeys(view).sort(),['camera','effects','stroke']);
+  assert.deepEqual(Reflect.ownKeys(view).sort(),['camera','effects']);
   assert.equal(typeof view.effects,'function');
   assert.equal(g.prologue.arrival.state.checkpoint,'fall');
   const x=b.prologue.arrival.camera.x;

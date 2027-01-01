@@ -1,7 +1,7 @@
 import type { PanelInput } from '../components/input';
 import { RESOURCE, SOURCE, type Cost } from '../../economy';
 import type { Assets } from '../../assets';
-import { patterns, weaves, COLOR, H, W, MAX_REFINE, type FORGE_ODDS } from '../../data';
+import { isWeave, clothingPatterns, patterns, weaves, COLOR, H, W, MAX_REFINE, type FORGE_ODDS } from '../../data';
 import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 
 export const FORGE_UI = Object.freeze({ x: 34, y: 44, step: 28, w: 146, okX: 202, okY: 210, okW: 236, closeX: 382 } as const);
@@ -38,7 +38,7 @@ export type ForgeFacts = Readonly<Omit<ForgeView, 'rows' | 'details' | 'footer'>
   cost: Readonly<Partial<Record<Material, number>>>;
   items: Readonly<Record<Material, number>>;
   weapon: WeaponStats | null;
-  preview: Readonly<{ weave: import('../../data').Weave } | { next: WeaponStats; upgrade?: Readonly<{ before: WeaponStats | null; capped: boolean; equipped: boolean }> } | { goal: string; reward: string } | { odds: typeof FORGE_ODDS } | { temper: true } | { potions: number }>;
+  preview: Readonly<{ weave: import('../../data').ClothingPattern } | { next: WeaponStats; upgrade?: Readonly<{ before: WeaponStats | null; capped: boolean; equipped: boolean }> } | { goal: string; reward: string } | { odds: typeof FORGE_ODDS } | { temper: true } | { potions: number }>;
 }>;
 
 function compare(w: WeaponStats | null): string {
@@ -60,6 +60,10 @@ export function forgePreview({ cost, items, weapon, preview, budget, ...view }: 
     name: RESOURCE[key], need: cost[key]!, have: items[key], source: SOURCE[key],
   }));
   if('weave' in preview){
+    if(!isWeave(preview.weave)){
+      const item=clothingPatterns[preview.weave];
+      return {...view,rows,details:[item.name,item.slot==='coat'?'上装':'下装'],footer:'随机词条 · 制成后到装备页穿戴'};
+    }
     const item=weaves[preview.weave],p=patterns[item.skill];
     return {...view,rows,details:[p.name+' · '+item.effect,
       '配'+(item.slot==='coat'?p.legs:p.coat)+' · '+p.pair],
@@ -88,7 +92,7 @@ export function forgePreview({ cost, items, weapon, preview, budget, ...view }: 
     : upgrade && !upgrade.before ? '先取得目标武器 · 预览不消耗材料'
     : upgrade && !upgrade.equipped && weapon
       ? `现装备：${weapon.name} · 成功后切换至目标武器 · 预览不消耗材料`
-      : 'next' in preview && !upgrade ? '购买后自动装备 · 预览不扣金币'
+      : 'next' in preview && !upgrade ? '购买后自动装备 · 预览不扣铜币'
       : upgrade ? '强化后自动装备 · 预览不消耗材料' : '确认后才消耗材料';
   return { ...view, rows, details, footer };
 }
@@ -137,7 +141,7 @@ export function drawForge(ctx: CanvasRenderingContext2D, assets: Assets, v: Forg
     drawText(ctx, `${r.have} / ${r.need}`, 295, y, 11, r.have < r.need ? '#ff9480' : COLOR.green, 'center');
     drawText(ctx, r.source, 356, y, 10, COLOR.textDim);
   });
-  drawText(ctx, v.error || (v.labels[v.sel]?.startsWith('购买') ? '金币足够' : '本次材料齐全'), 200, 187, 10, v.error ? '#ffb29a' : COLOR.green);
+  drawText(ctx, v.error || (v.labels[v.sel]?.startsWith('购买') ? '铜币足够' : '本次材料齐全'), 200, 187, 10, v.error ? '#ffb29a' : COLOR.green);
   drawInnerBox(ctx, f.okX, f.okY, f.okW, 28, 0.85);
   const disabled = v.error || v.reselect;
   ctx.strokeStyle = disabled ? '#68667e' : COLOR.gold;

@@ -13,7 +13,7 @@ export function visitSkin(
   if (rig.flash) for (const layer of rig.layers) paint(layer, 'flash', 0, 0.65);
 }
 
-export function drawSkin(c: CanvasRenderingContext2D, rig: LiveRig) {
+export function drawSkin(c: CanvasRenderingContext2D, rig: LiveRig, afterHead?: (layer: SkinLayer) => void) {
   c.save();
   c.imageSmoothingEnabled = false;
   visitSkin(rig, (layer, pass, dx, alpha) => {
@@ -35,6 +35,7 @@ export function drawSkin(c: CanvasRenderingContext2D, rig: LiveRig) {
       part.width,
       part.height,
     );
+    if (pass === 'body' && layer.name === 'head') afterHead?.(layer);
     c.restore();
   });
   c.restore();

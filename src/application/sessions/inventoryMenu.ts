@@ -118,9 +118,9 @@ export function createInventoryMenu(
             if(intent.kind!=='kitWork')return;
             const {coin,gel}=kitCost(action);
             const items={...session.items,coin:session.items.coin-coin,gel:session.items.gel-gel};
-            if(coin&&items.coin<session.economy().reserve)return session.setPanelMsg('金币不足或需预留主线费用');
+            if(coin&&items.coin<session.economy().reserve)return session.setPanelMsg('铜币不足或需预留主线费用');
             const payment=session.inventory.prepare(items);
-            if(!payment.valid())return session.setPanelMsg(gel<0?'凝胶已满，已保留衣裤':'金币或凝胶不足');
+            if(!payment.valid())return session.setPanelMsg(gel<0?'凝胶已满，已保留衣裤':'铜币或凝胶不足');
             const roll=isReforgeAction(action)?gear.kitView(0).reforge.find(o=>o.action===action):undefined;
             const error=gear.workOnKit(action,session.rng.forge);
             if(error)return session.setPanelMsg(error);
@@ -400,7 +400,7 @@ export function createInventoryMenu(
     const next = nextWeapon();
     const plan = session.gear.cycleWeapon(session.weaponChoice);
     if (plan.kind === 'needsSword') {
-      session.addToast('去铁匠铺找格伦买学徒短剑（12 金币）', COLOR.gold);
+      session.addToast('去铁匠铺找格伦买学徒短剑（12 铜币）', COLOR.gold);
       return;
     }
     if (plan.kind === 'equip') {
@@ -425,7 +425,7 @@ export function createInventoryMenu(
   function cycleOutfit(): void {
     const next = session.gear.cycleOutfit(session.hasAdventurerOutfit());
     if (!next) {
-      session.addToast('还没有其他衣服——去莉莉处买旧冒险装（8 金币）', COLOR.gold);
+      session.addToast('还没有其他衣服——去莉莉处买旧冒险装（8 铜币）', COLOR.gold);
       session.audio.play('menu');
       return;
     }
@@ -449,7 +449,7 @@ export function createInventoryMenu(
       const def = plan.id && ACTIVE_SKILL_BY_ID[plan.id];
       const lockMsg =
         key === 'slash'
-          ? '基础斩击：先去铁匠铺找格伦购置学徒短剑（12 金币）'
+          ? '基础斩击：先去铁匠铺找格伦购置学徒短剑（12 铜币）'
           : key === 'fire'
             ? '火球术：先去星辉魔法塔找露娜学（免费，先看星辉认不认你）'
             : def

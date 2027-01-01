@@ -1,3 +1,4 @@
+import { volley } from './finishers.js';
 import { AudioEngine } from '../../../src/audio/index.ts';
 import { drawSkin } from '../../../src/animation/index.ts';
 import { swordLight } from './sword-fx.js';
@@ -18,7 +19,7 @@ export function weaponSound(ui,family){
     const time=t*(clip.dur+(clip.trait?.hold??0));
     const start=previous!==clip||clock>time;
     if(playing&&clip.motion&&!document.hidden){
-      if(start&&time<clip.hitAt)engine.battle({kind:'swing',family,stage:Math.min(2,clip.stage),windup:clip.hitAt});
+      if(start&&time<clip.hitAt)engine.battle({kind:'swing',family,stage:Math.min(2,clip.stage),windup:clip.hitAt*clip.duration/(clip.dur+clip.trait.hold)});
       const impact=clip.hitAt+(clip.flight??0);
       if(hit&&(start||clock<impact)&&time>=impact)
         engine.battle({kind:'contact',material:'body',massive:false,heavy:clip.last,critical:false});
@@ -32,18 +33,48 @@ function line(c,a,b,width,color){
 }
 export function arrow(c,history,clip,t,angle,size,hit,fx){
   const start=history[16].tip;
+  if(clip.shot&&!clip.radius&&!clip.pierce&&!clip.twin){
+    const unit=size*2.35/2.6;
+    const tx=clip.range*Math.cos(angle)*unit,ty=clip.range*Math.sin(angle)*unit-34*unit;
+    const length=Math.hypot(tx-start.x,ty-start.y);
+    angle=Math.atan2(ty-start.y,tx-start.x);
+    clip={...clip,range:length/unit+(start.x*Math.cos(angle)+start.y*Math.sin(angle))/unit};
+  }
   const elapsed=t*clip.dur-clip.hitAt;
+  if(clip.radius)return volley(c,clip,start,elapsed,angle,size*2.35/2.6,fx);
+  if(clip.stage===1&&!clip.twin){
+    for(const side of [-1,1]){
+      const delay=side===1?.038:0;
+      arrow(c,history,{...clip,twin:true,hitAt:clip.hitAt+delay},t,angle+.045*side,size,hit,fx);
+    }
+    return;
+  }
   const flight=elapsed/clip.flight;
-  if(flight<0||hit&&flight>=1)return;
+  if(flight<0||hit&&!clip.pierce&&flight>=1)return;
   const unit=size*2.35/2.6;
   const dx=Math.cos(angle),dy=Math.sin(angle);
   const origin=start;
   const at=d=>({x:origin.x+dx*d*unit,y:origin.y+dy*d*unit});
   const hand=history[16].hand;
   const lead=((start.x-hand.x)*dx+(start.y-hand.y)*dy)/unit;
-  const length=Math.min(1.65,flight)*Math.max(8,(hit&&clip.range?clip.range-26:112)-lead);
+  const range=(hit||clip.shot)&&clip.range?clip.range-(hand.x*dx+hand.y*dy)/unit:clip.reach-26;
+  const length=Math.min(clip.shot?1:1.65,flight)*Math.max(8,range-lead);
   c.save();
-  if(!hit&&flight>1)c.globalAlpha=Math.max(0,1-(flight-1)*2);
+  if(clip.pierce&&fx){
+    c.save();c.translate(origin.x,origin.y);c.rotate(angle);c.scale(unit,unit);
+    c.globalCompositeOperation='lighter';c.globalAlpha=Math.max(0,1-Math.max(0,flight-1)*2);
+    const end=length;
+    for(let side of [-1,1]){
+      c.strokeStyle=side>0?clip.color:'#fff2b0';c.lineWidth=2;c.beginPath();
+      for(let i=0;i<=40;i++){
+        const x=end*i/40;
+        c.lineTo(x,side*clip.width*.5*Math.sin(x*.15-elapsed*35)*Math.sin(Math.PI*i/40));
+      }
+      c.stroke();
+    }
+    line(c,{x:0,y:0},{x:end,y:0},5,'#fff8c2');c.restore();
+  }
+  if((!hit||clip.pierce)&&flight>1)c.globalAlpha=Math.max(0,1-(flight-1)*2);
   if(fx&&flight>=0){
     c.globalCompositeOperation='lighter';
     line(c,at(length-38),at(length),unit*(clip.last?4:2),clip.color+'88');
@@ -68,7 +99,7 @@ export function attackLight(c,clip,phase,live,history,size,front){
     const len=(blade.part.tipLength??blade.part.pivotY)*blade.scaleY;
     live={...live,nearHand:live.farHand,tip:{x:blade.x+Math.sin(blade.rotation)*len,y:blade.y-Math.cos(blade.rotation)*len}};
   }
-  if(!front&&clip.kind==='sword'&&clip.stage!==1){
+  if(!front&&clip.kind==='sword'&&clip.stage===2){
     const far=live.layers.find(l=>l.name==='far-blade');
     if(far&&Math.abs(phase)<.55){
       const len=(far.part.tipLength??far.part.pivotY)*far.scaleY;

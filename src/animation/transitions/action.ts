@@ -15,13 +15,9 @@ export interface FramePose {
   }>;
   /** Optional iron-sword choreography. Omit to keep the original strike tracks. */
   readonly swordForm?: 'crescent' | 'stumble';
-  starStaff?: 'fire'|'ice';
+  starStaff?: 'neutral'|'fire'|'ice';
   clothing?: import('../../data').ClothingLook;
-  // Render-only overrides, in production atlas pixels. Omitted parts keep their base art.
-  wardrobe?: Readonly<Record<number, Readonly<{
-    source: HTMLImageElement; x:number; y:number; width:number; height:number;
-    pivotX:number; pivotY:number;
-  }>>>;
+  wardrobe?: readonly (string | undefined)[];
   heldArt?: Readonly<{ source: HTMLImageElement; density?: number; part: import('../../assets').HumanoidPart }>;
   sprint?: boolean;
   // Caller owns guard engagement and dodge progress. Neither changes combat state.
@@ -37,6 +33,7 @@ export interface FramePose {
   moving: boolean;
   jump?: number;
   jumpAttack?: boolean;
+  airStart?: number;
   kick?: number;
   dash?: boolean;
   attack?: number;

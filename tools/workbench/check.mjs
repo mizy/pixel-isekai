@@ -7,9 +7,9 @@ import { catalog, asset } from './catalog.mjs';
 import { load } from './frames.mjs';
 import { history } from './run.mjs';
 const { WEAPONS, OUTFITS, KIT_STYLES, clothingName, ACTIVE_SKILLS, POIS, ST } = await load('data');
-const { creatureIds, actorClips } = await load('assets');
+const { creatureIds, residentLooks } = await load('assets');
 const expected = {
-  actor: ['hero', ...actorClips.map((r) => r.actorId), ...creatureIds],
+  actor: ['hero', ...residentLooks.map((r) => r.actorId), ...creatureIds],
   weapon: WEAPONS.map((w) => w.id),
   skill: ACTIVE_SKILLS.map((s) => 'game-' + s.id),
   map: POIS.map((p) => 'game-' + p.id),

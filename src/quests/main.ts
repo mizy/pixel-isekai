@@ -28,6 +28,7 @@ export type MainQuestProgress = Facts & Readonly<{
 }>;
 
 export type MainQuestLocations = Facts & Readonly<{
+  kills?:number;
   player: Point;
   npcs: readonly (Point & { readonly id: string })[];
   monsters: Iterable<Readonly<Pick<Monster, 'x' | 'y' | 'dead' | 'role' | 'name'>>>;
@@ -68,6 +69,7 @@ export function mainQuestTarget(facts: MainQuestLocations): MainQuestTarget | nu
     case ST.REPORT:
       return npcAt(targets.guild);
     case ST.CLEAR: {
+      if((facts.kills??0)>=quest.kills)return npcAt(targets.guild);
       let best: MainQuestTarget | null = null;
       let bestD = Infinity;
       for (const m of facts.monsters) {
@@ -135,6 +137,7 @@ export function mainQuestView(facts: MainQuestProgress) {
     case ST.REPORT:
       return page(quest.report);
     case ST.CLEAR:
+      if(facts.kills>=quest.kills)return page({title:'回公会找米拉结账',lines:['把农田的回单交给米拉，领余下二十枚铜币。'],progress:'魔物 3/3 · 待结账'});
       return page({ ...quest.clear, progress: quest.clear.progress(facts.kills) });
     case ST.DUNGEON_DOOR:
       return page(quest.door);

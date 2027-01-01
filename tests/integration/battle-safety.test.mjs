@@ -77,7 +77,7 @@ function bossRoom(g, overrides = {}) {
   return boss;
 }
 
-test('lethal fire settles XP, drops and clear payout before faulty feedback and one hit', t => {
+test('lethal fire settles XP, drops and pending clear claim before faulty feedback and one hit', t => {
   const g = game(t);
   g.quests.restore({ ...g.quest, stage: ST.CLEAR, kills: 2 });
   const m = g.createMonster('slime', 80, 100, 'normal', { hp: 1, exp: 120, inkDrop: 3 });
@@ -94,7 +94,8 @@ test('lethal fire settles XP, drops and clear payout before faulty feedback and 
   g.flight.append(shot);
   const damage = g.fireballDamage();
   g.updateProjectiles(1 / 60);
-  const final = [true, ST.DUNGEON_DOOR, 20, 13, true];
+  const final = [true, ST.CLEAR, 0, 3, true];
+  assert.equal(g.quest.kills,3);
   assert.deepEqual(snapshot(), final);
   assert.deepEqual(hits, [[damage, final]]);
   assert.ok(g.pickups.length > 0);

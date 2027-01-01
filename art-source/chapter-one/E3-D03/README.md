@@ -7,4 +7,4 @@
 - 844×390、568×320 独立HTML真实Chromium核验9canvas、8方向换位、原速/慢速/逐帧、取消切换、无页面请求错误。最新主线47da8f0c实际美术工厂双宽八向两动作均呈现不同帧（32项），工厂截取含八向及东向单放大、真实播放进度约0.56s；工厂候选并不代表游戏实装。
 - 审样限制：D03的检查武器/授剑原有演出直接引用，不增加新奖励、剧情判定或重复旧授剑，真实剧情与工位遮挡留给全量统一接入验收。当前游戏共享运行代码未动。
 
-复现：游戏根目录依次运行 python3 art-source/chapter-one/E3-D03/pack.py、node art-source/chapter-one/E3-D03/build.mjs（空工程目录）、python3 art-source/chapter-one/E3-D03/pack-review.py、node art-source/chapter-one/E3-D03/make-review.mjs、DOT_CHROME=<Chromium路径> node art-source/chapter-one/E3-D03/browser-check.cjs，最后重新生成HTML以收录截图。中间.frames/.review-data不重复入库。
+中间.frames/.review-data不重复入库。

@@ -1,17 +1,3 @@
-import mira from './resident2.json';
-import roland from './resident3.json';
-import geln from './resident4.json';
-import luna from './resident5.json';
-import rosa from './resident6.json';
-import aila from './resident7.json';
-import balo from './resident8.json';
-import lily from './resident9.json';
-import vera from './resident10.json';
-import ranger from './resident11.json';
-import tom from './resident12.json';
-import pip from './resident13.json';
-import nico from './resident14.json';
-import bain from './resident15.json';
 import { ACTOR_ATLAS as atlas, type Dir } from '../../data';
 
 type Point = Readonly<{ x: number; y: number }>;
@@ -43,17 +29,6 @@ export type ActorClipSource = Readonly<{
   /** Pixels per authored pixel and actual sole row after fitting a named clip. */
   framing?: Readonly<{ scale: number; baseline: number }>;
 }>;
-
-// Register only reviewed pairs of atlas.png and imported attachments.json.
-export const actorClips: readonly ActorClipSource[] = Object.freeze([
-  ...[mira, roland, geln, luna, rosa, aila, balo, lily, vera, ranger, tom, pip, nico, bain].map((manifest, slot) => Object.freeze({
-    cell: slot + 2,
-    actorId: manifest[0].actorId,
-    image: 'actors/residents/' + (slot + 2) + '.png',
-    parts: 'actors/residents/' + (slot + 2) + '-parts.png',
-    manifest,
-  })),
-]);
 
 function point(p: Point) {
   if (!p || ![p.x, p.y].every((v) => Number.isInteger(v) && v >= 0 && v < atlas.cell))
@@ -152,9 +127,10 @@ function readClip(source: ActorClipSource, sheet: HTMLImageElement) {
 export async function loadActorClips(
   sources: readonly ActorClipSource[],
   load: (image: string) => Promise<HTMLImageElement | null>,
+  bindings: readonly {cell:number;actorId:string}[]=[],
 ) {
   const clips = new Map<string, ReturnType<typeof readClip>>();
-  const owners = new Map<number, string>();
+  const owners = new Map(bindings.map(({cell,actorId})=>[cell,actorId]));
   const residents = new Map<string, number>();
   for (const source of sources) {
     const sheet = await load(source.image);

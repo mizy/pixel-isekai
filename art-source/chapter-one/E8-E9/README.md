@@ -7,11 +7,13 @@
 - E9 内部: 实际 createDungeon 的原 512×320 原场景，11 个火把、1 个首领紫光。准确截取 11 个火把上原明亮纹理的 1,232 个逻辑像素，非原火焰像素差异0。复用 E7 六帧透明火焰原始 PNG 和枢轴，原灯、照明、火把底座不改。每个火焰锚误差0、交叉淡入 alpha 和为1；首领用原正式哥布林王骨架 idle 真姿势，stepBoss 室外/忙碌/已激活均拒绝，首次允许。仅首次激活局部原材质浮尘，不改变首领 AI/血量/生成，重复与未激活画面等同。未做全游戏实装录像。
 
 ## 自验与预览
-打开 `review.html` 可离线选择三区、13 个可编辑真实 MZA clips、原速/慢速/暂停/逐帧/局部近景。三套 MZA project 含源纹理。实际 native SDK 25fps 采样 484 帧，静态原始/拒绝/重复轨道逐帧相同，运动轨道实际变化；局部 mask 外0差异，离线合成逐通道偏差≤2。真实场景工厂两宽 844×390、568×320 验收 26 组合；独立 HTML 两宽 13 轨道实际播放、原图/新图、确认/取消、首领未激活/重复与首次、暂停逐帧及缩放，全通过无错误。截图已肉眼查看，不将 native 独立渲染称为实机 WebGPU。
+三套 MZA project 含源纹理。
+实际 native SDK 25fps 采样 484 帧，静态原始/拒绝/重复轨道逐帧相同，运动轨道实际变化；局部 mask 外0差异，离线合成逐通道偏差≤2。
+真实场景工厂两宽 844×390、568×320 验收 26 组合；独立 HTML 两宽 13 轨道实际播放、原图/新图、确认/取消、首领未激活/重复与首次、暂停逐帧及缩放，全通过无错误。
+截图已肉眼查看，不将 native 独立渲染称为实机 WebGPU。
 - 入口真实前后: `native-world-gate.png` / `native-world-gate-refined.png`
 - 原遗迹: `native-world-ruins.png`; 实际 ground/depth/镜头记录 `world-regions.json`
 - 原地牢／局部旧火焰去除: `native-dungeon-original.png` / `native-dungeon-fireless.png`
 - `dungeon-native-report.json` 实际火焰遮罩、原事件正反例与位置；`report.json` 真实原生采样/局部像素遮罩。
-- `factory-check.json` / `browser-check.json` 为当前工厂与离线证据，不替代游戏验收。
 
 原需要复用的已完成素材不重复建；后续统一接入由主会话使用现有场景工厂与事件。

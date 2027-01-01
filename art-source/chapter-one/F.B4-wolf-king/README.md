@@ -6,4 +6,5 @@
 - 保留原全部12轨道的FPS、帧数与循环性质，原四轴10个未改轨道总计700原生帧RGBA完全相同。仅特定首扑落地 `first_recover` 压低头肩、二扑蓄势 `second_windup` 抬头、后腿发力形成更明显起手对比；正交两轨道16端点像素差异0，避免状态切换突变。全部8向实际中间帧头部竖差 3.34–4.29 逻辑px。原 `landing_slide`、`long_pant` 等原合格动作不重做，同一原轨道斜向完整演出保留。
 - 真实调用原 `creaturePose` 确认 idle后首扑落地`first_recover`、沉息`long_pant`、首扑与二扑蓄力/攻击各选原独立轨道。实际锁目标攻击/蓄力能正确选四个新斜向（斜角比原判定）；原 runtime 恢复/待机未持锁目标时仍选正交，正式朝向统一接入待主会话，不冒称游戏已八向全部实装。
 - 原生真实 `paintCreature` / `sampleCreature` 1672帧，总计12×8套实际原始轨道，全部8方向中间帧各不同、真实动态≥3幅、无出境裁切，根平移0。原 play 状态使用真实选择器，不复制或伪造碰撞/命中时钟。双宽新版角色工厂 12×8×2=192 组合全部实际加载动态，无错误；离线 HTML 两宽实际原速/慢速/逐帧/八向可切换。实际旧新同机位 `native-comparison.png` 和各方向 `native-preview.png` 肉眼复审。
-- 独立 `candidate.json` 与附加图集 `wolf-atlas.png` 是原现有工厂的 creature 配置，不新建平行工厂。审片 `review.html`，真实 `factory-check.json`、`browser-check.json`、`report.json`，原稿和裁切证据在 source/。主会话统一审查、实装再补实际游戏体验与遮挡/反例，不将原生独立证明等同正式游戏。
+- 独立 `candidate.json` 与附加图集 `wolf-atlas.png` 是原现有工厂的 creature 配置，不新建平行工厂。
+主会话统一审查、实装再补实际游戏体验与遮挡/反例，不将原生独立证明等同正式游戏。

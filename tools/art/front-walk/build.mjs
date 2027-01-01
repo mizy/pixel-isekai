@@ -1,4 +1,4 @@
-// Front-only study. Timing and silhouettes from dawn-hero row 0 and resident 2 row 0.
+// Front-only study. Timing and silhouettes from dawn-hero row 0.
 // No runtime animation dependencies.
 
 import { command, frontPerson, checkFrontWalk } from "mz-animate";
@@ -8,9 +8,8 @@ import assert from "node:assert/strict";
 mkdirSync(".verify", { recursive: true });
 const dest = mkdtempSync(resolve(".verify/front-step-"));
 console.log(dest);
-for (const actor of ["hero", "mira"]) {
-  const m = actor === "mira",
-    root = resolve("art-source/hd-pair/front-walk-v5", actor);
+for (const actor of ["hero"]) {
+  const root = resolve("art-source/characters/front-walk-v5", actor);
   const layout = JSON.parse(readFileSync(root + "/layout.json"));
   const out = dest + "/" + actor,
     project = out + "/edit";
@@ -18,35 +17,8 @@ for (const actor of ["hero", "mira"]) {
   const input = frontPerson({
     layout,
     license: "Pixel Isekai approved front-01",
-    center: m ? 1078 : 459,
-    details: m
-      ? [
-          {
-            at: [0.13, 0.84],
-            radius: [0.23, 0.29],
-            travel: [14, 11],
-            lag: 0.76,
-          },
-          {
-            at: [0.88, 0.84],
-            radius: [0.22, 0.3],
-            travel: [13, 12],
-            lag: 0.92,
-          },
-          {
-            at: [0.24, 0.07],
-            radius: [0.15, 0.34],
-            travel: [13, 6],
-            lag: 0.63,
-          },
-          {
-            at: [0.045, 0.26],
-            radius: [0.14, 0.19],
-            travel: [6, 9],
-            lag: 0.73,
-          },
-        ]
-      : [
+    center: 459,
+    details: [
           {
             at: [0.065, 0.45],
             radius: [0.26, 0.34],
@@ -68,9 +40,7 @@ for (const actor of ["hero", "mira"]) {
             lag: 0.48,
           },
         ],
-    gait: m
-      ? { sway: 10, bounce: 4.7, depth: 13, lift: 27, inset: 5, reach: 20 }
-      : { sway: 11, bounce: 5.5 },
+    gait: { sway: 11, bounce: 5.5 },
   });
 
   writeFileSync(out + "/input.json", JSON.stringify(input));

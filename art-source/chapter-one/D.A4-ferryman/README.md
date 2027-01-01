@@ -4,5 +4,6 @@
 
 - 原 src/ui/components/ferryman.ts::paintFerryman 仅小像素，src/ui/dialogue/panel.ts::drawDialogue 用 speaker='摆渡人' 单独分支；valleyStory.ts::ferryAfter 仍按 portrait:12 打开原台词。现有 scene-12 独立资源是卷轴，并非摆渡人头像，不能直接替换。
 - 原真实像素渲染参考、既有HD头像仅作风格参考。新原创宽檐灰棕帽、浅蓝灰围巾、蓝灰帆布外套、木桨，成熟温和面部与旧像素主体轮廓一致。原稿1254×1254保留、512×512真实透明 PNG；去除阈值以下边缘、保留完整帽檐和木桨、透明外框。无新形态。
-- build.mjs 实际调用原 paintFerryman 和 drawHdPortrait 按游戏80×80头像画法生成同尺寸比较；不是正式对话代码已替换。实际最新工厂候选两种尺寸844×390、568×320均加载成功；实际离线 review.html 同尺寸比较、深浅背景与响应式均PASS，页面错误0。截图留存。
+- build.mjs 实际调用原 paintFerryman 和 drawHdPortrait 按游戏80×80头像画法生成同尺寸比较；不是正式对话代码已替换。
+截图留存。
 - 范围只完成 D.A4 摆渡人专属头像；其它关键角色说话/思考/惊讶表情仍按原头像缺口继续审查。正式接入由主会话统一按身份特判而不是改共享编号。

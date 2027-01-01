@@ -42,3 +42,17 @@ test('all current and historical versions validate without storage or DOM', () =
     assert.equal(parseSaveJson(text, 1).ok, false);
   }
 });
+
+test('五日演出只在未完成的新开场恢复，旧断桥检查点不受影响', () => {
+  const base = { ...defaultSave(0), prologueMode: 'none', prologueSeen: false, arrival: 'fall' };
+  const resume = normalizeSave({ ...base, creditFrame: 5363.25 }, 0);
+  assert.equal(resume.creditFrame, 5363.25);
+  assert.deepEqual(normalizeSave(resume, 0), resume);
+  for (const creditFrame of [undefined, NaN, -1, Infinity, '22']) {
+    assert.equal(normalizeSave({ ...base, creditFrame }, 0).creditFrame, undefined);
+  }
+  const legacy = normalizeSave({ ...resume, arrival: 'bridge' }, 0);
+  assert.equal(legacy.arrival, 'bridge');
+  assert.equal(legacy.creditFrame, undefined);
+  assert.equal(normalizeSave({ ...resume, prologueSeen: true }, 0).creditFrame, undefined);
+});

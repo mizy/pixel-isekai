@@ -33,7 +33,7 @@ export { CREEK_BRIDGEKEEPER, creekBridgeDialogue, type CreekBridgeFacts } from '
 export { LAKE_WATCHER, lakeWatchDialogue, type LakeWatchFacts } from './dialogues/lake-watch';
 export { PORTAL_BOOKBINDER, bookbinderDialogue, type BookbinderFacts } from './dialogues/portal-bookbinder';
 export { SOUTH_ROAD_RESIDENTS, southRoadDialogue, type SouthRoadFacts } from './dialogues/south-road';
-export { ACTOR_ATLAS, ACTION_SAMPLING, MONSTER_FRAMES, hammerStep, KING_TIMING, isKingCue, type KingCue } from './animations/frames';
+export { ACTOR_ATLAS, PLAYER_RUN, ACTION_SAMPLING, MONSTER_FRAMES, hammerStep, KING_TIMING, isKingCue, type KingCue } from './animations/frames';
 export { FIREFLIES, IMPACT_SPARKS, PROJECTILE_TRAIL, SPELL_EFFECTS, type SpellElement } from './effects/presets';
 export { townRoutes, townWeather, townDisposition } from './characters/routes';
 export { ST, NEXT_CANVAS_LINE } from './quests/main';

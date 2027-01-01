@@ -4,7 +4,7 @@ import { actions } from './motion.mjs';
 const frozen = (name) =>
   JSON.parse(
     readFileSync(
-      new URL('../../../art-source/hd-pair/front-walk-v5/hero/' + name + '.json', import.meta.url),
+      new URL('../../../art-source/characters/front-walk-v5/hero/' + name + '.json', import.meta.url),
     ),
   );
 export function library() {

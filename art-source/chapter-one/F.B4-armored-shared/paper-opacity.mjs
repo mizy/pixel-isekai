@@ -1,7 +1,8 @@
+import {creatureSources} from '../../creatures/source.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {runnerImport} from 'vite';import {createCanvas,loadImage} from '@napi-rs/canvas';import assert from 'node:assert/strict';
 import {decode} from '../../../tools/replay/decoder.mjs';
-const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..','F.B4-faceless'),kind='faceless_puppet',a=JSON.parse(fs.readFileSync('src/assets/atlases/creatures.json'))[kind],cfg=JSON.parse(fs.readFileSync(path.join(root,'candidate.json'))),l=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module,A=await l('src/animation/index.ts');
-const old={kind,rig:a.rig,image:await loadImage('public/assets/monsters/rigs/'+a.file)},skin={kind,rig:{...a.rig,...cfg,views:{...a.rig.views,...cfg.views}},image:await loadImage(path.join(root,'atlas.png'))};
+const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..','F.B4-faceless'),kind='faceless_puppet',a=creatureSources()[kind],cfg=JSON.parse(fs.readFileSync(path.join(root,'candidate.json'))),l=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module,A=await l('src/animation/index.ts');
+const old={kind,rig:a.rig,image:await loadImage('art-source/creatures/'+a.file)},skin={kind,rig:{...a.rig,...cfg,views:{...a.rig.views,...cfg.views}},image:await loadImage(path.join(root,'atlas.png'))};
 const replay=JSON.parse(fs.readFileSync(path.join(root,'original-replay-echo-dismiss.json'))),event=replay.events.find(e=>e.kind==='echo'),dismiss=replay.events.find(e=>e.kind==='dismiss'),reader=decode(replay);assert(event&&dismiss);
 let tick=event.tick;while(tick<dismiss.tick&&!reader.seek(tick).find(a=>a.echo&&a.hp>0))tick++;
 const units=reader.seek(tick),m=units[1],echo=units.find(a=>a.echo&&a.hp>0);assert(echo);const take=A.departure(echo,old);assert.equal(take.clip,'false_dissolve');assert.equal(A.sampleDeparture(take,take.duration),undefined);

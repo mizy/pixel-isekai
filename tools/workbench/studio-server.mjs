@@ -1,3 +1,19 @@
+import {actorArtwork} from '../../.agents/skills/pixel-character-factory/scripts/artwork.mjs';
+import {residentPreviews} from '../../.agents/skills/pixel-character-factory/scripts/resident-previews.mjs';
+import {load} from './frames.mjs';
+const {assemblyFiles,dialogueFaces:faces,wardrobeAssets,maleWardrobeAssets,chapterPortrait}=await load('assets');
+const {errandSource}=await load('quests');
+const {createWorldQuery}=await load('world');
+const residentNames=Object.fromEntries(createWorldQuery().npcSpawns.map(n=>[n.id,n.name]));
+const {source,name,looks}=JSON.parse(readFileSync('public/assets/'+wardrobeAssets.data));
+const wardrobe={source,name,looks};
+const hdFiles=new Set([
+  ...Object.values(assemblyFiles).map(file=>"/assets/"+file),
+  ...Object.values(maleWardrobeAssets).map(file=>'/assets/'+file),
+  ...Object.values(wardrobeAssets).map(file=>'/assets/'+file),
+  ...Object.keys(faces).map(id=>'/assets/actors/expressions/'+id+'-dialogue.webp')
+]);
+import chapter from './chapter-published.json' with {type:'json'};
 import {root as sceneRoot,list as sceneVersions} from '../scenes/store.mjs';
 import { submissions, readCandidate } from './submissions.mjs';
 import { build } from 'vite';
@@ -26,6 +42,7 @@ async function bundle() {
   return (Array.isArray(result) ? result[0] : result).output[0].code;
 }
 const types = {
+  '.mp3': 'audio/mpeg',
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.json': 'application/json',
@@ -34,7 +51,7 @@ const types = {
   '.html': 'text/html',
 };
 const resources = new Set(
-  ['actors/residents', 'monsters/rigs', 'ai/portraits-hd', 'ai/env', 'ai/interiors', 'ai/modern', 'environments'].flatMap(
+  ['monsters/rigs', 'ai/portraits-hd', 'ai/env', 'ai/interiors', 'ai/modern', 'environments'].flatMap(
     (folder) =>
       readdirSync('public/assets/' + folder,{recursive:true})
         .filter((file) => /^[a-zA-Z0-9_/-]+\.(png|webp)$/.test(file))
@@ -42,17 +59,19 @@ const resources = new Set(
   ),
 );
 export function sourceFile(path) {
+  if (/^\/assets\/audio\/[a-z0-9-]+\.mp3$/.test(path)) return resolve('public'+path);
   if (/^\/assets\/ai\/interiors\/[a-z0-9-]+\/room-art\.json$/.test(path)) return resolve('public'+path);
   if (path==='/assets/ai/env/env.json' || /^\/assets\/web\/(title|dawn-decor|guild|lanes|paving)\.webp$/.test(path))
     return resolve('public'+path);
+  if(/^\/assets\/chapter-one\/[a-zA-Z0-9_.-]+\.(png|json)$/.test(path)&&existsSync('public'+path))return resolve('public'+path);
+  if(/^\/assets\/actors\/parts\/[a-z][a-z0-9_-]*\.webp$/.test(path))return resolve('public'+path);
+  if (hdFiles.has(path)) return resolve('public'+path);
   if (resources.has(path)) return resolve('public' + path);
   if (
-    /^\/assets\/(web\/dawn-(hero|cast|cast-back)|actors\/production)\.webp$/.test(path) ||
+    /^\/assets\/(web\/dawn-hero|actors\/production)\.webp$/.test(path) ||
     /^\/assets\/ai\/env\/(buildings|props)\/[a-z0-9_]+\.png$/.test(path)
   )
     return resolve('public' + path);
-  if (/^\/art-source\/creatures\/(broken_thread_knight|bristle_boar)\/parts\.png$/.test(path))
-    return resolve(path.slice(1));
   const match = path.match(
     /^\/source\/(run-[a-zA-Z0-9]+)\/(recipe\.json|stride\.json|fitting\/wardrobe\.json|(?:edit|(?:side|down|right|up|ne|se|fitting)\/runtime)\/(?:runtime\.json|project\.json|textures\/[a-zA-Z0-9_-]+\.png))$/,
   );
@@ -61,10 +80,10 @@ export function sourceFile(path) {
   if (existsSync(file) && realpathSync(file).startsWith(realpathSync(root) + sep)) return file;
 }
 export function studioFiles(directory) {
-  let script, candidateFiles = new Map();
+  let script, art, hdFiles=new Map(), candidateFiles = new Map();
   return async (path, res) => {
     let file, content;
-    if (path === '/' || path==='/cinema' || catalog.some((item) => path === '/' + item.id)) file = 'index.html';
+    if (path === '/' || ['/review','/cinema','/audio','/bgm','/sfx'].includes(path) || catalog.some((item) => path === '/' + item.id)) file = 'index.html';
     else if(path==='/scene-v2'||path==='/layout-v2'){
       res.writeHead(302,{Location:path==='/scene-v2'?'/scene':'/map','Cache-Control':'no-store'});
       res.end();
@@ -77,12 +96,38 @@ export function studioFiles(directory) {
       file=join(sceneRoot,path.slice('/scene-data/'.length));
       if(!existsSync(file)||!realpathSync(file).startsWith(realpathSync(sceneRoot)+sep))return false;
       content=readFileSync(file);
-    } else if (path === '/studio.css'||path==='/cinema.css') file = path.slice(1);
+    } else if (path === '/studio.css'||path==='/cinema.css'||path==='/review.css') file = path.slice(1);
     else if (path === '/submissions') {
-      const {files, items, errors}=submissions(directory);
+      const local=directory||process.env.STUDIO_CHAPTER_ONE;
+      const {files, items, errors}=submissions(directory,new Set(local?[]:chapter.sources));
       candidateFiles=files;
       file='index.json';
-      content=JSON.stringify({items,errors});
+      const current=local?items:items.concat(chapter.items.map(row=>{
+        const preview={...row.preview};
+        if(preview.kind==='portrait'){
+          const file=chapterPortrait(preview.key);
+          if(!file)throw Error('缺少正式头像 '+preview.key);
+          preview.image=new URL(file,'http://localhost/assets/chapter-one/').pathname;
+        }
+        if(preview.kind==='quest')preview.config=errandSource(row.value);
+        return {...row,preview};
+      }));
+      if(!directory){
+        const hd=residentPreviews();
+        hdFiles=hd.files;
+        current.push(...hd.items);
+        errors.push(...hd.errors);
+      }
+      art=directory?undefined:actorArtwork();
+      content=JSON.stringify({items:current,errors,artwork:art?.items,wardrobe});
+    } else if(path.startsWith('/actor-art/')){
+      file=art?.files.get(path);
+      if(!file||!existsSync(file)||realpathSync(file)!==file)return false;
+      content=readFileSync(file);
+    } else if (path.startsWith('/resident-preview/')) {
+      file=hdFiles.get(path);
+      if(!file||!existsSync(file))return false;
+      content=readFileSync(file);
     } else if (path.startsWith('/candidate/')) {
       file=path;
       content=readCandidate(candidateFiles,path);
@@ -100,7 +145,7 @@ export function studioFiles(directory) {
       content = readFileSync(file);
     }
     content ??= readFileSync(new URL('./live/' + file, import.meta.url));
-    if (path === '/studio.css') content=Buffer.concat([content, readFileSync(new URL('./live/scene-assets.css',import.meta.url))]);
+    if (path === '/studio.css') content=Buffer.concat([content,readFileSync(new URL('./live/wardrobe.css',import.meta.url)), readFileSync(new URL('./live/artwork.css',import.meta.url)), readFileSync(new URL('./live/scene-assets.css',import.meta.url)),readFileSync(new URL('./live/audio.css',import.meta.url))]);
     res.writeHead(200, {
       'Content-Type': types[extname(file)],
       'Cache-Control': 'no-store',
@@ -128,7 +173,9 @@ export async function offlinePage(items) {
     for (const part of json.parts) include(base + '/' + part.texture);
   }
   for (const path of resources) include(path);
-  for (const path of ['web/dawn-hero', 'web/dawn-cast', 'web/dawn-cast-back', 'actors/production'])
+  for(const path of hdFiles)include(path);
+  for(const page of JSON.parse(readFileSync('public/assets/'+assemblyFiles.kit)).pages??[])include('/assets/actors/parts/'+page+'.webp');
+  for (const path of ['web/dawn-hero', 'actors/production'])
     include('/assets/' + path + '.webp');
   files['/history'] = items.map(({ run, id, value, time, summary, check }) => ({
     run,
@@ -159,8 +206,7 @@ export async function offlinePage(items) {
     } else if (d.value === 'stride') {
       rig(base + '/side/runtime');
       include(base + '/stride.json');
-    } else if (d.id === 'actor' && ['hero', 'mira'].includes(d.value)) rig(base + '/edit', true);
-    else if (d.id === 'actor' && d.rig) include('/art-source/creatures/' + d.value + '/parts.png');
+    } else if (d.id === 'actor' && d.value === 'hero') rig(base + '/edit', true);
     else if (d.id === 'scene') for (const layer of d.layers) include('/assets/ai/env/' + layer.path);
     else if (d.id === 'dress' || d.id === 'weapon' || d.value === 'strike' || d.value === 'hero-sword') {
       include('/assets/web/dawn-hero.webp');

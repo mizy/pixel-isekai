@@ -1,14 +1,22 @@
 import { paintFerryman } from '../components/ferryman';
 import { paintCat } from '../components/cat';
-import { drawActor } from '../../animation';
+import { paintActorPortrait, paintTalkingPortrait, paintChapter, drawActor } from '../../animation';
 import type { Assets } from '../../assets';
-import { CAST_CELL, drawHdPortrait, drawPortrait, portraitHdImage } from '../../assets';
+import { residentLook, CAST_CELL, drawHdPortrait, drawPortrait, portraitHdImage } from '../../assets';
 import type { DialogueState } from '../../data';
 import { COLOR } from '../../data';
-import { drawCastPortrait, drawInnerBox, drawPanel, drawText, textWidth, wrapText } from '../components/paint';
+import { drawInnerBox, drawPanel, drawText, textWidth, wrapText } from '../components/paint';
 
 // ---------- 对话框（80×80 高清头像 + 12px 正文） ----------
-export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: DialogueState, time: number, touch = false, playback: 'manual'|'auto'='manual'): void {
+export function drawDialogue(
+  ctx: CanvasRenderingContext2D,
+  a: Assets,
+  dlg: DialogueState,
+  time: number,
+  touch = false,
+  playback: 'manual' | 'auto' = 'manual',
+  wardrobe?: readonly (string | undefined)[],
+): void {
   const line = dlg.lines[dlg.index];
   if (!line) return;
   const x = 8;
@@ -28,27 +36,132 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
   glow.addColorStop(1, 'rgba(26,28,51,0.05)');
   ctx.fillStyle = glow;
   ctx.fillRect(ax, ay, 80, 80);
-  const hd = portraitHdImage(a, line.portrait);
+  const speakers: Readonly<Record<string, string>> = {
+    '守驿人·诺伊': 'south_keeper',
+    '补网人·芮娜': 'river_netmender',
+    '修桥人·榆川': 'creek_bridgekeeper',
+    '装帧师·佑岚': 'portal_bookbinder',
+    '农夫·赫克': 'farmer',
+    '镇中儿童·小洛': 'town_child',
+    '猎人·洛奎': 'forest_hunter',
+    '遗迹调查员·伊芙琳': 'ruins_scholar',
+    摆渡人: 'ferryman',
+    '晒网人·缇雅': 'lake_watcher',
+    '旅人·梵恩': 'traveler_forest',
+    梵恩: 'traveler_forest',
+    迷路旅人: 'traveler_forest',
+    受助旅人: 'traveler_forest',
+    '接待员·米拉': 'mira',
+    '卫兵·罗兰': 'roland',
+    '铁匠·格伦': 'geln',
+    '学徒法师·露娜': 'luna',
+    '觉醒者·艾拉': 'aila',
+    米拉: 'mira',
+    罗兰: 'roland',
+    格伦: 'geln',
+    露娜: 'luna',
+    艾拉: 'aila',
+  };
+  const identity =
+    speakers[line.speaker] ??
+    (!['我', '主角', '你'].includes(line.speaker)
+      ? undefined
+      : line.portrait === 0
+        ? 'hero'
+        : line.portrait === 16
+          ? 'hero-civil'
+          : undefined);
+  const expression = /[！!]/.test(line.text) ? 'surprise' : /[？?…]/.test(line.text) ? 'think' : 'speak';
   const cell = CAST_CELL[line.portrait];
-  // HD 头肩半身像优先；缺图时退回 cast 全身格，再退回程序化/旧小表。
-  if(line.speaker==='窗台上的小满'){
-    ctx.save();
-    ctx.translate(ax+42,ay+64);
-    ctx.scale(4,4);
-    paintCat(ctx,0,0,time);
-    ctx.restore();
-  } else if(line.speaker==='摆渡人'){
-    ctx.save();ctx.translate(ax+40,ay+71);ctx.scale(2.4,2.4);paintFerryman(ctx,0,0);ctx.restore();
-  } else if (hd) {
-    drawHdPortrait(ctx, hd, ax, ay, 80);
-  } else if (a.cast && cell !== undefined) {
-    drawCastPortrait(ctx, a.cast, cell, ax, ay, 80);
-  } else {
-    // 图集不可用时沿用同一角色的像素造型。
-    ctx.imageSmoothingEnabled = false;
-    if (cell !== undefined)
-      drawActor(ctx, cell, ax + 40, ay + 75, { sheets: a.actors, dir: 'down', time, phase: 0, stride: 0, moving: false }, 2.25);
-    else drawPortrait(ctx, a.portraits, line.portrait % 16, ax + 12, ay + 12, 56);
+  const actor = identity
+    ? identity === 'hero' || identity === 'hero-civil'
+      ? cell === 1
+        ? 1
+        : 0
+      : residentLook(identity)?.cell
+    : cell !== undefined && cell >= 2
+      ? cell
+      : undefined;
+  const assembled =
+    actor !== undefined &&
+    line.speaker !== '窗台上的小满' &&
+    paintActorPortrait(
+      ctx,
+      a.actors,
+      actor,
+      expression,
+      line.text,
+      dlg.charT,
+      time,
+      ax,
+      ay,
+      80,
+      actor < 2 ? wardrobe : undefined,
+    );
+  if (!assembled) {
+    const art = a.actors?.chapter;
+    const anime = identity && art?.portrait(identity + '-dialogue');
+    const expressive = anime || (identity && art?.portrait(identity + '-' + expression));
+    const specific = expressive || (identity && art?.portrait(identity));
+    const hd = specific || portraitHdImage(a, line.portrait);
+    // HD 头肩半身像优先；缺图时使用角色绑定。
+    if (line.speaker === '窗台上的小满') {
+      ctx.save();
+      ctx.translate(ax + 42, ay + 64);
+      ctx.scale(4, 4);
+      if (
+        !paintChapter(
+          ctx,
+          a.actors,
+          'xiaoman_cat',
+          'down',
+          expression === 'surprise' ? 'dialogue_surprised' : 'dialogue_happy',
+          time,
+          0,
+          0,
+          0.31,
+        )
+      )
+        paintCat(ctx, 0, 0, time);
+      ctx.restore();
+    } else if (line.speaker === '摆渡人' && !specific) {
+      ctx.save();
+      ctx.translate(ax + 40, ay + 71);
+      ctx.scale(2.4, 2.4);
+      paintFerryman(ctx, 0, 0);
+      ctx.restore();
+    } else if (hd) {
+      if (
+        !identity ||
+        !expressive ||
+        !paintTalkingPortrait(
+          ctx,
+          hd,
+          anime ? identity + '-dialogue' : identity,
+          expression,
+          line.text,
+          dlg.charT,
+          time,
+          ax,
+          ay,
+          80,
+        )
+      )
+        drawHdPortrait(ctx, hd, ax, ay, 80);
+    } else {
+      // 图集不可用时沿用同一角色的像素造型。
+      ctx.imageSmoothingEnabled = false;
+      if (cell !== undefined)
+        drawActor(
+          ctx,
+          cell,
+          ax + 40,
+          ay + 75,
+          { sheets: a.actors, dir: 'down', time, phase: 0, stride: 0, moving: false },
+          2.25,
+        );
+      else drawPortrait(ctx, a.portraits, line.portrait % 16, ax + 12, ay + 12, 56);
+    }
   }
   ctx.strokeStyle = COLOR.gold;
   ctx.lineWidth = 1.5;
@@ -81,8 +194,8 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
     drawText(ctx, show, textX, ly, fs, COLOR.text, 'left', 600);
     ly += lh;
   }
-  if(playback==='auto'){
-    drawText(ctx,'自动播放',x+w-12,y+7,10,COLOR.textDim,'right',500);
+  if (playback === 'auto') {
+    drawText(ctx, '自动播放', x + w - 12, y + 7, 10, COLOR.textDim, 'right', 500);
     return;
   }
   // 继续指示
@@ -90,7 +203,16 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
   if (done && Math.floor(time * 3) % 2 === 0) {
     drawText(ctx, '▼', x + w - 18, y + h - 20, 12, COLOR.gold, 'center', 700);
   }
-  drawText(ctx, touch ? '点击屏幕继续' : 'E / 空格 继续 · Esc 补全本句', x + w - 12, y + 7, 10, COLOR.textDim, 'right', 500);
+  drawText(
+    ctx,
+    touch ? '点击屏幕继续' : 'E / 空格 继续 · Esc 补全本句',
+    x + w - 12,
+    y + 7,
+    10,
+    COLOR.textDim,
+    'right',
+    500,
+  );
 }
 
 /** 键盘推进优先，只有没有推进键时才向输入层取点击。 */

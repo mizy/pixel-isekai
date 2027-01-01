@@ -253,6 +253,7 @@ test('actor overlay pass skips procedural monsters while the Canvas fallback dra
   ];
   let heroDrawn = 0;
   const session = {
+    weaponDef:()=>null,
     viewW: 480,
     viewH: 270,
     npcs: [],
@@ -324,6 +325,7 @@ test('elite windups follow locked feet on Canvas and GPU without reticles, progr
   const normal = monster('goblin', { role: 'normal', elite: false, eliteWindup: 0.45, x: CAM_X + 80, y: CAM_Y + 80 });
   const dead = monster('goblin', { role: 'normal', elite: true, dead: true, eliteWindup: 0.45 });
   const session = {
+    weaponDef:()=>null,
     viewW: 480, viewH: 270, npcs: [], monsters: [elite, normal, dead, {...elite,x:CAM_X+190,name:'常规精英'}],
     player: { x: CAM_X + 60, y: CAM_Y + 70, barrierT: 0, starlightT: 0, starlightCharges: 0 },
     hours: 12, world: { scenery: () => [] }, renderStrongholdAnchors() {}, lockTarget: elite,

@@ -1,6 +1,6 @@
 import { INTERIOR_ART_LAYOUTS, INTERIOR_ART_SOURCES, paintInteriorArt } from '../../../src/world/index.ts';
-import { loadRoom } from '../../../src/assets/index.ts';
-import { drawActor } from '../../../src/animation/index.ts';
+import { chapterArt,loadRoom } from '../../../src/assets/index.ts';
+import { guildVisitors,roomActivity,paintRoomActor,drawActor } from '../../../src/animation/index.ts';
 import { resident } from './actors.js';
 import { image } from './controls.js';
 
@@ -26,11 +26,13 @@ export async function roomPlayer(d, ui, rows) {
     INTERIOR_ART_SOURCES[d.room],
   );
   if (!images) throw Error('缺室内贴图 ' + d.name);
+  const chapter=chapterArt('/assets/',{signal:new AbortController().signal,loadOptional:path=>image(path).catch(()=>null)});
   const details = ui.select('表现', ['正常', '低细节']);
   const zoom = ui.range('缩放', 80, 190, 100);
   const choices = rows.filter((r) => r.preview?.kind === 'motions' && Object.hasOwn(layout.actors, r.value));
   const select = ui.select('动作', {
-    base: '游戏待机',
+    base: '游戏动作',
+    focus:'接待 / 收势',
     ...Object.fromEntries(
       choices.flatMap((r) =>
         r.preview.config.clips.map((c) => [r.run + '/' + c.id, r.variant + ' · ' + c.id]),
@@ -41,7 +43,7 @@ export async function roomPlayer(d, ui, rows) {
     Object.entries(layout.actors).map(async ([id, [x, y]]) => {
       const cell = d.cast.find((r) => r.value === id)?.cell;
       if (!cell) throw Error('缺室内角色 ' + id);
-      const base = await resident(cell);
+      const base = {...await resident(cell),chapter};
       const variants = new Map();
       for (const r of choices.filter((r) => r.value === id)) {
         const sheets = await resident(cell, r.preview.config.clips, r.preview.config.weapon);
@@ -68,11 +70,12 @@ export async function roomPlayer(d, ui, rows) {
           ctx,
           images,
           layout,
-          actors.map(({ id, x, y, base, variants, cell }) => ({
+          [...(d.room==='morningstar-guild'?guildVisitors(actors[0].base,time):[]),...actors.map(({ id, x, y, base, variants, cell }) => ({
             x,
-            y,
+            y:id==='geln'?151.1:y,
             paint(c) {
               const v = variants.get(select.value);
+              if(!v&&paintRoomActor(c,base,id,roomActivity(id,select.value==='focus'),time,x,y))return;
               drawActor(
                 c,
                 cell,
@@ -90,8 +93,8 @@ export async function roomPlayer(d, ui, rows) {
                 0.85,
               );
             },
-          })),
-          { time, receptionNear: false, animate: !Number(details.value) },
+          }))],
+          { time, receptionNear: select.value==='focus', animate: !Number(details.value) },
         );
       } finally {
         ctx.restore();

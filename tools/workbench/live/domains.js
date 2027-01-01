@@ -11,6 +11,7 @@ import {
   weaponStage,
   TILE,
 } from '../../../src/data/index.ts';
+import {planTownDialogue} from '../../../src/dialogue/index.ts';
 import { routePlayer, pondPlayer } from './missions.js';
 import { mainQuestView } from '../../../src/quests/index.ts';
 import { loadEnvAssets } from '../../../src/assets/index.ts';
@@ -81,7 +82,10 @@ export function domainRows(id, item, actors) {
     case 'map':
       return POIS.map((p) => add(p.id, p.name, p.area, { poi: p }));
     case 'quest':
-      return [add('pond','月影池塘的名钉','支线任务',{side:'pond'}), ...Object.entries(ST).map(([key, stage]) =>
+      return [add('pond','月影池塘的名钉','支线任务',{side:'pond'}),
+        add('traveler_forest','林缘旅人','第一章支线',{guide:'ranger'}),
+        add('fishing_lake','湖边旧渔具','第一章支线',{guide:'lake_watcher'}),
+        add('anchorPatrol','四锚巡守','第一章支线',{guide:'roland'}), ...Object.entries(ST).map(([key, stage]) =>
         add(key, questView(stage).title, '主线阶段', { stage }),
       )];
     case 'skill':
@@ -107,6 +111,19 @@ function textLines(ctx, lines, y) {
 function mission(d, ui) {
   if (d.preview?.kind==='quest') return routePlayer(d,ui);
   if (d.side==='pond') return pondPlayer(ui);
+  if(d.guide){
+    const choices=d.guide==='ranger'?['尚未交谈','给药','指路','已休整']:
+      d.guide==='lake_watcher'?['钓鱼前','钓鱼后']:['巡守中','可回报','已结清'];
+    const step=ui.select('进度',choices);
+    return {source:'游戏对话 · 只读预览',paint(ctx){
+      const i=Number(step.value);
+      const result=planTownDialogue(d.guide,{stage:ST.EPILOGUE,epilogue:true,
+        captured:i?4:2,anchorPatrolRewarded:i===2,travelerUnopened:i===0,
+        forestTraveler:[undefined,'helped','directed','rested'][i],lakeWatch:{fishing:i===1}});
+      label(ctx,d.name,270,50,22,mint);
+      textLines(ctx,d.guide==='lake_watcher'?result.lines.slice(1,3):result.lines.slice(-1),102);
+    }};
+  }
   let done = false;
   const button = ui.button('切换进度', () => {
     done = !done;

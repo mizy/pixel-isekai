@@ -57,6 +57,7 @@ function viewOf(row: Resident): Readonly<Npc> {
   const { clipSeconds: _, motion: _motion, ...view } = row;
   const keys = Object.keys(view) as (keyof Npc)[];
   keys.push('routeIndex');
+  Object.defineProperty(view, 'moveAngle', { get: () => row.moving ? row.moveAngle : undefined });
   for (const key of keys) {
     Object.defineProperty(view, key, { enumerable: true, get: () => row[key] });
   }
@@ -160,6 +161,7 @@ export function createResidents(arena: CpuArena, capacity: number, preview = fal
       }
       if(!current()||!rows.has(n)||![point.x,point.y].every(Number.isFinite)) return false;
       const moved=Math.hypot(point.x-row.x,point.y-row.y);
+      row.moveAngle=Math.atan2(point.y-row.y,point.x-row.x);
       Object.assign(row,{x:point.x,y:point.y,moving:moved>0,animT:row.animT+moved/18,
         ...hitTimers(row,dt),attackT:0,castT:0});
       if(distance>0) row.dir=facing(dx,dy);
@@ -176,6 +178,7 @@ export function createResidents(arena: CpuArena, capacity: number, preview = fal
       const stride = npcStride(step, Math.hypot(x - row.x, y - row.y), row.animT, !!nav.routes[row.id]);
       const target = stride.choose ? destination(n, hours, nav, { x, y }) : undefined;
       if (!current() || !rows.has(n)) return false;
+      row.moveAngle=Math.atan2(y-row.y,x-row.x);
       Object.assign(row, state, { x, y }, target, stride.state);
     } else {
       const target = choose ? destination(n, hours, nav) : undefined;
@@ -200,6 +203,7 @@ export function createResidents(arena: CpuArena, capacity: number, preview = fal
     move(point,step.vx,step.vy,4);
     if(!current() || !rows.has(n) || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return false;
     const stride=npcStride(step,Math.hypot(point.x-row.x,point.y-row.y),row.animT,true);
+    row.moveAngle=Math.atan2(point.y-row.y,point.x-row.x);
     Object.assign(row,point,stride.state,{targetX:goal.x,targetY:goal.y});
     return row.moving;
   }

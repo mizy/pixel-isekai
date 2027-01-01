@@ -4,6 +4,8 @@
 
 公开入口为 `src/animation/index.ts`（目标协议）。允许直接依赖：assets、data。
 
+`paintChapterFrame(ctx, take, x, y, scale)` 按正式图集和逐帧变换绘制游戏或 Studio 选中的帧，缺帧返回 false，纹理由调用方持有。
+
 | 契约 | 约束 |
 | --- | --- |
 | 输入 | 角色动作、方向、阶段和时间 |
@@ -157,14 +159,13 @@ sampleMonsterAtlas 接受 forest_wolf，蓄力 10–13 列，扑击 6–9 列。
 
 持械人形由武器族、段位和出手相位选择关节曲线。负相位蓄力，零相位出手，正相位收势。支撑脚与武器握点在角色局部坐标内求解，无权改变角色位移或战斗判定。青橡长棍沿用近战族。星辉法杖沿用遗物资格，在火球和冰环的动作时钟内提供 `starStaff` 提示，分别前送和落杖。无提示或旧回放使用原姿势。视觉施法挂点跟随杖头，逻辑弹道仍由战斗模块生成。工厂入口及审片边界见[动作导演](../../../.agents/skills/pixel-art-factory/references/animation.md#招式回放)。
 
-## 铁剑像素审片
-
-当主角使用铁剑且资源库提供开发预览时，基础待机、移动和三段攻击采用预烘焙图集。Canvas 和世界精灵按帧的可选 `sourceSize` 裁切，缺省沿用原格宽。独立方向不再镜像，挂点换算至原帧坐标，strike 为零时选第七列。自定义动作、月弧、跳跃和防御沿用既有路径。详见[生产与审片](../../../tools/art/factory/README.md)。
-
-### 高清生产轨道
-
-sampleActorRig 选择主角四向骨骼与米拉正面待机、行走。两套主角外观共用动作，冒险装默认银色。分件使用 SkinLayer.source，缺省时仍读骨架原图。握点随替换拳切换，武器沿用战斗时钟。无对应轨道、未加载生产资源或其他居民沿用原路径。角色图层只读玩法状态。
-
 ## 工厂预览调用
 
 FramePose.wardrobe 按高清分件下标替换局部图像，heldArt 指定武器纹理、枢轴和像素密度。覆盖只在本次采样生效。CreaturePose.diagonal 按斜向关节采样，左侧镜像，缺图沿用侧面。居民沿用单手剑的共享重心与肢体轨道。 [调用样例与反例](../../../tools/workbench/submissions.md)
+
+### 人形拼装
+游戏和 Studio 通过 `sampleActorRig(sheets, cell, pose, origin, scale)` 读取同一份图层顺序和握点。基础动作按体型采样，主角保留精调战斗轨道。具名剧情通过 assembleStory 将搭配绑定到动作骨点，沿用原有道具、关键帧和绘制顺序。Canvas 和 GPU 复用图层，工具不参与运行时依赖。
+
+## 人形动作和装备
+
+[目录与数据流](../../decisions/021.md)。使用 src/animation/index.ts 的 sampleActorRig 传入正式资源、角色格号、姿势和坐标。精调动作与剧情保留骨骼时序，七槽部件取自同一搭配。装备 ID 只影响本次拼装，不写回角色或背包。新增轨道按[源文件规范](../../../art-source/animation/README.md)烘焙。

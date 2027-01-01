@@ -1,9 +1,15 @@
+import {clothes} from './chapter-one';
 import { REFORGE_COST, isReforgeAction, type ReforgeAction } from './reforge';
 import { WEAPON_BY_ID, type WeaponId, forgeQuality, readTraits, type ForgeTraits } from './weapons';
 
-import { isWeave, weaves, type Weave } from '../skills/resonance';
+import { weaves, type Weave } from '../skills/resonance';
 export const KIT_SIZE = 6;
-export const KIT_STYLES = Object.freeze(['银鬃甲','银鬃戒','星火甲','星火戒',...Object.keys(weaves) as Weave[]] as const);
+type Tailored=Exclude<typeof clothes[number]['id'],'silver-coat'|'silver-trousers'|'ember-coat'|'ember-trousers'>;
+const tailored=Object.fromEntries(clothes.filter(c=>! /^(silver|ember)-/.test(c.id)).map(c=>[c.id,Object.freeze({...c,tone:'silver' as const})])) as Record<Tailored,{id:Tailored;slot:'coat'|'trousers';tone:'silver';name:string}>;
+export type ClothingPattern=Weave|Tailored;
+export const clothingPatterns=Object.freeze({...weaves,...tailored});
+export function isClothingPattern(id:string):id is ClothingPattern{return Object.hasOwn(clothingPatterns,id)}
+export const KIT_STYLES = Object.freeze(['银鬃甲','银鬃戒','星火甲','星火戒',...Object.keys(weaves) as Weave[],...Object.keys(tailored) as Tailored[]] as const);
 export type KitStyle = typeof KIT_STYLES[number];
 export type KitItem = Readonly<{slot:number; style:KitStyle; traits:ForgeTraits; rank:number; locked?:true}>;
 export type Kit = Readonly<{items:readonly KitItem[]; marks:number; armor?:number; ring?:number}>;
@@ -11,7 +17,7 @@ export const EMPTY_KIT: Kit = Object.freeze({items:Object.freeze([]),marks:0});
 export const KIT_COST = Object.freeze({upgrade:6, salvage:1, markLimit:999});
 // Stable IDs for independent clothes. The old kit style and save slots stay readable.
 export const garments = Object.freeze({
-  ...weaves,
+  ...weaves,...tailored,
   银鬃甲: Object.freeze({ id:'silver-coat', slot:'coat', tone:'silver', name:'银鬃衣' }),
   银鬃戒: Object.freeze({ id:'silver-trousers', slot:'trousers', tone:'silver', name:'银鬃裤' }),
   星火甲: Object.freeze({ id:'ember-coat', slot:'coat', tone:'ember', name:'星火衣' }),
@@ -48,6 +54,11 @@ export function kitPiece(item:KitItem){
 
 export type GarmentTone = 'silver' | 'ember';
 export type ClothingLook = Readonly<{ coat?: GarmentTone; trousers?: GarmentTone }>;
+export function clothingCuts(kit?:Kit){
+  const find=(slot?:number)=>kit?.items.find(i=>i.slot===slot);
+  const coat=find(kit?.armor),trousers=find(kit?.ring);
+  return [coat&&garments[coat.style].id,trousers&&garments[trousers.style].id] as const;
+}
 export function clothingLook(kit?: Kit): ClothingLook | undefined {
   if (!kit?.armor && !kit?.ring) return;
   function tone(item?: KitItem) {
@@ -78,6 +89,7 @@ export function kitBonus(kit:Kit=EMPTY_KIT){
     if(item.slot!==kit.armor&&item.slot!==kit.ring)continue;
     const v=kitPiece(item);
     attack+=v.attack; guard+=v.guard; spell+=v.spell; mana+=v.mana;
+    if(Object.hasOwn(tailored,item.style))continue;
     if(garments[item.style].tone==='silver')silver++;else if(garments[item.style].tone==='ember')ember++;
   }
   if(silver===2)attack+=2;
@@ -108,9 +120,9 @@ export function polish(t:ForgeTraits,sample:number):ForgeTraits {
   return Object.freeze(options[Math.floor(sample*options.length)]??{...t,haste:10});
 }
 
-export type KitAction = ReforgeAction|'reforge'|'saveA'|'saveB'|'useA'|'useB'|'temper'|import('./hunt').HuntTune|'wear'|'lock'|'salvage'|'upgrade'|'polish'|'weapon';
-export function kitCost(action:KitAction|Weave){
-  if(isWeave(action))return {coin:0,gel:1};
+export type KitAction =  ReforgeAction|'reforge'|'saveA'|'saveB'|'useA'|'useB'|'temper'|import('./hunt').HuntTune|'wear'|'lock'|'salvage'|'upgrade'|'polish'|'weapon';
+export function kitCost(action:KitAction|ClothingPattern){
+  if(isClothingPattern(action))return {coin:0,gel:1};
   if(isReforgeAction(action))return REFORGE_COST;
   return {coin:action==='upgrade'||action==='temper'?KIT_COST.upgrade:0,
     gel:action==='upgrade'||action==='temper'?1:action==='salvage'?-KIT_COST.salvage:0};

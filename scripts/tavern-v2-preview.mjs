@@ -1,4 +1,5 @@
 // Tavern V2 layered art-only preview. No game state, collision, input or interaction.
+import {residentReference} from './ai-art/bake-residents.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -9,7 +10,7 @@ export function tavernV2HTML(dir=source,repo='.'){
  const assets=spec.assets.map(a=>({...a,data:encode(path.join(dir,a.file))}));
  const atlas={
   hero:encode(path.join(repo,'public/assets/web/dawn-hero.webp'),'image/webp'),
-  cast:encode(path.join(repo,'public/assets/web/dawn-cast.webp'),'image/webp'),
+  cast:residentReference(),
   // Existing world fallback source assets, never regenerated or committed twice.
  };
  const art=encode(path.join(repo,'art-source/tavern-v2/tavern-concept.png'));

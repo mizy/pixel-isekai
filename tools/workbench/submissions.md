@@ -1,6 +1,8 @@
 # Dot 在独立工作树预览原稿
 
-[批次和范围](../../docs/project/dot-todo.md) · [每批必交的验收 HTML](../../docs/project/dot-todo.md#review-html) · [工作台](README.md)
+[批次和范围](../../docs/project/dot-todo.md) · [提交前检查](../../docs/project/dot-todo.md#review-html) · [工作台](README.md)
+
+第一章已入库的源文件存放在 `art-source/chapter-one`。正式范围以 `tools/workbench/chapter-published.json` 的 sources 为准，只有确认接入的工程才加入清单。用 `node tools/art/chapter-one.mjs` 更新游戏和工厂共用的图集、动作与索引。游戏按需加载资源。只读预览仍展示候选版本，验收时需要另行检查游戏内的交互、遮挡与事件时序。
 
 ```mermaid
 flowchart LR
@@ -61,7 +63,7 @@ STUDIO_PORT=5231 pnpm workbench serve
 | actor、dress、weapon、scene、skill / project | views 填各朝向的 MZ 工程目录，例如 `{"down":"front","right":"side","up":"back","se":"front-side","ne":"back-side"}`。各目录含 project.json 和纹理，动作名及时长一致。可给 `"feet":{"down":[352,1041]}` 校准脚点 | 原工程独立实时渲染。缺 left、sw、nw 时镜像对应右向，可提供独立工程覆盖。缺斜向的稿件仍需补齐后再交八向证据 |
 | quest / quest | file 指向下文配置 | 可跳阶段、重置和无界面模拟 |
 
-[米拉对照](http://127.0.0.1:5231/actor#actor-mira) 可选主角、米拉与罗兰，同一地线比较体型和转向。米拉正面行走沿用 V5。居民斜向为侧身分件的肩、头、步态投影，待独立高清素材替换。动作预检与高清美术审样分开记录。
+[米拉对照](http://127.0.0.1:5231/actor#actor-mira) 可选主角、米拉与罗兰，同一地线比较体型和转向。米拉正面行走与其他方向共用高清角色包。居民斜向为侧身分件的肩、头、步态投影，待独立高清素材替换。动作预检与高清美术审样分开记录。
 
 ## 支线正反例
 

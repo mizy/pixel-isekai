@@ -17,7 +17,7 @@ import { SAVE_VERSION, validSlot, capturedCount, parseSaveJson, type SaveData } 
 import { createArrival, PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
-  ['propHistory','rng','garden', 'interactables', 'areas','restoreInn','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots',
+  ['chronicle','propHistory','rng','garden', 'interactables', 'areas','restoreInn','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots',
     'occupation', 'camera', 'world', 'saveImport', 'motion', 'player', 'inDungeon',
     'equipment', 'flags', 'hasAdventurerOutfit', 'levels', 'skills', 'ownedWeapons',
     'skillPoints', 'skillSlots', 'gear', 'worldClock', 'focus', 'inventory', 'quests',
@@ -52,7 +52,7 @@ export function createSaveSlots(
       savedAt: Date.now(),
       slot,
       playTime: session.playTime,
-      ...(session.prologue?.arrival?{arrival:session.prologue.arrival.state.checkpoint}:{}),
+      ...(session.prologue?.arrival?{arrival:session.prologue.arrival.state.checkpoint,creditFrame:session.prologue.arrival.state.creditFrame}:{}),
       prologueSeen: session.prologueSeen,
       prologueMode: session.prologueMode,
       day: session.day,
@@ -75,6 +75,7 @@ export function createSaveSlots(
       quest: { ...session.quest },
       strongholds: JSON.parse(JSON.stringify(session.strongholds)) as Record<StrongholdId, StrongholdSave>,
       flags: { ...session.flags },
+      street:session.chronicle.snapshot(),
       worldProps: session.propHistory.snapshot(),
       garden: session.garden.snapshot(session.interactables.filter(it=>it.kind==='herb')),
       pages: session.pages.save(),
@@ -112,6 +113,7 @@ export function createSaveSlots(
       throw new Error('怪物容量不足，保留原进度');
     session.activeSlot = null;
     session.rng.restoreGearRolls(data.gearRolls,data.playTime);
+    session.chronicle.restore(data.street);
     session.garden.restore(data.garden);
     for (const it of session.interactables) {
       const timer=data.garden?.timers[it.id];
@@ -201,12 +203,10 @@ export function createSaveSlots(
     if (!data.prologueSeen) {
       session.prologue = PrologueScene();
       if(data.arrival){
-        const checkpoint=session.pages.drawn('bridge')?data.arrival:
-          data.arrival==='fall'?'fall':'bridge';
-        session.prologue.arrival=createArrival(session.world,checkpoint);
+        session.prologue.arrival=createArrival(session.world,data.arrival,data.creditFrame);
       }
       session.mode = 'prologue';
-      session.audio.setMusic(false);
+      session.audio.setMusic(true);
     } else if (data.flags.endingSeen && !data.flags.epilogue) {
       session.mode = 'ending';
       session.focus.select('ending', 0);

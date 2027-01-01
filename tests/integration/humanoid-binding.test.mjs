@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import {bindResidentSkin} from '../../tools/skeleton/editor-resident.mjs';
 import { test } from 'node:test';
-import { bindingSource, readResidentSources } from '../../scripts/ai-art/bake-residents.mjs';
-import { readRigPng } from '../../tools/assets/rig-png.mjs';
+import { readResidentSources,residentLibrary } from '../../scripts/ai-art/bake-residents.mjs';
+
 import { bakeResidentParts, description, residentCells, residentLayers } from '../../tools/skeleton/resident-layers.mjs';
 import { load } from './load.mjs';
 
-const { bindHero, bindResidentSkin } = await load('assets');
+const { bindHero } = await load('assets');
 const {WEAPONS,HUNT_WEAPONS}=await load('data');
 const sources = readResidentSources();
 const image = { naturalWidth: 720, naturalHeight: 144 };
@@ -33,25 +33,28 @@ function pixel(sheet, part, u = part.u, v = part.v) {
   return sheet.data.subarray(i, i + 4);
 }
 
-test('resident coordinates and all published PNGs reproduce from local layers', () => {
+test('resident editor coordinates and intermediate layers reproduce from local layers', () => {
+  const {atlas:png}=residentLibrary(sources);
+  assert.equal(png.w,288);
   const bindings = residentCells.map((cell) => {
     const { sheet, views } = bakeResidentParts(cell, sources);
-    const png = readRigPng('public/assets/actors/residents/' + cell + '-parts.png', 720);
-    assert.deepEqual([png.w, png.h], [720, 144]);
-    assert.deepEqual(png.data, sheet.data);
+    for(let y=0;y<144;y++){
+      const i=((cell-2)*144+y)*png.w*4;
+      assert.deepEqual(png.data.subarray(i,i+288*4),sheet.data.subarray((y*720+144)*4,(y*720+432)*4));
+    }
     return [cell, views];
   });
-  assert.equal(readFileSync('src/assets/atlases/humanoid-residents.ts', 'utf8'), bindingSource(bindings));
+  assert.deepEqual(residentLibrary(sources).bindings,bindings);
 });
 
 for (const cell of residentCells) {
   test('resident ' + cell + ' binds protected pixels, overlapping joints and shared blades', (t) => {
     const copies = canvas(t);
     const skin = bindResidentSkin(image, cell);
-    assert.deepEqual(copies, [[image, 0, 0]]);
+    assert.deepEqual(copies.filter(([source])=>source===image), [[image, 0, 0]]);
     const hero = bindHero({ width: 384, height: 384 });
     assert.deepEqual(skin.shadow, hero.shadow);
-    const sheet = readRigPng('public/assets/actors/residents/' + cell + '-parts.png', 720);
+    const sheet = bakeResidentParts(cell,sources).sheet;
     const layers = residentLayers(cell, sources);
     for (const [name, dir] of Object.entries(views)) {
       const { head, torso, scarf, coat, near, far, weapons } = skin[name];
@@ -61,7 +64,16 @@ for (const cell of residentCells) {
       assert.equal(weapons.traveler_spear.x, 720);
       assert.equal(weapons.traveler_spear.tipLength, 30);
       assert.ok(weapons.traveler_spear.y % 48 + weapons.traveler_spear.height <= 48);
-      assert.equal(skin.sheet.width, (16+HUNT_WEAPONS.length)*48);
+      // The full arsenal shares this sheet. Slots 3 through 14 belong to the body.
+      const slots = new Set(WEAPONS.map(({id}) => weapons[id].x));
+      assert.equal(slots.size, WEAPONS.length);
+      assert.equal(skin.sheet.width % 48, 0);
+      for (let x = 0; x < skin.sheet.width; x += 48)
+        assert.equal(slots.has(x), x < 144 || x >= 720);
+      for (const {id} of WEAPONS) {
+        const w = weapons[id];
+        assert.ok(w.x >= 0 && w.x + w.width <= skin.sheet.width && w.y % 48 + w.height <= 48);
+      }
       for(const id of HUNT_WEAPONS){
         const w=weapons[id];
         assert.ok(w.x>=768 && w.x+w.width<=skin.sheet.width && w.y%48+w.height<=48);

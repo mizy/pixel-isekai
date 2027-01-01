@@ -104,6 +104,6 @@ pnpm art:review
 
 ## 正式游戏接入
 
-用户要求接入且审片通过后执行 `pnpm art:factory stage-creatures <批次名>`。仅在本地登记已验收且有回放命中的野怪，更新现有同种皮肤。先查看该批次全部 kind，确保每项都在本轮范围。保留旧图集及其他种类。资源由 assets 的租约持有，使用现有 creatureSkin、creaturePose、creatureLayers 和 paintMonsterAction，无需手改角色专用渲染分支。
+仅在用户要求接入且确认八向效果后执行 `pnpm art:factory stage-creatures <批次名>`，更新 art-source/creatures 的基础工程。复核对应章节的动作与分件，再用 `node tools/art/chapter-one.mjs` 合成正式包。Studio 与游戏读取相同的身份、纹理摘要和骨架，不保留替换前的运行图集。
 
 执行 `pnpm test` 和 `pnpm build`，用 `node tests/e2e/creature-rigs.mjs` 验证首批蝙蝠、蝎子和回退。新体型应增加对应出生点的实战样本。检查两档横屏的实景尺寸、层级、锁定、命中、主动躲避和旧资源回退。记录实际覆盖的敌人，不能把样例通过计作整批实装。

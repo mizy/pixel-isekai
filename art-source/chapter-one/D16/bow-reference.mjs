@@ -1,9 +1,9 @@
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {createCanvas,loadImage} from '@napi-rs/canvas';import {runnerImport} from 'vite';
 const root='art-source/chapter-one/D16',studio=async f=>(await runnerImport('./tools/workbench/live/'+f+'.js',{configFile:false})).module;
 globalThis.document={createElement:()=>createCanvas(1,1)};
-const {bindResidentSkin}=(await runnerImport(path.resolve('src/assets/index.ts'),{configFile:false})).module,{sampleActorRig,drawSkin}=(await runnerImport(path.resolve('src/animation/index.ts'),{configFile:false})).module,{WEAPON_BY_ID}=(await runnerImport(path.resolve('src/data/index.ts'),{configFile:false})).module;
+const {bindResidentSkin}=await import('../../../tools/skeleton/editor-resident.mjs'),{sampleActorRig,drawSkin}=(await runnerImport(path.resolve('src/animation/index.ts'),{configFile:false})).module,{WEAPON_BY_ID}=(await runnerImport(path.resolve('src/data/index.ts'),{configFile:false})).module;
 const {weaponBranch}=await studio('weapon-branches'),{weaponForm}=await studio('weapon-moves'),{templateClips}=await studio('sword-templates');
-const cast=await loadImage('public/assets/web/dawn-cast.webp'),castBack=await loadImage('public/assets/web/dawn-cast-back.webp'),source=await loadImage('public/assets/actors/residents/11-parts.png'),skins=[];skins[11]=bindResidentSkin(source,11);const sheets={cast,castBack,skins};
+const source=await loadImage('.verify/resident-input/11-parts.png'),skins=[];skins[11]=bindResidentSkin(source,11);const sheets={skins};
 const newParts=JSON.parse(fs.readFileSync(path.join(root,'parts-receipt.json'))),headImages={se:await loadImage(path.join(root,'source/ranger-se.png')),ne:await loadImage(path.join(root,'source/ranger-ne.png'))};
 const def=WEAPON_BY_ID.hunting_bow,form=weaponForm(def,weaponBranch(def.id).key,'base'),clips=templateClips(form,def.speed);const dirs=['down','se','right','ne','up','nw','left','sw'],size=[384,384],cv=createCanvas(...size),ctx=cv.getContext('2d'),report={},frameData=JSON.parse(fs.readFileSync(path.join(root,'ranger/.frames.json')));
 for(const [i,d] of dirs.entries()){

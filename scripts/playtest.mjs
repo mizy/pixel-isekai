@@ -167,7 +167,7 @@ const state = async () =>
             window: !!g.assets.modern.window,
           }
         : null,
-      heroCivilLoaded: !!g.assets.cast,
+      heroCivilLoaded: !!g.assets.portraitsHd?.['hero-civil'],
       cutsceneFlash: g.cutsceneFlash,
       inv: inv
         ? {

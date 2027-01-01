@@ -26,18 +26,21 @@ test('nine original guild art variants are all actually referenced and source li
  }
 });
 test('new guild visuals preserve original physical object IDs and feet; Mira central area is clear',()=>{
- assert.deepEqual(l.props.map(p=>[p.id,...p.at]),[
+ assert.equal(l.props.length,27);
+ assert.deepEqual(l.props.slice(0,13).map(p=>[p.id,...p.at]),[
   ['guild_map_basket',31,139],['guild_floor_lantern',44,162],['bench',70,195],
   ['round_table',114,211],['chair_front',140,218],['guild_reception_counter',198,161],
   ['guild_scroll_archive',303,125],['guild_scroll_archive',349,125],['guild_strategy_table',299,177],
   ['guild_training_display',372,158],['guild_floor_lantern',376,190],['guild_dispatch_chest',358,227],['guild_map_basket',266,227],
  ]);
- assert.deepEqual([l.service,l.quest,l.entry,l.actors.mira],[[198,180],[62,114],[184,219],[199,126]]);
+ assert.deepEqual([l.service,l.quest,l.entry,l.actors.mira],[[198,180],[62,114],[184,315],[199,139]]);
  const desk=l.props.find(p=>p.id==='guild_reception_counter');
+ assert.equal(desk.scale,.64);
+ assert.deepEqual(desk.top.map(t=>t.at),[[181,142],[214,142]]);
  assert.deepEqual(desk.top.map(p=>p.art),['guild_v2_closed_ledger','guild_v2_desk_bell']);
  for(const t of desk.top){
   const a=staged.assets.find(v=>v.id===t.art);
-  const left=t.at[0]-a.anchor.x+a.pad,right=left+a.artWidth;
+  const left=t.at[0]-(a.anchor.x-a.pad)*t.scale,right=left+a.artWidth*t.scale;
   assert.ok(right<=l.actors.mira[0]-5||left>=l.actors.mira[0]+5);
  }
  assert.equal(l.props.find(p=>p.id==='guild_dispatch_chest').art,'guild_v2_dispatch_crate');
@@ -61,11 +64,24 @@ test('bell acts as pure visual reception feedback, with no separate room or serv
 test('three optional rugs retain the original rectangles and independently fallback when a single image is missing or its dimensions are wrong',()=>{
  const source='art-source/interior-isekai-v1/studies/guild-rug-textures-v1/baked';
  const mats=JSON.parse(fs.readFileSync(source+'/interior-art.json','utf8'));
- assert.deepEqual(l.rugs.map(r=>r.rect),[[165,163,67,67],[263,149,100,70],[37,161,99,55]]);
- assert.deepEqual(optional,l.rugs.map(r=>r.art));
+ assert.deepEqual(l.rugs.map(r=>r.rect),[[165,163,67,67],[263,149,100,70],[37,161,99,55],[395,196,153,99],[163,230,72,95]]);
+ assert.deepEqual(optional,[...new Set(l.rugs.map(r=>r.art))]);
  assert.deepEqual(mats.assets.map(a=>a.id),optional);
  const images=Object.fromEntries(staged.assets.map(a=>[a.id,{...a,img:{id:a.id}}]));
  for(const a of mats.assets){const b=staged.assets.find(v=>v.id===a.id);assert.equal(sha(source+'/'+a.file),b.sourceSha256);assert.equal(sha(runtime+'/'+b.file),b.sha256);assert.equal(b.pad,0);assert.deepEqual(b.anchor,{x:0,y:0});}
  const full=mock();paintInteriorArt(full.c,images,l);assert.ok(optional.every(x=>full.calls.includes(x)));
  for(const id of optional){const miss={...images};delete miss[id];const other=mock();paintInteriorArt(other.c,miss,l);assert.deepEqual(other.calls,full.calls.filter(x=>x!==id));const invalid={...images,[id]:{...images[id],logicalWidth:1}};const wrong=mock();paintInteriorArt(wrong.c,invalid,l);assert.deepEqual(wrong.calls,other.calls);}
+});
+
+test('公会访客分组停留，排队不占接待点和南门通道',async()=>{
+ const {guildVisitors}=(await runnerImport(resolve('src/animation/index.ts'),{configFile:false})).module;
+ const positions=time=>guildVisitors(null,time).map(({x,y})=>[x,y]);
+ const visitors=positions(0);
+ assert.ok(visitors.length>=20);
+ for(const time of [.5,3,11,40])assert.deepEqual(positions(time),visitors);
+ assert.equal(visitors.filter(([x,y])=>x===174&&y>=180).length,3);
+ for(const [x,y] of visitors){
+   assert.ok(y<170||x<182||x>210);
+   assert.ok(Math.hypot(x-l.service[0],y-l.service[1])>20);
+ }
 });

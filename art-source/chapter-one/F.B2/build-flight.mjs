@@ -1,5 +1,6 @@
+import {creatureSources} from '../../creatures/source.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';import {runnerImport} from 'vite';import {createCanvas,loadImage} from '@napi-rs/canvas';import assert from 'node:assert/strict';
-const root=path.dirname(fileURLToPath(import.meta.url)),load=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module,{sampleCreature,paintCreature,creaturePose}=await load('src/animation/skeletal/creature.ts'),registry=JSON.parse(fs.readFileSync('src/assets/atlases/creatures.json')),sha=b=>createHash('sha256').update(b).digest('hex'),dirs=['down','se','right','ne','up','nw','left','sw'],canonical=['down','right','up','se','ne','sw','nw'],rad=d=>d*Math.PI/180;
+const root=path.dirname(fileURLToPath(import.meta.url)),load=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module,{sampleCreature,paintCreature,creaturePose}=await load('src/animation/skeletal/creature.ts'),registry=creatureSources(),sha=b=>createHash('sha256').update(b).digest('hex'),dirs=['down','se','right','ne','up','nw','left','sw'],canonical=['down','right','up','se','ne','sw','nw'],rad=d=>d*Math.PI/180;
 const pose=(dir,clip,frame)=>({dir:dir==='se'||dir==='ne'?'right':dir==='sw'||dir==='nw'?'left':dir,...(['se','ne','sw','nw'].includes(dir)?{diagonal:dir==='sw'?'se':dir==='nw'?'ne':dir}:{}),clip,frame});
 function render(skin,dir,clip,f){const cv=createCanvas(176,140),ctx=cv.getContext('2d');paintCreature(ctx,skin,pose(dir,clip,f),88,114,3.4);return cv.toBuffer('image/png')}
 const mirror=v=>v.map(b=>({...b,x:-b.x,angle:-b.angle,flip:!b.flip}));
@@ -13,7 +14,7 @@ function craneView(orig,back){
 }
 const def={bat:{id:'cave_bat',reuse:['idle','walk']},crane:{id:'paper_crane',reuse:['idle','glide_turn']}};
 for(const slug of process.argv.slice(2).filter(x=>!x.startsWith('--')).length?process.argv.slice(2).filter(x=>!x.startsWith('--')):Object.keys(def)){
- const spec=def[slug],folder=path.join(root,slug),base=registry[spec.id],old=base.rig,file='public/assets/monsters/rigs/'+base.file,oldImg=await loadImage(file),img=await loadImage(path.join(folder,'extended-rig.png'));let parts,views,origin;
+ const spec=def[slug],folder=path.join(root,slug),base=registry[spec.id],old=base.rig,file='art-source/creatures/'+base.file,oldImg=await loadImage(file),img=await loadImage(path.join(folder,'extended-rig.png'));let parts,views,origin;
  if(slug==='bat'){const b=JSON.parse(fs.readFileSync(path.join(root,'../F.B1/death.json')));parts=b.parts;views=b.views;const f=path.join(root,'../F.B1/diagonal/extended-rig.png');assert.equal(sha(fs.readFileSync(f)),sha(fs.readFileSync(path.join(folder,'extended-rig.png'))));origin={reuse:'F.B1/diagonal/extended-rig.png exact byte reuse, no regenerated art',sha256:sha(fs.readFileSync(f)),priorClip:'death remains separate F.B1; no duplicate reauthoring'};}
  else {parts=JSON.parse(fs.readFileSync(path.join(folder,'parts.json')));const se=craneView(old,false),ne=craneView(old,true);views={se,ne,sw:mirror(se),nw:mirror(ne)};origin=JSON.parse(fs.readFileSync(path.join(folder,'source-receipt.json')));}
  const baseRig={...old,parts,views:{...old.views,...views}},baseSkin={kind:spec.id,rig:baseRig,image:img},origSkin={kind:spec.id,rig:old,image:oldImg};

@@ -14,7 +14,7 @@ import {
 import { spawnMonster } from '../../characters';
 
 export const newAdventurePort = sessionPort(
-  ['propHistory','garden', 'areas', 'pages', 'jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'drops', 'camera', 'world', 'saveImport',
+  ['assets','chronicle','propHistory','garden', 'areas', 'pages', 'jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'drops', 'camera', 'world', 'saveImport',
     'conversation', 'entities', 'particles', 'lockTarget', 'pendingSkill', 'jBuffered',
     'player', 'residents', 'projectiles', 'rng', 'gear', 'resetRandom', 'forgeSel',
     'resetPlayer', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'comboHits', 'worldClock',
@@ -95,6 +95,7 @@ export function createNewAdventure(
     session.reviveFxT = 0;
     session.cutsceneFlash = false;
     session.areas.reset();
+    session.chronicle.restore();
     session.deathInDungeon = false;
     session.resetScene();
     present(() => session.audio.setMusic(false));
@@ -135,6 +136,7 @@ export function createNewAdventure(
       });
     }
     session.npcs.forEach((n, i) => {
+      if(n.id==='mira'&&session.assets?.roomArt?.['morningstar-guild'])return;
       session.interactables.push({
         id: `npc_${n.id}`,
         kind: 'npc',

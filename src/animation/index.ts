@@ -1,3 +1,8 @@
+export {assembleStory,type StoryFrame} from './skeletal/story';
+export { paintActorPortrait } from './frames/actor-portrait';
+export {paintTalkingPortrait,facePose,type FaceAnchors,type Expression} from './frames/portrait';
+export {guildVisitors,roomActivity,paintRoomActor} from './frames/guild';
+export {paintChapter,paintChapterFrame} from './frames/chapter-one';
 export * from './frames/actors';
 export { sampleActorFrame, sampleActorRig, sampleActorAttachment, type FramePose } from './frames/directions';
 export {
@@ -28,3 +33,5 @@ export { paintKnightThrust, monsterMotion, paintMonsterAction } from './transiti
 export { battlePose, sampleStrike, bladePath, paintBladeTrail, wolfMotion, paintPounce } from './transitions/battle';
 export { CREATURE_FLASH, creatureLayers, sampleCreature, paintCreature, creaturePose, type CreaturePose } from './skeletal/creature';
 export { departure, sampleDeparture, paintDeparture, type Departure, type ExitFrame } from './transitions/departure';
+export {arrowRain} from './frames/arrow-rain';
+export {chargeLight,airLight,crescent} from './frames/weapon-energy';

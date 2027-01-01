@@ -7,7 +7,7 @@
 | 范围 | 实际改动 / 结论 | 真实游戏实证 |
 |---|---|---|
 | 293–298、312 | 30个原合法地表线索，森林苔藓石记、南岸冷蓝灰湿石 | 原路口两宽及新素材逐张404回退；[森林](../../art-source/exploration/forest-waymark-v1/README.md)、[南岸](../../art-source/exploration/south-wet-stones-v1/README.md) |
-| 299/300/316 | 原公会文本、实际自然3杀、回镇与续档；独立首段路口复审 | 真实分段接取与原南门离开；从精确相符的受控初态走原路、实际3杀，20币13墨9药，米拉复读无第二收益；实际游戏生成档正规导入/Continue。非无间断全流程，未购新武器。[实证](../../art-source/exploration/guild-farm-continuity-20261231/README.md)、[首段复审](../../art-source/exploration/guild-farm-continuity-20261231/first-fork-local-review/README.md) |
+| 299/300/316 | 原公会文本、实际自然3杀、回镇与续档；独立首段路口复审 | 真实分段接取与原南门离开；从精确相符的受控初态走原路、实际3杀，20币13墨9药，米拉复读无第二收益；实际游戏生成档正规导入/Continue。非无间断全流程，未购新武器。[实证](../../art-source/exploration/guild-farm-continuity-20261231/README.md)、首段复审（历史证据已清理） |
 | 301–304 | 原药园、酒馆、铁匠、魔法塔服务提示；铁匠及塔独立静态地板 | 双门真实采草，南门完整对话；罗莎HP9→60，露娜原技能解锁，格伦缺材/齐材预览与取消，无重复扣款。三个退出等待超时但真实状态已经回镇，保留原反例。[城镇实证](../../art-source/exploration/town-service-review-20261231/README.md) |
 | 305–307 | 桥态残稿、摆渡方向指引；断木、整木、冷灰圆石三类原创路纹 | 6场独立真实当前提示、8原+11新版实际岔路、真实短触控；三个独立新纹理404全目标裁片与原像素完全相同。[实证](../../art-source/exploration/valley-guidance-review-20261231/README.md)、[原创新纹](../../art-source/valley-route-material-v2/README.md) |
 | 308–310 | 新增两处复用原挂稿布置，深厅静态色彩与回程复审 | 两宽14个原门/挂稿实图，另8个原首领预设状态和真实画笔实图，不宣称精确中断或自然打败。[展廊](../../art-source/exploration/atelier-static-route-review-20261231/README.md)、[深厅](../../art-source/exploration/atelier-deep-color-review-20261231/README.md) |

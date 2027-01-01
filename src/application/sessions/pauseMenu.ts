@@ -6,6 +6,7 @@ import type { PlayState } from './state';
 export function createPauseMenu(
   session: Pick<
     PlayState,
+    | 'chronicle'
     | 'input'
     | 'pressed'
     | 'mode'
@@ -20,11 +21,19 @@ export function createPauseMenu(
 ) {
   function updatePause(): void {
     if (session.mode !== 'pause') return;
-    const result = pauseIntent({ sel: session.pauseSel, confirm: session.pauseConfirm }, panelInput(session));
+    const book=session.chronicle?.read();
+    const result = pauseIntent({ book,sel: session.pauseSel, confirm: session.pauseConfirm }, panelInput(session));
     session.focus.select('pause', result.action === 'resume' ? 0 : result.sel);
     session.pauseConfirm = result.confirm;
     for (let i = 0; i < result.moves; i++) session.audio.play('menu');
-    if (result.action === 'bag') {
+    if(result.action==='history'){
+      session.chronicle.turn(Infinity);
+      session.audio.play('menu');
+    }else if(book){
+      if(result.action==='closeBook')session.chronicle.turn(null);
+      if(result.action==='previous')session.chronicle.turn(book.page-1);
+      if(result.action==='next')session.chronicle.turn(book.page+1);
+    }else if (result.action === 'bag') {
       session.focus.select('panel', 0);
       session.mode = 'panel';
       session.audio.play('menu');

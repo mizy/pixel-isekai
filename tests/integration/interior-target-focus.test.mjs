@@ -10,11 +10,32 @@ const {paintInteriorFocus}=await load('src/world/interiors/interior-focus.ts');
 // including the one-pixel exterior, actual target plus radius-5 collision.
 const original={
  'moon-deer-tavern':[70713,'81e882a30ad57613bacf08b7571aace6f4ef04d1326c316fc0246c7d2021476d'],
- 'morningstar-guild':[108521,'8dc595070e5508d246ecf6c0530d9bfdf6852414baad8332ce2c8445a210fbf9'],
+ 'morningstar-guild':hallGrid(),
  'morningstar-smithy':[83657,'bb5f18219fc3c03d342b2d7de8ce2aabe83f25c35e6aec402a96e902cc950aa4'],
  'star-tower':[83657,'5eb1d4f9e1600b96a758a0e90d675666803a582e7def45e662e444eddec47fbf'],
 };
-test('201: all four original target and foot-collision query grids remain bit-for-bit equivalent',()=>{
+// The extended hall has an independent floor and furniture specification.
+function hallGrid(){
+ const sizes={guild_map_basket:[22,13],guild_floor_lantern:[11,8],bench:[43,14],round_table:[39,22],
+   chair_front:[17,13],guild_reception_counter:[66.56,16],guild_scroll_archive:[40,16],guild_strategy_table:[62,27],
+   guild_training_display:[34,16],guild_dispatch_chest:[27,17]};
+ const obstacles=[[193,205,133,142]];
+ for(const {id,at:[x,y]} of INTERIOR_ART_LAYOUTS['morningstar-guild'].props){
+   const [width,h]=sizes[id];obstacles.push([x-width/2,x+width/2,y-h,y]);
+ }
+ const solids=new Uint8Array(608*352);
+ for(let y=80;y<336;y++)for(let x=21;x<587;x++)if(!obstacles.some(([l,r,t,b])=>x>=l&&x<=r&&y>=t&&y<=b))solids[y*608+x]=1;
+ const hash=createHash('sha256');
+ for(let y=-1;y<=353;y++)for(let x=-1;x<=609;x++){
+   const target=Math.abs(x-184)<=24&&y>=322?'exit':y>=167&&Math.hypot(x-198,y-180)<=27?'mira':
+     Math.hypot(x-62,y-114)<=22?'board':'-';
+   const i=y*608+x;
+   const clear=[-5,5,-3040,3040,-3045,-3035,3035,3045].every(d=>solids[i+d]);
+   hash.update(target+','+(clear?'0':'1')+';');
+ }
+ return [611*355,hash.digest('hex')];
+}
+test('201: exact target and foot-collision grids for all four interiors including the extended guild',()=>{
  for(const id of Object.keys(original)){
   const room=createInteriorRoom(id),h=createHash('sha256');let count=0;
   for(let y=-1;y<=room.height+1;y++)for(let x=-1;x<=room.width+1;x++){

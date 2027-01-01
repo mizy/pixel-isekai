@@ -8,7 +8,7 @@
 
 ## 输入与依赖
 
-正面使用 art-source/hd-pair/front-walk-v5/hero。行走直接读定稿图集，其余动作重新绑定原分件。hero-four/kit.png 是参照定稿生成的侧面、背面分件表。definition.mjs 统一声明裁切、挂点和层级，rig.mjs 只负责制作绑定和渲染，motion.mjs 保存 25 fps 动作轨迹。通过 mz-animate 包公开入口构建、校验、采样、绘制。左向共用右向镜像，出现非对称装备时需要独立挂点和遮挡验收。
+正面使用 art-source/characters/front-walk-v5/hero。行走直接读定稿图集，其余动作重新绑定原分件。hero-four/kit.png 是参照定稿生成的侧面、背面分件表。definition.mjs 统一声明裁切、挂点和层级，rig.mjs 只负责制作绑定和渲染，motion.mjs 读取 art-source/animation/{locomotion,life,combat}/hero 下的独立动作轨迹。通过 mz-animate 包公开入口构建、校验、采样、绘制。左向共用右向镜像，出现非对称装备时需要独立挂点和遮挡验收。
 
 ## 输出与副作用
 
@@ -32,7 +32,7 @@
 
 ## 主角八向
 
-正式导出增加 se（右下）与 ne（右上），左侧三向镜像。素材 `art-source/hd-pair/hero-four/diagonal.png` 由 ImageGen 参照原 kit 和主角正面头像生成。两行分别是斜前与斜后，每行依次为头、躯干、手臂、腿。复用侧面关节链，单独设定肩距、髋距、步幅、脚底深度和出剑角。工作台保留 hero-four 命令兼容旧配方，新候选显示八向。实操验收见[角色工厂](../../workbench/README.md#角色实操)。
+正式导出增加 se（右下）与 ne（右上），左侧三向镜像。素材 `art-source/characters/hero-four/diagonal.png` 由 ImageGen 参照原 kit 和主角正面头像生成。两行分别是斜前与斜后，每行依次为头、躯干、手臂、腿。复用侧面关节链，单独设定肩距、髋距、步幅、脚底深度和出剑角。工作台保留 hero-four 命令兼容旧配方，新候选显示八向。实操验收见[角色工厂](../../workbench/README.md#角色实操)。
 
 ## 正式资源
 
@@ -40,4 +40,4 @@
 
 ### 单手剑
 
-[共享动作](../one-hand/body.mjs) 按腿长和弧度记录髋、胸、肩肘、反向摆臂、跨步和围巾。sword.mjs 适配高清主角的关节、靴底和层级，生成 cut0、cut1、cut2，经 publish.mjs 和 MZ Animate 导出。每段 21 个姿态，索引 10 对齐 strike=0。实际时长取 weaponStage 和武器速度。同一次导出将 swordBody 写入 production.json，居民按自身骨架解析，左向镜像右向。每段保持分件顺序，运行时插值位移和角度，剑光按各自历史时刻采握点。调试时先对照同一时刻的握点、剑尖和头部遮挡，再核对肩肘、支撑脚与衣摆。单独检查持续格挡，满进度应保持抬手。
+[共享动作](../../../art-source/animation/combat/sword/body.mjs) 按腿长和弧度记录髋、胸、肩肘、反向摆臂、跨步和围巾。sword.mjs 适配高清主角的关节、靴底和层级，生成 cut0、cut1、cut2，经 publish.mjs 和 MZ Animate 导出。每段 21 个姿态，索引 10 对齐 strike=0。实际时长取 weaponStage 和武器速度。同一次导出将 swordBody 写入 production.json，居民按自身骨架解析，左向镜像右向。每段保持分件顺序，运行时插值位移和角度，剑光按各自历史时刻采握点。调试时先对照同一时刻的握点、剑尖和头部遮挡，再核对肩肘、支撑脚与衣摆。单独检查持续格挡，满进度应保持抬手。

@@ -101,7 +101,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       count: facts.items.potion,
       desc: p.hp >= p.maxHp ? '生命已满' : '使用 / H · 回复 40 生命',
     },
-    { name: '金币', icon: 3, count: facts.items.coin, desc: '通用货币 · 置办行头 / 行商买药水' },
+    { name: '铜币', icon: 3, count: facts.items.coin, desc: '通用货币 · 置办行头 / 行商买药水' },
     { name: '墨', icon: 1, count: facts.items.ink, desc: '落墨 / 加固 / 委托与清怪所得' },
     ...(facts.hasOutfit
       ? [
@@ -228,7 +228,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
         ? `${weapon.name} · 基础攻击 ${facts.swordDamage} · ${['bow','staff','fist'].includes(weapon.family??'')?weapon.desc:weapon.family === 'spear' ? '两段窄刺，第 3 段横扫' : '第 3 段重击击退'}`
         : facts.equipment.sheathed
           ? '武器已卸下，前往装备页重新装备'
-          : '先在格伦处购置学徒短剑（12 金币）',
+          : '先在格伦处购置学徒短剑（12 铜币）',
       { kind: 'basic', equippedSlot: -1, upgradeHint:`攻击 ${facts.swordDamage} → ${facts.swordDamage + 2}` },
     ),
     activeRow(

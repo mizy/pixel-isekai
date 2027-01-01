@@ -1,3 +1,4 @@
+import {weaponPose} from '../../data';
 import { groundAngle, swordBody, usesSingleSword } from './one-hand';
 import { ACTION_SAMPLING, WEAPON_BY_ID } from '../../data';
 import { combatMotion } from './combat-motion';
@@ -9,6 +10,7 @@ export const SWORD_REACH = 1.18;
 
 type Joint = Readonly<{ x: number; y: number; angle: number }>;
 export type SkinLayer = Readonly<{
+  binding?: string;
   name: string;
   part: HumanoidPart;
   source?: HTMLImageElement;
@@ -97,7 +99,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
   const head = relative(facing.head, torso, 0.08 * yaw - torso.angle * (body ? 0.62 : 0.76));
   // Cloth reverses after the blade and returns to zero at either clip boundary.
   const phase = p.strike ?? 0;
-  const flutter = Math.abs(phase) < 1 && striking && p.weapon === 'iron_sword' && p.swordForm === 'crescent'
+  const flutter = Math.abs(phase) < 1 && striking && weaponPose(p.weapon).style==='crescent' && p.swordForm === 'crescent'
     ? Math.sin(Math.PI * (phase + 1) * .5) ** 2 * Math.cos(5 * (phase - .16)) * (p.stage === 2 ? .68 : .44)
     : 0;
   const coat = relative(facing.coat, hips, (side ? 0.16 : 0.08) * beat - (body ? torso.angle : lean) * 0.24 - flutter * .32);
@@ -200,7 +202,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
     const name = closest ? 'near' : 'far';
     paint(name + '-sleeve', joint.upper, joint.shoulder);
     const blade = magic && closest ? facing.starStaff :
-      p.weapon && !casting && (closest || family==='fist' || p.weapon==='gale_dualblade') ? (p.heldArt?.part ?? facing.weapons[p.weapon]) : null;
+      p.weapon && !casting && (closest || family==='fist' || weaponPose(p.weapon).grip==='paired') ? (p.heldArt?.part ?? facing.weapons[p.weapon]) : null;
     if (blade) {
       const grip = (side ? 2.2 : 2.35) - (family==='bow' && !magic ? Math.PI/2 : 0);
       const authored = (striking ? p.swordMotion?.blade : undefined) ?? motion?.blade ?? (dash ? 2.8 : grip - liftWeapon * (grip + 0.34));
@@ -209,12 +211,12 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
 
       // Preserve the silhouette during lateral cuts. The hand remains the pivot on both skins.
       const reach = !magic && family === 'sword' ? SWORD_REACH : 1;
-      const rigid = side && !diagonal && !rebind && !magic && (usesSingleSword(p) || p.weapon === 'iron_sword');
+      const rigid = side && !diagonal && !rebind && !magic && (usesSingleSword(p) || weaponPose(p.weapon).style==='crescent');
       const angle = rigid ? groundAngle(authored, 93 - joint.hand.y, length * reach) : authored;
       const descent = -Math.cos(angle) * length;
       const projection = !rigid && descent > 0 ? Math.min(reach, Math.max(0.08, (93 - joint.hand.y) / descent)) : reach;
       if (closest) tip = world(child({ ...joint.hand, angle }, 0, -length * projection));
-      const offhand = p.weapon==='gale_dualblade' ? (side ? 1.1 : -2.35) : -angle;
+      const offhand = weaponPose(p.weapon).grip==='paired' ? (side ? 1.1 : -2.35) : -angle;
       paint(name + '-blade', blade, { ...joint.hand, angle: closest ? angle : offhand }, projection);
     }
     paint(name + '-glove', joint.glove, joint.elbow);

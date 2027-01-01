@@ -6,4 +6,3 @@
 - 盾反：原0.2秒有效窗、原 createBattleActions 与 receiveStrike 回执；使用实际木盾和铁剑原八向分件。100ms人工控制虚拟接触时，在真实原动作路径确认保护一次、反击回调一次，第二次立即重复请求被拒绝；无接触保持原长按举盾窗口，场景中断调用原 lowerShield，无反击。命中接触银蓝闪光和反击目标闪光，未命中无闪光。第一版落地型金色圆纹不符合原盾反的蓝白提示，返工原创细薄蓝白护体纹理和明确盾面星光。无新战斗动作/HP结算。
 - 原创透明源稿 source/mineral-original.png、shield-original.png，实纹理深浅与原骨架位置/角度/层序真实。实际八向16 MZA 工程；60fps飞石1872帧、盾反1008帧，总2880真实帧，另外原事件精确时点；锚点误差0、其它浮点小于1e-7。
 - 正式工厂844×390、568×320两尺寸2×8×3×2共96方向结果验证全部通过，独立离线HTML原、慢速、逐帧、八向与近景及500ms接触、850ms保留落石、117ms盾反闪光实际均通过，页面错误0。独立素材原生渲染，不称完整官方网站实战。
-- 重建：根目录运行 pack.py、build.mjs、pack-review.py、contact.py、factory-check.mjs、make-review.mjs、browser-check.cjs（现有MZA SDK、Chromium）；临时 .frames/.review-data 不重复入库。

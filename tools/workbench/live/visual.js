@@ -1,16 +1,22 @@
+import {wardrobePlayer} from './wardrobe.js';
+import {hdPreview,portraitPlayer} from './resident-preview.js';
+import { twoHandedPlayer } from './two-handed/factory.mjs';
+import { airLight,chargeLight } from '../../../src/animation/index.ts';
+import { shock } from './finishers.js';
+import { breakLight } from './breakthrough.js';
 import { heavyStroke } from './heavy.js';
 import { wandPlayer } from './wand.js';
 import { sparring as practiceTarget } from './sparring.js';
 import { pursuitFrame,sparringPartner } from './pursuit.js';
 import { weaponBranch } from './weapon-branches.js';
 import { templateClips, templates, formName } from './sword-templates.js';
-import { weaponForm } from './weapon-moves.js';
+import { weaponForm } from '../../../art-source/animation/combat/weapon-moves.mjs';
 import { weaponSound,attackLight,afterimages,arrow } from './weapon-feedback.js';
 import { roomPlayer } from './interiors.js';
-import { projectPlayer, garmentParts, heldArt } from './projects.js';
+import { projectPlayer, heldArt } from './projects.js';
 import { sample } from 'mz-animate/core';
 import { draw } from 'mz-animate/canvas';
-import { resident, heroSheets, officialActor, beast } from './actors.js';
+import { resident, heroSheets, officialActor } from './actors.js';
 import { drawSkin, sampleActorRig, sampleHeroAttack, paintBladeTrail } from '../../../src/animation/index.ts';
 import { canEquipShield, weaponStage, WEAPON_BY_ID } from '../../../src/data/index.ts';
 import { sigil, impact } from '../../../src/effects/index.ts';
@@ -112,11 +118,13 @@ async function dress(ui, outfit) {
     },
     'clip',
   );
-  const wardrobe = await garmentParts(outfit);
+
   const clothing = {
     coat: outfit.coat === 'base' ? undefined : outfit.coat,
     trousers: outfit.trousers === 'base' ? undefined : outfit.trousers,
   };
+  const wardrobe=[outfit.coatArt??(clothing.coat&&clothing.coat+'-coat'),outfit.trousersArt??(clothing.trousers&&clothing.trousers+'-trousers')];
+  await Promise.all(wardrobe.map(id=>id&&sheets.assembly.prepare(sheets.assembly.gear[id]??{})));
   const sword = WEAPON_BY_ID.iron_sword;
   const cuts = [0, 1, 2].map((i) => weaponStage(sword, i));
   return {
@@ -166,7 +174,7 @@ async function dress(ui, outfit) {
 }
 export async function sword(d, ui) {
   const sheets = await heroSheets();
-  const held = d.preview?.kind==='weapon' ? await heldArt(d.preview) : undefined;
+  const held = d.art ? await heldArt(d.art) : d.preview?.kind==='weapon' ? await heldArt(d.preview) : undefined;
   const weapon = d.id === 'weapon' ? (d.base ?? d.value) : (d.weapon ?? 'iron_sword'),
     def = WEAPON_BY_ID[weapon];
   if (!def) throw Error('基础武器未登记 '+weapon);
@@ -188,8 +196,8 @@ export async function sword(d, ui) {
   const cast = d.cast ?? [];
   const picker = cast.length ? ui.select('试用角色', ['主角', ...cast.map(a=>a.name)],'wielder') : null;
   const bodies = [sheets, ...await Promise.all(cast.map(async a=>{
-    const {cast,castBack,skins} = await resident(a.cell);
-    return {cast,castBack,skins};
+    const {skins,assembly} = await resident(a.cell);
+    return {skins,assembly};
   }))];
   const demo = d.value === 'strike';
   const render = directions(ui);
@@ -219,21 +227,47 @@ export async function sword(d, ui) {
           moving: false,
           stride: 0,
           phase: 0,
-          time: t * dur,
+          time: clip.clock??t*dur,
           weapon, offhand:offhand(), heldArt:held,
           stage,heavyPower:clip.power,
           ...attack,
-          aimAngle: ((2 - views.indexOf(dir)) * Math.PI) / 4,
+          aimAngle: clip.heading??((2 - views.indexOf(dir)) * Math.PI) / 4,
         };
         const single=!!player.single;
-        const pursuit=clip.offset&&!solo?pursuitFrame(ctx,clip,clips,t,pose.aimAngle,size,single,sparring(),hit,camera?.value==='0'):null;
+        const pursuit=clip.offset&&!solo?pursuitFrame(ctx,clip,clips,t,pose.aimAngle,size,single,sparring(),hit,camera?.value==='0',trail?.value==='0'):null;
         const zoom=pursuit?.zoom??size;
         const index = Number(picker?.value ?? 0);
-        const rigAt = strike => sampleActorRig(bodies[index], cast[index-1]?.cell ?? 0,
-          clip.motion ? {...pose,strike,swordMotion:clip.motion(dir,strike)} : pose,
-          pursuit?.offset(strike)??{x:0,y:0},2.35*zoom).live;
+        const rigAt = strike => {
+          const turn=clip.turn?.(strike)??0;
+          const view=turn?views[(views.indexOf(dir)-turn+8)%8]:dir;
+          const frame=clip.motion?{...pose,strike,aimAngle:pose.aimAngle+turn*Math.PI/4,
+            swordMotion:clip.motion(view,strike)}:pose;
+          return sampleActorRig(bodies[index],cast[index-1]?.cell??0,frame,
+            pursuit?.offset(strike)??{x:0,y:0},2.35*zoom).live;
+        };
+        const light=front=>{
+          if(clip.breaker)breakLight(ctx,clip,attack.strike,pursuit?.offset(attack.strike)??{x:0,y:0},
+            pose.aimAngle,zoom,front,hit);
+          if(!clip.turn||stage!==1)attackLight(ctx,clip,attack.strike,live,history,zoom,front);
+        };
         const live=rigAt(attack.strike);
-        if(clip.charging){drawSkin(ctx,live);return;}
+        // Arena coordinates already include the current root displacement.
+        const previousRoot=phase=>{
+          const then=clip.offset(phase),now=clip.offset(attack.strike);
+          const d=(then.x-now.x)*2.35/2.6;
+          return {x:d*Math.cos(pose.aimAngle),y:d*Math.sin(pose.aimAngle)+(then.y-now.y)*2.35/2.6};
+        };
+        const historical=phase=>{
+          if(!solo||!clip.offset)return rigAt(phase);
+          const rig=rigAt(phase),{x,y}=previousRoot(phase);
+          const shift=q=>({...q,x:q.x+x,y:q.y+y});
+          return {...rig,layers:rig.layers.map(shift),echoes:rig.echoes.map(shift)};
+        };
+        if(clip.charging){
+          drawSkin(ctx,live);
+          if(trail.value==='0')chargeLight(ctx,live.tip??live.nearHand,zoom,clip.power,clip.color,clip.clock,clip.kind,pose.aimAngle);
+          return;
+        }
         const reverse=clip.kind==='sword'&&stage===1;
         let history;
         if((trail?.value==='0'||clip.flight) && clip.motion) {
@@ -249,15 +283,27 @@ export async function sword(d, ui) {
             }));
           }
           history=paths.get(key);
+          if(solo&&clip.offset&&!clip.flight){
+            history=history.map(h=>{
+              const {x,y}=previousRoot(h.phase);
+              const shift=q=>({x:q.x+x,y:q.y+y});
+              return {...h,tip:shift(h.tip),hand:shift(h.hand),far:h.far&&shift(h.far)};
+            });
+          }
           if(trail.value==='0'){
-            afterimages(ctx,clip,attack.strike,rigAt);
-            attackLight(ctx,clip,attack.strike,live,history,zoom,false);
+            afterimages(ctx,clip,attack.strike,historical);
+            light(false);
           }
         } else if(trail?.value==='0') paintBladeTrail(ctx, live, '#ffd587');
         drawSkin(ctx, live);
-        if(clip.flight)arrow(ctx,history,clip,t,pose.aimAngle,zoom,hit,trail.value==='0');
+        if(clip.shot&&!clip.shot.paint){
+          const fired=rigAt(0);
+          const path={16:{tip:fired.tip,hand:fired.nearHand}};
+          clip.shot.paint=(pen,elapsed,fx)=>arrow(pen,path,clip,(elapsed+clip.hitAt)/clip.dur,pose.aimAngle,zoom,hit,fx);
+        }else if(clip.flight&&!clip.shot)arrow(ctx,history,clip,t,pose.aimAngle,zoom,hit,trail.value==='0');
         if(history&&trail.value==='0'){
-          attackLight(ctx,clip,attack.strike,live,history,zoom,true);
+          shock(ctx,clip,t,pose.aimAngle,zoom*2.35/2.6,pursuit?.offset(attack.strike)??{x:0,y:0});
+          light(true);
           pursuit?.flash(history[16]);
         }
         if (event?.flash && live.tip)
@@ -268,11 +314,12 @@ export async function sword(d, ui) {
   });
   player.drawBase = (ctx, dir, pose) => {
     const aimAngle = ((2 - views.indexOf(dir)) * Math.PI) / 4;
-    drawSkin(
-      ctx,
-      sampleActorRig(bodies[Number(picker?.value??0)], cast[Number(picker?.value??0)-1]?.cell??0, { dir: 'down', phase: 0, weapon, heldArt:held, offhand:offhand(), aimAngle, ...pose }, { x: 0, y: 0 }, 2.35)
-        .live,
-    );
+    const live=sampleActorRig(bodies[Number(picker?.value??0)], cast[Number(picker?.value??0)-1]?.cell??0, { dir: 'down', phase: 0, weapon, heldArt:held, offhand:offhand(), aimAngle, ...pose }, { x: 0, y: 0 }, 2.35)
+        .live;
+    drawSkin(ctx,live);
+    if(pose.airTarget&&trail?.value==='0'&&(branch.key==='single'||branch.key==='bow')){
+      airLight(ctx,live.nearHand,{x:0,y:0},pose.jump,pose.aimAngle??aimAngle,pose.airTarget,branch.key==='bow',def.accent);
+    }
   };
   const standard='当前游戏骨骼 · 实时渲染';
   player.source=standard;
@@ -294,7 +341,7 @@ export async function sword(d, ui) {
       player.setClips(next);
       player.source=chosen ? '候选普攻 · 实时渲染' : standard;
       player.summary=chosen ? chosen.steps.map(s=>s.name).join(' → ')+
-        (chase&&factory?' · 放大左或右查看对练':'')+' · 攻速 ×'+def.speed+(factory?' · 长按攻击蓄力，松手重击':'')+(partner?' · 试玩 K 后按 J 跳砸':'') : undefined;
+        (chase&&factory?' · 放大左或右查看对练':'')+' · 攻速 ×'+def.speed+(factory?' · 长按攻击蓄力，松手重击':'')+(factory?' · K 后按 J 跳击':'') : undefined;
     };
     form?.addEventListener('input',switchForm);
     result?.addEventListener('input',switchForm);
@@ -342,6 +389,10 @@ async function scene(d, ui) {
 }
 export async function visual(d, ui, rows, outfit) {
   const base = '/source/' + d.run;
+  if(d.preview?.kind==='wardrobe')return wardrobePlayer(ui,directions,d.preview);
+  if(d.preview?.kind==='dialogue')return portraitPlayer(d,ui);
+  if(d.preview?.kind==='hd')return hdPreview(d,ui,directions);
+  if(d.preview?.kind==='portrait'&&/-(speak|think|surprise)$/.test(d.version))return portraitPlayer(d,ui);
   if (d.preview?.kind==='project') return projectPlayer(d,ui,loadRig,directions);
   if (['portrait','image'].includes(d.preview?.kind))
     return scene({...d,layers:[{path:d.preview.image,anchor:[270,298,265]}]},ui);
@@ -362,6 +413,7 @@ export async function visual(d, ui, rows, outfit) {
   if (d.room) return roomPlayer(d,ui,rows);
   if (d.id === 'scene') return scene(d, ui);
   if (d.id === 'dress') return dress(ui, outfit);
+  if (d.id === 'weapon' && d.twoHanded) return twoHandedPlayer(d, ui, directions);
   if(d.id==='weapon'&&d.value==='star_staff')return wandPlayer(d,ui,directions(ui));
   if (d.id === 'weapon' || d.value === 'hero-sword' || d.value === 'strike') return sword(d, ui);
   if (d.id === 'skill') {
@@ -422,16 +474,9 @@ export async function visual(d, ui, rows, outfit) {
       },
     };
   }
-  if (d.rig) {
-    const skin = {
-      kind: d.value,
-      rig: d.rig,
-      image: await image('/art-source/creatures/' + d.value + '/parts.png'),
-    };
-    const creature = beast(skin, ui, directions(ui, ['down', 'right', 'up', 'left']));
-    creature.source = '候选骨骼 · 当前怪物分件';
-    return creature;
-  }
+  if (d.rig) return officialActor(
+    { ...d, creature: true }, ui, (eight) => directions(ui, eight ? views : ['down', 'right', 'up', 'left']), views,
+  );
   const rig = await loadRig(base + '/edit', true);
   const size = ui.range('缩放', 40, 100, 90);
   return {

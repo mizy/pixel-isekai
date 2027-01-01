@@ -78,15 +78,16 @@ try {
   assert.equal(counts.idle, 1);
   for (const [state, n] of Object.entries(counts)) if (state !== 'idle') assert(n >= 10, state);
 
-  // NPC 朝上走：应采样骨骼烘焙图集背面行的多帧，驻足时用背面立绘（castBack）。
+  // NPC 朝上走：移动与驻足都应使用背面部件。
   const npcBack = await page.evaluate(async () => {
     const g = window.__pixelIsekai.game;
     const a = g.assets.actors;
-    if (!a || !a.castBack || !a.walkBack) throw Error('背面角色图集缺失');
+    if (!a?.skins?.[2]?.back) throw Error('背面分件缺失');
     const n = g.npcs.find((x) => x.wander);
-    const cell = Array.from({ length: 14 }, (_, i) => i + 2).find(i => a.clips.owner(i) === n.id);
-    if (cell === undefined) throw Error('缺少居民行走图集 ' + n.id);
-    const back = a.clips.find(cell, 'walk').sample('up', 0, 0);
+    const recipe=a.assembly.cast[n.id];
+    if(!recipe)throw Error('缺少居民搭配 '+n.id);
+    const back=a.assembly.bases[['female','child'].includes(recipe.body)?'female':'male'];
+    const uv=back.views.up.layers.find(l=>l.id==='near').uv;
     const p = g.player;
     p.x += 160;
     for (const other of g.npcs) if (other !== n) g.residents.capture.stage(other, 0, 0);
@@ -103,8 +104,10 @@ try {
     const sample = () => g.renderDepthEntities(ctx, n.x - 240, n.y - 210);
     const orig = ctx.drawImage;
     ctx.drawImage = function (...args) {
-      if (args[0] === back.sheet && args.length === 9 && args[2] === back.sy) walk.add(args[1] + ',' + args[2]);
-      if (args[0] === a.castBack && args.length === 9) idle.add(args[1] + ',' + args[2]);
+      if(n.dir==='up' && args.length===9 && args[0]===back.source && args[1]===uv[0] && args[2]===uv[1]){
+        const m=this.getTransform();
+        (n.moving?walk:idle).add([m.a,m.b,m.c,m.d,m.f].map(x=>x.toFixed(3)).join(','));
+      }
       return orig.apply(this, args);
     };
     try {
@@ -140,7 +143,7 @@ try {
       g.debugNewGame(0, true);
       g.debugTalk(id);
       const hd = g.assets.portraitsHd[hdId];
-      const cast = g.assets.actors?.cast;
+      const cast = g.assets.actors?.skins?.[2]?.sheet;
       const orig = CanvasRenderingContext2D.prototype.drawImage;
       let avatarSrc = null, castAvatar = false, sawHd = false;
       CanvasRenderingContext2D.prototype.drawImage = function (...args) {
@@ -175,75 +178,32 @@ try {
   assert(dialogueHd.a.portrait === 8 && dialogueHd.a.avatarMatched && dialogueHd.a.sawHd && !dialogueHd.a.castAvatar, '米拉对话未命中 HD 半身像');
   assert(dialogueHd.b.portrait === 20 && dialogueHd.b.avatarMatched && dialogueHd.b.sawHd && !dialogueHd.b.castAvatar, '老皮对话未命中 HD 半身像');
 
-  // 行走条：连成一片的裙装/长袍/披风格不得横向劈开；真实步态条底部左右半幅不得出现 6px 级错位跳变。
-  const walkSeams = await page.evaluate(() => {
-    const g = window.__pixelIsekai.game;
-    const a = g.assets.actors;
-    const read = (src) => {
-      const w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      const ctx = c.getContext('2d'); ctx.drawImage(src, 0, 0);
-      return { w, h, d: ctx.getImageData(0, 0, w, h).data };
-    };
-    const classify = (img) => {
-      const { w, d } = read(img);
-      const out = [];
-      for (let i = 2; i < 16; i++) {
-        const ox = (i % 4) * 96, oy = ((i / 4) | 0) * 96;
-        const solid = (x, y) => d[((oy + y) * w + ox + x) * 4 + 3] > 110;
-        let bottom = -1;
-        for (let y = 95; y >= 0 && bottom < 0; y--) for (let x = 0; x < 96; x++) if (solid(x, y)) { bottom = y; break; }
-        let gapTop = -1;
-        for (let y = bottom; y >= 60; y--) {
-          let left = false, right = false, mid = false;
-          for (let x = 0; x < 96; x++) if (solid(x, y)) { if (x < 46) left = true; else if (x > 50) right = true; else mid = true; }
-          if (left && right && !mid) gapTop = y; else break;
-        }
-        const split = gapTop >= 0 && bottom - gapTop + 1 >= 5 ? gapTop : null;
-        let seamSolid = 0;
-        if (split !== null) for (let y = split; y <= bottom; y++) for (let x = 46; x <= 50; x++) if (solid(x, y)) seamSolid++;
-        out.push({ i, split, seamSolid });
+  // Sample the actual assembled layers. No baked walking strips or vertical split.
+  const walkSeams=await page.evaluate(()=>{
+    const {game:g,drawPose}=window.__pixelIsekai;
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=192;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    return g.assets.actors.skins.slice(2).flatMap((skin,index)=>['down','up'].map(dir=>{
+      const poses=new Set();
+      let maxDrift=0;
+      for(let i=0;i<8;i++){
+        ctx.clearRect(0,0,192,192);
+        const joints=drawPose(ctx,index+2,{dir,phase:0,stride:i/8,moving:true,time:i/8});
+        const pixels=ctx.getImageData(0,0,192,192).data;
+        let hash=17;
+        for(let n=3;n<pixels.length;n+=4)if(pixels[n]>32)hash=Math.imul(hash^n^pixels[n-1],16777619);
+        poses.add(hash);
+        for(const j of [joints.nearHip,joints.farHip,joints.head])if(!Number.isFinite(j.x+j.y))throw Error('Invalid joint');
+        maxDrift=Math.max(maxDrift,Math.abs(joints.nearHip.y-joints.farHip.y)/3.22);
       }
-      return out;
-    };
-    const analyze = (stripImg, cls) => {
-      const s = read(stripImg);
-      const out = [];
-      for (let i = 2; i < 16; i++) {
-        const info = cls.find((c) => c.i === i);
-        const frames = [];
-        for (let k = 0; k < 8; k++) {
-          const ox = k * 96, oy = i * 96;
-          let lb = -1, rb = -1, hash = 0;
-          for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) {
-            const idx = ((oy + y) * s.w + ox + x) * 4;
-            hash = (Math.imul(hash, 31) + s.d[idx] + s.d[idx + 1] * 3 + s.d[idx + 2] * 7 + s.d[idx + 3] * 11) >>> 0;
-          }
-          // 量底部带里左/右半幅各自的最低实心行；分片抬脚会让两边差 6px。
-          for (let y = 95; y >= 60 && (lb < 0 || rb < 0); y--) for (let x = 0; x < 96; x++) {
-            if (s.d[((oy + y) * s.w + ox + x) * 4 + 3] <= 110) continue;
-            if (x < 48) { if (lb < 0) lb = y; } else if (rb < 0) rb = y;
-          }
-          frames.push({ lb, rb, diff: Math.abs(lb - rb), hash });
-        }
-        out.push({ i, split: info.split, seamSolid: info.seamSolid, uniq: new Set(frames.map((f) => f.hash)).size, maxDiff: Math.max(...frames.map((f) => f.diff)) });
-      }
-      return out;
-    };
-    const frontClass = classify(a.cast), backClass = classify(a.castBack);
-    const front = analyze(a.walk, frontClass), back = analyze(a.walkBack, backClass);
-    const nonSep = front.filter((c) => c.split === null).map((c) => c.i);
-    const seamJump = Math.max(...front.filter((c) => c.split === null).map((c) => c.maxDiff), ...back.filter((c) => c.split === null).map((c) => c.maxDiff));
-    const seamSolid = Math.max(0, ...front.filter((c) => c.split !== null).map((c) => c.seamSolid), ...back.filter((c) => c.split !== null).map((c) => c.seamSolid));
-    return { nonSep, front, back, seamJump, seamSolid };
+      return {cell:index+2,dir,frames:poses.size,maxDrift};
+    }));
   });
-  console.log('walkSeams', { nonSep: walkSeams.nonSep, seamJump: walkSeams.seamJump, seamSolid: walkSeams.seamSolid, front: walkSeams.front.map((c) => `${c.i}:${c.split ?? '-'}:u${c.uniq}:d${c.maxDiff}`), back: walkSeams.back.map((c) => `${c.i}:${c.split ?? '-'}:u${c.uniq}:d${c.maxDiff}`) });
-  assert.deepEqual(walkSeams.nonSep, [2, 5, 6, 7, 10], '裙装/长袍/披风格分类变化');
-  assert(walkSeams.seamJump <= 2, '非分片格出现 6px 级接缝跳变：' + walkSeams.seamJump);
-  assert.equal(walkSeams.seamSolid, 0, '可分片格的分割列穿过了实心衣料');
-  for (const side of [walkSeams.front, walkSeams.back]) {
-    assert(side.every((c) => c.uniq >= 3), '行走条帧重复过多');
-    assert(side.filter((c) => c.split !== null).every((c) => c.uniq >= 4), '可分片格步态帧不足');
+  assert.equal(walkSeams.length,46);
+  for(const r of walkSeams){
+    assert(r.frames>=4,'居民动作帧不足 '+r.cell);
+    assert(r.maxDrift<=2,'居民左右髋关节错位 '+r.cell);
   }
 
   // 影子：角色只保留 playFrames 自带的脚下椭圆（1 层），不再叠加 drawShadow 的日照投影。

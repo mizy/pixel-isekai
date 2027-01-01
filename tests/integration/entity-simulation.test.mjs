@@ -158,3 +158,13 @@ test('危机打断通勤后仍可绕路到达原工作地，跨区怪物不产�
   assert.equal(sim.read().get(actor).traits.activity, 'work');
   sim.dispose();
 });
+
+test('工作入口被封先回家，恢复后自动重新出发',()=>{
+ const sim=createEntitySimulation(town.frame,[rule]);
+ const job=town.frame.related(actor,'work');
+ const start=sim.step(sim.read(),[{id:job.id,traits:{doorX:8,doorY:8}}]);
+ const fallback=sim.step(start,[{id:job.id,traits:{doorX:job.traits.doorX,doorY:job.traits.doorY}}]);
+ assert.ok(['home','return'].includes(fallback.get(actor).traits.activity));
+ assert.equal(sim.step(fallback).get(actor).traits.activity,'commute');
+ sim.dispose();
+});

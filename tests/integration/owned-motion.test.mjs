@@ -88,7 +88,7 @@ test('row reuse, disposal and arena invalidation isolate commands, retained poin
   assert.equal(next.motion.stop(), false);
   assert.throws(() => next.player.animT, /Expired/);
   assert.equal(b.motion.walk(open, 1, 0, mod, 0.5), true);
-  assert.equal(b.player.x, 92);
+  assert.equal(b.player.x, 104);
   const c = createPlayerRuntime(createCpuArena(512));
   const run = c.reset(spawn);
   c.dispose();
@@ -97,7 +97,7 @@ test('row reuse, disposal and arena invalidation isolate commands, retained poin
   assert.throws(() => c.reset(spawn));
 });
 
-test('Shift walks, releasing it resumes default running without resetting the phase', async t => {
+test('Shift accelerates, releasing it resumes default running without resetting the phase', async t => {
   const { Input } = await load('input/index');
   const g = game(t);
   const input = Input();
@@ -105,12 +105,12 @@ test('Shift walks, releasing it resumes default running without resetting the ph
   g.down = key => input.isDown(key);
   input.pressVirtual('d', 'shift');
   for (let i = 0; i < 60; i++) g.movePlayer(1 / 60);
-  assert.ok(Math.abs(g.player.x - spawn.x - 24) < 0.001);
-  assert.ok(Math.abs(g.player.animT - 24 / 26) < 0.001);
+  assert.ok(Math.abs(g.player.x - spawn.x - 72) < 0.001);
+  assert.ok(Math.abs(g.player.animT - 72 / 32) < 0.001);
   input.releaseVirtual('shift');
   for (let i = 0; i < 60; i++) g.movePlayer(1 / 60);
-  assert.ok(Math.abs(g.player.x - spawn.x - 72) < 0.001);
-  assert.ok(Math.abs(g.player.animT - 24 / 26 - 48 / 32) < 0.001);
+  assert.ok(Math.abs(g.player.x - spawn.x - 120) < 0.001);
+  assert.ok(Math.abs(g.player.animT - 72 / 32 - 48 / 32) < 0.001);
   g.dispose();
 });
 
@@ -125,16 +125,16 @@ test('walking uses resolved distance, blocked facing and dialogue protection, kn
     point.x += Math.min(dx, 13);
   };
   g.movePlayer(1);
-  assert.deepEqual([p.x, p.y, p.animT, p.moving, p.dir], [93, 100, 0.5, true, 'right']);
+  assert.deepEqual([p.x, p.y, p.animT, p.moving, p.dir], [93, 100, 13/32, true, 'right']);
   scratch.x = 0;
   assert.equal(p.x, 93);
   g.down = key => key === 'w';
   g.movePlayer(1);
-  assert.deepEqual([p.animT, p.moving, p.dir], [0.5, false, 'up']);
+  assert.deepEqual([p.animT, p.moving, p.dir], [13/32, false, 'up']);
   g.world.moveWithCollision = open.moveWithCollision;
   g.damagePlayer(1, { x: 5, y: 100 });
   assert.ok(p.x > 93);
-  assert.equal(p.animT, 0.5);
+  assert.equal(p.animT, 13/32);
   assert.equal(p.hurtT, 0.26);
   g.openDialogue([{ speaker: 'NPC', text: 'hi' }]);
   g.closeDialogue(false);

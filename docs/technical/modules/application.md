@@ -239,7 +239,7 @@ crossStudio 在稳定步检查实际门口和解锁页，预备目标画布及�
 
 ### 本地剧情验收
 
-`startBrowser({ trial: { text, cue } })` 仅在本地预览开启时接收验收起点。`createAdventureTrial(text, seed, assets, ctx, cue)` 接收同一存档和可选演出定位。两者经 `restoreTrial` 执行存档校验、内存槽位创建和正式读档。演出中间点仅影响当前场景，不扩展正式存档协议。试验观察接口返回当前检查点、场景时间、说话人及字幕。浏览器通过页面卸载结束，Node 调用方在 finally 中释放试验。验收目录、预置条件和输入序列归 tools/review，运行时不依赖工具。
+`startBrowser({ trial: { text, cue } })` 仅在本地预览开启时接收验收起点。`createAdventureTrial(text, seed, assets, ctx, cue)` 接收同一存档和可选演出定位。两者经 `restoreTrial` 执行存档校验、内存槽位创建和正式读档。演出中间点仅影响当前场景，不扩展正式存档协议。试验观察接口返回当前检查点、场景时间、说话人及字幕。浏览器通过页面卸载结束，Node 调用方在 finally 中释放试验。验收目录、预置条件和输入序列归 tools/workbench。Studio 的 /review 通过已有 screenHost 加载游戏，切换起点时销毁旧试玩实例，运行时不依赖工具。
 
 `sessions/residentSense.ts` 在主世界首次更新及后续约每 0.15 模拟秒投影一次玩家、居民、归属点和存活登记怪物。所有居民读同一帧后再执行。场景代际变化清除短期记忆，居民替换后旧引用不能写回。职业参数由 data 的 townDisposition 提供，与美术换装分离。仿真和实机共用 npcActivity 调用链。
 
@@ -258,6 +258,12 @@ if (offer) sim.step(before, offer.edits)
 赠送只在独立仿真校验。必须用产生计划时的帧提交，锁定、被引用、拒收、满包和战斗中不生成计划。所有权与技能槽同一步提交，旧档和正式背包没有新增入口。配装结果经竞技场原有武器和技能校验再出招。
 
 居民采样把朝向和短期注意状态交给同一个决策函数。独立仿真记录 faceX、faceY、glance、away、observed 和 escaping，快照恢复后沿用个人观察进度。正式冒险使用本局短期内存，读档不继承临时警报。
+
+### 山麓街与历史书
+
+`createResidentSystem(space, hourAt, .1)` 以同一实体帧计算工作目标、警戒、面向和移动。工作地点失效或不可达时尝试回家，下次重新查询。街区内每 0.1 秒推进，收到目击报告后须亲眼确认才攻击。玩家在同街、80 像素视线内交互可驱赶，门优先。目标已消失或被遮挡时拒绝，失败不记功。
+
+会话内 `chronicle.enter()` 恢复街区并以 `const off = district.on(record)` 订阅提交后的 StreetFact。离街由区域所有者调用 dispose，封存快照并执行 off。存读档只交换 StreetSave，读档不重发。午夜沿用 firstPageFinalized，定稿前重置街区并保留记载，定稿后保留结果。暂停时只向场景提供冻结的当前页。依赖与公开入口不变。
 
 ## [技能与衣裤共鸣](../../decisions/017.md)
 

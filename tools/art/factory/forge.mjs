@@ -53,8 +53,6 @@ async function load(index){
 }
 library.onchange=()=>{
  const id=library.selectedIndex;
- $('#field').href='/?ironPreview='+id;
- $('#producer a').href='compare.html?actor='+id;
  $('#clips').replaceChildren(...actors[id].clips.map((c,j)=>{
  const b=document.createElement('button'),n=document.createElement('span');n.textContent=c.frames+'F';
  b.append(c.name,n);b.onclick=()=>load(j);return b;

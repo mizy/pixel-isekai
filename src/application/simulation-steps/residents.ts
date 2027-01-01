@@ -27,15 +27,20 @@ export function createResidentSystem(space: Space, hourAt: (tick: number) => num
   return (frame) => {
     const hours = hourAt(frame.tick);
     if (!Number.isFinite(hours) || hours < 0 || hours >= 24) throw Error('Invalid hour');
+    function work(n:WorldEntity){
+      if(!n.links?.work||!onDuty(hours,Number(n.traits.leave??8),Number(n.traits.returnAt??18)))return;
+      const goal=frame.related(n.id,'work');
+      if(goal?.space===space.id)return goal;
+    }
     const get = decideResidents(frame, space.id, space.circleBlocked, dt, recall, (n) => ({
       glance: Number(n.traits.glance ?? 0),
       away: Number(n.traits.away ?? 0),
-    }));
+    }),work);
     return frame
       .select({ resident: true })
       .filter((n) => n.space === space.id)
       .map((n) => {
-        const { chosen, memory, attention } = get(n.id)!;
+        const { chosen, memory, attention, witnessed } = get(n.id)!;
         const t = n.traits;
         const speed = Number(t.speed ?? 20);
         const leave = Number(t.leave ?? 8),
@@ -46,9 +51,10 @@ export function createResidentSystem(space: Space, hourAt: (tick: number) => num
         let target: Point | undefined;
         if (action === 'evade' || action === 'cover') target = chosen.target;
         if (action === 'routine' && t.mobile === true) {
-          const duty = onDuty(hours, leave, returnAt) && !!n.links?.work;
-          const goal = frame.related(n.id, duty ? 'work' : 'home');
-          if (goal?.space === space.id) {
+          const job=work(n);
+          for(const goal of [job,frame.related(n.id,'home')]){
+            if(goal?.space!==space.id)continue;
+            const duty=goal===job;
             const door = { x: Number(goal.traits.doorX ?? goal.x), y: Number(goal.traits.doorY ?? goal.y) };
             target = space.waypoint(n, door);
             action = !target
@@ -60,6 +66,7 @@ export function createResidentSystem(space: Space, hourAt: (tick: number) => num
                 : duty
                   ? 'commute'
                   : 'return';
+            if(target)break;
           }
         }
         let point: Point = n;
@@ -78,7 +85,7 @@ export function createResidentSystem(space: Space, hourAt: (tick: number) => num
           id: n.id,
           position: { space: n.space, x: point.x, y: point.y },
           traits: {
-            activity: action,
+            activity: action, witnessed,
             faceX: length ? dx / length : (t.faceX ?? null),
             faceY: length ? dy / length : (t.faceY ?? null),
             glance: attention.glance,

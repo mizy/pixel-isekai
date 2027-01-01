@@ -4,10 +4,10 @@ import { command, sample, draw } from 'mz-animate';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-export const front = 'art-source/hd-pair/front-walk-v5/hero';
-export async function build(dir, root, extra = {}) {
+export const front = 'art-source/characters/front-walk-v5/hero';
+export async function build(dir, root, extra = {}, exact=false) {
   mkdirSync(root);
-  const kit = await loadImage('art-source/hd-pair/hero-four/' + (dir === 'se' || dir === 'ne' ? 'diagonal' : 'kit') + '.png');
+  const kit = await loadImage('art-source/characters/hero-four/' + (dir === 'se' || dir === 'ne' ? 'diagonal' : 'kit') + '.png');
   const source = {};
   for (const k of ['head', 'left', 'right', 'leg', 'boot', 'body', 'coatL', 'coatR', 'scarf'])
     source[k] = await loadImage(join(front, k + '.png'));
@@ -22,7 +22,7 @@ export async function build(dir, root, extra = {}) {
     return c;
   }
   const images = {};
-  const sheet = dir === 'down' ? await loadImage('art-source/hd-pair/hero-four/poses.png') : null;
+  const sheet = dir === 'down' ? await loadImage('art-source/characters/hero-four/poses.png') : null;
   const input = definition(dir, {
     source,
     kit,
@@ -36,7 +36,8 @@ export async function build(dir, root, extra = {}) {
       );
     },
   });
-  Object.assign(input.clips, extra);
+  if(exact)input.clips=extra;
+  else Object.assign(input.clips, extra);
   writeFileSync(join(root, 'input.json'), JSON.stringify(input));
   const out = join(root, 'runtime');
   for (const [op, args] of [

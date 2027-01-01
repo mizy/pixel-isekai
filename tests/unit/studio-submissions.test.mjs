@@ -103,7 +103,7 @@ test('斜向怪物按锁定攻击选骨架，传统图集保留原方向', async
 });
 
 test('高清武器密度只影响贴图比例，握点剑尖及卸下后的原图保持一致', async (t) => {
-  const [{ bindResidentSkin }, { articulateHumanoid }] = await Promise.all([
+  const [{ bindHero,bindResidentLibrary }, { articulateHumanoid }] = await Promise.all([
     load('assets'),
     load('animation'),
   ]);
@@ -114,9 +114,9 @@ test('高清武器密度只影响贴图比例，握点剑尖及卸下后的原�
     if (old) globalThis.document = old;
     else delete globalThis.document;
   });
-  const source = { width: 720, height: 144 };
+  const source = { width: 384, height: 384 };
   for (const cell of [2, 3]) {
-    const skin = bindResidentSkin(source, cell);
+    const skin = bindResidentLibrary(bindHero(source))[cell];
     const solve = (heldArt) =>
       articulateHumanoid(
         skin,

@@ -1,3 +1,4 @@
+import {creaturePacks} from '../creature-assets.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -152,7 +153,7 @@ test('残线骑士普通横移安全输入的相邻固定步，直退须离开�
 
 test('骑士的挡击和侧背受创复用普攻结算，取整不误判，技能不冒充，出剑步不变',async()=>{
   const {resolveMonsterHit}=await load('combat');
-  const {rig}=JSON.parse(readFileSync('src/assets/atlases/creatures.json')).broken_thread_knight;
+  const {rig}=creaturePacks().broken_thread_knight;
   for(const [source,x,y,raw,amount,cue] of [
     ['sword',3,4,11,6,'front_guard'],
     ['sword',3,4,1,1,'front_guard'],

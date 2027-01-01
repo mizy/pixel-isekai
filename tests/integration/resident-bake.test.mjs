@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { readResidentSources } from '../../scripts/ai-art/bake-residents.mjs';
-import { readRigPng } from '../../tools/assets/rig-png.mjs';
+import {createHash} from 'node:crypto';
 import { bakeResident } from '../../tools/skeleton/resident-walk.mjs';
 import { load } from './load.mjs';
 
 const { CAST_CELL, loadActorClips } = await load('assets');
 const sources = readResidentSources();
+const signatures=JSON.parse(readFileSync('tests/integration/resident-source-hashes.json'));
 const asset = { naturalWidth: 768, naturalHeight: 288 };
 const read = async () => asset;
 const pixel = (image, x, y) => {
@@ -31,14 +32,12 @@ for (const [portrait, cell, actorId] of [
   [21, 14, 'nico'],
   [22, 15, 'bain'],
 ]) {
-  const image = 'actors/residents/' + cell + '.png';
-  const manifest = JSON.parse(readFileSync('src/assets/atlases/resident' + cell + '.json'));
-  const src = { cell, actorId, image, manifest };
-  const sheet = readRigPng('public/assets/' + image, 768);
-
-  test('resident ' + cell + ' reproduces published pixels and loads through assets', async () => {
+  const {sheet,manifest}=bakeResident(cell,sources);
+  const src={cell,actorId,image:'fixture/'+cell+'.png',manifest};
+  test('resident ' + cell + ' reproduces editor pixels and loads through assets', async () => {
     assert.equal(CAST_CELL[portrait], cell);
     assert.deepEqual([sheet.w, sheet.h, manifest.length], [768, 288, 24]);
+    assert.equal(createHash('sha256').update(sheet.data).update(JSON.stringify(manifest)).digest('hex'),signatures[cell]);
     const baked = bakeResident(cell, sources);
     assert.deepEqual(baked.manifest, manifest);
     assert.deepEqual(baked.sheet.data, sheet.data);

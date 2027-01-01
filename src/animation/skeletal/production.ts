@@ -8,15 +8,11 @@ const clips: Readonly<Record<string, number[][][]>> = Object.freeze({
   ...actorProduction.clips,...guildMotions,'right-stumble':lessonMotion,'right-arrival':arrivalMotion,
 });
 const loop = (n: number) => n - Math.floor(n);
-function select(cell: number, pose: FramePose) {
+function select(pose: FramePose) {
   const a = sampleAction(pose);
   const dir = oblique(pose) ?? (pose.dir === 'left' ? 'right' : pose.dir);
   let action: string = a.action,
     t = a.phase;
-  if (cell === 2) {
-    if (pose.customClip || pose.weapon || dir !== 'down' || !['idle', 'walk'].includes(action)) return;
-    return { key: 'mira-front', t: pose.moving ? t : 0 };
-  }
   if (pose.customClip) {
     action = pose.customClip.id;
     const key=dir+'-'+action;
@@ -42,7 +38,11 @@ function select(cell: number, pose: FramePose) {
     action = 'attack';
     const strike = pose.strike ?? 0;
     t = 0.4 + strike * (strike < 0 ? 0.4 : 0.6);
-  } else if (action === 'jump') t = a.jumpPhase;
+  } else if (action === 'jump') {
+    // Keep takeoff, tuck and landing compression on the authored 24-frame rig.
+    const u=a.jumpPhase;
+    return {key:dir+'-jump',cut:true,t:.86*u+.14*Math.max(0,(u-.88)/.12)*(pose.jumpAttack?0:1)};
+  }
   else if (action === 'cast') t = a.cast;
   else if (pose.defense) {
     action = pose.defense.kind === 'dodge' ? 'dash' : 'guard';
@@ -53,8 +53,6 @@ function select(cell: number, pose: FramePose) {
     t = 1 - a.hurt;
   } else if (action === 'idle') t = loop((a.time * 25) / 40);
   else if (action === 'walk' && pose.sprint) action = 'run';
-  else if (!pose.wardrobe && dir === 'down' && !pose.weapon && cell === 0 && !pose.clothing?.coat && !pose.clothing?.trousers)
-    return { key: 'hero-front', t };
   return { key: dir + '-' + action, t };
 }
 
@@ -75,13 +73,20 @@ export function productionPose(
   origin: Point,
   size: number,
 ) {
-  const pick = select(cell, pose);
+  const pick = select(pose);
   if (!pick || !Number.isFinite(pick.t)) return;
+  const table = actorProduction.parts;
   const clip = pick.cut && !pose.customClip && pose.swordMotion ? pose.swordMotion.frames : clips[pick.key];
   if (!clip) return;
   const at = pick.t * (clip.length - (pick.cut ? 1 : 0));
   const index = Math.min(clip.length - 1, Math.max(0, Math.floor(at)));
   const frame = pick.cut ? clip[index].map((_, i) => sampleBone(clip, at, i)) : clip[index];
+  // Extend the rig's short hop through the flight interval only. Both the
+  // feet and the grip move together, leaving the world shadow at ground level.
+  const flight=pose.jump===undefined?0:Math.max(0,Math.min(1,(pose.jump-.13)/.77));
+  const dive=pose.jumpAttack&&usesSingleSword(pose);
+  const path=dive&&flight>.5?.5+.5*Math.pow(2*flight-1,1.55):flight;
+  const lift=4*path*(1-path)*size*.89;
   const live = sampleHumanoid(skin, pose, origin, size, true);
   const sign = pose.dir === 'left' ? -1 : 1,
     unit = size / 1130;
@@ -105,7 +110,7 @@ export function productionPose(
     return { ...blade, ...grip, scaleY, rotation };
   }
   for (const [partId, u, v, r, sx, sy, pivotX, pivotY, alpha] of frame) {
-    const { id, slot, variants } = actorProduction.parts[partId];
+    const { id, slot, variants } = table[partId];
     const tone =
       slot === 'coat'
         ? (pose.clothing?.coat ?? (cell === 1 ? 'silver' : undefined))
@@ -116,14 +121,13 @@ export function productionPose(
     const rotation = (sign * r * Math.PI) / 180,
       scaleX = sign * sx * unit * 2,
       scaleY = sy * unit * 2;
-    const cut = slot ? pose.wardrobe?.[partId] : undefined;
     const layer = {
       name: id,
-      source: cut?.source ?? source,
-      part: cut ? { x:cut.x, y:cut.y, width:cut.width, height:cut.height,
-        pivotX:cut.pivotX,pivotY:cut.pivotY,u,v } : { x, y, width, height, pivotX, pivotY, u, v },
+      binding: 'dawn',
+      source,
+      part: { x, y, width, height, pivotX, pivotY, u, v },
       x: origin.x + sign * (u - 576) * unit,
-      y: origin.y + (v - 1320) * unit,
+      y: origin.y + (v - 1320) * unit - lift,
       rotation,
       scaleX,
       scaleY,
@@ -142,7 +146,7 @@ export function productionPose(
   }
   const delta = { x: nearHand.x - live.nearHand.x, y: nearHand.y - live.nearHand.y };
   const shift = <T extends Point>(p: T) => ({ ...p, x: p.x + delta.x, y: p.y + delta.y });
-  const handIndex = pick.cut ? frame.findIndex(([id]) => actorProduction.parts[id].id === 'nearHand') : -1;
+  const handIndex = pick.cut && pose.jump===undefined ? frame.findIndex(([id]) => table[id].id === 'nearHand') : -1;
   const echoes = live.echoes.map((edge) => {
     if (handIndex < 0 || edge.sampledStrike === undefined) return shift(edge);
     const [id, x, y, r, , sy, , py] = sampleBone(
@@ -150,7 +154,7 @@ export function productionPose(
       ((edge.sampledStrike + 1) / 2) * (clip.length - 1),
       handIndex,
     );
-    const length = (actorProduction.parts[id].variants[0][3] * 0.8 - py) * sy * 2;
+    const length = (table[id].variants[0][3] * 0.8 - py) * sy * 2;
     const angle = (r * Math.PI) / 180;
     return attach(edge, {
       x: origin.x + sign * (x - 576 - Math.sin(angle) * length) * unit,

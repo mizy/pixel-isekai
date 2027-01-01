@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星落四连 · 打击感对照</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0a101b;color:#e7eef9;font:15px/1.65 system-ui;margin:0}
+main{max-width:1160px;margin:auto;padding:3vw 2.5vw}
+header,.row,section,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:16px}
+small,output,p{color:#a4b4cb} small{letter-spacing:2px}
+h1{font-size:clamp(22px,3vw,34px);margin:0}
+button,select{background:#182439;color:inherit;border:1px solid #34445c;border-radius:8px;font:inherit;padding:6px 12px;cursor:pointer;min-height:42px}
+button:hover,select:hover{border-color:#7ec8c7}
+[aria-pressed=true],#play{color:#0b2426;background:#87e5d4;border-color:transparent;font-weight:650}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{border:1px solid #283852;background:#121d30;border-radius:14px;overflow:hidden}
+article:last-child{border-color:#387a79}
+h2,footer{margin:0;padding:10px 14px;font-size:16px}
+b{color:#88e6d5;margin-right:8px}
+article:first-child b{color:#a8bbd8}
+canvas{display:block;width:100%;background:#101c31}
+footer{font-size:14px;color:#c6d6ec;font-variant-numeric:tabular-nums}
+.row,nav{margin:14px 0}
+input{flex:1;min-width:74px;accent-color:#86e6d2;height:32px;cursor:pointer}
+output{font:14px monospace}
+p{margin:8px 0}
+aside{border-top:1px solid #29374b;margin-top:22px;padding-top:10px}
+a{color:#94ddec;text-underline-offset:4px}
+@media(max-width:750px){section{gap:5px}footer,h2{font-size:12px;padding:6px}button,select{padding:5px 8px;font-size:14px}nav,.row{gap:5px}output{font-size:12px}}
+@media(max-width:500px){section{grid-template-columns:1fr}main{padding:12px}}
+</style>
+<main>
+<header><div><small>像素尽头　/　铁剑动作研究　01</small><h1>星落四连 · 打击感对照</h1></div>
+<div class="row"><button id="hit" aria-pressed="true">命中</button><button id="miss" aria-pressed="false">挥空</button><button id="light" aria-pressed="true">剑光</button></div></header>
+<section>
+<article><h2><b>A</b>现版节奏 · 固定停顿</h2><canvas width="840" height="450"></canvas><footer>载入角色…</footer></article>
+<article><h2><b>B</b>踏步追击 · 腾空重劈</h2><canvas width="840" height="450"></canvas><footer>载入角色…</footer></article>
+</section>
+<div class="row"><button id="play">暂停</button><button id="back" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">+1 帧</button>
+<input type="range" min="0" step="1" value="0" aria-label="播放时间"><output></output>
+<select aria-label="播放速度"><option>1×</option><option>0.5×</option><option>0.25×</option></select></div>
+<nav aria-label="选择招式"><button aria-pressed="true">完整四连</button></nav>
+<p id="note">右侧地面刻度固定。第一刀踏入，第二刀跟步，第三刀突进，第四刀腾空追劈。关掉剑光可以看清双脚落点。</p>
+<p>两侧共用主角骨架和铁剑。哥布林是审片用的模拟目标，A 侧用同一套受击作对照。这里没有碰撞判定、伤害或输入缓冲。</p>
+<aside>
+<p><b>看接招</b><a href="https://wutheringwaves.kurogames.com/en/main/news/detail/549">《鸣潮》丹瑾开发笔记 ↗</a>　上挑和交叉斩有不同的走向。这里让斜斩压低身体，顺势反挑，再收肘直刺。</p>
+<p><b>看剪影</b><a href="https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-">《死亡细胞》关键姿态分解 ↗</a>　先看蓄势、接触和余势三帧，再决定哪里需要补帧。</p>
+<p><b>看受力</b><a href="https://www.platinumgames.com/official-blog/article/6647">《猎天使魔女 2》受击对照 ↗</a>　看敌人能否单独演出上挑、推开和下压的区别。</p>
+<p><b>看手感</b><a href="https://www.supergiantgames.com/blog/hades-the-high-speed-update-patch-notes/">《哈迪斯》连招输入调整 ↗</a>　后续实操时，检查上一刀收势前按下一刀能否顺畅接上。</p>
+</aside></main>
+<script type="module" src="./review.js"></script>
+</html>

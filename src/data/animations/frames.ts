@@ -29,6 +29,7 @@ export const ACTOR_ATLAS = Object.freeze({
   castStart: 8, jumpStart: 12, dash: 14,
 });
 
+export const PLAYER_RUN=Object.freeze({speed:48,boost:1.5});
 export const ACTION_SAMPLING = Object.freeze({
   // World distance per full left/right cycle, shared by locomotion and foot planting.
   walkCycle: 26, runCycle: 32,

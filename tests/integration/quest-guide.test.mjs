@@ -42,8 +42,8 @@ test('公会与艾拉按身份定位，缺少目标时不借用其他 NPC', () =
 test('装备目标与清单按相同优先级消去，齐备后回公会', () => {
   const start = query(ST.GEAR);
   assert.equal(start.target.label, '铁匠·格伦');
-  assert.deepEqual(start.view.lines, ['短剑→格伦（12 金）\n旧装→莉莉（8 金）', '火球→露娜（免费）']);
-  assert.equal(start.view.progress, '主线 1 / 9 · 金币 11');
+  assert.deepEqual(start.view.lines, ['短剑→格伦（12 铜币）\n旧装→莉莉（8 铜币）', '火球→露娜（免费）']);
+  assert.equal(start.view.progress, '主线 1 / 9 · 铜币 11');
   assert.equal(query(ST.GEAR, { hasSword: true }).target.label, '杂货商·莉莉');
   const equipped = { hasSword: true, hasOutfit: true };
   const magic = query(ST.GEAR, equipped);

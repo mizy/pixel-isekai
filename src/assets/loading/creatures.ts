@@ -24,9 +24,19 @@ export async function loadCreatureSheets(
   await Promise.all(
     Object.entries(registry).map(async ([kind, entry]) => {
       if (!isCreatureId(kind) || (only !== undefined && only !== kind)) return;
+      const pack = await fetch(base + 'chapter-one/' + kind + '.json')
+        .then(r => r.ok ? r.json() : null).catch(() => null) as
+        {file:string;hash:string;rig:CreatureRig} | null;
+      if (!pack?.rig || pack.file !== entry.file || pack.hash !== entry.hash) return;
       const image = await optional(base + 'monsters/rigs/' + entry.file);
       if (!image || !(image.naturalWidth > 0 && image.naturalHeight > 0)) return;
-      const rig = entry.rig as CreatureRig;
+      const rig = pack.rig;
+      for(const clip of rig.clips){
+        const byBone:Record<string,typeof clip.keys[number][]>=Object.create(null);
+        for(const key of clip.keys)(byBone[key.bone]??=[]).push(key);
+        Object.defineProperty(clip,'byBone',{value:Object.freeze(Object.fromEntries(
+          Object.entries(byBone).map(([id,keys])=>[id,Object.freeze(keys)])))});
+      }
       if (
         Object.values(rig.parts).some(
           (p) => p.x + p.width > image.naturalWidth || p.y + p.height > image.naturalHeight,

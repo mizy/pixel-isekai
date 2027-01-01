@@ -1,7 +1,7 @@
-import { clothingLook, isWeaponId } from '../../data';
+import { clothingCuts, clothingLook, isWeaponId } from '../../data';
 import { drawActor } from '../../animation';
 import type { Assets } from '../../assets';
-import { drawCastPortrait } from '../components/paint';
+import { drawHdPortrait,portraitHdImage } from '../../assets';
 import { journal as j, slot } from '../inventory/journal';
 import type { Paint } from '../inventory/paint';
 import { type InventoryView, type Rect } from '../inventory/view';
@@ -19,7 +19,8 @@ export function portrait(c:CanvasRenderingContext2D,a:Assets,p:Paint,actor:numbe
   c.beginPath();c.arc(x,y,size/2+2,0,Math.PI*2);
   c.fillStyle=j.foil;c.fill();
   c.beginPath();c.arc(x,y,size/2,0,Math.PI*2);c.clip();
-  if(a.cast)drawCastPortrait(c,a.cast,actor,x-size/2,y-size/2,size);
+  const hd=actor<2?portraitHdImage(a,actor===0?16:0):null;
+  if(hd)drawHdPortrait(c,hd,x-size/2,y-size/2,size);
   else {
     p.fill(x-size/2,y-size/2,size,size,j.header);
     drawActor(c,actor,x,y+size*.38,{sheets:a.actors,dir:'down',time:0,phase:0,stride:0,moving:false},size/36);
@@ -40,6 +41,7 @@ export function drawTraveler(c:CanvasRenderingContext2D,a:Assets,v:InventoryView
   const weapon = v.current?.id;
   drawActor(c,v.hero.actor,x,164,{
     sheets:a.actors,dir:'down',time,phase:0,stride:0,moving:false,clothing:clothingLook(v.kit?.bag),
+      wardrobe:clothingCuts(v.kit?.bag),
     offhand: v.offhand,
     weapon: weapon && !v.sheathed && isWeaponId(weapon) ? weapon : undefined,
   },v.offhand && !v.sheathed ? 3.2 : 3.6);

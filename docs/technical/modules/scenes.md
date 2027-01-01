@@ -153,6 +153,21 @@ P3-A：`overworld/valleyPainting` 用本页 data 中的坐标和只读 questChoi
 
 玩家姿态从会话当前衣裤取得 `clothing`，不从面板光标、背包副本或居民状态推断。旧档无穿戴信息时仍绘制原形象。
 
+overworld 的可选 book 沿用 UI.PauseView 当前页，传给暂停画面。街区人物按已提交的 witnessed、warnedBy 显示示警或迎击，未确认目标不显示朝向敌人的长枪。场景没有历史写权限，依赖不变。
+
 ## [技能与衣裤共鸣](../../decisions/017.md)
 
 overworld 复用 arcFx 的只读坐标。bolt、needle、return 按射线绘制，orbit、meteor、hive、crystal、dial 和 flame 按命中半径绘制。轨迹与衣裤光效共用 18 条上限，低细节减少采样，suppressImpacts 不绘制。没有新计时器或判定回调。
+
+## 第一章演出
+
+```mermaid
+flowchart LR
+  A[游戏会话] -->|存档帧号与输入| B[createArrival]
+  B --> C[creditAt]
+  D[演出工厂] -->|选镜帧号| C
+  C --> E[streetStage / paintCredit]
+  B -->|结束| F[会话进入公会]
+```
+
+工厂从 scenes 公开入口取得 creditFilm、采样和绘制函数。工厂预览不持有游戏存档。会话负责恢复进度，五日演出结束后由公会对话结算预支，渲染不发放奖励。

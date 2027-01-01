@@ -39,8 +39,8 @@ test('Mira distinguishes registration, exact reserve, shortfall and active commi
   const intro = talk('mira', { stage: ST.WAKE });
   assert.equal(intro.after, 'register');
   assert.equal(intro.lines.length, 5);
-  assert.match(intro.lines[0], /^欢迎来到晨星冒险者公会/);
-  assert.match(intro.lines[4], /^正好 20 金币/);
+  assert.match(intro.lines[0], /印泥/);
+  assert.match(intro.lines[2], /二十枚铜币.*短剑十二.*八枚/);
   const exact = talk('mira');
   assert.equal(exact.after, null);
   assert.equal(exact.lines[1], '缺短剑');
@@ -49,10 +49,11 @@ test('Mira distinguishes registration, exact reserve, shortfall and active commi
   assert.deepEqual(short.lines.slice(1), exact.lines.slice(1));
   const report = talk('mira', { stage: ST.REPORT });
   assert.equal(report.after, 'startClear');
-  assert.match(report.lines[1], /镇东农田.*史莱姆.*金箭头/);
+  assert.match(report.lines[1], /镇东农田.*三只史莱姆/);
   const active = talk('mira', { stage: ST.CLEAR, kills: 2 });
   assert.equal(active.after, null);
-  assert.equal(active.lines[0], '清剿委托还在：魔物 2/3。J 普攻，K/L/U 使用已装备技能；别硬扛。');
+  assert.match(active.lines[0], /还差1只/);
+  assert.equal(talk('mira',{stage:ST.CLEAR,kills:3}).after,'settleClear');
 });
 
 test('sales require registration and enough coins, existing gear changes the destination', () => {
@@ -73,7 +74,7 @@ test('Geln only offers the side quest once and respects both endings', () => {
     const plan = talk('geln', { ...armed, side });
     assert.equal(plan.after, 'forge');
     assert.match(plan.lines[0], text);
-    assert.match(plan.lines[1], /金币买.*魔物.*强化/);
+    assert.match(plan.lines[1], /铜币买.*魔物.*强化/);
     assert.doesNotMatch(plan.lines[1], /锻造|打造/);
   }
 });
@@ -81,9 +82,10 @@ test('Geln only offers the side quest once and respects both endings', () => {
 test('Aila grants rewrite at one stage and reports current progress afterwards', () => {
   assert.equal(talk('aila', { stage: ST.DUNGEON_DOOR }).after, null);
   const meeting = talk('aila', { stage: ST.AILA });
-  assert.equal(meeting.lines.length, 9);
+  assert.match(meeting.lines.join(''),/地图.*山脊.*墨锚.*封条/);
   assert.equal(meeting.after, 'unlockRewrite');
-  assert.match(meeting.lines.at(-1), /点画笔或按 F/);
+  assert.match(meeting.lines.at(-1), /卷轴和墨/);
+  assert.doesNotMatch(meeting.lines.join(''),/480|重置|画布|像素/);
   assert.doesNotMatch(meeting.lines.join(''), /按 L/);
   for (const [stage, hint] of [[ST.ANCHORS, /占下两处/], [ST.DUNGEON, /哥布林王/]]) {
     const plan = talk('aila', { stage, captured: 2 });
@@ -99,11 +101,11 @@ test('optional lines append in story order without leaking into later calls', ()
   assert.equal(talk('luna').after, 'learnFire');
   const lesson = talk('luna', { fireLearned: true, rewriteUnlocked: true, epilogue: true });
   assert.equal(lesson.after, null);
-  assert.match(lesson.lines[3], /像素改写/);
-  assert.match(lesson.lines[3], /点画笔或按 F/);
-  assert.doesNotMatch(lesson.lines[3], /按 L/);
-  assert.match(lesson.lines[4], /老师今天/);
-  assert.equal(talk('luna', { fireLearned: true }).lines.length, 3);
+  assert.match(lesson.lines[2], /像素改写/);
+  assert.match(lesson.lines[2], /点画笔或按 F/);
+  assert.doesNotMatch(lesson.lines[2], /按 L/);
+  assert.match(lesson.lines[3], /老师让我/);
+  assert.equal(talk('luna', { fireLearned: true }).lines.length, 2);
   const soup = talk('rosa', { firstPageFinalized: true, epilogue: true });
   assert.equal(soup.after, 'restore');
   assert.match(soup.lines[2], /昨晚我梦见/);
@@ -217,6 +219,13 @@ test('patrol reward rechecks loss before dialogue settles, then commits two poin
   restored.session.story.restore(roundTrip.flags);
   restored.session.capturedStrongholds = () => owned;
   restored.session.progression.restore({ ...restored.session.progression.read(), skillPoints: roundTrip.skillPoints });
+  restored.open('mira');
+  const oldOrder=restored.events.at(-1);
+  assert.match(oldOrder.lines.join(''),/旧营地/);
+  oldOrder.finish();
+  oldOrder.finish();
+  assert.equal(restored.session.quest.errands.mira_old_order,'inspect');
+  assert.equal(restored.events.filter(e=>e==='save').length,1);
   restored.open('mira');
   assert.equal(restored.events.at(-1).finish, undefined);
   assert.equal(restored.session.progression.read().skillPoints, 2);

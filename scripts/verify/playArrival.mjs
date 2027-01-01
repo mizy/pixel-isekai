@@ -46,19 +46,15 @@ export async function playArrival({
     s.heroCivilLoaded && s.heroSheet === 'civil' && s.heroPortrait === 16,
     { heroCivilLoaded: s.heroCivilLoaded, heroSheet: s.heroSheet, portrait: s.heroPortrait },
   );
-  const cast = await page.evaluate(() => {
-    const { game, assets } = window.__pixelIsekai;
-    return [
-      assets.cast.naturalWidth,
-      assets.cast.naturalHeight,
-      new Set(game.npcs.map((n) => n.portrait)).size,
-    ];
+  const residents=await page.evaluate(()=>{
+    const {game,assets}=window.__pixelIsekai;
+    const actors=assets.actors;
+    const ids=actors.skins.slice(2).map((_,i)=>actors.clips.owner(i+2));
+    return {ids,registered:game.npcs.every(n=>ids.includes(n.id)),
+      portraits:['hero','hero-civil'].every(id=>assets.portraitsHd[id]?.naturalWidth===512)};
   });
-  check(
-    '4x4 portrait atlas and 14 distinct NPC identities',
-    cast[0] >= 1024 && cast[0] === cast[1] && cast[2] === 14,
-    cast,
-  );
+  check('shared parts and 23 distinct NPC identities',residents.registered&&residents.portraits&&
+    new Set(residents.ids).size===23,residents);
   await step('title');
 
   await logicalClick(240, 124);

@@ -40,7 +40,7 @@ test('town content references keep stage, progress, optional lines and fallback 
 
 const pose = Object.freeze({ dir: 'left', moving: true, stride: -0.125, time: 0, phase: 0 });
 const hero = { width: 384, height: 384 };
-const sheets = { hero, skill: { width: 384, height: 384 }, walk: { width: 768, height: 384 } };
+const sheets = { hero, skill: { width: 384, height: 384 }, skins: [,,{ sheet: hero }] };
 
 test('each gait step and strike direction resolves inside its intended atlas row', () => {
   const { ACTOR_ATLAS: atlas, ACTION_SAMPLING: sampling } = data;
@@ -79,8 +79,9 @@ test('atlas references retain action precedence, directional rows and negative s
     assert.deepEqual([sample.sx, sample.sy], [(frame % 4) * 96, Math.floor(frame / 4) * 96]);
   }
   const back = sampleActorFrame(sheets, 2, { ...pose, dir: 'up' }, 1);
-  assert.equal(back.sheet, sheets.walk);
-  assert.deepEqual([back.sx, back.sy], [672, 192]);
+  assert.equal(back.sheet, sheets.skins[2].sheet);
+  assert.equal(sampleActorFrame(sheets, 3, pose, 1).sheet, undefined);
+  assert.deepEqual([back.sx, back.sy], [0, 0]);
 });
 
 test('missing skill region falls back to outfit, missing body rejects rig, invalid anchor uses chest', () => {

@@ -132,7 +132,11 @@ export function presentationFor(game: PlayState): Presentation {
       return Math.atan2(aim.y, aim.x);
     },
     get swingContact() { return game.actions.swingContact; },
-    get npcs() { return game.valley ? empty : game.npcs; },
+    get npcs() {
+      if(game.valley)return empty;
+      return game.areas.id()==='world'&&game.assets?.roomArt?.['morningstar-guild']&&!game.prologue?.arrival?
+        game.npcs.filter(n=>n.id!=='mira'):game.npcs;
+    },
     get motionTime() { return game.entities.motionTime(); },
     get exits() { return game.entities.exits(); },
     get monsters() { return monsters(game.valley?.monsters ?? game.monsters); },
@@ -198,6 +202,7 @@ export function presentationFor(game: PlayState): Presentation {
     get reviveFxT() { return game.reviveFxT; },
     get cutsceneFlash() { return game.cutsceneFlash; },
     get mapVisible() { return game.mapVisible; },
+    get book(){return game.chronicle.read();},
     get pauseSel() { return game.pauseSel; },
     get pauseConfirm() { return game.pauseConfirm; },
     get endingSel() { return game.endingSel; },

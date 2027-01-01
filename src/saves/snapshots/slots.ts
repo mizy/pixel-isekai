@@ -74,12 +74,14 @@ export interface SaveFlags {
 export type RegionSave = Readonly<{ id: typeof VALLEY.id | InteriorId; district?:string; studio?:import('../../data').StudioKey; x: number; y: number }>;
 
 export interface SaveData {
+  street?: import("./street").StreetSave;
   version: number;
   savedAt: number;
   slot: number;
   playTime: number;
   worldProps?: readonly Readonly<{id:string} & ({gone:true}|{gone:false;x:number;y:number})>[];
   garden?: import('../../data').GardenSave;
+  creditFrame?: number;
   arrival?: 'fall'|'bridge'|'after'|'escort'|'guild';
   prologueSeen: boolean;
   prologueMode: 'none' | 'watched' | 'skipped';
@@ -121,6 +123,7 @@ export interface SaveData {
   quest: {
     stage: number;
     kills: number;
+    errands?:import('../../quests').Errands;
     herbsPicked: number;
     totalKills: number;
     edgeTouched: number;

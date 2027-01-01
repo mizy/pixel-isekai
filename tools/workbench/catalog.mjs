@@ -42,7 +42,7 @@ const actors = {
   'hero-four': ['hero', '主角', '基础动作'],
   'hero-sword': ['hero', '主角', '铁剑三连击'],
   stride: ['hero', '主角', '足底锁定'],
-  mira: ['mira', '米拉', '正面步态'],
+  mira: ['mira', '米拉', '高清八向'],
   broken_thread_knight: ['broken_thread_knight', '断线骑士', '角色动作'],
   bristle_boar: ['bristle_boar', '野猪', '角色动作'],
 };

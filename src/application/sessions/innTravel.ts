@@ -1,10 +1,10 @@
 import { COLOR, INTERIORS, type InteriorId } from '../../data';
 import { INTERIOR_ART_LAYOUTS, createInteriorRoom } from '../../world';
-import {createDistrict,atPassage} from './district';
+import {atPassage} from './district';
 import { sessionPort } from './ports';
 
 export const innTravelPort=sessionPort([
-  'hours','areas','player','assets','motion','conversation','resetScene','camToPlayer','world','activeSlot',
+  'quest','quests','say','saveNow','chronicle','areas','player','assets','motion','conversation','resetScene','camToPlayer','world','activeSlot',
   'collectSave','persistSnapshot','addToast','npcs','openNpcDialogue','exitInn','handleObject',
 ],['mode','bannerT','toasts','thought','fadeIn']);
 
@@ -36,7 +36,7 @@ export function createInnTravel(s:ReturnType<typeof innTravelPort>) {
     const returnPos=validHome(home,id)?{x:home.x,y:home.y}:{x:gate.x,y:gate.y};
     if(!validHome(returnPos,id) || !s.areas.enterInn({data,returnPos:Object.freeze(returnPos)},id))return false;
     if(id==='morningstar-guild'&&local.district&&s.assets.districtArt?.street&&s.assets.districtArt[local.district]){
-      const district=createDistrict(s.hours);
+      const district=s.chronicle.enter();
       if(district.set(local.district)){
         s.areas.changeRoom(district.data,district);
         switchScene(district.data.circleBlocked(local.x,local.y,5)?district.data.entry:local);
@@ -74,7 +74,10 @@ export function createInnTravel(s:ReturnType<typeof innTravelPort>) {
     if(!visit||s.mode!=='play')return;
     if(visit.district){
       const next=visit.district.door(s.player);
-      if(!next)return;
+      if(!next){
+        if(visit.district.aid(s.player))s.addToast('你驱走了史莱姆');
+        return;
+      }
       if(next.space==='hall')s.areas.changeRoom(createInteriorRoom(visit.id));
       else if(!s.assets.districtArt?.[next.space]||!visit.district.set(next.space)){
         s.addToast('街区资源未加载，请重试',COLOR.red);return;
@@ -83,12 +86,19 @@ export function createInnTravel(s:ReturnType<typeof innTravelPort>) {
       return;
     }
     if(visit.id==='morningstar-guild'&&atPassage(s.player)&&s.assets.districtArt?.street){
-      const district=createDistrict(s.hours);
+      const district=s.chronicle.enter();
       s.areas.changeRoom(district.data,district);
       switchScene(district.data.entry);
       return;
     }
     const target=visit.data.target(s.player);
+    if(!target&&s.mode==='play'&&visit.id==='moon-deer-tavern'&&s.quest.errands?.tavern_lost_item==='ask_3'&&
+      Math.hypot(s.player.x-36,s.player.y-215)<=21){
+      s.say('旅人包',13,['在包带下面，露出一角月纹铜扣。'],()=>{
+        if(s.quests.errands.event('tavern_lost_item','inspect_pack'))s.saveNow();
+      });
+      return;
+    }
     if(!target || s.mode!=='play')return;
     if(target==='exit'){s.exitInn();return;}
     if(target==='board'||target==='anvil'){const original=s.world.objectInteractables.find(o=>o.id===target);if(original)s.handleObject(original);return;}

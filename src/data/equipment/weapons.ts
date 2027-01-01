@@ -1,3 +1,4 @@
+import {blades} from './chapter-one';
 import { HUNT_CAPACITY, readHuntRoll, type HuntRoll } from './hunt';
 import { freezeData } from '../schemas/catalog';
 /**
@@ -43,6 +44,8 @@ interface WeaponSpec {
   readonly stroke?: BrushStroke;
   readonly id: string;
   readonly family: WeaponFamily;
+  readonly grip?: 'single'|'paired';
+  readonly swordStyle?: 'crescent';
   readonly name: string;
   /** 行囊/图标表索引（assets/ui/icons.png，16×16/格） */
   readonly icon: number;
@@ -87,7 +90,7 @@ type CatalogRow = WeaponSpec & (
 
 const catalog = freezeData([
   {
-    id: 'apprentice_sword',
+    id: 'apprentice_sword', grip:'single',
     family: 'sword',
     name: '学徒短剑',
     icon: 4,
@@ -105,7 +108,7 @@ const catalog = freezeData([
     desc: '裂痕短剑 · 均衡 3 段连击，第 3 段收招重击',
   },
   {
-    id: 'iron_sword',
+    id: 'iron_sword', grip:'single', swordStyle:'crescent',
     family: 'sword',
     name: '铁剑',
     icon: 4,
@@ -123,7 +126,7 @@ const catalog = freezeData([
     desc: '重刃 · 攻速较慢，攻击 +5，第 3 段击退与顿帧更重',
   },
   {
-    id: 'gale_dualblade',
+    id: 'gale_dualblade', grip:'paired',
     family: 'sword',
     name: '疾风双刃',
     stroke: { kind: 'circle', name: '泼彩', hint: '第三击环斩四周', color: '#ff99dd' },
@@ -186,9 +189,16 @@ const catalog = freezeData([
     color:'#debc85',accent:'#aaf4d6',desc:'短收势 · 出箭更快、单发和终段伤害较低；购装或普通精英猎装掉落',
   },
 ] as const satisfies readonly CatalogRow[]);
-export type WeaponId = typeof catalog[number]['id'];
+type OriginalWeapon=typeof catalog[number]['id'];
+export type WeaponId = OriginalWeapon | typeof blades[number]['id'];
+export function weaponBase(id:WeaponId):OriginalWeapon {
+  return blades.find(w=>w.id===id)?.base??id as OriginalWeapon;
+}
 export interface WeaponDef extends WeaponSpec { readonly id: WeaponId }
-export const WEAPONS: readonly WeaponDef[] = catalog;
+export const WEAPONS: readonly WeaponDef[] = freezeData([...catalog,...blades.map(({id,name,base})=>{
+  const source=catalog.find(w=>w.id===base)!;
+  return {...source,id,name};
+})]);
 if (new Set(WEAPONS.map(w=>w.id)).size !== WEAPONS.length) throw new Error('Duplicate weapon ID');
 
 export const WEAPON_BY_ID: Readonly<Record<WeaponId, WeaponDef>> = Object.freeze(Object.fromEntries(
@@ -204,7 +214,7 @@ export function isWeaponId(v: unknown): v is WeaponId {
 // Only these grips leave the other hand free. Dual blades also use the sword family.
 export type Offhand = 'wood_shield';
 export function canEquipShield(id: unknown) {
-  return id === 'apprentice_sword' || id === 'iron_sword';
+  return isWeaponId(id) && WEAPON_BY_ID[id].grip==='single';
 }
 export function readOffhand(id: unknown, raw: unknown): { offhand?: Offhand } {
   return canEquipShield(id) && raw === 'wood_shield' ? { offhand: raw } : {};
@@ -440,4 +450,10 @@ export function weaponCopies(raw: unknown, owned: readonly WeaponId[], current: 
       gale_dualblade: owned.includes('gale_dualblade') ? rank(base.gale_dualblade) : 0}),
     ...(valid.some(i => i.serial === selected && i.id === current) ? {selected} : {}),
   });
+}
+
+// Equipping another model of a weapon never changes its pose contract.
+export function weaponPose(id:unknown) {
+  const def=isWeaponId(id)?WEAPON_BY_ID[id]:undefined;
+  return {grip:def?.grip??def?.family,style:def?.swordStyle};
 }

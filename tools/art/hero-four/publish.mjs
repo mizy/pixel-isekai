@@ -2,10 +2,10 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { sample } from 'mz-animate';
 import { readFileSync, writeFileSync, mkdtempSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { swordBody } from '../one-hand/body.mjs';
-import { swordClip } from './sword.mjs';
+import { swordBody } from '../../../art-source/animation/combat/sword/body.mjs';
+import { motionAssets } from '../../../.agents/skills/pixel-character-factory/scripts/motion-assets.mjs';
 import { build } from './rig.mjs';
-import { actions, clip } from './motion.mjs';
+
 const read = (p) => JSON.parse(readFileSync(p));
 mkdirSync('.verify', { recursive: true });
 const root = mkdtempSync('.verify/production-');
@@ -31,10 +31,11 @@ function pack(img, divisor = 2) {
   row = Math.max(row, h);
   return rect;
 }
-for (const dir of ['down', 'up', 'right', 'se', 'ne']) {
+const directions = ['down', 'up', 'right', 'se', 'ne'];
+const inputs = motionAssets('art-source/animation', directions,'hero');
+for (const dir of directions) {
   const path = root + '/' + dir;
-  const cuts = Object.fromEntries([0, 1, 2].map((i) => ['cut' + i, swordClip(dir, i)]));
-  await build(dir, path, { ...cuts, ...(dir === 'down' ? { walk: clip('walk', 'down') } : {}) });
+  await build(dir, path, inputs[dir], true);
   const rig = read(path + '/runtime/runtime.json');
   const ids = {};
   for (const { id } of rig.parts) {
@@ -62,13 +63,8 @@ for (const dir of ['down', 'up', 'right', 'se', 'ne']) {
       }
     ids[id] = parts.push({ id, slot, variants }) - 1;
   }
-  for (const [action, [, n]] of Object.entries({
-    ...actions,
-    cut0: ['', 21],
-    cut1: ['', 21],
-    cut2: ['', 21],
-  })) {
-    if (!rig.clips[action]) continue;
+  for (const [action, track] of Object.entries(rig.clips)) {
+    const n = Math.ceil(track.duration / 40);
     clips[dir + '-' + action] = Array.from({ length: n }, (_, i) => {
       const pose = sample(rig, action, i * 40);
       assert(!pose.errors.length);
@@ -84,17 +80,6 @@ for (const dir of ['down', 'up', 'right', 'se', 'ne']) {
     });
   }
 }
-// Frozen mesh walks are rasterized separately from the rigid skeletons.
-for (const name of ['hero', 'mira']) {
-  const path = 'art-source/hd-pair/front-walk-v5/' + name + '/';
-  const atlas = await loadImage(path + 'atlas.png');
-  clips[name + '-front'] = read(path + 'frames.json').frames.map(({ rect }) => {
-    const cell = createCanvas(704, 1088);
-    cell.getContext('2d').drawImage(atlas, ...rect, 0, 0, 704, 1088);
-    const id = parts.push({ id: name, slot: '', variants: [pack(cell, 5)] }) - 1;
-    return [[id, 576, 1320, 0, 352 / 141, 544 / 218, 70.5, 1041 / 5, 1]];
-  });
-}
 writeFileSync('src/assets/atlases/production.json', JSON.stringify({ parts, clips, swordBody }));
-writeFileSync('public/assets/actors/production.webp', sheet.toBuffer('image/webp', 96));
+writeFileSync((process.env.ACTOR_OUTPUT||'public/assets/actors')+'/production.webp', sheet.toBuffer('image/webp', 96));
 console.log(parts.length, y + row, Object.keys(clips).length);

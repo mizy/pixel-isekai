@@ -125,7 +125,7 @@ test('分解两把备用长枪可支付一次强化的凝胶，满库存保留�
   assert.equal(g.gear.pendingRemoval(),undefined);
 });
 
-test('格伦只按金币卖长枪，拒绝旧打造请求，断写可重试且不会重复扣款',t=>{
+test('格伦只按铜币卖长枪，拒绝旧打造请求，断写可重试且不会重复扣款',t=>{
   const g=setup(t);
   const action={kind:'buy',id:'traveler_spear'};
   const funds=g.items,before=g.gear.read();
@@ -133,7 +133,7 @@ test('格伦只按金币卖长枪，拒绝旧打造请求，断写可重试且�
   const view=g.forgeView();
   assert.equal(view.labels[7],'购买 · 旅者长枪');
   assert.ok(!view.labels.some(label=>/锻造|打造|疾风长枪|锋锐长枪/.test(label)));
-  assert.deepEqual(view.rows.map(r=>[r.name,r.need]),[['金币',18]]);
+  assert.deepEqual(view.rows.map(r=>[r.name,r.need]),[['铜币',18]]);
   assert.equal(g.items,funds);
   assert.equal(g.gear.read(),before);
   g.slots={writeSlot:()=>false};

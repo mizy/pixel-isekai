@@ -213,12 +213,13 @@ export function createInjuryAndLoot(
     }
 
     // 主线：清剿 3 只（仅主世界普通/守卫魔物计入）——委托由米拉在阶段 3 正式派发
+    if(!inDungeon&&m.kind==='bristle_boar'&&!m.elite&&m.homeX===254.5*TILE&&m.homeY===194.5*TILE){
+      if(session.quests?.errands?.event('merchant_boar','target_defeated'))session.saveNow();
+    }
     const clear = session.quests.defeat(role, inDungeon);
     if (clear) {
-      if (clear.reward) {
-        const gained = session.grantReward(clear.reward);
-        defer(() => session.addToast(`清剿委托尾款结清 · ${gained}`, COLOR.gold));
-        defer(() => session.addToast('任务更新：去东边森林深处调查腐朽地牢入口', COLOR.cyan));
+      if (clear.kills===3) {
+        defer(() => session.addToast('三只已清理 · 回公会找米拉结账', COLOR.gold));
         defer(() => session.audio.play('quest'));
         session.saveNow();
       } else {

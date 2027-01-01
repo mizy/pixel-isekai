@@ -4,6 +4,8 @@
 
 公开入口为 `src/quests/index.ts`。允许直接依赖：data、story。
 
+`errandSource(id)` 返回指定已登记支线的配置副本，供 Studio 独立模拟，未知 ID 返回 undefined。
+
 | 契约 | 约束 |
 | --- | --- |
 | 输入 | 已提交的玩法事实、任务状态 |

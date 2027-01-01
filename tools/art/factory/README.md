@@ -29,11 +29,8 @@ flowchart LR
 
 每套五张 2304×1536 RGBA 图集。每行十二格，每格 192×192。方向从南开始依次为西南、西、西北、北、东北、东、东南。脚点 (96,137)。hands、off、tips 按行保存握剑手、副手和剑尖。出手取第七格。实机四向取偶数行。
 
-- 预览比较使用 `compare.html?actor=0`，两边复用招式回放的武器时间轴，按游戏时间同步。
-- 开发版游戏使用 `/?ironPreview=0`，数字是清单中的角色序号。主角装备铁剑后生效，仅替代基础移动和三连击。取消参数即可回到原版。不改伤害、背包和存档。
 - 生成脚本为 `node tools/art/factory/bake.mjs --append '[{"name":"剑士","hair":"363159","coat":"334eb6","scarf":"ffb728","metal":"c2e6ff"}]'`。
 - Blender 通过 `blender -b --factory-startup --python-exit-code 1 -P tools/art/factory/blender.py -- .verify/hero.blend heavy 铁剑主角` 导出模型和第七帧。依赖 PATH 中的 Node。形态键用于审片，游戏图集走同源的 JS 光栅器。模型为自制参数几何。
-- 测试运行 `node --test tools/art/factory/forge.test.mjs`，开发服启动后运行 `node tools/art/factory/verify.mjs http://127.0.0.1:5197/`。百套配色压力测试使用 `node tools/art/factory/bake.mjs --benchmark`，只写 .verify/iron-benchmark。
 
 ## 副作用
 

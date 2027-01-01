@@ -135,12 +135,12 @@ test('adding a gesture to an established hero leaves ordinary movements to the o
   assert.equal(run(request('salute')).live.sheet, run({}).live.sheet);
 });
 
-test('a missing package in a fresh resource batch never samples outside the original cast sheet', () => {
-  const sheet = FAKE_ASSETS.actors.cast;
-  const batch = { cast: sheet, castBack: sheet, walk: sheet, walkBack: sheet };
+test('a missing package in a fresh resource batch never samples an unrelated sheet', () => {
+  const batch = {skins:[]};
   for (const dir of ['right', 'up', 'left', 'down']) {
     for (const moving of [false, true]) {
       const pose = { ...standing, dir, moving, ...request('missing') };
+      assert.equal(animation.sampleActorRig(batch,17,pose,{x:0,y:0},1),null);
       assert.deepEqual(
         animation.sampleActorFrame(batch, 17, pose, 1),
         animation.sampleActorFrame(batch, assets.residentCell(null, {id: 'old', portrait: -1}), pose, 1),

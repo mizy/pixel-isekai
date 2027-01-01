@@ -18,11 +18,36 @@ export function sampleGallery() {
     const draw = ctx.drawImage.bind(ctx);
     const skin = g.assets.actors.skins[cell];
     const joints = new Map();
+    const lib=g.assets.actors.assembly;
+    const hd=lib.bases[['female','child'].includes(lib.cells[cell===1?0:cell].body)?'female':'male'];
+    const parts=Object.values(hd.views).flatMap(v=>v.layers.map(l=>({...l,variants:[l.uv]})));
+    const atlas=hd.source;
     // Inspect actual production draw calls, without a parallel animation implementation.
     ctx.drawImage = (source, ...args) => {
+      if(source===atlas){
+        const [x,y,w,h,,dy]=args;
+        const part=parts.find(p=>p.variants.some(v=>v[0]===x&&v[1]===y&&v[2]===w&&v[3]===h));
+        const id=part?.id;
+        const label={head:'head',nod:'head',body:'chest',nearArm:'shoulder',farArm:'shoulder2',
+          nearHand:'elbow',fist:'elbow',farHand:'elbow2',near:'thigh',far:'thigh2',nearBoot:'knee',farBoot:'knee2'}[id];
+        if(label){
+          const point=v=>ctx.getTransform().transformPoint(new DOMPoint(0,v));
+          joints.set(label,point(0));
+          if(label.startsWith('elbow'))joints.set(label.replace('elbow','hand'),point(dy+h*(id==='fist'?.53:.8)));
+          if(label.startsWith('knee'))joints.set(label.replace('knee','foot'),point(dy+h));
+          // Rigid legs in front/back views have one continuous image. Annotate its midpoint and sole.
+          if(['near','far'].includes(id)&&Object.values(hd.views).some(v=>
+            v.layers.some(l=>l.uv===part.uv)&&!v.layers.some(l=>l.id===id+'Boot'))){
+            joints.set(label.replace('thigh','knee'),point(dy+h/2));
+            joints.set(label.replace('thigh','foot'),point(dy+h));
+          }
+          const a=joints.get('thigh'),b=joints.get('thigh2');
+          if(a&&b)joints.set('hip',new DOMPoint((a.x+b.x)/2,(a.y+b.y)/2));
+        }
+      }
       if (source === skin.sheet) {
         const [x, y] = args;
-        const v = [skin.front, skin.back, skin.side][Math.floor(y / 48)];
+        for(const v of [skin.front,skin.back,skin.side]) {
         const matrix = ctx.getTransform();
         for (const [name, part] of Object.entries({
           head: v.head,
@@ -37,7 +62,7 @@ export function sampleGallery() {
           thigh2: v.far.thigh,
           knee2: v.far.boot,
         })) {
-          if (part.x !== x) continue;
+          if (part.x !== x||part.y!==y) continue;
           joints.set(name, matrix.transformPoint(new DOMPoint()));
           if (name.startsWith('elbow') || name.startsWith('knee')) {
             const end = name.replace('elbow', 'hand').replace('knee', 'foot');
@@ -49,6 +74,7 @@ export function sampleGallery() {
             );
           }
         }
+      }
       }
       draw(source, ...args);
     };
@@ -191,15 +217,13 @@ export function sampleGallery() {
     [2, '红发'],
     [6, '长裙'],
   ]) {
-    const clip = g.assets.actors.clips.find(cell, 'walk');
     for (const [dir, title] of [
       ['down', '正面'],
       ['right', '侧面'],
       ['up', '背面'],
     ]) {
       sample(label + ' · ' + title, 8, (ctx, i) => {
-        const frame = clip.sample(dir, i / 8, 0);
-        ctx.drawImage(frame.sheet, frame.sx, frame.sy, 96, 96, 0, 0, 192, 192);
+        window.__pixelIsekai.drawPose(ctx,cell,{dir,phase:0,stride:i/8,time:i/8,moving:true});
       });
     }
   }
@@ -228,7 +252,7 @@ article{background:radial-gradient(ellipse at 50% 65%,#354468,#161e36 75%);borde
 i{display:none;width:100%;height:100%;background-position:inherit}.inspect i{display:block}div{margin:auto;width:192px;height:192px;image-rendering:pixelated}img{width:100%}span{color:#91e6ed;font:14px monospace}
 </style><small>PIXEL ISEKAI　 /　 WEB</small><h1>晨星镇 · 动作校样</h1>
 <header><button id="toggle">暂停</button> <button id="next">下一帧 →</button> <button id="contact">命中帧</button> <button id="bones">显示骨骼</button>　<span id="tick"></span></header>
-<p>前三排共用一套动作，第 6 帧为命中。格挡和躲闪仅演示姿势。开启骨骼可查看 15 个关节点，青色为近侧，紫色为远侧，金色为武器。红发与长裙居民展示三视图烘焙。怪物按行走、待机、攻击、施法、受击顺序展示图集。统一慢放。</p>
+<p>前三排共用一套动作，第 6 帧为命中。格挡和躲闪仅演示姿势。开启骨骼可查看 15 个关节点，青色为近侧，紫色为远侧，金色为武器。红发与长裙居民展示三视图实时组装。怪物按行走、待机、攻击、施法、受击顺序展示图集。统一慢放。</p>
 ${strips.map(({ name, n, src, bones }, i) => ([0, 5, 10, 15, 26, 29, 32, 36].includes(i) ? (i ? '</section>' : '') + '<section>' : '') + '<article><div data-n="' + n + '" style="background-image:url(' + src + ')">' + (bones ? '<i style="background-image:url(' + bones + ')"></i>' : '') + '</div>' + name + '　<span></span></article>').join('')}</section>
 <b>WEBGPU　/　游戏实景</b>${['day', 'night', 'dungeon'].map((id) => '<p><img src="webgpu-' + id + '.png" alt="' + id + '"></p>').join('')}
 <script>

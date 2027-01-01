@@ -7,7 +7,7 @@ import { HudView } from './rules';
 import { createSnapshotReader, type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 
 export const sceneQueriesPort = sessionPort(
-  ['propHistory','progression','areas', 'pages', 'audio', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'camera', 'world',
+  ['assets','prologue','propHistory','progression','areas', 'pages', 'audio', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'camera', 'world',
     'saveImport', 'drops', 'respawnCanvas', 'conversation', 'combatEvents', 'clearMonsterFrames',
     'entities', 'disposePlayer', 'suppressImpacts', 'particles', 'arcFx', 'floaters',
     'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'activeSceneId', 'simTick', 'time',
@@ -32,7 +32,8 @@ export function createSceneQueries(
       camera: { x: session.viewX, y: session.viewY },
       viewport: { width: session.viewW, height: session.viewH },
       player: session.player,
-      npcs: sceneId === 'world' ? session.npcs : [],
+      npcs: sceneId!=='world'?[]:session.prologue?.arrival||!session.assets?.roomArt?.['morningstar-guild']?
+        session.npcs:session.npcs.filter(n=>n.id!=='mira'),
       motionTime: session.entities.motionTime(),
       exits: session.entities.exits(),
       paperExit: session.areas.valley()?.studio?.paper?.read(session.time),

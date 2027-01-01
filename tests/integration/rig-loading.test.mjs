@@ -343,8 +343,10 @@ test('invalid paths, oversized or fractional regions and out-of-sheet pixels fai
 for (const [actorId, cell] of [['mira', 2], ['rosa', 6]]) {
   test(actorId + ' can add a gesture to the published walk cell without claiming a new resident', async () => {
     const { readFile } = await import('node:fs/promises');
-    const manifest = JSON.parse(await readFile('src/assets/atlases/resident' + cell + '.json', 'utf8'));
-    const walk = { actorId: manifest[0].actorId, cell, image: 'actors/residents/' + cell + '.png', manifest };
+    const {readResidentSources}=await import('../../scripts/ai-art/bake-residents.mjs');
+    const {bakeResident}=await import('../../tools/skeleton/resident-walk.mjs');
+    const {manifest}=bakeResident(cell,readResidentSources());
+    const walk = { actorId: manifest[0].actorId, cell, image: 'fixture/' + cell + '.png', manifest };
     const clips = await loadActorClips([walk], async () => ({ naturalWidth: 768, naturalHeight: 288 }));
     const project = applyCommands(createProject(), [
       { op: 'character', cell, weapon: 'none' },
@@ -367,8 +369,9 @@ for (const [actorId, cell] of [['mira', 2], ['rosa', 6]]) {
 test('the complete default town cast loads through the workshop validator and uses the authored arm', async () => {
   const { townRigs } = await load('assets');
   const library = await loadActorRigs(townRigs, Array(cell).fill(base), noImage);
-  assert.equal(townRigs.length, cell - 2);
-  for (let i = 2; i < cell; i++) {
+  const {createWorldQuery}=await load('world');
+  assert.deepEqual(new Set(townRigs.map(r=>r.actorId)),new Set(createWorldQuery().npcSpawns.map(r=>r.id)));
+  for (const {cell:i} of townRigs) {
     const actor = library.find(i);
     const gesture = actor.motion('greet');
     assert.equal(gesture.loop, false);

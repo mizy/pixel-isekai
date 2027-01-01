@@ -28,6 +28,18 @@ export function createInteraction(
       const anchors=session.capturedStrongholds().length;
       const protect=protectsStarterBridge(session.quest.stage, session.flags.firstKill);
       if(session.pages.nearest(session.player,anchors,session.day,session.hours,protect)?.id!==target.id)return;
+      if(target.id==='page_bridge'&&!session.pages.has('learn_bridge')){
+        if(session.quest.stage<ST.DUNGEON_DOOR)return;
+        session.say('窗台上的小满',21,['喵——','水里漂来一截树枝。小满往后缩，爪子勾在最后一块木板上。','你捡起岸边的半截炭，顺着石槽，把断开的那条线接上。'],()=>{
+          if(session.pages.has('learn_bridge'))return;
+          session.pages.paint('bridge',anchors,()=>false,false);
+          session.burst(target.x,target.y,'#72ffe0',14);
+          session.audio.play('scroll');
+          session.addToast('小满踩过新木板，鞋面上多了两枚湿爪印。',COLOR.gold);
+          session.saveNow();
+        });
+        return;
+      }
       if(target.id==='page_home'){
         session.vitals.refill();
         session.say('窗台上的小满',21,session.pages.home());
@@ -67,6 +79,7 @@ export function createInteraction(
       session.garden.picked(target,session.player,session.npcs,session.world.circleBlocked);
       const gained = session.grantReward({ herb: 1 });
       session.quests.gatherHerbs(1);
+      if(session.quests?.errands?.event('missing_herbs',target.id))session.saveNow();
       session.addToast(gained, COLOR.green);
       session.addFloater(target.x, target.y - 14, '+月光草', '#b8ffd0');
       session.burst(target.x, target.y - 6, '#c8ffe0', 8);
@@ -119,11 +132,11 @@ export function createInteraction(
 
   function gearStatusLine(): string {
     const parts = [
-      session.equipment.sword ? '短剑 ✓' : '短剑（格伦 12 金币）',
-      session.hasAdventurerOutfit() ? '旧冒险装 ✓' : '旧冒险装（莉莉 8 金币）',
+      session.equipment.sword ? '短剑 ✓' : '短剑（格伦 12 铜币）',
+      session.hasAdventurerOutfit() ? '旧冒险装 ✓' : '旧冒险装（莉莉 8 铜币）',
       session.flags.fireLearned ? '火球 ✓' : '火球（露娜 · 免费）',
     ];
-    return `置办进度：${parts.join(' · ')} · 金币 ${session.items.coin}`;
+    return `置办进度：${parts.join(' · ')} · 铜币 ${session.items.coin}`;
   }
 
   /** 格伦：花 12 金币买学徒短剑（真实扣款；买后 J 解锁） */
@@ -131,7 +144,7 @@ export function createInteraction(
     if (session.equipment.sword) return;
     if (!session.inventory.spend({ coin: SWORD_PRICE })) {
       session.addToast(
-        `金币不足：学徒短剑要 ${SWORD_PRICE} 金币（现有 ${session.items.coin}）。`,
+        `铜币不足：学徒短剑要 ${SWORD_PRICE} 铜币（现有 ${session.items.coin}）。`,
         COLOR.gold,
       );
       session.audio.play('menu');
@@ -154,7 +167,7 @@ export function createInteraction(
     if (session.hasAdventurerOutfit()) return;
     if (!session.inventory.spend({ coin: OUTFIT_PRICE })) {
       session.addToast(
-        `金币不足：旧冒险装要 ${OUTFIT_PRICE} 金币（现有 ${session.items.coin}）。`,
+        `铜币不足：旧冒险装要 ${OUTFIT_PRICE} 铜币（现有 ${session.items.coin}）。`,
         COLOR.gold,
       );
       session.audio.play('menu');
@@ -166,7 +179,7 @@ export function createInteraction(
     session.vitals.equipCloak(p.level,clothingBenefits(session.equipment.kit).hp);
     session.burst(p.x, p.y - 14, '#7fe7ff', 16);
     session.burst(p.x, p.y - 14, '#b9b2ff', 10);
-    session.addToast(`换上了冒险者行头（-${OUTFIT_PRICE} 金币）· 生命上限 +${CLOAK_HP_BONUS}`, COLOR.cyan);
+    session.addToast(`换上了冒险者行头（-${OUTFIT_PRICE} 铜币）· 生命上限 +${CLOAK_HP_BONUS}`, COLOR.cyan);
     session.addToast('现代冲锋衣已收进行囊 · 可在背包中换穿（小人/头像/立绘同步）', COLOR.text);
     session.audio.play('trade');
     session.audio.play('quest');

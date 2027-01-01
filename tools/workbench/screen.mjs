@@ -10,8 +10,18 @@ export async function screenHost(parent){
     define:{'import.meta.env.PROD':'false'},logLevel:'error',
     plugins:[{
       name:'studio-screen',
-      transformIndexHtml(){
-        return [{tag:'script',attrs:{type:'module',src:'/tools/workbench/live/screen.js'},injectTo:'body'}];
+      transformIndexHtml:{
+        order:'pre',
+        handler(html,ctx){
+          if(ctx.path!=='/index.html')return;
+          const params=new URL(ctx.originalUrl??ctx.path,'http://127.0.0.1').searchParams;
+          // Vite caches inline scripts by pathname. Keep the boot script identical for all queries.
+          const boot=html.replace("import('/src/main.ts')",
+            "(new URLSearchParams(location.search).has('at') ? import('/tools/workbench/live/trial.js') : import('/src/main.ts'))");
+          return {html:boot,tags:params.has('at')?[]:[
+            {tag:'script',attrs:{type:'module',src:'/tools/workbench/live/screen.js'},injectTo:'body'},
+          ]};
+        },
       },
     }],
   });

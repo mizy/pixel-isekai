@@ -3,7 +3,7 @@ import test from 'node:test';
 import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 const {module:{templateClips,templates}}=await runnerImport('./tools/workbench/live/sword-templates.js',{configFile:false});
-const {bindHero,bindResidentSkin}=await load('assets');
+const {bindHero,bindResidentLibrary}=await load('assets');
 const {sampleActorRig}=await load('animation');
 const {canEquipShield,WEAPONS}=await load('data');
 const {module:{weaponBranch}}=await runnerImport('./tools/workbench/live/weapon-branches.js',{configFile:false});
@@ -11,7 +11,7 @@ const {module:{weaponBranch}}=await runnerImport('./tools/workbench/live/weapon-
 test('同分支共享招式，双刃和其他握法隔离，未知装备不自动分配',()=>{
   const single=weaponBranch('iron_sword');
   assert.deepEqual(single,weaponBranch('apprentice_sword'));
-  assert.deepEqual(single.forms,['pursuit','starfall','base']);
+  assert.deepEqual(single.forms,['breakthrough','pursuit','starfall','base']);
   assert.notEqual(weaponBranch('gale_dualblade').key,single.key);
   assert.equal(weaponBranch('unknown'),undefined);
   for(const w of WEAPONS){
@@ -66,7 +66,7 @@ test('星落八向重新采样稳定，剑尖、盾握点和主角居民骨骼�
   globalThis.document={createElement:()=>({getContext:()=>ctx})};
   t.after(()=>{if(before)globalThis.document=before;else delete globalThis.document});
   const hero=bindHero({width:384,height:384});
-  const npc=bindResidentSkin({naturalWidth:720,naturalHeight:144},2);
+  const npc=bindResidentLibrary(hero)[2];
   const atlas={width:4096,height:4096};
   const sheets={hero:atlas,cast:atlas,skill:atlas,production:atlas,skins:[hero,null,npc]};
   const views=['right','se','down','sw','left','nw','up','ne'];
@@ -90,7 +90,7 @@ test('星落八向重新采样稳定，剑尖、盾握点和主角居民骨骼�
 });
 
 test('审片追击逐刀前进，接触后不滑回，重劈离地再落地',async()=>{
-  const {advance,travel,footwork}=await import('../../tools/art/one-hand/advance.mjs');
+  const {advance,travel,footwork}=await import('../../art-source/animation/combat/sword/advance.mjs');
   let stance=0;
   for(const [i,distance] of travel.entries()){
     let prev=0;
@@ -107,4 +107,17 @@ test('审片追击逐刀前进，接触后不滑回，重劈离地再落地',asy
   }
   assert.equal(stance,0);
   assert.ok(advance(3,-.4).y < -18);
+});
+
+test('额外剑招按稳定文件名入库，错误时序和覆盖基础招式均拒绝',async()=>{
+  const {module:{registerForms}}=await runnerImport('./art-source/animation/combat/templates.mjs',{configFile:false});
+  const form=structuredClone(templates.starfall);
+  for(const step of form.steps)step.distance=16;
+  const batch=Object.fromEntries(Array.from({length:100},(_,i)=>['./sword/sample-'+i+'.json',form]));
+  const table=registerForms(batch);
+  assert.equal(Object.keys(table).length,Object.keys(templates).length+100);
+  assert.equal(table['sample-99'].steps.length,4);
+  assert.throws(()=>registerForms({'base.json':form}),/非法/);
+  form.steps[0].keys[2][0]=-1;
+  assert.throws(()=>registerForms({'invalid.json':form}),/时序/);
 });

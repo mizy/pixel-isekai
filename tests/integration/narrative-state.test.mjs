@@ -86,7 +86,19 @@ test('Mira commits once per dialogue and clear rewards survive a save round trip
   assert.equal(session.quest.totalKills, 2);
   assert.deepEqual(quests.defeat('guard', false), { kills: 1, reward: null });
   assert.deepEqual(quests.defeat('normal', false), { kills: 2, reward: null });
-  assert.deepEqual(quests.defeat('normal', false), { kills: 3, reward: { coin: 20, ink: 10 } });
+  assert.equal(quests.settleClear(),null);
+  assert.deepEqual(quests.defeat('normal', false), { kills: 3, reward:null });
+  assert.equal(quests.defeat('normal',false),null);
+  assert.equal(session.quest.stage,ST.CLEAR);
+  const pending=parseSaveJson(JSON.stringify({...defaultSave(0),quest:session.quest,flags:session.flags}),0);
+  assert.equal(pending.ok,true);
+  quests.restore(pending.data.quest);
+  openNpcDialogue({id:'mira'});
+  assert.deepEqual(rewards,[{coin:20},{potion:1}]);
+  finish();
+  finish();
+  assert.deepEqual(rewards,[{coin:20},{potion:1},{coin:20,ink:10}]);
+  assert.equal(quests.settleClear(),null);
   const saved = { ...defaultSave(0), quest: session.quest, flags: session.flags };
   const parsed = parseSaveJson(JSON.stringify(saved), 0);
   assert.equal(parsed.ok, true);
@@ -167,7 +179,7 @@ test('only separate debug fixtures expose writable fields, including invalid inp
   assert.equal('flags' in story, false);
 });
 
-test('loot adapter grants the clear payout before saving and ignores rejected defeats', async () => {
+test('loot adapter saves a pending claim without paying and ignores rejected defeats', async () => {
   const { createInjuryAndLoot } = (
     await runnerImport(resolve('src/application/sessions/injuryAndLoot.ts'), { configFile: false })
   ).module;
@@ -188,6 +200,6 @@ test('loot adapter grants the clear payout before saving and ignores rejected de
   assert.equal(session.flags.firstKill, false);
   killMonster(slime);
   killMonster({ ...slime, role: 'guard' });
-  assert.deepEqual(effects, [{ coin: 20, ink: 10 }, [ST.DUNGEON_DOOR, 3, true]]);
+  assert.deepEqual(effects, [[ST.CLEAR, 3, true]]);
   assert.equal(session.quest.totalKills, 2);
 });

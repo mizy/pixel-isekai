@@ -198,7 +198,7 @@ function inventory(overrides = {}) {
 
 test('行囊隐藏零库存，卷轴提示随页签、设备与持有情况变化', () => {
   const view = inventory();
-  assert.deepEqual(view.items.map((it) => it.name), ['金币', '旧卷轴']);
+  assert.deepEqual(view.items.map((it) => it.name), ['铜币', '旧卷轴']);
   assert.equal(view.readHint, '旧卷轴：按 R 展开阅读（第 0 笔的线索 · 无消耗）');
   assert.equal(inventory({ touch: true }).readHint, '选中旧卷轴后点阅读（无消耗）');
   assert.equal(inventory({ panelTab: 1 }).readHint, null);
@@ -214,13 +214,13 @@ test('装备页展示真实基础伤害和交易报价，切换持有武器不�
   const weapon = { name: '学徒短剑', icon: 4, speed: 1, crit: 0.1, atkBonus: 2 };
   const nextWeapon = { name: '疾风双刃', price: 24, speed: 1.28, crit: 0.22, atkBonus: 3 };
   const facts = { weapon, nextWeapon, swordDamage: 6, nextSwordDamage: 7, panelTab: 2 };
-  const short = inventory({ ...facts, items: { ...items, coin: 20 }, nextPurchase: { error: '缺 金币4', remainingCoins: null } });
-  assert.deepEqual(short.weaponBudget, { coin: 20, purchase: { error: '缺 金币4', remainingCoins: null } });
+  const short = inventory({ ...facts, items: { ...items, coin: 20 }, nextPurchase: { error: '缺 铜币4', remainingCoins: null } });
+  assert.deepEqual(short.weaponBudget, { coin: 20, purchase: { error: '缺 铜币4', remainingCoins: null } });
   assert.equal(short.equips[0].desc, '基础伤害 6→7 · 攻速 ×1→×1.28 · 暴击 10→22%');
   const exact = inventory({ ...facts, items: { ...items, coin: 24 }, nextPurchase: { error: '', remainingCoins: 0 } });
   assert.deepEqual(exact.weaponBudget, { coin: 24, purchase: { error: '', remainingCoins: 0 } });
-  const reserve = inventory({ ...facts, items: { ...items, coin: 24 }, nextPurchase: { error: '需留 8 金币置办行头', remainingCoins: null } });
-  assert.equal(reserve.weaponBudget.purchase.error, '需留 8 金币置办行头');
+  const reserve = inventory({ ...facts, items: { ...items, coin: 24 }, nextPurchase: { error: '需留 8 铜币置办行头', remainingCoins: null } });
+  assert.equal(reserve.weaponBudget.purchase.error, '需留 8 铜币置办行头');
   const owned = inventory({ ...facts, items: { ...items, coin: 0 }, nextOwned: true });
   assert.deepEqual(owned.weaponBudget, { coin: 0, purchase: null });
   assert.match(owned.equips[0].name, /切换/);

@@ -1,5 +1,5 @@
 import { parents } from './rig-validation';
-import { actorClips } from './clips';
+import { residentLooks } from './resident-looks';
 import type { ActorRigSource, RigMotion } from './rig-model';
 
 const bones = Object.freeze(Object.entries(parents).map(([id, parent]) =>
@@ -17,8 +17,8 @@ const greet: RigMotion = Object.freeze({
 });
 
 export const townRigs: readonly ActorRigSource[] = Object.freeze(
-  actorClips.map(({ actorId, cell }) => Object.freeze({
-    version: 1 as const, actorId, cell, baseCell: cell, weapon: 'none' as const,
+  residentLooks.map(({ actorId, cell, baseCell }) => Object.freeze({
+    version: 1 as const, actorId, cell, baseCell, weapon: 'none' as const,
     resident: false, bones, clips: Object.freeze([greet]),
   })),
 );

@@ -1,0 +1,42 @@
+{
+  "looks": {
+    "base": {
+      "name": "标准素体",
+      "slots": {}
+    },
+    "guild": {
+      "name": "公会制服",
+      "slots": {
+        "coat": "guild",
+        "skirt": "guild",
+        "socks": "navy",
+        "shoes": "guild"
+      }
+    },
+    "mira": {
+      "name": "米拉",
+      "slots": {
+        "face": "mira",
+        "hair": "mira",
+        "hat": "mira",
+        "coat": "mira",
+        "skirt": "mira",
+        "shoes": "mira"
+      }
+    },
+    "resident-demo": {
+      "name": "镇民 · 试装",
+      "slots": {
+        "hair": "bob",
+        "coat": "guild",
+        "skirt": "mira",
+        "socks": "navy",
+        "shoes": "guild"
+      },
+      "candidate": true
+    }
+  },
+  "source": "mira",
+  "name": "米拉",
+  "body": "female"
+}

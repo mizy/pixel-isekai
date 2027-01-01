@@ -1,7 +1,9 @@
-import { paintDeparture } from '../../animation';
+import {chapterScenery,chapterCast} from './chapterPainting';
+import {chapterActivity} from './chapterActors';
+import { arrowRain,airLight,chargeLight,paintChapter,paintDeparture } from '../../animation';
 import { createEliteDust } from './eliteDust';
 import { paintProtection } from './protection';
-import { clothingLook, wildKind } from '../../data';
+import { ACTION_SAMPLING,canEquipShield,clothingCuts, clothingLook, wildKind } from '../../data';
 import { wildWarning } from './wildWarning';
 import { drawDiscoveryName, fieldWarning } from './fieldWarning';
 import { wolfWarning } from './wolfWarning';
@@ -74,6 +76,7 @@ export function createActorPainting(
     camY: number,
     overlay = false,
   ): void {
+    if(session.areaId!=='faded-valley')chapterScenery(ctx,session,camX,camY);
     const onScreen = (a: { x: number; y: number }) =>
       a.x > camX - 54 &&
       a.x < camX + session.viewW + 54 &&
@@ -92,10 +95,13 @@ export function createActorPainting(
       list.push({
         y: n.y,
         draw: () => {
-          if (!overlay)
+          const {view,action:motion}=chapterActivity(n.id,n.moving,n.dir,session.player.x-n.x,session.player.y-n.y);
+          const cell=residentCell(session.assets.actors,n);
+          if (!overlay && (!motion||n.customClip||n.flashT>0||!paintChapter(ctx,session.assets.actors,n.id,view,motion,
+            session.time+n.phase,n.x-camX,n.y-camY,.5*WORLD_ACTOR_SCALE)))
             drawActor(
               ctx,
-              residentCell(session.assets.actors, n),
+              cell,
               n.x - camX,
               n.y - camY,
               {
@@ -105,6 +111,7 @@ export function createActorPainting(
                 phase: n.phase,
                 stride: n.animT,
                 moving: n.moving,
+                aimAngle: session.assets.actors?.skins?.[cell] ? n.moveAngle : undefined,
                 customClip: n.customClip,
                 flash: n.flashT > 0,
               },
@@ -189,6 +196,23 @@ export function createActorPainting(
     });
     list.sort((a, b) => a.y - b.y);
     for (const d of list) d.draw();
+    chapterCast(ctx,session,camX,camY);
+    const jump=session.jump,hold=session.charging,weapon=session.weaponDef();
+    if(session.assets.actors&&weapon&&(hold||jump?.attack||session.starStaff==='fire')&&!session.suppressImpacts){
+      const origin={x:session.player.x-camX,y:session.player.y-camY};
+      const pose=heroPose(),a=pose.aimAngle??0;
+      const rig=sampleActorRig(session.assets.actors,session.heroCell(),pose,origin,WORLD_ACTOR_SCALE)?.live;
+      if(rig&&session.starStaff==='fire'&&pose.cast!==undefined&&pose.cast<ACTION_SAMPLING.castWindup)
+        chargeLight(ctx,rig.tip??rig.nearHand,.54,pose.cast/ACTION_SAMPLING.castWindup,'#ff8b39',session.time,'wand',a);
+      if(rig&&hold&&hold.elapsed>.12)
+        chargeLight(ctx,rig.tip??rig.nearHand,.54,hold.elapsed/hold.profile.seconds,weapon.accent,session.time,weapon.family,a);
+      if(rig&&jump?.attack&&(jump.volley||canEquipShield(weapon.id))){
+        const v=jump.volley;
+        if(v)arrowRain(ctx,v.x-camX,v.y-camY,jump.radius??45,-jump.t,v.angle,weapon.accent,session.lowDetail);
+        airLight(ctx,rig.nearHand,origin,1-jump.t/jump.total,v?.angle??a,
+          {x:v?v.x-camX:origin.x,y:(v?v.y-camY:origin.y)-10,radius:jump.radius??36,start:pose.airStart??0},!!v,weapon.accent);
+      }
+    }
     // Draw on both Canvas and GPU overlay after depth ordering: keep the windup
     // visible even in dense foliage.
     for (const m of monsters) {
@@ -289,18 +313,21 @@ export function createActorPainting(
   }
 
   function heroPose() {
-    return battlePose(session.player, {
+    const j=session.jump;
+    const airStart=j?.travelTime?1-j.travelTime/j.total:0;
+    return {airStart,...battlePose(session.player, {
       starStaff:session.starStaff,
       clothing:clothingLook(session.equipment?.kit),
+      wardrobe:clothingCuts(session.equipment?.kit),
       time:session.motionTime ?? session.time,weapon:session.weaponDef()?.id,offhand:session.equipment?.offhand,castFrame,
-      sprint: session.player.moving && session.input.isSprinting(),
+      sprint: session.player.moving,
       charging:session.charging,heavy:session.heavy,
       jumpAttack:session.jump?.attack,
       jump:session.jump?1-session.jump.t/session.jump.total:undefined,
-      aimAngle: session.dash ? Math.atan2(session.dash.vy, session.dash.vx) : session.attackAim,
+      aimAngle: session.dash ? Math.atan2(session.dash.vy, session.dash.vx) : j?.volley?.angle??session.attackAim,
       dash:session.dash?dirFromVec(session.dash.vx,session.dash.vy):undefined,
       pending:session.pendingSkill,hit:session.swingContact,kick:session.kick,defense:session.defense,
-    });
+    })};
   }
 
   /** 高亮血条与名称标识锁定目标，保留角色周围的动作空间。 */

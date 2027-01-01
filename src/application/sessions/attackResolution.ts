@@ -7,14 +7,14 @@ import { present } from './battleFeedback';
 import { spawnSwingSparks } from '../../effects';
 import {
   type createProjectileForecast,
-  createProjectileSweep,
+  chargedReach,createProjectileSweep,
   distinctTargets,
   liveTarget,
   selectSwordTargets,
   swingImpact,
   swingStage,
 } from '../../combat';
-import { strikeFeedback, FIREBALL_LIFETIME, SPELL_EFFECTS, weaponStage, type Projectile } from '../../data';
+import { heavyProfile,canEquipShield,strikeFeedback, ARROW_RANGE, ARROW_SPEED, ARROW_LIFETIME, FIREBALL_SPEED, FIREBALL_LIFETIME, SPELL_EFFECTS, weaponStage, type Projectile } from '../../data';
 import type { PlayState } from './state';
 
 export const attackResolutionPort = sessionPort(
@@ -194,13 +194,27 @@ export function createWeaponStrikes(session: FighterPort<
     const practice=practiceAction('weapon',base.dur/def.speed);
     session.actions?.recordSwing?.(practice, stageIdx);
     session.pages?.relics.capture(practice);
-    if (def.family==='bow') {
-      const speed=(stroke?.kind==='feather'?stroke.speed:280)*(1+.45*(heavy?.power??0));
-      const arrows=session.entities.spawnProjectiles(split && session.entities.canSpawnProjectiles(3)?3:1,(i=0)=>{
-        const angle=i===0?0:i===1?.28:-.28;
+    const pierce=def.family==='bow'&&heavy;
+    const wave=heavy&&canEquipShield(def.id)&&heavy.profile===heavyProfile(def.id);
+    if (def.family==='bow'&&!pierce) {
+      if(stageIdx===2){
+        const target=liveTarget(session.lockTarget,session.activeMonsters());
+        const reach=target?Math.min(ARROW_RANGE,Math.hypot(target.x-p.x,session.monsterCenterY(target)-p.y+10)):ARROW_RANGE;
+        const radius=59,flight=.18/def.speed,x=p.x+fx*reach,y=p.y-10+fy*reach;
+        if(session.actions.launchRain({x,y,fromX:p.x,fromY:p.y,radius,damage,crit:options.crit,practice,color:def.accent},flight)){
+          present(()=>session.spawnSlashArc(x,y,Math.atan2(fy,fx),radius,flight,def.color,def.accent,flight+.17,'rain'));
+        }
+        if(!split)return;
+      }
+      const speed=stroke?.kind==='feather'?stroke.speed:ARROW_SPEED;
+      const pair=stageIdx===1||split;
+      const count=pair&&session.entities.canSpawnProjectiles(2)?2:1;
+      if(split&&count<2)return;
+      const arrows=session.entities.spawnProjectiles(count,(i=0)=>{
+        const angle=count===1?0:(i===0?1:-1)*(split?.28:.045);
         const c=Math.cos(angle),s=Math.sin(angle);
-        return {x:p.x,y:p.y-10,vx:(fx*c-fy*s)*speed,vy:(fy*c+fx*s)*speed,life:.6,trail:0,
-          owner:'player',kind:'arrow',dmg:i?Math.ceil(damage/2):damage,crit:options.crit};
+        return {x:p.x,y:p.y-10,vx:(fx*c-fy*s)*speed,vy:(fy*c+fx*s)*speed,life:ARROW_LIFETIME,trail:0,
+          owner:'player',kind:'arrow',dmg:count===1?damage:i||split?Math.ceil(damage/2):Math.floor(damage/2),crit:options.crit};
       });
       if (arrows) {
         session.progression?.training.group(arrows,practice);
@@ -211,7 +225,11 @@ export function createWeaponStrikes(session: FighterPort<
       return;
     }
     const fullCircle = !!spin || stroke?.kind === 'circle';
-    const strike = { fullCircle, x: p.x, y: p.y, aimX: fx, aimY: fy, range, dot: base.dot, ...(base.thrustWidth ? { thrustWidth: base.thrustWidth } : {}) };
+    const shape=pierce||wave?chargedReach(pierce?'pierce':'wave',heavy?.power??0,range):{...base,range};
+    const reach=shape.range;
+    const width=shape.thrustWidth;
+    const strike = { fullCircle, x:p.x, y:p.y, aimX:fx, aimY:fy,range:reach,dot:shape.dot,
+      ...(width?{thrustWidth:width}:{}) };
     const launch=stageIdx===2 || stroke?.kind==='lift';
     const targets = selectSwordTargets(strike, distinctTargets(session.activeMonsters()), (m) => ({
       x: m.x,
@@ -228,7 +246,9 @@ export function createWeaponStrikes(session: FighterPort<
         : {...options,stun:launch?.55:stageIdx===1?.28:.22,launch};
       if (session.damageMonster(m, damage, 'sword', { ...control, ...(session.progression&&{practice}), color: stroke?.color ?? def.accent }) !== null) hits++;
     }
-    present(() => session.spawnSlashArc(
+    if(pierce||wave)present(()=>session.spawnSlashArc(p.x,p.y-10,Math.atan2(fy,fx),reach,width??base.sweep,
+      def.color,def.accent,pierce?.23:.34,pierce?'pierce':'wave'));
+    else present(() => session.spawnSlashArc(
       p.x + (stroke || spin ? 0 : fx * 8),
       p.y - 10 + (stroke || spin ? 0 : fy * 6),
       Math.atan2(fy, fx),
@@ -261,7 +281,7 @@ export function createWeaponStrikes(session: FighterPort<
     const batch = session.entities.spawnProjectiles(split ? 3 : 1, (index = 0) => {
       const p = session.player;
       const { x: fx, y: fy } = session.aimVec();
-      const speed = 205;
+      const speed = FIREBALL_SPEED;
       const angle=index===0?0:index===1?0.32:-0.32;
       return {
         x: p.x + fx * 16,

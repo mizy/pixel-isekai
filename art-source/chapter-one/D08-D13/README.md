@@ -8,4 +8,4 @@
 - 16个真正八向可编辑方向工程（两人各8），48段正反例；实际MZA 1344帧。5ms连续采摘触点最大误差 4.019e-14px，薇拉整理触点 2.842e-14px、40ms原生样本膝胫与踝关节闭合 4.019e-14px，固定脚底与苗床零漂移。两宽独立HTML实测两人×八方向×三结果、原速慢放逐帧与跨人切换；最新47da8f0c实际角色工厂两宽×两人×八方向×三结果96项均出现动态不同像素，最新补强青蓝草色及保根后重新验收。截图明确标注独立工厂与非正式游戏状态。
 - 复用原居民任务、C02真实三点、园丁照料和现有招手；真实采药判定及库存事务正式游戏负责人持有，候选只表现视觉动作，无游戏奖励。
 
-复现：运行 python3 art-source/chapter-one/D08-D13/pack.py、node art-source/chapter-one/D08-D13/build.mjs（空工程路径）、python3 art-source/chapter-one/D08-D13/pack-review.py vera 以及 nico、node art-source/chapter-one/D08-D13/make-review.mjs、DOT_CHROME=<Chromium> node art-source/chapter-one/D08-D13/browser-check.cjs、同样DOT_CHROME运行 factory-check.mjs，最后重建HTML收录真实截图。临时.frames、.review-data不入库。
+临时.frames、.review-data不入库。

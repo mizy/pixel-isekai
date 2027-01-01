@@ -13,7 +13,7 @@ const rigs = new Map([
 export async function renderPortrait(id) {
   const camera = rigs.get(id);
   if (!camera) return;
-  const source = 'art-source/hd-pair/front-walk-v5/' + id + '/';
+  const source = 'art-source/characters/front-walk-v5/' + id + '/';
   const dir = new URL(source, root);
   const layout = read(new URL('layout.json', dir));
   const { parts } = read(new URL('input.json', dir));

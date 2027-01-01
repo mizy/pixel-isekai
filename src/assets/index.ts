@@ -1,15 +1,22 @@
+export * from './loading/assembly';
+export {default as dialogueFaces} from './atlases/dialogue-faces.json';
+export {chapterArt, chapterGear, chapterPortrait, type StoryJoints, type ChapterArt} from './loading/chapter-one';
 export { default as lessonMotion } from './atlases/sword-lesson.json';
 export * from './loading/art';
+
 export { default as guildMotions } from './atlases/guild.json';
 export { default as arrivalMotion } from './atlases/arrival.json';
 export { default as actorProduction } from './atlases/production.json';
 export { loadRoom, type RoomSource, type RoomSources } from './loading/room';
 export type {CreatureRig,CreatureSkin} from './atlases/creature-model';
 export { creatureSkin, creatureIds, loadCreatureSheets } from './loading/creatures';
-export { actorClips, loadActorClips, type ActorClipSource } from './atlases/clips';
+export * from './atlases/resident-looks';
+export { loadActorClips, type ActorClipSource } from './atlases/clips';
 export type * from './atlases/rig-model';
 export { loadActorRigs } from './atlases/rigs';
 export { drawPickup } from './atlases/pickups';
-export { bindResidentSkin, type HumanoidSkin, type HumanoidPart, bindHero, type HeroPart, type HeroSkin } from './atlases/hero-parts';
+export { type HumanoidSkin, type HumanoidPart, bindHero, type HeroPart, type HeroSkin } from './atlases/hero-parts';
 export { townRigs } from './atlases/greetings';
 export { royalSheet } from './atlases/draw';
+export { weaponTrack } from './loading/weapon-tracks';
+export {default as faceExpressions} from './atlases/face-expressions.json';

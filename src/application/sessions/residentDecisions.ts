@@ -11,6 +11,7 @@ export function decideResidents(
   dt: number,
   previous: (n: WorldEntity) => ResidentMemory | undefined,
   focus: (n: WorldEntity) => ReturnType<typeof residentIntent>['attention'] | undefined = () => undefined,
+  destination?:(n:WorldEntity)=>WorldEntity|undefined,
 ) {
   const actors = frame.select({ resident: true }).filter((n) => n.space === space);
   const player = frame.select({ player: true }).find((p) => p.space === space);
@@ -44,6 +45,7 @@ export function decideResidents(
           }))
       : [];
     return residentIntent(n, profile, player, hazards, blocked, previous(n), dt, report, {
+      destination:destination?.(n),
       heading,
       neighbors,
       attention: focus(n),

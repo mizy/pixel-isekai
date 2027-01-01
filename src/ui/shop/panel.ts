@@ -21,10 +21,10 @@ export interface ShopView {
 }
 
 const shopRows = [
-  { key: '1', item: 'potion', icon: CONTROL_ICONS.potion, label: '购买 回复药水', price: `${POTION_PRICE} 金币` },
-  { key: '2', item: 'gel', icon: 8, label: '出售 史莱姆凝胶', price: `+${SELL_PRICES.gel} 金币` },
-  { key: '3', item: 'ear', icon: 9, label: '出售 哥布林耳', price: `+${SELL_PRICES.ear} 金币` },
-  { key: '4', item: 'herb', icon: 7, label: '出售 月光草', price: `+${SELL_PRICES.herb} 金币` },
+  { key: '1', item: 'potion', icon: CONTROL_ICONS.potion, label: '购买 回复药水', price: `${POTION_PRICE} 铜币` },
+  { key: '2', item: 'gel', icon: 8, label: '出售 史莱姆凝胶', price: `+${SELL_PRICES.gel} 铜币` },
+  { key: '3', item: 'ear', icon: 9, label: '出售 哥布林耳', price: `+${SELL_PRICES.ear} 铜币` },
+  { key: '4', item: 'herb', icon: 7, label: '出售 月光草', price: `+${SELL_PRICES.herb} 铜币` },
 ] as const;
 
 // ---------- 行商交易面板 ----------
@@ -35,7 +35,7 @@ export function drawShopPanel(ctx: CanvasRenderingContext2D, a: Assets, view: Sh
   drawPanel(ctx, a.panel, px, py, pw, ph);
   drawText(ctx, `行商交易 · ${view.npcName}`, W / 2, py + 8, 15, COLOR.gold, 'center', 800);
   drawText(ctx, view.line, W / 2, py + 29, 10, '#f0ecfa', 'center', 500);
-  drawText(ctx, `金币 ${view.coin}`, px + pw - 16, py + 29, 10, COLOR.gold, 'right', 700);
+  drawText(ctx, `铜币 ${view.coin}`, px + pw - 16, py + 29, 10, COLOR.gold, 'right', 700);
   ctx.fillStyle = 'rgba(240,199,90,0.32)';
   ctx.fillRect(px + 16, py + 44, pw - 32, 1);
   shopRows.forEach((r, i) => {

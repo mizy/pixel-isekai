@@ -8,4 +8,4 @@
 - 与原游戏 rewrite 的 MP6、CD6、60ms前摇、120ms后摇一致关注激活；正式游戏自己提供屏障时长、定身、敌方弹道清除。候选激活环从60ms到380ms，共0.32s。带模拟弹片的 rewrite_ready 在60ms视觉清除；rewrite_no_target 即使无敌弹仍激活屏障；rewrite_cancel 在40ms停止，绝无释放、护盾或碎片。模拟弹片是同一原创图生稿切出的独立像素纹理，**不是实际游戏弹道**。没有新增伤害、奖励、永久屏障、游戏状态或共享系统修改。
 - 每方向具备4个独立序列，实际 SDK 原生审样合计632帧（含端点），离线逐帧图册600帧；正反例按5ms检验所有视觉状态。双尺寸离线浏览器验证原速、慢速、逐帧、方向切换与空场/中断；双尺寸实际角色/技能工厂验证、单向截图均保留。
 
-复现（游戏根目录）：先执行 python3 art-source/chapter-one/D05-B10/pack.py，空工程目录运行 node art-source/chapter-one/D05-B10/build.mjs，再运行 pack-review.py、make-review.mjs。设定 DOT_CHROME=<Chromium路径> 运行 browser-check.cjs 与 factory-check.mjs，重新生成HTML收录实际截图；不重复入库中间采样大文件。正式游戏与场景接入待统一审。
+正式游戏与场景接入待统一审。

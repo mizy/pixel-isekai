@@ -1,3 +1,4 @@
+import {creatureSources} from '../../creatures/source.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createCanvas,loadImage} from '@napi-rs/canvas';import {runnerImport} from 'vite';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
 const root=path.dirname(fileURLToPath(import.meta.url)),m=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module;
 const plain=()=>createCanvas(1,1);globalThis.document={createElement:plain};
@@ -23,6 +24,6 @@ const seals=[fixture(ST.DUNGEON_DOOR,true),fixture(ST.ANCHORS,false),fixture(ST.
 const dummy={...dg.bossSpawn,speed:44,attackCd:0,dmg:16,hp:260,maxHp:260,bossActive:false,bossPhase:1,bossActT:1};
 const roomX=dg.rooms[2].x,near={x:roomX+24,y:dg.bossSpawn.y},far={x:roomX+8,y:dg.bossSpawn.y};
 const activation=[stepBoss(dummy,far,roomX,1/60,false),stepBoss(dummy,near,roomX,1/60,true),stepBoss(dummy,near,roomX,1/60,false),stepBoss({...dummy,bossActive:true},near,roomX,1/60,false)];assert.equal(activation[0],null);assert.equal(activation[1],null);assert.equal(activation[2].activate,true);assert.equal(activation[3].activate,false);
-const atlas=JSON.parse(fs.readFileSync('src/assets/atlases/creatures.json')).goblin_king,im=await loadImage('public/assets/monsters/rigs/'+atlas.file);assert.equal(createHash('sha256').update(fs.readFileSync('public/assets/monsters/rigs/'+atlas.file)).digest('hex'),atlas.hash);
+const atlas=creatureSources().goblin_king,im=await loadImage('art-source/creatures/'+atlas.file);assert.equal(createHash('sha256').update(fs.readFileSync('art-source/creatures/'+atlas.file)).digest('hex'),atlas.hash);
 const boss=createCanvas(160,160),bc=boss.getContext('2d');paintCreature(bc,{kind:'goblin_king',rig:atlas.rig,image:im},{dir:'left',clip:'idle',frame:0},80,124,2);fs.writeFileSync(path.join(root,'native-king-idle.png'),boss.toBuffer('image/png'));
 const report={anchors,count,originalFirePixelsChanged:diff,nonFirePixelsChanged:outside,seals,activation,spawn:dg.spawn,bossSpawn:dg.bossSpawn,exit:dg.exit,rooms:dg.rooms,source:'Native createDungeon original flame colors removed only at anchored stamp cells. Original torch glow, base, static assets, geometry unchanged. PaintSeal and boss threshold use original pure/owner receipts only, not live integration.'};fs.writeFileSync(path.join(root,'dungeon-native-report.json'),JSON.stringify(report,null,2)+'\n');console.log('11 anchored fires',count,diff,outside,'seals',seals.map(x=>x.accepted),'activation',activation[2].activate);

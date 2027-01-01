@@ -3,7 +3,7 @@
 // 旧程序化出租屋保留为缺图回退。现代用词仅限本场景与终章裂隙闪回。
 import { createArrival } from './arrival';
 export { createArrival };
-export { guildScene } from './guild';
+
 import type { Assets } from '../../assets';
 import { H, W } from '../../data';
 import type { Input } from '../../input';
@@ -304,8 +304,8 @@ export function PrologueScene() {
       get arrival(){
         const a=self.arrival;
         if(!a)return null;
-        const {camera,stroke}=a.stage();
-        return {camera,stroke,effects:a.effects};
+        const {camera}=a.stage();
+        return {camera,effects:a.effects};
       },
     }),
   });

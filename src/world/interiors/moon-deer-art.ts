@@ -50,7 +50,7 @@ export const MORNINGSTAR_SMITHY_ART_IDS=interiorArtIds(MORNINGSTAR_SMITHY_ART_LA
 export const STAR_TOWER_ART_IDS=interiorArtIds(STAR_TOWER_ART_LAYOUT);
 const idsByRoom=Object.freeze({'moon-deer-tavern':MOON_DEER_ART_IDS,'morningstar-guild':MORNINGSTAR_GUILD_ART_IDS,'morningstar-smithy':MORNINGSTAR_SMITHY_ART_IDS,'star-tower':STAR_TOWER_ART_IDS});
 export const INTERIOR_ART_LAYOUTS=Object.freeze({'moon-deer-tavern':MOON_DEER_ART_LAYOUT,'morningstar-guild':MORNINGSTAR_GUILD_ART_LAYOUT,'morningstar-smithy':MORNINGSTAR_SMITHY_ART_LAYOUT,'star-tower':STAR_TOWER_ART_LAYOUT});
-export const MORNINGSTAR_GUILD_OPTIONAL_ART_IDS=Object.freeze(MORNINGSTAR_GUILD_ART_LAYOUT.rugs.flatMap(g=>g.art?[g.art]:[]));
+export const MORNINGSTAR_GUILD_OPTIONAL_ART_IDS=Object.freeze([...new Set(MORNINGSTAR_GUILD_ART_LAYOUT.rugs.flatMap(g=>g.art?[g.art]:[]))]);
 export const MOON_DEER_OPTIONAL_ART_IDS=Object.freeze(MOON_DEER_ART_LAYOUT.rugs.flatMap(g=>g.art?[g.art]:[]));
 export const STAR_TOWER_OPTIONAL_ART_IDS=Object.freeze(STAR_TOWER_ART_LAYOUT.rugs.flatMap(g=>g.art?[g.art]:[]));
 export const INTERIOR_ART_SOURCES=freeze({'moon-deer-tavern':{ids:MOON_DEER_ART_IDS,path:MOON_DEER_ART_PATH,optionalIds:MOON_DEER_OPTIONAL_ART_IDS},'morningstar-guild':{ids:MORNINGSTAR_GUILD_ART_IDS,path:MORNINGSTAR_GUILD_ART_PATH,optionalIds:MORNINGSTAR_GUILD_OPTIONAL_ART_IDS},'morningstar-smithy':{ids:MORNINGSTAR_SMITHY_ART_IDS,path:MORNINGSTAR_SMITHY_ART_PATH},'star-tower':{ids:STAR_TOWER_ART_IDS,path:STAR_TOWER_ART_PATH,optionalIds:STAR_TOWER_OPTIONAL_ART_IDS}});
