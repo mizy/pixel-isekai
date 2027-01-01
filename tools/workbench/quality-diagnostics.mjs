@@ -10,6 +10,14 @@ const defs={
  vfx:{name:'动态特效',score:'动态结构候选分',scope:'实际MZ帧、声明锚点、首尾、边界及独立序列纹理；不等同流体真实性、美学或正式技能接入。',path:'chapter-one/A-vfx-benchmark-v2/preview/native-vfx-quality.json',preview:'chapter-one/A-vfx-benchmark-v2/preview/native-vfx-phases.png',schema:'vfx-native-candidate-structural-v1',rows:'effects',scoreKey:'score',summary:r=>'真实帧 '+r.groups.reduce((n,g)=>n+g.count,0)+' · '+r.groups.length+' 条动画'}
 };
 const limit=16*1024*1024;
+const contextPath='chapter-one/A-vfx-context-benchmark-v2/preview/context-quality.json',contextPreviewPath='chapter-one/A-vfx-context-benchmark-v2/preview/on-off-narrow.png';
+function contextEvidence(root){
+ const bytes=safeRead(root,contextPath);if(!bytes)return null;
+ try{const r=JSON.parse(bytes);if(r.schema!=='vfx-context-candidate-review-v1'||r.contract?.candidateOnly!==true||!Array.isArray(r.groups)||r.count!==3||r.groups.length!==12||r.groups.some(g=>g.status!=='REVIEW_ONLY'||!Number.isInteger(g.activeFrames)||!Number.isInteger(g.weakReviewFrames)||g.weakReviewFrames<0||g.weakReviewFrames>g.activeFrames)||!r.allOutsideUnchanged)return null;
+ const keys=new Set(r.groups.map(g=>g.effect+'/'+g.context+'/'+g.width));if(keys.size!==12)return null;
+ for(const effect of ['shadow-rift','holy-descent','legend-loot'])for(const context of ['goblin-dark-floor','tower-bright-floor'])for(const width of [844,568])if(!keys.has(effect+'/'+context+'/'+width))return null;
+ return r;}catch{return null;}
+}
 function safeRead(root,rel){
  if(!existsSync(root))return null;const base=realpathSync(root),p=resolve(base,rel);
  if(!p.startsWith(base+sep)||!existsSync(p)||realpathSync(p)!==p)return null;
@@ -21,20 +29,25 @@ export function diagnosticRepository(root=resolve('art-source')){
   if(!Object.hasOwn(defs,id))return null;const def=defs[id],buf=safeRead(root,def.path);
   if(!buf)return null;
   try{const report=JSON.parse(buf.toString('utf8')),source=report[def.rows];if(report.schema!==def.schema||!Array.isArray(source)||report.count!==source.length||new Set(source.map(r=>r.id)).size!==source.length)return null;
-   const rows=source.map(r=>({id:r.id,score:r[def.scoreKey],status:r.status,summary:def.summary(r)}));
+   const context=id==='vfx'?contextEvidence(root):null;
+   const rows=source.map(r=>{let summary=def.summary(r);const group=context?.groups.filter(g=>g.effect===r.id&&g.width===568)??[];if(group.length===2)summary+=' · 场景审阅（不计分）：'+group.map(g=>(g.context==='goblin-dark-floor'?'暗底':'亮底')+g.weakReviewFrames+'/'+g.activeFrames).join('，');return {id:r.id,score:r[def.scoreKey],status:r.status,summary};});
    if(rows.some(r=>typeof r.id!=='string'||!Number.isFinite(r.score)||r.score<0||r.score>100||!['OBSERVED','REVIEW','FAIL','NOT_COVERED'].includes(r.status)))return null;
-   return {id,name:def.name,scope:def.scope,scoreName:def.score,total:rows.length,observed:rows.filter(r=>r.status==='OBSERVED').length,review:rows.filter(r=>r.status==='REVIEW').length,failed:rows.filter(r=>r.status==='FAIL').length,pending:rows.filter(r=>r.status==='NOT_COVERED').length,rows,report,rawUrl:'/quality-diagnostics/'+id+'/report',previewUrl:safeRead(root,def.preview)?'/quality-diagnostics/'+id+'/preview':null};
+   return {id,name:def.name,scope:def.scope,scoreName:def.score,total:rows.length,observed:rows.filter(r=>r.status==='OBSERVED').length,review:rows.filter(r=>r.status==='REVIEW').length,failed:rows.filter(r=>r.status==='FAIL').length,pending:rows.filter(r=>r.status==='NOT_COVERED').length,rows,report,rawUrl:'/quality-diagnostics/'+id+'/report',previewUrl:safeRead(root,def.preview)?'/quality-diagnostics/'+id+'/preview':null,contextUrl:context?'/quality-diagnostics/vfx/context-report':null,contextPreviewUrl:context&&safeRead(root,contextPreviewPath)?'/quality-diagnostics/vfx/context-preview':null};
   }catch{return null;}
  }
  function list(){return Object.keys(defs).map(entry).filter(Boolean).map(({report,rows,...r})=>r);}
  function detail(id){const e=entry(id);if(!e)return null;const {report,...r}=e;return r;}
  function report(id){return entry(id)?.report??null;}
  function preview(id){if(!entry(id))return null;return safeRead(root,defs[id].preview);}
- return {list,detail,report,preview};
+ function contextReport(){return entry('vfx')?contextEvidence(root):null;}
+ function contextPreview(){return contextReport()?safeRead(root,contextPreviewPath):null;}
+ return {list,detail,report,preview,contextReport,contextPreview};
 }
 export function diagnosticFiles(repository=diagnosticRepository()){
  return (path,res)=>{
   let data,type='application/json;charset=utf-8';if(path==='/quality-diagnostics')data=JSON.stringify({categories:repository.list()});
+  else if(path==='/quality-diagnostics/vfx/context-report'){const r=repository.contextReport();if(r)data=JSON.stringify(r);}
+  else if(path==='/quality-diagnostics/vfx/context-preview'){data=repository.contextPreview();type='image/png';}
   else{const m=path.match(/^\/quality-diagnostics\/(equipment|terrain|shadow|props|vfx)\/(summary|report|preview)$/);if(!m)return false;
    const value=m[2]==='summary'?repository.detail(m[1]):m[2]==='report'?repository.report(m[1]):repository.preview(m[1]);
    if(value){if(m[2]==='preview'){data=value;type='image/png';}else data=JSON.stringify(value);}}

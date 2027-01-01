@@ -1,0 +1,13 @@
+{
+  "schema":"vfx-context-candidate-v1",
+  "baseMain":"42aee732ff216ca5f003adbeb1cd2d1235bdd597",
+  "animationRevision":"c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+  "candidateOnly":true,
+  "camera":{"cropPixels":275,"anchor":[137.5,170.5],"previousPreviewScale":0.65,"previousPreviewCanvas":384,"backgroundSourceViewWidth":844,"referenceViewWidths":[844,568],"note":"844 game-width reference from historic split game footage; 568 comparison is proportional resampling of the pinned crop, not new runtime screenshots. 0.65 from existing artist preview, transformed to the real unscaled 275px crop."},
+  "backgrounds":[
+    {"id":"goblin-dark-floor","source":"art-source/chapter-one/A-light-dark-vfx-lab/preview/game-floor.png","sha256":"a55b9a3630d8e6a8c9c2fe59a2a6ec773dd96876ecc8a35cc327b7ad695a01df","crop":[0,0,275,275],"provenance":"Existing actual game goblin boss screenshot crop; original receipt A-light-dark-vfx-lab/preview/context-receipt.json; full historical screenshot not tracked in branch."},
+    {"id":"tower-bright-floor","source":"art-source/interior-isekai-v1/studies/extra-room-motion-1229/actual-video-frame-18.webp","sha256":"43b8415936a5e0ffc4756e390429f88de65814321b65a8db436466567cd4824b","crop":[245,75,275,275],"provenance":"Existing real star tower room gameplay frame, 1120x390 split video left 844px game panel; crop only actual gameplay, no callout enlargement."}
+  ],
+  "effects":[{"id":"shadow-rift","folder":"A-light-dark-vfx-lab"},{"id":"holy-descent","folder":"A-light-dark-vfx-lab"},{"id":"legend-loot","folder":"A-arpg-loot-vfx-atoms"}],
+  "threshold":{"alphaThreshold":32,"weakChannelDelta":12,"purpose":"Review-only low contrast diagnostic, no art approval or general perception threshold."}
+}
