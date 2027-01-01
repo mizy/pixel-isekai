@@ -1,0 +1,163 @@
+{
+  "items": [
+    {
+      "id": "ice-cluster",
+      "source": "source/ice-wind-atlas.png",
+      "sourceSha": "5bc2c6a3458294fc1a5a36adc23735151142b891915ca5476bec4efea478e3de",
+      "sourceRect": [
+        26,
+        19,
+        438,
+        496
+      ],
+      "sourceSize": [
+        412,
+        477
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/ice-cluster-raw.png",
+      "texture": "textures/ice-cluster-4x.png",
+      "density": "direct original resample, no invented detail"
+    },
+    {
+      "id": "wind-ribbon",
+      "source": "source/ice-wind-atlas.png",
+      "sourceSha": "5bc2c6a3458294fc1a5a36adc23735151142b891915ca5476bec4efea478e3de",
+      "sourceRect": [
+        533,
+        64,
+        1008,
+        490
+      ],
+      "sourceSize": [
+        475,
+        426
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/wind-ribbon-raw.png",
+      "texture": "textures/wind-ribbon-4x.png",
+      "density": "direct original resample, no invented detail"
+    },
+    {
+      "id": "ice-shard",
+      "source": "source/ice-wind-atlas.png",
+      "sourceSha": "5bc2c6a3458294fc1a5a36adc23735151142b891915ca5476bec4efea478e3de",
+      "sourceRect": [
+        146,
+        643,
+        352,
+        902
+      ],
+      "sourceSize": [
+        206,
+        259
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/ice-shard-raw.png",
+      "texture": "textures/ice-shard-4x.png",
+      "density": "direct original resample, no invented detail"
+    },
+    {
+      "id": "wind-wisp",
+      "source": "source/ice-wind-atlas.png",
+      "sourceSha": "5bc2c6a3458294fc1a5a36adc23735151142b891915ca5476bec4efea478e3de",
+      "sourceRect": [
+        529,
+        538,
+        1008,
+        975
+      ],
+      "sourceSize": [
+        479,
+        437
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/wind-wisp-raw.png",
+      "texture": "textures/wind-wisp-4x.png",
+      "density": "direct original resample, no invented detail"
+    },
+    {
+      "id": "snow-motes",
+      "source": "source/ice-wind-atlas.png",
+      "sourceSha": "5bc2c6a3458294fc1a5a36adc23735151142b891915ca5476bec4efea478e3de",
+      "sourceRect": [
+        56,
+        1092,
+        436,
+        1444
+      ],
+      "sourceSize": [
+        380,
+        352
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/snow-motes-raw.png",
+      "texture": "textures/snow-motes-4x.png",
+      "density": "direct original resample, no invented detail"
+    },
+    {
+      "id": "wind-leaf",
+      "source": "source/ice-wind-atlas.png",
+      "sourceSha": "5bc2c6a3458294fc1a5a36adc23735151142b891915ca5476bec4efea478e3de",
+      "sourceRect": [
+        585,
+        1099,
+        968,
+        1419
+      ],
+      "sourceSize": [
+        383,
+        320
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/wind-leaf-raw.png",
+      "texture": "textures/wind-leaf-4x.png",
+      "density": "direct original resample, no invented detail"
+    }
+  ],
+  "effects": [
+    {
+      "id": "ice-crystal",
+      "name": "霜晶裂生",
+      "kind": "结晶前沿与破片",
+      "duration": 1400,
+      "anchor": [
+        192,
+        252
+      ],
+      "mode": "advancing crystal front and staged fracture, original painted facets and independent fragments",
+      "usage": "冰系冻结、霜爆、破冰反馈"
+    },
+    {
+      "id": "wind-shear",
+      "name": "翠风回旋",
+      "kind": "涡旋流场与独立叶片",
+      "duration": 1400,
+      "anchor": [
+        192,
+        192
+      ],
+      "mode": "semi-Lagrangian advected painted ribbons, independent particles on local velocity trajectories",
+      "usage": "风系斩击、推进、擦身与聚风"
+    }
+  ],
+  "scope": "asset candidates, no game integration"
+}
