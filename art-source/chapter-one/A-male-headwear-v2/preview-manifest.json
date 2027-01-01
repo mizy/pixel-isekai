@@ -1,0 +1,793 @@
+{
+  "dirs": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "actions": [
+    "idle",
+    "run",
+    "cut0",
+    "cast"
+  ],
+  "groups": {
+    "male--starfall-mage--navy": {
+      "idle": {
+        "file": "preview/male--starfall-mage--navy-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/male--starfall-mage--navy-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/male--starfall-mage--navy-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/male--starfall-mage--navy-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-idle": {
+        "file": "preview/male--starfall-mage--navy-motion-idle.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-run": {
+        "file": "preview/male--starfall-mage--navy-motion-run.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "male--starfall-mage--bob": {
+      "idle": {
+        "file": "preview/male--starfall-mage--bob-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/male--starfall-mage--bob-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/male--starfall-mage--bob-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/male--starfall-mage--bob-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "male--ridgeguard-helm--navy": {
+      "idle": {
+        "file": "preview/male--ridgeguard-helm--navy-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/male--ridgeguard-helm--navy-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/male--ridgeguard-helm--navy-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/male--ridgeguard-helm--navy-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-idle": {
+        "file": "preview/male--ridgeguard-helm--navy-motion-idle.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-run": {
+        "file": "preview/male--ridgeguard-helm--navy-motion-run.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "male--ridgeguard-helm--bob": {
+      "idle": {
+        "file": "preview/male--ridgeguard-helm--bob-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/male--ridgeguard-helm--bob-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/male--ridgeguard-helm--bob-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/male--ridgeguard-helm--bob-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "male--wayfarer-turban--navy": {
+      "idle": {
+        "file": "preview/male--wayfarer-turban--navy-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/male--wayfarer-turban--navy-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/male--wayfarer-turban--navy-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/male--wayfarer-turban--navy-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-idle": {
+        "file": "preview/male--wayfarer-turban--navy-motion-idle.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-run": {
+        "file": "preview/male--wayfarer-turban--navy-motion-run.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "male--wayfarer-turban--bob": {
+      "idle": {
+        "file": "preview/male--wayfarer-turban--bob-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/male--wayfarer-turban--bob-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/male--wayfarer-turban--bob-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/male--wayfarer-turban--bob-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "male--artificer-goggles--navy": {
+      "idle": {
+        "file": "preview/male--artificer-goggles--navy-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/male--artificer-goggles--navy-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/male--artificer-goggles--navy-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/male--artificer-goggles--navy-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-idle": {
+        "file": "preview/male--artificer-goggles--navy-motion-idle.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-run": {
+        "file": "preview/male--artificer-goggles--navy-motion-run.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "male--artificer-goggles--bob": {
+      "idle": {
+        "file": "preview/male--artificer-goggles--bob-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/male--artificer-goggles--bob-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/male--artificer-goggles--bob-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/male--artificer-goggles--bob-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "female--starfall-mage--navy": {
+      "idle": {
+        "file": "preview/female--starfall-mage--navy-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/female--starfall-mage--navy-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/female--starfall-mage--navy-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/female--starfall-mage--navy-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-idle": {
+        "file": "preview/female--starfall-mage--navy-motion-idle.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-run": {
+        "file": "preview/female--starfall-mage--navy-motion-run.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "female--starfall-mage--bob": {
+      "idle": {
+        "file": "preview/female--starfall-mage--bob-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/female--starfall-mage--bob-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/female--starfall-mage--bob-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/female--starfall-mage--bob-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "female--ridgeguard-helm--navy": {
+      "idle": {
+        "file": "preview/female--ridgeguard-helm--navy-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/female--ridgeguard-helm--navy-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/female--ridgeguard-helm--navy-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/female--ridgeguard-helm--navy-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-idle": {
+        "file": "preview/female--ridgeguard-helm--navy-motion-idle.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-run": {
+        "file": "preview/female--ridgeguard-helm--navy-motion-run.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "female--ridgeguard-helm--bob": {
+      "idle": {
+        "file": "preview/female--ridgeguard-helm--bob-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/female--ridgeguard-helm--bob-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/female--ridgeguard-helm--bob-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/female--ridgeguard-helm--bob-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "female--wayfarer-turban--navy": {
+      "idle": {
+        "file": "preview/female--wayfarer-turban--navy-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/female--wayfarer-turban--navy-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/female--wayfarer-turban--navy-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/female--wayfarer-turban--navy-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-idle": {
+        "file": "preview/female--wayfarer-turban--navy-motion-idle.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-run": {
+        "file": "preview/female--wayfarer-turban--navy-motion-run.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "female--wayfarer-turban--bob": {
+      "idle": {
+        "file": "preview/female--wayfarer-turban--bob-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/female--wayfarer-turban--bob-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/female--wayfarer-turban--bob-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/female--wayfarer-turban--bob-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "female--artificer-goggles--navy": {
+      "idle": {
+        "file": "preview/female--artificer-goggles--navy-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/female--artificer-goggles--navy-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/female--artificer-goggles--navy-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/female--artificer-goggles--navy-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-idle": {
+        "file": "preview/female--artificer-goggles--navy-motion-idle.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "motion-run": {
+        "file": "preview/female--artificer-goggles--navy-motion-run.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          293,
+          334
+        ]
+      }
+    },
+    "female--artificer-goggles--bob": {
+      "idle": {
+        "file": "preview/female--artificer-goggles--bob-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "run": {
+        "file": "preview/female--artificer-goggles--bob-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cut0": {
+        "file": "preview/female--artificer-goggles--bob-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      },
+      "cast": {
+        "file": "preview/female--artificer-goggles--bob-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          293,
+          334
+        ]
+      }
+    }
+  },
+  "size": [
+    293,
+    334
+  ],
+  "crop": [
+    264,
+    4,
+    816,
+    635
+  ],
+  "displayScale": "53% directly from actual native canvas crop, source PNG untouched",
+  "contact": {
+    "male--starfall-mage": "preview/male-starfall-mage-eight.png",
+    "male--ridgeguard-helm": "preview/male-ridgeguard-helm-eight.png",
+    "male--wayfarer-turban": "preview/male-wayfarer-turban-eight.png",
+    "male--artificer-goggles": "preview/male-artificer-goggles-eight.png",
+    "female--starfall-mage": "preview/female-starfall-mage-eight.png",
+    "female--ridgeguard-helm": "preview/female-ridgeguard-helm-eight.png",
+    "female--wayfarer-turban": "preview/female-wayfarer-turban-eight.png",
+    "female--artificer-goggles": "preview/female-artificer-goggles-eight.png"
+  }
+}

@@ -1,0 +1,1268 @@
+{
+  "scope": "independent male hat overlay candidates against current shared assembly kit, normalized common box with actual male factor; preview augmentation only, no main edits and no formal registration",
+  "snapshot": {
+    "male-base.webp": "df3e05d1d00b267e26d0bffc35cc8351e1fcdd0176e2f21bfe79d28481a6edb3",
+    "town-kit.webp": "a005b862c881537a94b6405d1061d3ccb0dd4c85d75b9f5281061c6a07746206",
+    "cast.json": "f8965912057507a7839eacddb36a9ff90c71ce99582f231df54ca976c677b845",
+    "roland-gear.json": "89360163bc1c74f58beef5914c616b45f6838e4bfa9c7ebce84f8077170dfb52",
+    "female-base.json": "2b8d4183fd835c1e0c3c3e4871f9ceab3a676a5cfac797c017f450446b7b5a67",
+    "town-kit.json": "d1d01135c04dfb68c62f1393b61d3288d77f1d9cf2430111ba26b7a6110ca765",
+    "male-base.json": "c9c46a04cdacbd999413d3c269eed9a9ac2f1bf30fb3d04a977f10cf76435b75"
+  },
+  "candidates": [
+    {
+      "id": "starfall-mage",
+      "name": "星雨法帽",
+      "slot": "hat",
+      "body": "common",
+      "validatedBodies": [
+        "male",
+        "female"
+      ],
+      "material": "felt and gem",
+      "views": {
+        "down": {
+          "head": {
+            "texture": "atoms/starfall-mage-down-raw.png",
+            "box": [
+              -215.5172,
+              -422.4138,
+              431.0345,
+              258.6207
+            ],
+            "expectedMaleBox": [
+              -250,
+              -490,
+              500,
+              300
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -219.23999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              1855,
+              2,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "se": {
+          "head": {
+            "texture": "atoms/starfall-mage-se-raw.png",
+            "box": [
+              -224.1379,
+              -422.4138,
+              431.0345,
+              258.6207
+            ],
+            "expectedMaleBox": [
+              -260,
+              -490,
+              500,
+              300
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -229.67999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              678,
+              384,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "right": {
+          "head": {
+            "texture": "atoms/starfall-mage-right-raw.png",
+            "box": [
+              -232.7586,
+              -422.4138,
+              431.0345,
+              258.6207
+            ],
+            "expectedMaleBox": [
+              -270,
+              -490,
+              500,
+              300
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -238.95999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              3557,
+              384,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "ne": {
+          "head": {
+            "texture": "atoms/starfall-mage-ne-raw.png",
+            "box": [
+              -217.2414,
+              -422.4138,
+              431.0345,
+              258.6207
+            ],
+            "expectedMaleBox": [
+              -252,
+              -490,
+              500,
+              300
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -221.55999999999997,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              2469,
+              743,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "up": {
+          "head": {
+            "texture": "atoms/starfall-mage-up-raw.png",
+            "box": [
+              -215.5172,
+              -422.4138,
+              431.0345,
+              258.6207
+            ],
+            "expectedMaleBox": [
+              -250,
+              -490,
+              500,
+              300
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -219.23999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              750,
+              1125,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "ridgeguard-helm",
+      "name": "山脊卫兵轻盔",
+      "slot": "hat",
+      "body": "common",
+      "validatedBodies": [
+        "male",
+        "female"
+      ],
+      "material": "silver steel and bronze",
+      "views": {
+        "down": {
+          "head": {
+            "texture": "atoms/ridgeguard-helm-down-raw.png",
+            "box": [
+              -186.2069,
+              -398.2759,
+              372.4138,
+              331.8966
+            ],
+            "expectedMaleBox": [
+              -216,
+              -462,
+              432,
+              385
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -219.23999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              1855,
+              2,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "se": {
+          "head": {
+            "texture": "atoms/ridgeguard-helm-se-raw.png",
+            "box": [
+              -194.8276,
+              -398.2759,
+              372.4138,
+              331.8966
+            ],
+            "expectedMaleBox": [
+              -226,
+              -462,
+              432,
+              385
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -229.67999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              678,
+              384,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "right": {
+          "head": {
+            "texture": "atoms/ridgeguard-helm-right-raw.png",
+            "box": [
+              -203.4483,
+              -409.4828,
+              372.4138,
+              331.8966
+            ],
+            "expectedMaleBox": [
+              -236,
+              -475,
+              432,
+              385
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -238.95999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              3557,
+              384,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "ne": {
+          "head": {
+            "texture": "atoms/ridgeguard-helm-ne-raw.png",
+            "box": [
+              -187.931,
+              -398.2759,
+              372.4138,
+              331.8966
+            ],
+            "expectedMaleBox": [
+              -218,
+              -462,
+              432,
+              385
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -221.55999999999997,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              2469,
+              743,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "up": {
+          "head": {
+            "texture": "atoms/ridgeguard-helm-up-raw.png",
+            "box": [
+              -186.2069,
+              -398.2759,
+              372.4138,
+              331.8966
+            ],
+            "expectedMaleBox": [
+              -216,
+              -462,
+              432,
+              385
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -219.23999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              750,
+              1125,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "wayfarer-turban",
+      "name": "沙行旅巾",
+      "slot": "hat",
+      "body": "common",
+      "validatedBodies": [
+        "male",
+        "female"
+      ],
+      "material": "layered linen",
+      "views": {
+        "down": {
+          "head": {
+            "texture": "atoms/wayfarer-turban-down-raw.png",
+            "box": [
+              -179.3103,
+              -410.3448,
+              357.7586,
+              241.3793
+            ],
+            "expectedMaleBox": [
+              -208,
+              -476,
+              415,
+              280
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -219.23999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              1855,
+              2,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "se": {
+          "head": {
+            "texture": "atoms/wayfarer-turban-se-raw.png",
+            "box": [
+              -187.931,
+              -410.3448,
+              357.7586,
+              241.3793
+            ],
+            "expectedMaleBox": [
+              -218,
+              -476,
+              415,
+              280
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -229.67999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              678,
+              384,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "right": {
+          "head": {
+            "texture": "atoms/wayfarer-turban-right-raw.png",
+            "box": [
+              -195.6897,
+              -410.3448,
+              357.7586,
+              241.3793
+            ],
+            "expectedMaleBox": [
+              -227,
+              -476,
+              415,
+              280
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -238.95999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              3557,
+              384,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "ne": {
+          "head": {
+            "texture": "atoms/wayfarer-turban-ne-raw.png",
+            "box": [
+              -181.0345,
+              -410.3448,
+              357.7586,
+              241.3793
+            ],
+            "expectedMaleBox": [
+              -210,
+              -476,
+              415,
+              280
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -221.55999999999997,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              2469,
+              743,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "up": {
+          "head": {
+            "texture": "atoms/wayfarer-turban-up-raw.png",
+            "box": [
+              -179.3103,
+              -410.3448,
+              357.7586,
+              241.3793
+            ],
+            "expectedMaleBox": [
+              -208,
+              -476,
+              415,
+              280
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -219.23999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              750,
+              1125,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    },
+    {
+      "id": "artificer-goggles",
+      "name": "工匠护目镜",
+      "slot": "hat",
+      "body": "common",
+      "validatedBodies": [
+        "male",
+        "female"
+      ],
+      "material": "copper, leather and glass",
+      "views": {
+        "down": {
+          "head": {
+            "texture": "atoms/artificer-goggles-down-raw.png",
+            "box": [
+              -174.1379,
+              -293.1034,
+              349.1379,
+              133.6207
+            ],
+            "expectedMaleBox": [
+              -202,
+              -340,
+              405,
+              155
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -219.23999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              1855,
+              2,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "se": {
+          "head": {
+            "texture": "atoms/artificer-goggles-se-raw.png",
+            "box": [
+              -183.6207,
+              -293.1034,
+              349.1379,
+              133.6207
+            ],
+            "expectedMaleBox": [
+              -213,
+              -340,
+              405,
+              155
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -229.67999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              678,
+              384,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "right": {
+          "head": {
+            "texture": "atoms/artificer-goggles-right-raw.png",
+            "box": [
+              -191.3793,
+              -293.1034,
+              349.1379,
+              133.6207
+            ],
+            "expectedMaleBox": [
+              -222,
+              -340,
+              405,
+              155
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -238.95999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              3557,
+              384,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "ne": {
+          "head": {
+            "texture": "atoms/artificer-goggles-ne-raw.png",
+            "box": [
+              -176.7241,
+              -286.2069,
+              349.1379,
+              133.6207
+            ],
+            "expectedMaleBox": [
+              -205,
+              -332,
+              405,
+              155
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -221.55999999999997,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              2469,
+              743,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        },
+        "up": {
+          "head": {
+            "texture": "atoms/artificer-goggles-up-raw.png",
+            "box": [
+              -174.1379,
+              -286.2069,
+              349.1379,
+              133.6207
+            ],
+            "expectedMaleBox": [
+              -202,
+              -332,
+              405,
+              155
+            ],
+            "mode": "over",
+            "referenceBox": [
+              -219.23999999999998,
+              -426.65,
+              438.47999999999996,
+              228.85
+            ],
+            "actualHeadUv": [
+              750,
+              1125,
+              408,
+              355
+            ],
+            "actualHeadPivot": [
+              204,
+              352
+            ]
+          }
+        }
+      },
+      "mirror": {
+        "left": "right",
+        "sw": "se",
+        "nw": "ne"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "starfall-mage-down",
+      "set": "starfall-mage",
+      "view": "down",
+      "slot": "hat",
+      "source": "source/helm-and-mage.png",
+      "sourceSha256": "e864c2dd349aa3c7230b5b85fbf75f7839623873fd9d3fc17c8dace658fd707b",
+      "sourceRect": [
+        12,
+        107,
+        360,
+        383
+      ],
+      "sourceSize": [
+        348,
+        276
+      ],
+      "logicalSize": [
+        80,
+        63
+      ],
+      "raw": "atoms/starfall-mage-down-raw.png",
+      "art1x": "atoms/starfall-mage-down-1x.png",
+      "art4x": "atoms/starfall-mage-down-4x.png"
+    },
+    {
+      "id": "starfall-mage-se",
+      "set": "starfall-mage",
+      "view": "se",
+      "slot": "hat",
+      "source": "source/helm-and-mage.png",
+      "sourceSha256": "e864c2dd349aa3c7230b5b85fbf75f7839623873fd9d3fc17c8dace658fd707b",
+      "sourceRect": [
+        372,
+        107,
+        709,
+        393
+      ],
+      "sourceSize": [
+        337,
+        286
+      ],
+      "logicalSize": [
+        80,
+        67
+      ],
+      "raw": "atoms/starfall-mage-se-raw.png",
+      "art1x": "atoms/starfall-mage-se-1x.png",
+      "art4x": "atoms/starfall-mage-se-4x.png"
+    },
+    {
+      "id": "starfall-mage-right",
+      "set": "starfall-mage",
+      "view": "right",
+      "slot": "hat",
+      "source": "source/helm-and-mage.png",
+      "sourceSha256": "e864c2dd349aa3c7230b5b85fbf75f7839623873fd9d3fc17c8dace658fd707b",
+      "sourceRect": [
+        723,
+        107,
+        1057,
+        392
+      ],
+      "sourceSize": [
+        334,
+        285
+      ],
+      "logicalSize": [
+        80,
+        68
+      ],
+      "raw": "atoms/starfall-mage-right-raw.png",
+      "art1x": "atoms/starfall-mage-right-1x.png",
+      "art4x": "atoms/starfall-mage-right-4x.png"
+    },
+    {
+      "id": "starfall-mage-ne",
+      "set": "starfall-mage",
+      "view": "ne",
+      "slot": "hat",
+      "source": "source/helm-and-mage.png",
+      "sourceSha256": "e864c2dd349aa3c7230b5b85fbf75f7839623873fd9d3fc17c8dace658fd707b",
+      "sourceRect": [
+        1072,
+        106,
+        1406,
+        400
+      ],
+      "sourceSize": [
+        334,
+        294
+      ],
+      "logicalSize": [
+        80,
+        70
+      ],
+      "raw": "atoms/starfall-mage-ne-raw.png",
+      "art1x": "atoms/starfall-mage-ne-1x.png",
+      "art4x": "atoms/starfall-mage-ne-4x.png"
+    },
+    {
+      "id": "starfall-mage-up",
+      "set": "starfall-mage",
+      "view": "up",
+      "slot": "hat",
+      "source": "source/helm-and-mage.png",
+      "sourceSha256": "e864c2dd349aa3c7230b5b85fbf75f7839623873fd9d3fc17c8dace658fd707b",
+      "sourceRect": [
+        1420,
+        106,
+        1763,
+        403
+      ],
+      "sourceSize": [
+        343,
+        297
+      ],
+      "logicalSize": [
+        80,
+        69
+      ],
+      "raw": "atoms/starfall-mage-up-raw.png",
+      "art1x": "atoms/starfall-mage-up-1x.png",
+      "art4x": "atoms/starfall-mage-up-4x.png"
+    },
+    {
+      "id": "ridgeguard-helm-down",
+      "set": "ridgeguard-helm",
+      "view": "down",
+      "slot": "hat",
+      "source": "source/helm-and-mage.png",
+      "sourceSha256": "e864c2dd349aa3c7230b5b85fbf75f7839623873fd9d3fc17c8dace658fd707b",
+      "sourceRect": [
+        39,
+        510,
+        326,
+        796
+      ],
+      "sourceSize": [
+        287,
+        286
+      ],
+      "logicalSize": [
+        71,
+        70
+      ],
+      "raw": "atoms/ridgeguard-helm-down-raw.png",
+      "art1x": "atoms/ridgeguard-helm-down-1x.png",
+      "art4x": "atoms/ridgeguard-helm-down-4x.png"
+    },
+    {
+      "id": "ridgeguard-helm-se",
+      "set": "ridgeguard-helm",
+      "view": "se",
+      "slot": "hat",
+      "source": "source/helm-and-mage.png",
+      "sourceSha256": "e864c2dd349aa3c7230b5b85fbf75f7839623873fd9d3fc17c8dace658fd707b",
+      "sourceRect": [
+        386,
+        510,
+        668,
+        799
+      ],
+      "sourceSize": [
+        282,
+        289
+      ],
+      "logicalSize": [
+        70,
+        72
+      ],
+      "raw": "atoms/ridgeguard-helm-se-raw.png",
+      "art1x": "atoms/ridgeguard-helm-se-1x.png",
+      "art4x": "atoms/ridgeguard-helm-se-4x.png"
+    },
+    {
+      "id": "ridgeguard-helm-right",
+      "set": "ridgeguard-helm",
+      "view": "right",
+      "slot": "hat",
+      "source": "source/helm-and-mage.png",
+      "sourceSha256": "e864c2dd349aa3c7230b5b85fbf75f7839623873fd9d3fc17c8dace658fd707b",
+      "sourceRect": [
+        727,
+        510,
+        1015,
+        796
+      ],
+      "sourceSize": [
+        288,
+        286
+      ],
+      "logicalSize": [
+        72,
+        71
+      ],
+      "raw": "atoms/ridgeguard-helm-right-raw.png",
+      "art1x": "atoms/ridgeguard-helm-right-1x.png",
+      "art4x": "atoms/ridgeguard-helm-right-4x.png"
+    },
+    {
+      "id": "ridgeguard-helm-ne",
+      "set": "ridgeguard-helm",
+      "view": "ne",
+      "slot": "hat",
+      "source": "source/helm-and-mage.png",
+      "sourceSha256": "e864c2dd349aa3c7230b5b85fbf75f7839623873fd9d3fc17c8dace658fd707b",
+      "sourceRect": [
+        1076,
+        510,
+        1369,
+        796
+      ],
+      "sourceSize": [
+        293,
+        286
+      ],
+      "logicalSize": [
+        73,
+        71
+      ],
+      "raw": "atoms/ridgeguard-helm-ne-raw.png",
+      "art1x": "atoms/ridgeguard-helm-ne-1x.png",
+      "art4x": "atoms/ridgeguard-helm-ne-4x.png"
+    },
+    {
+      "id": "ridgeguard-helm-up",
+      "set": "ridgeguard-helm",
+      "view": "up",
+      "slot": "hat",
+      "source": "source/helm-and-mage.png",
+      "sourceSha256": "e864c2dd349aa3c7230b5b85fbf75f7839623873fd9d3fc17c8dace658fd707b",
+      "sourceRect": [
+        1443,
+        510,
+        1733,
+        794
+      ],
+      "sourceSize": [
+        290,
+        284
+      ],
+      "logicalSize": [
+        72,
+        70
+      ],
+      "raw": "atoms/ridgeguard-helm-up-raw.png",
+      "art1x": "atoms/ridgeguard-helm-up-1x.png",
+      "art4x": "atoms/ridgeguard-helm-up-4x.png"
+    },
+    {
+      "id": "wayfarer-turban-down",
+      "set": "wayfarer-turban",
+      "view": "down",
+      "slot": "hat",
+      "source": "source/turban-and-goggles.png",
+      "sourceSha256": "dd8f508697b0e66cd61d0053979838131b91247b37dbb973b588561d88457416",
+      "sourceRect": [
+        31,
+        117,
+        332,
+        375
+      ],
+      "sourceSize": [
+        301,
+        258
+      ],
+      "logicalSize": [
+        75,
+        64
+      ],
+      "raw": "atoms/wayfarer-turban-down-raw.png",
+      "art1x": "atoms/wayfarer-turban-down-1x.png",
+      "art4x": "atoms/wayfarer-turban-down-4x.png"
+    },
+    {
+      "id": "wayfarer-turban-se",
+      "set": "wayfarer-turban",
+      "view": "se",
+      "slot": "hat",
+      "source": "source/turban-and-goggles.png",
+      "sourceSha256": "dd8f508697b0e66cd61d0053979838131b91247b37dbb973b588561d88457416",
+      "sourceRect": [
+        375,
+        114,
+        678,
+        386
+      ],
+      "sourceSize": [
+        303,
+        272
+      ],
+      "logicalSize": [
+        75,
+        67
+      ],
+      "raw": "atoms/wayfarer-turban-se-raw.png",
+      "art1x": "atoms/wayfarer-turban-se-1x.png",
+      "art4x": "atoms/wayfarer-turban-se-4x.png"
+    },
+    {
+      "id": "wayfarer-turban-right",
+      "set": "wayfarer-turban",
+      "view": "right",
+      "slot": "hat",
+      "source": "source/turban-and-goggles.png",
+      "sourceSha256": "dd8f508697b0e66cd61d0053979838131b91247b37dbb973b588561d88457416",
+      "sourceRect": [
+        716,
+        118,
+        1018,
+        385
+      ],
+      "sourceSize": [
+        302,
+        267
+      ],
+      "logicalSize": [
+        75,
+        66
+      ],
+      "raw": "atoms/wayfarer-turban-right-raw.png",
+      "art1x": "atoms/wayfarer-turban-right-1x.png",
+      "art4x": "atoms/wayfarer-turban-right-4x.png"
+    },
+    {
+      "id": "wayfarer-turban-ne",
+      "set": "wayfarer-turban",
+      "view": "ne",
+      "slot": "hat",
+      "source": "source/turban-and-goggles.png",
+      "sourceSha256": "dd8f508697b0e66cd61d0053979838131b91247b37dbb973b588561d88457416",
+      "sourceRect": [
+        1068,
+        117,
+        1370,
+        390
+      ],
+      "sourceSize": [
+        302,
+        273
+      ],
+      "logicalSize": [
+        75,
+        67
+      ],
+      "raw": "atoms/wayfarer-turban-ne-raw.png",
+      "art1x": "atoms/wayfarer-turban-ne-1x.png",
+      "art4x": "atoms/wayfarer-turban-ne-4x.png"
+    },
+    {
+      "id": "wayfarer-turban-up",
+      "set": "wayfarer-turban",
+      "view": "up",
+      "slot": "hat",
+      "source": "source/turban-and-goggles.png",
+      "sourceSha256": "dd8f508697b0e66cd61d0053979838131b91247b37dbb973b588561d88457416",
+      "sourceRect": [
+        1433,
+        116,
+        1733,
+        387
+      ],
+      "sourceSize": [
+        300,
+        271
+      ],
+      "logicalSize": [
+        75,
+        67
+      ],
+      "raw": "atoms/wayfarer-turban-up-raw.png",
+      "art1x": "atoms/wayfarer-turban-up-1x.png",
+      "art4x": "atoms/wayfarer-turban-up-4x.png"
+    },
+    {
+      "id": "artificer-goggles-down",
+      "set": "artificer-goggles",
+      "view": "down",
+      "slot": "hat",
+      "source": "source/turban-and-goggles.png",
+      "sourceSha256": "dd8f508697b0e66cd61d0053979838131b91247b37dbb973b588561d88457416",
+      "sourceRect": [
+        22,
+        556,
+        343,
+        759
+      ],
+      "sourceSize": [
+        321,
+        203
+      ],
+      "logicalSize": [
+        80,
+        50
+      ],
+      "raw": "atoms/artificer-goggles-down-raw.png",
+      "art1x": "atoms/artificer-goggles-down-1x.png",
+      "art4x": "atoms/artificer-goggles-down-4x.png"
+    },
+    {
+      "id": "artificer-goggles-se",
+      "set": "artificer-goggles",
+      "view": "se",
+      "slot": "hat",
+      "source": "source/turban-and-goggles.png",
+      "sourceSha256": "dd8f508697b0e66cd61d0053979838131b91247b37dbb973b588561d88457416",
+      "sourceRect": [
+        380,
+        549,
+        683,
+        760
+      ],
+      "sourceSize": [
+        303,
+        211
+      ],
+      "logicalSize": [
+        75,
+        52
+      ],
+      "raw": "atoms/artificer-goggles-se-raw.png",
+      "art1x": "atoms/artificer-goggles-se-1x.png",
+      "art4x": "atoms/artificer-goggles-se-4x.png"
+    },
+    {
+      "id": "artificer-goggles-right",
+      "set": "artificer-goggles",
+      "view": "right",
+      "slot": "hat",
+      "source": "source/turban-and-goggles.png",
+      "sourceSha256": "dd8f508697b0e66cd61d0053979838131b91247b37dbb973b588561d88457416",
+      "sourceRect": [
+        717,
+        560,
+        1013,
+        758
+      ],
+      "sourceSize": [
+        296,
+        198
+      ],
+      "logicalSize": [
+        74,
+        49
+      ],
+      "raw": "atoms/artificer-goggles-right-raw.png",
+      "art1x": "atoms/artificer-goggles-right-1x.png",
+      "art4x": "atoms/artificer-goggles-right-4x.png"
+    },
+    {
+      "id": "artificer-goggles-ne",
+      "set": "artificer-goggles",
+      "view": "ne",
+      "slot": "hat",
+      "source": "source/turban-and-goggles.png",
+      "sourceSha256": "dd8f508697b0e66cd61d0053979838131b91247b37dbb973b588561d88457416",
+      "sourceRect": [
+        1066,
+        554,
+        1367,
+        755
+      ],
+      "sourceSize": [
+        301,
+        201
+      ],
+      "logicalSize": [
+        75,
+        50
+      ],
+      "raw": "atoms/artificer-goggles-ne-raw.png",
+      "art1x": "atoms/artificer-goggles-ne-1x.png",
+      "art4x": "atoms/artificer-goggles-ne-4x.png"
+    },
+    {
+      "id": "artificer-goggles-up",
+      "set": "artificer-goggles",
+      "view": "up",
+      "slot": "hat",
+      "source": "source/turban-and-goggles.png",
+      "sourceSha256": "dd8f508697b0e66cd61d0053979838131b91247b37dbb973b588561d88457416",
+      "sourceRect": [
+        1427,
+        565,
+        1742,
+        751
+      ],
+      "sourceSize": [
+        315,
+        186
+      ],
+      "logicalSize": [
+        78,
+        46
+      ],
+      "raw": "atoms/artificer-goggles-up-raw.png",
+      "art1x": "atoms/artificer-goggles-up-1x.png",
+      "art4x": "atoms/artificer-goggles-up-4x.png"
+    }
+  ]
+}
