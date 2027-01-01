@@ -1,0 +1,774 @@
+[
+  {
+    "w": 844,
+    "h": 390,
+    "run": "candidate/F.B3-ecosystem/shell_beetle/actor/shell_beetle/shell-beetle-combat-v1",
+    "checks": [
+      {
+        "name": "idle",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "98c63b2bb24dfe91d8f571bebe154443e8ebf9a8846a507a0ad0baa629beb04c",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "40921c7ce0fd96a3f8c2dd12995a4faf464bb8ec1ec63cabce70f28c142bf26e",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "dba41527b9a4841cb760764aa6b51453d18b096fb99dca26f1a7d19227852d1d",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "0e7cd02584116bebb5194cfceb0d8d56f0b7756c61b6164e19b1183a03327479",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "415d806ed2c8ecae63d87d2a2e374a91fb431dbd21918663b6caf9114fcc29dd",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "7a29edd54a5123593e93993578a8037ad7ac0eb373a174460683f5486818d645",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "fdd3d5930e97ef2aef1535a6f2ce9f2c2ddb5200787086d75421d891205fa92d",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "c1c992e5d04e73151ba346f359e7a3179545612f219021204300735a1c0f4239",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      },
+      {
+        "name": "walk",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "5710a52dd4d26c0126e7a4b73d0e777bd81a762b2039d9fb613a82cc2d4609c0",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "8c929e51bdf5d78e72c47ce4afdb2ac40d755b2245bfca81d49d99bb29f585f7",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "c32c78ab59285ad3042b6720f893b91b6adaac9deb5496d4cf8bef3daf30e032",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "4dd8f1566d655cd9d827bff0f2ad3cfbe176fe04a5e80a0a5ec962bdca986798",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "bf5e2d99c03e6a2ff070b33e99e7b79e5bccd347b7c41e07696635a3097ac51a",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "910a58876a5a21a01f550aff8ff027b217bb53e3fcc7e2436d3b057653388c18",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "b419f5fe296329cd7f62e7bfcfcf3b2309a69e67ab0cd466266f9e778dc6b1a9",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "6e6558a99b79f3fb404cbd451e05f7fad24323db075a76eb294f72cd01ca9647",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      },
+      {
+        "name": "windup",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "38a20a4fc904f8dcf90233cf0615f7d3a897b45c896bcb5d970fb41ee426194a",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "se",
+            "active": "4b1ca62ff3476a4a1de4bd825da6427e60e7c3954b4967db03d7304ee4bf45e1",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "right",
+            "active": "a72a8498ff0cddd871cb1fccc7f73f21293a66f0ba0fc3d140203eab35c833ca",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "ne",
+            "active": "cc513c2e1877b6fa4c62c83f3aaa7048e7c2e59d2ce5e3072e138fa37b26ca1d",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "up",
+            "active": "8cab16124529cbf0359c1e0ca1f89ac5812371e948bf81685e87ad24d98ca51b",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "nw",
+            "active": "6bb8128243bdaffe7c94a563aa88bf13c0f12e26df73c43854e00b2aabc92fb2",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "left",
+            "active": "42113028cdf8e6c7c87d7cfab16da1a0de517f32650d4d500d8e30dc443875fd",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "sw",
+            "active": "606bb88f1d4f25e2e91cf03969696a5c30c829af473013ec0a4b14f44ed7a2b4",
+            "dynamic": true,
+            "unique": 7
+          }
+        ]
+      },
+      {
+        "name": "attack",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "7c4f951aa4b37ad13f515aad4c26105f9b860717b737e3a300c20d5e779e6ea1",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "se",
+            "active": "f2b33fad732b73f9d4a5a434efceac1c82529d205934df7334bc1d289a97c07e",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "right",
+            "active": "faab18845ecafe3bc46bf6b20d2506cc601f09e16762aafdb7f5f905a5d748ac",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "ne",
+            "active": "cf2d61ccec67ca84b0e97ba820d1f4db834e782a4af98a84a021349b07c351c5",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "up",
+            "active": "cae909b0ce5646a1eb8970fbea0859453da5fe55d7d2d309a2a30901b7a56d6f",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "nw",
+            "active": "bbe9aab847255f23d4fe46ee60e5c5b08d8d407df9f5bb87c115f809554f8724",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "left",
+            "active": "2be8cdc2db92741b6cd8bbc2374dfdb86da2d1c3714e4165fff365dda88838c2",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "sw",
+            "active": "a99ab6c8b8d0d4117626a695f51c5607abbeed9f7c8a603ad181368ee5fad8c0",
+            "dynamic": true,
+            "unique": 7
+          }
+        ]
+      },
+      {
+        "name": "hurt",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "f0ed971fdd57666d7c64b586285eee9edff3c51dcc9da332a531b204ddf6634d",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "dd6d0d907335d3062cbe25c13bc9357582c25c00a25176f670eb572348e63091",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "70f4e9e008ff659081590ee680a3720cd41261680fe28aa12d1327b7a4da46db",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "02989397f6e9f24f6814ce0128752d92b59485ef72aad57160bc94b16bfe367d",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "4dcc20ffc44ff9047e984a1d54ca7dc31786047e6dc35d87de7ae146b23342d4",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "082a7ec97ea28bf439f720d9bf72ebe4eddd62c2ea20aa94e357f10007295f66",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "8e6ef41839a6cc3e1a2fe0ad9dd39c790ab6c2798f147b639ac23d82f668e542",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "ec85da2a496e82f1cfde588603e01fcdc1679b40764c21d41d71caa15db9329e",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      },
+      {
+        "name": "death",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "d6b605aea8eb71e0796f68fb70b099194e28b9df38f7589c2a14f03c78a9cc6b",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "se",
+            "active": "f2375353fc7a7306c80f10bd11b6ae8c2aaeeb580e4b87e164cdfeb8602a2e64",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "right",
+            "active": "68c8d92408f995effee753207c39c066079a5ffe34447efec7d33b5372ada6a9",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "ne",
+            "active": "56c96cc355375f9999a02920faa8bdcf2b8b2f862df7a16ebb2884c3e4f8a725",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "up",
+            "active": "16e01d26600f10b413875c386a199a658a593d8d49afb4b1f46ff87f6e6b25ac",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "nw",
+            "active": "b4f3f51ad7ae4f88a69bce1a6dcd36b40cb6cd14ed7275b7de63696af72bd7f4",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "left",
+            "active": "58024b64b95dae8928fae076b0033046f8175b4f66164546210c7f2a17bfd59e",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "sw",
+            "active": "661770f7c10cec64585dcecef97c747d477d1aac0c24913d0461c374d0830de4",
+            "dynamic": true,
+            "unique": 7
+          }
+        ]
+      },
+      {
+        "name": "guard_tremble",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "87d21a493399f330624e4b4a72be28a76adf664ff8aa31365e0d7e40efbd7751",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "b9a0dfb09a1b7aba20a03ce4ffd78bf054feef644bc2fd919c3ba10fc27c7514",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "9ad40cd0506c5cd65a59b88c8e62277912aecf2a19801628b6badaa255a32cfd",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "fc25022dd01e544cc15398ff8d9ac30d8b4f29cb01560a3266c5c27fbd8b1cfe",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "132f09fb185cb85a471d631c32a344f2c0bebc26fa11de406101938e8eed5024",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "439bd27ec91bc60cb09c69ced075b9a9fb2d0d1288a818b5d9a39b7f3f92d452",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "adf192f4d3e4a1ba0100d97bf38ec994cd861cc5487e732e375f1cac790ee983",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "6fbb737cb6c586eead86f9c42349fcfcdcc2c2a60617ce63b71015d1d3a220a0",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "run": "candidate/F.B3-ecosystem/shell_beetle/actor/shell_beetle/shell-beetle-combat-v1",
+    "checks": [
+      {
+        "name": "idle",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "98c63b2bb24dfe91d8f571bebe154443e8ebf9a8846a507a0ad0baa629beb04c",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "40921c7ce0fd96a3f8c2dd12995a4faf464bb8ec1ec63cabce70f28c142bf26e",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "dba41527b9a4841cb760764aa6b51453d18b096fb99dca26f1a7d19227852d1d",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "0e7cd02584116bebb5194cfceb0d8d56f0b7756c61b6164e19b1183a03327479",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "415d806ed2c8ecae63d87d2a2e374a91fb431dbd21918663b6caf9114fcc29dd",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "7a29edd54a5123593e93993578a8037ad7ac0eb373a174460683f5486818d645",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "fdd3d5930e97ef2aef1535a6f2ce9f2c2ddb5200787086d75421d891205fa92d",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "c1c992e5d04e73151ba346f359e7a3179545612f219021204300735a1c0f4239",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      },
+      {
+        "name": "walk",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "5710a52dd4d26c0126e7a4b73d0e777bd81a762b2039d9fb613a82cc2d4609c0",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "8c929e51bdf5d78e72c47ce4afdb2ac40d755b2245bfca81d49d99bb29f585f7",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "c32c78ab59285ad3042b6720f893b91b6adaac9deb5496d4cf8bef3daf30e032",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "4dd8f1566d655cd9d827bff0f2ad3cfbe176fe04a5e80a0a5ec962bdca986798",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "bf5e2d99c03e6a2ff070b33e99e7b79e5bccd347b7c41e07696635a3097ac51a",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "910a58876a5a21a01f550aff8ff027b217bb53e3fcc7e2436d3b057653388c18",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "b419f5fe296329cd7f62e7bfcfcf3b2309a69e67ab0cd466266f9e778dc6b1a9",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "6e6558a99b79f3fb404cbd451e05f7fad24323db075a76eb294f72cd01ca9647",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      },
+      {
+        "name": "windup",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "38a20a4fc904f8dcf90233cf0615f7d3a897b45c896bcb5d970fb41ee426194a",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "se",
+            "active": "4b1ca62ff3476a4a1de4bd825da6427e60e7c3954b4967db03d7304ee4bf45e1",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "right",
+            "active": "a72a8498ff0cddd871cb1fccc7f73f21293a66f0ba0fc3d140203eab35c833ca",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "ne",
+            "active": "cc513c2e1877b6fa4c62c83f3aaa7048e7c2e59d2ce5e3072e138fa37b26ca1d",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "up",
+            "active": "8cab16124529cbf0359c1e0ca1f89ac5812371e948bf81685e87ad24d98ca51b",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "nw",
+            "active": "6bb8128243bdaffe7c94a563aa88bf13c0f12e26df73c43854e00b2aabc92fb2",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "left",
+            "active": "42113028cdf8e6c7c87d7cfab16da1a0de517f32650d4d500d8e30dc443875fd",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "sw",
+            "active": "606bb88f1d4f25e2e91cf03969696a5c30c829af473013ec0a4b14f44ed7a2b4",
+            "dynamic": true,
+            "unique": 7
+          }
+        ]
+      },
+      {
+        "name": "attack",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "7c4f951aa4b37ad13f515aad4c26105f9b860717b737e3a300c20d5e779e6ea1",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "se",
+            "active": "f2b33fad732b73f9d4a5a434efceac1c82529d205934df7334bc1d289a97c07e",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "right",
+            "active": "faab18845ecafe3bc46bf6b20d2506cc601f09e16762aafdb7f5f905a5d748ac",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "ne",
+            "active": "cf2d61ccec67ca84b0e97ba820d1f4db834e782a4af98a84a021349b07c351c5",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "up",
+            "active": "cae909b0ce5646a1eb8970fbea0859453da5fe55d7d2d309a2a30901b7a56d6f",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "nw",
+            "active": "bbe9aab847255f23d4fe46ee60e5c5b08d8d407df9f5bb87c115f809554f8724",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "left",
+            "active": "2be8cdc2db92741b6cd8bbc2374dfdb86da2d1c3714e4165fff365dda88838c2",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "sw",
+            "active": "a99ab6c8b8d0d4117626a695f51c5607abbeed9f7c8a603ad181368ee5fad8c0",
+            "dynamic": true,
+            "unique": 7
+          }
+        ]
+      },
+      {
+        "name": "hurt",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "f0ed971fdd57666d7c64b586285eee9edff3c51dcc9da332a531b204ddf6634d",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "dd6d0d907335d3062cbe25c13bc9357582c25c00a25176f670eb572348e63091",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "70f4e9e008ff659081590ee680a3720cd41261680fe28aa12d1327b7a4da46db",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "02989397f6e9f24f6814ce0128752d92b59485ef72aad57160bc94b16bfe367d",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "4dcc20ffc44ff9047e984a1d54ca7dc31786047e6dc35d87de7ae146b23342d4",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "082a7ec97ea28bf439f720d9bf72ebe4eddd62c2ea20aa94e357f10007295f66",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "8e6ef41839a6cc3e1a2fe0ad9dd39c790ab6c2798f147b639ac23d82f668e542",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "ec85da2a496e82f1cfde588603e01fcdc1679b40764c21d41d71caa15db9329e",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      },
+      {
+        "name": "death",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "d6b605aea8eb71e0796f68fb70b099194e28b9df38f7589c2a14f03c78a9cc6b",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "se",
+            "active": "f2375353fc7a7306c80f10bd11b6ae8c2aaeeb580e4b87e164cdfeb8602a2e64",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "right",
+            "active": "68c8d92408f995effee753207c39c066079a5ffe34447efec7d33b5372ada6a9",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "ne",
+            "active": "56c96cc355375f9999a02920faa8bdcf2b8b2f862df7a16ebb2884c3e4f8a725",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "up",
+            "active": "16e01d26600f10b413875c386a199a658a593d8d49afb4b1f46ff87f6e6b25ac",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "nw",
+            "active": "b4f3f51ad7ae4f88a69bce1a6dcd36b40cb6cd14ed7275b7de63696af72bd7f4",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "left",
+            "active": "58024b64b95dae8928fae076b0033046f8175b4f66164546210c7f2a17bfd59e",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "sw",
+            "active": "661770f7c10cec64585dcecef97c747d477d1aac0c24913d0461c374d0830de4",
+            "dynamic": true,
+            "unique": 7
+          }
+        ]
+      },
+      {
+        "name": "guard_tremble",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "87d21a493399f330624e4b4a72be28a76adf664ff8aa31365e0d7e40efbd7751",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "b9a0dfb09a1b7aba20a03ce4ffd78bf054feef644bc2fd919c3ba10fc27c7514",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "9ad40cd0506c5cd65a59b88c8e62277912aecf2a19801628b6badaa255a32cfd",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "fc25022dd01e544cc15398ff8d9ac30d8b4f29cb01560a3266c5c27fbd8b1cfe",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "132f09fb185cb85a471d631c32a344f2c0bebc26fa11de406101938e8eed5024",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "439bd27ec91bc60cb09c69ced075b9a9fb2d0d1288a818b5d9a39b7f3f92d452",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "adf192f4d3e4a1ba0100d97bf38ec994cd861cc5487e732e375f1cac790ee983",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "6fbb737cb6c586eead86f9c42349fcfcdcc2c2a60617ce63b71015d1d3a220a0",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      }
+    ],
+    "errors": []
+  }
+]

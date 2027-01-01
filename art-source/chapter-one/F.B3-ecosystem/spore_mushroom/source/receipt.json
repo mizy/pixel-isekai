@@ -1,0 +1,134 @@
+{
+  "source": {
+    "sha": "fb6209fca2ccf222ffe142069c4c4228067cd7e007395d2b15b87fd0f99f699c",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "old": {
+    "sha": "d3588940ba02d0bedc7f171c0f3c3107a9aa542b7a5113d78910ab34e30d50c6",
+    "size": [
+      400,
+      496
+    ]
+  },
+  "atlas": {
+    "sha": "2c3b48f41596a8ea03d7158dae4fc2773dc1e429adaa96dc4a2f0a2ae83a91af",
+    "size": [
+      400,
+      752
+    ]
+  },
+  "originalPixelsPreserved": true,
+  "parts": {
+    "se_cap": {
+      "sourceCell": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "crop": [
+        143,
+        122,
+        646,
+        477
+      ],
+      "size": [
+        75,
+        54
+      ],
+      "sha": "d920d7359756378b44c23969c162b0f7c055bb96e6dbda9356ed321ac293092d",
+      "origin": {
+        "x": 0,
+        "y": 496,
+        "width": 75,
+        "height": 54,
+        "pivotX": 37.5,
+        "pivotY": 40.2
+      }
+    },
+    "ne_cap": {
+      "sourceCell": [
+        768,
+        0,
+        1536,
+        512
+      ],
+      "crop": [
+        118,
+        121,
+        624,
+        475
+      ],
+      "size": [
+        76,
+        54
+      ],
+      "sha": "94e4a9187ebaf16873837dd694cf3086e28b2cda352a74a7f928b9aaf5c92118",
+      "origin": {
+        "x": 128,
+        "y": 496,
+        "width": 76,
+        "height": 54,
+        "pivotX": 38.0,
+        "pivotY": 40.2
+      }
+    },
+    "se_face": {
+      "sourceCell": [
+        0,
+        512,
+        768,
+        1024
+      ],
+      "crop": [
+        261,
+        163,
+        538,
+        358
+      ],
+      "size": [
+        33,
+        24
+      ],
+      "sha": "8c9ee08bd475e44a3447ac97043db6e86843ab411bb4156e6aa081f243efe93f",
+      "origin": {
+        "x": 0,
+        "y": 624,
+        "width": 33,
+        "height": 24,
+        "pivotX": 16.5,
+        "pivotY": 11.64
+      }
+    },
+    "ne_stem": {
+      "sourceCell": [
+        768,
+        512,
+        1536,
+        1024
+      ],
+      "crop": [
+        230,
+        162,
+        502,
+        372
+      ],
+      "size": [
+        44,
+        35
+      ],
+      "sha": "a4926848706106ecd99c40049af7d9e63757e5e099b1dc7b8b8b0fc50727ec28",
+      "origin": {
+        "x": 128,
+        "y": 624,
+        "width": 44,
+        "height": 35,
+        "pivotX": 22.0,
+        "pivotY": 16.91135135135135
+      }
+    }
+  }
+}

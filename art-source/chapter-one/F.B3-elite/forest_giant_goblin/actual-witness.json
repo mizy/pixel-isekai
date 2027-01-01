@@ -1,0 +1,209 @@
+{
+  "kind": "forest_giant_goblin",
+  "receipts": [
+    {
+      "mode": "positive native replay",
+      "offset": [
+        18,
+        0
+      ],
+      "hits": [
+        {
+          "tick": 57,
+          "damage": 13,
+          "hpDelta": 13
+        },
+        {
+          "tick": 223,
+          "damage": 13,
+          "hpDelta": 13
+        }
+      ],
+      "actualSelectors": [
+        [
+          "elite_windup",
+          {
+            "i": 30,
+            "err": 2.1316282072803006e-14
+          }
+        ],
+        [
+          "elite_attack",
+          {
+            "i": 69,
+            "err": 8.881784197001252e-16
+          }
+        ],
+        [
+          "mallet_recover",
+          {
+            "i": 81,
+            "err": 8
+          }
+        ]
+      ]
+    },
+    {
+      "mode": "actual elite avoidance",
+      "source": "actual roster and monsterTurn, controlled hero moved after native windup (bandit early feint retains original tracking)",
+      "hits": 0,
+      "steps": 56
+    },
+    {
+      "mode": "interruption",
+      "source": "no original elite_interrupted track; cleared actual windup, no invented event",
+      "consumed": false
+    }
+  ],
+  "rows": [
+    {
+      "label": "original replay elite_windup",
+      "tick": 30,
+      "clip": "elite_windup",
+      "frame": 8.000000000000021,
+      "originalDirection": "left",
+      "candidateDirection": "left",
+      "warningSha": "43456477c6dbe03225823b99b8e638dad8e2e46220de920f7e8b1b03a58f51e5",
+      "hero": {
+        "x": 218,
+        "y": 150,
+        "hp": 120
+      },
+      "boss": {
+        "x": 234.66666666666669,
+        "y": 150,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": null
+    },
+    {
+      "label": "original replay elite_attack",
+      "tick": 69,
+      "clip": "elite_attack",
+      "frame": 7.999999999999999,
+      "originalDirection": "left",
+      "candidateDirection": "left",
+      "warningSha": "37978654ea3f851e38b37f2cd08542a7de86a658d1eeb42645b8ee55fbebd1a2",
+      "hero": {
+        "x": 209,
+        "y": 150,
+        "hp": 107
+      },
+      "boss": {
+        "x": 234.66666666666669,
+        "y": 150,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": null
+    },
+    {
+      "label": "original replay mallet_recover",
+      "tick": 81,
+      "clip": "mallet_recover",
+      "frame": 0,
+      "originalDirection": "left",
+      "candidateDirection": "left",
+      "warningSha": "37978654ea3f851e38b37f2cd08542a7de86a658d1eeb42645b8ee55fbebd1a2",
+      "hero": {
+        "x": 209,
+        "y": 150,
+        "hp": 107
+      },
+      "boss": {
+        "x": 234.66666666666669,
+        "y": 150,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": null
+    },
+    {
+      "label": "actual avoidance after elite lock",
+      "tick": 13,
+      "clip": "elite_windup",
+      "frame": 3.8518518518518636,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "warningSha": "734ac6cb5ec1f15da0fa5b4437246e1226bdead597679e0c9e2d7e609f13e0f6",
+      "hero": {
+        "x": 16,
+        "y": 70,
+        "hp": "owner fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": false
+    },
+    {
+      "label": "actual avoidance after elite lock",
+      "tick": 40,
+      "clip": "elite_windup",
+      "frame": 11.851851851851873,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "warningSha": "18c78fc44c910c807acb2f7206cf9278b3821f8a31b92b54011bd1fb8f02ca19",
+      "hero": {
+        "x": 16,
+        "y": 70,
+        "hp": "owner fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": false
+    },
+    {
+      "label": "actual avoidance after elite lock",
+      "tick": 54,
+      "clip": "elite_attack",
+      "frame": 0,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "warningSha": "37978654ea3f851e38b37f2cd08542a7de86a658d1eeb42645b8ee55fbebd1a2",
+      "hero": {
+        "x": 16,
+        "y": 70,
+        "hp": "owner fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": false
+    },
+    {
+      "label": "actual ordinary hit preserves windup",
+      "tick": 0,
+      "clip": "elite_windup",
+      "frame": 0,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "warningSha": "ccb4c5b2ffd44d613057acdc6dd8e6ca9347ad6f483a94e614d89e054aa372bb",
+      "hero": {
+        "x": 16,
+        "y": 0,
+        "hp": "owner fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": null
+    }
+  ],
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "scope": "Real original simulation + actual native owner and rewrite fixture, original elite dust/lock warnings in both frames; not full game."
+}

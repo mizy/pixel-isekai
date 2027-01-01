@@ -1,0 +1,256 @@
+{
+  "kind": "bandit_leader",
+  "receipts": [
+    {
+      "mode": "positive native replay",
+      "offset": [
+        18,
+        0
+      ],
+      "hits": [
+        {
+          "tick": 57,
+          "damage": 13,
+          "hpDelta": 13
+        },
+        {
+          "tick": 186,
+          "damage": 13,
+          "hpDelta": 13
+        },
+        {
+          "tick": 315,
+          "damage": 13,
+          "hpDelta": 13
+        }
+      ],
+      "actualSelectors": [
+        [
+          "elite_windup",
+          {
+            "i": 30,
+            "err": 2.1316282072803006e-14
+          }
+        ],
+        [
+          "elite_attack",
+          {
+            "i": 69,
+            "err": 8.881784197001252e-16
+          }
+        ],
+        [
+          "scarf_settle",
+          {
+            "i": 81,
+            "err": 8
+          }
+        ]
+      ]
+    },
+    {
+      "mode": "actual elite avoidance",
+      "source": "actual roster and monsterTurn, controlled hero moved after native windup (bandit early feint retains original tracking)",
+      "hits": 0,
+      "steps": 56
+    },
+    {
+      "mode": "interruption",
+      "source": "native actual committed windup and original combat-lifecycle rewrite fixture",
+      "consumed": true
+    }
+  ],
+  "rows": [
+    {
+      "label": "original replay elite_windup",
+      "tick": 30,
+      "clip": "elite_windup",
+      "frame": 8.000000000000021,
+      "originalDirection": "left",
+      "candidateDirection": "left",
+      "warningSha": "4c7752c13966265c94d2a1780ec54e1d872f808ebb0e155fb230f706feb67b45",
+      "hero": {
+        "x": 218,
+        "y": 150,
+        "hp": 120
+      },
+      "boss": {
+        "x": 234.66666666666669,
+        "y": 150,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": null
+    },
+    {
+      "label": "original replay elite_attack",
+      "tick": 69,
+      "clip": "elite_attack",
+      "frame": 7.999999999999999,
+      "originalDirection": "left",
+      "candidateDirection": "left",
+      "warningSha": "37978654ea3f851e38b37f2cd08542a7de86a658d1eeb42645b8ee55fbebd1a2",
+      "hero": {
+        "x": 209,
+        "y": 150,
+        "hp": 107
+      },
+      "boss": {
+        "x": 234.66666666666669,
+        "y": 150,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": null
+    },
+    {
+      "label": "original replay scarf_settle",
+      "tick": 81,
+      "clip": "scarf_settle",
+      "frame": 0,
+      "originalDirection": "left",
+      "candidateDirection": "left",
+      "warningSha": "37978654ea3f851e38b37f2cd08542a7de86a658d1eeb42645b8ee55fbebd1a2",
+      "hero": {
+        "x": 209,
+        "y": 150,
+        "hp": 107
+      },
+      "boss": {
+        "x": 234.66666666666669,
+        "y": 150,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": null
+    },
+    {
+      "label": "actual avoidance after elite lock",
+      "tick": 13,
+      "clip": "elite_windup",
+      "frame": 3.8518518518518636,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "warningSha": "30b7fb44e398b8dffabadf7d7f68156b6729a93429bbe3a249da193bfbdeeb7e",
+      "hero": {
+        "x": 16,
+        "y": 70,
+        "hp": "owner fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": false
+    },
+    {
+      "label": "actual avoidance after elite lock",
+      "tick": 40,
+      "clip": "elite_windup",
+      "frame": 11.851851851851873,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "warningSha": "6f3e6c6e52a8766b99c3448eb8225dba48eb8bf9cf290fc5308be019b678c9dc",
+      "hero": {
+        "x": 16,
+        "y": 70,
+        "hp": "owner fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": false
+    },
+    {
+      "label": "actual avoidance after elite lock",
+      "tick": 54,
+      "clip": "elite_attack",
+      "frame": 0,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "warningSha": "37978654ea3f851e38b37f2cd08542a7de86a658d1eeb42645b8ee55fbebd1a2",
+      "hero": {
+        "x": 16,
+        "y": 70,
+        "hp": "owner fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": false
+    },
+    {
+      "label": "actual ordinary hit preserves windup",
+      "tick": 0,
+      "clip": "elite_windup",
+      "frame": 0,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "warningSha": "3579b39ec0aeccf9d063a8970dca5cbdce516c35cc6d89a20bc7633f458f87ec",
+      "hero": {
+        "x": 16,
+        "y": 0,
+        "hp": "owner fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": null
+    },
+    {
+      "label": "actual interrupt retreat",
+      "tick": 1,
+      "clip": "elite_interrupted",
+      "frame": 0,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "warningSha": "37978654ea3f851e38b37f2cd08542a7de86a658d1eeb42645b8ee55fbebd1a2",
+      "hero": {
+        "x": 16,
+        "y": 0,
+        "hp": "owner fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": null
+    },
+    {
+      "label": "actual retreat middle",
+      "tick": 8,
+      "clip": "elite_interrupted",
+      "frame": 3.84,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "warningSha": "37978654ea3f851e38b37f2cd08542a7de86a658d1eeb42645b8ee55fbebd1a2",
+      "hero": {
+        "x": 16,
+        "y": 0,
+        "hp": "owner fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 62
+      },
+      "shots": 0,
+      "hit": null
+    }
+  ],
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "scope": "Real original simulation + actual native owner and rewrite fixture, original elite dust/lock warnings in both frames; not full game."
+}
