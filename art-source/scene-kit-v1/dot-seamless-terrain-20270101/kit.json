@@ -1,0 +1,2263 @@
+{
+  "schema": 1,
+  "seed": 20270106,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-ground-meadow",
+        "label": "暖绿草地",
+        "group": "原子 · 新地表材质",
+        "slot": "ground-meadow",
+        "material": "草",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-1x.png"
+      },
+      {
+        "id": "dot-ground-earth",
+        "label": "磨损沙土",
+        "group": "原子 · 新地表材质",
+        "slot": "ground-earth",
+        "material": "泥土",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/earth-1x.png"
+      },
+      {
+        "id": "dot-ground-cobble",
+        "label": "古镇灰色石板",
+        "group": "原子 · 新地表材质",
+        "slot": "ground-cobble",
+        "material": "石",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/cobble-1x.png"
+      },
+      {
+        "id": "dot-ground-bank",
+        "label": "湿润砂砾河岸",
+        "group": "原子 · 新地表材质",
+        "slot": "ground-bank",
+        "material": "砂砾",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/bank-1x.png"
+      },
+      {
+        "id": "dot-ground-shallows",
+        "label": "透明浅水",
+        "group": "原子 · 新地表材质",
+        "slot": "ground-shallows",
+        "material": "水",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/shallows-1x.png"
+      },
+      {
+        "id": "dot-ground-deepwater",
+        "label": "深青河水",
+        "group": "原子 · 新地表材质",
+        "slot": "ground-deepwater",
+        "material": "水",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/deepwater-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-0",
+        "label": "土路 · 孤立",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-0-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-1",
+        "label": "土路 · N",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-1-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-2",
+        "label": "土路 · E",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-2-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-3",
+        "label": "土路 · NE",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-3-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-4",
+        "label": "土路 · S",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-4-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-5",
+        "label": "土路 · NS",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-5-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-6",
+        "label": "土路 · ES",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-6-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-7",
+        "label": "土路 · NES",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-7-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-8",
+        "label": "土路 · W",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-8-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-9",
+        "label": "土路 · NW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-9-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-10",
+        "label": "土路 · EW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-10-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-11",
+        "label": "土路 · NEW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-11-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-12",
+        "label": "土路 · SW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-12-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-13",
+        "label": "土路 · NSW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-13-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-14",
+        "label": "土路 · ESW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-14-1x.png"
+      },
+      {
+        "id": "dot-terrain-earth-15",
+        "label": "土路 · NESW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-earth",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/earth-15-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-0",
+        "label": "石板路 · 孤立",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-0-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-1",
+        "label": "石板路 · N",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-1-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-2",
+        "label": "石板路 · E",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-2-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-3",
+        "label": "石板路 · NE",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-3-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-4",
+        "label": "石板路 · S",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-4-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-5",
+        "label": "石板路 · NS",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-5-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-6",
+        "label": "石板路 · ES",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-6-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-7",
+        "label": "石板路 · NES",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-7-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-8",
+        "label": "石板路 · W",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-8-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-9",
+        "label": "石板路 · NW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-9-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-10",
+        "label": "石板路 · EW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-10-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-11",
+        "label": "石板路 · NEW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-11-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-12",
+        "label": "石板路 · SW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-12-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-13",
+        "label": "石板路 · NSW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-13-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-14",
+        "label": "石板路 · ESW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-14-1x.png"
+      },
+      {
+        "id": "dot-terrain-cobble-15",
+        "label": "石板路 · NESW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-cobble",
+        "material": "地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/cobble-15-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-0",
+        "label": "河流 · 孤立",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-0-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-1",
+        "label": "河流 · N",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-1-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-2",
+        "label": "河流 · E",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-2-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-3",
+        "label": "河流 · NE",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-3-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-4",
+        "label": "河流 · S",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-4-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-5",
+        "label": "河流 · NS",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-5-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-6",
+        "label": "河流 · ES",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-6-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-7",
+        "label": "河流 · NES",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-7-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-8",
+        "label": "河流 · W",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-8-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-9",
+        "label": "河流 · NW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-9-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-10",
+        "label": "河流 · EW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-10-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-11",
+        "label": "河流 · NEW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-11-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-12",
+        "label": "河流 · SW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-12-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-13",
+        "label": "河流 · NSW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-13-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-14",
+        "label": "河流 · ESW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-14-1x.png"
+      },
+      {
+        "id": "dot-terrain-river-15",
+        "label": "河流 · NESW",
+        "group": "原子 · 接边地块",
+        "slot": "terrain-river",
+        "material": "水体",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-15-1x.png"
+      },
+      {
+        "id": "dot-ground-meadow-v1",
+        "label": "暖绿草地 · 纹理变体 1",
+        "group": "派生 · 草地变化",
+        "slot": "ground-meadow",
+        "material": "草",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-v1-1x.png"
+      },
+      {
+        "id": "dot-ground-meadow-v2",
+        "label": "暖绿草地 · 纹理变体 2",
+        "group": "派生 · 草地变化",
+        "slot": "ground-meadow",
+        "material": "草",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-v2-1x.png"
+      },
+      {
+        "id": "dot-ground-meadow-v3",
+        "label": "暖绿草地 · 纹理变体 3",
+        "group": "派生 · 草地变化",
+        "slot": "ground-meadow",
+        "material": "草",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-v3-1x.png"
+      },
+      {
+        "id": "dot-ground-shadow-oak-tree-cast",
+        "label": "oak-tree cast · 独立阴影",
+        "group": "派生 · 环境物件投影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/shadows/oak-tree-cast.png"
+      },
+      {
+        "id": "dot-ground-shadow-oak-tree-contact",
+        "label": "oak-tree contact · 独立阴影",
+        "group": "派生 · 环境物件投影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/shadows/oak-tree-contact.png"
+      },
+      {
+        "id": "dot-ground-shadow-rocks-cast",
+        "label": "rocks cast · 独立阴影",
+        "group": "派生 · 环境物件投影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/shadows/rocks-cast.png"
+      },
+      {
+        "id": "dot-ground-shadow-rocks-contact",
+        "label": "rocks contact · 独立阴影",
+        "group": "派生 · 环境物件投影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/shadows/rocks-contact.png"
+      },
+      {
+        "id": "dot-ground-shadow-flowers-cast",
+        "label": "flowers cast · 独立阴影",
+        "group": "派生 · 环境物件投影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/shadows/flowers-cast.png"
+      },
+      {
+        "id": "dot-ground-shadow-flowers-contact",
+        "label": "flowers contact · 独立阴影",
+        "group": "派生 · 环境物件投影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/shadows/flowers-contact.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-land-riverside",
+        "label": "溪谷步道 · 拼接底图",
+        "group": "模块 · 地表衔接样板",
+        "w": 10,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-5",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-5",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              6,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              7,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              8,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              9,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-5",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-5",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              6,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              7,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              8,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              9,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-3",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-12",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-3",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-12",
+            "box": [
+              6,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              7,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              8,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              9,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-5",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-3",
+            "box": [
+              6,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-12",
+            "box": [
+              7,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              8,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              9,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-6",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-9",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              6,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-5",
+            "box": [
+              7,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              8,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              9,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-10",
+            "box": [
+              0,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-10",
+            "box": [
+              1,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-9",
+            "box": [
+              2,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              3,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              4,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              5,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              6,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-3",
+            "box": [
+              7,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-12",
+            "box": [
+              8,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              9,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              0,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              1,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              2,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              3,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              4,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              5,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              6,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              7,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-3",
+            "box": [
+              8,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-12",
+            "box": [
+              9,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              0,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              1,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              2,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              3,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              4,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              5,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              6,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              7,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              8,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-5",
+            "box": [
+              9,
+              7,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-land-village",
+        "label": "古镇岔路与庭院 · 拼接底图",
+        "group": "模块 · 地表衔接样板",
+        "w": 10,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-terrain-river-10",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-12",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-5",
+            "box": [
+              6,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              7,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              8,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              9,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-3",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-12",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-5",
+            "box": [
+              6,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              7,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              8,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              9,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-6",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-9",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-5",
+            "box": [
+              6,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              7,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              8,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              9,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-10",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-river-9",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-2",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-10",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-15",
+            "box": [
+              6,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-10",
+            "box": [
+              7,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-10",
+            "box": [
+              8,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-10",
+            "box": [
+              9,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-5",
+            "box": [
+              6,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              7,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              8,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              9,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-10",
+            "box": [
+              0,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-10",
+            "box": [
+              1,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-10",
+            "box": [
+              2,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-12",
+            "box": [
+              3,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              4,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              5,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-7",
+            "box": [
+              6,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-10",
+            "box": [
+              7,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-12",
+            "box": [
+              8,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              9,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              0,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              1,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              2,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-5",
+            "box": [
+              3,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              4,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              5,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-5",
+            "box": [
+              6,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v1",
+            "box": [
+              7,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-1",
+            "box": [
+              8,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              9,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-10",
+            "box": [
+              0,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-10",
+            "box": [
+              1,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-10",
+            "box": [
+              2,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-earth-9",
+            "box": [
+              3,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              4,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              5,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-terrain-cobble-5",
+            "box": [
+              6,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v2",
+            "box": [
+              7,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow-v3",
+            "box": [
+              8,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-ground-meadow",
+            "box": [
+              9,
+              7,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "prefabs": [
+      {
+        "id": "dot-land-riverside-context",
+        "label": "溪谷步道 · 场景试摆",
+        "use": "terrain",
+        "w": 10,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-land-riverside",
+            "box": [
+              0,
+              0,
+              10,
+              8
+            ]
+          },
+          {
+            "ref": "dot-ground-shadow-oak-tree-cast",
+            "box": [
+              0.45000000000000007,
+              2.425,
+              1.7166666666666668,
+              0.4083333333333333
+            ]
+          },
+          {
+            "ref": "dot-ground-shadow-oak-tree-contact",
+            "box": [
+              0.4083333333333333,
+              2.2916666666666665,
+              1.0083333333333335,
+              0.29166666666666663
+            ]
+          },
+          {
+            "ref": "dot-ground-shadow-rocks-cast",
+            "box": [
+              7.89516129032258,
+              1.7173333333333334,
+              1.4045161290322579,
+              0.168
+            ]
+          },
+          {
+            "ref": "dot-ground-shadow-rocks-contact",
+            "box": [
+              7.8680645161290315,
+              1.652,
+              1.3638709677419354,
+              0.12133333333333333
+            ]
+          },
+          {
+            "ref": "dot-ground-shadow-flowers-cast",
+            "box": [
+              0.795798319327731,
+              7.067647058823529,
+              1.2857142857142856,
+              0.17794117647058827
+            ]
+          },
+          {
+            "ref": "dot-ground-shadow-flowers-contact",
+            "box": [
+              0.7806722689075629,
+              7.002941176470588,
+              0.9983193277310924,
+              0.11862745098039217
+            ]
+          },
+          {
+            "ref": "oak-tree",
+            "box": [
+              0.1,
+              0.1,
+              1.6,
+              2.4
+            ]
+          },
+          {
+            "ref": "rocks",
+            "box": [
+              7.85,
+              0.7,
+              1.4,
+              1.05
+            ]
+          },
+          {
+            "ref": "flowers",
+            "box": [
+              0.7,
+              6.0,
+              1.2,
+              1.1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-land-riverside-unlit",
+        "label": "溪谷步道 · 不含物件投影",
+        "use": "terrain",
+        "w": 10,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-land-riverside",
+            "box": [
+              0,
+              0,
+              10,
+              8
+            ]
+          },
+          {
+            "ref": "oak-tree",
+            "box": [
+              0.1,
+              0.1,
+              1.6,
+              2.4
+            ]
+          },
+          {
+            "ref": "rocks",
+            "box": [
+              7.85,
+              0.7,
+              1.4,
+              1.05
+            ]
+          },
+          {
+            "ref": "flowers",
+            "box": [
+              0.7,
+              6.0,
+              1.2,
+              1.1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-land-village-context",
+        "label": "古镇岔路与庭院 · 场景试摆",
+        "use": "terrain",
+        "w": 10,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-land-village",
+            "box": [
+              0,
+              0,
+              10,
+              8
+            ]
+          },
+          {
+            "ref": "dot-ground-shadow-oak-tree-cast",
+            "box": [
+              8.0109375,
+              2.4734375,
+              1.7703125,
+              0.4168402777777778
+            ]
+          },
+          {
+            "ref": "dot-ground-shadow-oak-tree-contact",
+            "box": [
+              7.967968750000001,
+              2.337326388888889,
+              1.03984375,
+              0.2977430555555556
+            ]
+          },
+          {
+            "ref": "dot-ground-shadow-rocks-cast",
+            "box": [
+              3.5451612903225804,
+              1.6173333333333333,
+              1.4045161290322579,
+              0.168
+            ]
+          },
+          {
+            "ref": "dot-ground-shadow-rocks-contact",
+            "box": [
+              3.5180645161290323,
+              1.552,
+              1.3638709677419354,
+              0.12133333333333333
+            ]
+          },
+          {
+            "ref": "dot-ground-shadow-flowers-cast",
+            "box": [
+              4.295798319327731,
+              7.067647058823529,
+              1.2857142857142856,
+              0.17794117647058827
+            ]
+          },
+          {
+            "ref": "dot-ground-shadow-flowers-contact",
+            "box": [
+              4.280672268907563,
+              7.002941176470588,
+              0.9983193277310924,
+              0.11862745098039217
+            ]
+          },
+          {
+            "ref": "oak-tree",
+            "box": [
+              7.65,
+              0.1,
+              1.65,
+              2.45
+            ]
+          },
+          {
+            "ref": "rocks",
+            "box": [
+              3.5,
+              0.6,
+              1.4,
+              1.05
+            ]
+          },
+          {
+            "ref": "flowers",
+            "box": [
+              4.2,
+              6.0,
+              1.2,
+              1.1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-land-village-unlit",
+        "label": "古镇岔路与庭院 · 不含物件投影",
+        "use": "terrain",
+        "w": 10,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-land-village",
+            "box": [
+              0,
+              0,
+              10,
+              8
+            ]
+          },
+          {
+            "ref": "oak-tree",
+            "box": [
+              7.65,
+              0.1,
+              1.65,
+              2.45
+            ]
+          },
+          {
+            "ref": "rocks",
+            "box": [
+              3.5,
+              0.6,
+              1.4,
+              1.05
+            ]
+          },
+          {
+            "ref": "flowers",
+            "box": [
+              4.2,
+              6.0,
+              1.2,
+              1.1
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

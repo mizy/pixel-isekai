@@ -1,0 +1,1252 @@
+{
+  "scope": "six actual source material atoms; 48 derivative connected tile variants, two candidate native layouts; not runtime map registration",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "materials": [
+    {
+      "id": "meadow",
+      "label": "暖绿草地",
+      "material": "草",
+      "source": "source/terrain.png",
+      "sourceSha256": "c7907f6320dfed1b5d2fda11bf3a7bfea097600b71f1ccbf10b60730d2399aa2",
+      "rect": [
+        5,
+        5,
+        507,
+        507
+      ],
+      "raw": "materials/meadow-raw.png",
+      "sourceSize": [
+        502,
+        502
+      ],
+      "art4x": "materials/meadow-4x.png",
+      "art1x": "materials/meadow-1x.png",
+      "logicalTile": [
+        48,
+        48
+      ],
+      "seam": "paired cosine taper, exact opposite rows/columns"
+    },
+    {
+      "id": "earth",
+      "label": "磨损沙土",
+      "material": "泥土",
+      "source": "source/terrain.png",
+      "sourceSha256": "c7907f6320dfed1b5d2fda11bf3a7bfea097600b71f1ccbf10b60730d2399aa2",
+      "rect": [
+        517,
+        5,
+        1019,
+        507
+      ],
+      "raw": "materials/earth-raw.png",
+      "sourceSize": [
+        502,
+        502
+      ],
+      "art4x": "materials/earth-4x.png",
+      "art1x": "materials/earth-1x.png",
+      "logicalTile": [
+        48,
+        48
+      ],
+      "seam": "paired cosine taper, exact opposite rows/columns"
+    },
+    {
+      "id": "cobble",
+      "label": "古镇灰色石板",
+      "material": "石",
+      "source": "source/terrain.png",
+      "sourceSha256": "c7907f6320dfed1b5d2fda11bf3a7bfea097600b71f1ccbf10b60730d2399aa2",
+      "rect": [
+        1029,
+        5,
+        1531,
+        507
+      ],
+      "raw": "materials/cobble-raw.png",
+      "sourceSize": [
+        502,
+        502
+      ],
+      "art4x": "materials/cobble-4x.png",
+      "art1x": "materials/cobble-1x.png",
+      "logicalTile": [
+        48,
+        48
+      ],
+      "seam": "paired cosine taper, exact opposite rows/columns"
+    },
+    {
+      "id": "bank",
+      "label": "湿润砂砾河岸",
+      "material": "砂砾",
+      "source": "source/terrain.png",
+      "sourceSha256": "c7907f6320dfed1b5d2fda11bf3a7bfea097600b71f1ccbf10b60730d2399aa2",
+      "rect": [
+        5,
+        517,
+        507,
+        1019
+      ],
+      "raw": "materials/bank-raw.png",
+      "sourceSize": [
+        502,
+        502
+      ],
+      "art4x": "materials/bank-4x.png",
+      "art1x": "materials/bank-1x.png",
+      "logicalTile": [
+        48,
+        48
+      ],
+      "seam": "paired cosine taper, exact opposite rows/columns"
+    },
+    {
+      "id": "shallows",
+      "label": "透明浅水",
+      "material": "水",
+      "source": "source/terrain.png",
+      "sourceSha256": "c7907f6320dfed1b5d2fda11bf3a7bfea097600b71f1ccbf10b60730d2399aa2",
+      "rect": [
+        517,
+        517,
+        1019,
+        1019
+      ],
+      "raw": "materials/shallows-raw.png",
+      "sourceSize": [
+        502,
+        502
+      ],
+      "art4x": "materials/shallows-4x.png",
+      "art1x": "materials/shallows-1x.png",
+      "logicalTile": [
+        48,
+        48
+      ],
+      "seam": "paired cosine taper, exact opposite rows/columns"
+    },
+    {
+      "id": "deepwater",
+      "label": "深青河水",
+      "material": "水",
+      "source": "source/terrain.png",
+      "sourceSha256": "c7907f6320dfed1b5d2fda11bf3a7bfea097600b71f1ccbf10b60730d2399aa2",
+      "rect": [
+        1029,
+        517,
+        1531,
+        1019
+      ],
+      "raw": "materials/deepwater-raw.png",
+      "sourceSize": [
+        502,
+        502
+      ],
+      "art4x": "materials/deepwater-4x.png",
+      "art1x": "materials/deepwater-1x.png",
+      "logicalTile": [
+        48,
+        48
+      ],
+      "seam": "paired cosine taper, exact opposite rows/columns"
+    }
+  ],
+  "grassVariants": [
+    {
+      "id": "meadow-v1",
+      "derivedFrom": "meadow",
+      "art4x": "materials/meadow-v1-4x.png",
+      "art1x": "materials/meadow-v1-1x.png"
+    },
+    {
+      "id": "meadow-v2",
+      "derivedFrom": "meadow",
+      "art4x": "materials/meadow-v2-4x.png",
+      "art1x": "materials/meadow-v2-1x.png"
+    },
+    {
+      "id": "meadow-v3",
+      "derivedFrom": "meadow",
+      "art4x": "materials/meadow-v3-4x.png",
+      "art1x": "materials/meadow-v3-1x.png"
+    }
+  ],
+  "routes": [
+    {
+      "id": "earth-0",
+      "family": "earth",
+      "mask": 0,
+      "edges": [],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-0-4x.png",
+      "art1x": "tiles/earth-0-1x.png"
+    },
+    {
+      "id": "earth-1",
+      "family": "earth",
+      "mask": 1,
+      "edges": [
+        "N"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-1-4x.png",
+      "art1x": "tiles/earth-1-1x.png"
+    },
+    {
+      "id": "earth-2",
+      "family": "earth",
+      "mask": 2,
+      "edges": [
+        "E"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-2-4x.png",
+      "art1x": "tiles/earth-2-1x.png"
+    },
+    {
+      "id": "earth-3",
+      "family": "earth",
+      "mask": 3,
+      "edges": [
+        "N",
+        "E"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-3-4x.png",
+      "art1x": "tiles/earth-3-1x.png"
+    },
+    {
+      "id": "earth-4",
+      "family": "earth",
+      "mask": 4,
+      "edges": [
+        "S"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-4-4x.png",
+      "art1x": "tiles/earth-4-1x.png"
+    },
+    {
+      "id": "earth-5",
+      "family": "earth",
+      "mask": 5,
+      "edges": [
+        "N",
+        "S"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-5-4x.png",
+      "art1x": "tiles/earth-5-1x.png"
+    },
+    {
+      "id": "earth-6",
+      "family": "earth",
+      "mask": 6,
+      "edges": [
+        "E",
+        "S"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-6-4x.png",
+      "art1x": "tiles/earth-6-1x.png"
+    },
+    {
+      "id": "earth-7",
+      "family": "earth",
+      "mask": 7,
+      "edges": [
+        "N",
+        "E",
+        "S"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-7-4x.png",
+      "art1x": "tiles/earth-7-1x.png"
+    },
+    {
+      "id": "earth-8",
+      "family": "earth",
+      "mask": 8,
+      "edges": [
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-8-4x.png",
+      "art1x": "tiles/earth-8-1x.png"
+    },
+    {
+      "id": "earth-9",
+      "family": "earth",
+      "mask": 9,
+      "edges": [
+        "N",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-9-4x.png",
+      "art1x": "tiles/earth-9-1x.png"
+    },
+    {
+      "id": "earth-10",
+      "family": "earth",
+      "mask": 10,
+      "edges": [
+        "E",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-10-4x.png",
+      "art1x": "tiles/earth-10-1x.png"
+    },
+    {
+      "id": "earth-11",
+      "family": "earth",
+      "mask": 11,
+      "edges": [
+        "N",
+        "E",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-11-4x.png",
+      "art1x": "tiles/earth-11-1x.png"
+    },
+    {
+      "id": "earth-12",
+      "family": "earth",
+      "mask": 12,
+      "edges": [
+        "S",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-12-4x.png",
+      "art1x": "tiles/earth-12-1x.png"
+    },
+    {
+      "id": "earth-13",
+      "family": "earth",
+      "mask": 13,
+      "edges": [
+        "N",
+        "S",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-13-4x.png",
+      "art1x": "tiles/earth-13-1x.png"
+    },
+    {
+      "id": "earth-14",
+      "family": "earth",
+      "mask": 14,
+      "edges": [
+        "E",
+        "S",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-14-4x.png",
+      "art1x": "tiles/earth-14-1x.png"
+    },
+    {
+      "id": "earth-15",
+      "family": "earth",
+      "mask": 15,
+      "edges": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/earth-15-4x.png",
+      "art1x": "tiles/earth-15-1x.png"
+    },
+    {
+      "id": "cobble-0",
+      "family": "cobble",
+      "mask": 0,
+      "edges": [],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-0-4x.png",
+      "art1x": "tiles/cobble-0-1x.png"
+    },
+    {
+      "id": "cobble-1",
+      "family": "cobble",
+      "mask": 1,
+      "edges": [
+        "N"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-1-4x.png",
+      "art1x": "tiles/cobble-1-1x.png"
+    },
+    {
+      "id": "cobble-2",
+      "family": "cobble",
+      "mask": 2,
+      "edges": [
+        "E"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-2-4x.png",
+      "art1x": "tiles/cobble-2-1x.png"
+    },
+    {
+      "id": "cobble-3",
+      "family": "cobble",
+      "mask": 3,
+      "edges": [
+        "N",
+        "E"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-3-4x.png",
+      "art1x": "tiles/cobble-3-1x.png"
+    },
+    {
+      "id": "cobble-4",
+      "family": "cobble",
+      "mask": 4,
+      "edges": [
+        "S"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-4-4x.png",
+      "art1x": "tiles/cobble-4-1x.png"
+    },
+    {
+      "id": "cobble-5",
+      "family": "cobble",
+      "mask": 5,
+      "edges": [
+        "N",
+        "S"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-5-4x.png",
+      "art1x": "tiles/cobble-5-1x.png"
+    },
+    {
+      "id": "cobble-6",
+      "family": "cobble",
+      "mask": 6,
+      "edges": [
+        "E",
+        "S"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-6-4x.png",
+      "art1x": "tiles/cobble-6-1x.png"
+    },
+    {
+      "id": "cobble-7",
+      "family": "cobble",
+      "mask": 7,
+      "edges": [
+        "N",
+        "E",
+        "S"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-7-4x.png",
+      "art1x": "tiles/cobble-7-1x.png"
+    },
+    {
+      "id": "cobble-8",
+      "family": "cobble",
+      "mask": 8,
+      "edges": [
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-8-4x.png",
+      "art1x": "tiles/cobble-8-1x.png"
+    },
+    {
+      "id": "cobble-9",
+      "family": "cobble",
+      "mask": 9,
+      "edges": [
+        "N",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-9-4x.png",
+      "art1x": "tiles/cobble-9-1x.png"
+    },
+    {
+      "id": "cobble-10",
+      "family": "cobble",
+      "mask": 10,
+      "edges": [
+        "E",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-10-4x.png",
+      "art1x": "tiles/cobble-10-1x.png"
+    },
+    {
+      "id": "cobble-11",
+      "family": "cobble",
+      "mask": 11,
+      "edges": [
+        "N",
+        "E",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-11-4x.png",
+      "art1x": "tiles/cobble-11-1x.png"
+    },
+    {
+      "id": "cobble-12",
+      "family": "cobble",
+      "mask": 12,
+      "edges": [
+        "S",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-12-4x.png",
+      "art1x": "tiles/cobble-12-1x.png"
+    },
+    {
+      "id": "cobble-13",
+      "family": "cobble",
+      "mask": 13,
+      "edges": [
+        "N",
+        "S",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-13-4x.png",
+      "art1x": "tiles/cobble-13-1x.png"
+    },
+    {
+      "id": "cobble-14",
+      "family": "cobble",
+      "mask": 14,
+      "edges": [
+        "E",
+        "S",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-14-4x.png",
+      "art1x": "tiles/cobble-14-1x.png"
+    },
+    {
+      "id": "cobble-15",
+      "family": "cobble",
+      "mask": 15,
+      "edges": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/cobble-15-4x.png",
+      "art1x": "tiles/cobble-15-1x.png"
+    },
+    {
+      "id": "river-0",
+      "family": "river",
+      "mask": 0,
+      "edges": [],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-0-4x.png",
+      "art1x": "tiles/river-0-1x.png"
+    },
+    {
+      "id": "river-1",
+      "family": "river",
+      "mask": 1,
+      "edges": [
+        "N"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-1-4x.png",
+      "art1x": "tiles/river-1-1x.png"
+    },
+    {
+      "id": "river-2",
+      "family": "river",
+      "mask": 2,
+      "edges": [
+        "E"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-2-4x.png",
+      "art1x": "tiles/river-2-1x.png"
+    },
+    {
+      "id": "river-3",
+      "family": "river",
+      "mask": 3,
+      "edges": [
+        "N",
+        "E"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-3-4x.png",
+      "art1x": "tiles/river-3-1x.png"
+    },
+    {
+      "id": "river-4",
+      "family": "river",
+      "mask": 4,
+      "edges": [
+        "S"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-4-4x.png",
+      "art1x": "tiles/river-4-1x.png"
+    },
+    {
+      "id": "river-5",
+      "family": "river",
+      "mask": 5,
+      "edges": [
+        "N",
+        "S"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-5-4x.png",
+      "art1x": "tiles/river-5-1x.png"
+    },
+    {
+      "id": "river-6",
+      "family": "river",
+      "mask": 6,
+      "edges": [
+        "E",
+        "S"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-6-4x.png",
+      "art1x": "tiles/river-6-1x.png"
+    },
+    {
+      "id": "river-7",
+      "family": "river",
+      "mask": 7,
+      "edges": [
+        "N",
+        "E",
+        "S"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-7-4x.png",
+      "art1x": "tiles/river-7-1x.png"
+    },
+    {
+      "id": "river-8",
+      "family": "river",
+      "mask": 8,
+      "edges": [
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-8-4x.png",
+      "art1x": "tiles/river-8-1x.png"
+    },
+    {
+      "id": "river-9",
+      "family": "river",
+      "mask": 9,
+      "edges": [
+        "N",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-9-4x.png",
+      "art1x": "tiles/river-9-1x.png"
+    },
+    {
+      "id": "river-10",
+      "family": "river",
+      "mask": 10,
+      "edges": [
+        "E",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-10-4x.png",
+      "art1x": "tiles/river-10-1x.png"
+    },
+    {
+      "id": "river-11",
+      "family": "river",
+      "mask": 11,
+      "edges": [
+        "N",
+        "E",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-11-4x.png",
+      "art1x": "tiles/river-11-1x.png"
+    },
+    {
+      "id": "river-12",
+      "family": "river",
+      "mask": 12,
+      "edges": [
+        "S",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-12-4x.png",
+      "art1x": "tiles/river-12-1x.png"
+    },
+    {
+      "id": "river-13",
+      "family": "river",
+      "mask": 13,
+      "edges": [
+        "N",
+        "S",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-13-4x.png",
+      "art1x": "tiles/river-13-1x.png"
+    },
+    {
+      "id": "river-14",
+      "family": "river",
+      "mask": 14,
+      "edges": [
+        "E",
+        "S",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-14-4x.png",
+      "art1x": "tiles/river-14-1x.png"
+    },
+    {
+      "id": "river-15",
+      "family": "river",
+      "mask": 15,
+      "edges": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ],
+      "logicalTile": [
+        48,
+        48
+      ],
+      "art4x": "tiles/river-15-4x.png",
+      "art1x": "tiles/river-15-1x.png"
+    }
+  ],
+  "layouts": {
+    "riverside": {
+      "label": "溪谷步道",
+      "size": [
+        10,
+        8
+      ],
+      "refs": [
+        [
+          "dot-ground-meadow",
+          "dot-ground-meadow-v1",
+          "dot-terrain-earth-5",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow",
+          "dot-terrain-river-5",
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v1"
+        ],
+        [
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v3",
+          "dot-terrain-earth-5",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow-v1",
+          "dot-terrain-river-5",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow"
+        ],
+        [
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow-v1",
+          "dot-terrain-earth-3",
+          "dot-terrain-earth-12",
+          "dot-ground-meadow-v3",
+          "dot-terrain-river-3",
+          "dot-terrain-river-12",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v3"
+        ],
+        [
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow-v3",
+          "dot-terrain-earth-5",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v1",
+          "dot-terrain-river-3",
+          "dot-terrain-river-12",
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow-v2"
+        ],
+        [
+          "dot-ground-meadow",
+          "dot-ground-meadow-v1",
+          "dot-terrain-earth-6",
+          "dot-terrain-earth-9",
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow-v1",
+          "dot-terrain-river-5",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v2"
+        ],
+        [
+          "dot-terrain-earth-10",
+          "dot-terrain-earth-10",
+          "dot-terrain-earth-9",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow-v1",
+          "dot-terrain-river-3",
+          "dot-terrain-river-12",
+          "dot-ground-meadow-v1"
+        ],
+        [
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v1",
+          "dot-terrain-river-3",
+          "dot-terrain-river-12"
+        ],
+        [
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow-v3",
+          "dot-terrain-river-5"
+        ]
+      ],
+      "module": "dot-land-riverside",
+      "context": "dot-land-riverside-context",
+      "unlit": "dot-land-riverside-unlit"
+    },
+    "village": {
+      "label": "古镇岔路与庭院",
+      "size": [
+        10,
+        8
+      ],
+      "refs": [
+        [
+          "dot-terrain-river-10",
+          "dot-terrain-river-12",
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v1",
+          "dot-terrain-cobble-5",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v1"
+        ],
+        [
+          "dot-ground-meadow-v1",
+          "dot-terrain-river-3",
+          "dot-terrain-river-12",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v3",
+          "dot-terrain-cobble-5",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow"
+        ],
+        [
+          "dot-ground-meadow-v2",
+          "dot-terrain-river-6",
+          "dot-terrain-river-9",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow-v2",
+          "dot-terrain-cobble-5",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v3"
+        ],
+        [
+          "dot-terrain-river-10",
+          "dot-terrain-river-9",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow",
+          "dot-terrain-cobble-2",
+          "dot-terrain-cobble-10",
+          "dot-terrain-cobble-15",
+          "dot-terrain-cobble-10",
+          "dot-terrain-cobble-10",
+          "dot-terrain-cobble-10"
+        ],
+        [
+          "dot-ground-meadow",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow-v3",
+          "dot-terrain-cobble-5",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow",
+          "dot-ground-meadow-v2"
+        ],
+        [
+          "dot-terrain-earth-10",
+          "dot-terrain-earth-10",
+          "dot-terrain-earth-10",
+          "dot-terrain-earth-12",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow-v2",
+          "dot-terrain-cobble-7",
+          "dot-terrain-cobble-10",
+          "dot-terrain-cobble-12",
+          "dot-ground-meadow-v1"
+        ],
+        [
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v1",
+          "dot-terrain-earth-5",
+          "dot-ground-meadow-v1",
+          "dot-ground-meadow-v1",
+          "dot-terrain-cobble-5",
+          "dot-ground-meadow-v1",
+          "dot-terrain-cobble-1",
+          "dot-ground-meadow"
+        ],
+        [
+          "dot-terrain-earth-10",
+          "dot-terrain-earth-10",
+          "dot-terrain-earth-10",
+          "dot-terrain-earth-9",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow",
+          "dot-terrain-cobble-5",
+          "dot-ground-meadow-v2",
+          "dot-ground-meadow-v3",
+          "dot-ground-meadow"
+        ]
+      ],
+      "module": "dot-land-village",
+      "context": "dot-land-village-context",
+      "unlit": "dot-land-village-unlit"
+    }
+  },
+  "edgeCheck": [
+    {
+      "family": "earth",
+      "density": 1,
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0,
+      "totalDifference": 0
+    },
+    {
+      "family": "earth",
+      "density": 4,
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0,
+      "totalDifference": 0
+    },
+    {
+      "family": "cobble",
+      "density": 1,
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0,
+      "totalDifference": 0
+    },
+    {
+      "family": "cobble",
+      "density": 4,
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0,
+      "totalDifference": 0
+    },
+    {
+      "family": "river",
+      "density": 1,
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0,
+      "totalDifference": 0
+    },
+    {
+      "family": "river",
+      "density": 4,
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0,
+      "totalDifference": 0
+    }
+  ],
+  "contextualShadows": {
+    "oak-tree": {
+      "cast": {
+        "file": "shadows/oak-tree-cast.png",
+        "normalizedRect": [
+          0.21875,
+          0.96875,
+          1.0729166666666667,
+          0.1701388888888889
+        ],
+        "alphaRange": [
+          0,
+          76
+        ],
+        "derivedFrom": "kit-oak-tree"
+      },
+      "contact": {
+        "file": "shadows/oak-tree-contact.png",
+        "normalizedRect": [
+          0.19270833333333334,
+          0.9131944444444444,
+          0.6302083333333334,
+          0.12152777777777778
+        ],
+        "alphaRange": [
+          0,
+          81
+        ],
+        "derivedFrom": "kit-oak-tree"
+      }
+    },
+    "rocks": {
+      "cast": {
+        "file": "shadows/rocks-cast.png",
+        "normalizedRect": [
+          0.03225806451612903,
+          0.9688888888888889,
+          1.0032258064516129,
+          0.16
+        ],
+        "alphaRange": [
+          0,
+          76
+        ],
+        "derivedFrom": "kit-rocks"
+      },
+      "contact": {
+        "file": "shadows/rocks-contact.png",
+        "normalizedRect": [
+          0.012903225806451613,
+          0.9066666666666666,
+          0.9741935483870968,
+          0.11555555555555555
+        ],
+        "alphaRange": [
+          0,
+          66
+        ],
+        "derivedFrom": "kit-rocks"
+      }
+    },
+    "flowers": {
+      "cast": {
+        "file": "shadows/flowers-cast.png",
+        "normalizedRect": [
+          0.07983193277310924,
+          0.9705882352941176,
+          1.0714285714285714,
+          0.16176470588235295
+        ],
+        "alphaRange": [
+          0,
+          76
+        ],
+        "derivedFrom": "kit-flowers"
+      },
+      "contact": {
+        "file": "shadows/flowers-contact.png",
+        "normalizedRect": [
+          0.06722689075630252,
+          0.9117647058823529,
+          0.8319327731092437,
+          0.10784313725490197
+        ],
+        "alphaRange": [
+          0,
+          57
+        ],
+        "derivedFrom": "kit-flowers"
+      }
+    }
+  }
+}

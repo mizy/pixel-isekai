@@ -1,0 +1,85 @@
+{
+  "batch": "3f0ecc7a2ec2f68b",
+  "materials": 6,
+  "derivedMasks": 48,
+  "grassVariants": 3,
+  "nativeCandidateAtoms": 63,
+  "nativePieces": 210,
+  "nativeAssets": 29,
+  "sourcePairChecks": [
+    {
+      "family": "earth",
+      "density": 1,
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0,
+      "totalDifference": 0
+    },
+    {
+      "family": "earth",
+      "density": 4,
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0,
+      "totalDifference": 0
+    },
+    {
+      "family": "cobble",
+      "density": 1,
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0,
+      "totalDifference": 0
+    },
+    {
+      "family": "cobble",
+      "density": 4,
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0,
+      "totalDifference": 0
+    },
+    {
+      "family": "river",
+      "density": 1,
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0,
+      "totalDifference": 0
+    },
+    {
+      "family": "river",
+      "density": 4,
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0,
+      "totalDifference": 0
+    }
+  ],
+  "nativePairs": {
+    "earth": {
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0
+    },
+    "cobble": {
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0
+    },
+    "river": {
+      "compatiblePairs": 256,
+      "maxChannelDifference": 0
+    }
+  },
+  "layouts": [
+    {
+      "id": "riverside",
+      "actualLayoutPairs": 142,
+      "maxChannelDifference": 0,
+      "shadowChangedPixels": 2347,
+      "shadowDarkeningShare": 0.9995739241585002,
+      "fullyOpaque": true
+    },
+    {
+      "id": "village",
+      "actualLayoutPairs": 142,
+      "maxChannelDifference": 0,
+      "shadowChangedPixels": 2504,
+      "shadowDarkeningShare": 1.0,
+      "fullyOpaque": true
+    }
+  ]
+}

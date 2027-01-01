@@ -1,0 +1,92 @@
+{
+  "oak-tree": {
+    "cast": {
+      "file": "shadows/oak-tree-cast.png",
+      "normalizedRect": [
+        0.21875,
+        0.96875,
+        1.0729166666666667,
+        0.1701388888888889
+      ],
+      "alphaRange": [
+        0,
+        76
+      ],
+      "derivedFrom": "kit-oak-tree"
+    },
+    "contact": {
+      "file": "shadows/oak-tree-contact.png",
+      "normalizedRect": [
+        0.19270833333333334,
+        0.9131944444444444,
+        0.6302083333333334,
+        0.12152777777777778
+      ],
+      "alphaRange": [
+        0,
+        81
+      ],
+      "derivedFrom": "kit-oak-tree"
+    }
+  },
+  "rocks": {
+    "cast": {
+      "file": "shadows/rocks-cast.png",
+      "normalizedRect": [
+        0.03225806451612903,
+        0.9688888888888889,
+        1.0032258064516129,
+        0.16
+      ],
+      "alphaRange": [
+        0,
+        76
+      ],
+      "derivedFrom": "kit-rocks"
+    },
+    "contact": {
+      "file": "shadows/rocks-contact.png",
+      "normalizedRect": [
+        0.012903225806451613,
+        0.9066666666666666,
+        0.9741935483870968,
+        0.11555555555555555
+      ],
+      "alphaRange": [
+        0,
+        66
+      ],
+      "derivedFrom": "kit-rocks"
+    }
+  },
+  "flowers": {
+    "cast": {
+      "file": "shadows/flowers-cast.png",
+      "normalizedRect": [
+        0.07983193277310924,
+        0.9705882352941176,
+        1.0714285714285714,
+        0.16176470588235295
+      ],
+      "alphaRange": [
+        0,
+        76
+      ],
+      "derivedFrom": "kit-flowers"
+    },
+    "contact": {
+      "file": "shadows/flowers-contact.png",
+      "normalizedRect": [
+        0.06722689075630252,
+        0.9117647058823529,
+        0.8319327731092437,
+        0.10784313725490197
+      ],
+      "alphaRange": [
+        0,
+        57
+      ],
+      "derivedFrom": "kit-flowers"
+    }
+  }
+}

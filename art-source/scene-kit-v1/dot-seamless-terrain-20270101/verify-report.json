@@ -1,0 +1,128 @@
+{
+  "batch": "3f0ecc7a2ec2f68b",
+  "atoms": [
+    "dot-ground-meadow",
+    "dot-ground-earth",
+    "dot-ground-cobble",
+    "dot-ground-bank",
+    "dot-ground-shallows",
+    "dot-ground-deepwater",
+    "dot-terrain-earth-0",
+    "dot-terrain-earth-1",
+    "dot-terrain-earth-2",
+    "dot-terrain-earth-3",
+    "dot-terrain-earth-4",
+    "dot-terrain-earth-5",
+    "dot-terrain-earth-6",
+    "dot-terrain-earth-7",
+    "dot-terrain-earth-8",
+    "dot-terrain-earth-9",
+    "dot-terrain-earth-10",
+    "dot-terrain-earth-11",
+    "dot-terrain-earth-12",
+    "dot-terrain-earth-13",
+    "dot-terrain-earth-14",
+    "dot-terrain-earth-15",
+    "dot-terrain-cobble-0",
+    "dot-terrain-cobble-1",
+    "dot-terrain-cobble-2",
+    "dot-terrain-cobble-3",
+    "dot-terrain-cobble-4",
+    "dot-terrain-cobble-5",
+    "dot-terrain-cobble-6",
+    "dot-terrain-cobble-7",
+    "dot-terrain-cobble-8",
+    "dot-terrain-cobble-9",
+    "dot-terrain-cobble-10",
+    "dot-terrain-cobble-11",
+    "dot-terrain-cobble-12",
+    "dot-terrain-cobble-13",
+    "dot-terrain-cobble-14",
+    "dot-terrain-cobble-15",
+    "dot-terrain-river-0",
+    "dot-terrain-river-1",
+    "dot-terrain-river-2",
+    "dot-terrain-river-3",
+    "dot-terrain-river-4",
+    "dot-terrain-river-5",
+    "dot-terrain-river-6",
+    "dot-terrain-river-7",
+    "dot-terrain-river-8",
+    "dot-terrain-river-9",
+    "dot-terrain-river-10",
+    "dot-terrain-river-11",
+    "dot-terrain-river-12",
+    "dot-terrain-river-13",
+    "dot-terrain-river-14",
+    "dot-terrain-river-15",
+    "dot-ground-meadow-v1",
+    "dot-ground-meadow-v2",
+    "dot-ground-meadow-v3",
+    "dot-ground-shadow-oak-tree-cast",
+    "dot-ground-shadow-oak-tree-contact",
+    "dot-ground-shadow-rocks-cast",
+    "dot-ground-shadow-rocks-contact",
+    "dot-ground-shadow-flowers-cast",
+    "dot-ground-shadow-flowers-contact"
+  ],
+  "modules": [
+    {
+      "id": "dot-land-riverside",
+      "pixelExact": true,
+      "pixelSha": "048f93fc5015827062c8d7c778a9b8788bc456abb9e75ff76519989748e060c1"
+    },
+    {
+      "id": "dot-land-village",
+      "pixelExact": true,
+      "pixelSha": "efcfb9e41164c548241bc369607c6157cff4d217d13efc5141b7f633928e8a0e"
+    }
+  ],
+  "prefabs": [
+    {
+      "id": "dot-land-riverside-context",
+      "meanChannelDifference": 0.1665134006076389,
+      "maxChannelDifference": 122,
+      "shareGreater10": 0.004355197482638889
+    },
+    {
+      "id": "dot-land-riverside-unlit",
+      "meanChannelDifference": 0.16473253038194444,
+      "maxChannelDifference": 122,
+      "shareGreater10": 0.004356553819444445
+    },
+    {
+      "id": "dot-land-village-context",
+      "meanChannelDifference": 0.16789686414930555,
+      "maxChannelDifference": 122,
+      "shareGreater10": 0.0043294270833333336
+    },
+    {
+      "id": "dot-land-village-unlit",
+      "meanChannelDifference": 0.16597764756944444,
+      "maxChannelDifference": 122,
+      "shareGreater10": 0.004342990451388889
+    }
+  ],
+  "offline": [
+    {
+      "width": 1120,
+      "twoNativeLayouts": true,
+      "shadowVisibility": true,
+      "grid": true,
+      "all48Masks": true,
+      "sixOriginalSources": true,
+      "errors": [],
+      "net": []
+    },
+    {
+      "width": 390,
+      "twoNativeLayouts": true,
+      "shadowVisibility": true,
+      "grid": true,
+      "all48Masks": true,
+      "sixOriginalSources": true,
+      "errors": [],
+      "net": []
+    }
+  ]
+}
