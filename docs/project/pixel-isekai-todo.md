@@ -2,7 +2,7 @@
 
 [Dot 独立任务与验收](dot-todo.md) · [原稿预览](../../tools/workbench/submissions.md) · [P0 实景记录](p0-eight-review.md)
 
-**Dot 按[独立任务树](#dot-current)先做罗兰警戒与盘问，怪物首例为洞穴蝙蝠退场。[Codex](#codex-current) 负责米拉八向标准、公共能力与正式接入。** T03–04 与[共享缺口](#shared-283-286)仍归 Codex。
+**Dot 已交付第一章候选，按[独立任务树](#dot-current)补缺。Codex 负责正式接入和实景验收。** T03–04 与[共享缺口](#shared-283-286)仍归 Codex。
 
 本页只留未完成工作。完成后删除对应行，部分完成只写剩余缺口。实测数据随提交或 PR 保存，不在这里累积交付日志。历史可查 [清理前快照](https://github.com/mizy/pixel-isekai/blob/cbeebd0d167f549f78e5b4d018454dd194ca7906/docs/project/pixel-isekai-todo.md)。
 
@@ -13,9 +13,9 @@
 
 ## Dot 分工入口
 
-[目标架构与批次](dot-todo.md) · [Dot 二级任务树](dot-todo.md#dot-plan) · [美术验收标准](dot-todo.md#acceptance) · [交接记录](dot-todo.md#handoff)
+[原子资产供应商分工](dot-todo.md#dot-current) · [第一阶段原子资产计划](dot-todo.md#dot-plan) · [美术验收标准](dot-todo.md#acceptance) · [交接记录](dot-todo.md#handoff)
 
-Dot 负责第一章内容、静态和动态美术、角色与怪物专项。明细、复用依据和任务状态只在独立清单维护。旧 287–316 按独立清单映射，不重复派单。Codex 优先解决丢档、死锁、误扣、重复奖励和阻断内容生产的公共问题。
+**2027-01-01 更新：Dot 定位为各工厂的原子资产供应商。** 持续补武器、技能特效、场景、角色穿戴及声音的可复用分件和原稿；按独立清单交真实工厂候选并验收。旧 A–F、287–316 编号仅作为历史出处和资产缺口参考，不再要求 Dot 完成整套玩法、工程或演出。Codex 负责各工厂底层、组合、正式登记、地图任务、战斗数值与整体验收。
 
 [已合入的两章探索与居民批次及验收记录](https://github.com/mizy/pixel-isekai/blob/5538a484/docs/project/pixel-isekai-todo.md#dot-current)保留原 C-N、C-E、C-Q 编号，便于交接复查。
 
