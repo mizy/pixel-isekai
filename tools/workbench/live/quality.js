@@ -114,3 +114,23 @@ try{
  if(!runs.length){$('run').replaceChildren(new Option('没有检测报告',''));notice('先运行 pnpm benchmark atoms <批次名> quick，再打开这里。');$('summary').replaceChildren(stat('已读报告',0));}
  else{$('run').replaceChildren(...runs.map(r=>new Option(r.id+' · '+r.assets+'件 · '+r.profile,r.id)));$('run').value=(runs.find(r=>r.assets>=100)??runs[0]).id;await loadRun();}
 }catch(e){notice(e.message);}
+
+// Independently scoped diagnostics: extend this quality explorer, not the
+// character scoring formula or formal approval mechanism.
+let specialty=[],specialData=null,specialToken=0;
+const diagnosticLabels={OBSERVED:'结构候选',REVIEW:'待审',FAIL:'失败',NOT_COVERED:'未覆盖'};
+function renderSpecialCards(){
+ const fragment=document.createDocumentFragment();
+ for(const c of specialty){const button=el('button',undefined,'diagnostic-card');button.type='button';button.setAttribute('aria-pressed',String($('diagnostic-category').value===c.id));button.append(el('span',c.name),el('b',c.observed+'/'+c.total),el('small','结构候选 · 待审/失败 '+(c.review+c.failed)));button.onclick=()=>{$('diagnostic-category').value=c.id;loadSpecial();};fragment.append(button);}
+ $('diagnostic-cards').replaceChildren(fragment);
+}
+function showSpecial(){
+ const c=specialData;if(!c)return;const d=$('diagnostic-detail');d.replaceChildren(el('h3',c.name+' · '+c.scoreName),el('p',c.scope,'small'));
+ const links=el('div',undefined,'diagnostic-links');for(const [title,url] of [['实际机器回执',c.rawUrl],['实际验证画面',c.previewUrl]])if(url){const a=el('a',title);a.href=url;a.target='_blank';a.rel='noopener';links.append(a);}d.append(links);
+ const list=el('div',undefined,'diagnostic-list'),term=$('diagnostic-search').value.toLowerCase().trim(),items=c.rows.filter(r=>r.id.toLowerCase().includes(term)).sort((a,b)=>a.score-b.score||a.id.localeCompare(b.id));
+ d.append(el('p',items.length+' / '+c.total+' 项 · 仅结构测量，正式审批未声明','small'));
+ for(const r of items){const row=el('div',undefined,'diagnostic-row'),name=el('div');name.append(el('strong',r.id),el('small',r.summary));row.append(name,el('span',diagnosticLabels[r.status]??r.status,'tag '+(r.status==='OBSERVED'?'PASS':r.status==='NOT_COVERED'?'PENDING':r.status)),el('strong',num(r.score)));list.append(row);}if(!items.length)list.append(el('p','没有匹配项','empty'));d.append(list);
+}
+async function loadSpecial(){const my=++specialToken;renderSpecialCards();specialData=null;$('diagnostic-detail').replaceChildren(el('p','正在读取真实专项回执…','small'));try{const c=await json('/quality-diagnostics/'+encodeURIComponent($('diagnostic-category').value)+'/summary');if(my!==specialToken)return;specialData=c;showSpecial();}catch(e){if(my===specialToken)$('diagnostic-detail').replaceChildren(el('p',e.message,'notice'));}}
+$('diagnostic-category').onchange=loadSpecial;$('diagnostic-search').oninput=showSpecial;
+try{const {categories}=await json('/quality-diagnostics');specialty=categories??[];$('diagnostic-count').textContent=specialty.length?'· '+specialty.length+' 类': '· 暂无回执';$('diagnostic-category').replaceChildren(...specialty.map(c=>new Option(c.name,c.id)));if(specialty.length){$('diagnostic-category').value=specialty[0].id;renderSpecialCards();await loadSpecial();}else $('diagnostic-detail').replaceChildren(el('p','没有可验证的专项回执。','small'));}catch(e){$('diagnostic-detail').replaceChildren(el('p','专项报告读取失败：'+e.message,'notice'));}

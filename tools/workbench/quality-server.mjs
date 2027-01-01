@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { diagnosticFiles } from './quality-diagnostics.mjs';
 const safeRun=/^[a-zA-Z0-9_-]{1,100}$/;
 const safePart=/^[a-zA-Z0-9_-]{1,100}$/;
 const summaryLimit=12*1024*1024, evidenceLimit=30*1024*1024;
@@ -72,8 +73,9 @@ export function qualityRepository(base=resolve('.verify/atoms')){
 }
 
 const staticFiles=new Map([['/quality','quality.html'],['/quality.css','quality.css'],['/quality.js','quality.js']]);
-export function qualityFiles(repository=qualityRepository()){
+export function qualityFiles(repository=qualityRepository(),special=diagnosticFiles()){
   return (path,res)=>{
+    if(path.startsWith('/quality-diagnostics')&&special(path,res))return true;
     let content,type='application/json;charset=utf-8',status=200;
     if(staticFiles.has(path)){
       const filename=staticFiles.get(path);
