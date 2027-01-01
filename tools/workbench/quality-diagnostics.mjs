@@ -12,6 +12,23 @@ const defs={
  vfx:{name:'动态特效',score:'动态结构候选分',scope:'实际MZ帧、声明锚点、首尾、边界及独立序列纹理；不等同流体真实性、美学或正式技能接入。',path:'chapter-one/A-vfx-benchmark-v2/preview/native-vfx-quality.json',preview:'chapter-one/A-vfx-benchmark-v2/preview/native-vfx-phases.png',schema:'vfx-native-candidate-structural-v1',rows:'effects',scoreKey:'score',summary:r=>'真实帧 '+r.groups.reduce((n,g)=>n+g.count,0)+' · '+r.groups.length+' 条动画'}
 };
 const limit=16*1024*1024;
+const newestEquipmentPath='chapter-one/A-tenth-modular-focus-atoms/preview/equipment-visual-quality.json';
+function newerEquipment(root,prior){
+ const bytes=safeRead(root,newestEquipmentPath);if(!bytes)return null;
+ try{const r=JSON.parse(bytes),exact=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  if(r.schema!==prior.schema||prior.count!==28||r.count!==32||r.rows?.length!==32||r.observed!==32||r.failed!==0||r.failedPairs!==0||r.pairs?.length!==r.pairCount||!prior.pairs?.length||new Set(r.rows.map(x=>x.id)).size!==32)return null;
+  const previousPairs=new Map(r.pairs.map(p=>[[p.top,p.lower,p.density].join('/'),p]));if(previousPairs.size!==r.pairs.length)return null;
+  if(!prior.rows.every(o=>{const n=r.rows.find(x=>x.id===o.id);return n&&['samples','structuralScore','status','geometry','texture','socket','grip','seam','densityBoundsSpread'].every(k=>exact(n[k],o[k]));})||!prior.pairs.every(o=>exact(previousPairs.get([o.top,o.lower,o.density].join('/')),o)))return null;
+  return r;
+ }catch{return null;}
+}
+function focusApertures(root){
+ const b=safeRead(root,'chapter-one/A-tenth-modular-focus-atoms/preview/decorative-openings.json');if(!b)return null;
+ try{const r=JSON.parse(b),rows=r.rows,roi=[[33,13,1,1],[30,14,1,1],[34,14,1,1],[29,17,1,1]];
+  if(rows?.length!==4||!rows.every((a,i)=>{const d=[1,4,8,16][i],min=[null,.85,.95,.95][i];return a.density===d&&a.threshold===min&&a.status===(i?'OBSERVED':'LOW_DENSITY_DIAGNOSTIC')&&a.real?.length===4&&a.filled?.length===4&&a.real.every((v,j)=>JSON.stringify(v.roi)===JSON.stringify(roi[j])&&v.total===d*d&&Number.isInteger(v.clear)&&v.clear>=0&&v.clear<=v.total&&v.coverage===v.clear/v.total&&(min===null||v.coverage>=min))&&a.filled.every((v,j)=>JSON.stringify(v.roi)===JSON.stringify(roi[j])&&v.total===d*d&&v.clear===0&&v.coverage===0);}))return null;
+  return rows;
+ }catch{return null;}
+}
 const propAdditions=[
  {batch:'dot-village-supply-v2',from:28,to:32,originals:30},
  {batch:'dot-forest-landmarks-v2',from:32,to:36,originals:34}
@@ -50,17 +67,17 @@ export function diagnosticRepository(root=resolve('art-source')){
  function entry(id){
   if(!Object.hasOwn(defs,id))return null;const def=defs[id],buf=safeRead(root,def.path);
   if(!buf)return null;
-  try{const baseReport=JSON.parse(buf.toString('utf8')),extra=id==='props'?propAggregate(root,baseReport,buf):null,report=extra??baseReport,source=report[def.rows];if(report.schema!==def.schema||!Array.isArray(source)||report.count!==source.length||new Set(source.map(r=>r.id)).size!==source.length)return null;
-   const context=id==='vfx'?contextEvidence(root):null,bow=id==='equipment'?bowControl(root):null;
-   const rows=source.map(r=>{let summary=def.summary(r);if(id==='props'&&r.id==='dot-fl-broken-arch'){const passage=report.semanticEvidence?.[r.id];summary+=openingCoverage(passage)==='OBSERVED'?' · 透明通道独立审阅（不计分）：'+passage.original.map(x=>(x.coverage*100).toFixed(0)+'%').join('/'):' · 透明通道独立审阅：PENDING（未验证）';}const group=context?.groups.filter(g=>g.effect===r.id&&g.width===568)??[];if(group.length===2)summary+=' · 场景审阅（不计分）：'+group.map(g=>(g.context==='goblin-dark-floor'?'暗底':'亮底')+g.weakReviewFrames+'/'+g.activeFrames).join('，');return {id:r.id,score:r[def.scoreKey],status:r.status,summary};});
+  try{const baseReport=JSON.parse(buf.toString('utf8')),extra=id==='props'?propAggregate(root,baseReport,buf):null,equipmentExtra=id==='equipment'?newerEquipment(root,baseReport):null,report=equipmentExtra??extra??baseReport,source=report[def.rows];if(report.schema!==def.schema||!Array.isArray(source)||report.count!==source.length||new Set(source.map(r=>r.id)).size!==source.length)return null;
+   const context=id==='vfx'?contextEvidence(root):null,bow=id==='equipment'?bowControl(root):null,apertures=id==='equipment'&&equipmentExtra?focusApertures(root):null;
+   const rows=source.map(r=>{let summary=def.summary(r);if(id==='equipment'&&r.id==='emerald-astrolabe')summary+=apertures?' · 高清孔隙审阅（不计分）：'+apertures.slice(1).map(a=>(100*Math.min(...a.real.map(v=>v.coverage))).toFixed(1)+'%').join('/'):' · 高清孔隙审阅：PENDING';if(id==='props'&&r.id==='dot-fl-broken-arch'){const passage=report.semanticEvidence?.[r.id];summary+=openingCoverage(passage)==='OBSERVED'?' · 透明通道独立审阅（不计分）：'+passage.original.map(x=>(x.coverage*100).toFixed(0)+'%').join('/'):' · 透明通道独立审阅：PENDING（未验证）';}const group=context?.groups.filter(g=>g.effect===r.id&&g.width===568)??[];if(group.length===2)summary+=' · 场景审阅（不计分）：'+group.map(g=>(g.context==='goblin-dark-floor'?'暗底':'亮底')+g.weakReviewFrames+'/'+g.activeFrames).join('，');return {id:r.id,score:r[def.scoreKey],status:r.status,summary};});
    if(rows.some(r=>typeof r.id!=='string'||!Number.isFinite(r.score)||r.score<0||r.score>100||!['OBSERVED','REVIEW','FAIL','NOT_COVERED'].includes(r.status)))return null;
-   return {id,name:def.name,scope:extra?extra.distinctOriginals+'种独立道具及2个修复版本：早期28行原始实测保留，新增候选分批校验，地面/悬挂/墙面锚和双密度，未正式审批。':def.scope,scoreName:def.score,total:rows.length,observed:rows.filter(r=>r.status==='OBSERVED').length,review:rows.filter(r=>r.status==='REVIEW').length,failed:rows.filter(r=>r.status==='FAIL').length,pending:rows.filter(r=>r.status==='NOT_COVERED').length,rows,report,rawUrl:'/quality-diagnostics/'+id+'/report',previewUrl:safeRead(root,def.preview)?'/quality-diagnostics/'+id+'/preview':null,contextUrl:context?'/quality-diagnostics/vfx/context-report':null,contextPreviewUrl:context&&safeRead(root,contextPreviewPath)?'/quality-diagnostics/vfx/context-preview':null,bowControlUrl:bow?'/quality-diagnostics/equipment/bow-control-report':null,bowControlPreviewUrl:bow&&safeRead(root,bowPreviewPath)?'/quality-diagnostics/equipment/bow-control-preview':null,bowCandidateStatus:bow?'NOT_COVERED':null};
+   return {id,name:def.name,scope:extra?extra.distinctOriginals+'种独立道具及2个修复版本：早期28行原始实测保留，新增候选分批校验，地面/悬挂/墙面锚和双密度，未正式审批。':def.scope,scoreName:def.score,total:rows.length,observed:rows.filter(r=>r.status==='OBSERVED').length,review:rows.filter(r=>r.status==='REVIEW').length,failed:rows.filter(r=>r.status==='FAIL').length,pending:rows.filter(r=>r.status==='NOT_COVERED').length,rows,report,rawUrl:'/quality-diagnostics/'+id+'/report',previewUrl:safeRead(root,equipmentExtra?'chapter-one/A-tenth-modular-focus-atoms/preview/equipment-native-new-combos.png':def.preview)?'/quality-diagnostics/'+id+'/preview':null,contextUrl:context?'/quality-diagnostics/vfx/context-report':null,contextPreviewUrl:context&&safeRead(root,contextPreviewPath)?'/quality-diagnostics/vfx/context-preview':null,bowControlUrl:bow?'/quality-diagnostics/equipment/bow-control-report':null,bowControlPreviewUrl:bow&&safeRead(root,bowPreviewPath)?'/quality-diagnostics/equipment/bow-control-preview':null,bowCandidateStatus:bow?'NOT_COVERED':null};
   }catch{return null;}
  }
  function list(){return Object.keys(defs).map(entry).filter(Boolean).map(({report,rows,...r})=>r);}
  function detail(id){const e=entry(id);if(!e)return null;const {report,...r}=e;return r;}
  function report(id){return entry(id)?.report??null;}
- function preview(id){if(!entry(id))return null;return safeRead(root,defs[id].preview);}
+ function preview(id){const e=entry(id);if(!e)return null;return safeRead(root,id==='equipment'&&e.total===32?'chapter-one/A-tenth-modular-focus-atoms/preview/equipment-native-new-combos.png':defs[id].preview);}
  function contextReport(){return entry('vfx')?contextEvidence(root):null;}
  function contextPreview(){return contextReport()?safeRead(root,contextPreviewPath):null;}
  function defaultBowReport(){return entry('equipment')?bowControl(root):null;}

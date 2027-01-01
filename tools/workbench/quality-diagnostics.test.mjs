@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 
 import test from 'node:test';import assert from 'node:assert/strict';
-import {mkdtempSync,mkdirSync,writeFileSync,rmSync,symlinkSync} from 'node:fs';import {tmpdir} from 'node:os';import {join,dirname} from 'node:path';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,symlinkSync} from 'node:fs';import {tmpdir} from 'node:os';import {join,dirname} from 'node:path';
 import {diagnosticRepository,diagnosticFiles} from './quality-diagnostics.mjs';
 const path='chapter-one/A-sixth-modular-focus-atoms/preview/equipment-visual-quality.json';
 const data={schema:'equipment-visual-structural-v1',count:1,rows:[{id:'example',structuralScore:100,status:'OBSERVED',socket:true,pairs:4,failedPairs:0}]};
@@ -52,5 +52,20 @@ test('later prop batch cannot bypass or replace trusted prior batch',()=>{
  [old,village,forest].forEach((x,i)=>writeFileSync(paths[i],JSON.stringify(x)));const r=diagnosticRepository(f.root);assert.equal(r.detail('props').total,36);assert.equal(r.detail('props').failed,1);
  forest.rows[31]={...forest.rows[31],alphaIoU:96};writeFileSync(paths[2],JSON.stringify(forest));assert.equal(r.detail('props').total,32);
  rmSync(paths[1]);assert.equal(r.detail('props').total,28);
+ }finally{f.clean();}
+});
+
+test('real new equipment candidate report preserves prior measured facts and pair groups',()=>{
+ const f=fixture();try{
+ const old=JSON.parse(readFileSync('art-source/'+path)),rel='chapter-one/A-tenth-modular-focus-atoms/preview/equipment-visual-quality.json',newer=JSON.parse(readFileSync('art-source/'+rel)),file=join(f.root,rel);mkdirSync(dirname(file),{recursive:true});
+ writeFileSync(f.file,JSON.stringify(old));writeFileSync(file,JSON.stringify(newer));
+ const r=diagnosticRepository(f.root);assert.equal(r.detail('equipment').total,32);assert.equal(r.detail('equipment').observed,32);
+ const summary=()=>r.detail('equipment').rows.find(a=>a.id==='emerald-astrolabe').summary;assert.match(summary(),/PENDING/);
+ const ar='chapter-one/A-tenth-modular-focus-atoms/preview/decorative-openings.json',aPath=join(f.root,ar),evidence=JSON.parse(readFileSync('art-source/'+ar));
+ writeFileSync(aPath,JSON.stringify(evidence));assert.match(summary(),/87.5%\/96.9%\/98.0%/);
+ evidence.rows[1].real[0].clear=0;writeFileSync(aPath,JSON.stringify(evidence));assert.match(summary(),/PENDING/);
+
+ const altered=structuredClone(newer);altered.rows.find(x=>x.id===old.rows[0].id).structuralScore=99;writeFileSync(file,JSON.stringify(altered));assert.equal(r.detail('equipment').total,28);
+ const missing=structuredClone(newer);missing.pairs=missing.pairs.filter(x=>x.top!==old.pairs[0].top||x.lower!==old.pairs[0].lower||x.density!==old.pairs[0].density);missing.pairCount=missing.pairs.length;writeFileSync(file,JSON.stringify(missing));assert.equal(r.detail('equipment').total,28);
  }finally{f.clean();}
 });

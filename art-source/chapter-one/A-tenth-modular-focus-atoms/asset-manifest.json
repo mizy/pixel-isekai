@@ -1,0 +1,398 @@
+{
+  "scope": "4 independent original decorative fantasy focus sprites; not runtime registration",
+  "items": [
+    {
+      "id": "frost-lotus-crown",
+      "name": "霜莲珠冠",
+      "role": "crown",
+      "source": "source/sheet.png",
+      "sourceSha256": "27abb0efaf489f1c17945357489745f67fac48a3662d1f6dfeda4b78555653f2",
+      "sourceRect": [
+        0,
+        0,
+        627,
+        500
+      ],
+      "sourceCrop": [
+        118,
+        20,
+        591,
+        478
+      ],
+      "sourceSize": [
+        473,
+        458
+      ],
+      "sourceVisualPoints": [
+        [
+          354,
+          23
+        ],
+        [
+          354,
+          445
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 35.166666666666664,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        22
+      ],
+      "gripAnchor": [
+        32,
+        40
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/frost-lotus-crown/raw.png",
+      "art": {
+        "1": "parts/frost-lotus-crown/art-1x.png",
+        "4": "parts/frost-lotus-crown/art-4x.png",
+        "8": "parts/frost-lotus-crown/art-8x.png",
+        "16": "parts/frost-lotus-crown/art-16x.png"
+      }
+    },
+    {
+      "id": "emerald-astrolabe",
+      "name": "翠曜星仪",
+      "role": "crown",
+      "source": "source/sheet.png",
+      "sourceSha256": "27abb0efaf489f1c17945357489745f67fac48a3662d1f6dfeda4b78555653f2",
+      "sourceRect": [
+        627,
+        0,
+        1254,
+        500
+      ],
+      "sourceCrop": [
+        50,
+        11,
+        500,
+        484
+      ],
+      "sourceSize": [
+        450,
+        473
+      ],
+      "sourceVisualPoints": [
+        [
+          901,
+          19
+        ],
+        [
+          904,
+          447
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 35.66754282412949,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        22
+      ],
+      "gripAnchor": [
+        32,
+        40
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/emerald-astrolabe/raw.png",
+      "art": {
+        "1": "parts/emerald-astrolabe/art-1x.png",
+        "4": "parts/emerald-astrolabe/art-4x.png",
+        "8": "parts/emerald-astrolabe/art-8x.png",
+        "16": "parts/emerald-astrolabe/art-16x.png"
+      }
+    },
+    {
+      "id": "violet-lacquer-rod",
+      "name": "紫漆缠藤杆",
+      "role": "shaft",
+      "source": "source/sheet.png",
+      "sourceSha256": "27abb0efaf489f1c17945357489745f67fac48a3662d1f6dfeda4b78555653f2",
+      "sourceRect": [
+        0,
+        500,
+        627,
+        1254
+      ],
+      "sourceCrop": [
+        298,
+        16,
+        415,
+        743
+      ],
+      "sourceSize": [
+        117,
+        727
+      ],
+      "sourceVisualPoints": [
+        [
+          355,
+          540
+        ],
+        [
+          356,
+          916
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 20.888962765826808,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        22
+      ],
+      "gripAnchor": [
+        32,
+        40
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/violet-lacquer-rod/raw.png",
+      "art": {
+        "1": "parts/violet-lacquer-rod/art-1x.png",
+        "4": "parts/violet-lacquer-rod/art-4x.png",
+        "8": "parts/violet-lacquer-rod/art-8x.png",
+        "16": "parts/violet-lacquer-rod/art-16x.png"
+      }
+    },
+    {
+      "id": "woven-ash-root",
+      "name": "白蜡盘根杆",
+      "role": "shaft",
+      "source": "source/sheet.png",
+      "sourceSha256": "27abb0efaf489f1c17945357489745f67fac48a3662d1f6dfeda4b78555653f2",
+      "sourceRect": [
+        627,
+        500,
+        1254,
+        1254
+      ],
+      "sourceCrop": [
+        211,
+        16,
+        345,
+        741
+      ],
+      "sourceSize": [
+        134,
+        725
+      ],
+      "sourceVisualPoints": [
+        [
+          904,
+          541
+        ],
+        [
+          900,
+          915
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 20.77896609792618,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        22
+      ],
+      "gripAnchor": [
+        32,
+        40
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/woven-ash-root/raw.png",
+      "art": {
+        "1": "parts/woven-ash-root/art-1x.png",
+        "4": "parts/woven-ash-root/art-4x.png",
+        "8": "parts/woven-ash-root/art-8x.png",
+        "16": "parts/woven-ash-root/art-16x.png"
+      }
+    }
+  ],
+  "combinations": [
+    {
+      "crown": "frost-lotus-crown",
+      "shaft": "violet-lacquer-rod",
+      "density": 1,
+      "overlap": 6,
+      "sha": "ae6fa4793587ecd4d6fed7d6e23e0859c6e074d0e7fe62f0a64b6b0a43cf39fd"
+    },
+    {
+      "crown": "frost-lotus-crown",
+      "shaft": "woven-ash-root",
+      "density": 1,
+      "overlap": 6,
+      "sha": "827de562ca4ed61b06a37eccc258b6577b50c2f2e99fa9836d27a41505bb0e85"
+    },
+    {
+      "crown": "emerald-astrolabe",
+      "shaft": "violet-lacquer-rod",
+      "density": 1,
+      "overlap": 8,
+      "sha": "b46be15a44d53a06062f0feb176a8b7cee373510c98ecc1d6f58db63f07f080e"
+    },
+    {
+      "crown": "emerald-astrolabe",
+      "shaft": "woven-ash-root",
+      "density": 1,
+      "overlap": 8,
+      "sha": "74297b17c7c422bd8ceb22eb0fc15ac1bf4751a7bb303fdf5819fda94ba711f9"
+    },
+    {
+      "crown": "frost-lotus-crown",
+      "shaft": "violet-lacquer-rod",
+      "density": 4,
+      "overlap": 69,
+      "sha": "67b19b8df5591de6fd9894f51f4091ec488f8f903d855bfc41fef062cd9717c1"
+    },
+    {
+      "crown": "frost-lotus-crown",
+      "shaft": "woven-ash-root",
+      "density": 4,
+      "overlap": 69,
+      "sha": "14d7928581828b7033a3618072916140959c43032cc4842bff9ce241632ad53e"
+    },
+    {
+      "crown": "emerald-astrolabe",
+      "shaft": "violet-lacquer-rod",
+      "density": 4,
+      "overlap": 76,
+      "sha": "f0e3be133ae6979e8d59bbb69a44d32c03c8a586e5a230282ad1a8353cb50ef6"
+    },
+    {
+      "crown": "emerald-astrolabe",
+      "shaft": "woven-ash-root",
+      "density": 4,
+      "overlap": 78,
+      "sha": "fd4a0294ac0ca4e3b760e561b341a61ef0bb116469042347b01f10a8f7580e2e"
+    },
+    {
+      "crown": "frost-lotus-crown",
+      "shaft": "violet-lacquer-rod",
+      "density": 8,
+      "overlap": 248,
+      "sha": "1cc2ad30acd5d57773c7168c9fc64cd55cb2589307ac5d09f18ee242cb23c4cb"
+    },
+    {
+      "crown": "frost-lotus-crown",
+      "shaft": "woven-ash-root",
+      "density": 8,
+      "overlap": 257,
+      "sha": "e75b27f34f22e240aac611065fb2f999c5753bed9d1ef531b128aa03c8eec27f"
+    },
+    {
+      "crown": "emerald-astrolabe",
+      "shaft": "violet-lacquer-rod",
+      "density": 8,
+      "overlap": 291,
+      "sha": "b6b0ef74c98dad4ec645f779652a98ccc5df0cde2ede5cb9b2cff960a69f6ddc"
+    },
+    {
+      "crown": "emerald-astrolabe",
+      "shaft": "woven-ash-root",
+      "density": 8,
+      "overlap": 301,
+      "sha": "7a0e99ebcebdc5eba32a40c2425ccea56d8ccecb3bdce09dc020843c22e0ba8a"
+    },
+    {
+      "crown": "frost-lotus-crown",
+      "shaft": "violet-lacquer-rod",
+      "density": 16,
+      "overlap": 916,
+      "sha": "a9a43763d1533b39d8c73ab6abfd960b6eb575bb4f7e4804f32371092d0ac6bf"
+    },
+    {
+      "crown": "frost-lotus-crown",
+      "shaft": "woven-ash-root",
+      "density": 16,
+      "overlap": 946,
+      "sha": "ebc8cc97b58df3eacd50004e9dbef3e56d439dc7568eac2b127de9e13e754128"
+    },
+    {
+      "crown": "emerald-astrolabe",
+      "shaft": "violet-lacquer-rod",
+      "density": 16,
+      "overlap": 1095,
+      "sha": "0410f0c45971249709691d5e0dc0a5517aa5ca08191982dbbeac4801bf801fe5"
+    },
+    {
+      "crown": "emerald-astrolabe",
+      "shaft": "woven-ash-root",
+      "density": 16,
+      "overlap": 1135,
+      "sha": "cbd04e7d9ddcb8e2f278a5c45869945cae1a0d83990672800b0abb13ad37e2d5"
+    }
+  ],
+  "assembly": [
+    {
+      "id": "c0-s0",
+      "crown": "frost-lotus-crown",
+      "shaft": "violet-lacquer-rod",
+      "image": "factory-art/c0-s0.png",
+      "config": "factory-art/c0-s0.json"
+    },
+    {
+      "id": "c0-s1",
+      "crown": "frost-lotus-crown",
+      "shaft": "woven-ash-root",
+      "image": "factory-art/c0-s1.png",
+      "config": "factory-art/c0-s1.json"
+    },
+    {
+      "id": "c1-s0",
+      "crown": "emerald-astrolabe",
+      "shaft": "violet-lacquer-rod",
+      "image": "factory-art/c1-s0.png",
+      "config": "factory-art/c1-s0.json"
+    },
+    {
+      "id": "c1-s1",
+      "crown": "emerald-astrolabe",
+      "shaft": "woven-ash-root",
+      "image": "factory-art/c1-s1.png",
+      "config": "factory-art/c1-s1.json"
+    }
+  ],
+  "logicalCanvas": [
+    64,
+    64
+  ],
+  "gripAnchor": [
+    32,
+    40
+  ],
+  "visualSocket": [
+    32,
+    22
+  ],
+  "visualTipLength": 30
+}
