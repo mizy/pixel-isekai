@@ -1,0 +1,666 @@
+[
+  {
+    "w": 844,
+    "h": 390,
+    "run": "candidate/F.B3-common/cave_scorpion/actor/cave_scorpion/cave-scorpion-combat-v1",
+    "checks": [
+      {
+        "name": "idle",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "ede1ed3829dea7ddbc529fcef98013d7ad9050631051f3ac55ce6bdbd6fb798f",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "7047f400415dda9a64cbb5b50b3e847e663513d71e5ef3048df0ccd0443652a2",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "d1cf4bd076bfcda64502a69a794f094c454762e90cd29e2ee59e619ef6f689eb",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "14d8fd828b69d17956cae867819ac7b3138367b954cb690175050cff4a8fb689",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "c1f1ce637cce01c0ad3ff0d4804c6091983a80cd1f41844b8711908fd290173f",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "e083522994309c55e2ee4fb35bb1e4b7db834108e806da52cea426d805648166",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "4f8e20e53c293e3b2aebab87349ac9aaf5d36d4790a6a31d604913fb34156e6b",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "04d0480534e259299cd4e18e749f8413027ecdde4d67e754f6b0765cbf2168f2",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      },
+      {
+        "name": "walk",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "5bf32065da6c897bae2c30e990ff9683ccf3614f679b5c18f30bd66f3887ace4",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "2f75d0fc5bfef142e416aed19c6c93f853f424d833d01c7191107cdcd209c6db",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "b252619736ad5657d341c8de6ad453d1cb1ee5cb1228c15b5936a45452bfc52f",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "4d0501357422ac1709b77fd95d5c63c06b97ca4565527ebe3e90e89db4ed6c1b",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "c6bb93984e4c8be9725da192be045bb674a8262d4839cb8b3d1702bdd1eeb711",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "23f34269b26919607196e44fe7a99004d2fed247599f4713b65e77ef634eca91",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "529bacbefa033f032371a65453879cad5abf3fc67910c184f3b513941b4525a1",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "13416a4a805a6864999ad1ec8814b11887efe2fd9f9b4efe2e82e30ff0746b19",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      },
+      {
+        "name": "windup",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "bac001e9d9902d57561487910f610329801e4e21806a826adb8172b5184e498c",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "se",
+            "active": "94b0648676d69453f5bf0b04b3c895d91ed3d081f6e46cb5043b273ebe6f8812",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "right",
+            "active": "17238db1dd43738f7aa16f7da2dcb2a63785edcb4226271cf00232412781a098",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "ne",
+            "active": "9d50a606518b3dee868367fbe460ba6927324a1d9827d62e2361388fd2ec2ddf",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "up",
+            "active": "15eeaef1cdfa7f0281631f35517236b7538ecc8f86a0b59a7215e33623c67aee",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "nw",
+            "active": "40f1bcf2f95fabc690c886aaa5d316ffdd51ef0f9007c4a790d20200a8adad2b",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "left",
+            "active": "49e4a4fc73853bd6baaeffd9b1cb5f055d7d7aac077c0599c67502dd95b6f815",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "sw",
+            "active": "14923a81623f2ec1f69bcd1c4ce17be4590fd0297373ef649ac2d7237c0f2cdd",
+            "dynamic": true,
+            "unique": 7
+          }
+        ]
+      },
+      {
+        "name": "attack",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "bafe0ad9f3b4de4b3d610825f4e55b66a28bab9ea763d3e042c142cc12a1418e",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "se",
+            "active": "b3d9c4c5437c31d24ae6efc4c09bedafae3513499f12e68dd8299652f47972fa",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "right",
+            "active": "0896e0a43fc47da6b4dbf8d4079cc95fe15e8ea97c8f5463e1fcee57b593fa4a",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "ne",
+            "active": "a4bd70c3bfafeec37f6170290437ecc55d11610a2d355e6f47bfcdf7e8bd817c",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "up",
+            "active": "354ebea01fec2dc2f72c84d092cdae83480601e03face78277b05a8bf611f17d",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "nw",
+            "active": "f816f3762ed41c93967ca12e6aec90d7e049e0dddeabbc69c003240f0695ceeb",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "left",
+            "active": "cfec366f50902afb0d5ecff3b68e29a28b3e56613ebabec14cec1ead3d0284fb",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "sw",
+            "active": "0eca63d84b0edb27e7af6a84ba5e4633c28fd528bf09877877b8da68ac883f1f",
+            "dynamic": true,
+            "unique": 7
+          }
+        ]
+      },
+      {
+        "name": "hurt",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "9bb84801263a02e75034a31182f159b1da0005f781bd279ea25a62658d8e44d7",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "0350389fadda6741caff60425589f3da75f697322fa07eab21667185208a230c",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "d1562ffbe1492a78b3025cced1d3f12c79eb73f545b3c9d9ea32065f91997045",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "cd7a36a3f5a4c44de3121bb626ce882f9afff916f9a08786b387f7cd9167986c",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "526585f66cdb1b9b477212377fc22c6e7d432e59d4c2d7fcc88a055fd9b5529b",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "ad90fc531a249516d52f50a022932f76edb36896ce0b1592d9bee09bdeb58753",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "ba2e0fe52dfef730c7a433e590928942cf21f160089f83e27755b7fb54841701",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "a5b31d6c7bf7e964fe07f52bfac49a5736cf5a9ed1f7f873df68f8615adb41a8",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      },
+      {
+        "name": "death",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "bd33dfd5a4bf17891462f55646de98adb22792a4b5eaae35958027266e646e1e",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "se",
+            "active": "2b127987afe84d178087f877937dceaa7eae5dc67126bb54bd1c3e77fc5f693c",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "right",
+            "active": "03d6a66d4f1b984b372f16beb9a4990a719fc7bb1db85ba325c081eab9639172",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "ne",
+            "active": "fb357fc4cce5ae5a85e32e7751b75cbbdf503f2ebd1ac8095361ffd75ce0df2d",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "up",
+            "active": "c828ad52cfe8d58352951a9acba34cfa0466e6966423a7d0590f4dc4c171d276",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "nw",
+            "active": "1d01d117d35496c07b3f3b1a0aa8060644aa858c3c04dab5df363bdbceb7bfe3",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "left",
+            "active": "a1e30a119d863d52cfc749338e1fc257ba9487d04d8848368713532788b5ca1a",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "sw",
+            "active": "e848a03920a787804ca23dd0fda820bd1b5e764bcfbe4d8e5fb29813da286843",
+            "dynamic": true,
+            "unique": 7
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "run": "candidate/F.B3-common/cave_scorpion/actor/cave_scorpion/cave-scorpion-combat-v1",
+    "checks": [
+      {
+        "name": "idle",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "ede1ed3829dea7ddbc529fcef98013d7ad9050631051f3ac55ce6bdbd6fb798f",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "7047f400415dda9a64cbb5b50b3e847e663513d71e5ef3048df0ccd0443652a2",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "d1cf4bd076bfcda64502a69a794f094c454762e90cd29e2ee59e619ef6f689eb",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "14d8fd828b69d17956cae867819ac7b3138367b954cb690175050cff4a8fb689",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "c1f1ce637cce01c0ad3ff0d4804c6091983a80cd1f41844b8711908fd290173f",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "e083522994309c55e2ee4fb35bb1e4b7db834108e806da52cea426d805648166",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "4f8e20e53c293e3b2aebab87349ac9aaf5d36d4790a6a31d604913fb34156e6b",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "04d0480534e259299cd4e18e749f8413027ecdde4d67e754f6b0765cbf2168f2",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      },
+      {
+        "name": "walk",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "5bf32065da6c897bae2c30e990ff9683ccf3614f679b5c18f30bd66f3887ace4",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "2f75d0fc5bfef142e416aed19c6c93f853f424d833d01c7191107cdcd209c6db",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "b252619736ad5657d341c8de6ad453d1cb1ee5cb1228c15b5936a45452bfc52f",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "4d0501357422ac1709b77fd95d5c63c06b97ca4565527ebe3e90e89db4ed6c1b",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "c6bb93984e4c8be9725da192be045bb674a8262d4839cb8b3d1702bdd1eeb711",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "23f34269b26919607196e44fe7a99004d2fed247599f4713b65e77ef634eca91",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "529bacbefa033f032371a65453879cad5abf3fc67910c184f3b513941b4525a1",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "13416a4a805a6864999ad1ec8814b11887efe2fd9f9b4efe2e82e30ff0746b19",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      },
+      {
+        "name": "windup",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "bac001e9d9902d57561487910f610329801e4e21806a826adb8172b5184e498c",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "se",
+            "active": "94b0648676d69453f5bf0b04b3c895d91ed3d081f6e46cb5043b273ebe6f8812",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "right",
+            "active": "17238db1dd43738f7aa16f7da2dcb2a63785edcb4226271cf00232412781a098",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "ne",
+            "active": "9d50a606518b3dee868367fbe460ba6927324a1d9827d62e2361388fd2ec2ddf",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "up",
+            "active": "15eeaef1cdfa7f0281631f35517236b7538ecc8f86a0b59a7215e33623c67aee",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "nw",
+            "active": "40f1bcf2f95fabc690c886aaa5d316ffdd51ef0f9007c4a790d20200a8adad2b",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "left",
+            "active": "49e4a4fc73853bd6baaeffd9b1cb5f055d7d7aac077c0599c67502dd95b6f815",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "sw",
+            "active": "14923a81623f2ec1f69bcd1c4ce17be4590fd0297373ef649ac2d7237c0f2cdd",
+            "dynamic": true,
+            "unique": 7
+          }
+        ]
+      },
+      {
+        "name": "attack",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "bafe0ad9f3b4de4b3d610825f4e55b66a28bab9ea763d3e042c142cc12a1418e",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "se",
+            "active": "b3d9c4c5437c31d24ae6efc4c09bedafae3513499f12e68dd8299652f47972fa",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "right",
+            "active": "0896e0a43fc47da6b4dbf8d4079cc95fe15e8ea97c8f5463e1fcee57b593fa4a",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "ne",
+            "active": "a4bd70c3bfafeec37f6170290437ecc55d11610a2d355e6f47bfcdf7e8bd817c",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "up",
+            "active": "354ebea01fec2dc2f72c84d092cdae83480601e03face78277b05a8bf611f17d",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "nw",
+            "active": "f816f3762ed41c93967ca12e6aec90d7e049e0dddeabbc69c003240f0695ceeb",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "left",
+            "active": "cfec366f50902afb0d5ecff3b68e29a28b3e56613ebabec14cec1ead3d0284fb",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "sw",
+            "active": "0eca63d84b0edb27e7af6a84ba5e4633c28fd528bf09877877b8da68ac883f1f",
+            "dynamic": true,
+            "unique": 7
+          }
+        ]
+      },
+      {
+        "name": "hurt",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "9bb84801263a02e75034a31182f159b1da0005f781bd279ea25a62658d8e44d7",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "se",
+            "active": "0350389fadda6741caff60425589f3da75f697322fa07eab21667185208a230c",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "right",
+            "active": "d1562ffbe1492a78b3025cced1d3f12c79eb73f545b3c9d9ea32065f91997045",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "ne",
+            "active": "cd7a36a3f5a4c44de3121bb626ce882f9afff916f9a08786b387f7cd9167986c",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "up",
+            "active": "526585f66cdb1b9b477212377fc22c6e7d432e59d4c2d7fcc88a055fd9b5529b",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "nw",
+            "active": "ad90fc531a249516d52f50a022932f76edb36896ce0b1592d9bee09bdeb58753",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "left",
+            "active": "ba2e0fe52dfef730c7a433e590928942cf21f160089f83e27755b7fb54841701",
+            "dynamic": true,
+            "unique": 6
+          },
+          {
+            "dir": "sw",
+            "active": "a5b31d6c7bf7e964fe07f52bfac49a5736cf5a9ed1f7f873df68f8615adb41a8",
+            "dynamic": true,
+            "unique": 6
+          }
+        ]
+      },
+      {
+        "name": "death",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "bd33dfd5a4bf17891462f55646de98adb22792a4b5eaae35958027266e646e1e",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "se",
+            "active": "2b127987afe84d178087f877937dceaa7eae5dc67126bb54bd1c3e77fc5f693c",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "right",
+            "active": "03d6a66d4f1b984b372f16beb9a4990a719fc7bb1db85ba325c081eab9639172",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "ne",
+            "active": "fb357fc4cce5ae5a85e32e7751b75cbbdf503f2ebd1ac8095361ffd75ce0df2d",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "up",
+            "active": "c828ad52cfe8d58352951a9acba34cfa0466e6966423a7d0590f4dc4c171d276",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "nw",
+            "active": "1d01d117d35496c07b3f3b1a0aa8060644aa858c3c04dab5df363bdbceb7bfe3",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "left",
+            "active": "a1e30a119d863d52cfc749338e1fc257ba9487d04d8848368713532788b5ca1a",
+            "dynamic": true,
+            "unique": 7
+          },
+          {
+            "dir": "sw",
+            "active": "e848a03920a787804ca23dd0fda820bd1b5e764bcfbe4d8e5fb29813da286843",
+            "dynamic": true,
+            "unique": 7
+          }
+        ]
+      }
+    ],
+    "errors": []
+  }
+]

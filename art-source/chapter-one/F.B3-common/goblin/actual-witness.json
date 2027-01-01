@@ -1,0 +1,159 @@
+{
+  "kind": "goblin",
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "receipts": [
+    {
+      "mode": "actual instant contact / out-of-range",
+      "source": "actual monsterTurn/roster; no prewindup event exists",
+      "hits": [
+        0
+      ],
+      "outsideHits": 0
+    },
+    {
+      "mode": "native positive replay",
+      "source": "fixed-step engine",
+      "hits": [
+        {
+          "tick": 15,
+          "damage": 9,
+          "hpDelta": 9
+        },
+        {
+          "tick": 84,
+          "damage": 9,
+          "hpDelta": 9
+        },
+        {
+          "tick": 153,
+          "damage": 9,
+          "hpDelta": 9
+        },
+        {
+          "tick": 222,
+          "damage": 9,
+          "hpDelta": 9
+        },
+        {
+          "tick": 291,
+          "damage": 9,
+          "hpDelta": 9
+        }
+      ],
+      "replay": "original-replay.json"
+    }
+  ],
+  "rows": [
+    {
+      "label": "actual instant contact",
+      "tick": 0,
+      "hit": true,
+      "clip": "attack",
+      "frame": 0,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "9d89eb5ab70f489d5a6ee007224373bb86f8ca9b9b7191a3a498eb52c246ef41",
+      "hero": {
+        "x": 16,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 24
+      },
+      "shots": 0
+    },
+    {
+      "label": "actual post-contact follow-through",
+      "tick": 6,
+      "hit": false,
+      "clip": "attack",
+      "frame": 3.9999999999999982,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "9d89eb5ab70f489d5a6ee007224373bb86f8ca9b9b7191a3a498eb52c246ef41",
+      "hero": {
+        "x": 16,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 24
+      },
+      "shots": 0
+    },
+    {
+      "label": "actual post-contact follow-through",
+      "tick": 12,
+      "hit": false,
+      "clip": "attack",
+      "frame": 7.999999999999998,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "9d89eb5ab70f489d5a6ee007224373bb86f8ca9b9b7191a3a498eb52c246ef41",
+      "hero": {
+        "x": 16,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 24
+      },
+      "shots": 0
+    },
+    {
+      "label": "actual post-contact follow-through",
+      "tick": 18,
+      "hit": false,
+      "clip": "attack",
+      "frame": 11.999999999999996,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "9d89eb5ab70f489d5a6ee007224373bb86f8ca9b9b7191a3a498eb52c246ef41",
+      "hero": {
+        "x": 16,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 24
+      },
+      "shots": 0
+    },
+    {
+      "label": "outside contact range",
+      "tick": 0,
+      "hit": false,
+      "clip": "alert_peek",
+      "frame": 0,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "9d89eb5ab70f489d5a6ee007224373bb86f8ca9b9b7191a3a498eb52c246ef41",
+      "hero": {
+        "x": 18,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0.6666666666666666,
+        "y": 0,
+        "hp": 24
+      },
+      "shots": 0
+    }
+  ],
+  "scope": "Original owner contact/miss fixtures and one original fixed-step HP replay; real native warning overlay, same camera and bytes, not full game."
+}

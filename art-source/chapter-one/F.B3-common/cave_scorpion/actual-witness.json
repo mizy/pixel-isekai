@@ -1,0 +1,240 @@
+{
+  "kind": "cave_scorpion",
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "receipts": [
+    {
+      "mode": "actual boundary contact",
+      "source": "original wild-monsters.test.mjs actual roster owner, exact boundary positions",
+      "lock": {
+        "shape": "disk",
+        "x": 18,
+        "y": 0,
+        "radius": 6
+      },
+      "player": [
+        12,
+        0
+      ],
+      "hits": [
+        51
+      ]
+    },
+    {
+      "mode": "actual boundary miss",
+      "source": "original wild-monsters.test.mjs actual roster owner, exact boundary positions",
+      "lock": {
+        "shape": "disk",
+        "x": 18,
+        "y": 0,
+        "radius": 6
+      },
+      "player": [
+        11.99,
+        0
+      ],
+      "hits": []
+    },
+    {
+      "mode": "native positive replay",
+      "source": "fixed-step engine",
+      "hits": [
+        {
+          "tick": 56,
+          "damage": 8,
+          "hpDelta": 8
+        },
+        {
+          "tick": 195,
+          "damage": 8,
+          "hpDelta": 8
+        }
+      ],
+      "replay": "original-replay.json"
+    },
+    {
+      "mode": "360 locked contact bearings",
+      "source": "original creature-rig test with candidate rig",
+      "maxTarget": 2.1316282072803006e-14,
+      "maxStep": 13.5354654782126
+    }
+  ],
+  "rows": [
+    {
+      "label": "actual boundary contact",
+      "tick": 17,
+      "hit": false,
+      "clip": "windup",
+      "frame": 8.242424242424242,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "dcc45422ce25b355a9334167f9e698959093c72ba05c20bf536ac2623a6174cd",
+      "hero": {
+        "x": 12,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 20
+      },
+      "shots": 0
+    },
+    {
+      "label": "actual boundary contact",
+      "tick": 43,
+      "hit": false,
+      "clip": "attack",
+      "frame": 6.666666666666664,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "7d28668c84c294a954eef2fd96fa5b6663dfef836d87a3ad6c3c901a01bec1d8",
+      "hero": {
+        "x": 12,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 20
+      },
+      "shots": 0
+    },
+    {
+      "label": "actual boundary contact",
+      "tick": 51,
+      "hit": true,
+      "clip": "attack",
+      "frame": 12,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "9d89eb5ab70f489d5a6ee007224373bb86f8ca9b9b7191a3a498eb52c246ef41",
+      "hero": {
+        "x": 12,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 20
+      },
+      "shots": 0
+    },
+    {
+      "label": "actual boundary contact",
+      "tick": 60,
+      "hit": false,
+      "clip": "idle",
+      "frame": 20,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "e045a29a2bb617f1a5a3002c835634d6735a3272e7fc6f371ff29565fd6be420",
+      "hero": {
+        "x": 12,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 20
+      },
+      "shots": 0
+    },
+    {
+      "label": "actual boundary miss",
+      "tick": 17,
+      "hit": false,
+      "clip": "windup",
+      "frame": 8.242424242424242,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "dcc45422ce25b355a9334167f9e698959093c72ba05c20bf536ac2623a6174cd",
+      "hero": {
+        "x": 11.99,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 20
+      },
+      "shots": 0
+    },
+    {
+      "label": "actual boundary miss",
+      "tick": 43,
+      "hit": false,
+      "clip": "attack",
+      "frame": 6.666666666666664,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "7d28668c84c294a954eef2fd96fa5b6663dfef836d87a3ad6c3c901a01bec1d8",
+      "hero": {
+        "x": 11.99,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 20
+      },
+      "shots": 0
+    },
+    {
+      "label": "actual boundary miss",
+      "tick": 51,
+      "hit": false,
+      "clip": "attack",
+      "frame": 12,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "9d89eb5ab70f489d5a6ee007224373bb86f8ca9b9b7191a3a498eb52c246ef41",
+      "hero": {
+        "x": 11.99,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 20
+      },
+      "shots": 0
+    },
+    {
+      "label": "actual boundary miss",
+      "tick": 60,
+      "hit": false,
+      "clip": "idle",
+      "frame": 20,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "e045a29a2bb617f1a5a3002c835634d6735a3272e7fc6f371ff29565fd6be420",
+      "hero": {
+        "x": 11.99,
+        "y": 0,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 20
+      },
+      "shots": 0
+    }
+  ],
+  "scope": "Original owner contact/miss fixtures and one original fixed-step HP replay; real native warning overlay, same camera and bytes, not full game."
+}
