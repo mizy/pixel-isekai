@@ -56,7 +56,10 @@ export function fromLegacy(report, { references = {}, extra = {}, provenance = {
   const counts={PASS:0,REVIEW:0,FAIL:0,PENDING:0};
   for(const a of assets)counts[a.status]++;
   const measured = Object.fromEntries(Object.keys(dimensions).map(dim=>[dim,assets.filter(a=>a.dimensions[dim].score!==null).length]));
-  return { schema:qualityVersion,status:'draft-calibration',revision:report.revision,provenance,
+  const t=assets.map(a=>a.durationMs).filter(n=>Number.isFinite(n)&&n>=0).sort((a,b)=>a-b);
+  const timings=t.length?{count:t.length,scope:'per-atom native quality measurements and image preparation, not art generation',
+    totalMs:t.reduce((a,b)=>a+b,0),medianMs:t[Math.ceil(t.length*.5)-1],p95Ms:t[Math.ceil(t.length*.95)-1],maxMs:t.at(-1)}:null;
+  return { schema:qualityVersion,status:'draft-calibration',revision:report.revision,provenance,timings,
     counts, measured, assetCount:assets.length, approvedReferences:assets.filter(a=>a.reference?.status==='approved').length,
     assets:assets.sort((a,b)=>a.slot.localeCompare(b.slot)||a.id.localeCompare(b.id)) };
 }

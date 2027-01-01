@@ -49,12 +49,17 @@ export function measure(id, value, sample, { score, hard = false, reason, unit }
   assert(spec && Number.isFinite(value) && typeof sample === 'string' && sample);
   const numeric = score ?? (spec.lower ? lowerScore(value, spec.lower) : undefined);
   assert(Number.isFinite(numeric) && numeric >= 0 && numeric <= 100, id);
-  return { id, value: round(value), score: round(numeric), unit: unit ?? spec.unit, sample, hard, reason: reason ?? null };
+  return { id, value, score: round(numeric), unit: unit ?? spec.unit, sample, hard, reason: reason ?? null };
 }
 /** Calculate a single independent asset. N/A must be justified by an explicit approved contract. */
 export function scoreAtom({ id, slot, measurements, exclusions = {}, reference = null, legacyHard = [], durationMs = null }) {
   assert(typeof id === 'string' && id && typeof slot === 'string' && slot);
   const approved = reference?.status === 'approved';
+  if (approved) {
+    assert(typeof reference.id==='string'&&reference.id&&reference.version!==undefined&&reference.expectedSamples,
+      'approved reference requires an independent explicit sample contract');
+  }
+  for (const id of Object.keys(exclusions)) assert(Object.hasOwn(metricSpecs,id),'unknown exclusion '+id);
   const groups = Object.fromEntries(Object.keys(dimensions).map((d) => [d, []]));
   const byMetric = new Map();
   const hardFailures = [...legacyHard];
@@ -72,21 +77,29 @@ export function scoreAtom({ id, slot, measurements, exclusions = {}, reference =
     const rows = byMetric.get(id);
     const exclusion = exclusions[id];
     if (exclusion) assert(approved && typeof exclusion === 'string' && exclusion.trim() && !rows, 'unapproved N/A ' + id);
+    const expected = reference?.expectedSamples?.[id];
+    if (approved && !exclusion)
+      assert(Array.isArray(expected)&&expected.length&&new Set(expected).size===expected.length&&expected.every(x=>typeof x==='string'&&x),
+        'approved contract missing sample plan '+id);
+    const missingSamples=expected?.filter(sample=>!rows?.some(row=>row.sample===sample))??[];
     const result = rows ? {
-      id, status: 'MEASURED', score: robustScore(rows.map((r) => r.score)),
-      samples: rows.length, worst: [...rows].sort((a, b) => a.score - b.score)[0],
+      id, status: missingSamples.length ? 'PARTIAL' : 'MEASURED', score: robustScore(rows.map((r) => r.score)),
+      samples: rows.length, expectedSamples:expected?.length??null,missingSamples,
+      coverage:expected?.length ? (expected.length-missingSamples.length)/expected.length : 1,
+      worst: [...rows].sort((a, b) => a.score - b.score)[0],
       measurements: rows,
-    } : { id, status: exclusion ? 'N/A' : 'PENDING', reason: exclusion ?? 'not measured' };
+    } : { id, status: exclusion ? 'N/A' : 'PENDING', reason: exclusion ?? 'not measured',missingSamples,coverage:0 };
     groups[spec.dimension].push(result);
   }
   const summary = {};
   let weightedScore = 0, possible = 0, completedWeight = 0, provisionalWeight = 0;
   for (const [dim, metrics] of Object.entries(groups)) {
     const applicable = metrics.filter((m) => m.status !== 'N/A');
-    const measured = applicable.filter((m) => m.status === 'MEASURED');
-    const complete = applicable.length > 0 && measured.length === applicable.length;
-    const observed = measured.length ? round(measured.reduce((n,m) => n + m.score, 0) / measured.length) : null;
-    const coverage = applicable.length ? measured.length / applicable.length : 1;
+    const measured = applicable.filter((m) => m.status === 'MEASURED'||m.status==='PARTIAL');
+    const complete = applicable.length > 0 && applicable.every(m=>m.status==='MEASURED');
+    const measuredCoverage=measured.reduce((n,m)=>n+m.coverage,0);
+    const observed = measuredCoverage ? round(measured.reduce((n,m) => n + m.score*m.coverage, 0) / measuredCoverage) : null;
+    const coverage = applicable.length ? measuredCoverage / applicable.length : 1;
     summary[dim] = { weight: dimensions[dim], score: complete ? observed : null, observed, coverage: round(coverage * 100), metrics };
     if (applicable.length === 0) continue;
     possible += dimensions[dim];

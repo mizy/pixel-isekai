@@ -1,0 +1,21 @@
+{
+  "schema": "atom-semantic-contracts-v1",
+  "source": "Existing native body and expression anchors; no reference art library",
+  "state": "candidate: standard approval and directional landmarks still required",
+  "referenceHosts": ["male", "female"],
+  "regions": {
+    "front": { "source": "face-expressions.parts", "normalized": 200, "supportMinPercent": 80 },
+    "otherDirections": { "status": "pending", "reason": "front landmark coordinates must not be mirrored onto an unrelated authored side view" }
+  },
+  "pairedFront": [
+    {
+      "target": "hair/dot-rosa-hair",
+      "actor": "rosa",
+      "face": "dot-rosa-face",
+      "regions": { "leftEye": [0.305, 0.596, 0.13, 0.09], "rightEye": [0.714, 0.596, 0.13, 0.09], "mouth": [0.5, 0.84, 0.11, 0.035] },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "The owner explicitly asked to clear this normal forward-facing hair from the eyes. Threshold is the targeted before/after pilot, not approval of the complete asset or other styles.",
+      "negative": { "hairBox": [-146.625, -319, 293.25, 276.25] }
+    }
+  ]
+}

@@ -42,3 +42,5 @@ flowchart LR
 ## V2 单件质量成绩单（分阶段建设）
 
 同一个 `pnpm benchmark atoms <批次名>` 额外输出 `quality.json` 与 `quality.md`。六维权重、局部量化、覆盖、控制归因和未验证项详见[实施计划](../../../../docs/project/dot-atom-benchmark-v2.md)。暂无全项与批准参考的部件只提供暂测分、覆盖率和 PENDING；旧硬错误仍使运行失败。新分数不得用于绕开现有门禁。
+
+V2 两份额外证据 `semantic-visibility.json`（实际 face/发帽层逐像素、仅前向已标定五官）与 `structural-registration.json`（同相位标准控制的挂点、上衣接缝、镜像实际目标层）。每个待测标准必须独立批准且列出全部必测 sample；当前通用发帽遮挡与关节距离只为诊断，刻意设计和公共错误需归因。罗莎正面已知问题另用真实缩小下移反例。

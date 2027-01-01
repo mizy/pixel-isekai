@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dimensions, metricSpecs, lowerScore, robustScore, grade, measure, scoreAtom } from './atom-quality.mjs';
 import { fromLegacy, qualityMarkdown } from './atom-quality-legacy.mjs';
-const ref = { id:'reference-fixture-only', status:'approved', version:1 };
+const ref = { id:'reference-fixture-only', status:'approved', version:1, expectedSamples:Object.fromEntries(Object.keys(metricSpecs).map(id=>[id,['fixture']])) };
 const all = (score=100) => Object.keys(metricSpecs).map(id=>measure(id,1,'fixture',{score}));
 const single = (measurements,reference=null,rest={})=>scoreAtom({id:'hair-fixture',slot:'hair',measurements,reference,...rest});
 test('piecewise score is continuous, bounded, monotonic and deterministic',()=>{
@@ -25,6 +25,14 @@ test('all measured approved metrics produce weighted full grade, without partial
   assert.equal(Object.values(dimensions).reduce((a,b)=>a+b),100);
   assert.equal(single(all(85),ref).status,'REVIEW');
   assert.equal(single(all(70),ref).status,'FAIL');
+});
+test('source contract must enumerate samples and cannot pass partial coverage',()=>{
+  const more={...ref,expectedSamples:{...ref.expectedSamples,'motion.coverage':['fixture','required-second-frame']}};
+  const r=single(all(),more);
+  assert.equal(r.status,'PENDING');assert.equal(r.score,null);
+  assert(r.coverage<100);
+  assert.deepEqual(r.dimensions.M.metrics.find(m=>m.id==='motion.coverage').missingSamples,['required-second-frame']);
+  assert.throws(()=>single(all(),{id:'bad',version:1,status:'approved'}),/explicit sample contract/);
 });
 test('hard failure fails immediately and cannot be compensated by high other scores',()=>{
   let r=single([measure('assembly.requiredVisibility',25,'down',{score:0,hard:true,reason:'covers eye'})]);

@@ -8,7 +8,11 @@ import { silhouette, delta, eyelid, visible, validPiece } from './atom-metrics.m
 import { fromLegacy, qualityMarkdown } from './atom-quality-legacy.mjs';
 import { realpathSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
+import { visibilitySampler, regionsFromExpression, visibilityMeasures } from './atom-visibility.mjs';
+import { rasterizer } from './atom-layers.mjs';
+import { registrationFacts, armConnectionFacts, atomShape, mirrorFacts } from './atom-registration.mjs';
 export async function benchmarkAtoms(name = 'latest') {
+  const suiteStart=performance.now();
   if (!/^[a-z0-9_-]+$/i.test(name)) throw Error('仅接受批次名');
   const out = '.verify/atoms/' + name + '/';
   mkdirSync(out, { recursive: true });
@@ -136,7 +140,7 @@ export async function benchmarkAtoms(name = 'latest') {
   const directions = ['down', 'right', 'right', 'right', 'up', 'left', 'left', 'left'];
   const sprite = createCanvas(192, 192),
     s = sprite.getContext('2d');
-  function sample(cell, slots, i, stride) {
+  function sample(cell, slots, i, stride, frame = {x: 96, y: 164, scale: 3, time: 0}) {
     const assembly = withRecipe(lib, cell, { ...lib.cells[cell], slots });
     const pose = {
       ...idle,
@@ -145,8 +149,9 @@ export async function benchmarkAtoms(name = 'latest') {
       moving: stride !== null,
       sprint: stride !== null,
       stride: stride ?? 0,
+      time: frame.time ?? idle.time,
     };
-    return sampleActorRig({ ...sheets, assembly }, cell, pose, { x: 96, y: 164 }, 3).live;
+    return sampleActorRig({ ...sheets, assembly }, cell, pose, { x: frame.x, y: frame.y }, frame.scale).live;
   }
   const anatomy = bodyBench({ drawSkin, check, out, directions: report.directions, sample });
   function render(cell, slots, i, parts, stride = 0.25, audit) {
@@ -181,7 +186,16 @@ export async function benchmarkAtoms(name = 'latest') {
   const hosts = ['male', 'female'].map((body) =>
     Number(Object.keys(lib.cells).find((k) => lib.cells[k].body === body && Number(k) > 1)),
   );
+  // Actual native semantic front measurement; never score unsupported side/back regions.
+  const visibility = visibilitySampler(drawSkin);
+  const semantic = JSON.parse(readFileSync(new URL('./atom-semantic-contracts.json',import.meta.url)));
+  const semanticResults = {}, semanticExtra = {};
+  const structuralResults = {};
+  const raster = rasterizer(drawSkin);
+  const zoom = { x:160, y:600, scale:12, time:.43 };
   const controls = hosts.map((cell) => directions.map((_, i) => render(cell, {}, i)));
+  const controlFrames=hosts.map(cell=>directions.map((_,i)=>raster(sample(cell,{},i,.25))));
+  const nativeDirs=['down','se','right','ne','up','ne','right','se'];
   const page = createCanvas(8 * 128 + 280, 12 * 138),
     pen = page.getContext('2d');
   let row = 0;
@@ -194,6 +208,35 @@ export async function benchmarkAtoms(name = 'latest') {
       const slots = { [slot]: id };
       await lib.prepare(slots);
       const target = slot + '/' + id;
+      if (slot === 'hair' || slot === 'hat') {
+        const records = [], measurements = [], pending = [];
+        for (const [index,cell] of hosts.entries()) {
+          const body=['male','female'][index];
+          const result=visibility(sample(cell,slots,0,null,zoom),regionsFromExpression(faceExpressions.parts[body]),[slot]);
+          const score=visibilityMeasures(result,body+'/down');
+          records.push({body,result}); measurements.push(...score.measurements); pending.push(...score.pending);
+        }
+        for (const item of semantic.pairedFront.filter(x=>x.target===target)) {
+          const cell=+Object.keys(lib.cells).find(k=>lib.cells[k].id===item.actor);
+          if(!Number.isFinite(cell)) { pending.push({sample:item.actor,reason:'host missing'}); continue; }
+          const paired={...lib.cells[cell].slots,face:item.face,[slot]:id};
+          await lib.prepare(paired);
+          const result=visibility(sample(cell,paired,0,null,zoom),item.regions,[slot]);
+          const score=visibilityMeasures(result,item.actor+'/paired/down',{enforce:true,eyeLimit:item.visibilityMaxOccludedPercent});
+          records.push({body:item.actor,paired:true,result}); measurements.push(...score.measurements); pending.push(...score.pending);
+          // Negative uses the actual native renderer and same source/pose; restore immediately.
+          const p=lib.items.down[slot][id].head, original=p.box;
+          try {
+            p.box=item.negative.hairBox;
+            const negative=visibility(sample(cell,paired,0,null,zoom),item.regions,[slot]);
+            const negScore=visibilityMeasures(negative,item.actor+'/negative/down',{enforce:true,eyeLimit:item.visibilityMaxOccludedPercent});
+            records.push({body:item.actor,negative:true,result:negative,detected:negScore.measurements.some(m=>m.hard)});
+            if(!negScore.measurements.some(m=>m.hard)) throw Error('semantic visibility negative was not detected '+target);
+          } finally {p.box=original;}
+        }
+        semanticResults[target]={records,pending};
+        semanticExtra[target]=measurements;
+      }
       const bad = [],
         textures = [];
       for (const [dir, view] of Object.entries(lib.items)) {
@@ -215,17 +258,38 @@ export async function benchmarkAtoms(name = 'latest') {
       pen.fillStyle = '#fff';
       pen.fillText(target, 8, y + 72, 270);
       const differences = hosts.map(() => []);
+      const structure={pending:[],common:[],newProblems:[],shapes:[]};
+      const structuralMeasures=[];
       const hostCounts = hosts.map((cell, k) =>
         directions.map((_, i) => {
-          const view = lib.items[['down', 'se', 'right', 'ne', 'up', 'ne', 'right', 'se'][i]];
-          const parts = Object.values(view[slot][id]);
+          const view = lib.items[nativeDirs[i]];
+          const authored=view[slot][id],parts = Object.values(authored);
           const { pixels, contribution } = render(cell, slots, i, parts);
+          const rig=sample(cell,slots,i,.25), frame=raster(rig),control=controlFrames[k][i];
+          const tag=['male','female'][k]+'/'+report.directions[i]+'/run:.25';
+          const reg=registrationFacts(rig,control.rig,authored,tag);
+          structuralMeasures.push(...reg.measurements);structure.pending.push(...reg.pending);
+          (structure.shapes[k]??=[])[i]=atomShape(frame,authored);
+          if(slot==='coat'){
+            const conn=armConnectionFacts(frame,control,report.directions[i],true,tag);
+            structuralMeasures.push(...conn.measurements);structure.pending.push(...conn.pending);
+            if(conn.common.length)structure.common.push({sample:tag,issues:conn.common});
+            if(conn.newProblems.length)structure.newProblems.push({sample:tag,issues:conn.newProblems});
+          }
           differences[k].push(delta(controls[k][i], pixels));
           if (k === (slot === 'skirt' || slot === 'hair' || slot === 'hat' ? 1 : 0))
             pen.drawImage(sprite, 280 + 128 * i, y, 128, 128);
           return contribution;
         }),
       );
+      for(let k=0;k<2;k++)for(const [a,b] of [[1,7],[2,6],[3,5]]){
+        const tag=['male','female'][k]+'/'+report.directions[a]+'~'+report.directions[b]+'/run:.25';
+        const m=mirrorFacts(structure.shapes[k][a],structure.shapes[k][b],tag);
+        if(m.pending)structure.pending.push(m.pending);
+        else structuralMeasures.push(...m.measurements);
+      }
+      structuralResults[target]=structure;
+      semanticExtra[target]=[...(semanticExtra[target]??[]),...structuralMeasures];
       row++;
       if (row % 12 === 0) flush();
       check('ATM-003', target, !bad.length && hostCounts.every(visible), {
@@ -335,7 +399,9 @@ export async function benchmarkAtoms(name = 'latest') {
   try {
     animationRevision = execFileSync('git',['-C',realpathSync('node_modules/mz-animate'),'rev-parse','HEAD'],{encoding:'utf8'}).trim();
   } catch { /* explicit unknown dependency revision */ }
-  const quality = fromLegacy(report,{provenance:{animationRevision}});
+  writeFileSync(out+'semantic-visibility.json',JSON.stringify({schema:semantic.schema,results:semanticResults},null,2)+'\n');
+  writeFileSync(out+'structural-registration.json',JSON.stringify({scope:'native pose control; diagnostic, not approved standard reference',results:structuralResults},null,2)+'\n');
+  const quality = fromLegacy(report,{extra:semanticExtra,provenance:{animationRevision,semanticSchema:semantic.schema,semanticReport:'semantic-visibility.json',structuralReport:'structural-registration.json',suiteMeasurementMs:performance.now()-suiteStart}});
   writeFileSync(out + 'quality.json', JSON.stringify(quality,null,2)+'\n');
   writeFileSync(out + 'quality.md', qualityMarkdown(quality));
   report.quality = {schema:quality.schema,counts:quality.counts,assetCount:quality.assetCount,approvedReferences:quality.approvedReferences,report:'quality.json'};
