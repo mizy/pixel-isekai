@@ -5,6 +5,9 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { execFileSync } from 'node:child_process';
 import { load } from '../../../../tools/workbench/frames.mjs';
 import { silhouette, delta, eyelid, visible, validPiece } from './atom-metrics.mjs';
+import { fromLegacy, qualityMarkdown } from './atom-quality-legacy.mjs';
+import { realpathSync } from 'node:fs';
+import { performance } from 'node:perf_hooks';
 export async function benchmarkAtoms(name = 'latest') {
   if (!/^[a-z0-9_-]+$/i.test(name)) throw Error('仅接受批次名');
   const out = '.verify/atoms/' + name + '/';
@@ -187,6 +190,7 @@ export async function benchmarkAtoms(name = 'latest') {
     writeFileSync(out + 'parts-' + Math.ceil(row / 12) + '.png', page.toBuffer('image/png'));
   for (const [slot, table] of Object.entries(lib.catalog))
     for (const id of Object.keys(table)) {
+      const began = performance.now();
       const slots = { [slot]: id };
       await lib.prepare(slots);
       const target = slot + '/' + id;
@@ -228,6 +232,7 @@ export async function benchmarkAtoms(name = 'latest') {
         bad,
         hostCounts,
         differences,
+        durationMs: performance.now()-began,
         page: Math.ceil(row / 12),
         line: ((row - 1) % 12) + 1,
       });
@@ -325,6 +330,16 @@ export async function benchmarkAtoms(name = 'latest') {
     }
     rows.push('');
   }
+  // V2 is diagnostic until standard references and all required metric families are calibrated.
+  let animationRevision = null;
+  try {
+    animationRevision = execFileSync('git',['-C',realpathSync('node_modules/mz-animate'),'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+  } catch { /* explicit unknown dependency revision */ }
+  const quality = fromLegacy(report,{provenance:{animationRevision}});
+  writeFileSync(out + 'quality.json', JSON.stringify(quality,null,2)+'\n');
+  writeFileSync(out + 'quality.md', qualityMarkdown(quality));
+  report.quality = {schema:quality.schema,counts:quality.counts,assetCount:quality.assetCount,approvedReferences:quality.approvedReferences,report:'quality.json'};
+  rows.push('', '[单件质量 V2（暂测分与覆盖）](quality.md)');
   writeFileSync(out + 'report.md', rows.join('\n'));
   writeFileSync(out + 'report.json', JSON.stringify(report, null, 2));
   console.log({
