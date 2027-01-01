@@ -11,12 +11,21 @@ const defs={
  vfx:{name:'动态特效',score:'动态结构候选分',scope:'实际MZ帧、声明锚点、首尾、边界及独立序列纹理；不等同流体真实性、美学或正式技能接入。',path:'chapter-one/A-vfx-benchmark-v2/preview/native-vfx-quality.json',preview:'chapter-one/A-vfx-benchmark-v2/preview/native-vfx-phases.png',schema:'vfx-native-candidate-structural-v1',rows:'effects',scoreKey:'score',summary:r=>'真实帧 '+r.groups.reduce((n,g)=>n+g.count,0)+' · '+r.groups.length+' 条动画'}
 };
 const limit=16*1024*1024;
-const villagePath='scene-kit-v1/dot-village-supply-v2/preview/aggregate-quality.json';
-function villageAggregate(root,prior,bytes){
- const candidate=safeRead(root,villagePath);if(!candidate)return null;
- try{const r=JSON.parse(candidate);return r.schema===prior.schema&&prior.count===28&&r.count===32&&r.distinctOriginals===30&&r.addedRows===4&&r.rows?.length===32&&r.priorRowsSha256===createHash('sha256').update(bytes).digest('hex')&&JSON.stringify(r.rows.slice(0,28))===JSON.stringify(prior.rows)&&r.rows.slice(28).every(x=>x.sourceBatch==='dot-village-supply-v2'&&x.status==='OBSERVED')?r:null;}catch{return null;}
+const propAdditions=[
+ {batch:'dot-village-supply-v2',from:28,to:32,originals:30},
+ {batch:'dot-forest-landmarks-v2',from:32,to:36,originals:34}
+];
+function propAggregate(root,prior,bytes){
+ let result=null;
+ for(const def of propAdditions){
+  const candidate=safeRead(root,'scene-kit-v1/'+def.batch+'/preview/aggregate-quality.json');if(!candidate)break;
+  try{const r=JSON.parse(candidate);
+   const valid=r.schema===prior.schema&&prior.count===def.from&&r.count===def.to&&r.distinctOriginals===def.originals&&r.addedRows===4&&r.rows?.length===def.to&&r.priorRowsSha256===createHash('sha256').update(bytes).digest('hex')&&JSON.stringify(r.rows.slice(0,def.from))===JSON.stringify(prior.rows)&&r.rows.slice(def.from).every(x=>x.sourceBatch===def.batch&&x.status==='OBSERVED')&&new Set(r.rows.map(x=>x.id)).size===r.rows.length;
+   if(!valid)break;result=r;prior=r;bytes=candidate;
+  }catch{break;}
+ }
+ return result;
 }
-
 const bowPath='chapter-one/A-equipment-benchmark-v2/preview/bow-default-visual-control.json',bowPreviewPath='chapter-one/A-equipment-benchmark-v2/preview/bow-default-visual-control.png';
 function bowControl(root){
  const bytes=safeRead(root,bowPath);if(!bytes)return null;
@@ -40,11 +49,11 @@ export function diagnosticRepository(root=resolve('art-source')){
  function entry(id){
   if(!Object.hasOwn(defs,id))return null;const def=defs[id],buf=safeRead(root,def.path);
   if(!buf)return null;
-  try{const baseReport=JSON.parse(buf.toString('utf8')),extra=id==='props'?villageAggregate(root,baseReport,buf):null,report=extra??baseReport,source=report[def.rows];if(report.schema!==def.schema||!Array.isArray(source)||report.count!==source.length||new Set(source.map(r=>r.id)).size!==source.length)return null;
+  try{const baseReport=JSON.parse(buf.toString('utf8')),extra=id==='props'?propAggregate(root,baseReport,buf):null,report=extra??baseReport,source=report[def.rows];if(report.schema!==def.schema||!Array.isArray(source)||report.count!==source.length||new Set(source.map(r=>r.id)).size!==source.length)return null;
    const context=id==='vfx'?contextEvidence(root):null,bow=id==='equipment'?bowControl(root):null;
-   const rows=source.map(r=>{let summary=def.summary(r);const group=context?.groups.filter(g=>g.effect===r.id&&g.width===568)??[];if(group.length===2)summary+=' · 场景审阅（不计分）：'+group.map(g=>(g.context==='goblin-dark-floor'?'暗底':'亮底')+g.weakReviewFrames+'/'+g.activeFrames).join('，');return {id:r.id,score:r[def.scoreKey],status:r.status,summary};});
+   const rows=source.map(r=>{let summary=def.summary(r);const passage=id==='props'&&r.id==='dot-fl-broken-arch'?report.semanticEvidence?.[r.id]:null;if(passage?.notIncludedInOfficialScore===true&&passage.original?.length===2&&passage.original.every(x=>[1,4].includes(x.density)&&x.status==='OBSERVED'&&x.coverage>=.99)&&passage.filledNegative?.length===2&&passage.filledNegative.every(x=>x.status==='REVIEW'))summary+=' · 透明通道独立审阅（不计分）：'+passage.original.map(x=>(x.coverage*100).toFixed(0)+'%').join('/');const group=context?.groups.filter(g=>g.effect===r.id&&g.width===568)??[];if(group.length===2)summary+=' · 场景审阅（不计分）：'+group.map(g=>(g.context==='goblin-dark-floor'?'暗底':'亮底')+g.weakReviewFrames+'/'+g.activeFrames).join('，');return {id:r.id,score:r[def.scoreKey],status:r.status,summary};});
    if(rows.some(r=>typeof r.id!=='string'||!Number.isFinite(r.score)||r.score<0||r.score>100||!['OBSERVED','REVIEW','FAIL','NOT_COVERED'].includes(r.status)))return null;
-   return {id,name:def.name,scope:extra?'30种独立道具及2个修复版本：早期28行原始实测保留、新增4种村落候选，地面/悬挂/墙面锚和双密度，未正式审批。':def.scope,scoreName:def.score,total:rows.length,observed:rows.filter(r=>r.status==='OBSERVED').length,review:rows.filter(r=>r.status==='REVIEW').length,failed:rows.filter(r=>r.status==='FAIL').length,pending:rows.filter(r=>r.status==='NOT_COVERED').length,rows,report,rawUrl:'/quality-diagnostics/'+id+'/report',previewUrl:safeRead(root,def.preview)?'/quality-diagnostics/'+id+'/preview':null,contextUrl:context?'/quality-diagnostics/vfx/context-report':null,contextPreviewUrl:context&&safeRead(root,contextPreviewPath)?'/quality-diagnostics/vfx/context-preview':null,bowControlUrl:bow?'/quality-diagnostics/equipment/bow-control-report':null,bowControlPreviewUrl:bow&&safeRead(root,bowPreviewPath)?'/quality-diagnostics/equipment/bow-control-preview':null,bowCandidateStatus:bow?'NOT_COVERED':null};
+   return {id,name:def.name,scope:extra?extra.distinctOriginals+'种独立道具及2个修复版本：早期28行原始实测保留，新增候选分批校验，地面/悬挂/墙面锚和双密度，未正式审批。':def.scope,scoreName:def.score,total:rows.length,observed:rows.filter(r=>r.status==='OBSERVED').length,review:rows.filter(r=>r.status==='REVIEW').length,failed:rows.filter(r=>r.status==='FAIL').length,pending:rows.filter(r=>r.status==='NOT_COVERED').length,rows,report,rawUrl:'/quality-diagnostics/'+id+'/report',previewUrl:safeRead(root,def.preview)?'/quality-diagnostics/'+id+'/preview':null,contextUrl:context?'/quality-diagnostics/vfx/context-report':null,contextPreviewUrl:context&&safeRead(root,contextPreviewPath)?'/quality-diagnostics/vfx/context-preview':null,bowControlUrl:bow?'/quality-diagnostics/equipment/bow-control-report':null,bowControlPreviewUrl:bow&&safeRead(root,bowPreviewPath)?'/quality-diagnostics/equipment/bow-control-preview':null,bowCandidateStatus:bow?'NOT_COVERED':null};
   }catch{return null;}
  }
  function list(){return Object.keys(defs).map(entry).filter(Boolean).map(({report,rows,...r})=>r);}

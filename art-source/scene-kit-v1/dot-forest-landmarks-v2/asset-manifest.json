@@ -1,0 +1,437 @@
+{
+  "scope": "4 new original forest landmarks, standalone shadow layers; no formal map",
+  "items": [
+    {
+      "id": "dot-fl-moss-monument",
+      "name": "苔痕铭文古碑",
+      "slot": "monument",
+      "material": "风化灰石、青纹、苔藓",
+      "source": "source/forest-landmarks.png",
+      "sourceSha256": "8b15cae7d288a266ab0fc814c0e855209c720b0869aeb17559b5f52ec1e81db2",
+      "sourceRect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "crop": [
+        117,
+        33,
+        500,
+        581
+      ],
+      "sourceSize": [
+        383,
+        548
+      ],
+      "logicalSize": [
+        38,
+        54
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "moss-monument-raw.png",
+      "art1x": "moss-monument-1x.png",
+      "art4x": "moss-monument-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dot-fl-broken-arch",
+      "name": "残缺林地石拱",
+      "slot": "arch",
+      "material": "浅灰石灰岩、雕纹、苔藓",
+      "source": "source/forest-landmarks.png",
+      "sourceSha256": "8b15cae7d288a266ab0fc814c0e855209c720b0869aeb17559b5f52ec1e81db2",
+      "sourceRect": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "crop": [
+        45,
+        59,
+        580,
+        548
+      ],
+      "sourceSize": [
+        535,
+        489
+      ],
+      "logicalSize": [
+        54,
+        49
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "broken-arch-raw.png",
+      "art1x": "broken-arch-1x.png",
+      "art4x": "broken-arch-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dot-fl-hollow-stump",
+      "name": "根缠枯木桩",
+      "slot": "stump",
+      "material": "古木、蕨类、苔藓",
+      "source": "source/forest-landmarks.png",
+      "sourceSha256": "8b15cae7d288a266ab0fc814c0e855209c720b0869aeb17559b5f52ec1e81db2",
+      "sourceRect": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "crop": [
+        32,
+        39,
+        615,
+        557
+      ],
+      "sourceSize": [
+        583,
+        518
+      ],
+      "logicalSize": [
+        54,
+        48
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "hollow-stump-raw.png",
+      "art1x": "hollow-stump-1x.png",
+      "art4x": "hollow-stump-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dot-fl-crystal-outcrop",
+      "name": "星矿晶簇岩",
+      "slot": "crystal",
+      "material": "页岩、紫晶、青晶、苔藓",
+      "source": "source/forest-landmarks.png",
+      "sourceSha256": "8b15cae7d288a266ab0fc814c0e855209c720b0869aeb17559b5f52ec1e81db2",
+      "sourceRect": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "crop": [
+        58,
+        34,
+        564,
+        535
+      ],
+      "sourceSize": [
+        506,
+        501
+      ],
+      "logicalSize": [
+        54,
+        53
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "crystal-outcrop-raw.png",
+      "art1x": "crystal-outcrop-1x.png",
+      "art4x": "crystal-outcrop-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    }
+  ],
+  "shadow": {
+    "dot-fl-moss-monument": {
+      "cast": {
+        "ref": "fl-sh-moss-monument-ca",
+        "rect": [
+          12,
+          55,
+          50,
+          17
+        ],
+        "art4x": "shadows/moss-monument-cast-4x.png",
+        "art1x": "shadows/moss-monument-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          38.52185051235684,
+          62.279113924050634
+        ]
+      },
+      "contact": {
+        "ref": "fl-sh-moss-monument-co",
+        "rect": [
+          4,
+          46,
+          56,
+          20
+        ],
+        "art4x": "shadows/moss-monument-contact-4x.png",
+        "art1x": "shadows/moss-monument-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.875,
+          56.051304702364774
+        ]
+      },
+      "projectedOffset": [
+        0.32,
+        0.2
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "f51a2386c46ba280a688552bddfd93b3a8e2c1db4023d371b7c579e6b15c7803"
+    },
+    "dot-fl-broken-arch": {
+      "cast": {
+        "ref": "fl-sh-broken-arch-ca",
+        "rect": [
+          4,
+          55,
+          66,
+          17
+        ],
+        "art4x": "shadows/broken-arch-cast-4x.png",
+        "art1x": "shadows/broken-arch-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          39.41497125165856,
+          62.99206103494029
+        ]
+      },
+      "contact": {
+        "ref": "fl-sh-broken-arch-co",
+        "rect": [
+          -7,
+          46,
+          78,
+          20
+        ],
+        "art4x": "shadows/broken-arch-contact-4x.png",
+        "art1x": "shadows/broken-arch-contact-1x.png",
+        "peakAlpha": 98,
+        "centroid": [
+          31.875,
+          56.055728518057286
+        ]
+      },
+      "projectedOffset": [
+        0.37,
+        0.22
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "79e4fe56e6a2ca3abd70069938f3aa005b4f4c60d28c02b58f48feb8d1b00542"
+    },
+    "dot-fl-hollow-stump": {
+      "cast": {
+        "ref": "fl-sh-hollow-stump-ca",
+        "rect": [
+          7,
+          55,
+          59,
+          15
+        ],
+        "art4x": "shadows/hollow-stump-cast-4x.png",
+        "art1x": "shadows/hollow-stump-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          38.76514566853174,
+          62.002218792205284
+        ]
+      },
+      "contact": {
+        "ref": "fl-sh-hollow-stump-co",
+        "rect": [
+          -4,
+          46,
+          71,
+          20
+        ],
+        "art4x": "shadows/hollow-stump-contact-4x.png",
+        "art1x": "shadows/hollow-stump-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.375,
+          56.049545982472814
+        ]
+      },
+      "projectedOffset": [
+        0.34,
+        0.19
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "f4809a7d8b61a38aea73145f4b093f43da093d4a8a4592d31d3257ee894a19b7"
+    },
+    "dot-fl-crystal-outcrop": {
+      "cast": {
+        "ref": "fl-sh-crystal-outcrop-ca",
+        "rect": [
+          6,
+          55,
+          63,
+          18
+        ],
+        "art4x": "shadows/crystal-outcrop-cast-4x.png",
+        "art1x": "shadows/crystal-outcrop-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          39.892274861288946,
+          62.59893299189074
+        ]
+      },
+      "contact": {
+        "ref": "fl-sh-crystal-outcrop-co",
+        "rect": [
+          -6,
+          46,
+          75,
+          20
+        ],
+        "art4x": "shadows/crystal-outcrop-contact-4x.png",
+        "art1x": "shadows/crystal-outcrop-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.5,
+          56.051876655505026
+        ]
+      },
+      "projectedOffset": [
+        0.36,
+        0.22
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "36a61665e5405c6686c64657ac00fbffe3da60be3fa84f43985ab8cb02aae545"
+    }
+  },
+  "layoutSpots": {
+    "atelier": {
+      "moss-monument": [
+        0.8,
+        0.8,
+        2.7,
+        2.7
+      ],
+      "broken-arch": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "hollow-stump": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "crystal-outcrop": [
+        5.7,
+        3.5,
+        2.8,
+        2.8
+      ]
+    },
+    "market": {
+      "crystal-outcrop": [
+        0.8,
+        0.8,
+        2.8,
+        2.8
+      ],
+      "hollow-stump": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "broken-arch": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "moss-monument": [
+        5.7,
+        3.5,
+        2.7,
+        2.7
+      ]
+    }
+  }
+}

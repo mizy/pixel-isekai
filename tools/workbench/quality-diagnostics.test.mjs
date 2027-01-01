@@ -42,3 +42,15 @@ test('new village aggregate preserves every old measured row and refuses altered
  extra.rows[0]={...row,id:'old-0'};writeFileSync(b,JSON.stringify(extra));assert.equal(r.detail('props').total,28);assert.equal(r.detail('props').failed,1);
  }finally{f.clean();}
 });
+test('later prop batch cannot bypass or replace trusted prior batch',()=>{
+ const f=fixture();try{
+ const paths=['scene-kit-v1/dot-prop-edge-repair-v2/preview/prop-library-quality.json','scene-kit-v1/dot-village-supply-v2/preview/aggregate-quality.json','scene-kit-v1/dot-forest-landmarks-v2/preview/aggregate-quality.json'].map(x=>join(f.root,x));paths.forEach(x=>mkdirSync(dirname(x),{recursive:true}));
+ const row={structuralScore:100,status:'OBSERVED',alphaIoU:99.12,shadow:{structuralScore:100,status:'OBSERVED'}},old={schema:'scene-prop-structural-v1',count:28,rows:Array.from({length:28},(_,i)=>({...row,id:'old-'+i}))};
+ old.rows[0].status='FAIL';old.rows[0].structuralScore=75;
+ const add=(a,batch)=>({...a,count:a.count+4,distinctOriginals:a.count+2,addedRows:4,priorRowsSha256:createHash('sha256').update(JSON.stringify(a)).digest('hex'),rows:[...a.rows,...Array.from({length:4},(_,i)=>({...row,id:batch+'-'+i,sourceBatch:batch}))]});
+ const village=add(old,'dot-village-supply-v2'),forest=add(village,'dot-forest-landmarks-v2');
+ [old,village,forest].forEach((x,i)=>writeFileSync(paths[i],JSON.stringify(x)));const r=diagnosticRepository(f.root);assert.equal(r.detail('props').total,36);assert.equal(r.detail('props').failed,1);
+ forest.rows[31]={...forest.rows[31],alphaIoU:96};writeFileSync(paths[2],JSON.stringify(forest));assert.equal(r.detail('props').total,32);
+ rmSync(paths[1]);assert.equal(r.detail('props').total,28);
+ }finally{f.clean();}
+});

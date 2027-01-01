@@ -1,0 +1,45 @@
+{
+  "scope": "independent visual transparency corridor, never a collision or navigability claim",
+  "roi": [
+    28,
+    24,
+    8,
+    33
+  ],
+  "original": [
+    {
+      "density": 1,
+      "clear": 264,
+      "total": 264,
+      "coverage": 1,
+      "status": "OBSERVED"
+    },
+    {
+      "density": 4,
+      "clear": 4224,
+      "total": 4224,
+      "coverage": 1,
+      "status": "OBSERVED"
+    }
+  ],
+  "filledNegative": [
+    {
+      "density": 1,
+      "clear": 0,
+      "total": 264,
+      "coverage": 0,
+      "status": "REVIEW"
+    },
+    {
+      "density": 4,
+      "clear": 0,
+      "total": 4224,
+      "coverage": 0,
+      "status": "REVIEW"
+    }
+  ],
+  "generalStructureOriginal": 100,
+  "generalStructureFilled": 100,
+  "generalStructureFilledStatus": "OBSERVED",
+  "notIncludedInOfficialScore": true
+}

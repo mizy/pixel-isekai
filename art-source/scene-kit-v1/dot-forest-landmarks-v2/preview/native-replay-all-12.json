@@ -1,0 +1,268 @@
+{
+  "gate": {
+    "status": "CANDIDATE_COMPLETE",
+    "count": 12,
+    "shadowSamples": 24,
+    "nativeLayouts": 12,
+    "elapsedMs": 4396.0253330000005
+  },
+  "toolHashes": {
+    ".agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs": "beed32d6fb23c865f01b8c2fe251d63ec9ae6a8781c5e3259647822106e4d735",
+    ".agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs": "ceddc1aa0c28a4f9988a3fabba1688c206e2d3d056ab21bdd3d62c1f05af7f13",
+    ".agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs": "41935384b2357e6fcc7558872bdd76d16618a53ee4924697a7b69dfaaad805a0",
+    "tools/scenes/kit.mjs": "05ebaa4b1a7d102cd9f6f4ad1a6262dc22d27ef078e6a551992187681ffb2163",
+    "tools/scenes/atoms.mjs": "23c4870f03340bd0fa80f4358f4843a24ae41b339a8341f133581554a3b0ccff",
+    "tools/scenes/components.mjs": "08e71b3334b54ab888bc3ba9e148e0145fdb14ac34ce5f755cb4f699b2b91747",
+    "tools/scenes/prefabs.mjs": "bc15f5b4bf683b04c3d268a1295483df9cd0d0d7fdaff8bff791353b69d03a24",
+    "tools/scenes/tiles.mjs": "02fa7c35bad83136842a213974aec9b6b722b4e96045474b6316d9feae5d92b0"
+  },
+  "batches": [
+    {
+      "name": "dot-craft-furnishings-v2",
+      "gate": {
+        "status": "CANDIDATE_COMPLETE",
+        "errors": []
+      },
+      "atoms": 4,
+      "layouts": [
+        {
+          "name": "atelier",
+          "dimensions": [
+            480,
+            336
+          ],
+          "unchangedOpaqueObjectPixels": 35441,
+          "changedOpaqueObjectPixels": 0,
+          "changed": 20602,
+          "darkened": 20602,
+          "allPlacementsIdentical": true,
+          "independentShadowLayers": 8
+        },
+        {
+          "name": "market",
+          "dimensions": [
+            480,
+            336
+          ],
+          "unchangedOpaqueObjectPixels": 35441,
+          "changedOpaqueObjectPixels": 0,
+          "changed": 21089,
+          "darkened": 21089,
+          "allPlacementsIdentical": true,
+          "independentShadowLayers": 8
+        }
+      ],
+      "negativeStatuses": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "inputHashes": {
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/asset-manifest.json": "792346708cab56a2f57f9387528fc63750d20062c087ffbcc68aaa86a7f74689",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/kit.json": "8db33e27df8c8a670090f197044ec70787e55aa995fd67084205179b8a292b71",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/preview/prop-quality.json": "292107fa3304b78c96f7badcb1f8eeeddf3c7674e41e842c3efb82267f808243",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/preview/native-scene-review.json": "d75be03e3154edd11c3722f5f0c7d4b2f1008b539ea900dba65c833068ed957d",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/source/craft-furnishings.png": "f99798a4aa64f93f85a6a755c6933a08156423dd081d8839affd686029bf2c8b",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/weaver-loom-raw.png": "828df18ad4cf0b50f4ba27752ff67cad42c98a31b2d317b9feceffbf54193552",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/weaver-loom-1x.png": "1bc242177dc8b03dc8a9c8f6530afdb078cc3ddbc809db9f3f5c6229adb09332",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/weaver-loom-4x.png": "55d3418334e98668c3261a084a01231c2097d0e5ddc03f37e7239c65714d9c67",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/weaver-loom-cast-1x.png": "a8abcb60db850b8d65719aa151823fd8ed59619d95738c525da43bf56651521f",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/weaver-loom-contact-1x.png": "bdf66a820a691e77de0c9e64b9c4c2b593ce50dabeee43c2b40967679f0725c2",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/weaver-loom-cast-4x.png": "0887e97ce8d45146efe24697be64b21e4cc4db41af61b6db7f4af521affd05ec",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/weaver-loom-contact-4x.png": "cdab9a35d0a3d0232a972bd5cd6aa28000b93fa1f424f8a2eaa623f5174dc2fe",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/merchant-scale-counter-raw.png": "cfbbbc4ea173082216eb755a6633f83dc76c6e5aad794835823f1b2797142d9f",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/merchant-scale-counter-1x.png": "d451b34b17cfaa175eca9154fb427eac82c946b568da8e0a2f137d558504cede",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/merchant-scale-counter-4x.png": "ce8981da4f0fb93410575ee6d4cc04e251475da12399f3052b09709069ce8330",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/merchant-scale-counter-cast-1x.png": "d6b6e61abab4f1c020b9337157a3f0d6b3f9f597b8c335fedb8b8fb58c618c01",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/merchant-scale-counter-contact-1x.png": "a93349cc8a0dc5f190d242923a05d241bb6264d3565c7dd4a1cd389ff895b0c8",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/merchant-scale-counter-cast-4x.png": "bb8b8e4f4544751bb213851a4fed39f8a5db729ebc89b72f9174edf1f5ec10c1",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/merchant-scale-counter-contact-4x.png": "969d53327f29732c017a58f7889b6c2c5e82cf398d8e6948f40c54d6ab6bfe67",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/ceramic-workbench-raw.png": "14f480c92a30f990c7dc91e579c057f2841682265185b9e9213be165215db4ed",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/ceramic-workbench-1x.png": "0a8e071ca73090c71c755f89f9f81f8058cafdcaab5cb0b58981f6dcba44aefd",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/ceramic-workbench-4x.png": "1bb18362f80bd2579f7a93079bb0b42c3d417ccdfa3665f70bef096e8c6d86a5",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/ceramic-workbench-cast-1x.png": "8c47a979fd7f7ad7bd9245993bc5f588151e137808620ab80875a6a438d57dd7",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/ceramic-workbench-contact-1x.png": "6d6293f326ada9a0709c45529c14594cc24544b8690a9c7f6788fedba357261b",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/ceramic-workbench-cast-4x.png": "dfed527ed60ad058a15c7685d7d541bb2884f9176e158fba1221c19099fa9ff1",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/ceramic-workbench-contact-4x.png": "87a9c2aded2561b59fd30dbf553287c410f88f89c7b01ddd99b3fede8dee7923",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/reagent-cabinet-raw.png": "acf939fdc292237dc91960d333949a2a775c4e16b61d428766b1d3ec8e56285c",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/reagent-cabinet-1x.png": "6613b7e7117519ce9e20603216ceccaebcf446582f333d69063212afe6ba763f",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/reagent-cabinet-4x.png": "aae9207c78b29e3f92acf681e94a14a125d2343d22ad63e4a26418ccf34f8fbd",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/reagent-cabinet-cast-1x.png": "6067a7258a6969d4dd2021c49bc7682393db6896c31a709fbc47479a7a13ae1f",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/reagent-cabinet-contact-1x.png": "c44d5d694470331a53586ce6dd81b40fcd154c50bb704d0c2e9cd00566a2d188",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/reagent-cabinet-cast-4x.png": "9f3a7c167494ea5d896b6cb17596dd961d0d30bc16a71d18f20af0168ca9b9e4",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/reagent-cabinet-contact-4x.png": "6b2e28bea22179303e012341b32cba84b8b8488229047ad3f4837155f95effb0",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/preview/atelier-off.png": "4d5afe98ab7e2ffd960560bc61a257a9a5a152ef6b60c52b6aa5d9450cbb397c",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/preview/atelier-on.png": "ae414dcea5fecbfdcd79f81750870e652b8faeb0364d81fd1498aa3f25f34b54",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/preview/market-off.png": "4f7326a6c4eb3f598124f7fcc9971c348b1582d7e3e43e55e23e344b49228590",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/preview/market-on.png": "5b6662b6255390284f60f509439c621387376cd9659fe8dfdd6b3691bd6cb1f1"
+      }
+    },
+    {
+      "name": "dot-village-supply-v2",
+      "gate": {
+        "status": "CANDIDATE_COMPLETE",
+        "errors": []
+      },
+      "atoms": 4,
+      "layouts": [
+        {
+          "name": "atelier",
+          "dimensions": [
+            480,
+            336
+          ],
+          "unchangedOpaqueObjectPixels": 24470,
+          "changedOpaqueObjectPixels": 0,
+          "changed": 18109,
+          "darkened": 18091,
+          "allPlacementsIdentical": true,
+          "independentShadowLayers": 8
+        },
+        {
+          "name": "market",
+          "dimensions": [
+            480,
+            336
+          ],
+          "unchangedOpaqueObjectPixels": 24470,
+          "changedOpaqueObjectPixels": 0,
+          "changed": 18929,
+          "darkened": 18929,
+          "allPlacementsIdentical": true,
+          "independentShadowLayers": 8
+        }
+      ],
+      "negativeStatuses": [
+        "OBSERVED",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "inputHashes": {
+        "art-source/scene-kit-v1/dot-village-supply-v2/asset-manifest.json": "e987e298e3612be0062b7afa8029f91b3127ad27256f8087ed9f8d587e7ea69a",
+        "art-source/scene-kit-v1/dot-village-supply-v2/kit.json": "5f0cfcea3ce9855854a6d74bed2c4bb8942bc785711c72772562c65da1b4fb88",
+        "art-source/scene-kit-v1/dot-village-supply-v2/preview/prop-quality.json": "dc50935cfd0e8643d81b7ebe3cc8de608ae441d65b4e314cba4883f09e29a431",
+        "art-source/scene-kit-v1/dot-village-supply-v2/preview/native-scene-review.json": "0c23abaec9ffd192cb8ba0490014ed7fdfc41d25d2b9bfa87d2caef4e9c3a9ce",
+        "art-source/scene-kit-v1/dot-village-supply-v2/source/village-supply.png": "fc9bb424365d948b59c5b7eb694234a50a84b143d09c8432714596c1d13fb920",
+        "art-source/scene-kit-v1/dot-village-supply-v2/herb-rack-raw.png": "4b064a2cc4ac1e542d4d38483382197ad405b6de10c69e358fc282ab9cbbd9a8",
+        "art-source/scene-kit-v1/dot-village-supply-v2/herb-rack-1x.png": "d7ba59307b8f98d43f1526b051411632d0d1d93b67445754e464f2e5d7cf9893",
+        "art-source/scene-kit-v1/dot-village-supply-v2/herb-rack-4x.png": "965295b7251f8bf9873f5a80983a361a0452d36779814b4a6cfcad113e14a293",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/herb-rack-cast-1x.png": "2ba0b48686ad53a914b503fc3a264e0858a0766f83c3d6c8d35fd64540b59846",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/herb-rack-contact-1x.png": "7f023b1d55f3a152e7782f1051f068b4416aa8f8e2555751992524508424f72d",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/herb-rack-cast-4x.png": "7831d55e58218998a13908e35a4d2a63a3a31afabd5240785206146ea7618900",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/herb-rack-contact-4x.png": "3070a18356f0b8a0b2659ff2379cc89289eae824dda1b34c53f00db6120adb31",
+        "art-source/scene-kit-v1/dot-village-supply-v2/supply-cart-raw.png": "3771d3b3766a7f29f94165dc2ddacded01d32e17e845bf78a71adf8ce2110421",
+        "art-source/scene-kit-v1/dot-village-supply-v2/supply-cart-1x.png": "2b6f23c45eb778c4049c62201019c018571b87a6a7ec113cf8a4eac4074ff82e",
+        "art-source/scene-kit-v1/dot-village-supply-v2/supply-cart-4x.png": "57c2044b6d3da4c7f09f679eb304b0e613402c019c5a18b140e5560503e1860f",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/supply-cart-cast-1x.png": "704f5e1c921eb58ac3e91f1f431d15401b29811ad33e2d9d830e4c58db78cf10",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/supply-cart-contact-1x.png": "f56cf1a72cee5c922d2508d8bca84dbb8a36ab4add9218e38ff0436acb94ef2e",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/supply-cart-cast-4x.png": "8991f9f99c0e10949093c46142ce1a7bc033d7e9f386c3e5c7a24232570f8d23",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/supply-cart-contact-4x.png": "0c0d37c3a1d89eb2af922e906bee0ca54fdf99a5ebc83317e67ee71b49c7b7b7",
+        "art-source/scene-kit-v1/dot-village-supply-v2/prayer-stone-raw.png": "39f4199944d492630af3f4606246337b535d859bd79b43a0f9a1ac8a5788577f",
+        "art-source/scene-kit-v1/dot-village-supply-v2/prayer-stone-1x.png": "02f8102d6602674fdaee1f3ffb071d7740b82b05ffdd0bff87fe2b439dda94e8",
+        "art-source/scene-kit-v1/dot-village-supply-v2/prayer-stone-4x.png": "4f62a2a068cce566840a1ac459350c6df20b031ac4271d6cb368d3f3ffedf5c3",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/prayer-stone-cast-1x.png": "d17dc4ffd53309e1c9028bfebcdbfc6f07bc4ded58d51a901321add276ca9139",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/prayer-stone-contact-1x.png": "05bb8cece1fa6ea7cc0fee68b7e74832a7efc0d0aa001d7360bae2785a6d2014",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/prayer-stone-cast-4x.png": "4d57a5401c8c03f95f7065388acbb57688e3d7fbc1f648737dd5ca20b1f1b9d8",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/prayer-stone-contact-4x.png": "9156ce2b5502700c784c97d7e39d682d3782ac1531168d2ba17bb87f322dca51",
+        "art-source/scene-kit-v1/dot-village-supply-v2/apple-baskets-raw.png": "478b1d6129a4c5a6d81032bf65f14b899cbfbd50cd879330d7aaaffeb9309e59",
+        "art-source/scene-kit-v1/dot-village-supply-v2/apple-baskets-1x.png": "95bed6072c40623728f678d58a7bc79fe8d0b9f7058ba659f4fb31fc30b615db",
+        "art-source/scene-kit-v1/dot-village-supply-v2/apple-baskets-4x.png": "f9d8aa43277b7e6d0503b1949217fd5e7e096854b6c9e08e411f277421215ee0",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/apple-baskets-cast-1x.png": "1ddea751dd8a4a47ea2d5174202d226276e398ce9613248a9349b32117bf85db",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/apple-baskets-contact-1x.png": "b6c6f29b7d3364cab4a6116c07547fc6d8369058ba347c3d2f80086956eb94eb",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/apple-baskets-cast-4x.png": "1f0a7733f9cdb189913631b033431b93f7540624c9b09cca09759595661696ad",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/apple-baskets-contact-4x.png": "ea863ef5de830e8d1d9c9b8d461c60a73040c7765c26cdb5691c6244ab75446b",
+        "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-4x.png": "6e4142f6af468f61b708fcda2de8c622a572d12cfb7a2be35e9abeeaedbecf4b",
+        "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/earth-4x.png": "46ea8c5880f0295e06a387f090b8d5b8c1077e2e8de5f6af953eb7eb5f9b8b56",
+        "art-source/scene-kit-v1/dot-village-supply-v2/preview/atelier-off.png": "fe8a592e48aaca263c60fed1c54c20d2c58ca84512b3e58c10766f87edaf04e1",
+        "art-source/scene-kit-v1/dot-village-supply-v2/preview/atelier-on.png": "696f57c73b83f8e1876e0a6352b7716108f6233ea7cc22ac6d25ee6b7cd974c9",
+        "art-source/scene-kit-v1/dot-village-supply-v2/preview/market-off.png": "4f2aee6977b04f15861e2095bec66ae66b81e1c1dca53b7c1b5e4a4b3aff388a",
+        "art-source/scene-kit-v1/dot-village-supply-v2/preview/market-on.png": "4c3b283a9cd57f18e09dc6fca13c7e4a8e9ef0fa4152a736b16d6e10c7669083"
+      }
+    },
+    {
+      "name": "dot-forest-landmarks-v2",
+      "gate": {
+        "status": "CANDIDATE_COMPLETE",
+        "errors": []
+      },
+      "atoms": 4,
+      "layouts": [
+        {
+          "name": "atelier",
+          "dimensions": [
+            480,
+            336
+          ],
+          "unchangedOpaqueObjectPixels": 22570,
+          "changedOpaqueObjectPixels": 0,
+          "changed": 17491,
+          "darkened": 17477,
+          "allPlacementsIdentical": true,
+          "independentShadowLayers": 8
+        },
+        {
+          "name": "market",
+          "dimensions": [
+            480,
+            336
+          ],
+          "unchangedOpaqueObjectPixels": 22570,
+          "changedOpaqueObjectPixels": 0,
+          "changed": 18485,
+          "darkened": 18485,
+          "allPlacementsIdentical": true,
+          "independentShadowLayers": 8
+        }
+      ],
+      "negativeStatuses": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "inputHashes": {
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/asset-manifest.json": "fc13076c503c417a545421e450cd47765b21174fef3dcfd309bee5dfd6c69ce1",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/kit.json": "c6e9b0988f8981602ff3a9a25f2e95135325615d3446df2e9cfb3f1ef986ef0d",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/preview/prop-quality.json": "4e78daeb66167fd906f7054baaf3552def309c3836e0e8b59e1e76a78a8a0ee6",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/preview/native-scene-review.json": "75d628d8243eac75c218247983a6ed2e670b8aa64ea2720c90c8b5ac785dab5f",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/source/forest-landmarks.png": "8b15cae7d288a266ab0fc814c0e855209c720b0869aeb17559b5f52ec1e81db2",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/moss-monument-raw.png": "094660e5778221785306c1be1cccbda9035c0588c1b904c6e75fb851e204cd91",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/moss-monument-1x.png": "0d50666ef836b4c9095126eebc0b60980664caa02db66381962f0ab5bb9c8452",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/moss-monument-4x.png": "f51a2386c46ba280a688552bddfd93b3a8e2c1db4023d371b7c579e6b15c7803",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/moss-monument-cast-1x.png": "7ec4441386a1c06702fc912d241ab0ec0d746e145a98f30738c0db4b432de20e",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/moss-monument-contact-1x.png": "e454dcc4a141869d817493a1e545a276965e45b103372da4ea33db19e07e5663",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/moss-monument-cast-4x.png": "8a0a1137a461413d17f23a0dd5012eb0dbbb6567c1f760fd62533aacfa6d7a36",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/moss-monument-contact-4x.png": "24345a05ff06711e536988e789af75aa5bef5107d8b70c2eb07fa6a2077482bc",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/broken-arch-raw.png": "0225c5f7f2722d9c3dc4bb90c19322257953bfaa478a28934c81c48a7e78a9fd",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/broken-arch-1x.png": "b5453f7a3632f962c2a86485820144a1795fc0c793573e592608dd59ee43d9aa",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/broken-arch-4x.png": "79e4fe56e6a2ca3abd70069938f3aa005b4f4c60d28c02b58f48feb8d1b00542",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/broken-arch-cast-1x.png": "26618fdc888ee6334b65fea5f879693ab326e5081946b94c94ed0cf07bde9622",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/broken-arch-contact-1x.png": "fd15b1f78eb8014bed1ece33641672b261ebce6aa267613864f70bd03c3db495",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/broken-arch-cast-4x.png": "7ee29b96f26a3ba114178373d4b05bfa6ad914ee7e421dbe50f35b0a1dff26fe",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/broken-arch-contact-4x.png": "1039da19e538aa81fb4862e919ff949caa894e70b83f2b3a0e79f132aeabde3d",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/hollow-stump-raw.png": "acb827e13f2b9cfc4d6fa5052ebf00c31dab63173cf2b63f92ca2a22921a49fc",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/hollow-stump-1x.png": "86531e486853ff5d26c644697ad9dedfff9bf706f812745ea8eb555443bd9029",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/hollow-stump-4x.png": "f4809a7d8b61a38aea73145f4b093f43da093d4a8a4592d31d3257ee894a19b7",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/hollow-stump-cast-1x.png": "b44e86f2f8222ed4a593c7b3bfec8e0f202a992dc210d29c88525760fa6b4d35",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/hollow-stump-contact-1x.png": "0f49a4b2e6984f862548d886942bc69b28db0a0cd73b16cc5b24f96c1f788b2c",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/hollow-stump-cast-4x.png": "1934b0cd24f5067871c6ec286e8102e391a60706e4416bb4698f2e44d149e275",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/hollow-stump-contact-4x.png": "907645d8a617ac5cef127167b888786bd0e5357007ef35c6cc43f8044fb7d63e",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/crystal-outcrop-raw.png": "b9e08f0ce137a26479b7faee69b852119fc721cf0a690026a005c74d91b24eff",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/crystal-outcrop-1x.png": "f641c77ade34b65390f425f8647faab834aa709a394b77f7e5c7da0d202a03f2",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/crystal-outcrop-4x.png": "36a61665e5405c6686c64657ac00fbffe3da60be3fa84f43985ab8cb02aae545",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/crystal-outcrop-cast-1x.png": "b46c9493c34aae5a09444ac93907a7f91562a310f34bc489dbd47d84957cc7dc",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/crystal-outcrop-contact-1x.png": "cbf832f64aa4a598465487144c9b0837dcc74aab917e2ad47f0f67f8f3ce2c63",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/crystal-outcrop-cast-4x.png": "bc1b2df26ddb10a40c859965fd4b38a0971a8a821332d6f548665df95e32b1a0",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/shadows/crystal-outcrop-contact-4x.png": "e8db484f26d5e83818e0a5869bd17a2be4bc87724976cc1d2e236544e89c8219",
+        "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-4x.png": "6e4142f6af468f61b708fcda2de8c622a572d12cfb7a2be35e9abeeaedbecf4b",
+        "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/earth-4x.png": "46ea8c5880f0295e06a387f090b8d5b8c1077e2e8de5f6af953eb7eb5f9b8b56",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/preview/atelier-off.png": "11168717721138330633f611d52813c035086c5b68e4c4cd950f59e19d600e76",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/preview/atelier-on.png": "ef0084a8d72e608f5d8ed64fc58c9cd8cd964ff35d58c7b14649067293832b54",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/preview/market-off.png": "3cf39fd9c28f79a265c94920a5f55614994b33f766364e2ae2b25682869e6dcf",
+        "art-source/scene-kit-v1/dot-forest-landmarks-v2/preview/market-on.png": "b6676782734016063f48ec7d3766fc655edb721f0caffbed8d53b29dd287f83f"
+      }
+    }
+  ]
+}
