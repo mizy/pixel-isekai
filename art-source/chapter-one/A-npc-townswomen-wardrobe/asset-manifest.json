@@ -1,0 +1,1130 @@
+{
+  "scope": "isolated candidate source page plus recipes, previous source references",
+  "referenceSha256": "0c764351513541503444609ae3eb88b8e0c7d362af39028792e1351ed4689c08",
+  "candidates": [
+    {
+      "slot": "coat",
+      "id": "dot-rosa-coat",
+      "name": "罗莎·暖炉旅店上衣",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "skirt",
+      "id": "dot-rosa-skirt",
+      "name": "罗莎·暖炉旅店裙/围裙",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "coat",
+      "id": "dot-lily-coat",
+      "name": "莉莉·桃绒杂货上衣",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "skirt",
+      "id": "dot-lily-skirt",
+      "name": "莉莉·桃绒杂货裙/围裙",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "coat",
+      "id": "dot-vera-coat",
+      "name": "薇拉·森叶草药上衣",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "skirt",
+      "id": "dot-vera-skirt",
+      "name": "薇拉·森叶草药裙/围裙",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "coat",
+      "id": "dot-reuse-trail-vest",
+      "name": "森径蜡布马甲",
+      "sourceKind": "prior-accepted",
+      "new": false,
+      "reference": "../A-ranger-healer-wardrobe-atoms/asset-manifest.json#trail-vest"
+    },
+    {
+      "slot": "skirt",
+      "id": "dot-reuse-trail-skirt",
+      "name": "森径野外裙",
+      "sourceKind": "prior-accepted",
+      "new": false,
+      "reference": "../A-ranger-healer-wardrobe-atoms/asset-manifest.json#trail-skirt"
+    },
+    {
+      "slot": "shoes",
+      "id": "dot-reuse-trail-boots",
+      "name": "森径系带靴",
+      "sourceKind": "prior-accepted",
+      "new": false,
+      "reference": "../A-headwear-footwear-atoms/asset-manifest.json#trail-boots"
+    }
+  ],
+  "recipes": {
+    "rosa": {
+      "coat": "dot-rosa-coat",
+      "skirt": "dot-rosa-skirt"
+    },
+    "lily": {
+      "coat": "dot-lily-coat",
+      "skirt": "dot-lily-skirt",
+      "shoes": "dot-reuse-moon-boots"
+    },
+    "vera": {
+      "coat": "dot-vera-coat",
+      "skirt": "dot-vera-skirt",
+      "shoes": "dot-reuse-trail-boots"
+    },
+    "nico": {
+      "coat": "dot-reuse-trail-vest",
+      "skirt": "dot-reuse-trail-skirt",
+      "shoes": "dot-reuse-trail-boots"
+    }
+  },
+  "items": [
+    {
+      "id": "rosa-torso-down",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        70,
+        13,
+        286,
+        319
+      ],
+      "raw": "atoms/rosa-torso-down-raw.png",
+      "rawSize": [
+        216,
+        306
+      ],
+      "logicalSize": [
+        53,
+        76
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-torso-down-1x.png",
+      "art4x": "atoms/rosa-torso-down-4x.png"
+    },
+    {
+      "id": "rosa-sleeve-down",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        103,
+        345,
+        245,
+        593
+      ],
+      "raw": "atoms/rosa-sleeve-down-raw.png",
+      "rawSize": [
+        142,
+        248
+      ],
+      "logicalSize": [
+        35,
+        62
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-sleeve-down-1x.png",
+      "art4x": "atoms/rosa-sleeve-down-4x.png"
+    },
+    {
+      "id": "rosa-skirt-down",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        23,
+        617,
+        338,
+        1007
+      ],
+      "raw": "atoms/rosa-skirt-down-raw.png",
+      "rawSize": [
+        315,
+        390
+      ],
+      "logicalSize": [
+        64,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-skirt-down-1x.png",
+      "art4x": "atoms/rosa-skirt-down-4x.png"
+    },
+    {
+      "id": "rosa-torso-se",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        385,
+        13,
+        609,
+        317
+      ],
+      "raw": "atoms/rosa-torso-se-raw.png",
+      "rawSize": [
+        224,
+        304
+      ],
+      "logicalSize": [
+        56,
+        76
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-torso-se-1x.png",
+      "art4x": "atoms/rosa-torso-se-4x.png"
+    },
+    {
+      "id": "rosa-sleeve-se",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        387,
+        343,
+        547,
+        593
+      ],
+      "raw": "atoms/rosa-sleeve-se-raw.png",
+      "rawSize": [
+        160,
+        250
+      ],
+      "logicalSize": [
+        39,
+        62
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-sleeve-se-1x.png",
+      "art4x": "atoms/rosa-sleeve-se-4x.png"
+    },
+    {
+      "id": "rosa-skirt-se",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        358,
+        616,
+        639,
+        1003
+      ],
+      "raw": "atoms/rosa-skirt-se-raw.png",
+      "rawSize": [
+        281,
+        387
+      ],
+      "logicalSize": [
+        58,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-skirt-se-1x.png",
+      "art4x": "atoms/rosa-skirt-se-4x.png"
+    },
+    {
+      "id": "rosa-torso-right",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        708,
+        13,
+        878,
+        313
+      ],
+      "raw": "atoms/rosa-torso-right-raw.png",
+      "rawSize": [
+        170,
+        300
+      ],
+      "logicalSize": [
+        42,
+        75
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-torso-right-1x.png",
+      "art4x": "atoms/rosa-torso-right-4x.png"
+    },
+    {
+      "id": "rosa-sleeve-right",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        696,
+        345,
+        837,
+        588
+      ],
+      "raw": "atoms/rosa-sleeve-right-raw.png",
+      "rawSize": [
+        141,
+        243
+      ],
+      "logicalSize": [
+        34,
+        60
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-sleeve-right-1x.png",
+      "art4x": "atoms/rosa-sleeve-right-4x.png"
+    },
+    {
+      "id": "rosa-skirt-right",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        670,
+        617,
+        877,
+        1003
+      ],
+      "raw": "atoms/rosa-skirt-right-raw.png",
+      "rawSize": [
+        207,
+        386
+      ],
+      "logicalSize": [
+        42,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-skirt-right-1x.png",
+      "art4x": "atoms/rosa-skirt-right-4x.png"
+    },
+    {
+      "id": "rosa-torso-ne",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        965,
+        16,
+        1171,
+        314
+      ],
+      "raw": "atoms/rosa-torso-ne-raw.png",
+      "rawSize": [
+        206,
+        298
+      ],
+      "logicalSize": [
+        51,
+        74
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-torso-ne-1x.png",
+      "art4x": "atoms/rosa-torso-ne-4x.png"
+    },
+    {
+      "id": "rosa-sleeve-ne",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        989,
+        345,
+        1121,
+        594
+      ],
+      "raw": "atoms/rosa-sleeve-ne-raw.png",
+      "rawSize": [
+        132,
+        249
+      ],
+      "logicalSize": [
+        32,
+        62
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-sleeve-ne-1x.png",
+      "art4x": "atoms/rosa-sleeve-ne-4x.png"
+    },
+    {
+      "id": "rosa-skirt-ne",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        921,
+        617,
+        1184,
+        1003
+      ],
+      "raw": "atoms/rosa-skirt-ne-raw.png",
+      "rawSize": [
+        263,
+        386
+      ],
+      "logicalSize": [
+        54,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-skirt-ne-1x.png",
+      "art4x": "atoms/rosa-skirt-ne-4x.png"
+    },
+    {
+      "id": "rosa-torso-up",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        1258,
+        16,
+        1479,
+        314
+      ],
+      "raw": "atoms/rosa-torso-up-raw.png",
+      "rawSize": [
+        221,
+        298
+      ],
+      "logicalSize": [
+        54,
+        74
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-torso-up-1x.png",
+      "art4x": "atoms/rosa-torso-up-4x.png"
+    },
+    {
+      "id": "rosa-sleeve-up",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        1295,
+        345,
+        1439,
+        591
+      ],
+      "raw": "atoms/rosa-sleeve-up-raw.png",
+      "rawSize": [
+        144,
+        246
+      ],
+      "logicalSize": [
+        35,
+        61
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-sleeve-up-1x.png",
+      "art4x": "atoms/rosa-sleeve-up-4x.png"
+    },
+    {
+      "id": "rosa-skirt-up",
+      "source": "source/rosa.png",
+      "sourceSha256": "913d5a6bf4d4e02ce6363e90d05b2ee68510be654feb23e29257e4c96712b978",
+      "sourceRect": [
+        1214,
+        619,
+        1512,
+        1003
+      ],
+      "raw": "atoms/rosa-skirt-up-raw.png",
+      "rawSize": [
+        298,
+        384
+      ],
+      "logicalSize": [
+        62,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/rosa-skirt-up-1x.png",
+      "art4x": "atoms/rosa-skirt-up-4x.png"
+    },
+    {
+      "id": "lily-torso-down",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        55,
+        41,
+        308,
+        345
+      ],
+      "raw": "atoms/lily-torso-down-raw.png",
+      "rawSize": [
+        253,
+        304
+      ],
+      "logicalSize": [
+        63,
+        76
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-torso-down-1x.png",
+      "art4x": "atoms/lily-torso-down-4x.png"
+    },
+    {
+      "id": "lily-sleeve-down",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        91,
+        396,
+        256,
+        580
+      ],
+      "raw": "atoms/lily-sleeve-down-raw.png",
+      "rawSize": [
+        165,
+        184
+      ],
+      "logicalSize": [
+        41,
+        46
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-sleeve-down-1x.png",
+      "art4x": "atoms/lily-sleeve-down-4x.png"
+    },
+    {
+      "id": "lily-skirt-down",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        25,
+        629,
+        319,
+        992
+      ],
+      "raw": "atoms/lily-skirt-down-raw.png",
+      "rawSize": [
+        294,
+        363
+      ],
+      "logicalSize": [
+        64,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-skirt-down-1x.png",
+      "art4x": "atoms/lily-skirt-down-4x.png"
+    },
+    {
+      "id": "lily-torso-se",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        394,
+        41,
+        629,
+        345
+      ],
+      "raw": "atoms/lily-torso-se-raw.png",
+      "rawSize": [
+        235,
+        304
+      ],
+      "logicalSize": [
+        58,
+        76
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-torso-se-1x.png",
+      "art4x": "atoms/lily-torso-se-4x.png"
+    },
+    {
+      "id": "lily-sleeve-se",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        406,
+        395,
+        548,
+        578
+      ],
+      "raw": "atoms/lily-sleeve-se-raw.png",
+      "rawSize": [
+        142,
+        183
+      ],
+      "logicalSize": [
+        34,
+        45
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-sleeve-se-1x.png",
+      "art4x": "atoms/lily-sleeve-se-4x.png"
+    },
+    {
+      "id": "lily-skirt-se",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        354,
+        626,
+        620,
+        992
+      ],
+      "raw": "atoms/lily-skirt-se-raw.png",
+      "rawSize": [
+        266,
+        366
+      ],
+      "logicalSize": [
+        58,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-skirt-se-1x.png",
+      "art4x": "atoms/lily-skirt-se-4x.png"
+    },
+    {
+      "id": "lily-torso-right",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        705,
+        41,
+        873,
+        343
+      ],
+      "raw": "atoms/lily-torso-right-raw.png",
+      "rawSize": [
+        168,
+        302
+      ],
+      "logicalSize": [
+        41,
+        75
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-torso-right-1x.png",
+      "art4x": "atoms/lily-torso-right-4x.png"
+    },
+    {
+      "id": "lily-sleeve-right",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        697,
+        396,
+        831,
+        578
+      ],
+      "raw": "atoms/lily-sleeve-right-raw.png",
+      "rawSize": [
+        134,
+        182
+      ],
+      "logicalSize": [
+        33,
+        45
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-sleeve-right-1x.png",
+      "art4x": "atoms/lily-sleeve-right-4x.png"
+    },
+    {
+      "id": "lily-skirt-right",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        649,
+        625,
+        875,
+        988
+      ],
+      "raw": "atoms/lily-skirt-right-raw.png",
+      "rawSize": [
+        226,
+        363
+      ],
+      "logicalSize": [
+        49,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-skirt-right-1x.png",
+      "art4x": "atoms/lily-skirt-right-4x.png"
+    },
+    {
+      "id": "lily-torso-ne",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        951,
+        42,
+        1171,
+        338
+      ],
+      "raw": "atoms/lily-torso-ne-raw.png",
+      "rawSize": [
+        220,
+        296
+      ],
+      "logicalSize": [
+        55,
+        74
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-torso-ne-1x.png",
+      "art4x": "atoms/lily-torso-ne-4x.png"
+    },
+    {
+      "id": "lily-sleeve-ne",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        976,
+        395,
+        1118,
+        577
+      ],
+      "raw": "atoms/lily-sleeve-ne-raw.png",
+      "rawSize": [
+        142,
+        182
+      ],
+      "logicalSize": [
+        35,
+        45
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-sleeve-ne-1x.png",
+      "art4x": "atoms/lily-sleeve-ne-4x.png"
+    },
+    {
+      "id": "lily-skirt-ne",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        916,
+        626,
+        1170,
+        992
+      ],
+      "raw": "atoms/lily-skirt-ne-raw.png",
+      "rawSize": [
+        254,
+        366
+      ],
+      "logicalSize": [
+        55,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-skirt-ne-1x.png",
+      "art4x": "atoms/lily-skirt-ne-4x.png"
+    },
+    {
+      "id": "lily-torso-up",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        1238,
+        41,
+        1491,
+        338
+      ],
+      "raw": "atoms/lily-torso-up-raw.png",
+      "rawSize": [
+        253,
+        297
+      ],
+      "logicalSize": [
+        63,
+        74
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-torso-up-1x.png",
+      "art4x": "atoms/lily-torso-up-4x.png"
+    },
+    {
+      "id": "lily-sleeve-up",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        1277,
+        395,
+        1447,
+        576
+      ],
+      "raw": "atoms/lily-sleeve-up-raw.png",
+      "rawSize": [
+        170,
+        181
+      ],
+      "logicalSize": [
+        42,
+        45
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-sleeve-up-1x.png",
+      "art4x": "atoms/lily-sleeve-up-4x.png"
+    },
+    {
+      "id": "lily-skirt-up",
+      "source": "source/lily.png",
+      "sourceSha256": "f67abe71d8000b2632d1110cf16282a4a5e528406293969ef60d28c2c321e264",
+      "sourceRect": [
+        1215,
+        626,
+        1512,
+        992
+      ],
+      "raw": "atoms/lily-skirt-up-raw.png",
+      "rawSize": [
+        297,
+        366
+      ],
+      "logicalSize": [
+        64,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/lily-skirt-up-1x.png",
+      "art4x": "atoms/lily-skirt-up-4x.png"
+    },
+    {
+      "id": "vera-torso-down",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        42,
+        18,
+        309,
+        382
+      ],
+      "raw": "atoms/vera-torso-down-raw.png",
+      "rawSize": [
+        267,
+        364
+      ],
+      "logicalSize": [
+        58,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-torso-down-1x.png",
+      "art4x": "atoms/vera-torso-down-4x.png"
+    },
+    {
+      "id": "vera-sleeve-down",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        101,
+        412,
+        252,
+        624
+      ],
+      "raw": "atoms/vera-sleeve-down-raw.png",
+      "rawSize": [
+        151,
+        212
+      ],
+      "logicalSize": [
+        37,
+        53
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-sleeve-down-1x.png",
+      "art4x": "atoms/vera-sleeve-down-4x.png"
+    },
+    {
+      "id": "vera-skirt-down",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        44,
+        664,
+        300,
+        1008
+      ],
+      "raw": "atoms/vera-skirt-down-raw.png",
+      "rawSize": [
+        256,
+        344
+      ],
+      "logicalSize": [
+        59,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-skirt-down-1x.png",
+      "art4x": "atoms/vera-skirt-down-4x.png"
+    },
+    {
+      "id": "vera-torso-se",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        369,
+        19,
+        619,
+        382
+      ],
+      "raw": "atoms/vera-torso-se-raw.png",
+      "rawSize": [
+        250,
+        363
+      ],
+      "logicalSize": [
+        55,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-torso-se-1x.png",
+      "art4x": "atoms/vera-torso-se-4x.png"
+    },
+    {
+      "id": "vera-sleeve-se",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        407,
+        408,
+        543,
+        626
+      ],
+      "raw": "atoms/vera-sleeve-se-raw.png",
+      "rawSize": [
+        136,
+        218
+      ],
+      "logicalSize": [
+        33,
+        54
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-sleeve-se-1x.png",
+      "art4x": "atoms/vera-sleeve-se-4x.png"
+    },
+    {
+      "id": "vera-skirt-se",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        351,
+        664,
+        598,
+        1007
+      ],
+      "raw": "atoms/vera-skirt-se-raw.png",
+      "rawSize": [
+        247,
+        343
+      ],
+      "logicalSize": [
+        57,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-skirt-se-1x.png",
+      "art4x": "atoms/vera-skirt-se-4x.png"
+    },
+    {
+      "id": "vera-torso-right",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        678,
+        19,
+        860,
+        381
+      ],
+      "raw": "atoms/vera-torso-right-raw.png",
+      "rawSize": [
+        182,
+        362
+      ],
+      "logicalSize": [
+        40,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-torso-right-1x.png",
+      "art4x": "atoms/vera-torso-right-4x.png"
+    },
+    {
+      "id": "vera-sleeve-right",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        698,
+        411,
+        822,
+        628
+      ],
+      "raw": "atoms/vera-sleeve-right-raw.png",
+      "rawSize": [
+        124,
+        217
+      ],
+      "logicalSize": [
+        30,
+        54
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-sleeve-right-1x.png",
+      "art4x": "atoms/vera-sleeve-right-4x.png"
+    },
+    {
+      "id": "vera-skirt-right",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        656,
+        664,
+        864,
+        1005
+      ],
+      "raw": "atoms/vera-skirt-right-raw.png",
+      "rawSize": [
+        208,
+        341
+      ],
+      "logicalSize": [
+        48,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-skirt-right-1x.png",
+      "art4x": "atoms/vera-skirt-right-4x.png"
+    },
+    {
+      "id": "vera-torso-ne",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        938,
+        19,
+        1152,
+        377
+      ],
+      "raw": "atoms/vera-torso-ne-raw.png",
+      "rawSize": [
+        214,
+        358
+      ],
+      "logicalSize": [
+        47,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-torso-ne-1x.png",
+      "art4x": "atoms/vera-torso-ne-4x.png"
+    },
+    {
+      "id": "vera-sleeve-ne",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        984,
+        410,
+        1119,
+        626
+      ],
+      "raw": "atoms/vera-sleeve-ne-raw.png",
+      "rawSize": [
+        135,
+        216
+      ],
+      "logicalSize": [
+        33,
+        54
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-sleeve-ne-1x.png",
+      "art4x": "atoms/vera-sleeve-ne-4x.png"
+    },
+    {
+      "id": "vera-skirt-ne",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        929,
+        664,
+        1166,
+        1008
+      ],
+      "raw": "atoms/vera-skirt-ne-raw.png",
+      "rawSize": [
+        237,
+        344
+      ],
+      "logicalSize": [
+        55,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-skirt-ne-1x.png",
+      "art4x": "atoms/vera-skirt-ne-4x.png"
+    },
+    {
+      "id": "vera-torso-up",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        1227,
+        19,
+        1491,
+        381
+      ],
+      "raw": "atoms/vera-torso-up-raw.png",
+      "rawSize": [
+        264,
+        362
+      ],
+      "logicalSize": [
+        58,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-torso-up-1x.png",
+      "art4x": "atoms/vera-torso-up-4x.png"
+    },
+    {
+      "id": "vera-sleeve-up",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        1282,
+        412,
+        1438,
+        624
+      ],
+      "raw": "atoms/vera-sleeve-up-raw.png",
+      "rawSize": [
+        156,
+        212
+      ],
+      "logicalSize": [
+        39,
+        53
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-sleeve-up-1x.png",
+      "art4x": "atoms/vera-sleeve-up-4x.png"
+    },
+    {
+      "id": "vera-skirt-up",
+      "source": "source/vera.png",
+      "sourceSha256": "80576be780a3c4b8e50a811e92bc5333b6f868a1f922d933299de0a1339b94ea",
+      "sourceRect": [
+        1234,
+        664,
+        1490,
+        1008
+      ],
+      "raw": "atoms/vera-skirt-up-raw.png",
+      "rawSize": [
+        256,
+        344
+      ],
+      "logicalSize": [
+        59,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/vera-skirt-up-1x.png",
+      "art4x": "atoms/vera-skirt-up-4x.png"
+    }
+  ]
+}

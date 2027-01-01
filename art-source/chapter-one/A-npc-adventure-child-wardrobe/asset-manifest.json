@@ -1,0 +1,1224 @@
+{
+  "scope": "isolated candidate source page and existing actor recipes only; child age-appropriate complete ordinary clothing",
+  "referenceSha256": "0c764351513541503444609ae3eb88b8e0c7d362af39028792e1351ed4689c08",
+  "candidates": [
+    {
+      "slot": "coat",
+      "id": "dot-aila-coat",
+      "name": "艾拉·绯日冒险上衣",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "skirt",
+      "id": "dot-aila-skirt",
+      "name": "艾拉·绯日冒险裙/腰衣",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "coat",
+      "id": "dot-evelyn-coat",
+      "name": "伊芙琳·遗迹调查服上衣",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "skirt",
+      "id": "dot-evelyn-skirt",
+      "name": "伊芙琳·遗迹调查服裙/腰衣",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "coat",
+      "id": "dot-xiaoluo-coat",
+      "name": "小洛·星星童装上衣",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "skirt",
+      "id": "dot-xiaoluo-skirt",
+      "name": "小洛·星星童装裙/腰衣",
+      "sourceKind": "original",
+      "new": true
+    },
+    {
+      "slot": "shoes",
+      "id": "dot-xiaoluo-shoes",
+      "name": "小洛·星星童装平底短靴",
+      "sourceKind": "original",
+      "new": true
+    }
+  ],
+  "recipes": {
+    "aila": {
+      "coat": "dot-aila-coat",
+      "skirt": "dot-aila-skirt",
+      "shoes": "dot-rena-shoes"
+    },
+    "ruins_scholar": {
+      "coat": "dot-evelyn-coat",
+      "skirt": "dot-evelyn-skirt",
+      "shoes": "dot-reuse-trail-boots"
+    },
+    "town_child": {
+      "coat": "dot-xiaoluo-coat",
+      "skirt": "dot-xiaoluo-skirt",
+      "shoes": "dot-xiaoluo-shoes"
+    }
+  },
+  "items": [
+    {
+      "id": "aila-torso-down",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        44,
+        35,
+        320,
+        308
+      ],
+      "raw": "atoms/aila-torso-down-raw.png",
+      "rawSize": [
+        276,
+        273
+      ],
+      "logicalSize": [
+        69,
+        68
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-torso-down-1x.png",
+      "art4x": "atoms/aila-torso-down-4x.png"
+    },
+    {
+      "id": "aila-sleeve-down",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        119,
+        356,
+        240,
+        624
+      ],
+      "raw": "atoms/aila-sleeve-down-raw.png",
+      "rawSize": [
+        121,
+        268
+      ],
+      "logicalSize": [
+        30,
+        67
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-sleeve-down-1x.png",
+      "art4x": "atoms/aila-sleeve-down-4x.png"
+    },
+    {
+      "id": "aila-skirt-down",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        27,
+        672,
+        332,
+        995
+      ],
+      "raw": "atoms/aila-skirt-down-raw.png",
+      "rawSize": [
+        305,
+        323
+      ],
+      "logicalSize": [
+        75,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-skirt-down-1x.png",
+      "art4x": "atoms/aila-skirt-down-4x.png"
+    },
+    {
+      "id": "aila-torso-se",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        387,
+        35,
+        615,
+        307
+      ],
+      "raw": "atoms/aila-torso-se-raw.png",
+      "rawSize": [
+        228,
+        272
+      ],
+      "logicalSize": [
+        57,
+        68
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-torso-se-1x.png",
+      "art4x": "atoms/aila-torso-se-4x.png"
+    },
+    {
+      "id": "aila-sleeve-se",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        415,
+        358,
+        541,
+        621
+      ],
+      "raw": "atoms/aila-sleeve-se-raw.png",
+      "rawSize": [
+        126,
+        263
+      ],
+      "logicalSize": [
+        31,
+        65
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-sleeve-se-1x.png",
+      "art4x": "atoms/aila-sleeve-se-4x.png"
+    },
+    {
+      "id": "aila-skirt-se",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        372,
+        670,
+        635,
+        994
+      ],
+      "raw": "atoms/aila-skirt-se-raw.png",
+      "rawSize": [
+        263,
+        324
+      ],
+      "logicalSize": [
+        64,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-skirt-se-1x.png",
+      "art4x": "atoms/aila-skirt-se-4x.png"
+    },
+    {
+      "id": "aila-torso-right",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        688,
+        38,
+        857,
+        307
+      ],
+      "raw": "atoms/aila-torso-right-raw.png",
+      "rawSize": [
+        169,
+        269
+      ],
+      "logicalSize": [
+        42,
+        67
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-torso-right-1x.png",
+      "art4x": "atoms/aila-torso-right-4x.png"
+    },
+    {
+      "id": "aila-sleeve-right",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        703,
+        359,
+        815,
+        622
+      ],
+      "raw": "atoms/aila-sleeve-right-raw.png",
+      "rawSize": [
+        112,
+        263
+      ],
+      "logicalSize": [
+        27,
+        65
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-sleeve-right-1x.png",
+      "art4x": "atoms/aila-sleeve-right-4x.png"
+    },
+    {
+      "id": "aila-skirt-right",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        668,
+        671,
+        884,
+        993
+      ],
+      "raw": "atoms/aila-skirt-right-raw.png",
+      "rawSize": [
+        216,
+        322
+      ],
+      "logicalSize": [
+        53,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-skirt-right-1x.png",
+      "art4x": "atoms/aila-skirt-right-4x.png"
+    },
+    {
+      "id": "aila-torso-ne",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        948,
+        39,
+        1150,
+        305
+      ],
+      "raw": "atoms/aila-torso-ne-raw.png",
+      "rawSize": [
+        202,
+        266
+      ],
+      "logicalSize": [
+        50,
+        66
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-torso-ne-1x.png",
+      "art4x": "atoms/aila-torso-ne-4x.png"
+    },
+    {
+      "id": "aila-sleeve-ne",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        983,
+        361,
+        1103,
+        621
+      ],
+      "raw": "atoms/aila-sleeve-ne-raw.png",
+      "rawSize": [
+        120,
+        260
+      ],
+      "logicalSize": [
+        30,
+        65
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-sleeve-ne-1x.png",
+      "art4x": "atoms/aila-sleeve-ne-4x.png"
+    },
+    {
+      "id": "aila-skirt-ne",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        919,
+        671,
+        1164,
+        995
+      ],
+      "raw": "atoms/aila-skirt-ne-raw.png",
+      "rawSize": [
+        245,
+        324
+      ],
+      "logicalSize": [
+        60,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-skirt-ne-1x.png",
+      "art4x": "atoms/aila-skirt-ne-4x.png"
+    },
+    {
+      "id": "aila-torso-up",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        1225,
+        35,
+        1487,
+        303
+      ],
+      "raw": "atoms/aila-torso-up-raw.png",
+      "rawSize": [
+        262,
+        268
+      ],
+      "logicalSize": [
+        65,
+        67
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-torso-up-1x.png",
+      "art4x": "atoms/aila-torso-up-4x.png"
+    },
+    {
+      "id": "aila-sleeve-up",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        1292,
+        358,
+        1418,
+        622
+      ],
+      "raw": "atoms/aila-sleeve-up-raw.png",
+      "rawSize": [
+        126,
+        264
+      ],
+      "logicalSize": [
+        31,
+        66
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-sleeve-up-1x.png",
+      "art4x": "atoms/aila-sleeve-up-4x.png"
+    },
+    {
+      "id": "aila-skirt-up",
+      "source": "source/aila.png",
+      "sourceSha256": "86e07343371041db22e9556902f9928ecb15508ea27aba2c6549c4801c123f23",
+      "sourceRect": [
+        1215,
+        672,
+        1508,
+        994
+      ],
+      "raw": "atoms/aila-skirt-up-raw.png",
+      "rawSize": [
+        293,
+        322
+      ],
+      "logicalSize": [
+        72,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/aila-skirt-up-1x.png",
+      "art4x": "atoms/aila-skirt-up-4x.png"
+    },
+    {
+      "id": "evelyn-torso-down",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        89,
+        12,
+        277,
+        314
+      ],
+      "raw": "atoms/evelyn-torso-down-raw.png",
+      "rawSize": [
+        188,
+        302
+      ],
+      "logicalSize": [
+        46,
+        75
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-torso-down-1x.png",
+      "art4x": "atoms/evelyn-torso-down-4x.png"
+    },
+    {
+      "id": "evelyn-sleeve-down",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        120,
+        338,
+        232,
+        628
+      ],
+      "raw": "atoms/evelyn-sleeve-down-raw.png",
+      "rawSize": [
+        112,
+        290
+      ],
+      "logicalSize": [
+        27,
+        72
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-sleeve-down-1x.png",
+      "art4x": "atoms/evelyn-sleeve-down-4x.png"
+    },
+    {
+      "id": "evelyn-skirt-down",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        50,
+        656,
+        310,
+        1011
+      ],
+      "raw": "atoms/evelyn-skirt-down-raw.png",
+      "rawSize": [
+        260,
+        355
+      ],
+      "logicalSize": [
+        58,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-skirt-down-1x.png",
+      "art4x": "atoms/evelyn-skirt-down-4x.png"
+    },
+    {
+      "id": "evelyn-torso-se",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        399,
+        12,
+        591,
+        313
+      ],
+      "raw": "atoms/evelyn-torso-se-raw.png",
+      "rawSize": [
+        192,
+        301
+      ],
+      "logicalSize": [
+        47,
+        75
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-torso-se-1x.png",
+      "art4x": "atoms/evelyn-torso-se-4x.png"
+    },
+    {
+      "id": "evelyn-sleeve-se",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        414,
+        338,
+        537,
+        631
+      ],
+      "raw": "atoms/evelyn-sleeve-se-raw.png",
+      "rawSize": [
+        123,
+        293
+      ],
+      "logicalSize": [
+        30,
+        73
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-sleeve-se-1x.png",
+      "art4x": "atoms/evelyn-sleeve-se-4x.png"
+    },
+    {
+      "id": "evelyn-skirt-se",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        381,
+        656,
+        605,
+        1011
+      ],
+      "raw": "atoms/evelyn-skirt-se-raw.png",
+      "rawSize": [
+        224,
+        355
+      ],
+      "logicalSize": [
+        50,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-skirt-se-1x.png",
+      "art4x": "atoms/evelyn-skirt-se-4x.png"
+    },
+    {
+      "id": "evelyn-torso-right",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        705,
+        12,
+        848,
+        311
+      ],
+      "raw": "atoms/evelyn-torso-right-raw.png",
+      "rawSize": [
+        143,
+        299
+      ],
+      "logicalSize": [
+        35,
+        74
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-torso-right-1x.png",
+      "art4x": "atoms/evelyn-torso-right-4x.png"
+    },
+    {
+      "id": "evelyn-sleeve-right",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        709,
+        338,
+        811,
+        629
+      ],
+      "raw": "atoms/evelyn-sleeve-right-raw.png",
+      "rawSize": [
+        102,
+        291
+      ],
+      "logicalSize": [
+        25,
+        72
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-sleeve-right-1x.png",
+      "art4x": "atoms/evelyn-sleeve-right-4x.png"
+    },
+    {
+      "id": "evelyn-skirt-right",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        674,
+        656,
+        846,
+        1011
+      ],
+      "raw": "atoms/evelyn-skirt-right-raw.png",
+      "rawSize": [
+        172,
+        355
+      ],
+      "logicalSize": [
+        38,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-skirt-right-1x.png",
+      "art4x": "atoms/evelyn-skirt-right-4x.png"
+    },
+    {
+      "id": "evelyn-torso-ne",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        965,
+        14,
+        1143,
+        312
+      ],
+      "raw": "atoms/evelyn-torso-ne-raw.png",
+      "rawSize": [
+        178,
+        298
+      ],
+      "logicalSize": [
+        44,
+        74
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-torso-ne-1x.png",
+      "art4x": "atoms/evelyn-torso-ne-4x.png"
+    },
+    {
+      "id": "evelyn-sleeve-ne",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        1008,
+        338,
+        1121,
+        627
+      ],
+      "raw": "atoms/evelyn-sleeve-ne-raw.png",
+      "rawSize": [
+        113,
+        289
+      ],
+      "logicalSize": [
+        28,
+        72
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-sleeve-ne-1x.png",
+      "art4x": "atoms/evelyn-sleeve-ne-4x.png"
+    },
+    {
+      "id": "evelyn-skirt-ne",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        929,
+        656,
+        1154,
+        1011
+      ],
+      "raw": "atoms/evelyn-skirt-ne-raw.png",
+      "rawSize": [
+        225,
+        355
+      ],
+      "logicalSize": [
+        50,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-skirt-ne-1x.png",
+      "art4x": "atoms/evelyn-skirt-ne-4x.png"
+    },
+    {
+      "id": "evelyn-torso-up",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        1267,
+        12,
+        1449,
+        313
+      ],
+      "raw": "atoms/evelyn-torso-up-raw.png",
+      "rawSize": [
+        182,
+        301
+      ],
+      "logicalSize": [
+        45,
+        75
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-torso-up-1x.png",
+      "art4x": "atoms/evelyn-torso-up-4x.png"
+    },
+    {
+      "id": "evelyn-sleeve-up",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        1304,
+        337,
+        1420,
+        628
+      ],
+      "raw": "atoms/evelyn-sleeve-up-raw.png",
+      "rawSize": [
+        116,
+        291
+      ],
+      "logicalSize": [
+        28,
+        72
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-sleeve-up-1x.png",
+      "art4x": "atoms/evelyn-sleeve-up-4x.png"
+    },
+    {
+      "id": "evelyn-skirt-up",
+      "source": "source/evelyn.png",
+      "sourceSha256": "de025ade41a08945b2ec69760b45ac1404f9a7788f06decc26a86c7ee86662a8",
+      "sourceRect": [
+        1236,
+        656,
+        1480,
+        1011
+      ],
+      "raw": "atoms/evelyn-skirt-up-raw.png",
+      "rawSize": [
+        244,
+        355
+      ],
+      "logicalSize": [
+        54,
+        80
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/evelyn-skirt-up-1x.png",
+      "art4x": "atoms/evelyn-skirt-up-4x.png"
+    },
+    {
+      "id": "xiaoluo-torso-down",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        47,
+        25,
+        277,
+        283
+      ],
+      "raw": "atoms/xiaoluo-torso-down-raw.png",
+      "rawSize": [
+        230,
+        258
+      ],
+      "logicalSize": [
+        57,
+        64
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-torso-down-1x.png",
+      "art4x": "atoms/xiaoluo-torso-down-4x.png"
+    },
+    {
+      "id": "xiaoluo-sleeve-down",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        79,
+        321,
+        231,
+        564
+      ],
+      "raw": "atoms/xiaoluo-sleeve-down-raw.png",
+      "rawSize": [
+        152,
+        243
+      ],
+      "logicalSize": [
+        37,
+        60
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-sleeve-down-1x.png",
+      "art4x": "atoms/xiaoluo-sleeve-down-4x.png"
+    },
+    {
+      "id": "xiaoluo-skirt-down",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        16,
+        614,
+        293,
+        869
+      ],
+      "raw": "atoms/xiaoluo-skirt-down-raw.png",
+      "rawSize": [
+        277,
+        255
+      ],
+      "logicalSize": [
+        69,
+        63
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-skirt-down-1x.png",
+      "art4x": "atoms/xiaoluo-skirt-down-4x.png"
+    },
+    {
+      "id": "xiaoluo-boot-down",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        85,
+        920,
+        228,
+        1097
+      ],
+      "raw": "atoms/xiaoluo-boot-down-raw.png",
+      "rawSize": [
+        143,
+        177
+      ],
+      "logicalSize": [
+        35,
+        44
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-boot-down-1x.png",
+      "art4x": "atoms/xiaoluo-boot-down-4x.png"
+    },
+    {
+      "id": "xiaoluo-torso-se",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        332,
+        25,
+        547,
+        281
+      ],
+      "raw": "atoms/xiaoluo-torso-se-raw.png",
+      "rawSize": [
+        215,
+        256
+      ],
+      "logicalSize": [
+        53,
+        64
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-torso-se-1x.png",
+      "art4x": "atoms/xiaoluo-torso-se-4x.png"
+    },
+    {
+      "id": "xiaoluo-sleeve-se",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        342,
+        321,
+        499,
+        563
+      ],
+      "raw": "atoms/xiaoluo-sleeve-se-raw.png",
+      "rawSize": [
+        157,
+        242
+      ],
+      "logicalSize": [
+        38,
+        60
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-sleeve-se-1x.png",
+      "art4x": "atoms/xiaoluo-sleeve-se-4x.png"
+    },
+    {
+      "id": "xiaoluo-skirt-se",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        316,
+        611,
+        564,
+        869
+      ],
+      "raw": "atoms/xiaoluo-skirt-se-raw.png",
+      "rawSize": [
+        248,
+        258
+      ],
+      "logicalSize": [
+        61,
+        64
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-skirt-se-1x.png",
+      "art4x": "atoms/xiaoluo-skirt-se-4x.png"
+    },
+    {
+      "id": "xiaoluo-boot-se",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        343,
+        926,
+        530,
+        1095
+      ],
+      "raw": "atoms/xiaoluo-boot-se-raw.png",
+      "rawSize": [
+        187,
+        169
+      ],
+      "logicalSize": [
+        46,
+        41
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-boot-se-1x.png",
+      "art4x": "atoms/xiaoluo-boot-se-4x.png"
+    },
+    {
+      "id": "xiaoluo-torso-right",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        612,
+        25,
+        782,
+        283
+      ],
+      "raw": "atoms/xiaoluo-torso-right-raw.png",
+      "rawSize": [
+        170,
+        258
+      ],
+      "logicalSize": [
+        42,
+        64
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-torso-right-1x.png",
+      "art4x": "atoms/xiaoluo-torso-right-4x.png"
+    },
+    {
+      "id": "xiaoluo-sleeve-right",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        640,
+        322,
+        756,
+        567
+      ],
+      "raw": "atoms/xiaoluo-sleeve-right-raw.png",
+      "rawSize": [
+        116,
+        245
+      ],
+      "logicalSize": [
+        28,
+        61
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-sleeve-right-1x.png",
+      "art4x": "atoms/xiaoluo-sleeve-right-4x.png"
+    },
+    {
+      "id": "xiaoluo-skirt-right",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        595,
+        613,
+        792,
+        871
+      ],
+      "raw": "atoms/xiaoluo-skirt-right-raw.png",
+      "rawSize": [
+        197,
+        258
+      ],
+      "logicalSize": [
+        48,
+        64
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-skirt-right-1x.png",
+      "art4x": "atoms/xiaoluo-skirt-right-4x.png"
+    },
+    {
+      "id": "xiaoluo-boot-right",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        600,
+        937,
+        801,
+        1089
+      ],
+      "raw": "atoms/xiaoluo-boot-right-raw.png",
+      "rawSize": [
+        201,
+        152
+      ],
+      "logicalSize": [
+        50,
+        37
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-boot-right-1x.png",
+      "art4x": "atoms/xiaoluo-boot-right-4x.png"
+    },
+    {
+      "id": "xiaoluo-torso-ne",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        844,
+        27,
+        1055,
+        283
+      ],
+      "raw": "atoms/xiaoluo-torso-ne-raw.png",
+      "rawSize": [
+        211,
+        256
+      ],
+      "logicalSize": [
+        52,
+        64
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-torso-ne-1x.png",
+      "art4x": "atoms/xiaoluo-torso-ne-4x.png"
+    },
+    {
+      "id": "xiaoluo-sleeve-ne",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        881,
+        322,
+        1046,
+        564
+      ],
+      "raw": "atoms/xiaoluo-sleeve-ne-raw.png",
+      "rawSize": [
+        165,
+        242
+      ],
+      "logicalSize": [
+        40,
+        60
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-sleeve-ne-1x.png",
+      "art4x": "atoms/xiaoluo-sleeve-ne-4x.png"
+    },
+    {
+      "id": "xiaoluo-skirt-ne",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        833,
+        611,
+        1070,
+        869
+      ],
+      "raw": "atoms/xiaoluo-skirt-ne-raw.png",
+      "rawSize": [
+        237,
+        258
+      ],
+      "logicalSize": [
+        58,
+        64
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-skirt-ne-1x.png",
+      "art4x": "atoms/xiaoluo-skirt-ne-4x.png"
+    },
+    {
+      "id": "xiaoluo-boot-ne",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        871,
+        940,
+        1058,
+        1092
+      ],
+      "raw": "atoms/xiaoluo-boot-ne-raw.png",
+      "rawSize": [
+        187,
+        152
+      ],
+      "logicalSize": [
+        46,
+        37
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-boot-ne-1x.png",
+      "art4x": "atoms/xiaoluo-boot-ne-4x.png"
+    },
+    {
+      "id": "xiaoluo-torso-up",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        1120,
+        27,
+        1350,
+        283
+      ],
+      "raw": "atoms/xiaoluo-torso-up-raw.png",
+      "rawSize": [
+        230,
+        256
+      ],
+      "logicalSize": [
+        57,
+        64
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-torso-up-1x.png",
+      "art4x": "atoms/xiaoluo-torso-up-4x.png"
+    },
+    {
+      "id": "xiaoluo-sleeve-up",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        1161,
+        321,
+        1317,
+        564
+      ],
+      "raw": "atoms/xiaoluo-sleeve-up-raw.png",
+      "rawSize": [
+        156,
+        243
+      ],
+      "logicalSize": [
+        38,
+        60
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-sleeve-up-1x.png",
+      "art4x": "atoms/xiaoluo-sleeve-up-4x.png"
+    },
+    {
+      "id": "xiaoluo-skirt-up",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        1107,
+        614,
+        1376,
+        869
+      ],
+      "raw": "atoms/xiaoluo-skirt-up-raw.png",
+      "rawSize": [
+        269,
+        255
+      ],
+      "logicalSize": [
+        67,
+        63
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-skirt-up-1x.png",
+      "art4x": "atoms/xiaoluo-skirt-up-4x.png"
+    },
+    {
+      "id": "xiaoluo-boot-up",
+      "source": "source/xiaoluo.png",
+      "sourceSha256": "9c63a208aa9f577b2683145925be37e3a481a747673abe64d3328ee6ba6a0748",
+      "sourceRect": [
+        1161,
+        933,
+        1305,
+        1095
+      ],
+      "raw": "atoms/xiaoluo-boot-up-raw.png",
+      "rawSize": [
+        144,
+        162
+      ],
+      "logicalSize": [
+        35,
+        40
+      ],
+      "orientationCorrected": false,
+      "art1x": "atoms/xiaoluo-boot-up-1x.png",
+      "art4x": "atoms/xiaoluo-boot-up-4x.png"
+    }
+  ]
+}
