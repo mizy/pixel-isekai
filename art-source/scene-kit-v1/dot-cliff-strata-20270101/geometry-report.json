@@ -1,0 +1,99 @@
+{
+  "batch": "03bd1c8fac950213",
+  "originalAtoms": 12,
+  "derivedSections": 3,
+  "sourcePairs": [
+    {
+      "family": "slate-face",
+      "density": 1,
+      "pairs": 4,
+      "maxChannelDifference": 0
+    },
+    {
+      "family": "slate-face",
+      "density": 4,
+      "pairs": 4,
+      "maxChannelDifference": 0
+    },
+    {
+      "family": "sand-face",
+      "density": 1,
+      "pairs": 4,
+      "maxChannelDifference": 0
+    },
+    {
+      "family": "sand-face",
+      "density": 4,
+      "pairs": 4,
+      "maxChannelDifference": 0
+    },
+    {
+      "family": "grass-lip",
+      "density": 1,
+      "pairs": 4,
+      "maxChannelDifference": 0
+    },
+    {
+      "family": "grass-lip",
+      "density": 4,
+      "pairs": 4,
+      "maxChannelDifference": 0
+    }
+  ],
+  "nativeStripChecks": {
+    "slate": {
+      "a": "preview/kit-dot-cliff-slate-strip.png",
+      "b": "preview/kit-dot-cliff-slate-v1-strip.png",
+      "nativePairs": 4,
+      "maxRGBASeam": 0,
+      "topLipFaceMaxGap": 0,
+      "differentSourceRegions": true
+    },
+    "sand": {
+      "a": "preview/kit-dot-cliff-sand-strip.png",
+      "b": "preview/kit-dot-cliff-sand-v1-strip.png",
+      "nativePairs": 4,
+      "maxRGBASeam": 0,
+      "topLipFaceMaxGap": 0,
+      "differentSourceRegions": true
+    }
+  },
+  "layouts": {
+    "bluff": {
+      "base": {
+        "shadowChangedPixels": 13623,
+        "darkenedShare": 0.9935403361961389,
+        "meaningfulDarkening": 9548
+      },
+      "altBase": {
+        "shadowChangedPixels": 13560,
+        "darkenedShare": 0.9935103244837759,
+        "meaningfulDarkening": 9409
+      },
+      "substitutionChangedPixels": 46981,
+      "sceneDimensions": [
+        576,
+        384
+      ],
+      "fullOpaque": true
+    },
+    "terrace": {
+      "base": {
+        "shadowChangedPixels": 17746,
+        "darkenedShare": 0.9963372027499154,
+        "meaningfulDarkening": 12969
+      },
+      "altBase": {
+        "shadowChangedPixels": 17775,
+        "darkenedShare": 0.9962306610407876,
+        "meaningfulDarkening": 12955
+      },
+      "substitutionChangedPixels": 60549,
+      "sceneDimensions": [
+        576,
+        384
+      ],
+      "fullOpaque": true
+    }
+  }
+}

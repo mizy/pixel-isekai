@@ -1,0 +1,756 @@
+{
+  "scope": "twelve independent cliff atoms; real native scene-kit candidate modules, not runtime maps",
+  "items": [
+    {
+      "id": "slate-face",
+      "label": "冷灰板岩立面",
+      "slot": "cliff-face-slate",
+      "material": "板岩",
+      "source": "source/strips.png",
+      "sourceSha256": "72010e8b9847f177a01168c872e271f0fba51db5c1a947f37e4882f3435d59c9",
+      "sourceRect": [
+        16,
+        100,
+        1522,
+        398
+      ],
+      "sourceSize": [
+        1506,
+        298
+      ],
+      "raw": "atoms/slate-face-raw.png",
+      "productionCrop": [
+        53,
+        0,
+        649,
+        298
+      ],
+      "seam": "two separate source regions with common opposing premultiplied RGBA canonical edge, exact same-material repetition",
+      "logicalSize": [
+        144,
+        72
+      ],
+      "art1x": "atoms/slate-face-1x.png",
+      "art4x": "atoms/slate-face-4x.png",
+      "anchor": [
+        72,
+        72
+      ]
+    },
+    {
+      "id": "sand-face",
+      "label": "暖灰砂砾岩立面",
+      "slot": "cliff-face-sand",
+      "material": "沉积岩",
+      "source": "source/strips.png",
+      "sourceSha256": "72010e8b9847f177a01168c872e271f0fba51db5c1a947f37e4882f3435d59c9",
+      "sourceRect": [
+        15,
+        482,
+        1522,
+        782
+      ],
+      "sourceSize": [
+        1507,
+        300
+      ],
+      "raw": "atoms/sand-face-raw.png",
+      "productionCrop": [
+        53,
+        0,
+        653,
+        300
+      ],
+      "seam": "two separate source regions with common opposing premultiplied RGBA canonical edge, exact same-material repetition",
+      "logicalSize": [
+        144,
+        72
+      ],
+      "art1x": "atoms/sand-face-1x.png",
+      "art4x": "atoms/sand-face-4x.png",
+      "anchor": [
+        72,
+        72
+      ]
+    },
+    {
+      "id": "grass-lip",
+      "label": "悬崖草皮覆缘",
+      "slot": "cliff-lip",
+      "material": "草与薄土",
+      "source": "source/strips.png",
+      "sourceSha256": "72010e8b9847f177a01168c872e271f0fba51db5c1a947f37e4882f3435d59c9",
+      "sourceRect": [
+        15,
+        874,
+        1523,
+        965
+      ],
+      "sourceSize": [
+        1508,
+        91
+      ],
+      "raw": "atoms/grass-lip-raw.png",
+      "productionCrop": [
+        53,
+        0,
+        649,
+        91
+      ],
+      "seam": "two separate source regions with common opposing premultiplied RGBA canonical edge, exact same-material repetition",
+      "logicalSize": [
+        144,
+        22
+      ],
+      "art1x": "atoms/grass-lip-1x.png",
+      "art4x": "atoms/grass-lip-4x.png",
+      "anchor": [
+        72,
+        22
+      ]
+    },
+    {
+      "id": "left-cap",
+      "label": "崖缘左端外角",
+      "slot": "cliff-left-cap",
+      "material": "板岩",
+      "source": "source/details.png",
+      "sourceSha256": "78ed01023e3cda6e3309aa01589cb7366c85ed10c53ce1a09b8d8ff020231525",
+      "sourceRect": [
+        65,
+        33,
+        462,
+        483
+      ],
+      "sourceSize": [
+        397,
+        450
+      ],
+      "raw": "atoms/left-cap-raw.png",
+      "logicalSize": [
+        74,
+        84
+      ],
+      "art1x": "atoms/left-cap-1x.png",
+      "art4x": "atoms/left-cap-4x.png",
+      "anchor": [
+        37,
+        84
+      ]
+    },
+    {
+      "id": "right-cap",
+      "label": "崖缘右端外角",
+      "slot": "cliff-right-cap",
+      "material": "板岩",
+      "source": "source/details.png",
+      "sourceSha256": "78ed01023e3cda6e3309aa01589cb7366c85ed10c53ce1a09b8d8ff020231525",
+      "sourceRect": [
+        594,
+        41,
+        950,
+        481
+      ],
+      "sourceSize": [
+        356,
+        440
+      ],
+      "raw": "atoms/right-cap-raw.png",
+      "logicalSize": [
+        67,
+        84
+      ],
+      "art1x": "atoms/right-cap-1x.png",
+      "art4x": "atoms/right-cap-4x.png",
+      "anchor": [
+        33,
+        84
+      ]
+    },
+    {
+      "id": "inner-cleft",
+      "label": "内折岩隙",
+      "slot": "cliff-inner",
+      "material": "板岩",
+      "source": "source/details.png",
+      "sourceSha256": "78ed01023e3cda6e3309aa01589cb7366c85ed10c53ce1a09b8d8ff020231525",
+      "sourceRect": [
+        1061,
+        30,
+        1473,
+        484
+      ],
+      "sourceSize": [
+        412,
+        454
+      ],
+      "raw": "atoms/inner-cleft-raw.png",
+      "logicalSize": [
+        76,
+        84
+      ],
+      "art1x": "atoms/inner-cleft-1x.png",
+      "art4x": "atoms/inner-cleft-4x.png",
+      "anchor": [
+        38,
+        84
+      ]
+    },
+    {
+      "id": "fallen-scree",
+      "label": "山脚碎石堆",
+      "slot": "cliff-scree",
+      "material": "岩石苔藓",
+      "source": "source/details.png",
+      "sourceSha256": "78ed01023e3cda6e3309aa01589cb7366c85ed10c53ce1a09b8d8ff020231525",
+      "sourceRect": [
+        36,
+        640,
+        482,
+        895
+      ],
+      "sourceSize": [
+        446,
+        255
+      ],
+      "raw": "atoms/fallen-scree-raw.png",
+      "logicalSize": [
+        64,
+        36
+      ],
+      "art1x": "atoms/fallen-scree-1x.png",
+      "art4x": "atoms/fallen-scree-4x.png",
+      "anchor": [
+        32,
+        36
+      ]
+    },
+    {
+      "id": "root-drape",
+      "label": "崖边悬根",
+      "slot": "cliff-root",
+      "material": "根系与叶",
+      "source": "source/details.png",
+      "sourceSha256": "78ed01023e3cda6e3309aa01589cb7366c85ed10c53ce1a09b8d8ff020231525",
+      "sourceRect": [
+        562,
+        543,
+        902,
+        991
+      ],
+      "sourceSize": [
+        340,
+        448
+      ],
+      "raw": "atoms/root-drape-raw.png",
+      "logicalSize": [
+        48,
+        64
+      ],
+      "art1x": "atoms/root-drape-1x.png",
+      "art4x": "atoms/root-drape-4x.png",
+      "anchor": [
+        24,
+        64
+      ]
+    },
+    {
+      "id": "moss-flower",
+      "label": "岩生苔花",
+      "slot": "cliff-flora",
+      "material": "苔藓花",
+      "source": "source/details.png",
+      "sourceSha256": "78ed01023e3cda6e3309aa01589cb7366c85ed10c53ce1a09b8d8ff020231525",
+      "sourceRect": [
+        958,
+        645,
+        1509,
+        938
+      ],
+      "sourceSize": [
+        551,
+        293
+      ],
+      "raw": "atoms/moss-flower-raw.png",
+      "logicalSize": [
+        64,
+        34
+      ],
+      "art1x": "atoms/moss-flower-1x.png",
+      "art4x": "atoms/moss-flower-4x.png",
+      "anchor": [
+        32,
+        34
+      ]
+    },
+    {
+      "id": "sand-left-cap",
+      "label": "沉积岩左端外角",
+      "slot": "cliff-left-cap-sand",
+      "material": "沉积岩",
+      "source": "source/sandcaps.png",
+      "sourceSha256": "2e463e4826b779f733973097ac5303dc45030123ae0719c40f1512ae860a8d0c",
+      "sourceRect": [
+        20,
+        45,
+        706,
+        656
+      ],
+      "sourceSize": [
+        686,
+        611
+      ],
+      "raw": "atoms/sand-left-cap-raw.png",
+      "logicalSize": [
+        84,
+        74
+      ],
+      "art1x": "atoms/sand-left-cap-1x.png",
+      "art4x": "atoms/sand-left-cap-4x.png",
+      "anchor": [
+        42,
+        74
+      ]
+    },
+    {
+      "id": "sand-right-cap",
+      "label": "沉积岩右端外角",
+      "slot": "cliff-right-cap-sand",
+      "material": "沉积岩",
+      "source": "source/sandcaps.png",
+      "sourceSha256": "2e463e4826b779f733973097ac5303dc45030123ae0719c40f1512ae860a8d0c",
+      "sourceRect": [
+        771,
+        51,
+        1424,
+        661
+      ],
+      "sourceSize": [
+        653,
+        610
+      ],
+      "raw": "atoms/sand-right-cap-raw.png",
+      "logicalSize": [
+        84,
+        78
+      ],
+      "art1x": "atoms/sand-right-cap-1x.png",
+      "art4x": "atoms/sand-right-cap-4x.png",
+      "anchor": [
+        42,
+        78
+      ]
+    },
+    {
+      "id": "sand-cleft",
+      "label": "沉积岩内折岩隙",
+      "slot": "cliff-inner-sand",
+      "material": "沉积岩",
+      "source": "source/sandcaps.png",
+      "sourceSha256": "2e463e4826b779f733973097ac5303dc45030123ae0719c40f1512ae860a8d0c",
+      "sourceRect": [
+        1464,
+        49,
+        2154,
+        658
+      ],
+      "sourceSize": [
+        690,
+        609
+      ],
+      "raw": "atoms/sand-cleft-raw.png",
+      "logicalSize": [
+        84,
+        74
+      ],
+      "art1x": "atoms/sand-cleft-1x.png",
+      "art4x": "atoms/sand-cleft-4x.png",
+      "anchor": [
+        42,
+        74
+      ]
+    }
+  ],
+  "derived": [
+    {
+      "id": "slate-face-v1",
+      "label": "冷灰板岩立面 · 第二源段",
+      "derivedFrom": "slate-face",
+      "sourceCrop": [
+        857,
+        0,
+        1453,
+        298
+      ],
+      "slot": "cliff-face-slate",
+      "material": "板岩",
+      "logicalSize": [
+        144,
+        72
+      ],
+      "art1x": "atoms/slate-face-v1-1x.png",
+      "art4x": "atoms/slate-face-v1-4x.png"
+    },
+    {
+      "id": "sand-face-v1",
+      "label": "暖灰砂砾岩立面 · 第二源段",
+      "derivedFrom": "sand-face",
+      "sourceCrop": [
+        854,
+        0,
+        1454,
+        300
+      ],
+      "slot": "cliff-face-sand",
+      "material": "沉积岩",
+      "logicalSize": [
+        144,
+        72
+      ],
+      "art1x": "atoms/sand-face-v1-1x.png",
+      "art4x": "atoms/sand-face-v1-4x.png"
+    },
+    {
+      "id": "grass-lip-v1",
+      "label": "悬崖草皮覆缘 · 第二源段",
+      "derivedFrom": "grass-lip",
+      "sourceCrop": [
+        859,
+        0,
+        1455,
+        91
+      ],
+      "slot": "cliff-lip",
+      "material": "草与薄土",
+      "logicalSize": [
+        144,
+        22
+      ],
+      "art1x": "atoms/grass-lip-v1-1x.png",
+      "art4x": "atoms/grass-lip-v1-4x.png"
+    }
+  ],
+  "shadows": {
+    "slate-face": {
+      "cast": {
+        "art4x": "shadows/slate-face-cast-4x.png",
+        "art1x": "shadows/slate-face-cast-1x.png",
+        "normalizedRect": [
+          0.0,
+          0.96875,
+          1.0,
+          0.18055555555555555
+        ],
+        "sourceAlpha": "slate-face"
+      },
+      "contact": {
+        "art4x": "shadows/slate-face-contact-4x.png",
+        "art1x": "shadows/slate-face-contact-1x.png",
+        "normalizedRect": [
+          0.0,
+          0.9201388888888888,
+          1.0,
+          0.11458333333333333
+        ],
+        "sourceAlpha": "slate-face"
+      }
+    },
+    "slate-face-v1": {
+      "cast": {
+        "art4x": "shadows/slate-face-v1-cast-4x.png",
+        "art1x": "shadows/slate-face-v1-cast-1x.png",
+        "normalizedRect": [
+          0.0,
+          0.9652777777777778,
+          1.0,
+          0.18055555555555555
+        ],
+        "sourceAlpha": "slate-face-v1"
+      },
+      "contact": {
+        "art4x": "shadows/slate-face-v1-contact-4x.png",
+        "art1x": "shadows/slate-face-v1-contact-1x.png",
+        "normalizedRect": [
+          0.0,
+          0.9166666666666666,
+          1.0,
+          0.11458333333333333
+        ],
+        "sourceAlpha": "slate-face-v1"
+      }
+    },
+    "sand-face": {
+      "cast": {
+        "art4x": "shadows/sand-face-cast-4x.png",
+        "art1x": "shadows/sand-face-cast-1x.png",
+        "normalizedRect": [
+          0.0,
+          0.96875,
+          1.0,
+          0.1840277777777778
+        ],
+        "sourceAlpha": "sand-face"
+      },
+      "contact": {
+        "art4x": "shadows/sand-face-contact-4x.png",
+        "art1x": "shadows/sand-face-contact-1x.png",
+        "normalizedRect": [
+          0.0,
+          0.9201388888888888,
+          1.0,
+          0.11458333333333333
+        ],
+        "sourceAlpha": "sand-face"
+      }
+    },
+    "sand-face-v1": {
+      "cast": {
+        "art4x": "shadows/sand-face-v1-cast-4x.png",
+        "art1x": "shadows/sand-face-v1-cast-1x.png",
+        "normalizedRect": [
+          0.0,
+          0.96875,
+          1.0,
+          0.1840277777777778
+        ],
+        "sourceAlpha": "sand-face-v1"
+      },
+      "contact": {
+        "art4x": "shadows/sand-face-v1-contact-4x.png",
+        "art1x": "shadows/sand-face-v1-contact-1x.png",
+        "normalizedRect": [
+          0.0,
+          0.9201388888888888,
+          1.0,
+          0.11458333333333333
+        ],
+        "sourceAlpha": "sand-face-v1"
+      }
+    },
+    "left-cap": {
+      "cast": {
+        "art4x": "shadows/left-cap-cast-4x.png",
+        "art1x": "shadows/left-cap-cast-1x.png",
+        "normalizedRect": [
+          0.08445945945945946,
+          0.9702380952380952,
+          1.2162162162162162,
+          0.18154761904761904
+        ],
+        "sourceAlpha": "left-cap"
+      },
+      "contact": {
+        "art4x": "shadows/left-cap-contact-4x.png",
+        "art1x": "shadows/left-cap-contact-1x.png",
+        "normalizedRect": [
+          0.11148648648648649,
+          0.9166666666666666,
+          0.9222972972972973,
+          0.11607142857142858
+        ],
+        "sourceAlpha": "left-cap"
+      }
+    },
+    "right-cap": {
+      "cast": {
+        "art4x": "shadows/right-cap-cast-4x.png",
+        "art1x": "shadows/right-cap-cast-1x.png",
+        "normalizedRect": [
+          0.0,
+          0.9702380952380952,
+          1.0895522388059702,
+          0.18154761904761904
+        ],
+        "sourceAlpha": "right-cap"
+      },
+      "contact": {
+        "art4x": "shadows/right-cap-contact-4x.png",
+        "art1x": "shadows/right-cap-contact-1x.png",
+        "normalizedRect": [
+          -0.03731343283582089,
+          0.9166666666666666,
+          1.0671641791044777,
+          0.11607142857142858
+        ],
+        "sourceAlpha": "right-cap"
+      }
+    },
+    "fallen-scree": {
+      "cast": {
+        "art4x": "shadows/fallen-scree-cast-4x.png",
+        "art1x": "shadows/fallen-scree-cast-1x.png",
+        "normalizedRect": [
+          0.0078125,
+          0.9583333333333334,
+          1.03515625,
+          0.19444444444444445
+        ],
+        "sourceAlpha": "fallen-scree"
+      },
+      "contact": {
+        "art4x": "shadows/fallen-scree-contact-4x.png",
+        "art1x": "shadows/fallen-scree-contact-1x.png",
+        "normalizedRect": [
+          -0.01171875,
+          0.9097222222222222,
+          0.9921875,
+          0.11805555555555555
+        ],
+        "sourceAlpha": "fallen-scree"
+      }
+    },
+    "inner-cleft": {
+      "cast": {
+        "art4x": "shadows/inner-cleft-cast-4x.png",
+        "art1x": "shadows/inner-cleft-cast-1x.png",
+        "normalizedRect": [
+          -0.006578947368421052,
+          0.9702380952380952,
+          1.263157894736842,
+          0.18154761904761904
+        ],
+        "sourceAlpha": "inner-cleft"
+      },
+      "contact": {
+        "art4x": "shadows/inner-cleft-contact-4x.png",
+        "art1x": "shadows/inner-cleft-contact-1x.png",
+        "normalizedRect": [
+          -0.03618421052631579,
+          0.9166666666666666,
+          1.075657894736842,
+          0.11607142857142858
+        ],
+        "sourceAlpha": "inner-cleft"
+      }
+    },
+    "sand-left-cap": {
+      "cast": {
+        "art4x": "shadows/sand-left-cap-cast-4x.png",
+        "art1x": "shadows/sand-left-cap-cast-1x.png",
+        "normalizedRect": [
+          0.020833333333333332,
+          0.9695945945945946,
+          1.2172619047619047,
+          0.18243243243243243
+        ],
+        "sourceAlpha": "sand-left-cap"
+      },
+      "contact": {
+        "art4x": "shadows/sand-left-cap-contact-4x.png",
+        "art1x": "shadows/sand-left-cap-contact-1x.png",
+        "normalizedRect": [
+          -0.017857142857142856,
+          0.9155405405405406,
+          1.0446428571428572,
+          0.11824324324324324
+        ],
+        "sourceAlpha": "sand-left-cap"
+      }
+    },
+    "sand-right-cap": {
+      "cast": {
+        "art4x": "shadows/sand-right-cap-cast-4x.png",
+        "art1x": "shadows/sand-right-cap-cast-1x.png",
+        "normalizedRect": [
+          -0.005952380952380952,
+          0.967948717948718,
+          1.0773809523809523,
+          0.1858974358974359
+        ],
+        "sourceAlpha": "sand-right-cap"
+      },
+      "contact": {
+        "art4x": "shadows/sand-right-cap-contact-4x.png",
+        "art1x": "shadows/sand-right-cap-contact-1x.png",
+        "normalizedRect": [
+          -0.03273809523809524,
+          0.9166666666666666,
+          1.0535714285714286,
+          0.11858974358974358
+        ],
+        "sourceAlpha": "sand-right-cap"
+      }
+    },
+    "sand-cleft": {
+      "cast": {
+        "art4x": "shadows/sand-cleft-cast-4x.png",
+        "art1x": "shadows/sand-cleft-cast-1x.png",
+        "normalizedRect": [
+          -0.002976190476190476,
+          0.9695945945945946,
+          1.2232142857142858,
+          0.18243243243243243
+        ],
+        "sourceAlpha": "sand-cleft"
+      },
+      "contact": {
+        "art4x": "shadows/sand-cleft-contact-4x.png",
+        "art1x": "shadows/sand-cleft-contact-1x.png",
+        "normalizedRect": [
+          -0.026785714285714284,
+          0.9155405405405406,
+          1.0535714285714286,
+          0.11824324324324324
+        ],
+        "sourceAlpha": "sand-cleft"
+      }
+    }
+  },
+  "layouts": {
+    "bluff": {
+      "label": "板岩高台 · 一条连续崖缘",
+      "base": "dot-cliff-bluff-base",
+      "lit": "dot-cliff-bluff-lit",
+      "altBase": "dot-cliff-bluff-alt-base",
+      "altLit": "dot-cliff-bluff-alt-lit",
+      "shadowLayers": 14,
+      "segments": [
+        [
+          2,
+          2.6,
+          "slate"
+        ],
+        [
+          5,
+          2.6,
+          "slate"
+        ],
+        [
+          8,
+          2.6,
+          "slate"
+        ]
+      ]
+    },
+    "terrace": {
+      "label": "沉积岩台地 · 错层与山脚",
+      "base": "dot-cliff-terrace-base",
+      "lit": "dot-cliff-terrace-lit",
+      "altBase": "dot-cliff-terrace-alt-base",
+      "altLit": "dot-cliff-terrace-alt-lit",
+      "shadowLayers": 22,
+      "segments": [
+        [
+          1.1,
+          1.05,
+          "sand"
+        ],
+        [
+          4.1,
+          1.05,
+          "sand"
+        ],
+        [
+          5.6,
+          4.22,
+          "slate"
+        ],
+        [
+          8.6,
+          4.22,
+          "slate"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "batch": "03bd1c8fac950213",
+  "atoms": [
+    "dot-cliff-slate-face",
+    "dot-cliff-sand-face",
+    "dot-cliff-grass-lip",
+    "dot-cliff-left-cap",
+    "dot-cliff-right-cap",
+    "dot-cliff-inner-cleft",
+    "dot-cliff-fallen-scree",
+    "dot-cliff-root-drape",
+    "dot-cliff-moss-flower",
+    "dot-cliff-sand-left-cap",
+    "dot-cliff-sand-right-cap",
+    "dot-cliff-sand-cleft",
+    "dot-cliff-slate-face-v1",
+    "dot-cliff-sand-face-v1",
+    "dot-cliff-grass-lip-v1",
+    "dot-csh-slate-face-cast",
+    "dot-csh-slate-face-contact",
+    "dot-csh-slate-face-v1-cast",
+    "dot-csh-slate-face-v1-contact",
+    "dot-csh-sand-face-cast",
+    "dot-csh-sand-face-contact",
+    "dot-csh-sand-face-v1-cast",
+    "dot-csh-sand-face-v1-contact",
+    "dot-csh-left-cap-cast",
+    "dot-csh-left-cap-contact",
+    "dot-csh-right-cap-cast",
+    "dot-csh-right-cap-contact",
+    "dot-csh-fallen-scree-cast",
+    "dot-csh-fallen-scree-contact",
+    "dot-csh-inner-cleft-cast",
+    "dot-csh-inner-cleft-contact",
+    "dot-csh-sand-left-cap-cast",
+    "dot-csh-sand-left-cap-contact",
+    "dot-csh-sand-right-cap-cast",
+    "dot-csh-sand-right-cap-contact",
+    "dot-csh-sand-cleft-cast",
+    "dot-csh-sand-cleft-contact",
+    "dot-cliff-ground-0",
+    "dot-cliff-ground-1",
+    "dot-cliff-ground-2",
+    "dot-cliff-ground-3",
+    "dot-cliff-old-tree-cast",
+    "dot-cliff-old-tree-contact"
+  ],
+  "modules": [
+    {
+      "id": "dot-cliff-slate-strip",
+      "mae": 0.9412133487654321,
+      "shareGreater10": 0.004894868827160494,
+      "maxChannelDiff": 255,
+      "pixelSha": "7e172aa4b7e89dbe3bfa6e6d7cc3f557417f0226e1e20c798caed57c9a54ca08"
+    },
+    {
+      "id": "dot-cliff-slate-v1-strip",
+      "mae": 0.7783564814814815,
+      "shareGreater10": 0.003411940586419753,
+      "maxChannelDiff": 255,
+      "pixelSha": "220662bd7d1e6eba9c67f0dd80019cf19b0de2679258da0cea49907a0293c6dd"
+    },
+    {
+      "id": "dot-cliff-sand-strip",
+      "mae": 1.074242862654321,
+      "shareGreater10": 0.005256558641975309,
+      "maxChannelDiff": 255,
+      "pixelSha": "f6a7cdcab6657fc2f9e6ce883dd4f9129091757278dde1f8d6f57b06b180ebe5"
+    },
+    {
+      "id": "dot-cliff-sand-v1-strip",
+      "mae": 0.9912832754629629,
+      "shareGreater10": 0.0046175733024691355,
+      "maxChannelDiff": 255,
+      "pixelSha": "6da24ecbea1f5d3a9e89e1af4e85ab393281b94d26a8cb5ccb7522ff4bf462e1"
+    },
+    {
+      "id": "dot-cliff-bluff-ground",
+      "mae": 0,
+      "shareGreater10": 0,
+      "maxChannelDiff": 0,
+      "pixelSha": "35dbb162f80767684d698f042ffc2c535d3a21ed5efeacea5ea764017cb082ad"
+    },
+    {
+      "id": "dot-cliff-terrace-ground",
+      "mae": 0,
+      "shareGreater10": 0,
+      "maxChannelDiff": 0,
+      "pixelSha": "35dbb162f80767684d698f042ffc2c535d3a21ed5efeacea5ea764017cb082ad"
+    }
+  ],
+  "prefabs": [
+    {
+      "id": "dot-cliff-bluff-base",
+      "mae": 0.20546242042824073,
+      "shareGreater10": 0.0014942310474537037,
+      "maxChannelDiff": 118,
+      "pixelSha": "9bd4013fb0b85eb6d4fa0745662fc71cd1a42b57a5dbdce1b654ef6400e4a64a"
+    },
+    {
+      "id": "dot-cliff-bluff-lit",
+      "mae": 0.2167934841579861,
+      "shareGreater10": 0.0014942310474537037,
+      "maxChannelDiff": 118,
+      "pixelSha": "d043fffd2db4bab89265ad01e7e5a2523aa04e3774fe067b45ddb3c91b958957"
+    },
+    {
+      "id": "dot-cliff-bluff-alt-base",
+      "mae": 0.2056511773003472,
+      "shareGreater10": 0.0014942310474537037,
+      "maxChannelDiff": 118,
+      "pixelSha": "7e79fb6a39066d8e5df304d92574e6449eb87641e28ac0efbe7a7f4a974f3619"
+    },
+    {
+      "id": "dot-cliff-bluff-alt-lit",
+      "mae": 0.2169212058738426,
+      "shareGreater10": 0.0014942310474537037,
+      "maxChannelDiff": 118,
+      "pixelSha": "89bef646db89c1e87b93ecaf9dba94046e6622ce4654dcb54775d8d1bafa3bd3"
+    },
+    {
+      "id": "dot-cliff-terrace-base",
+      "mae": 0.2643330891927083,
+      "shareGreater10": 0.001125759548611111,
+      "maxChannelDiff": 126,
+      "pixelSha": "fa0f3407ee83122908bf02fa706e6100fa262df167babf256c8c66104aacab1e"
+    },
+    {
+      "id": "dot-cliff-terrace-lit",
+      "mae": 0.28064529984085645,
+      "shareGreater10": 0.001125759548611111,
+      "maxChannelDiff": 126,
+      "pixelSha": "bc620ac974d610b8043b1140b6f0436e374fa924c821e03e908fad8f9fdbcf66"
+    },
+    {
+      "id": "dot-cliff-terrace-alt-base",
+      "mae": 0.26441559968171297,
+      "shareGreater10": 0.001125759548611111,
+      "maxChannelDiff": 126,
+      "pixelSha": "74e2ccab46265b202309d1a21c538db19b1a1398550438e38ec011c9e649886e"
+    },
+    {
+      "id": "dot-cliff-terrace-alt-lit",
+      "mae": 0.28054244429976855,
+      "shareGreater10": 0.001125759548611111,
+      "maxChannelDiff": 126,
+      "pixelSha": "c0549382ac2532bf64fb19d56dec9cfb8b37d2c8327cc6fb45100f4ddb82053e"
+    }
+  ],
+  "sameSlotSwaps": [
+    {
+      "material": "slate",
+      "options": 2,
+      "changed": true,
+      "restoreExact": true
+    },
+    {
+      "material": "sand",
+      "options": 2,
+      "changed": true,
+      "restoreExact": true
+    }
+  ],
+  "offline": [
+    {
+      "width": 1120,
+      "lays": [
+        {
+          "name": "bluff",
+          "shadowToggle": true,
+          "variantToggle": true,
+          "exactRestore": true
+        },
+        {
+          "name": "terrace",
+          "shadowToggle": true,
+          "variantToggle": true,
+          "exactRestore": true
+        }
+      ],
+      "stripEdges": true,
+      "original12": true,
+      "derived3": true,
+      "zoom": true,
+      "errors": [],
+      "net": []
+    },
+    {
+      "width": 390,
+      "lays": [
+        {
+          "name": "bluff",
+          "shadowToggle": true,
+          "variantToggle": true,
+          "exactRestore": true
+        },
+        {
+          "name": "terrace",
+          "shadowToggle": true,
+          "variantToggle": true,
+          "exactRestore": true
+        }
+      ],
+      "stripEdges": true,
+      "original12": true,
+      "derived3": true,
+      "zoom": true,
+      "errors": [],
+      "net": []
+    }
+  ]
+}

@@ -1,0 +1,3979 @@
+{
+  "schema": 1,
+  "seed": 20270107,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-cliff-slate-face",
+        "label": "冷灰板岩立面",
+        "group": "原子 · 峡谷地貌",
+        "slot": "cliff-face-slate",
+        "material": "板岩",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/slate-face-1x.png"
+      },
+      {
+        "id": "dot-cliff-sand-face",
+        "label": "暖灰砂砾岩立面",
+        "group": "原子 · 峡谷地貌",
+        "slot": "cliff-face-sand",
+        "material": "沉积岩",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/sand-face-1x.png"
+      },
+      {
+        "id": "dot-cliff-grass-lip",
+        "label": "悬崖草皮覆缘",
+        "group": "原子 · 峡谷地貌",
+        "slot": "cliff-lip",
+        "material": "草与薄土",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/grass-lip-1x.png"
+      },
+      {
+        "id": "dot-cliff-left-cap",
+        "label": "崖缘左端外角",
+        "group": "原子 · 峡谷地貌",
+        "slot": "cliff-left-cap",
+        "material": "板岩",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/left-cap-1x.png"
+      },
+      {
+        "id": "dot-cliff-right-cap",
+        "label": "崖缘右端外角",
+        "group": "原子 · 峡谷地貌",
+        "slot": "cliff-right-cap",
+        "material": "板岩",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/right-cap-1x.png"
+      },
+      {
+        "id": "dot-cliff-inner-cleft",
+        "label": "内折岩隙",
+        "group": "原子 · 峡谷地貌",
+        "slot": "cliff-inner",
+        "material": "板岩",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/inner-cleft-1x.png"
+      },
+      {
+        "id": "dot-cliff-fallen-scree",
+        "label": "山脚碎石堆",
+        "group": "原子 · 峡谷地貌",
+        "slot": "cliff-scree",
+        "material": "岩石苔藓",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/fallen-scree-1x.png"
+      },
+      {
+        "id": "dot-cliff-root-drape",
+        "label": "崖边悬根",
+        "group": "原子 · 峡谷地貌",
+        "slot": "cliff-root",
+        "material": "根系与叶",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/root-drape-1x.png"
+      },
+      {
+        "id": "dot-cliff-moss-flower",
+        "label": "岩生苔花",
+        "group": "原子 · 峡谷地貌",
+        "slot": "cliff-flora",
+        "material": "苔藓花",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/moss-flower-1x.png"
+      },
+      {
+        "id": "dot-cliff-sand-left-cap",
+        "label": "沉积岩左端外角",
+        "group": "原子 · 峡谷地貌",
+        "slot": "cliff-left-cap-sand",
+        "material": "沉积岩",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/sand-left-cap-1x.png"
+      },
+      {
+        "id": "dot-cliff-sand-right-cap",
+        "label": "沉积岩右端外角",
+        "group": "原子 · 峡谷地貌",
+        "slot": "cliff-right-cap-sand",
+        "material": "沉积岩",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/sand-right-cap-1x.png"
+      },
+      {
+        "id": "dot-cliff-sand-cleft",
+        "label": "沉积岩内折岩隙",
+        "group": "原子 · 峡谷地貌",
+        "slot": "cliff-inner-sand",
+        "material": "沉积岩",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/sand-cleft-1x.png"
+      },
+      {
+        "id": "dot-cliff-slate-face-v1",
+        "label": "冷灰板岩立面 · 第二源段",
+        "group": "派生 · 同岩性重复段",
+        "slot": "cliff-face-slate",
+        "material": "板岩",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/slate-face-v1-1x.png"
+      },
+      {
+        "id": "dot-cliff-sand-face-v1",
+        "label": "暖灰砂砾岩立面 · 第二源段",
+        "group": "派生 · 同岩性重复段",
+        "slot": "cliff-face-sand",
+        "material": "沉积岩",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/sand-face-v1-1x.png"
+      },
+      {
+        "id": "dot-cliff-grass-lip-v1",
+        "label": "悬崖草皮覆缘 · 第二源段",
+        "group": "派生 · 同岩性重复段",
+        "slot": "cliff-lip",
+        "material": "草与薄土",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/atoms/grass-lip-v1-1x.png"
+      },
+      {
+        "id": "dot-csh-slate-face-cast",
+        "label": "slate-face cast · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-cast",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/slate-face-cast-1x.png"
+      },
+      {
+        "id": "dot-csh-slate-face-contact",
+        "label": "slate-face contact · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-contact",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/slate-face-contact-1x.png"
+      },
+      {
+        "id": "dot-csh-slate-face-v1-cast",
+        "label": "slate-face-v1 cast · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-cast",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/slate-face-v1-cast-1x.png"
+      },
+      {
+        "id": "dot-csh-slate-face-v1-contact",
+        "label": "slate-face-v1 contact · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-contact",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/slate-face-v1-contact-1x.png"
+      },
+      {
+        "id": "dot-csh-sand-face-cast",
+        "label": "sand-face cast · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-cast",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/sand-face-cast-1x.png"
+      },
+      {
+        "id": "dot-csh-sand-face-contact",
+        "label": "sand-face contact · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-contact",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/sand-face-contact-1x.png"
+      },
+      {
+        "id": "dot-csh-sand-face-v1-cast",
+        "label": "sand-face-v1 cast · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-cast",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/sand-face-v1-cast-1x.png"
+      },
+      {
+        "id": "dot-csh-sand-face-v1-contact",
+        "label": "sand-face-v1 contact · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-contact",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/sand-face-v1-contact-1x.png"
+      },
+      {
+        "id": "dot-csh-left-cap-cast",
+        "label": "left-cap cast · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-cast",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/left-cap-cast-1x.png"
+      },
+      {
+        "id": "dot-csh-left-cap-contact",
+        "label": "left-cap contact · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-contact",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/left-cap-contact-1x.png"
+      },
+      {
+        "id": "dot-csh-right-cap-cast",
+        "label": "right-cap cast · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-cast",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/right-cap-cast-1x.png"
+      },
+      {
+        "id": "dot-csh-right-cap-contact",
+        "label": "right-cap contact · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-contact",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/right-cap-contact-1x.png"
+      },
+      {
+        "id": "dot-csh-fallen-scree-cast",
+        "label": "fallen-scree cast · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-cast",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/fallen-scree-cast-1x.png"
+      },
+      {
+        "id": "dot-csh-fallen-scree-contact",
+        "label": "fallen-scree contact · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-contact",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/fallen-scree-contact-1x.png"
+      },
+      {
+        "id": "dot-csh-inner-cleft-cast",
+        "label": "inner-cleft cast · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-cast",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/inner-cleft-cast-1x.png"
+      },
+      {
+        "id": "dot-csh-inner-cleft-contact",
+        "label": "inner-cleft contact · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-contact",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/inner-cleft-contact-1x.png"
+      },
+      {
+        "id": "dot-csh-sand-left-cap-cast",
+        "label": "sand-left-cap cast · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-cast",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/sand-left-cap-cast-1x.png"
+      },
+      {
+        "id": "dot-csh-sand-left-cap-contact",
+        "label": "sand-left-cap contact · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-contact",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/sand-left-cap-contact-1x.png"
+      },
+      {
+        "id": "dot-csh-sand-right-cap-cast",
+        "label": "sand-right-cap cast · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-cast",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/sand-right-cap-cast-1x.png"
+      },
+      {
+        "id": "dot-csh-sand-right-cap-contact",
+        "label": "sand-right-cap contact · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-contact",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/sand-right-cap-contact-1x.png"
+      },
+      {
+        "id": "dot-csh-sand-cleft-cast",
+        "label": "sand-cleft cast · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-cast",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/sand-cleft-cast-1x.png"
+      },
+      {
+        "id": "dot-csh-sand-cleft-contact",
+        "label": "sand-cleft contact · 独立阴影",
+        "group": "派生 · 悬崖投影",
+        "slot": "shadow-contact",
+        "material": "光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-cliff-strata-20270101/shadows/sand-cleft-contact-1x.png"
+      },
+      {
+        "id": "dot-cliff-ground-0",
+        "label": "旧草皮 · 地形对照 0",
+        "group": "旧原子 · 场景对照",
+        "slot": "ground",
+        "material": "草",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-1x.png"
+      },
+      {
+        "id": "dot-cliff-ground-1",
+        "label": "旧草皮 · 地形对照 1",
+        "group": "旧原子 · 场景对照",
+        "slot": "ground",
+        "material": "草",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-v1-1x.png"
+      },
+      {
+        "id": "dot-cliff-ground-2",
+        "label": "旧草皮 · 地形对照 2",
+        "group": "旧原子 · 场景对照",
+        "slot": "ground",
+        "material": "草",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-v2-1x.png"
+      },
+      {
+        "id": "dot-cliff-ground-3",
+        "label": "旧草皮 · 地形对照 3",
+        "group": "旧原子 · 场景对照",
+        "slot": "ground",
+        "material": "草",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-v3-1x.png"
+      },
+      {
+        "id": "dot-cliff-old-tree-cast",
+        "label": "旧树 cast · 高台对照",
+        "group": "旧原子 · 高台投影",
+        "slot": "shadow-cast",
+        "material": "透明光影",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/shadows/oak-tree-cast.png"
+      },
+      {
+        "id": "dot-cliff-old-tree-contact",
+        "label": "旧树 contact · 高台对照",
+        "group": "旧原子 · 高台投影",
+        "slot": "shadow-contact",
+        "material": "透明光影",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/shadows/oak-tree-contact.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-cliff-slate-strip",
+        "label": "板岩 · 连续崖壁段 A",
+        "group": "模块 · 三格崖壁",
+        "w": 3,
+        "h": 3,
+        "slot": "cliff-strip-slate",
+        "parts": [
+          {
+            "ref": "dot-cliff-slate-face",
+            "box": [
+              0,
+              0.34,
+              3,
+              2.27
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-grass-lip",
+            "box": [
+              0,
+              0.18,
+              3,
+              0.57
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-cliff-slate-v1-strip",
+        "label": "板岩 · 连续崖壁段 B",
+        "group": "模块 · 三格崖壁",
+        "w": 3,
+        "h": 3,
+        "slot": "cliff-strip-slate",
+        "parts": [
+          {
+            "ref": "dot-cliff-slate-face-v1",
+            "box": [
+              0,
+              0.34,
+              3,
+              2.27
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-grass-lip-v1",
+            "box": [
+              0,
+              0.18,
+              3,
+              0.57
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-cliff-sand-strip",
+        "label": "沉积岩 · 连续崖壁段 A",
+        "group": "模块 · 三格崖壁",
+        "w": 3,
+        "h": 3,
+        "slot": "cliff-strip-sand",
+        "parts": [
+          {
+            "ref": "dot-cliff-sand-face",
+            "box": [
+              0,
+              0.34,
+              3,
+              2.27
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-grass-lip",
+            "box": [
+              0,
+              0.18,
+              3,
+              0.57
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-cliff-sand-v1-strip",
+        "label": "沉积岩 · 连续崖壁段 B",
+        "group": "模块 · 三格崖壁",
+        "w": 3,
+        "h": 3,
+        "slot": "cliff-strip-sand",
+        "parts": [
+          {
+            "ref": "dot-cliff-sand-face-v1",
+            "box": [
+              0,
+              0.34,
+              3,
+              2.27
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-grass-lip-v1",
+            "box": [
+              0,
+              0.18,
+              3,
+              0.57
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-cliff-bluff-ground",
+        "label": "板岩高台 · 一条连续崖缘 · 草地对照",
+        "group": "模块 · 场景对照",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              6,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              8,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              9,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              10,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              6,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              8,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              9,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              10,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              6,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              8,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              9,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              10,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              6,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              8,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              9,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              10,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              6,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              8,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              9,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              10,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              0,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              1,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              2,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              4,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              5,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              6,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              8,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              9,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              10,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              0,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              1,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              2,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              4,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              5,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              6,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              8,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              9,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              10,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              0,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              1,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              2,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              4,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              5,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              6,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              8,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              9,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              10,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              7,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-cliff-terrace-ground",
+        "label": "沉积岩台地 · 错层与山脚 · 草地对照",
+        "group": "模块 · 场景对照",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              6,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              8,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              9,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              10,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              6,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              8,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              9,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              10,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              6,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              8,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              9,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              10,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              6,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              8,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              9,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              10,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              6,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              8,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              9,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              10,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              0,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              1,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              2,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              4,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              5,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              6,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              8,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              9,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              10,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              5,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              0,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              1,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              2,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              4,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              5,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              6,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-2",
+            "box": [
+              8,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-1",
+            "box": [
+              9,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-0",
+            "box": [
+              10,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              0,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              1,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              2,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              3,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              4,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              5,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              6,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              7,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              8,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              9,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              10,
+              7,
+              1,
+              1
+            ]
+          },
+          {
+            "ref": "dot-cliff-ground-3",
+            "box": [
+              11,
+              7,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "prefabs": [
+      {
+        "id": "dot-cliff-bluff-base",
+        "label": "板岩高台 · 一条连续崖缘 · 原色无投影",
+        "use": "terrain",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-cliff-bluff-ground",
+            "box": [
+              0,
+              0,
+              12,
+              8
+            ]
+          },
+          {
+            "ref": "oak-tree",
+            "box": [
+              2.4,
+              0.16,
+              1.55,
+              2.35
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              8.4,
+              1.45,
+              1.15,
+              0.63
+            ]
+          },
+          {
+            "ref": "flowers",
+            "box": [
+              4.85,
+              1.8,
+              0.85,
+              0.74
+            ]
+          },
+          {
+            "ref": "dot-cliff-slate-strip",
+            "box": [
+              2,
+              2.6,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-v1-strip",
+            "box": [
+              5,
+              2.6,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-strip",
+            "box": [
+              8,
+              2.6,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-left-cap",
+            "box": [
+              0.65,
+              2.77,
+              1.55,
+              2.54
+            ]
+          },
+          {
+            "ref": "dot-cliff-right-cap",
+            "box": [
+              10.75,
+              2.77,
+              1.05,
+              2.54
+            ]
+          },
+          {
+            "ref": "dot-cliff-fallen-scree",
+            "box": [
+              2.6,
+              4.85,
+              1.5,
+              0.9
+            ]
+          },
+          {
+            "ref": "dot-cliff-root-drape",
+            "box": [
+              6.55,
+              3.23,
+              0.72,
+              1.85
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              8.4,
+              4.8,
+              1.05,
+              0.68
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-cliff-bluff-lit",
+        "label": "板岩高台 · 一条连续崖缘 · 独立阴影",
+        "use": "terrain",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-cliff-bluff-ground",
+            "box": [
+              0,
+              0,
+              12,
+              8
+            ]
+          },
+          {
+            "ref": "dot-cliff-old-tree-cast",
+            "box": [
+              2.7390624999999997,
+              2.4365625000000004,
+              1.6630208333333334,
+              0.39982638888888894
+            ]
+          },
+          {
+            "ref": "dot-cliff-old-tree-contact",
+            "box": [
+              2.6986979166666667,
+              2.3060069444444444,
+              0.9768229166666668,
+              0.2855902777777778
+            ]
+          },
+          {
+            "ref": "oak-tree",
+            "box": [
+              2.4,
+              0.16,
+              1.55,
+              2.35
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              8.4,
+              1.45,
+              1.15,
+              0.63
+            ]
+          },
+          {
+            "ref": "flowers",
+            "box": [
+              4.85,
+              1.8,
+              0.85,
+              0.74
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-cast",
+            "box": [
+              2.0,
+              5.1390625,
+              3.0,
+              0.4098611111111111
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-contact",
+            "box": [
+              2.0,
+              5.028715277777778,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-v1-cast",
+            "box": [
+              5.0,
+              5.131180555555556,
+              3.0,
+              0.4098611111111111
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-v1-contact",
+            "box": [
+              5.0,
+              5.020833333333333,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-cast",
+            "box": [
+              8.0,
+              5.1390625,
+              3.0,
+              0.4098611111111111
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-contact",
+            "box": [
+              8.0,
+              5.028715277777778,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-left-cap-cast",
+            "box": [
+              0.7809121621621622,
+              5.234404761904762,
+              1.8851351351351353,
+              0.46113095238095236
+            ]
+          },
+          {
+            "ref": "dot-csh-left-cap-contact",
+            "box": [
+              0.8228040540540541,
+              5.098333333333333,
+              1.4295608108108109,
+              0.29482142857142857
+            ]
+          },
+          {
+            "ref": "dot-csh-right-cap-cast",
+            "box": [
+              10.75,
+              5.234404761904762,
+              1.1440298507462687,
+              0.46113095238095236
+            ]
+          },
+          {
+            "ref": "dot-csh-right-cap-contact",
+            "box": [
+              10.710820895522389,
+              5.098333333333333,
+              1.1205223880597017,
+              0.29482142857142857
+            ]
+          },
+          {
+            "ref": "dot-csh-fallen-scree-cast",
+            "box": [
+              2.61171875,
+              5.7124999999999995,
+              1.552734375,
+              0.17500000000000002
+            ]
+          },
+          {
+            "ref": "dot-csh-fallen-scree-contact",
+            "box": [
+              2.582421875,
+              5.668749999999999,
+              1.48828125,
+              0.10625
+            ]
+          },
+          {
+            "ref": "dot-cliff-slate-strip",
+            "box": [
+              2,
+              2.6,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-v1-strip",
+            "box": [
+              5,
+              2.6,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-strip",
+            "box": [
+              8,
+              2.6,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-left-cap",
+            "box": [
+              0.65,
+              2.77,
+              1.55,
+              2.54
+            ]
+          },
+          {
+            "ref": "dot-cliff-right-cap",
+            "box": [
+              10.75,
+              2.77,
+              1.05,
+              2.54
+            ]
+          },
+          {
+            "ref": "dot-cliff-fallen-scree",
+            "box": [
+              2.6,
+              4.85,
+              1.5,
+              0.9
+            ]
+          },
+          {
+            "ref": "dot-cliff-root-drape",
+            "box": [
+              6.55,
+              3.23,
+              0.72,
+              1.85
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              8.4,
+              4.8,
+              1.05,
+              0.68
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-cliff-bluff-alt-base",
+        "label": "板岩高台 · 一条连续崖缘 · 同槽替换无影",
+        "use": "terrain",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-cliff-bluff-ground",
+            "box": [
+              0,
+              0,
+              12,
+              8
+            ]
+          },
+          {
+            "ref": "oak-tree",
+            "box": [
+              2.4,
+              0.16,
+              1.55,
+              2.35
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              8.4,
+              1.45,
+              1.15,
+              0.63
+            ]
+          },
+          {
+            "ref": "flowers",
+            "box": [
+              4.85,
+              1.8,
+              0.85,
+              0.74
+            ]
+          },
+          {
+            "ref": "dot-cliff-slate-v1-strip",
+            "box": [
+              2,
+              2.6,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-strip",
+            "box": [
+              5,
+              2.6,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-v1-strip",
+            "box": [
+              8,
+              2.6,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-left-cap",
+            "box": [
+              0.65,
+              2.77,
+              1.55,
+              2.54
+            ]
+          },
+          {
+            "ref": "dot-cliff-right-cap",
+            "box": [
+              10.75,
+              2.77,
+              1.05,
+              2.54
+            ]
+          },
+          {
+            "ref": "dot-cliff-fallen-scree",
+            "box": [
+              2.6,
+              4.85,
+              1.5,
+              0.9
+            ]
+          },
+          {
+            "ref": "dot-cliff-root-drape",
+            "box": [
+              6.55,
+              3.23,
+              0.72,
+              1.85
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              8.4,
+              4.8,
+              1.05,
+              0.68
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-cliff-bluff-alt-lit",
+        "label": "板岩高台 · 一条连续崖缘 · 同槽替换有影",
+        "use": "terrain",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-cliff-bluff-ground",
+            "box": [
+              0,
+              0,
+              12,
+              8
+            ]
+          },
+          {
+            "ref": "dot-cliff-old-tree-cast",
+            "box": [
+              2.7390624999999997,
+              2.4365625000000004,
+              1.6630208333333334,
+              0.39982638888888894
+            ]
+          },
+          {
+            "ref": "dot-cliff-old-tree-contact",
+            "box": [
+              2.6986979166666667,
+              2.3060069444444444,
+              0.9768229166666668,
+              0.2855902777777778
+            ]
+          },
+          {
+            "ref": "oak-tree",
+            "box": [
+              2.4,
+              0.16,
+              1.55,
+              2.35
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              8.4,
+              1.45,
+              1.15,
+              0.63
+            ]
+          },
+          {
+            "ref": "flowers",
+            "box": [
+              4.85,
+              1.8,
+              0.85,
+              0.74
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-v1-cast",
+            "box": [
+              2.0,
+              5.131180555555556,
+              3.0,
+              0.4098611111111111
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-v1-contact",
+            "box": [
+              2.0,
+              5.020833333333333,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-cast",
+            "box": [
+              5.0,
+              5.1390625,
+              3.0,
+              0.4098611111111111
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-contact",
+            "box": [
+              5.0,
+              5.028715277777778,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-v1-cast",
+            "box": [
+              8.0,
+              5.131180555555556,
+              3.0,
+              0.4098611111111111
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-v1-contact",
+            "box": [
+              8.0,
+              5.020833333333333,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-left-cap-cast",
+            "box": [
+              0.7809121621621622,
+              5.234404761904762,
+              1.8851351351351353,
+              0.46113095238095236
+            ]
+          },
+          {
+            "ref": "dot-csh-left-cap-contact",
+            "box": [
+              0.8228040540540541,
+              5.098333333333333,
+              1.4295608108108109,
+              0.29482142857142857
+            ]
+          },
+          {
+            "ref": "dot-csh-right-cap-cast",
+            "box": [
+              10.75,
+              5.234404761904762,
+              1.1440298507462687,
+              0.46113095238095236
+            ]
+          },
+          {
+            "ref": "dot-csh-right-cap-contact",
+            "box": [
+              10.710820895522389,
+              5.098333333333333,
+              1.1205223880597017,
+              0.29482142857142857
+            ]
+          },
+          {
+            "ref": "dot-csh-fallen-scree-cast",
+            "box": [
+              2.61171875,
+              5.7124999999999995,
+              1.552734375,
+              0.17500000000000002
+            ]
+          },
+          {
+            "ref": "dot-csh-fallen-scree-contact",
+            "box": [
+              2.582421875,
+              5.668749999999999,
+              1.48828125,
+              0.10625
+            ]
+          },
+          {
+            "ref": "dot-cliff-slate-v1-strip",
+            "box": [
+              2,
+              2.6,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-strip",
+            "box": [
+              5,
+              2.6,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-v1-strip",
+            "box": [
+              8,
+              2.6,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-left-cap",
+            "box": [
+              0.65,
+              2.77,
+              1.55,
+              2.54
+            ]
+          },
+          {
+            "ref": "dot-cliff-right-cap",
+            "box": [
+              10.75,
+              2.77,
+              1.05,
+              2.54
+            ]
+          },
+          {
+            "ref": "dot-cliff-fallen-scree",
+            "box": [
+              2.6,
+              4.85,
+              1.5,
+              0.9
+            ]
+          },
+          {
+            "ref": "dot-cliff-root-drape",
+            "box": [
+              6.55,
+              3.23,
+              0.72,
+              1.85
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              8.4,
+              4.8,
+              1.05,
+              0.68
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-cliff-terrace-base",
+        "label": "沉积岩台地 · 错层与山脚 · 原色无投影",
+        "use": "terrain",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-cliff-terrace-ground",
+            "box": [
+              0,
+              0,
+              12,
+              8
+            ]
+          },
+          {
+            "ref": "oak-tree",
+            "box": [
+              8.7,
+              1.58,
+              1.55,
+              2.35
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              2.5,
+              0.12,
+              1.0,
+              0.58
+            ]
+          },
+          {
+            "ref": "flowers",
+            "box": [
+              5.5,
+              0.28,
+              0.74,
+              0.64
+            ]
+          },
+          {
+            "ref": "dot-cliff-sand-strip",
+            "box": [
+              1.1,
+              1.05,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-sand-v1-strip",
+            "box": [
+              4.1,
+              1.05,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-strip",
+            "box": [
+              5.6,
+              4.22,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-v1-strip",
+            "box": [
+              8.6,
+              4.22,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-sand-left-cap",
+            "box": [
+              0.05,
+              1.22,
+              1.25,
+              2.46
+            ]
+          },
+          {
+            "ref": "dot-cliff-sand-right-cap",
+            "box": [
+              6.85,
+              1.22,
+              1.0,
+              2.46
+            ]
+          },
+          {
+            "ref": "dot-cliff-left-cap",
+            "box": [
+              4.3,
+              4.39,
+              1.5,
+              2.48
+            ]
+          },
+          {
+            "ref": "dot-cliff-right-cap",
+            "box": [
+              11.2,
+              4.39,
+              0.72,
+              2.48
+            ]
+          },
+          {
+            "ref": "dot-cliff-sand-cleft",
+            "box": [
+              3.25,
+              1.48,
+              1.0,
+              2.2
+            ]
+          },
+          {
+            "ref": "dot-cliff-root-drape",
+            "box": [
+              8.2,
+              5.12,
+              0.65,
+              1.62
+            ]
+          },
+          {
+            "ref": "dot-cliff-fallen-scree",
+            "box": [
+              9.75,
+              6.55,
+              1.3,
+              0.8
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              2,
+              3.31,
+              0.94,
+              0.62
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-cliff-terrace-lit",
+        "label": "沉积岩台地 · 错层与山脚 · 独立阴影",
+        "use": "terrain",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-cliff-terrace-ground",
+            "box": [
+              0,
+              0,
+              12,
+              8
+            ]
+          },
+          {
+            "ref": "dot-cliff-old-tree-cast",
+            "box": [
+              9.0390625,
+              3.8565625000000003,
+              1.6630208333333334,
+              0.39982638888888894
+            ]
+          },
+          {
+            "ref": "dot-cliff-old-tree-contact",
+            "box": [
+              8.998697916666666,
+              3.7260069444444444,
+              0.9768229166666668,
+              0.2855902777777778
+            ]
+          },
+          {
+            "ref": "oak-tree",
+            "box": [
+              8.7,
+              1.58,
+              1.55,
+              2.35
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              2.5,
+              0.12,
+              1.0,
+              0.58
+            ]
+          },
+          {
+            "ref": "flowers",
+            "box": [
+              5.5,
+              0.28,
+              0.74,
+              0.64
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-face-cast",
+            "box": [
+              1.1,
+              3.5890625000000003,
+              3.0,
+              0.4177430555555556
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-face-contact",
+            "box": [
+              1.1,
+              3.478715277777778,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-face-v1-cast",
+            "box": [
+              4.1,
+              3.5890625000000003,
+              3.0,
+              0.4177430555555556
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-face-v1-contact",
+            "box": [
+              4.1,
+              3.478715277777778,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-cast",
+            "box": [
+              5.6,
+              6.7590625,
+              3.0,
+              0.4098611111111111
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-contact",
+            "box": [
+              5.6,
+              6.648715277777777,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-v1-cast",
+            "box": [
+              8.6,
+              6.751180555555555,
+              3.0,
+              0.4098611111111111
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-v1-contact",
+            "box": [
+              8.6,
+              6.640833333333333,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-left-cap-cast",
+            "box": [
+              0.07604166666666667,
+              3.6052027027027025,
+              1.521577380952381,
+              0.44878378378378375
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-left-cap-contact",
+            "box": [
+              0.027678571428571434,
+              3.4722297297297295,
+              1.3058035714285716,
+              0.2908783783783784
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-right-cap-cast",
+            "box": [
+              6.844047619047618,
+              3.6011538461538457,
+              1.0773809523809523,
+              0.4573076923076923
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-right-cap-contact",
+            "box": [
+              6.817261904761905,
+              3.4749999999999996,
+              1.0535714285714286,
+              0.29173076923076924
+            ]
+          },
+          {
+            "ref": "dot-csh-left-cap-cast",
+            "box": [
+              4.426689189189189,
+              6.796190476190476,
+              1.8243243243243243,
+              0.4502380952380952
+            ]
+          },
+          {
+            "ref": "dot-csh-left-cap-contact",
+            "box": [
+              4.46722972972973,
+              6.663333333333333,
+              1.3834459459459458,
+              0.28785714285714287
+            ]
+          },
+          {
+            "ref": "dot-csh-right-cap-cast",
+            "box": [
+              11.2,
+              6.796190476190476,
+              0.7844776119402985,
+              0.4502380952380952
+            ]
+          },
+          {
+            "ref": "dot-csh-right-cap-contact",
+            "box": [
+              11.173134328358207,
+              6.663333333333333,
+              0.7683582089552239,
+              0.28785714285714287
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-cleft-cast",
+            "box": [
+              3.2470238095238093,
+              3.6131081081081082,
+              1.2232142857142858,
+              0.40135135135135136
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-cleft-contact",
+            "box": [
+              3.2232142857142856,
+              3.494189189189189,
+              1.0535714285714286,
+              0.26013513513513514
+            ]
+          },
+          {
+            "ref": "dot-csh-fallen-scree-cast",
+            "box": [
+              9.76015625,
+              7.316666666666666,
+              1.345703125,
+              0.15555555555555556
+            ]
+          },
+          {
+            "ref": "dot-csh-fallen-scree-contact",
+            "box": [
+              9.734765625,
+              7.277777777777778,
+              1.28984375,
+              0.09444444444444444
+            ]
+          },
+          {
+            "ref": "dot-cliff-sand-strip",
+            "box": [
+              1.1,
+              1.05,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-sand-v1-strip",
+            "box": [
+              4.1,
+              1.05,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-strip",
+            "box": [
+              5.6,
+              4.22,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-v1-strip",
+            "box": [
+              8.6,
+              4.22,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-sand-left-cap",
+            "box": [
+              0.05,
+              1.22,
+              1.25,
+              2.46
+            ]
+          },
+          {
+            "ref": "dot-cliff-sand-right-cap",
+            "box": [
+              6.85,
+              1.22,
+              1.0,
+              2.46
+            ]
+          },
+          {
+            "ref": "dot-cliff-left-cap",
+            "box": [
+              4.3,
+              4.39,
+              1.5,
+              2.48
+            ]
+          },
+          {
+            "ref": "dot-cliff-right-cap",
+            "box": [
+              11.2,
+              4.39,
+              0.72,
+              2.48
+            ]
+          },
+          {
+            "ref": "dot-cliff-sand-cleft",
+            "box": [
+              3.25,
+              1.48,
+              1.0,
+              2.2
+            ]
+          },
+          {
+            "ref": "dot-cliff-root-drape",
+            "box": [
+              8.2,
+              5.12,
+              0.65,
+              1.62
+            ]
+          },
+          {
+            "ref": "dot-cliff-fallen-scree",
+            "box": [
+              9.75,
+              6.55,
+              1.3,
+              0.8
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              2,
+              3.31,
+              0.94,
+              0.62
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-cliff-terrace-alt-base",
+        "label": "沉积岩台地 · 错层与山脚 · 同槽替换无影",
+        "use": "terrain",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-cliff-terrace-ground",
+            "box": [
+              0,
+              0,
+              12,
+              8
+            ]
+          },
+          {
+            "ref": "oak-tree",
+            "box": [
+              8.7,
+              1.58,
+              1.55,
+              2.35
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              2.5,
+              0.12,
+              1.0,
+              0.58
+            ]
+          },
+          {
+            "ref": "flowers",
+            "box": [
+              5.5,
+              0.28,
+              0.74,
+              0.64
+            ]
+          },
+          {
+            "ref": "dot-cliff-sand-v1-strip",
+            "box": [
+              1.1,
+              1.05,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-sand-strip",
+            "box": [
+              4.1,
+              1.05,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-v1-strip",
+            "box": [
+              5.6,
+              4.22,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-strip",
+            "box": [
+              8.6,
+              4.22,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-sand-left-cap",
+            "box": [
+              0.05,
+              1.22,
+              1.25,
+              2.46
+            ]
+          },
+          {
+            "ref": "dot-cliff-sand-right-cap",
+            "box": [
+              6.85,
+              1.22,
+              1.0,
+              2.46
+            ]
+          },
+          {
+            "ref": "dot-cliff-left-cap",
+            "box": [
+              4.3,
+              4.39,
+              1.5,
+              2.48
+            ]
+          },
+          {
+            "ref": "dot-cliff-right-cap",
+            "box": [
+              11.2,
+              4.39,
+              0.72,
+              2.48
+            ]
+          },
+          {
+            "ref": "dot-cliff-sand-cleft",
+            "box": [
+              3.25,
+              1.48,
+              1.0,
+              2.2
+            ]
+          },
+          {
+            "ref": "dot-cliff-root-drape",
+            "box": [
+              8.2,
+              5.12,
+              0.65,
+              1.62
+            ]
+          },
+          {
+            "ref": "dot-cliff-fallen-scree",
+            "box": [
+              9.75,
+              6.55,
+              1.3,
+              0.8
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              2,
+              3.31,
+              0.94,
+              0.62
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-cliff-terrace-alt-lit",
+        "label": "沉积岩台地 · 错层与山脚 · 同槽替换有影",
+        "use": "terrain",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "dot-cliff-terrace-ground",
+            "box": [
+              0,
+              0,
+              12,
+              8
+            ]
+          },
+          {
+            "ref": "dot-cliff-old-tree-cast",
+            "box": [
+              9.0390625,
+              3.8565625000000003,
+              1.6630208333333334,
+              0.39982638888888894
+            ]
+          },
+          {
+            "ref": "dot-cliff-old-tree-contact",
+            "box": [
+              8.998697916666666,
+              3.7260069444444444,
+              0.9768229166666668,
+              0.2855902777777778
+            ]
+          },
+          {
+            "ref": "oak-tree",
+            "box": [
+              8.7,
+              1.58,
+              1.55,
+              2.35
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              2.5,
+              0.12,
+              1.0,
+              0.58
+            ]
+          },
+          {
+            "ref": "flowers",
+            "box": [
+              5.5,
+              0.28,
+              0.74,
+              0.64
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-face-v1-cast",
+            "box": [
+              1.1,
+              3.5890625000000003,
+              3.0,
+              0.4177430555555556
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-face-v1-contact",
+            "box": [
+              1.1,
+              3.478715277777778,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-face-cast",
+            "box": [
+              4.1,
+              3.5890625000000003,
+              3.0,
+              0.4177430555555556
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-face-contact",
+            "box": [
+              4.1,
+              3.478715277777778,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-v1-cast",
+            "box": [
+              5.6,
+              6.751180555555555,
+              3.0,
+              0.4098611111111111
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-v1-contact",
+            "box": [
+              5.6,
+              6.640833333333333,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-cast",
+            "box": [
+              8.6,
+              6.7590625,
+              3.0,
+              0.4098611111111111
+            ]
+          },
+          {
+            "ref": "dot-csh-slate-face-contact",
+            "box": [
+              8.6,
+              6.648715277777777,
+              3.0,
+              0.26010416666666664
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-left-cap-cast",
+            "box": [
+              0.07604166666666667,
+              3.6052027027027025,
+              1.521577380952381,
+              0.44878378378378375
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-left-cap-contact",
+            "box": [
+              0.027678571428571434,
+              3.4722297297297295,
+              1.3058035714285716,
+              0.2908783783783784
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-right-cap-cast",
+            "box": [
+              6.844047619047618,
+              3.6011538461538457,
+              1.0773809523809523,
+              0.4573076923076923
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-right-cap-contact",
+            "box": [
+              6.817261904761905,
+              3.4749999999999996,
+              1.0535714285714286,
+              0.29173076923076924
+            ]
+          },
+          {
+            "ref": "dot-csh-left-cap-cast",
+            "box": [
+              4.426689189189189,
+              6.796190476190476,
+              1.8243243243243243,
+              0.4502380952380952
+            ]
+          },
+          {
+            "ref": "dot-csh-left-cap-contact",
+            "box": [
+              4.46722972972973,
+              6.663333333333333,
+              1.3834459459459458,
+              0.28785714285714287
+            ]
+          },
+          {
+            "ref": "dot-csh-right-cap-cast",
+            "box": [
+              11.2,
+              6.796190476190476,
+              0.7844776119402985,
+              0.4502380952380952
+            ]
+          },
+          {
+            "ref": "dot-csh-right-cap-contact",
+            "box": [
+              11.173134328358207,
+              6.663333333333333,
+              0.7683582089552239,
+              0.28785714285714287
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-cleft-cast",
+            "box": [
+              3.2470238095238093,
+              3.6131081081081082,
+              1.2232142857142858,
+              0.40135135135135136
+            ]
+          },
+          {
+            "ref": "dot-csh-sand-cleft-contact",
+            "box": [
+              3.2232142857142856,
+              3.494189189189189,
+              1.0535714285714286,
+              0.26013513513513514
+            ]
+          },
+          {
+            "ref": "dot-csh-fallen-scree-cast",
+            "box": [
+              9.76015625,
+              7.316666666666666,
+              1.345703125,
+              0.15555555555555556
+            ]
+          },
+          {
+            "ref": "dot-csh-fallen-scree-contact",
+            "box": [
+              9.734765625,
+              7.277777777777778,
+              1.28984375,
+              0.09444444444444444
+            ]
+          },
+          {
+            "ref": "dot-cliff-sand-v1-strip",
+            "box": [
+              1.1,
+              1.05,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-sand-strip",
+            "box": [
+              4.1,
+              1.05,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-v1-strip",
+            "box": [
+              5.6,
+              4.22,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-slate-strip",
+            "box": [
+              8.6,
+              4.22,
+              3,
+              3
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-cliff-sand-left-cap",
+            "box": [
+              0.05,
+              1.22,
+              1.25,
+              2.46
+            ]
+          },
+          {
+            "ref": "dot-cliff-sand-right-cap",
+            "box": [
+              6.85,
+              1.22,
+              1.0,
+              2.46
+            ]
+          },
+          {
+            "ref": "dot-cliff-left-cap",
+            "box": [
+              4.3,
+              4.39,
+              1.5,
+              2.48
+            ]
+          },
+          {
+            "ref": "dot-cliff-right-cap",
+            "box": [
+              11.2,
+              4.39,
+              0.72,
+              2.48
+            ]
+          },
+          {
+            "ref": "dot-cliff-sand-cleft",
+            "box": [
+              3.25,
+              1.48,
+              1.0,
+              2.2
+            ]
+          },
+          {
+            "ref": "dot-cliff-root-drape",
+            "box": [
+              8.2,
+              5.12,
+              0.65,
+              1.62
+            ]
+          },
+          {
+            "ref": "dot-cliff-fallen-scree",
+            "box": [
+              9.75,
+              6.55,
+              1.3,
+              0.8
+            ]
+          },
+          {
+            "ref": "dot-cliff-moss-flower",
+            "box": [
+              2,
+              3.31,
+              0.94,
+              0.62
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
