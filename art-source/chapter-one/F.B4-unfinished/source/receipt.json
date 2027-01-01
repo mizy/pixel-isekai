@@ -1,0 +1,118 @@
+{
+  "source": {
+    "sha": "5e2b44fe249f7318048659178934854464289092a12f578920ca10ddadbaa6f0",
+    "size": [
+      1316,
+      1195
+    ]
+  },
+  "official": {
+    "sha": "e08b12e8a3a77562981c398ada2a1ccf0424c7b3b1cf4a7c58525bea9387629b",
+    "size": [
+      416,
+      378
+    ]
+  },
+  "preservedOriginalPixels": true,
+  "atlas": {
+    "size": [
+      416,
+      570
+    ],
+    "sha": "e4f6a94709fc468a09b0617e7fb48fcb1a6ff2742f5c5c1f07ccd984bf98209b"
+  },
+  "parts": {
+    "se_head": {
+      "sourceCell": [
+        0,
+        0,
+        658,
+        597
+      ],
+      "crop": [
+        172,
+        142,
+        532,
+        461
+      ],
+      "size": [
+        32,
+        29
+      ],
+      "pivot": [
+        16.0,
+        21.52
+      ],
+      "sha": "87fcb8e329c68aced04ef90691afbfc76f6d0db2f421379140f8122c64843bd7"
+    },
+    "ne_head": {
+      "sourceCell": [
+        658,
+        0,
+        1316,
+        597
+      ],
+      "crop": [
+        105,
+        136,
+        485,
+        477
+      ],
+      "size": [
+        32,
+        29
+      ],
+      "pivot": [
+        16.0,
+        21.52
+      ],
+      "sha": "a0b6397e97da50cf426e3381e26db4e16e23fc42dde2e4912024791e702111a9"
+    },
+    "se_chest": {
+      "sourceCell": [
+        0,
+        597,
+        658,
+        1195
+      ],
+      "crop": [
+        164,
+        120,
+        524,
+        466
+      ],
+      "size": [
+        36,
+        35
+      ],
+      "pivot": [
+        18.0,
+        27.14542857142857
+      ],
+      "sha": "7c2fcdeef42a1481396361a72dab60b8bb89271251ac90f22ecebd8c714bf5f0"
+    },
+    "ne_chest": {
+      "sourceCell": [
+        658,
+        597,
+        1316,
+        1195
+      ],
+      "crop": [
+        133,
+        131,
+        495,
+        465
+      ],
+      "size": [
+        36,
+        33
+      ],
+      "pivot": [
+        18.0,
+        25.56085714285714
+      ],
+      "sha": "0a9c5b05f1bec3bf987829397f07e4fc74bcdbd277fc0532b561129517ccf46f"
+    }
+  }
+}

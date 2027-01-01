@@ -1,0 +1,4423 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "kind": "unfinished_self",
+  "source": "public/assets/monsters/rigs/unfinished_self-e08b12e8a3a7.png",
+  "sha": "e08b12e8a3a77562981c398ada2a1ccf0424c7b3b1cf4a7c58525bea9387629b",
+  "atlas": "e4f6a94709fc468a09b0617e7fb48fcb1a6ff2742f5c5c1f07ccd984bf98209b",
+  "rootMaxs": {
+    "root": 0,
+    "maxUntouchedBootChange": 0
+  },
+  "originalPixels": {
+    "untouched": 1692,
+    "changed": 0,
+    "targetEndpoints": 24,
+    "targetEndpointMismatches": 0
+  },
+  "weapon": {
+    "maxHiltDistance": 0,
+    "maxHammerHandLateral": 0,
+    "maxHammerHandAxial": 0
+  },
+  "armFit": {
+    "before": 0,
+    "after": 0,
+    "keys": 0,
+    "unreachable": 0,
+    "maxExcess": 0
+  },
+  "takes": {
+    "down": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "9aa3deaae8361e1dc400647c2e5473f0663395905fff24a5b365cf4a94ac2b97",
+        "bbox": [
+          112,
+          88,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.847,
+          -15.932000000000002
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 30,
+        "unique": 15,
+        "mid": "40d0f628e87c21f322cf866799e60cd8c95a4b5f083ba12df3d6df9022d416e6",
+        "bbox": [
+          110,
+          86,
+          166,
+          178
+        ],
+        "headYRange": [
+          -17.189,
+          -16.290000000000003
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "a9b112c1ef53b1d9ad6bfc3ab5f8aa45139b8b06711e41cb0996c92252450c01",
+        "bbox": [
+          112,
+          89,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.83489711161091
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "20641a9164f444f67919b815731e6265588a99b2b1d91b226f80a2a60a162c8b",
+        "bbox": [
+          111,
+          89,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.83489711161091
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "ac9111db5cd74b6376081004479f9041721003215dc26b901288af46e88bff32",
+        "bbox": [
+          111,
+          89,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.410637453603123,
+          -16.28479606056852
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 22,
+        "unique": 17,
+        "mid": "c3a5ac7bebfb01aa6efcd3af1510dfcd6660716e991e7a6915c6ceb997c7c39d",
+        "bbox": [
+          112,
+          89,
+          165,
+          186
+        ],
+        "headYRange": [
+          -16.4,
+          -8.854259923085381
+        ]
+      },
+      "copy_normal": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "3021aeaa6bce30c82dd863fa02055cadfddad845dd508b9b7e346e179cb2f9fa",
+        "bbox": [
+          111,
+          89,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.02621686307341
+        ]
+      },
+      "brush_windup": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "c710067d7da41a4941b88fc96086bf7aa48a31ad210f9c81446fa45e975fce77",
+        "bbox": [
+          102,
+          87,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.870954929380186,
+          -16.4
+        ]
+      },
+      "brush_mark": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "92404d3bae64ca496458fc75bfe831b829990c0e034c9ba4e7583182a87df343",
+        "bbox": [
+          112,
+          89,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.941434592216087
+        ]
+      },
+      "paper_loss": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "6773a0a2d69163269b9cf126e99c0ae902a4a8c680e8f4887377a8e0d6e934d2",
+        "bbox": [
+          111,
+          89,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.392095009012344
+        ]
+      },
+      "restore_settle": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "cbd40489f634ad5a21343192851739b5a295cab96f7c5c85bac0b9d2fb6d6209",
+        "bbox": [
+          112,
+          89,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.946162210220304
+        ]
+      },
+      "sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "6da234205b959e05cdb82604011e2334e410189b07ba30b2cc8eb78fcda0f446",
+        "bbox": [
+          112,
+          89,
+          176,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.83489711161091
+        ]
+      },
+      "sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "5a2ac210ac0c8d0f22387341614008ece9f8b6ceabc3e7cd9d9b1058e1bce916",
+        "bbox": [
+          111,
+          89,
+          176,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.83489711161091
+        ]
+      },
+      "phase2_sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "ec2df7a5d96e9232caef07c392369c669429b7f20fad6ec3152e85b3003dfdad",
+        "bbox": [
+          111,
+          89,
+          176,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.83489711161091
+        ]
+      },
+      "phase2_sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "59e8723bce7c8a35debaa0537c1717953d2ad483443c7547bdf9c693776bd6a6",
+        "bbox": [
+          112,
+          89,
+          176,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.83489711161091
+        ]
+      },
+      "staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "3d9ae6c1b1e101f8dfd1caf0b5a36bb7d3b81a0df6c28efd896d5187c66fd153",
+        "bbox": [
+          100,
+          88,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.675075272500933,
+          -16.4
+        ]
+      },
+      "staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "e32629ee2ea7f305384246e03264bdcc8f6599172c2ce24a72c7c5651c73b4d6",
+        "bbox": [
+          100,
+          88,
+          175,
+          178
+        ],
+        "headYRange": [
+          -16.675075272500933,
+          -16.351177293250657
+        ]
+      },
+      "phase2_staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "f7b6c054bf00874cb0c02c5a04a142ff61476dc7d692992775bd897ec03f6858",
+        "bbox": [
+          95,
+          88,
+          170,
+          178
+        ],
+        "headYRange": [
+          -16.675075272500933,
+          -16.4
+        ]
+      },
+      "phase2_staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "d217339a9bd277e7ddb0e9ba343f5d43d9306211dd5a298db6b26e1de5cda6b2",
+        "bbox": [
+          100,
+          88,
+          175,
+          178
+        ],
+        "headYRange": [
+          -16.675075272500933,
+          -16.351177293250657
+        ]
+      },
+      "bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "14ef1191eebc69be0bbea09d7ee6b3fa50b09aa2d98bec1746d3316f63175b36",
+        "bbox": [
+          95,
+          88,
+          170,
+          178
+        ],
+        "headYRange": [
+          -16.86411841466219,
+          -16.4
+        ]
+      },
+      "bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "4de476801237bd3fc99ab9965f3d782813747f835ec7922bad49ca85bb2ad3c3",
+        "bbox": [
+          95,
+          87,
+          176,
+          178
+        ],
+        "headYRange": [
+          -16.899972343691594,
+          -16.4
+        ]
+      },
+      "phase2_bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "6ebe1773d985c7908233fbbca0de63e60ea10cd0c2337f89f8f97b06cfd33a04",
+        "bbox": [
+          92,
+          88,
+          170,
+          178
+        ],
+        "headYRange": [
+          -16.86411841466219,
+          -16.4
+        ]
+      },
+      "phase2_bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "09b20336905266b76bdfb187f665692d4739c34dd08ef94059f364081292ac42",
+        "bbox": [
+          94,
+          87,
+          176,
+          178
+        ],
+        "headYRange": [
+          -16.899972343691594,
+          -16.4
+        ]
+      },
+      "fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "ad0b27d9815d928b2614b1f812a34ba11d5afb3fb53637383ca5938be5f92f3d",
+        "bbox": [
+          102,
+          89,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.141023452642457
+        ]
+      },
+      "fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "e8ecf91b352f2d3e91e99bda39a6c4da2676d3c697f6fa9758c088f11da3664f",
+        "bbox": [
+          101,
+          89,
+          180,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.141023452642457
+        ]
+      },
+      "phase2_fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "c372d09f36e78dc009bc0358b8d4a1b23763936dcbcadc654da3e56ae24d6d30",
+        "bbox": [
+          99,
+          89,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.141023452642457
+        ]
+      },
+      "phase2_fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "2547ba7c4244e0a7ba67b0d833cea093b8e1f9b343f7240cdba20f882872c110",
+        "bbox": [
+          101,
+          89,
+          180,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.141023452642457
+        ]
+      },
+      "recovery": {
+        "frames": 17,
+        "fps": 12.307692307692307,
+        "unique": 17,
+        "mid": "f38a4e4ca897017cada809e46164f6f84729cc68d62fb3a4c5f3b2e9b794c7d3",
+        "bbox": [
+          112,
+          89,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.946162210220304
+        ]
+      }
+    },
+    "se": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "9a82cc335b23a8982f36e059f788d64b945bd3c72a5f3c764080296c11f52cc0",
+        "bbox": [
+          98,
+          99,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.84672090029999,
+          -15.928601693451412
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 30,
+        "unique": 15,
+        "mid": "e540277f16b3f528aaaf860068e23d7130d5f29e4498e4f2acf4ff4129345f19",
+        "bbox": [
+          98,
+          98,
+          168,
+          178
+        ],
+        "headYRange": [
+          -17.18872090029999,
+          -16.286601693451413
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "90dc1c7752e028a9e8f6cd88f8f8ac7bb17db87ec3f692091e664183bfe36e36",
+        "bbox": [
+          101,
+          100,
+          168,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "321ef8604c025afdf39e286203fbe6fefc171e2f9d1c9004aabd8aba10c44527",
+        "bbox": [
+          99,
+          100,
+          168,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "386dc5d519a671adbd11ed7ade5ef5cc2f7c08fd52075047d7b516b3d515e59f",
+        "bbox": [
+          100,
+          100,
+          168,
+          178
+        ],
+        "headYRange": [
+          -16.40702457821054,
+          -16.293842312130927
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 22,
+        "unique": 17,
+        "mid": "dead90dd275edad21a986ef5c71267d0bd3ba51293210b68d63b5dfe744427ca",
+        "bbox": [
+          98,
+          100,
+          166,
+          187
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -8.863306174647786
+        ]
+      },
+      "copy_normal": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "6e405351777d35bb860ff8495610a54622ecd9e72cf024b3a23900e38ba62fdc",
+        "bbox": [
+          99,
+          100,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.029357559436775
+        ]
+      },
+      "brush_windup": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "d3f835ce6255b3818cb9229015e2324709bdb309486d787f7cf832f2e19544b7",
+        "bbox": [
+          101,
+          99,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.87615435484712,
+          -16.400000000000002
+        ]
+      },
+      "brush_mark": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "93f792c7217800551569b7cdde163c7d48379bdb72144c727b68a9e9359e36fb",
+        "bbox": [
+          99,
+          100,
+          167,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.935894692085306
+        ]
+      },
+      "paper_loss": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "35ef5a2ff2da3e431366218e0fb670a5b31b81743204f79e4fce6f8a5fd6d9fe",
+        "bbox": [
+          98,
+          100,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.40114126057475
+        ]
+      },
+      "restore_settle": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "b96719e1855fd138061d96da714d7d3b18397e8871ff6a7c3c1297c7f2193672",
+        "bbox": [
+          101,
+          100,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.943893742934641
+        ]
+      },
+      "sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "4fcd97b73ad4c2acc2697961e3c54ccdff10a568ab2e32781bc90aeacddf837e",
+        "bbox": [
+          101,
+          100,
+          177,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "84cd88b4ba7a000ed21d5a87fd2215d9c4df9c9133ff425a572f6172183b1a68",
+        "bbox": [
+          99,
+          100,
+          180,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "phase2_sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "74c9f8b88c079c36e4ff7e9316c90dd740a6d14f2617a31fd03737dfefa0f523",
+        "bbox": [
+          101,
+          100,
+          177,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "phase2_sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "c02c7c3ed1e8dfae7d62fb56029f3902fa3acd619f045eaebace4fcd9c306a0c",
+        "bbox": [
+          99,
+          100,
+          180,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "73e4c09e6731fcca30b2c5c4e8cf5c599c7652cc29e63245976c9a36cfeb59af",
+        "bbox": [
+          101,
+          99,
+          172,
+          178
+        ],
+        "headYRange": [
+          -16.648219867296184,
+          -16.400000000000002
+        ]
+      },
+      "staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "ccbe72293ce84831b66d431cca4bac6bb5048a3ac331b95c372e343155b6612f",
+        "bbox": [
+          100,
+          99,
+          179,
+          178
+        ],
+        "headYRange": [
+          -16.648219867296184,
+          -16.30728015984693
+        ]
+      },
+      "phase2_staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "d7998e6a5052a498f93a43eb8497e5a22a074861156c3f66cf9e79b80bd6ae06",
+        "bbox": [
+          101,
+          99,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.648219867296184,
+          -16.400000000000002
+        ]
+      },
+      "phase2_staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "1e330be584550fdb577878a4c5ec4c5e17226dcb6e6d0968264e4a541c3abc54",
+        "bbox": [
+          99,
+          99,
+          179,
+          178
+        ],
+        "headYRange": [
+          -16.648219867296184,
+          -16.30728015984693
+        ]
+      },
+      "bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "6ad800ac83d8b1ab5ff4853b78163cab14abbfde62be666edeac90236b75f7d9",
+        "bbox": [
+          101,
+          98,
+          168,
+          178
+        ],
+        "headYRange": [
+          -16.884114583969797,
+          -16.400000000000002
+        ]
+      },
+      "bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "2e3b4228a97fb0a709d788c6759b242f7df4663d6ecd1975298e5d1de8652e3d",
+        "bbox": [
+          98,
+          98,
+          181,
+          178
+        ],
+        "headYRange": [
+          -16.900315894996208,
+          -16.400000000000002
+        ]
+      },
+      "phase2_bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "fb8c2a2266504c4c256a89b7d9bd4384f808c4ffa7496058ea1cdd15ac58e503",
+        "bbox": [
+          101,
+          98,
+          168,
+          178
+        ],
+        "headYRange": [
+          -16.884114583969797,
+          -16.400000000000002
+        ]
+      },
+      "phase2_bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "48089281cb7ca16384cec4d753bc3eeff77be7b792ebe9cb6feb7ac756404dfa",
+        "bbox": [
+          98,
+          98,
+          181,
+          178
+        ],
+        "headYRange": [
+          -16.900315894996208,
+          -16.400000000000002
+        ]
+      },
+      "fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "4ff0e48f2398bfb23db3df0e496136a0d716e2a0a80b420a4b9293481945281a",
+        "bbox": [
+          101,
+          100,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.13762161548667
+        ]
+      },
+      "fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "f1d3682f44806c7af01962b18acf45204c1f71bd83403b08c5b4b5ece1be0529",
+        "bbox": [
+          100,
+          100,
+          187,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.13762161548667
+        ]
+      },
+      "phase2_fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "686779ee548e78f1221e5895d21e3f18f2a6addb8b90c1e33ec61e61c73a1f06",
+        "bbox": [
+          101,
+          100,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.13762161548667
+        ]
+      },
+      "phase2_fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "aa684278877837c46fffc32d6e736f67f40d20b033c85290c614cec06cccd033",
+        "bbox": [
+          99,
+          100,
+          187,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.13762161548667
+        ]
+      },
+      "recovery": {
+        "frames": 17,
+        "fps": 12.307692307692307,
+        "unique": 17,
+        "mid": "8e0b4aa25ff9eea5cc4b1c09401dec839af670b20ab221c40761558fcde1f8ad",
+        "bbox": [
+          101,
+          100,
+          167,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.943893742934641
+        ]
+      }
+    },
+    "right": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "b7d961eb50b89d8908ea23c403ff328ab74725dcd394508f05a00f85eb87d71b",
+        "bbox": [
+          94,
+          87,
+          161,
+          178
+        ],
+        "headYRange": [
+          -16.846667362992296,
+          -15.92481728918079
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 30,
+        "unique": 15,
+        "mid": "09a375857c1f1b8dd88797e5b2b6b908b47d732eb0b9acafd3b51ca4afc7ee9a",
+        "bbox": [
+          94,
+          86,
+          162,
+          178
+        ],
+        "headYRange": [
+          -17.188667362992298,
+          -16.28281728918079
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "8d0655e253dcee182b37cc977a9b2a527ef8c713aafd0849ca01d47b5554da40",
+        "bbox": [
+          96,
+          89,
+          164,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.82648859761006
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "05549f6b4c21673d8cec635716cc57819dff1816a60fb1c64bde4aae8a2bcc20",
+        "bbox": [
+          96,
+          89,
+          164,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.82648859761006
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "8ba698722717321dea98b6611517e4f6bac12f40851101461279db0f9aa73d79",
+        "bbox": [
+          96,
+          89,
+          162,
+          178
+        ],
+        "headYRange": [
+          -16.4056443807371,
+          -16.29871337066453
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 22,
+        "unique": 17,
+        "mid": "ffa52669f8b5097c955d1490dfd38f1e66bbf3f8003393560f36c63356599192",
+        "bbox": [
+          94,
+          89,
+          160,
+          187
+        ],
+        "headYRange": [
+          -16.4,
+          -8.868177233181388
+        ]
+      },
+      "copy_normal": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "c6dab560e7b6cf7f5f53ddf8a9874cae4b6a36ed221ce3ef52696e12a78117d0",
+        "bbox": [
+          96,
+          89,
+          161,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.975258119538807
+        ]
+      },
+      "brush_windup": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "4fc1bf35531ea5307a0fd9e4901d6f5cbded9ecb2ea65ced57fc7b5f916fc65a",
+        "bbox": [
+          96,
+          87,
+          160,
+          178
+        ],
+        "headYRange": [
+          -16.863600581680284,
+          -16.4
+        ]
+      },
+      "brush_mark": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "ed2c677bd55bf1eb9dd30c40f4aaa97e79b29877f0832506945e53016b2f0161",
+        "bbox": [
+          95,
+          89,
+          161,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.90530899972494
+        ]
+      },
+      "paper_loss": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "1bab4852723fde9a5d9b6c0824f3ebbcd42e915ef6d9ad79811544f08f8ad410",
+        "bbox": [
+          94,
+          89,
+          160,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.406012319108351
+        ]
+      },
+      "restore_settle": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "4c467579a597924d874759118ffe17182b0648a81a31b45adc78025061f06738",
+        "bbox": [
+          96,
+          89,
+          161,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.942672260550054
+        ]
+      },
+      "sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "84d878a2f0da2dcc0d7e0d30ccd5f41a2e97aee6bee70fcaff3b0b471c0f696f",
+        "bbox": [
+          96,
+          89,
+          170,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.82648859761006
+        ]
+      },
+      "sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "bdff95c9f35d431cbd989f233672b16312e1b7b8e565d96d1c6b87e319b3f3b3",
+        "bbox": [
+          96,
+          89,
+          175,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.82648859761006
+        ]
+      },
+      "phase2_sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "a8136ed227d33cbf6f9199545633921e87052a0647d0f8d00362a5c674ab8597",
+        "bbox": [
+          96,
+          89,
+          170,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.82648859761006
+        ]
+      },
+      "phase2_sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "997945de399f987674f83f45e74a156d0e1b4c550d21635efffe75855d743c13",
+        "bbox": [
+          95,
+          89,
+          175,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.82648859761006
+        ]
+      },
+      "staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "7fbe14187f0d449e87fea8d01c6bae7c91291224916410d9c44d5f9c66e7f57b",
+        "bbox": [
+          96,
+          88,
+          167,
+          178
+        ],
+        "headYRange": [
+          -16.635002077402177,
+          -16.4
+        ]
+      },
+      "staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "2971dfeaef793bb2a9d91a3bf355d05741e621fc83ef4f546398d09cf4253c3d",
+        "bbox": [
+          96,
+          88,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.635002077402177,
+          -16.28312596446327
+        ]
+      },
+      "phase2_staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "c5b96b2d1c8bb087dc5e2abe8f37bafea6ca007310096c717a0f31aec20c0f6c",
+        "bbox": [
+          96,
+          88,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.635002077402177,
+          -16.4
+        ]
+      },
+      "phase2_staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "ef7b29c471af84d448d69f1235a2351fdd375f72c3d9f0ea72fed466df07cfcf",
+        "bbox": [
+          96,
+          88,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.635002077402177,
+          -16.28312596446327
+        ]
+      },
+      "bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "8d3b4b90f8ad59f7e2d1d05a3c14fcad478148635ef1fc384617fd40d6b1ad55",
+        "bbox": [
+          96,
+          87,
+          163,
+          178
+        ],
+        "headYRange": [
+          -16.891020176576262,
+          -16.4
+        ]
+      },
+      "bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "34733f9245079fde3c9e83e3bbb6f8e8dea78c6f7ade854d8f28b66f5405acc8",
+        "bbox": [
+          95,
+          87,
+          176,
+          178
+        ],
+        "headYRange": [
+          -16.900719805834736,
+          -16.4
+        ]
+      },
+      "phase2_bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "d8929bdd05ec493880fed491ecc797a5b483764f99b3218eed655ddd120f4c6a",
+        "bbox": [
+          96,
+          87,
+          163,
+          178
+        ],
+        "headYRange": [
+          -16.891020176576262,
+          -16.4
+        ]
+      },
+      "phase2_bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "8ea6dde785dca48f70f79614b90d9a85658a62eaed94028777c03cbeb3f047a8",
+        "bbox": [
+          94,
+          87,
+          176,
+          178
+        ],
+        "headYRange": [
+          -16.900719805834736,
+          -16.4
+        ]
+      },
+      "fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "9288f9af3963a0bdae712776b0579f2f379320e1321dd6fe0ffcc0d4a630a593",
+        "bbox": [
+          96,
+          89,
+          164,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.135789857018164
+        ]
+      },
+      "fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "e4bb22ae051c7b0d42be24aa1c5cf959cd923a6375d64308bb3744bc44f34a6e",
+        "bbox": [
+          96,
+          89,
+          184,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.135789857018164
+        ]
+      },
+      "phase2_fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "c93cff64246872ee8472553f48d675580bc523ce9e34a96a0dadacfd2e492735",
+        "bbox": [
+          96,
+          89,
+          164,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.135789857018164
+        ]
+      },
+      "phase2_fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "ca10c6f7ef7230ee95369fb8309d05dc1d8e6f1d177bb00bcad74efc6b68f96a",
+        "bbox": [
+          96,
+          89,
+          184,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.135789857018164
+        ]
+      },
+      "recovery": {
+        "frames": 17,
+        "fps": 12.307692307692307,
+        "unique": 17,
+        "mid": "e79e403d62077f5c98f0f7a418dfb24bfb8a01e54f49d62be7519791177187b1",
+        "bbox": [
+          96,
+          89,
+          162,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.942672260550054
+        ]
+      }
+    },
+    "ne": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "cead376e5ba77a9036ddedb8b7574500bdbcff747c779c87f8d279862269d82a",
+        "bbox": [
+          117,
+          99,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.84672090029999,
+          -15.928601693451412
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 30,
+        "unique": 15,
+        "mid": "230bb5dc9b54372f727b1fe98c8dfad93abe8c53eb05766163d0fcdef52869da",
+        "bbox": [
+          117,
+          98,
+          168,
+          178
+        ],
+        "headYRange": [
+          -17.18872090029999,
+          -16.286601693451413
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "209ca3bb9188170f4543cae60077a2f430fb026a61be1bc375775b71a5b9c9e8",
+        "bbox": [
+          117,
+          100,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "a2ee5ed8f742f7f871de9ca46fa75b4566d8ad6a7a71d3e16a4fa3807a3e7153",
+        "bbox": [
+          117,
+          100,
+          167,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "3bbc1ce764127509fa8e023e6f8da8516792ff3f693154227b26acfd7da5e3cc",
+        "bbox": [
+          117,
+          100,
+          168,
+          178
+        ],
+        "headYRange": [
+          -16.40702457821054,
+          -16.293842312130927
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 22,
+        "unique": 17,
+        "mid": "bc4cc185711c10d5f24e93d7adba9926b4b28c861869d66b534e3b1ba6eb3486",
+        "bbox": [
+          117,
+          100,
+          166,
+          187
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -8.863306174647786
+        ]
+      },
+      "copy_normal": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "5569fd7da7adb4bade5501d3fa84d82a05dfaf9b4ab09ab0e65578609d2a6f10",
+        "bbox": [
+          117,
+          100,
+          167,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.029357559436775
+        ]
+      },
+      "brush_windup": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "849a7126d6f5085398854d58f4544a65372dd4dd79da78dfe1d014b61c7efe79",
+        "bbox": [
+          117,
+          99,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.87615435484712,
+          -16.400000000000002
+        ]
+      },
+      "brush_mark": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "ee143556e6679c4e173f2af514c59c1b7d49e2c4a98f8c0225829f5a46371870",
+        "bbox": [
+          106,
+          100,
+          167,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.935894692085306
+        ]
+      },
+      "paper_loss": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "1e968c403ef3f739a4f0e2b5d4a7fff78a9aedf70979eb6531a10f86bf907a99",
+        "bbox": [
+          117,
+          100,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.40114126057475
+        ]
+      },
+      "restore_settle": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "93427d64e5b6feaaf7d5c8ee0d584e23789c030d0f5d9f51026af99f6c1f6bd8",
+        "bbox": [
+          117,
+          100,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.943893742934641
+        ]
+      },
+      "sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "ef4f9faf0f8093a076848d30413c5f2eb165c533c39563ab0c6fdc9646fe3026",
+        "bbox": [
+          117,
+          100,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "421be2a886f249f72240ee5a5788f1c3748702568e2e1e358cca0a411a271a04",
+        "bbox": [
+          117,
+          100,
+          172,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "phase2_sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "f1138adea3c402e2ca538eabcb041eb1c9eb90baeb302653ed192752dc62f0a2",
+        "bbox": [
+          117,
+          100,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "phase2_sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "fb41fc322540b5330f2ca084c7c6fde975a226bfe36764fa842b80a64b5e4c7d",
+        "bbox": [
+          117,
+          100,
+          172,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "a2adade05aa7e657470a6c055ade7d0250c3eafcdcc9b4f0f3cb404276e53ddd",
+        "bbox": [
+          117,
+          99,
+          172,
+          178
+        ],
+        "headYRange": [
+          -16.682467287900856,
+          -16.400000000000002
+        ]
+      },
+      "staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "8ecb7dea1dcf987b1b482e22e801096289fdb9159b527f26fbca16d0188fc007",
+        "bbox": [
+          107,
+          99,
+          173,
+          178
+        ],
+        "headYRange": [
+          -16.682467287900856,
+          -16.37050959004651
+        ]
+      },
+      "phase2_staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "adbf1543a6198bfe0fb135935617776d55cc112be79b653759e17f6ccf738f1f",
+        "bbox": [
+          117,
+          99,
+          172,
+          178
+        ],
+        "headYRange": [
+          -16.682467287900856,
+          -16.400000000000002
+        ]
+      },
+      "phase2_staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "8742283b6c31373bf1589e1118f5844b0ff84c1f86a0e84681d03ca6b0dea51e",
+        "bbox": [
+          116,
+          99,
+          173,
+          178
+        ],
+        "headYRange": [
+          -16.682467287900856,
+          -16.37050959004651
+        ]
+      },
+      "bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "19159015dea8e3ad714a294b4b9aed0f137bf66abea009ab39a77dad33bb5427",
+        "bbox": [
+          117,
+          99,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.90013680969279,
+          -16.400000000000002
+        ]
+      },
+      "bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "5071ee6c82666277cecd903fc1f48637aa3fa35ac08574ffa68a49d430ff4263",
+        "bbox": [
+          117,
+          99,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.900320626302126,
+          -16.400000000000002
+        ]
+      },
+      "phase2_bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "d7e5a21a72eedeab7d8300df52fc754f3e4034e2361d14ca597ee98bfe52cfd6",
+        "bbox": [
+          117,
+          99,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.90013680969279,
+          -16.400000000000002
+        ]
+      },
+      "phase2_bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "c860c1b0a3b748de0ddd8cff157a488578673d5554cb9577b5bd5936ad6ee84d",
+        "bbox": [
+          117,
+          99,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.900320626302126,
+          -16.400000000000002
+        ]
+      },
+      "fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "a56d9206f68a83beb5a8d93742f8bb55ea641dacfa1b0edb5701a44cd3fabaed",
+        "bbox": [
+          117,
+          100,
+          171,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.14720221946782
+        ]
+      },
+      "fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "662e91cbb2866e3c2152d8de49c6fddedbb764313a99072a5405d54e396946c7",
+        "bbox": [
+          117,
+          100,
+          180,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.14720221946782
+        ]
+      },
+      "phase2_fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "d870344b58e756986c85ea6009fc1efbbcb14551d35bf8c622dcb8f6f7983aa7",
+        "bbox": [
+          117,
+          100,
+          171,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.14720221946782
+        ]
+      },
+      "phase2_fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "b8c6f79ef5a96505933631d05a4462293b094be0018b4163245d69d707561bdc",
+        "bbox": [
+          117,
+          100,
+          180,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.14720221946782
+        ]
+      },
+      "recovery": {
+        "frames": 17,
+        "fps": 12.307692307692307,
+        "unique": 17,
+        "mid": "5ed3609b812c17d782d9bc437a833a6a9c7661c6d06475cf3119f18d51505e23",
+        "bbox": [
+          117,
+          100,
+          167,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.943893742934641
+        ]
+      }
+    },
+    "up": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "2670e1d456a676632482ccbea5d60f125ccd8c113be42b40b6c6e21e0ccbc05a",
+        "bbox": [
+          117,
+          88,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.847,
+          -15.932000000000002
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 30,
+        "unique": 15,
+        "mid": "069c43056458c5d4fa6b006797fe4b1ed5861f23e43bcca72ed90900ffb69a01",
+        "bbox": [
+          116,
+          86,
+          165,
+          178
+        ],
+        "headYRange": [
+          -17.189,
+          -16.290000000000003
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "ee2e5b3b53e19a98993234e1ee7bc2c84becb9264028240dd26964ddca45c94f",
+        "bbox": [
+          117,
+          89,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.83489711161091
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "4d7f63da2a8cbe2486639e2b341be7cbc0d9f6dae37c1ef897ce80d01238719c",
+        "bbox": [
+          117,
+          89,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.83489711161091
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "efabf070abf894106ef459ea66dccf93f42711b443fc8d85ceb7c5928ba3ab53",
+        "bbox": [
+          116,
+          89,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.410637453603123,
+          -16.28479606056852
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 22,
+        "unique": 17,
+        "mid": "488acb5155c1929c88b388b1d35671aac641487dea777ab0e204a2d5f3ddedc8",
+        "bbox": [
+          117,
+          89,
+          163,
+          187
+        ],
+        "headYRange": [
+          -16.4,
+          -8.854259923085381
+        ]
+      },
+      "copy_normal": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "b81f94fc4e5574d52510c8fc0e72fd7d66d63e66405870e9f3faf01c9d38e1ba",
+        "bbox": [
+          117,
+          89,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.02621686307341
+        ]
+      },
+      "brush_windup": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "c701922048e5cc9fc1576ca0d6f43e9caafe9492cff62050d1fcafafddd4abd2",
+        "bbox": [
+          117,
+          88,
+          164,
+          178
+        ],
+        "headYRange": [
+          -16.870954929380186,
+          -16.4
+        ]
+      },
+      "brush_mark": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "8c51d07e6316d5aec8fb7e9cea596d8ce7d2df4618421e0df55e3efc75e383bc",
+        "bbox": [
+          106,
+          89,
+          163,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.941434592216087
+        ]
+      },
+      "paper_loss": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "cf8091163b2433ff621df48371ee97907216d5fea663d3e26198564170efd76d",
+        "bbox": [
+          116,
+          89,
+          163,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.392095009012344
+        ]
+      },
+      "restore_settle": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "2cba33873bff071dcd1ec5426e81dd21bfc296c874d22580084eaec5e45bb7eb",
+        "bbox": [
+          117,
+          89,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.946162210220304
+        ]
+      },
+      "sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "ad4c1af48c30f462485d818b454d2efc503025af5ac9531363d97a028ecc333b",
+        "bbox": [
+          115,
+          89,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.83489711161091
+        ]
+      },
+      "sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "e7ebfd680d7113efe126224242babeb3c5c048aca357db9b928f8d53f44dd487",
+        "bbox": [
+          115,
+          89,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.83489711161091
+        ]
+      },
+      "phase2_sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "b50924054a6d4b07ca6499d537c58aee1b2b89b30b85beee85f4856c22ce56c0",
+        "bbox": [
+          115,
+          89,
+          163,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.83489711161091
+        ]
+      },
+      "phase2_sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "8d1607f3849c6cf0fb20ca91669bf3b44d45b2772f4cd543676cc9e6bd7fc0ea",
+        "bbox": [
+          115,
+          89,
+          166,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.83489711161091
+        ]
+      },
+      "staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "f9c63273c932b76725e97b3a885b10b1b2d5adec4ad0e34a1de5f4af2ccc5696",
+        "bbox": [
+          117,
+          88,
+          163,
+          178
+        ],
+        "headYRange": [
+          -16.675075272500933,
+          -16.4
+        ]
+      },
+      "staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "e6993ef9d24cfe76a8d7955b8657f22ff6a4384085282a51e022df3ebea14176",
+        "bbox": [
+          104,
+          88,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.675075272500933,
+          -16.351177293250657
+        ]
+      },
+      "phase2_staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "9ac88931eb483e925b72ce481eaca7a0ead65633ee8740c22fd06cb69324c2e1",
+        "bbox": [
+          117,
+          88,
+          163,
+          178
+        ],
+        "headYRange": [
+          -16.675075272500933,
+          -16.4
+        ]
+      },
+      "phase2_staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "e83eac76660d2128a065e40358be2f449bea651c49d328d7763a0791288d02eb",
+        "bbox": [
+          112,
+          88,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.675075272500933,
+          -16.351177293250657
+        ]
+      },
+      "bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "d5f3f4acca9213ed523151ab7557feed12da13ae16e1d71aa02d34c87de212ca",
+        "bbox": [
+          117,
+          87,
+          163,
+          178
+        ],
+        "headYRange": [
+          -16.86411841466219,
+          -16.4
+        ]
+      },
+      "bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "db139bbf1dd9a004b9b2800b601c1b29f750fc461cf4319dd4b44b04712bd5e1",
+        "bbox": [
+          115,
+          87,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.899972343691594,
+          -16.4
+        ]
+      },
+      "phase2_bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "b034dfe57ef44b2c397da1321e7a2d47138190f96e945d31eaf4e794419bd87b",
+        "bbox": [
+          117,
+          87,
+          163,
+          178
+        ],
+        "headYRange": [
+          -16.86411841466219,
+          -16.4
+        ]
+      },
+      "phase2_bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "4b9e08a77cb4f7226095d15cf4c06afbd502e3c2697effa8fa2065c36a2f51c7",
+        "bbox": [
+          115,
+          87,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.899972343691594,
+          -16.4
+        ]
+      },
+      "fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "df90b9d89c1a18771cab212239b54a81101c0348e26c48074d5176ba3125da91",
+        "bbox": [
+          114,
+          89,
+          163,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.141023452642457
+        ]
+      },
+      "fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "e365be73a4167512a5e230b954108c2880b5eead8e6dc5200b72f053500dfa1e",
+        "bbox": [
+          111,
+          89,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.141023452642457
+        ]
+      },
+      "phase2_fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "95fe5f8829e3cb00b3298f4962ee84817f29aa192cdd586cebd31f2a85851186",
+        "bbox": [
+          113,
+          89,
+          163,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.141023452642457
+        ]
+      },
+      "phase2_fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "3404754f687335102b7ee95ea22e87e4786db77b6e90bffa4c620cbdf127317d",
+        "bbox": [
+          111,
+          89,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.141023452642457
+        ]
+      },
+      "recovery": {
+        "frames": 17,
+        "fps": 12.307692307692307,
+        "unique": 17,
+        "mid": "03455521e9595c1bf6feddd2d60cf4b70a2492d873580b1edc1106dfa598e4a9",
+        "bbox": [
+          117,
+          89,
+          165,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.946162210220304
+        ]
+      }
+    },
+    "nw": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "913ed856c18d88c106482b30fcdb299ed419e27606236a800027b023a8d55e4b",
+        "bbox": [
+          104,
+          99,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.84672090029999,
+          -15.928601693451412
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 30,
+        "unique": 15,
+        "mid": "3ac91500b8161f83008d2cadcfb30c084ba919cc359f1e4e3a472a92ec7c7b43",
+        "bbox": [
+          102,
+          98,
+          153,
+          178
+        ],
+        "headYRange": [
+          -17.18872090029999,
+          -16.286601693451413
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "a55cc36063f4e3fd04ae32107f5e76f534dfc96770447bf6890a7095ed8ee2b1",
+        "bbox": [
+          104,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "b4f507fdfed045a4ef66be8a962da0f583305b92999d4f706d4850df30f730f0",
+        "bbox": [
+          103,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "a67f220ef152e981b598b10c782980f0ecdc77d18fe7287a54ca486ce1caf4b8",
+        "bbox": [
+          102,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.40702457821054,
+          -16.293842312130927
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 22,
+        "unique": 17,
+        "mid": "f028f22cc9226d1325ca1a1baa0144e9f840ca4a1cc6ec5e42af3445edc2ff5e",
+        "bbox": [
+          104,
+          100,
+          153,
+          187
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -8.863306174647786
+        ]
+      },
+      "copy_normal": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "6ce2f7a4f781be936472d177705ad1a74a7b28b34dcbedc42d5e9b6968b926fe",
+        "bbox": [
+          103,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.029357559436775
+        ]
+      },
+      "brush_windup": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "09c2914d4e6e7aee88b771e057aeb3e0e8ef920b2428cbc6c40715b3edd4567c",
+        "bbox": [
+          104,
+          99,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.87615435484712,
+          -16.400000000000002
+        ]
+      },
+      "brush_mark": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "606e8fe5b23c4514913509ac7d73aff5dbca9435347a4cd6b24d5f15ae43460a",
+        "bbox": [
+          103,
+          100,
+          164,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.935894692085306
+        ]
+      },
+      "paper_loss": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "39bf64db73cf1f248f17ec83f11f5a4424f4f0193c7ca54b5e5fcc6914f2309d",
+        "bbox": [
+          104,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.40114126057475
+        ]
+      },
+      "restore_settle": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "bccecb688992135e3b9f3495e2503f56a8dfb06773e519fe0ab7aa3abb051d40",
+        "bbox": [
+          104,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.943893742934641
+        ]
+      },
+      "sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "da2075146ba28ba424504389ec77488b1d2a031438b202fd35edaef8ed250a91",
+        "bbox": [
+          101,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "4961692d9ae827d579c321d595bc177101c05c3f8d374efdec2893bca342f5a0",
+        "bbox": [
+          98,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "phase2_sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "58a5ceddcd9a939d28cf2d92d7f0f181ab2a99b84626dc19c7a1a525ea6f6f69",
+        "bbox": [
+          101,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "phase2_sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "2bf9d964bc9c0d0f9dc69713191a2b67a3b101c380614e26bfddcefa2fa6a3d5",
+        "bbox": [
+          98,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "87232c2744fec08bcdcf8a158e5b98ce9c5760e2c696c88a1c99074bea697118",
+        "bbox": [
+          98,
+          99,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.682467287900856,
+          -16.400000000000002
+        ]
+      },
+      "staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "b58c743056c99f358a7a248edb06a2057a5b7cb91782cf29c4ec9fa3e543e8f9",
+        "bbox": [
+          97,
+          99,
+          163,
+          178
+        ],
+        "headYRange": [
+          -16.682467287900856,
+          -16.37050959004651
+        ]
+      },
+      "phase2_staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "e3bec3df176197a7c79790654e58691cbd40f776521aa8be94fb70631bdeeb0b",
+        "bbox": [
+          98,
+          99,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.682467287900856,
+          -16.400000000000002
+        ]
+      },
+      "phase2_staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "f08efa098f82b1e67d008eb1f667003a2d8dfeb84e0a94b9664d7f9c81cbd1a7",
+        "bbox": [
+          97,
+          99,
+          154,
+          178
+        ],
+        "headYRange": [
+          -16.682467287900856,
+          -16.37050959004651
+        ]
+      },
+      "bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "cc56114b6f345d082ed950b3650b4f1481b17702da14eafea25281e96eb3099e",
+        "bbox": [
+          101,
+          99,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.90013680969279,
+          -16.400000000000002
+        ]
+      },
+      "bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "94dcefcc571d69481861bb02f04b2716556e0735928270154fc1ea911405824d",
+        "bbox": [
+          96,
+          99,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.900320626302126,
+          -16.400000000000002
+        ]
+      },
+      "phase2_bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "389451d87b3064b7080099651fa2af2ad7620dd48c8cfe8f395227793c047c1a",
+        "bbox": [
+          101,
+          99,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.90013680969279,
+          -16.400000000000002
+        ]
+      },
+      "phase2_bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "05ee10d554a2afc663f4af756613b85d85fb1dee00a5baccfe8fc3c02d5f2b87",
+        "bbox": [
+          96,
+          99,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.900320626302126,
+          -16.400000000000002
+        ]
+      },
+      "fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "ef0e9a6ab3fd84a43a6714a31e3eeb3b2d215d9760cc7907d42e47fa6744d1a6",
+        "bbox": [
+          99,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.14720221946782
+        ]
+      },
+      "fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "11d1619407d839ae0eb4433136178ad766858e2b6a89522e4c964614bb5c0a8b",
+        "bbox": [
+          90,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.14720221946782
+        ]
+      },
+      "phase2_fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "54d0bf893a8fd747bb62c067cd71f9871f68e0890dbdd95a4451e6b7dc9d926e",
+        "bbox": [
+          99,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.14720221946782
+        ]
+      },
+      "phase2_fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "c9c3844e6026fed9a6d577bb63cdfffd661ac2e219c23b7b7d9d8ca79694e40d",
+        "bbox": [
+          90,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.14720221946782
+        ]
+      },
+      "recovery": {
+        "frames": 17,
+        "fps": 12.307692307692307,
+        "unique": 17,
+        "mid": "3642262c0ccf5753ed65c711445a03faea0747fd96d0a687bcad2ac76830088c",
+        "bbox": [
+          103,
+          100,
+          153,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.943893742934641
+        ]
+      }
+    },
+    "left": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "316c4f9213b1e191853fa51b8f7a6ed9974387285c9061efd4d9594662decd26",
+        "bbox": [
+          109,
+          87,
+          176,
+          178
+        ],
+        "headYRange": [
+          -16.846667362992296,
+          -15.92481728918079
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 30,
+        "unique": 15,
+        "mid": "780917c2f424f465bf53e12a40afc5c614868c1ccc6837f6497ed3c51071b340",
+        "bbox": [
+          108,
+          86,
+          176,
+          178
+        ],
+        "headYRange": [
+          -17.188667362992298,
+          -16.28281728918079
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "b77cba204dcfe6ab0d4dcc4b33ec6792dc1e968c6feaead9887e312c84de8e18",
+        "bbox": [
+          106,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.82648859761006
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "f00bb574c9eab6f11722c96c119e6205dc9f6c98e4ca2a4c53d86380fb728570",
+        "bbox": [
+          106,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.82648859761006
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "3a5a42d74fc98980ec3d6fff3404e79c3ac3a80d299058e41c364e1b643d1bc9",
+        "bbox": [
+          108,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4056443807371,
+          -16.29871337066453
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 22,
+        "unique": 17,
+        "mid": "723a267c6951f0ab403257d808d3fa204ab843c98add1477da8a400a3a1e7cd2",
+        "bbox": [
+          110,
+          89,
+          176,
+          187
+        ],
+        "headYRange": [
+          -16.4,
+          -8.868177233181388
+        ]
+      },
+      "copy_normal": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "d85c65feeac1b258616e388146352832472cb764e99c2e0a76468e2fa3132545",
+        "bbox": [
+          109,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.975258119538807
+        ]
+      },
+      "brush_windup": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "cc26c96e3401887131d56ec3c95dd4aed041d9b6378ead48dec87b666d2cfe01",
+        "bbox": [
+          110,
+          87,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.863600581680284,
+          -16.4
+        ]
+      },
+      "brush_mark": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "fed3373578cd9d004eb86c192adb5b09f9e82c3ad51e54c55cb4c2931a3120d5",
+        "bbox": [
+          109,
+          89,
+          175,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.90530899972494
+        ]
+      },
+      "paper_loss": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "f7ba0a994dd73e5856a1b3b6752d3edab1c736bb441195d1d78258061c46d1b9",
+        "bbox": [
+          110,
+          89,
+          176,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.406012319108351
+        ]
+      },
+      "restore_settle": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "5e3e4c398882cb614a4b2cc7b8a08681e74e3bb970ed593bf1f05d2f8a0691a6",
+        "bbox": [
+          109,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.942672260550054
+        ]
+      },
+      "sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "8c51d511f1c639feabb90e5b0af47737875b5269136ead55654f9e58bf0778d7",
+        "bbox": [
+          100,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.82648859761006
+        ]
+      },
+      "sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "2493c21dcc19adf677cc351b711d70e63f6fc0f8971545db225a60bce06f1b65",
+        "bbox": [
+          95,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.82648859761006
+        ]
+      },
+      "phase2_sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "3fcc985f0a2422506241d9214da025780bfb849cc36022eb500fdb7aec4a9cba",
+        "bbox": [
+          100,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.82648859761006
+        ]
+      },
+      "phase2_sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "7a856b1b7bbc5178d6868419ed2fcf15af224421bb75f5e49a29c0b6b11ce78e",
+        "bbox": [
+          95,
+          89,
+          175,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.82648859761006
+        ]
+      },
+      "staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "44d3c09734a60ccf0828ad1203c04b420e0bf80aacbb39877973bb38cbb9e8bf",
+        "bbox": [
+          103,
+          88,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.635002077402177,
+          -16.4
+        ]
+      },
+      "staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "3cddd3d6de1c165e37422f579f78c9508b8b2b288e0dda85e4a9c5c7f51ba1d0",
+        "bbox": [
+          96,
+          88,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.635002077402177,
+          -16.28312596446327
+        ]
+      },
+      "phase2_staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "36d32d8d08e81009af34f53e29aaaaa2ca94f379d458d68492d6884b2768960c",
+        "bbox": [
+          101,
+          88,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.635002077402177,
+          -16.4
+        ]
+      },
+      "phase2_staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "13dd5db6a8cc5391f40f63038fb6d6ebae206ee5e01292bed04e94bfe8075666",
+        "bbox": [
+          96,
+          88,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.635002077402177,
+          -16.28312596446327
+        ]
+      },
+      "bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "af406506f3a1368e8fc748c226425081f5ddb82583185c29fbbca8a611f4ad54",
+        "bbox": [
+          107,
+          87,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.891020176576262,
+          -16.4
+        ]
+      },
+      "bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "7e2789fe295ca6ac795ca9890b9e27495f3165b7210f7d69d6b08dbd26383f4a",
+        "bbox": [
+          94,
+          87,
+          175,
+          178
+        ],
+        "headYRange": [
+          -16.900719805834736,
+          -16.4
+        ]
+      },
+      "phase2_bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "870152b9e663bec963f29a34efbd15117ab50c3e9adb7dd040eeccc5728104d6",
+        "bbox": [
+          107,
+          87,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.891020176576262,
+          -16.4
+        ]
+      },
+      "phase2_bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "fea8508c7614a4080e02fe33fb108011952962a926c31ccc006fade7f47e6ad9",
+        "bbox": [
+          94,
+          87,
+          176,
+          178
+        ],
+        "headYRange": [
+          -16.900719805834736,
+          -16.4
+        ]
+      },
+      "fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "8209e45e5c30872bda15e20d955be76e555b467e09310a5236c90e5ceadf6e42",
+        "bbox": [
+          106,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.135789857018164
+        ]
+      },
+      "fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "c14771e60fb0d624b2897a0e43f1c50756677a45a08e872afe69203d637e80c8",
+        "bbox": [
+          86,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.135789857018164
+        ]
+      },
+      "phase2_fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "8b32b875eabb8a8ded76f20f5f150c227ef5f6cb2786be1d3d844adbb27138e6",
+        "bbox": [
+          106,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.135789857018164
+        ]
+      },
+      "phase2_fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "8f761a6df19ebd0f75cd9825fedab0874d3ad00ac7406d59d306327116d27edd",
+        "bbox": [
+          86,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -16.135789857018164
+        ]
+      },
+      "recovery": {
+        "frames": 17,
+        "fps": 12.307692307692307,
+        "unique": 17,
+        "mid": "74ce38998b177f372f6a7340e417c3536226e90c7d050df52a41fa6a7a05ad22",
+        "bbox": [
+          108,
+          89,
+          174,
+          178
+        ],
+        "headYRange": [
+          -16.4,
+          -15.942672260550054
+        ]
+      }
+    },
+    "sw": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "c9d8b2d0370d478fd3accb94d7b4cec50432e3845a1c2a2c3643d0ec8e0ff030",
+        "bbox": [
+          104,
+          99,
+          172,
+          178
+        ],
+        "headYRange": [
+          -16.84672090029999,
+          -15.928601693451412
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 30,
+        "unique": 15,
+        "mid": "2d084436be83b2c5ef486fb6abbc2611bac8bd18803f4cd271ad50c6397fdb52",
+        "bbox": [
+          102,
+          98,
+          172,
+          178
+        ],
+        "headYRange": [
+          -17.18872090029999,
+          -16.286601693451413
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "0d13acb07aa02aea14a85ad63aa64363468a13fde21c0a28b09e316c028b1a6b",
+        "bbox": [
+          102,
+          100,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "000ea19e247e6bff38963ddfd4e0a7cce683519e35d0ec4e34c441624b3ff09d",
+        "bbox": [
+          102,
+          100,
+          171,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "dd6aec200cfee68b8634d9916e40071b9b5ff116054ef6fb584c890b6fc2f51d",
+        "bbox": [
+          102,
+          100,
+          170,
+          178
+        ],
+        "headYRange": [
+          -16.40702457821054,
+          -16.293842312130927
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 22,
+        "unique": 17,
+        "mid": "71a72663dcd0fec9d3a67bca00ab3328575935cc7ca588e0282d7c82559c90b7",
+        "bbox": [
+          104,
+          100,
+          172,
+          187
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -8.863306174647786
+        ]
+      },
+      "copy_normal": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "ecab3b33e202cd7f5df26057f316faab4e2e96d30c184f2c5c5b0aea20bb070c",
+        "bbox": [
+          104,
+          100,
+          171,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.029357559436775
+        ]
+      },
+      "brush_windup": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "998cee4acbfabd51bd39b10e6c878ab49926de6f3ee953be8fa197cc9a75dcdb",
+        "bbox": [
+          104,
+          99,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.87615435484712,
+          -16.400000000000002
+        ]
+      },
+      "brush_mark": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "f4368598ad22942ecd5b2b65a033f8a3f6dacd8f282a1fc17a585d93e8bf1104",
+        "bbox": [
+          103,
+          100,
+          171,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.935894692085306
+        ]
+      },
+      "paper_loss": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "fcee1439d15a20a4092164c787f7c084f69806fb2230ffe8fbe1939c42eac9a2",
+        "bbox": [
+          104,
+          100,
+          172,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.40114126057475
+        ]
+      },
+      "restore_settle": {
+        "frames": 17,
+        "fps": 28,
+        "unique": 16,
+        "mid": "edfc7c9a229114660429d68505924ee53c4022ff113aae729c4cda507d3430a3",
+        "bbox": [
+          104,
+          100,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.943893742934641
+        ]
+      },
+      "sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "b2f8a4d5396f07ceef3405788c04ccd4c61a2f0f643e43f32c0d8d12c1e384f4",
+        "bbox": [
+          93,
+          100,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "86731c18c1447fd172d852ae3e36be21b51e712475ee72f32f48b13946138160",
+        "bbox": [
+          90,
+          100,
+          171,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "phase2_sword_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "d6937d54b227b974c4f1479767f18b03e6d201c2fbadac5d9d20603b8f3ba686",
+        "bbox": [
+          93,
+          100,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "phase2_sword_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "c455e02efa3df78d298a905ebe43d8d018b19da2b430cba48fd5239534d94529",
+        "bbox": [
+          90,
+          100,
+          171,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.84490495263415
+        ]
+      },
+      "staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "9f93d25a09cd4a37fa235b4f4ec8d911829e6efed6ceb441269b91c1df5e8ee9",
+        "bbox": [
+          98,
+          99,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.648219867296184,
+          -16.400000000000002
+        ]
+      },
+      "staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "ef386ca774e513e497c55b4c6fd0c77e453718fa293a89c1068409091d5f4b2e",
+        "bbox": [
+          91,
+          99,
+          170,
+          178
+        ],
+        "headYRange": [
+          -16.648219867296184,
+          -16.30728015984693
+        ]
+      },
+      "phase2_staff_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "2ec08b21b9a625e40e21c9f3aa902b752bdf69396ca5ea4a4e0f85943998afa6",
+        "bbox": [
+          96,
+          99,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.648219867296184,
+          -16.400000000000002
+        ]
+      },
+      "phase2_staff_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "4a21aba7162558abcc53474f519e53db398c93165523b1b73edb95be848e22a7",
+        "bbox": [
+          91,
+          99,
+          171,
+          178
+        ],
+        "headYRange": [
+          -16.648219867296184,
+          -16.30728015984693
+        ]
+      },
+      "bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "1fd2826918fba5ceb652890a74101f37b5da18e87e56b6e44a82a1e294a6aa52",
+        "bbox": [
+          102,
+          98,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.884114583969797,
+          -16.400000000000002
+        ]
+      },
+      "bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "b1eb5b220838c87a640e5c583a8865402f6c76c8d6dde2efa1b73d8504f1d888",
+        "bbox": [
+          89,
+          98,
+          172,
+          178
+        ],
+        "headYRange": [
+          -16.900315894996208,
+          -16.400000000000002
+        ]
+      },
+      "phase2_bow_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "6e038a7865e433a83d64f6c7500a3083364128d22ce0ed2e215eecc6a94e49dc",
+        "bbox": [
+          102,
+          98,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.884114583969797,
+          -16.400000000000002
+        ]
+      },
+      "phase2_bow_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "2d411d300126e43ddda9cd17129226b8ac39402bb3375ab24756cf0bec0e8e6c",
+        "bbox": [
+          89,
+          98,
+          172,
+          178
+        ],
+        "headYRange": [
+          -16.900315894996208,
+          -16.400000000000002
+        ]
+      },
+      "fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "fbc738dba547440f0be303330912efc635eede7d4d2b930fcbf5392b885af952",
+        "bbox": [
+          101,
+          100,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.13762161548667
+        ]
+      },
+      "fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "d481aedc508f5e9c2a5cc813cbbc3c836d95bc61df944310c97e801e17425a6f",
+        "bbox": [
+          83,
+          100,
+          170,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.13762161548667
+        ]
+      },
+      "phase2_fist_windup": {
+        "frames": 17,
+        "fps": 20,
+        "unique": 17,
+        "mid": "4d4e9da2e28a3a721bd009e3ea3b3a634b22cfcd2ef914d944b885c1d2459d02",
+        "bbox": [
+          101,
+          100,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.13762161548667
+        ]
+      },
+      "phase2_fist_attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "1bdc7cfc4846f8189a0e4f0d4f0f1400361b644e3eac12cbcd9a913f817a4529",
+        "bbox": [
+          83,
+          100,
+          171,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -16.13762161548667
+        ]
+      },
+      "recovery": {
+        "frames": 17,
+        "fps": 12.307692307692307,
+        "unique": 17,
+        "mid": "bf7171eddb506c2c3de1056a8f034a3fe29d53e976240ddd4569c671460e3aa9",
+        "bbox": [
+          103,
+          100,
+          169,
+          178
+        ],
+        "headYRange": [
+          -16.400000000000002,
+          -15.943893742934641
+        ]
+      }
+    }
+  },
+  "posture": {
+    "down": {
+      "phase2_sword_windup": {
+        "head": [
+          0.03403200904340675,
+          -16.096907934331032,
+          -0.05654866776461628
+        ],
+        "chest": [
+          0,
+          -9.807,
+          0.005410520681182422
+        ],
+        "RUpper": [
+          3.4264237833028455,
+          -14.681532701420377,
+          -0.3907792195215304
+        ],
+        "LUpper": [
+          -3.37357407514132,
+          -14.700324326011346,
+          -0.07225663103256524
+        ],
+        "RHand": [
+          5.87256614236337,
+          -8.552065816369081,
+          -0.36721727461960696
+        ],
+        "LHand": [
+          -2.89709518071444,
+          -8.117546199478008,
+          -0.024260076602721184
+        ]
+      },
+      "phase2_staff_windup": {
+        "head": [
+          -0.09944495089782016,
+          -16.549236302587428,
+          -0.02670353755551324
+        ],
+        "chest": [
+          0,
+          -10.075,
+          -0.015358897417550098
+        ],
+        "RUpper": [
+          3.325879175982659,
+          -14.926652059532392,
+          -0.25970499269675623
+        ],
+        "LUpper": [
+          -3.4775423250353192,
+          -15.09718322819747,
+          0.6304129258203518
+        ],
+        "RHand": [
+          5.278822297835908,
+          -8.628760498748184,
+          -0.3469714552964727
+        ],
+        "LHand": [
+          -7.279593420739268,
+          -9.703558434798248,
+          0.5955063407804652
+        ]
+      },
+      "recovery": {
+        "head": [
+          0.35004024668963096,
+          -16.165344771832007,
+          0.052534410485029326
+        ],
+        "chest": [
+          0,
+          -9.825,
+          0.05515240436302082
+        ],
+        "RUpper": [
+          3.6539151785307222,
+          -14.330430486435542,
+          0.1773254520026239
+        ],
+        "LUpper": [
+          -3.1357453645334736,
+          -14.705276734859083,
+          -0.06702064327658225
+        ],
+        "RHand": [
+          2.1737296392077505,
+          -7.907800503424635,
+          0.28204520712228365
+        ],
+        "LHand": [
+          -2.4249539721603504,
+          -8.149958241824654,
+          -0.15428710587629874
+        ]
+      }
+    },
+    "se": {
+      "phase2_sword_windup": {
+        "head": [
+          -0.6356060349038807,
+          -16.056590173160558,
+          -0.23076743369869024
+        ],
+        "chest": [
+          0.07919999999999999,
+          -9.807,
+          -0.12421508286443643
+        ],
+        "RUpper": [
+          2.3754408721442357,
+          -15.02469602957994,
+          -0.6144780697496435
+        ],
+        "LUpper": [
+          -3.0849311127876256,
+          -14.203853909454956,
+          -0.4034677631835291
+        ],
+        "RHand": [
+          6.338388363911103,
+          -9.751091072039921,
+          -0.6782698539100362
+        ],
+        "LHand": [
+          -0.07415330628712669,
+          -8.352130934378774,
+          -0.5081875183031889
+        ]
+      },
+      "phase2_staff_windup": {
+        "head": [
+          0.22581701214136846,
+          -16.548499079074308,
+          0.0469668101711674
+        ],
+        "chest": [
+          0.072,
+          -10.075,
+          0.013718287920675427
+        ],
+        "RUpper": [
+          3.0625704910668383,
+          -14.834423614048262,
+          -0.18786724068466965
+        ],
+        "LUpper": [
+          -2.454783840814661,
+          -15.065131603655148,
+          -0.20182987470062425
+        ],
+        "RHand": [
+          5.088019055848854,
+          -8.616036448066266,
+          -0.4583932747437907
+        ],
+        "LHand": [
+          0.3176792019068837,
+          -9.329316854022474,
+          -0.7315373026809033
+        ]
+      },
+      "recovery": {
+        "head": [
+          0.8656241768930075,
+          -16.116058717289032,
+          0.16847663269501262
+        ],
+        "chest": [
+          0,
+          -9.825,
+          0.126501464184549
+        ],
+        "RUpper": [
+          3.49459976648535,
+          -14.11841326593196,
+          0.24867451182415207
+        ],
+        "LUpper": [
+          -1.996431589963306,
+          -14.695799308798975,
+          0.004328416544945923
+        ],
+        "RHand": [
+          1.5603203010887896,
+          -7.817644417669335,
+          0.3533942669438118
+        ],
+        "LHand": [
+          -1.7547677186693538,
+          -8.106488000179379,
+          -0.08293804605477055
+        ]
+      }
+    },
+    "right": {
+      "phase2_sword_windup": {
+        "head": [
+          -0.916277429288485,
+          -16.01351711011361,
+          -0.30543261909900765
+        ],
+        "chest": [
+          0.11,
+          -9.807,
+          -0.17976891295541594
+        ],
+        "RUpper": [
+          0.5141713107493057,
+          -14.853592370260074,
+          -0.7103490055616921
+        ],
+        "LUpper": [
+          -1.4503803252456835,
+          -14.47827800934457,
+          -0.545415391248228
+        ],
+        "RHand": [
+          5.04517627429377,
+          -10.066223008917653,
+          -0.8115781021773633
+        ],
+        "LHand": [
+          2.5090165512411766,
+          -9.246758179604015,
+          -0.7155849933176751
+        ]
+      },
+      "phase2_staff_windup": {
+        "head": [
+          0.36946147279103436,
+          -16.545163484385945,
+          0.07853981633974483
+        ],
+        "chest": [
+          0.1,
+          -10.075,
+          0.026179938779914945
+        ],
+        "RUpper": [
+          1.525203874346016,
+          -14.83932512708244,
+          -0.15707963267948966
+        ],
+        "LUpper": [
+          -0.4669121148204338,
+          -15.166584788066462,
+          -0.5585053606381855
+        ],
+        "RHand": [
+          3.5756343247504683,
+          -8.67109484286733,
+          -0.5061454830783556
+        ],
+        "LHand": [
+          4.375059714942514,
+          -11.369977485676374,
+          -1.3002702927357754
+        ]
+      },
+      "recovery": {
+        "head": [
+          1.0921276870649799,
+          -16.0811775162751,
+          0.2181661564992912
+        ],
+        "chest": [
+          0,
+          -9.825,
+          0.15707963267948966
+        ],
+        "RUpper": [
+          2.0192368284627644,
+          -14.263770396244846,
+          0.2792526803190927
+        ],
+        "LUpper": [
+          0.04386014727248877,
+          -14.576639326325308,
+          0.034906585039886584
+        ],
+        "RHand": [
+          -0.10677435648605993,
+          -8.025084511303689,
+          0.3839724354387525
+        ],
+        "LHand": [
+          0.0839533731668613,
+          -7.983019874019293,
+          -0.05235987755982989
+        ]
+      }
+    },
+    "ne": {
+      "phase2_sword_windup": {
+        "head": [
+          -0.6356060349038807,
+          -16.056590173160558,
+          -0.23076743369869024
+        ],
+        "chest": [
+          0.07919999999999999,
+          -9.807,
+          -0.12421508286443643
+        ],
+        "RUpper": [
+          2.3754408721442357,
+          -15.02469602957994,
+          -0.4272915074732517
+        ],
+        "LUpper": [
+          -3.0849311127876256,
+          -14.203853909454956,
+          -0.482007579523274
+        ],
+        "RHand": [
+          4.922245935548513,
+          -8.93972882563213,
+          -0.36149259467306544
+        ],
+        "LHand": [
+          0.5038098059904492,
+          -8.7060156642168,
+          -0.6390872122027637
+        ]
+      },
+      "phase2_staff_windup": {
+        "head": [
+          0.3952207536569658,
+          -16.54225431264346,
+          0.09409069997501429
+        ],
+        "chest": [
+          0.072,
+          -10.075,
+          0.039898226700590365
+        ],
+        "RUpper": [
+          3.1861328831709264,
+          -14.75450866928928,
+          0.05822418384653082
+        ],
+        "LUpper": [
+          -2.323291558061883,
+          -15.12956510017207,
+          -0.4898092012796887
+        ],
+        "RHand": [
+          3.2830317986380932,
+          -8.175045189082322,
+          -0.09711011958096447
+        ],
+        "LHand": [
+          2.1855524835290097,
+          -10.850469711416926,
+          -1.1765962619394574
+        ]
+      },
+      "recovery": {
+        "head": [
+          0.8656241768930075,
+          -16.116058717289032,
+          0.16847663269501262
+        ],
+        "chest": [
+          0,
+          -9.825,
+          0.126501464184549
+        ],
+        "RUpper": [
+          3.49459976648535,
+          -14.11841326593196,
+          0.24867451182415207
+        ],
+        "LUpper": [
+          -1.996431589963306,
+          -14.695799308798975,
+          0.004328416544945923
+        ],
+        "RHand": [
+          1.5603203010887896,
+          -7.817644417669335,
+          0.3533942669438118
+        ],
+        "LHand": [
+          -1.7547677186693538,
+          -8.106488000179379,
+          -0.08293804605477055
+        ]
+      }
+    },
+    "up": {
+      "phase2_sword_windup": {
+        "head": [
+          0.03403200904340675,
+          -16.096907934331032,
+          -0.05654866776461628
+        ],
+        "chest": [
+          0,
+          -9.807,
+          0.005410520681182422
+        ],
+        "RUpper": [
+          3.4264237833028455,
+          -14.681532701420377,
+          0.23317598806644244
+        ],
+        "LUpper": [
+          -3.37357407514132,
+          -14.700324326011346,
+          -0.33405601883171465
+        ],
+        "RHand": [
+          0.6475112122548092,
+          -8.882839459277234,
+          0.6887069228369624
+        ],
+        "LHand": [
+          -0.7164724253963972,
+          -8.686162783178652,
+          -0.46059238960130355
+        ]
+      },
+      "phase2_staff_windup": {
+        "head": [
+          0.46520034083945716,
+          -16.533267077388707,
+          0.1303760951239764
+        ],
+        "chest": [
+          0,
+          -10.075,
+          0.07190756518216639
+        ],
+        "RUpper": [
+          3.7360725404094195,
+          -14.618320588820328,
+          0.5605997557405786
+        ],
+        "LUpper": [
+          -3.0265971171214443,
+          -15.381160089050475,
+          -0.3295181627765294
+        ],
+        "RHand": [
+          -0.4687114386355242,
+          -9.625164783724232,
+          0.8573057285796146
+        ],
+        "LHand": [
+          0.5110191746637889,
+          -10.113531148180575,
+          -0.8880235234147149
+        ]
+      },
+      "recovery": {
+        "head": [
+          0.35004024668963096,
+          -16.165344771832007,
+          0.052534410485029326
+        ],
+        "chest": [
+          0,
+          -9.825,
+          0.05515240436302082
+        ],
+        "RUpper": [
+          3.6539151785307222,
+          -14.330430486435542,
+          0.1773254520026239
+        ],
+        "LUpper": [
+          -3.1357453645334736,
+          -14.705276734859083,
+          -0.06702064327658225
+        ],
+        "RHand": [
+          2.1737296392077505,
+          -7.907800503424635,
+          0.28204520712228365
+        ],
+        "LHand": [
+          -2.4249539721603504,
+          -8.149958241824654,
+          -0.15428710587629874
+        ]
+      }
+    },
+    "nw": {
+      "phase2_sword_windup": {
+        "head": [
+          0.6356060349038807,
+          -16.056590173160558,
+          0.23076743369869024
+        ],
+        "chest": [
+          -0.07919999999999999,
+          -9.807,
+          0.12421508286443643
+        ],
+        "RUpper": [
+          -2.3754408721442357,
+          -15.02469602957994,
+          0.4272915074732517
+        ],
+        "LUpper": [
+          3.0849311127876256,
+          -14.203853909454956,
+          0.482007579523274
+        ],
+        "RHand": [
+          -4.922245935548513,
+          -8.93972882563213,
+          0.36149259467306544
+        ],
+        "LHand": [
+          -0.5038098059904492,
+          -8.7060156642168,
+          0.6390872122027637
+        ]
+      },
+      "phase2_staff_windup": {
+        "head": [
+          -0.3952207536569658,
+          -16.54225431264346,
+          -0.09409069997501429
+        ],
+        "chest": [
+          -0.072,
+          -10.075,
+          -0.039898226700590365
+        ],
+        "RUpper": [
+          -3.1861328831709264,
+          -14.75450866928928,
+          -0.05822418384653082
+        ],
+        "LUpper": [
+          2.323291558061883,
+          -15.12956510017207,
+          0.4898092012796887
+        ],
+        "RHand": [
+          -3.2830317986380932,
+          -8.175045189082322,
+          0.09711011958096447
+        ],
+        "LHand": [
+          -2.1855524835290097,
+          -10.850469711416926,
+          1.1765962619394574
+        ]
+      },
+      "recovery": {
+        "head": [
+          -0.8656241768930075,
+          -16.116058717289032,
+          -0.16847663269501262
+        ],
+        "chest": [
+          0,
+          -9.825,
+          -0.126501464184549
+        ],
+        "RUpper": [
+          -3.49459976648535,
+          -14.11841326593196,
+          -0.24867451182415207
+        ],
+        "LUpper": [
+          1.996431589963306,
+          -14.695799308798975,
+          -0.004328416544945923
+        ],
+        "RHand": [
+          -1.5603203010887896,
+          -7.817644417669335,
+          -0.3533942669438118
+        ],
+        "LHand": [
+          1.7547677186693538,
+          -8.106488000179379,
+          0.08293804605477055
+        ]
+      }
+    },
+    "left": {
+      "phase2_sword_windup": {
+        "head": [
+          0.916277429288485,
+          -16.01351711011361,
+          0.30543261909900765
+        ],
+        "chest": [
+          -0.11,
+          -9.807,
+          0.17976891295541594
+        ],
+        "RUpper": [
+          -0.5141713107493057,
+          -14.853592370260074,
+          0.7103490055616921
+        ],
+        "LUpper": [
+          1.4503803252456835,
+          -14.47827800934457,
+          0.545415391248228
+        ],
+        "RHand": [
+          -5.04517627429377,
+          -10.066223008917653,
+          0.8115781021773633
+        ],
+        "LHand": [
+          -2.5090165512411766,
+          -9.246758179604015,
+          0.7155849933176751
+        ]
+      },
+      "phase2_staff_windup": {
+        "head": [
+          -0.36946147279103436,
+          -16.545163484385945,
+          -0.07853981633974483
+        ],
+        "chest": [
+          -0.1,
+          -10.075,
+          -0.026179938779914945
+        ],
+        "RUpper": [
+          -1.525203874346016,
+          -14.83932512708244,
+          0.15707963267948966
+        ],
+        "LUpper": [
+          0.4669121148204338,
+          -15.166584788066462,
+          0.5585053606381855
+        ],
+        "RHand": [
+          -3.5756343247504683,
+          -8.67109484286733,
+          0.5061454830783556
+        ],
+        "LHand": [
+          -4.375059714942514,
+          -11.369977485676374,
+          1.3002702927357754
+        ]
+      },
+      "recovery": {
+        "head": [
+          -1.0921276870649799,
+          -16.0811775162751,
+          -0.2181661564992912
+        ],
+        "chest": [
+          0,
+          -9.825,
+          -0.15707963267948966
+        ],
+        "RUpper": [
+          -2.0192368284627644,
+          -14.263770396244846,
+          -0.2792526803190927
+        ],
+        "LUpper": [
+          -0.04386014727248877,
+          -14.576639326325308,
+          -0.034906585039886584
+        ],
+        "RHand": [
+          0.10677435648605993,
+          -8.025084511303689,
+          -0.3839724354387525
+        ],
+        "LHand": [
+          -0.0839533731668613,
+          -7.983019874019293,
+          0.05235987755982989
+        ]
+      }
+    },
+    "sw": {
+      "phase2_sword_windup": {
+        "head": [
+          0.6356060349038807,
+          -16.056590173160558,
+          0.23076743369869024
+        ],
+        "chest": [
+          -0.07919999999999999,
+          -9.807,
+          0.12421508286443643
+        ],
+        "RUpper": [
+          -2.3754408721442357,
+          -15.02469602957994,
+          0.6144780697496435
+        ],
+        "LUpper": [
+          3.0849311127876256,
+          -14.203853909454956,
+          0.4034677631835291
+        ],
+        "RHand": [
+          -6.338388363911103,
+          -9.751091072039921,
+          0.6782698539100362
+        ],
+        "LHand": [
+          0.07415330628712669,
+          -8.352130934378774,
+          0.5081875183031889
+        ]
+      },
+      "phase2_staff_windup": {
+        "head": [
+          -0.22581701214136846,
+          -16.548499079074308,
+          -0.0469668101711674
+        ],
+        "chest": [
+          -0.072,
+          -10.075,
+          -0.013718287920675427
+        ],
+        "RUpper": [
+          -3.0625704910668383,
+          -14.834423614048262,
+          0.18786724068466965
+        ],
+        "LUpper": [
+          2.454783840814661,
+          -15.065131603655148,
+          0.20182987470062425
+        ],
+        "RHand": [
+          -5.088019055848854,
+          -8.616036448066266,
+          0.4583932747437907
+        ],
+        "LHand": [
+          -0.3176792019068837,
+          -9.329316854022474,
+          0.7315373026809033
+        ]
+      },
+      "recovery": {
+        "head": [
+          -0.8656241768930075,
+          -16.116058717289032,
+          -0.16847663269501262
+        ],
+        "chest": [
+          0,
+          -9.825,
+          -0.126501464184549
+        ],
+        "RUpper": [
+          -3.49459976648535,
+          -14.11841326593196,
+          -0.24867451182415207
+        ],
+        "LUpper": [
+          1.996431589963306,
+          -14.695799308798975,
+          -0.004328416544945923
+        ],
+        "RHand": [
+          -1.5603203010887896,
+          -7.817644417669335,
+          -0.3533942669438118
+        ],
+        "LHand": [
+          1.7547677186693538,
+          -8.106488000179379,
+          0.08293804605477055
+        ]
+      }
+    }
+  },
+  "changed": [
+    "phase2_sword_windup",
+    "phase2_staff_windup",
+    "recovery"
+  ],
+  "scope": "Original all cardinal clips retained except named visual posture curves; actual separate diagonal head/chest source. No gameplay or clock changes."
+}

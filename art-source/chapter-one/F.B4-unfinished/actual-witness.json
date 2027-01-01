@@ -1,0 +1,1048 @@
+{
+  "kind": "unfinished_self",
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "receipts": [
+    {
+      "mode": "sword",
+      "source": "original creatureDuels, native fixed step",
+      "replay": "original-replay-sword.json",
+      "ticks": 301,
+      "hits": [
+        {
+          "tick": 67,
+          "damage": 20,
+          "hpDelta": 20
+        },
+        {
+          "tick": 217,
+          "damage": 20,
+          "hpDelta": 20
+        }
+      ],
+      "selectors": [
+        [
+          "sword_windup",
+          {
+            "tick": 25,
+            "score": 1.7763568394002505e-14,
+            "p": {
+              "clip": "sword_windup",
+              "frame": 8.000000000000018,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "sword_attack",
+          {
+            "tick": 61,
+            "score": 1.7763568394002505e-15,
+            "p": {
+              "clip": "sword_attack",
+              "frame": 7.999999999999998,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "recovery",
+          {
+            "tick": 112,
+            "score": 0,
+            "p": {
+              "clip": "recovery",
+              "frame": 8,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ]
+      ]
+    },
+    {
+      "mode": "fist",
+      "source": "original creatureDuels, native fixed step",
+      "replay": "original-replay-fist.json",
+      "ticks": 301,
+      "hits": [
+        {
+          "tick": 67,
+          "damage": 20,
+          "hpDelta": 20
+        },
+        {
+          "tick": 217,
+          "damage": 20,
+          "hpDelta": 20
+        }
+      ],
+      "selectors": [
+        [
+          "fist_windup",
+          {
+            "tick": 25,
+            "score": 1.7763568394002505e-14,
+            "p": {
+              "clip": "fist_windup",
+              "frame": 8.000000000000018,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "fist_attack",
+          {
+            "tick": 61,
+            "score": 1.7763568394002505e-15,
+            "p": {
+              "clip": "fist_attack",
+              "frame": 7.999999999999998,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "recovery",
+          {
+            "tick": 112,
+            "score": 0,
+            "p": {
+              "clip": "recovery",
+              "frame": 8,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ]
+      ]
+    },
+    {
+      "mode": "staff",
+      "source": "original creatureDuels, native fixed step",
+      "replay": "original-replay-staff.json",
+      "ticks": 301,
+      "hits": [
+        {
+          "tick": 67,
+          "damage": 20,
+          "hpDelta": 20
+        },
+        {
+          "tick": 217,
+          "damage": 20,
+          "hpDelta": 20
+        }
+      ],
+      "selectors": [
+        [
+          "staff_windup",
+          {
+            "tick": 25,
+            "score": 1.7763568394002505e-14,
+            "p": {
+              "clip": "staff_windup",
+              "frame": 8.000000000000018,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "staff_attack",
+          {
+            "tick": 61,
+            "score": 1.7763568394002505e-15,
+            "p": {
+              "clip": "staff_attack",
+              "frame": 7.999999999999998,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "recovery",
+          {
+            "tick": 112,
+            "score": 0,
+            "p": {
+              "clip": "recovery",
+              "frame": 8,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ]
+      ]
+    },
+    {
+      "mode": "bow",
+      "source": "original creatureDuels, native fixed step",
+      "replay": "original-replay-bow.json",
+      "ticks": 301,
+      "hits": [
+        {
+          "tick": 67,
+          "damage": 20,
+          "hpDelta": 20
+        },
+        {
+          "tick": 217,
+          "damage": 20,
+          "hpDelta": 20
+        }
+      ],
+      "selectors": [
+        [
+          "bow_windup",
+          {
+            "tick": 25,
+            "score": 1.7763568394002505e-14,
+            "p": {
+              "clip": "bow_windup",
+              "frame": 8.000000000000018,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "bow_attack",
+          {
+            "tick": 61,
+            "score": 1.7763568394002505e-15,
+            "p": {
+              "clip": "bow_attack",
+              "frame": 7.999999999999998,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "recovery",
+          {
+            "tick": 112,
+            "score": 0,
+            "p": {
+              "clip": "recovery",
+              "frame": 8,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ]
+      ]
+    },
+    {
+      "mode": "phase2_sword",
+      "source": "original creatureDuels, native fixed step",
+      "replay": "original-replay-phase2_sword.json",
+      "ticks": 719,
+      "hits": [
+        {
+          "tick": 144,
+          "damage": 20,
+          "hpDelta": 20
+        },
+        {
+          "tick": 650,
+          "damage": 20,
+          "hpDelta": 20
+        }
+      ],
+      "selectors": [
+        [
+          "recovery",
+          {
+            "tick": 186,
+            "score": 0.6153846153846168,
+            "p": {
+              "clip": "recovery",
+              "frame": 7.384615384615383,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "phase2_sword_windup",
+          {
+            "tick": 608,
+            "score": 1.7763568394002505e-14,
+            "p": {
+              "clip": "phase2_sword_windup",
+              "frame": 8.000000000000018,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "phase2_sword_attack",
+          {
+            "tick": 644,
+            "score": 1.7763568394002505e-15,
+            "p": {
+              "clip": "phase2_sword_attack",
+              "frame": 7.999999999999998,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ]
+      ]
+    },
+    {
+      "mode": "phase2_staff",
+      "source": "original creatureDuels, native fixed step",
+      "replay": "original-replay-phase2_staff.json",
+      "ticks": 721,
+      "hits": [
+        {
+          "tick": 632,
+          "damage": 20,
+          "hpDelta": 20
+        }
+      ],
+      "selectors": [
+        [
+          "recovery",
+          {
+            "tick": 677,
+            "score": 0,
+            "p": {
+              "clip": "recovery",
+              "frame": 8,
+              "dir": "left"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "phase2_staff_windup",
+          {
+            "tick": 436,
+            "score": 1.7763568394002505e-14,
+            "p": {
+              "clip": "phase2_staff_windup",
+              "frame": 8.000000000000018,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "phase2_staff_attack",
+          {
+            "tick": 472,
+            "score": 1.7763568394002505e-15,
+            "p": {
+              "clip": "phase2_staff_attack",
+              "frame": 7.999999999999998,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ]
+      ]
+    },
+    {
+      "mode": "phase2_fist",
+      "source": "original creatureDuels, native fixed step",
+      "replay": "original-replay-phase2_fist.json",
+      "ticks": 630,
+      "hits": [
+        {
+          "tick": 71,
+          "damage": 20,
+          "hpDelta": 20
+        },
+        {
+          "tick": 238,
+          "damage": 20,
+          "hpDelta": 20
+        },
+        {
+          "tick": 406,
+          "damage": 20,
+          "hpDelta": 20
+        },
+        {
+          "tick": 573,
+          "damage": 20,
+          "hpDelta": 20
+        }
+      ],
+      "selectors": [
+        [
+          "recovery",
+          {
+            "tick": 106,
+            "score": 2.666666666666675,
+            "p": {
+              "clip": "recovery",
+              "frame": 5.333333333333325,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "phase2_fist_windup",
+          {
+            "tick": 526,
+            "score": 1.7763568394002505e-14,
+            "p": {
+              "clip": "phase2_fist_windup",
+              "frame": 8.000000000000018,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "phase2_fist_attack",
+          {
+            "tick": 567,
+            "score": 1.7763568394002505e-15,
+            "p": {
+              "clip": "phase2_fist_attack",
+              "frame": 7.999999999999998,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ]
+      ]
+    },
+    {
+      "mode": "phase2_bow",
+      "source": "original creatureDuels, native fixed step",
+      "replay": "original-replay-phase2_bow.json",
+      "ticks": 662,
+      "hits": [
+        {
+          "tick": 67,
+          "damage": 20,
+          "hpDelta": 20
+        },
+        {
+          "tick": 217,
+          "damage": 20,
+          "hpDelta": 20
+        },
+        {
+          "tick": 367,
+          "damage": 20,
+          "hpDelta": 20
+        },
+        {
+          "tick": 517,
+          "damage": 20,
+          "hpDelta": 20
+        }
+      ],
+      "selectors": [
+        [
+          "recovery",
+          {
+            "tick": 108,
+            "score": 0.8205128205128229,
+            "p": {
+              "clip": "recovery",
+              "frame": 7.179487179487177,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "phase2_bow_windup",
+          {
+            "tick": 475,
+            "score": 1.7763568394002505e-14,
+            "p": {
+              "clip": "phase2_bow_windup",
+              "frame": 8.000000000000018,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ],
+        [
+          "phase2_bow_attack",
+          {
+            "tick": 511,
+            "score": 1.7763568394002505e-15,
+            "p": {
+              "clip": "phase2_bow_attack",
+              "frame": 7.999999999999998,
+              "dir": "down"
+            },
+            "id": 1
+          }
+        ]
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "label": "sword / sword_windup",
+      "tick": 25,
+      "clip": "sword_windup",
+      "frame": 8.000000000000018,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "6b74dedfaf7017e66d7ab32b5f825d655ab2a9b5cfb4389a7558fe955f415351",
+      "hero": {
+        "x": 240,
+        "y": 153.59999999999974,
+        "hp": 165
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 228,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-sword.json"
+    },
+    {
+      "label": "sword / sword_attack",
+      "tick": 61,
+      "clip": "sword_attack",
+      "frame": 7.999999999999998,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "a0711d00a6367b7876ce80d86642afa874e2faf26b6ad6794a1308953ad915a3",
+      "hero": {
+        "x": 240,
+        "y": 134.39999999999947,
+        "hp": 165
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 228,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-sword.json"
+    },
+    {
+      "label": "sword / recovery",
+      "tick": 112,
+      "clip": "recovery",
+      "frame": 8,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "92bfdf40ad9fa19e7436d1a74928a7866d52cca722951e6bb0f0448e5461c2f8",
+      "hero": {
+        "x": 240,
+        "y": 143.39999999999947,
+        "hp": 145
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 228,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-sword.json"
+    },
+    {
+      "label": "fist / fist_windup",
+      "tick": 25,
+      "clip": "fist_windup",
+      "frame": 8.000000000000018,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "87b0ab5957334fcbea0a142ae2f996af639e263de9b91a3159d09983b8ae5dcd",
+      "hero": {
+        "x": 240,
+        "y": 153.59999999999974,
+        "hp": 165
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 228,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-fist.json"
+    },
+    {
+      "label": "fist / fist_attack",
+      "tick": 61,
+      "clip": "fist_attack",
+      "frame": 7.999999999999998,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "5e58ef86853472321c96a31638406c61cefeb88d01e3dead0badce1d83a977a2",
+      "hero": {
+        "x": 240,
+        "y": 134.39999999999947,
+        "hp": 165
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 228,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-fist.json"
+    },
+    {
+      "label": "fist / recovery",
+      "tick": 112,
+      "clip": "recovery",
+      "frame": 8,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "92bfdf40ad9fa19e7436d1a74928a7866d52cca722951e6bb0f0448e5461c2f8",
+      "hero": {
+        "x": 240,
+        "y": 143.39999999999947,
+        "hp": 145
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 228,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-fist.json"
+    },
+    {
+      "label": "staff / staff_windup",
+      "tick": 25,
+      "clip": "staff_windup",
+      "frame": 8.000000000000018,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "07878a920e6ea920ed7bfa279e3add9414a604d90efe20515a2b22b1c961feee",
+      "hero": {
+        "x": 240,
+        "y": 153.59999999999974,
+        "hp": 165
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 228,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-staff.json"
+    },
+    {
+      "label": "staff / staff_attack",
+      "tick": 61,
+      "clip": "staff_attack",
+      "frame": 7.999999999999998,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "4e91e415db7c2ce0261515efdadfecd806c119e51eb511d962184c35e601fd57",
+      "hero": {
+        "x": 240,
+        "y": 134.39999999999947,
+        "hp": 165
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 228,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-staff.json"
+    },
+    {
+      "label": "staff / recovery",
+      "tick": 112,
+      "clip": "recovery",
+      "frame": 8,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "92bfdf40ad9fa19e7436d1a74928a7866d52cca722951e6bb0f0448e5461c2f8",
+      "hero": {
+        "x": 240,
+        "y": 143.39999999999947,
+        "hp": 145
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 228,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-staff.json"
+    },
+    {
+      "label": "bow / bow_windup",
+      "tick": 25,
+      "clip": "bow_windup",
+      "frame": 8.000000000000018,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "85517effdd21f554491c6e3f2d285ba35092159d876c7d4b80c5350c3039fc62",
+      "hero": {
+        "x": 240,
+        "y": 172,
+        "hp": 165
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 228,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-bow.json"
+    },
+    {
+      "label": "bow / bow_attack",
+      "tick": 61,
+      "clip": "bow_attack",
+      "frame": 7.999999999999998,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "fa27e231edaf87f7a1b912247e1c2459206d9cbad7ec2a48641cfc618ff75dce",
+      "hero": {
+        "x": 240,
+        "y": 172,
+        "hp": 165
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 228,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-bow.json"
+    },
+    {
+      "label": "bow / recovery",
+      "tick": 112,
+      "clip": "recovery",
+      "frame": 8,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "92bfdf40ad9fa19e7436d1a74928a7866d52cca722951e6bb0f0448e5461c2f8",
+      "hero": {
+        "x": 240,
+        "y": 181,
+        "hp": 145
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 228,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-bow.json"
+    },
+    {
+      "label": "phase2_sword / recovery",
+      "tick": 186,
+      "clip": "recovery",
+      "frame": 7.384615384615383,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "92bfdf40ad9fa19e7436d1a74928a7866d52cca722951e6bb0f0448e5461c2f8",
+      "hero": {
+        "x": 225.0408702280729,
+        "y": 149.5948504421109,
+        "hp": 145
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 212,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-phase2_sword.json"
+    },
+    {
+      "label": "phase2_sword / phase2_sword_windup",
+      "tick": 608,
+      "clip": "phase2_sword_windup",
+      "frame": 8.000000000000018,
+      "originalDirection": "down",
+      "candidateDirection": "left",
+      "candidateDiagonal": "se",
+      "warningSha": "1bb28dacc5656816055ec12af2a81c859a6aaae2b1b87c76c1eeae01911135c7",
+      "hero": {
+        "x": 271.7075368947401,
+        "y": 111.46151710877744,
+        "hp": 145
+      },
+      "boss": {
+        "x": 284.4593847103776,
+        "y": 100.48795296596077,
+        "hp": 36,
+        "bossPhase": 2
+      },
+      "shots": 0,
+      "source": "original-replay-phase2_sword.json"
+    },
+    {
+      "label": "phase2_sword / phase2_sword_attack",
+      "tick": 644,
+      "clip": "phase2_sword_attack",
+      "frame": 7.999999999999998,
+      "originalDirection": "down",
+      "candidateDirection": "left",
+      "candidateDiagonal": "se",
+      "warningSha": "71d77829a0b8d1a71b0854afd37ea995b7a8514a908a902ca369dd82cc479d5e",
+      "hero": {
+        "x": 271.7075368947401,
+        "y": 111.46151710877744,
+        "hp": 145
+      },
+      "boss": {
+        "x": 284.4593847103776,
+        "y": 100.48795296596077,
+        "hp": 36,
+        "bossPhase": 2
+      },
+      "shots": 0,
+      "source": "original-replay-phase2_sword.json"
+    },
+    {
+      "label": "phase2_staff / recovery",
+      "tick": 677,
+      "clip": "recovery",
+      "frame": 8,
+      "originalDirection": "left",
+      "candidateDirection": "left",
+      "candidateDiagonal": null,
+      "warningSha": "92bfdf40ad9fa19e7436d1a74928a7866d52cca722951e6bb0f0448e5461c2f8",
+      "hero": {
+        "x": 194.65234063732868,
+        "y": 97.06852055982313,
+        "hp": 145
+      },
+      "boss": {
+        "x": 258.0489380813091,
+        "y": 103.78226933681587,
+        "hp": 62,
+        "bossPhase": 2
+      },
+      "shots": 0,
+      "source": "original-replay-phase2_staff.json"
+    },
+    {
+      "label": "phase2_staff / phase2_staff_windup",
+      "tick": 436,
+      "clip": "phase2_staff_windup",
+      "frame": 8.000000000000018,
+      "originalDirection": "down",
+      "candidateDirection": "left",
+      "candidateDiagonal": "se",
+      "warningSha": "f6ca1271cdc3bbad1013508793fc57a949efac732a6c4d515091965b905d3dea",
+      "hero": {
+        "x": 214.70173157302,
+        "y": 141.46626842697947,
+        "hp": 165
+      },
+      "boss": {
+        "x": 250.22588927178,
+        "y": 105.43967177772126,
+        "hp": 102,
+        "bossPhase": 2
+      },
+      "shots": 0,
+      "source": "original-replay-phase2_staff.json"
+    },
+    {
+      "label": "phase2_staff / phase2_staff_attack",
+      "tick": 472,
+      "clip": "phase2_staff_attack",
+      "frame": 7.999999999999998,
+      "originalDirection": "down",
+      "candidateDirection": "left",
+      "candidateDiagonal": "se",
+      "warningSha": "a4be039cd6a372184a17697f658b188e8b5897008d899bafcf586be2437797ff",
+      "hero": {
+        "x": 197.7311688245429,
+        "y": 124.49570567850236,
+        "hp": 165
+      },
+      "boss": {
+        "x": 250.22588927178,
+        "y": 105.43967177772126,
+        "hp": 102,
+        "bossPhase": 2
+      },
+      "shots": 0,
+      "source": "original-replay-phase2_staff.json"
+    },
+    {
+      "label": "phase2_fist / recovery",
+      "tick": 106,
+      "clip": "recovery",
+      "frame": 5.333333333333325,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "92bfdf40ad9fa19e7436d1a74928a7866d52cca722951e6bb0f0448e5461c2f8",
+      "hero": {
+        "x": 240,
+        "y": 146.31999999999948,
+        "hp": 145
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 200,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-phase2_fist.json"
+    },
+    {
+      "label": "phase2_fist / phase2_fist_windup",
+      "tick": 526,
+      "clip": "phase2_fist_windup",
+      "frame": 8.000000000000018,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "4e8cc12ecfb1634d8747076de4d87b9c1de49cb9a2630b8af517dc1867613289",
+      "hero": {
+        "x": 240,
+        "y": 129.81999999999888,
+        "hp": 105
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 41,
+        "bossPhase": 2
+      },
+      "shots": 0,
+      "source": "original-replay-phase2_fist.json"
+    },
+    {
+      "label": "phase2_fist / phase2_fist_attack",
+      "tick": 567,
+      "clip": "phase2_fist_attack",
+      "frame": 7.999999999999998,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "36abe4e22c4dd99fdd1a05d5d355b8501eb9fa8425999788708c4189f2739a78",
+      "hero": {
+        "x": 240,
+        "y": 131.1999999999989,
+        "hp": 105
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 22,
+        "bossPhase": 2
+      },
+      "shots": 0,
+      "source": "original-replay-phase2_fist.json"
+    },
+    {
+      "label": "phase2_bow / recovery",
+      "tick": 108,
+      "clip": "recovery",
+      "frame": 7.179487179487177,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "92bfdf40ad9fa19e7436d1a74928a7866d52cca722951e6bb0f0448e5461c2f8",
+      "hero": {
+        "x": 240,
+        "y": 181,
+        "hp": 145
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 195,
+        "bossPhase": 1
+      },
+      "shots": 0,
+      "source": "original-replay-phase2_bow.json"
+    },
+    {
+      "label": "phase2_bow / phase2_bow_windup",
+      "tick": 475,
+      "clip": "phase2_bow_windup",
+      "frame": 8.000000000000018,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "b6e3e4c7cea08c17d4ca868f68282bbcaadc6746fbfabcb13d754a4c0350efd0",
+      "hero": {
+        "x": 240,
+        "y": 199,
+        "hp": 105
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 67,
+        "bossPhase": 2
+      },
+      "shots": 0,
+      "source": "original-replay-phase2_bow.json"
+    },
+    {
+      "label": "phase2_bow / phase2_bow_attack",
+      "tick": 511,
+      "clip": "phase2_bow_attack",
+      "frame": 7.999999999999998,
+      "originalDirection": "down",
+      "candidateDirection": "down",
+      "candidateDiagonal": null,
+      "warningSha": "69090a8c5024e59c224bba164071b290b779b4d14a9680a29b0d7c3fdbdb5de9",
+      "hero": {
+        "x": 240,
+        "y": 199,
+        "hp": 105
+      },
+      "boss": {
+        "x": 240,
+        "y": 126,
+        "hp": 46,
+        "bossPhase": 2
+      },
+      "shots": 0,
+      "source": "original-replay-phase2_bow.json"
+    }
+  ],
+  "scope": "Actual original replay/owner fixture states, original production warning and projectile painters, actual creaturePose and paintMonsterAction; same camera and warning bytes. Neutral native comparison stage, not full WebGPU gameplay or real user play."
+}

@@ -1,0 +1,118 @@
+{
+  "source": {
+    "sha": "6d16847052c74558a8777b1a9f634d1fc9b8843ef2601271fbf45c32d72d5060",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "official": {
+    "sha": "6b66e5095345f5b002eaedd5ffbf8f7ffb294ecaeda00ba032a1a63a026f3d96",
+    "size": [
+      544,
+      494
+    ]
+  },
+  "preservedOriginalPixels": true,
+  "atlas": {
+    "size": [
+      544,
+      686
+    ],
+    "sha": "fe08bcbae6150aca485c337cfaf0ceeabf398a44c414260a0971cb405fddb917"
+  },
+  "parts": {
+    "se_head": {
+      "sourceCell": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "crop": [
+        238,
+        84,
+        539,
+        512
+      ],
+      "size": [
+        29,
+        40
+      ],
+      "pivot": [
+        14.5,
+        29.18
+      ],
+      "sha": "815ae4389dd68317389761bdc9b9d5cc2f45d4d82c332f8aafc92cbc553e7bbe"
+    },
+    "ne_head": {
+      "sourceCell": [
+        768,
+        0,
+        1536,
+        512
+      ],
+      "crop": [
+        206,
+        88,
+        542,
+        512
+      ],
+      "size": [
+        32,
+        40
+      ],
+      "pivot": [
+        16.0,
+        29.18
+      ],
+      "sha": "23bcf3764dba2103ad913ec7bcf38f329dc8027b8378cd542fcd7b2bd59a727f"
+    },
+    "se_chest": {
+      "sourceCell": [
+        0,
+        512,
+        768,
+        1024
+      ],
+      "crop": [
+        113,
+        0,
+        646,
+        415
+      ],
+      "size": [
+        58,
+        46
+      ],
+      "pivot": [
+        29.0,
+        34.71836734693878
+      ],
+      "sha": "86915822be7919291d93dabe475ba443c5c63f0338659584cfbde7c5f280cd02"
+    },
+    "ne_chest": {
+      "sourceCell": [
+        768,
+        512,
+        1536,
+        1024
+      ],
+      "crop": [
+        119,
+        0,
+        646,
+        419
+      ],
+      "size": [
+        58,
+        47
+      ],
+      "pivot": [
+        29.0,
+        35.48469387755102
+      ],
+      "sha": "9983d525c79e45c46d1996b951baf8b27d1e20a1b16c7abb765b9ba222c98fe3"
+    }
+  }
+}
