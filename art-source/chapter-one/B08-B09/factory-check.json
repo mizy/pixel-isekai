@@ -1,0 +1,600 @@
+{
+  "skill": [
+    {
+      "w": 844,
+      "h": 390,
+      "id": "gust",
+      "actions": [
+        {
+          "action": "gust_hit",
+          "hash": [
+            {
+              "d": "down",
+              "changed": true,
+              "hash": "f40a0aab7e016e9e8fda9e01b5c78886b0a00759e36885e4bfdf1f4f4e119ade"
+            },
+            {
+              "d": "se",
+              "changed": true,
+              "hash": "04c111ab694cc64f9bcdeaaebc2733673e41accbce2ac4c0c98dacf90d1b5f09"
+            },
+            {
+              "d": "right",
+              "changed": true,
+              "hash": "5af11ecb797bb918aca77d3860431a09fa93fba73aa1adfea0368ab26508dd30"
+            },
+            {
+              "d": "ne",
+              "changed": true,
+              "hash": "7fe062f89195b76857c355f32f5fa2f2f21ace6335d17c34c32f1db7c384cc14"
+            },
+            {
+              "d": "up",
+              "changed": true,
+              "hash": "877294cc081bae7b773ad7a1409d48938020bec0d35bfc3e75c03104aac6220d"
+            },
+            {
+              "d": "nw",
+              "changed": true,
+              "hash": "606cca35238be0b648dc02918979ffd037bf08a50e0d18edf119de4ea38d0f50"
+            },
+            {
+              "d": "left",
+              "changed": true,
+              "hash": "44d36297dd8bc7d35d6bf28c897daebabe0aeb1d4123683df4a336932e3ebbd4"
+            },
+            {
+              "d": "sw",
+              "changed": true,
+              "hash": "6178eed46e73bb484533ec6c5df0ebcca1b542dab51eed856561fd9bdd135d36"
+            }
+          ],
+          "eight": true,
+          "changed": true
+        },
+        {
+          "action": "gust_miss",
+          "hash": [
+            {
+              "d": "down",
+              "changed": true,
+              "hash": "8a138382a813d98e5b37af4a59c67f275f298ba47146d34837599b5f6a36baa2"
+            },
+            {
+              "d": "se",
+              "changed": true,
+              "hash": "5ec8fff2033d9da67f60d471de268b4a282cd363c5cb1bc1ac634447d191afc2"
+            },
+            {
+              "d": "right",
+              "changed": true,
+              "hash": "f82640783fb119bd5d504bc77b4dafe60ff30a18cb45d4bbbccc55b44c3012a3"
+            },
+            {
+              "d": "ne",
+              "changed": true,
+              "hash": "d9cbf6e3892b82fa2b1eb5f46a0d763d1bae2c2528d2d2b7f304a54d2f8d3253"
+            },
+            {
+              "d": "up",
+              "changed": true,
+              "hash": "e49a8399e0f640eac4390cea3030a01ca718d2fb6bb1c7a1f7b7f35a28eaac9d"
+            },
+            {
+              "d": "nw",
+              "changed": true,
+              "hash": "e3a80ae49d71a111135cb313ea784bcec3e90812d28a8f5f5af7a9c2bff79c22"
+            },
+            {
+              "d": "left",
+              "changed": true,
+              "hash": "09878896afd15a610fc54582a455654f8ce9abf6b01de27783e79a63f95d23c7"
+            },
+            {
+              "d": "sw",
+              "changed": true,
+              "hash": "3db2e237fa264e3e4a1236f0ee824ce2b24e5ea90cdfdd4179d6e31b50f59b6c"
+            }
+          ],
+          "eight": true,
+          "changed": true
+        },
+        {
+          "action": "gust_cancel",
+          "hash": [
+            {
+              "d": "down",
+              "changed": true,
+              "hash": "f47febd050a528c2ce292f69d042bac574b5dd688ba0a112a69e31c9a2115e00"
+            },
+            {
+              "d": "se",
+              "changed": true,
+              "hash": "b81cd07a15d9221de1a37ba3a964364a672cd2157949eb7a954395d968031ff4"
+            },
+            {
+              "d": "right",
+              "changed": true,
+              "hash": "aa11c61b49e3d9244ecae9744814b8dae690df3dc88d87667b697e7d6a0a9e39"
+            },
+            {
+              "d": "ne",
+              "changed": true,
+              "hash": "a448810c2c18ed9e68b9569ce16129e9a009d2718b7c8757365f0dd89621a778"
+            },
+            {
+              "d": "up",
+              "changed": true,
+              "hash": "63a5d193b7f6c1bfc2fb2cdbde4b510b5bc47e26b4ca2455cf449e34d3f0a935"
+            },
+            {
+              "d": "nw",
+              "changed": true,
+              "hash": "3a585a6be902fa134fb291b06b5af7db9dd9f25d1f19cb9436012880af10f9e5"
+            },
+            {
+              "d": "left",
+              "changed": true,
+              "hash": "f8295beb3befe3744724cabf8a1654dabbb95b2da843f37f440ac8d859382c4f"
+            },
+            {
+              "d": "sw",
+              "changed": true,
+              "hash": "6a58884c84d5849d23560c541b3a6325035e45abf018819bb3b9d46b0b2b539f"
+            }
+          ],
+          "eight": true,
+          "changed": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "id": "dodge",
+      "actions": [
+        {
+          "action": "dodge_evade",
+          "hash": [
+            {
+              "d": "down",
+              "changed": true,
+              "hash": "43079de1256ca22bbbdf80de25f085f59a2f50fa49ddc28572bf804537d5673d"
+            },
+            {
+              "d": "se",
+              "changed": true,
+              "hash": "833dbf598c52ee2f5244aef9d89943b38f9c35ed329580a339d85a8a7746bb54"
+            },
+            {
+              "d": "right",
+              "changed": true,
+              "hash": "e554ca3621c0748cab673730303ce38aac11b47e5fedbabc2a7ad862e0a2c5b0"
+            },
+            {
+              "d": "ne",
+              "changed": true,
+              "hash": "f10d332af24a297b62b517b34d8d480e371c69f501da27ead286120b2294c4a2"
+            },
+            {
+              "d": "up",
+              "changed": true,
+              "hash": "b0631ce5f140c964ec1315cb902a7228ab4668020ae0c930234cb1f7f192e612"
+            },
+            {
+              "d": "nw",
+              "changed": true,
+              "hash": "3630358ae0e8caff74bb7a746f7b28e808aaed6329128de4dece3291778fc7e3"
+            },
+            {
+              "d": "left",
+              "changed": true,
+              "hash": "862856909cc27dcff168042e0f16d91a572c1a8ef28976fcdb885c49e893b2e8"
+            },
+            {
+              "d": "sw",
+              "changed": true,
+              "hash": "51950b017e04db880fc03fbc4055e314a7067990be21572ba60889a0db86f8f8"
+            }
+          ],
+          "eight": true,
+          "changed": true
+        },
+        {
+          "action": "dodge_clear",
+          "hash": [
+            {
+              "d": "down",
+              "changed": true,
+              "hash": "3240117df7aa183cb5112601de3474646e82360bab1af0a7a3edf40ddca3f37e"
+            },
+            {
+              "d": "se",
+              "changed": true,
+              "hash": "f699d8dc558f8df5ee148644ccae49e3e00bd0ae71cdf802721f60d4eabea4b8"
+            },
+            {
+              "d": "right",
+              "changed": true,
+              "hash": "3611754a7196dea436d82477001058f50c5f6af87a78d722014635018f0f1ada"
+            },
+            {
+              "d": "ne",
+              "changed": true,
+              "hash": "bd7806ad27d5595e2b5d86a7659c8042c8c88ae4645c811911b004cd2508acb2"
+            },
+            {
+              "d": "up",
+              "changed": true,
+              "hash": "3833dafb39b8b1123926fa56d51aeac68adc5915844b11b8bab6eb77844701e1"
+            },
+            {
+              "d": "nw",
+              "changed": true,
+              "hash": "97e1c9f75ca1dbb4bcd8f31afc7878277db7f824d976887e3a97beb55b41f911"
+            },
+            {
+              "d": "left",
+              "changed": true,
+              "hash": "169d0b856cc79c44212da554c5c9e4c4b9e0dfcfa83ea7583ada0478be883746"
+            },
+            {
+              "d": "sw",
+              "changed": true,
+              "hash": "4ba66179f95f236c26c4b5ccb4465ee3222dda1604e8008d8d3bb61976e47ce7"
+            }
+          ],
+          "eight": true,
+          "changed": true
+        },
+        {
+          "action": "dodge_blocked",
+          "hash": [
+            {
+              "d": "down",
+              "changed": true,
+              "hash": "dd4e228ad5c660d629eda999cc72a37a612789ca05a2b2472f765d4351e4d36a"
+            },
+            {
+              "d": "se",
+              "changed": true,
+              "hash": "8f5e19057150cd026394947d5730e7d0a6871493bf3aa0932823bda817e2ac72"
+            },
+            {
+              "d": "right",
+              "changed": true,
+              "hash": "b6e218ee5368f57d952e060d069911d0272ebd611359be6cd53adaac1d4900a5"
+            },
+            {
+              "d": "ne",
+              "changed": true,
+              "hash": "06c93b0d63195922dde54f53b6348cbf52cdaec54070abd37ebff4431f46337f"
+            },
+            {
+              "d": "up",
+              "changed": true,
+              "hash": "2752f45f426d09a6be670adff412b0c4aeb743826cbe4392aeb9c541d330ab1a"
+            },
+            {
+              "d": "nw",
+              "changed": true,
+              "hash": "41e5d737515e60ba6947dd6552035f039b77c427cdf4e68d6f0978d874aaae6d"
+            },
+            {
+              "d": "left",
+              "changed": true,
+              "hash": "3405a9cdc303eeaff9a5cb560713ffe80a6ed479ca14146f2bcd753bd6617d31"
+            },
+            {
+              "d": "sw",
+              "changed": true,
+              "hash": "c22d69b1f6658511e02427190249b27036b3068fe0316fbf3ea5b88868f8655b"
+            }
+          ],
+          "eight": true,
+          "changed": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "id": "gust",
+      "actions": [
+        {
+          "action": "gust_hit",
+          "hash": [
+            {
+              "d": "down",
+              "changed": true,
+              "hash": "f40a0aab7e016e9e8fda9e01b5c78886b0a00759e36885e4bfdf1f4f4e119ade"
+            },
+            {
+              "d": "se",
+              "changed": true,
+              "hash": "04c111ab694cc64f9bcdeaaebc2733673e41accbce2ac4c0c98dacf90d1b5f09"
+            },
+            {
+              "d": "right",
+              "changed": true,
+              "hash": "5af11ecb797bb918aca77d3860431a09fa93fba73aa1adfea0368ab26508dd30"
+            },
+            {
+              "d": "ne",
+              "changed": true,
+              "hash": "7fe062f89195b76857c355f32f5fa2f2f21ace6335d17c34c32f1db7c384cc14"
+            },
+            {
+              "d": "up",
+              "changed": true,
+              "hash": "877294cc081bae7b773ad7a1409d48938020bec0d35bfc3e75c03104aac6220d"
+            },
+            {
+              "d": "nw",
+              "changed": true,
+              "hash": "606cca35238be0b648dc02918979ffd037bf08a50e0d18edf119de4ea38d0f50"
+            },
+            {
+              "d": "left",
+              "changed": true,
+              "hash": "44d36297dd8bc7d35d6bf28c897daebabe0aeb1d4123683df4a336932e3ebbd4"
+            },
+            {
+              "d": "sw",
+              "changed": true,
+              "hash": "6178eed46e73bb484533ec6c5df0ebcca1b542dab51eed856561fd9bdd135d36"
+            }
+          ],
+          "eight": true,
+          "changed": true
+        },
+        {
+          "action": "gust_miss",
+          "hash": [
+            {
+              "d": "down",
+              "changed": true,
+              "hash": "8a138382a813d98e5b37af4a59c67f275f298ba47146d34837599b5f6a36baa2"
+            },
+            {
+              "d": "se",
+              "changed": true,
+              "hash": "5ec8fff2033d9da67f60d471de268b4a282cd363c5cb1bc1ac634447d191afc2"
+            },
+            {
+              "d": "right",
+              "changed": true,
+              "hash": "f82640783fb119bd5d504bc77b4dafe60ff30a18cb45d4bbbccc55b44c3012a3"
+            },
+            {
+              "d": "ne",
+              "changed": true,
+              "hash": "d9cbf6e3892b82fa2b1eb5f46a0d763d1bae2c2528d2d2b7f304a54d2f8d3253"
+            },
+            {
+              "d": "up",
+              "changed": true,
+              "hash": "e49a8399e0f640eac4390cea3030a01ca718d2fb6bb1c7a1f7b7f35a28eaac9d"
+            },
+            {
+              "d": "nw",
+              "changed": true,
+              "hash": "e3a80ae49d71a111135cb313ea784bcec3e90812d28a8f5f5af7a9c2bff79c22"
+            },
+            {
+              "d": "left",
+              "changed": true,
+              "hash": "09878896afd15a610fc54582a455654f8ce9abf6b01de27783e79a63f95d23c7"
+            },
+            {
+              "d": "sw",
+              "changed": true,
+              "hash": "3db2e237fa264e3e4a1236f0ee824ce2b24e5ea90cdfdd4179d6e31b50f59b6c"
+            }
+          ],
+          "eight": true,
+          "changed": true
+        },
+        {
+          "action": "gust_cancel",
+          "hash": [
+            {
+              "d": "down",
+              "changed": true,
+              "hash": "f47febd050a528c2ce292f69d042bac574b5dd688ba0a112a69e31c9a2115e00"
+            },
+            {
+              "d": "se",
+              "changed": true,
+              "hash": "b81cd07a15d9221de1a37ba3a964364a672cd2157949eb7a954395d968031ff4"
+            },
+            {
+              "d": "right",
+              "changed": true,
+              "hash": "aa11c61b49e3d9244ecae9744814b8dae690df3dc88d87667b697e7d6a0a9e39"
+            },
+            {
+              "d": "ne",
+              "changed": true,
+              "hash": "a448810c2c18ed9e68b9569ce16129e9a009d2718b7c8757365f0dd89621a778"
+            },
+            {
+              "d": "up",
+              "changed": true,
+              "hash": "63a5d193b7f6c1bfc2fb2cdbde4b510b5bc47e26b4ca2455cf449e34d3f0a935"
+            },
+            {
+              "d": "nw",
+              "changed": true,
+              "hash": "3a585a6be902fa134fb291b06b5af7db9dd9f25d1f19cb9436012880af10f9e5"
+            },
+            {
+              "d": "left",
+              "changed": true,
+              "hash": "f8295beb3befe3744724cabf8a1654dabbb95b2da843f37f440ac8d859382c4f"
+            },
+            {
+              "d": "sw",
+              "changed": true,
+              "hash": "6a58884c84d5849d23560c541b3a6325035e45abf018819bb3b9d46b0b2b539f"
+            }
+          ],
+          "eight": true,
+          "changed": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "id": "dodge",
+      "actions": [
+        {
+          "action": "dodge_evade",
+          "hash": [
+            {
+              "d": "down",
+              "changed": true,
+              "hash": "43079de1256ca22bbbdf80de25f085f59a2f50fa49ddc28572bf804537d5673d"
+            },
+            {
+              "d": "se",
+              "changed": true,
+              "hash": "833dbf598c52ee2f5244aef9d89943b38f9c35ed329580a339d85a8a7746bb54"
+            },
+            {
+              "d": "right",
+              "changed": true,
+              "hash": "e554ca3621c0748cab673730303ce38aac11b47e5fedbabc2a7ad862e0a2c5b0"
+            },
+            {
+              "d": "ne",
+              "changed": true,
+              "hash": "f10d332af24a297b62b517b34d8d480e371c69f501da27ead286120b2294c4a2"
+            },
+            {
+              "d": "up",
+              "changed": true,
+              "hash": "b0631ce5f140c964ec1315cb902a7228ab4668020ae0c930234cb1f7f192e612"
+            },
+            {
+              "d": "nw",
+              "changed": true,
+              "hash": "3630358ae0e8caff74bb7a746f7b28e808aaed6329128de4dece3291778fc7e3"
+            },
+            {
+              "d": "left",
+              "changed": true,
+              "hash": "862856909cc27dcff168042e0f16d91a572c1a8ef28976fcdb885c49e893b2e8"
+            },
+            {
+              "d": "sw",
+              "changed": true,
+              "hash": "51950b017e04db880fc03fbc4055e314a7067990be21572ba60889a0db86f8f8"
+            }
+          ],
+          "eight": true,
+          "changed": true
+        },
+        {
+          "action": "dodge_clear",
+          "hash": [
+            {
+              "d": "down",
+              "changed": true,
+              "hash": "3240117df7aa183cb5112601de3474646e82360bab1af0a7a3edf40ddca3f37e"
+            },
+            {
+              "d": "se",
+              "changed": true,
+              "hash": "f699d8dc558f8df5ee148644ccae49e3e00bd0ae71cdf802721f60d4eabea4b8"
+            },
+            {
+              "d": "right",
+              "changed": true,
+              "hash": "3611754a7196dea436d82477001058f50c5f6af87a78d722014635018f0f1ada"
+            },
+            {
+              "d": "ne",
+              "changed": true,
+              "hash": "bd7806ad27d5595e2b5d86a7659c8042c8c88ae4645c811911b004cd2508acb2"
+            },
+            {
+              "d": "up",
+              "changed": true,
+              "hash": "3833dafb39b8b1123926fa56d51aeac68adc5915844b11b8bab6eb77844701e1"
+            },
+            {
+              "d": "nw",
+              "changed": true,
+              "hash": "97e1c9f75ca1dbb4bcd8f31afc7878277db7f824d976887e3a97beb55b41f911"
+            },
+            {
+              "d": "left",
+              "changed": true,
+              "hash": "169d0b856cc79c44212da554c5c9e4c4b9e0dfcfa83ea7583ada0478be883746"
+            },
+            {
+              "d": "sw",
+              "changed": true,
+              "hash": "4ba66179f95f236c26c4b5ccb4465ee3222dda1604e8008d8d3bb61976e47ce7"
+            }
+          ],
+          "eight": true,
+          "changed": true
+        },
+        {
+          "action": "dodge_blocked",
+          "hash": [
+            {
+              "d": "down",
+              "changed": true,
+              "hash": "dd4e228ad5c660d629eda999cc72a37a612789ca05a2b2472f765d4351e4d36a"
+            },
+            {
+              "d": "se",
+              "changed": true,
+              "hash": "8f5e19057150cd026394947d5730e7d0a6871493bf3aa0932823bda817e2ac72"
+            },
+            {
+              "d": "right",
+              "changed": true,
+              "hash": "b6e218ee5368f57d952e060d069911d0272ebd611359be6cd53adaac1d4900a5"
+            },
+            {
+              "d": "ne",
+              "changed": true,
+              "hash": "06c93b0d63195922dde54f53b6348cbf52cdaec54070abd37ebff4431f46337f"
+            },
+            {
+              "d": "up",
+              "changed": true,
+              "hash": "2752f45f426d09a6be670adff412b0c4aeb743826cbe4392aeb9c541d330ab1a"
+            },
+            {
+              "d": "nw",
+              "changed": true,
+              "hash": "41e5d737515e60ba6947dd6552035f039b77c427cdf4e68d6f0978d874aaae6d"
+            },
+            {
+              "d": "left",
+              "changed": true,
+              "hash": "3405a9cdc303eeaff9a5cb560713ffe80a6ed479ca14146f2bcd753bd6617d31"
+            },
+            {
+              "d": "sw",
+              "changed": true,
+              "hash": "c22d69b1f6658511e02427190249b27036b3068fe0316fbf3ea5b88868f8655b"
+            }
+          ],
+          "eight": true,
+          "changed": true
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
