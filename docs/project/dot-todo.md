@@ -337,3 +337,6 @@ flowchart LR
 |---|---|---|---|---|---|
 
 旧编号与历史依据见[原清单](https://github.com/mizy/pixel-isekai/blob/f0975d6b342913bea16e65240c2d43b9471d3d0a/docs/project/pixel-isekai-todo.md)和[上轮交接](dot-20261231-visual-quality-handoff.md)。原 314、315 的持握和战场美术由 A、F 接续，规则归 Codex。原暂停项不在本轮范围内的仍保持暂停。
+
+
+**2027-01-02 00:03 Benchmark V2 首批实证：** 新增赫克/洛奎/芬恩/汤姆/班恩5脸+5发，累计脸发各12组独立候选；三成人体型候选96.71–100，100%覆盖、无硬错，正式参考待批准。未直接改角色cast或自动合main。[真实批次](../../art-source/chapter-one/A-extra-male-heads-benchmark-v2/README.md)。

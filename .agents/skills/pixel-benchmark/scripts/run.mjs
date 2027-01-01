@@ -3,12 +3,13 @@ import { runSuite } from './runner.mjs';
 if (process.argv[2] === "atoms") {
   const { benchmarkAtoms } = await import("./atoms.mjs");
   const [name, ...options] = process.argv.slice(3);
-  let profile='quick',targets=[],gate=false,cache=false;
+  let profile='quick',targets=[],gate=false,cache=false,bodyScope=['male','female'];
   for(const option of options){
     if(['quick','batch','full'].includes(option))profile=option;
     else if(option.startsWith('--asset='))targets.push(...option.slice(8).split(',').filter(Boolean));
     else if(option==='--gate')gate=true;
     else if(option==='--cache')cache=true;
+    else if(option.startsWith('--bodies='))bodyScope=option.slice(9).split(',');
     else throw Error('Unknown atoms option: '+option);
   }
   if(new Set(targets).size!==targets.length)throw Error('Duplicate atom target');
@@ -16,12 +17,12 @@ if (process.argv[2] === "atoms") {
     if(!name||!targets.length)throw Error('--cache requires a named targeted run');
     const started=performance.now();
     const {cacheFingerprint,restoreTargetCache,saveTargetCache}=await import('./atom-cache.mjs');
-    const key=cacheFingerprint(targets,profile);
+    const key=cacheFingerprint(targets,profile,bodyScope);
     if(!restoreTargetCache(name,key,{gate,started})){
-      await benchmarkAtoms(name,profile,{targets,gate});
+      await benchmarkAtoms(name,profile,{targets,gate,bodyScope});
       saveTargetCache(name,key);
     }
-  }else await benchmarkAtoms(name,profile,{targets,gate});
+  }else await benchmarkAtoms(name,profile,{targets,gate,bodyScope});
 } else {
 const before=rulesDigest();
 const { createSimulator }=await import('../../../../scripts/simulation/engine.mjs');

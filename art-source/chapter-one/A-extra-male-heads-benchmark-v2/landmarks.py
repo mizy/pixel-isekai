@@ -7,8 +7,8 @@ HERE=Path(__file__).resolve().parent;REPO=HERE.parents[2]
 # mouth x/y, L/R pupil center, eye y, eye rx/ry, mouth halfwidth;
 # source observations recorded at 200px normalized face coordinate.
 marks={
- 'farmer':[100,153,65,135,106,21,13,31],
- 'forest_hunter':[99,158,65,137,109,22,10,24],
+ 'farmer':[100,153,65,135,106,21,13,9],
+ 'forest_hunter':[99,158,65,137,109,22,10,8],
  'ranger':[100,165,65,135,118,22,14,21],
  'tom':[100,162,65,136,120,22,15,23],
  'bain':[101,163,67,135,118,21,13,23]

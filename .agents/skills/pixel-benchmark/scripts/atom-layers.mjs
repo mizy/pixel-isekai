@@ -1,15 +1,15 @@
 import { createCanvas } from '@napi-rs/canvas';
 import { writeFileSync } from 'node:fs';
 export const size = 192;
-export function bounds(set) {
+export function bounds(set, resolution=size) {
   if (!set?.size) return null;
-  let x0 = size,
-    y0 = size,
+  let x0 = resolution,
+    y0 = resolution,
     x1 = -1,
     y1 = -1;
   for (const p of set) {
-    const x = p % size,
-      y = Math.floor(p / size);
+    const x = p % resolution,
+      y = Math.floor(p / resolution);
     x0 = Math.min(x, x0);
     y0 = Math.min(y, y0);
     x1 = Math.max(x, x1);
@@ -28,20 +28,20 @@ export function coverage(a, b) {
   for (const p of a) if (b.has(p)) n++;
   return n;
 }
-export function distance(mask, x, y) {
+export function distance(mask, x, y, resolution=size) {
   let d = Infinity;
   for (const p of mask ?? [])
-    d = Math.min(d, ((p % size) + 0.5 - x) ** 2 + (Math.floor(p / size) + 0.5 - y) ** 2);
+    d = Math.min(d, ((p % resolution) + 0.5 - x) ** 2 + (Math.floor(p / resolution) + 0.5 - y) ** 2);
   return Math.sqrt(d);
 }
-export function rasterizer(drawSkin) {
-  const canvas = createCanvas(size, size),
+export function rasterizer(drawSkin, resolution=size) {
+  const canvas = createCanvas(resolution, resolution),
     ctx = canvas.getContext('2d');
   return (rig) => {
     const groups = {},
       layers = [],
-      owner = new Uint16Array(size * size),
-      depth = new Uint8Array(size * size);
+      owner = new Uint16Array(resolution * resolution),
+      depth = new Uint8Array(resolution * resolution);
     for (const layer of rig.layers) {
       const { name, x, y, scaleX, scaleY, part } = layer;
       const group = name.replace(/^skirt\d+$/, 'skirt');
@@ -54,20 +54,20 @@ export function rasterizer(drawSkin) {
         ) + 1;
       const x0 = Math.max(0, Math.floor(x) - radius),
         y0 = Math.max(0, Math.floor(y) - radius);
-      const w = Math.min(size, Math.ceil(x) + radius) - x0,
-        h = Math.min(size, Math.ceil(y) + radius) - y0;
+      const w = Math.min(resolution, Math.ceil(x) + radius) - x0,
+        h = Math.min(resolution, Math.ceil(y) + radius) - y0;
       const mask = new Set(),
         id = layers.length + 1;
       layers.push({ id, group, layer, mask, visible: 0 });
       const all = (groups[group] ??= new Set());
       if (w <= 0 || h <= 0) continue;
-      ctx.clearRect(0, 0, size, size);
+      ctx.clearRect(0, 0, resolution, resolution);
       drawSkin(ctx, { ...rig, layers: [layer], trail: 0, flash: 0, echoes: [] });
       const data = ctx.getImageData(x0, y0, w, h).data;
       for (let i = 3; i < data.length; i += 4)
         if (data[i] >= 128) {
           const j = i >> 2,
-            p = (y0 + Math.floor(j / w)) * size + x0 + (j % w);
+            p = (y0 + Math.floor(j / w)) * resolution + x0 + (j % w);
           mask.add(p);
           all.add(p);
           owner[p] = id;

@@ -15,11 +15,11 @@ export const interfaceBands=Object.freeze({
  socks:{near:[.25,.3,.75,.6],far:[.25,.3,.75,.6],nearBoot:[.25,.3,.75,.6],farBoot:[.25,.3,.75,.6]},
  shoes:{near:[.2,.75,.8,.98],far:[.2,.75,.8,.98],nearBoot:[.2,.75,.8,.98],farBoot:[.2,.75,.8,.98]}
 });
-function roi(mask,band){
- const b=bounds(mask);if(!b)return [];
+function roi(mask,band,resolution=size){
+ const b=bounds(mask,resolution);if(!b)return [];
  const [x0,y0,x1,y1]=band;
  return [...mask].filter(p=>{
-  const x=(p%size+.5-b.x)/b.w,y=(Math.floor(p/size)+.5-b.y)/b.h;
+  const x=(p%resolution+.5-b.x)/b.w,y=(Math.floor(p/resolution)+.5-b.y)/b.h;
   return x>=x0&&x<=x1&&y>=y0&&y<=y1;
  });
 }
@@ -28,8 +28,8 @@ function targetMask(frame,part){
  for(const row of frame.layers)if(sourceMatch(row.layer,part))for(const px of row.mask)set.add(px);
  return set;
 }
-export function materialFacts(slot,frame,control,pieces,sample){
- const measurements=[],pending=[];
+export function materialFacts(slot,frame,control,pieces,sample,{highResolution}={}){
+ const measurements=[],pending=[],high=new Map();
  for(const [bone,part] of Object.entries(pieces)){
   const rows=frame.layers.filter(row=>sourceMatch(row.layer,part));
   for(const [i,row] of rows.entries()){
@@ -42,19 +42,31 @@ export function materialFacts(slot,frame,control,pieces,sample){
    }));
   }
   const band=interfaceBands[slot]?.[bone];if(!band)continue;
-  const standard=union(control,bone),points=roi(standard,band),actual=targetMask(frame,part);
+  let standard=union(control,bone),points=roi(standard,band),actual=targetMask(frame,part),factor=1,resolution=size;
   const tag=sample+'/'+bone;
-  if(points.length<8||!actual.size){pending.push({sample:tag,reason:'insufficient reference or candidate alpha support',standard:points.length,actual:actual.size});continue;}
+  // Small projected interfaces are re-rendered by the same native sampler at 2x.
+  // This is not dilation, resampling the low-resolution mask, or shifting the ROI.
+  if(highResolution)for(const f of [2,4]){
+    if(points.length>=8)break;
+    if(!high.has(f))high.set(f,highResolution(f));const up=high.get(f);factor=f;resolution=size*f;
+    standard=union(up.control,bone);points=roi(standard,band,resolution);actual=targetMask(up.frame,part);
+  }
+  if(points.length<8||!actual.size){pending.push({sample:tag,reason:'insufficient reference or candidate alpha support',standard:points.length,actual:actual.size,sampling:factor});continue;}
   const missing=points.filter(p=>!actual.has(p)).length/points.length*100;
   measurements.push(measure('assembly.requiredCoverage',missing,tag,{
    score:lowerScore(missing,[5,20,60]),unit:'percent standard interface ROI not covered',
-   reason:'candidate functional region (normal design; exceptions awaiting category contract)'
+   reason:'candidate functional region; same fixed standard ROI at '+factor+'x native measurement; '+points.length+' supported pixels'
   }));
-  const ds=points.map(p=>distance(actual,p%size+.5,Math.floor(p/size)+.5)).sort((a,b)=>a-b);
+  const ds=points.map(p=>distance(actual,p%resolution+.5,Math.floor(p/resolution)+.5,resolution)/factor).sort((a,b)=>a-b);
   const p95=ds[Math.ceil(ds.length*.95)-1];
+  // A complete detached face/body layer is never a legitimate hair/accessory silhouette.
+  // Hard only when actual control support exists, there is no contact anywhere, and even
+  // the nearest point in the fixed functional region is over 4 normalized pixels away.
+  const requiredPhysical=(slot==='face'&&bone==='head')||(slot==='coat'&&bone==='body');
+  const disjoint=requiredPhysical&&!Array.from(actual).some(p=>standard.has(p))&&ds[0]>4;
   measurements.push(measure('geometry.interface',p95,tag,{
-   score:lowerScore(p95,[1,2,4]),unit:'192-canvas px interface distance P95',
-   reason:'distance to actual source alpha from fixed standard source ROI'
+   score:lowerScore(p95,[1,2,4]),hard:disjoint,unit:'192-canvas px interface distance P95',
+   reason:disjoint?'complete detached required face/torso layer; no standard mask contact':'distance to actual source alpha from fixed standard ROI, '+factor+'x native normalized to192'
   }));
  }
  return {measurements,pending};

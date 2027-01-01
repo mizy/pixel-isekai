@@ -35,7 +35,7 @@ export function compositeCompatibility(pairPixels,aPixels,bPixels,width,sample){
 }
 
 // Keep the unified atom runner focused on the legacy/native rendering contract.
-export async function pairCompatibilityBench({lib,profile,hosts,render,directions,extra,selected=()=>true}) {
+export async function pairCompatibilityBench({lib,profile,hosts,render,directions,extra,selected=()=>true,bodyScope=['male','female']}) {
   const matrix=pairMatrix(lib.catalog,profile).filter(p=>[p.left,p.right].some(x=>selected(x.slot+'/'+x.id))),pairs=[],cache=new Map();
   const start=performance.now();
   function single(cell,slot,id,i){
@@ -48,7 +48,7 @@ export async function pairCompatibilityBench({lib,profile,hosts,render,direction
     const records=[];await lib.prepare(slots);
     const views=profile==='quick'?[0,1,4]:[0,1,2,3,4,5,6,7];
     for(const [k,cell] of hosts.entries())for(const i of views){
-      const body=['male','female'][k],tag=pair.key+'/'+body+'/'+directions[i]+'/run:.25';
+      const body=bodyScope[k],tag=pair.key+'/'+body+'/'+directions[i]+'/run:.25';
       const result=compositeCompatibility(render(cell,slots,i),single(cell,a.slot,a.id,i),single(cell,b.slot,b.id,i),192,tag);
       if(result.measurement)for(const item of [a,b]){const key=item.slot+'/'+item.id;(extra[key]??=[]).push(result.measurement);}
       records.push({host:body,direction:directions[i],...result});

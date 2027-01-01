@@ -1,0 +1,2429 @@
+{
+  "purpose": "Actual asset-production pilot, not a claim of confirmed mass creative throughput. Standard review still pending.",
+  "sourcePreparationStartedAt": "2027-01-01T15:50:10Z",
+  "initialCandidateReadyAt": "2027-01-01T15:54:33.035Z",
+  "initialSourceToCandidateSec": 263.035,
+  "sourceGeneration": "5 independently generated source sheets prepared before benchmark implementation; generation time excluded and old end-to-end creative throughput not measured",
+  "finalBatch": {
+    "run": "dot-v2-m5-final-batch",
+    "reference": "57fc5e0dc03b9a36b4c69afc9877af9895cbace7b300b12b3d768da14c66422c",
+    "profile": "batch",
+    "bodyScope": [
+      "male",
+      "female",
+      "sturdy"
+    ],
+    "assetCount": 10,
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 10
+    },
+    "fullCandidates": 10,
+    "candidateEligible": 10,
+    "motionFrames": 6480,
+    "pairCount": 235,
+    "pairFrames": 5640,
+    "wallSec": 4.31,
+    "suiteMeasurementMs": 3973.1471249999995,
+    "assets": [
+      {
+        "id": "dot-bain-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 98.39,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 93.55,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-farmer-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 96.71,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 86.83,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-forest_hunter-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 96.85,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 87.41,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-ranger-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 98,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 91.98,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-tom-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 98.51,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 94.03,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-bain-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 99.85,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.41,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-farmer-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 96.78,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 93.04,
+          "A": 94.08,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-forest_hunter-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 100,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 100,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-ranger-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 99.8,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.19,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-tom-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 99.44,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 99.17,
+          "A": 98.6,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      }
+    ]
+  },
+  "fullNativeMotion": {
+    "run": "dot-v2-m5-full-motion",
+    "reference": "57fc5e0dc03b9a36b4c69afc9877af9895cbace7b300b12b3d768da14c66422c",
+    "profile": "full",
+    "bodyScope": [
+      "male",
+      "female",
+      "sturdy"
+    ],
+    "assetCount": 10,
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 10
+    },
+    "fullCandidates": 10,
+    "candidateEligible": 10,
+    "motionFrames": 33600,
+    "pairCount": 235,
+    "pairFrames": 5640,
+    "wallSec": 6,
+    "suiteMeasurementMs": 4750.601417,
+    "assets": [
+      {
+        "id": "dot-bain-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 98.39,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 93.55,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-farmer-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 96.71,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 86.83,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-forest_hunter-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 96.85,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 87.41,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-ranger-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 98,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 91.98,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-tom-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 98.51,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 94.03,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-bain-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 99.85,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.41,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-farmer-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 96.78,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 93.04,
+          "A": 94.08,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-forest_hunter-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 100,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 100,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-ranger-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 99.8,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.19,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-tom-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 99.44,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 99.17,
+          "A": 98.6,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      }
+    ]
+  },
+  "allLibrary": {
+    "assets": 174,
+    "completeCandidateScores": 174,
+    "eligible": 122,
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 174
+    },
+    "wallSec": 16.86,
+    "legacyHardFailures": 5
+  },
+  "hundredExistingBenchmark": {
+    "run": "dot-v2-batch100",
+    "reference": "0c4739114be5e9f9d29c33d31499f39effd697580d4dc379bb431da48a742bed",
+    "profile": "batch",
+    "bodyScope": [
+      "male",
+      "female"
+    ],
+    "assetCount": 100,
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 100
+    },
+    "fullCandidates": 100,
+    "candidateEligible": 64,
+    "motionFrames": 43200,
+    "pairCount": 2040,
+    "pairFrames": 32640,
+    "wallSec": 18.73,
+    "suiteMeasurementMs": 17328.315875,
+    "assets": [
+      {
+        "id": "adventurer-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 94.47,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 96.11,
+          "G": 97.47,
+          "A": 82.75,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dawn",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 94.23,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 95.37,
+          "G": 96.65,
+          "A": 83.06,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-aila-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 88.53,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 81.95,
+          "A": 92.16,
+          "D": 100,
+          "M": 66.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-balo-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 90.34,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 83.33,
+          "A": 97.99,
+          "D": 100,
+          "M": 66.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-creek_bridgekeeper-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 89.23,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 82.45,
+          "A": 94.44,
+          "D": 100,
+          "M": 66.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-evelyn-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 89.13,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 83.33,
+          "A": 93.16,
+          "D": 100,
+          "M": 66.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-farmer-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 90.34,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 83.33,
+          "A": 97.99,
+          "D": 100,
+          "M": 66.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-forest_hunter-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 89.99,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 83.33,
+          "A": 96.63,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-geln-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 89.67,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 82.45,
+          "A": 96.21,
+          "D": 100,
+          "M": 66.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-lily-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 89.1,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 82.62,
+          "A": 93.75,
+          "D": 100,
+          "M": 66.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-pip-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 89.67,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 82.45,
+          "A": 96.21,
+          "D": 100,
+          "M": 66.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-portal_bookbinder-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 87.47,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 80.19,
+          "A": 89.67,
+          "D": 100,
+          "M": 66.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-ranger-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 89.34,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 82.45,
+          "A": 94.91,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-rena-coat",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 88.99,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 83.33,
+          "A": 92.62,
+          "D": 100,
+          "M": 66.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-reuse-moon-blouse",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 88.63,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 83.33,
+          "A": 91.15,
+          "D": 100,
+          "M": 66.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-reuse-trail-vest",
+        "slot": "coat",
+        "formalScore": null,
+        "candidateScore": 88.66,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 82.62,
+          "A": 91.98,
+          "D": 100,
+          "M": 66.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dawn",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 99.72,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 98.87,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-aila-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 99.35,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 98.62,
+          "A": 98.77,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-bain-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 98.39,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 93.57,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-balo-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 96.85,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 87.38,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-farmer-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 96.71,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 86.84,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-forest_hunter-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 96.88,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 87.5,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-geln-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 96.71,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 86.84,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-pip-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 96.81,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 87.22,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-ranger-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 97.98,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 91.91,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-rosa-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 99.81,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.25,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-tiya-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 99.81,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.25,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-tom-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 98.51,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 94.02,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-vera-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 99.81,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.25,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "mira",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 99.97,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.88,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "zip-forest-scout-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 99.97,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.87,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "zip-market-perfumer-face",
+        "slot": "face",
+        "formalScore": null,
+        "candidateScore": 99.9,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.61,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "bob",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 100,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 100,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dawn",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 99.5,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 97.33,
+          "G": 100,
+          "A": 99.6,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-aila-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 91.47,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 90,
+          "A": 75.89,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-bain-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 99.84,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.37,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-balo-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 91.87,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 80.88,
+          "A": 86.6,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-farmer-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 96.63,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 92.8,
+          "A": 93.73,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-forest_hunter-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 100,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 100,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-geln-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 98.24,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 97.25,
+          "A": 95.71,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-pip-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 92.23,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 80.98,
+          "A": 87.94,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-ranger-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 99.71,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 98.84,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-rosa-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 95.65,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 89.59,
+          "A": 93.01,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-tiya-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 98.97,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 99.85,
+          "G": 100,
+          "A": 95.97,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-tom-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 99.37,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 99.03,
+          "A": 98.46,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-vera-hair",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 97.04,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 96.67,
+          "A": 91.48,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "forest",
+        "slot": "hair",
+        "formalScore": null,
+        "candidateScore": 99.99,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 99.93,
+          "G": 100,
+          "A": 100,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "artificer-goggles",
+        "slot": "hat",
+        "formalScore": null,
+        "candidateScore": 95.96,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 95.29,
+          "A": 88.55,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-reuse-starfall-mage",
+        "slot": "hat",
+        "formalScore": null,
+        "candidateScore": 99.95,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.79,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "guild",
+        "slot": "hat",
+        "formalScore": null,
+        "candidateScore": 93.22,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 86.67,
+          "A": 86.2,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "mira",
+        "slot": "hat",
+        "formalScore": null,
+        "candidateScore": 99.48,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 97.93,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "ridgeguard-helm",
+        "slot": "hat",
+        "formalScore": null,
+        "candidateScore": 96.39,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 92.74,
+          "A": 92.82,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "roland",
+        "slot": "hat",
+        "formalScore": null,
+        "candidateScore": 93.63,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 76.81,
+          "A": 97.8,
+          "D": 100,
+          "M": 99.85,
+          "V": 100
+        }
+      },
+      {
+        "id": "starfall-mage",
+        "slot": "hat",
+        "formalScore": null,
+        "candidateScore": 99.95,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.79,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "wayfarer-turban",
+        "slot": "hat",
+        "formalScore": null,
+        "candidateScore": 99.78,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.1,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dawn",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 86.83,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 95.98,
+          "G": 86.22,
+          "A": 63.52,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-balo-shoes",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 82.68,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 71.97,
+          "A": 78.73,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-farmer-shoes",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 81.36,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 67.65,
+          "A": 77.79,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-forest_hunter-shoes",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 82.31,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 71.97,
+          "A": 77.26,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-geln-shoes",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 81.92,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 71.97,
+          "A": 75.72,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-pip-shoes",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 79.43,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 67.65,
+          "A": 70.08,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-ranger-shoes",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 82.75,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 71.97,
+          "A": 79.04,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-rena-shoes",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 85.98,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 76.88,
+          "A": 87.04,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-reuse-moon-boots",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 82.17,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 69.68,
+          "A": 79.01,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-reuse-trail-boots",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 81.61,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 68.4,
+          "A": 78.03,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-xiaoluo-shoes",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 83.85,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 73.54,
+          "A": 81.86,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "guild",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 94.08,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 95.57,
+          "A": 80.76,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "mira",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 97.72,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 99.16,
+          "G": 97.25,
+          "A": 94.12,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "roland",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 94.62,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 99.1,
+          "G": 91.53,
+          "A": 87.48,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "zip-forest-scout-shoes",
+        "slot": "shoes",
+        "formalScore": null,
+        "candidateScore": 86.51,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 73.54,
+          "A": 92.51,
+          "D": 100,
+          "M": 66.67,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-aila-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 100,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 100,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-balo-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 100,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 100,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-creek_bridgekeeper-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 100,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 100,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-evelyn-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 100,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 100,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-farmer-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 97.19,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 88.74,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-forest_hunter-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 99.58,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 98.33,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-geln-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 100,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 100,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-lily-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 99.93,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.72,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-pip-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 99.27,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 97.08,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-portal_bookbinder-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 99.93,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.72,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-ranger-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 99.93,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.72,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-rena-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 100,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 100,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-reuse-moon-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 99.49,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 97.94,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-reuse-trail-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 100,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 100,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-rosa-skirt",
+        "slot": "skirt",
+        "formalScore": null,
+        "candidateScore": 99.93,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 100,
+          "A": 99.72,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "adventurer-trousers",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 96.15,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 95.79,
+          "G": 93.74,
+          "A": 93.37,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dawn",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 85.55,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 95.4,
+          "G": 81.67,
+          "A": 63.28,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-balo-socks",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 89.61,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 99.94,
+          "G": 81.06,
+          "A": 93.79,
+          "D": 100,
+          "M": 72.7,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-farmer-socks",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 88.61,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 99.88,
+          "G": 80.39,
+          "A": 89.97,
+          "D": 100,
+          "M": 73.61,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-forest_hunter-socks",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 88.89,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 99.86,
+          "G": 80.78,
+          "A": 91.76,
+          "D": 100,
+          "M": 71.81,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-geln-socks",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 89.87,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 99.92,
+          "G": 81.33,
+          "A": 92.66,
+          "D": 100,
+          "M": 75.92,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-pip-socks",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 88.47,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 99.94,
+          "G": 78.02,
+          "A": 88.49,
+          "D": 100,
+          "M": 79.04,
+          "V": 100
+        }
+      },
+      {
+        "id": "dot-ranger-socks",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 87.4,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 99.83,
+          "G": 77.35,
+          "A": 89.25,
+          "D": 100,
+          "M": 71.81,
+          "V": 100
+        }
+      },
+      {
+        "id": "ember-trousers",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 94.63,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 88.6,
+          "A": 89.91,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "forest-trousers",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 96.26,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 93.04,
+          "A": 92,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "guard-trousers",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 95.23,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 91.93,
+          "A": 89,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "hunter-trousers",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 95.69,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 92.72,
+          "A": 90.03,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "mage-trousers",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 94.32,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 88.83,
+          "A": 88.44,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "moon-trousers",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 94.28,
+        "eligible": true,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 88.83,
+          "A": 88.29,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      },
+      {
+        "id": "navy",
+        "slot": "socks",
+        "formalScore": null,
+        "candidateScore": 90.96,
+        "eligible": false,
+        "coverage": 100,
+        "hardFailures": [],
+        "status": "PENDING",
+        "dimensions": {
+          "T": 100,
+          "G": 86,
+          "A": 77.85,
+          "D": 100,
+          "M": 100,
+          "V": 100
+        }
+      }
+    ]
+  },
+  "oldV1": {
+    "same174NormalSec": 11.38,
+    "same174BadSec": 11.42,
+    "controlledHairBad": [
+      {
+        "id": "dot-bain-hair",
+        "oldNormal": [
+          "ATM-009:PASS",
+          "ATM-003:PASS"
+        ],
+        "oldBad": [
+          "ATM-009:PASS",
+          "ATM-003:PASS"
+        ],
+        "v2Bad": "FAIL",
+        "score": 91.68,
+        "hard": [
+          {
+            "metric": "assembly.requiredVisibility",
+            "sample": "bain/paired/down/leftEye",
+            "reason": "declared semantic visibility exceeded"
+          },
+          {
+            "metric": "assembly.requiredVisibility",
+            "sample": "bain/paired/down/rightEye",
+            "reason": "declared semantic visibility exceeded"
+          }
+        ]
+      },
+      {
+        "id": "dot-farmer-hair",
+        "oldNormal": [
+          "ATM-009:PASS",
+          "ATM-003:PASS"
+        ],
+        "oldBad": [
+          "ATM-009:PASS",
+          "ATM-003:PASS"
+        ],
+        "v2Bad": "FAIL",
+        "score": 90.47,
+        "hard": [
+          {
+            "metric": "assembly.requiredVisibility",
+            "sample": "farmer/paired/down/leftEye",
+            "reason": "declared semantic visibility exceeded"
+          },
+          {
+            "metric": "assembly.requiredVisibility",
+            "sample": "farmer/paired/down/rightEye",
+            "reason": "declared semantic visibility exceeded"
+          }
+        ]
+      },
+      {
+        "id": "dot-forest_hunter-hair",
+        "oldNormal": [
+          "ATM-009:PASS",
+          "ATM-003:PASS"
+        ],
+        "oldBad": [
+          "ATM-009:PASS",
+          "ATM-003:PASS"
+        ],
+        "v2Bad": "FAIL",
+        "score": 89.29,
+        "hard": [
+          {
+            "metric": "assembly.requiredVisibility",
+            "sample": "forest_hunter/paired/down/leftEye",
+            "reason": "declared semantic visibility exceeded"
+          },
+          {
+            "metric": "assembly.requiredVisibility",
+            "sample": "forest_hunter/paired/down/rightEye",
+            "reason": "declared semantic visibility exceeded"
+          }
+        ]
+      },
+      {
+        "id": "dot-ranger-hair",
+        "oldNormal": [
+          "ATM-009:PASS",
+          "ATM-003:PASS"
+        ],
+        "oldBad": [
+          "ATM-009:PASS",
+          "ATM-003:PASS"
+        ],
+        "v2Bad": "FAIL",
+        "score": 89.85,
+        "hard": [
+          {
+            "metric": "assembly.requiredVisibility",
+            "sample": "ranger/paired/down/leftEye",
+            "reason": "declared semantic visibility exceeded"
+          },
+          {
+            "metric": "assembly.requiredVisibility",
+            "sample": "ranger/paired/down/rightEye",
+            "reason": "declared semantic visibility exceeded"
+          }
+        ]
+      },
+      {
+        "id": "dot-tom-hair",
+        "oldNormal": [
+          "ATM-009:PASS",
+          "ATM-003:PASS"
+        ],
+        "oldBad": [
+          "ATM-009:PASS",
+          "ATM-003:PASS"
+        ],
+        "v2Bad": "FAIL",
+        "score": 88.25,
+        "hard": [
+          {
+            "metric": "assembly.requiredVisibility",
+            "sample": "tom/paired/down/leftEye",
+            "reason": "declared semantic visibility exceeded"
+          },
+          {
+            "metric": "assembly.requiredVisibility",
+            "sample": "tom/paired/down/rightEye",
+            "reason": "declared semantic visibility exceeded"
+          }
+        ]
+      }
+    ]
+  },
+  "additionalDetachedNegatives": [
+    {
+      "id": "dot-farmer-coat",
+      "status": "FAIL",
+      "hard": [
+        {
+          "metric": "geometry.interface",
+          "sample": "male/down/run:.25/body",
+          "reason": "complete detached required face/torso layer; no standard mask contact"
+        },
+        {
+          "metric": "geometry.interface",
+          "sample": "female/down/run:.25/body",
+          "reason": "complete detached required face/torso layer; no standard mask contact"
+        }
+      ]
+    },
+    {
+      "id": "dot-tom-face",
+      "status": "FAIL",
+      "hard": [
+        {
+          "metric": "geometry.interface",
+          "sample": "male/down/run:.25/head",
+          "reason": "complete detached required face/torso layer; no standard mask contact"
+        },
+        {
+          "metric": "geometry.interface",
+          "sample": "female/down/run:.25/head",
+          "reason": "complete detached required face/torso layer; no standard mask contact"
+        }
+      ]
+    }
+  ],
+  "nativeRoleFrames": 1200,
+  "roleBodyTransformsStable": 600,
+  "portraitFrames": 35,
+  "portraitPass": 5,
+  "standardApproval": "PENDING, no formal PASS",
+  "referenceDigest": "57fc5e0dc03b9a36b4c69afc9877af9895cbace7b300b12b3d768da14c66422c",
+  "finishedAt": "2027-01-01T16:03:48.058Z"
+}

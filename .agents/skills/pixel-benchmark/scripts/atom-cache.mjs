@@ -26,7 +26,7 @@ export function fingerprintFiles(entries){
  }
  return h.digest('hex');
 }
-export function cacheFingerprint(targets,profile){
+export function cacheFingerprint(targets,profile,bodyScope=['male','female']){
  if(!targets.length||!['quick','batch','full'].includes(profile))throw Error('cache requires targeted atoms and known profile');
  const primary=json(base+'catalog.json'),common=json(base+'parts/common.json');
  const catalog=Object.fromEntries([...new Set([...Object.keys(primary.names),...Object.keys(common.catalog)])].map(s=>[s,{...common.catalog[s],...primary.names[s]}]));
@@ -43,7 +43,7 @@ export function cacheFingerprint(targets,profile){
   dependencies.add('face/'+item.face);
  }
  if(targets.some(t=>t.startsWith('face/'))){dependencies.add('hair/umber');dependencies.add('hair/wine');}
- const entries=[['scope',JSON.stringify({profile,targets:[...wanted].sort(),matrix})],['cast profiles',JSON.stringify(Object.fromEntries(Object.entries(cast).map(([k,a])=>[k,a.body])))],['paired rules',JSON.stringify(semantic.pairedFront.filter(x=>wanted.has(x.target)))]];
+ const entries=[['scope',JSON.stringify({profile,bodyScope,targets:[...wanted].sort(),matrix})],['cast profiles',JSON.stringify(Object.fromEntries(Object.entries(cast).map(([k,a])=>[k,a.body])))],['paired rules',JSON.stringify(semantic.pairedFront.filter(x=>wanted.has(x.target)))]];
  const pages=new Set();
  for(const target of [...dependencies].sort()){
   const [slot,id]=target.split('/');
