@@ -1,0 +1,125 @@
+{
+  "scope": "asset-only",
+  "base": "a57a63d8f1af6bb6266cba35497e4fd629d5545c",
+  "items": [
+    {
+      "id": "bloom-scepter",
+      "displayName": "翠花法器",
+      "slot": "main-hand",
+      "baseRig": "starStaff",
+      "source": "source/bloom-scepter.png",
+      "layers": {
+        "crown": {
+          "1x": "bloom-scepter/crown-1x.png",
+          "4x": "bloom-scepter/crown-4x.png"
+        },
+        "shaft": {
+          "1x": "bloom-scepter/shaft-1x.png",
+          "4x": "bloom-scepter/shaft-4x.png"
+        },
+        "assembled": {
+          "1x": "bloom-scepter/assembled-1x.png",
+          "4x": "bloom-scepter/assembled-4x.png"
+        }
+      },
+      "config": {
+        "1x": "bloom-scepter/assembled-1x.json",
+        "4x": "bloom-scepter/assembled-4x.json"
+      },
+      "charm": "bloom-scepter/charm.png",
+      "icon": "bloom-scepter/icon.png",
+      "note": "Charm is an extra separate accessory; original crowns may retain painted decorations.",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "moon-focus",
+      "displayName": "月轮法器",
+      "slot": "main-hand",
+      "baseRig": "starStaff",
+      "source": "source/moon-focus.png",
+      "layers": {
+        "crown": {
+          "1x": "moon-focus/crown-1x.png",
+          "4x": "moon-focus/crown-4x.png"
+        },
+        "shaft": {
+          "1x": "moon-focus/shaft-1x.png",
+          "4x": "moon-focus/shaft-4x.png"
+        },
+        "assembled": {
+          "1x": "moon-focus/assembled-1x.png",
+          "4x": "moon-focus/assembled-4x.png"
+        }
+      },
+      "config": {
+        "1x": "moon-focus/assembled-1x.json",
+        "4x": "moon-focus/assembled-4x.json"
+      },
+      "charm": "moon-focus/charm.png",
+      "icon": "moon-focus/icon.png",
+      "note": "Charm is an extra separate accessory; original crowns may retain painted decorations.",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "solar-lantern",
+      "displayName": "日灯法器",
+      "slot": "main-hand",
+      "baseRig": "starStaff",
+      "source": "source/solar-lantern.png",
+      "layers": {
+        "crown": {
+          "1x": "solar-lantern/crown-1x.png",
+          "4x": "solar-lantern/crown-4x.png"
+        },
+        "shaft": {
+          "1x": "solar-lantern/shaft-1x.png",
+          "4x": "solar-lantern/shaft-4x.png"
+        },
+        "assembled": {
+          "1x": "solar-lantern/assembled-1x.png",
+          "4x": "solar-lantern/assembled-4x.png"
+        }
+      },
+      "config": {
+        "1x": "solar-lantern/assembled-1x.json",
+        "4x": "solar-lantern/assembled-4x.json"
+      },
+      "charm": "solar-lantern/charm.png",
+      "icon": "solar-lantern/icon.png",
+      "note": "Charm is an extra separate accessory; original crowns may retain painted decorations.",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "amethyst-spiral",
+      "displayName": "紫晶螺旋",
+      "slot": "main-hand",
+      "baseRig": "starStaff",
+      "source": "source/amethyst-spiral.png",
+      "layers": {
+        "crown": {
+          "1x": "amethyst-spiral/crown-1x.png",
+          "4x": "amethyst-spiral/crown-4x.png"
+        },
+        "shaft": {
+          "1x": "amethyst-spiral/shaft-1x.png",
+          "4x": "amethyst-spiral/shaft-4x.png"
+        },
+        "assembled": {
+          "1x": "amethyst-spiral/assembled-1x.png",
+          "4x": "amethyst-spiral/assembled-4x.png"
+        }
+      },
+      "config": {
+        "1x": "amethyst-spiral/assembled-1x.json",
+        "4x": "amethyst-spiral/assembled-4x.json"
+      },
+      "charm": "amethyst-spiral/charm.png",
+      "icon": "amethyst-spiral/icon.png",
+      "note": "Charm is an extra separate accessory; original crowns may retain painted decorations.",
+      "runtimeIntegrated": false
+    }
+  ],
+  "visualCombinationCount": 16,
+  "visualSelection": "Candidate 4x4 compatible crown/shaft combinations; existing loot instance seed may choose visually stable parts; no random rules or rarity stats implemented here.",
+  "attachment": "Existing starStaff fire/ice nearHand and tip unchanged; no new runtime registrations. Existing six independent epic/legendary MZA loops compatible at nearHand."
+}
