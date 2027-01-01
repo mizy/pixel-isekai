@@ -168,11 +168,14 @@ test('装备证明覆盖全部再铸分桶、被动装备、遗物与武器技�
   assert.deepEqual(transitions.counts,[1,41,541,2751,4410]); // [x^k] (1+3x)(1+10x)(1+7x)(1+21x)
   assert.equal(transitions.hunt,3**2*11*8*22+10**2*4*8*22+7**2*4*11*22+21**2*4*11*8);
   assert.equal(transitions.tune,2*11*8*22+9*4*8*22+6*4*11*22+20*4*11*8);
-  assert.equal(transitions.other,5*3*2*3*3*2+6*3);
+  assert.equal(transitions.other,(1+data.KIT_STYLES.length)*3*2*3*3*2+6*3);
   assert.equal(v2.tickets.length,8);
+  // 28 trait combinations × 3 ranks for each independent garment.
+  const choices=(slot,tone)=>84*Object.values(data.garments).filter(g=>g.slot===slot&&g.tone===tone).length;
+  const pairs=(a,b)=>choices('coat',a)*choices('trousers',b);
   assert.deepEqual(kit.pairs,{
-    silver:{count:84**2,attack:9,spell:6},ember:{count:84**2,attack:7,spell:9},
-    mixed:{count:2*84**2,attack:7,spell:6},
+    silver:{count:pairs('silver','silver'),attack:9,spell:6},ember:{count:pairs('ember','ember'),attack:7,spell:9},
+    mixed:{count:pairs('silver','ember')+pairs('ember','silver'),attack:7,spell:6},
   });
   const greatest=field=>Math.max(...Object.values(damage.peaks).map(v=>v[field]));
   assert.equal(greatest('high'),4+49+6+3+11+9+6);

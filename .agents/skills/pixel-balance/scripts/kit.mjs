@@ -23,7 +23,7 @@ export function kitProof(){
   }
   const armor=[null],ring=[null];
   for(const style of data.KIT_STYLES)for(const traits of rolls.values())for(const rank of [0,1,2]){
-    const body=style.endsWith('甲');
+    const body=data.armorStyle(style);
     (body?armor:ring).push({style,traits,rank,slot:body?1:2});
   }
   const attacks=new Map(),spells=new Map(),pairs={};
@@ -33,7 +33,7 @@ export function kitProof(){
     const raw={items,marks:0,...(a?{armor:1}:{}),...(b?{ring:2}:{})};
     const kit=restoreKit(raw);
     assert.deepEqual(kit,items.length?raw:undefined);
-    const silver=items.filter(i=>i.style.startsWith('银')).length,ember=items.length-silver;
+    const silver=items.filter(i=>data.garments[i.style].tone==='silver').length,ember=items.length-silver;
     const sum=f=>items.reduce((s,i)=>s+f(i.traits),0);
     const attack=sum(t=>t.attack)+(b?1+b.rank:0)+(silver===2?2:0);
     const spell=sum(t=>Math.ceil(t.haste/4))+(ember===2?3:0);
@@ -60,7 +60,7 @@ export function kitProof(){
     }
     attacks.set(attack,kit);spells.set(spell,kit);states++;
   }
-  assert.deepEqual([states,attacks.size,spells.size],[28561,10,10]);
+  assert.deepEqual([states,attacks.size,spells.size],[armor.length*ring.length,10,10]);
   let peak=0;
   for(const [atk,kit] of attacks)for(const b of builds){
     const s=b.stats;

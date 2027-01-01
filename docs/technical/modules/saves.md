@@ -100,3 +100,7 @@ normalizeSave 把旧 skills.rewrite 的 0–3 点返还到 skillPoints（上限 
 可选 `worldProps` 记录原物件破坏或木箱停稳后的坐标。旧档默认无差异。迁移只接受地图已有持久物件的标识、合法状态与界内位置。应用恢复时检查地形与其他物件重叠，非法位置退回原处。临时飞石、运动中位姿、部分耐久、元素计时和实体引用不写入。
 
 验证用 [ownership-recovery](../../../tests/e2e/ownership-recovery.mjs)。在项目根目录构建后执行 `node tests/e2e/ownership-recovery.mjs`，可追加构建输出路径。脚本使用独立 Chrome 上下文和受控角色，真实触屏保存与换装，刷新后检查锁定、技能和实例序号，再于页面启动前注入损坏主档，验证继续游戏与再次写入。结果留在 `.verify/ownership-recovery/receipt.json`，不代表自然掉落概率或物理设备性能。
+
+## [技能与衣裤共鸣](../../decisions/017.md)
+
+沿用 v7。skills 的新等级键缺省为 0，限制 0–3。skillCooldowns 沿用每个技能的基础冷却上限，技能换槽不清空计时。equipment.kit 仍以 style 标识款式、slot 标识实例。旧四款保持原值，不保存共鸣布尔值或额外计时器。

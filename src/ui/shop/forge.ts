@@ -1,13 +1,22 @@
 import type { PanelInput } from '../components/input';
 import { RESOURCE, SOURCE, type Cost } from '../../economy';
 import type { Assets } from '../../assets';
-import { COLOR, H, W, MAX_REFINE, type FORGE_ODDS } from '../../data';
+import { patterns, weaves, COLOR, H, W, MAX_REFINE, type FORGE_ODDS } from '../../data';
 import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 
 export const FORGE_UI = Object.freeze({ x: 34, y: 44, step: 28, w: 146, okX: 202, okY: 210, okW: 236, closeX: 382 } as const);
 const pageSize = 9;
 const pageButton = Object.freeze({ x: 190, y: 10, w: 174, h: 32 });
-const pageStart = (sel: number) => Math.floor(sel / pageSize) * pageSize;
+// The original nine shortcuts stay on page one. Keep pairs together on later pages.
+function forgePage(sel:number,count:number){
+  const pairsPerPage=3, size=pairsPerPage*2;
+  const page=sel<pageSize?0:1+Math.floor((sel-pageSize)/size);
+  const start=page===0?0:pageSize+(page-1)*size;
+  const visible=Math.min(count-start,page===0?pageSize:size);
+  const step=page===0?rowStep(visible):32;
+  const pages=1+Math.ceil(Math.max(0,count-pageSize)/size);
+  return {start,visible,step,page,pages,next:start+visible<count?start+visible:0};
+}
 const rowStep = (count: number) => count === 2 ? 44 : Math.min(FORGE_UI.step, Math.floor(196 / Math.max(1, count)));
 export interface ForgeView {
   labels: readonly string[];
@@ -29,7 +38,7 @@ export type ForgeFacts = Readonly<Omit<ForgeView, 'rows' | 'details' | 'footer'>
   cost: Readonly<Partial<Record<Material, number>>>;
   items: Readonly<Record<Material, number>>;
   weapon: WeaponStats | null;
-  preview: Readonly<{ next: WeaponStats; upgrade?: Readonly<{ before: WeaponStats | null; capped: boolean; equipped: boolean }> } | { goal: string; reward: string } | { odds: typeof FORGE_ODDS } | { temper: true } | { potions: number }>;
+  preview: Readonly<{ weave: import('../../data').Weave } | { next: WeaponStats; upgrade?: Readonly<{ before: WeaponStats | null; capped: boolean; equipped: boolean }> } | { goal: string; reward: string } | { odds: typeof FORGE_ODDS } | { temper: true } | { potions: number }>;
 }>;
 
 function compare(w: WeaponStats | null): string {
@@ -50,6 +59,12 @@ export function forgePreview({ cost, items, weapon, preview, budget, ...view }: 
   const rows = upgrade?.capped ? [] : (Object.keys(cost) as Material[]).map((key) => ({
     name: RESOURCE[key], need: cost[key]!, have: items[key], source: SOURCE[key],
   }));
+  if('weave' in preview){
+    const item=weaves[preview.weave],p=patterns[item.skill];
+    return {...view,rows,details:[p.name+' · '+item.effect,
+      '配'+(item.slot==='coat'?p.legs:p.coat)+' · '+p.pair],
+      footer:'随机词条 · 制成后到装备页穿戴 · 同款不叠加'};
+  }
   const details = 'odds' in preview
     ? [Object.entries(preview.odds).map(([quality, chance]) => quality + chance + '%').join('  '),
       '依次 0 / 1 / 2 / 3 / 3 条 · 传奇固定满值']
@@ -84,17 +99,17 @@ export function drawForge(ctx: CanvasRenderingContext2D, assets: Assets, v: Forg
   ctx.fillRect(0, 0, W, H);
   drawPanel(ctx, assets.panel, 20, 8, 440, 254);
   drawText(ctx, '格伦的熔炉', f.x, 17, 15, COLOR.gold, 'left', 800);
-  const start = pageStart(v.sel);
-  const visible = v.labels.slice(start, start + pageSize);
+  const {start,visible:count,step,page,pages,next}=forgePage(v.sel,v.labels.length);
+  const visible = v.labels.slice(start, start + count);
   if (v.labels.length > pageSize) {
     const b = pageButton;
     drawInnerBox(ctx,b.x,b.y,b.w,b.h,0.95);
-    const title = start ? '返回常规配方' : '定向打造长枪';
+    const title = (next?'共鸣衣裤':'返回常规')+' '+(page+1)+'/'+pages;
     drawText(ctx,title + (v.touch ? '  ›' : '  [D]'),b.x+b.w/2,19,12,COLOR.cyan,'center',700);
   } else drawText(ctx, v.touch ? '点配方预览，再点确认' : `1–${Math.min(9,v.labels.length)} / W S 预览 · Enter 确认`, 250, 20, 10, COLOR.textDim, 'center', 600);
   drawInnerBox(ctx, f.closeX, 12, 64, 26);
   drawText(ctx, v.touch ? '关闭' : 'Esc 离开', f.closeX + 32, 19, 11, COLOR.text, 'center', 700);
-  const step = rowStep(visible.length);
+
   visible.forEach((label, local) => {
     const i = start + local;
     const y = f.y + local * step;
@@ -139,13 +154,12 @@ export function forgeIntent(
   const hit = (x: number, y: number, w: number, h: number) =>
     click && click.x >= x && click.x < x + w && click.y >= y && click.y < y + h;
   if (pressed('escape') || pressed('e') || hit(f.closeX, 12, 64, 26)) return 'close';
-  const start = pageStart(sel);
-  const visible = Math.min(pageSize, count - start);
+  const {start,visible,step,next}=forgePage(sel,count);
   const b = pageButton;
   if (count > pageSize && (pressed('d') || hit(b.x,b.y,b.w,b.h)))
-    return start + pageSize < count ? start + pageSize : 0;
+    return next;
   for (let i = 0; i < visible; i++) {
-    if (pressed(String(i + 1)) || hit(f.x, f.y + i * rowStep(visible), f.w, rowStep(visible))) return start+i;
+    if (pressed(String(i + 1)) || hit(f.x, f.y + i * step, f.w, step)) return start+i;
   }
   if (count <= 0) return null;
   if (pressed('w') || pressed('arrowup')) return (sel + count - 1) % count;

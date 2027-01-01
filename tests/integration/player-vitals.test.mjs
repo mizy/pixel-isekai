@@ -262,3 +262,21 @@ test('通用盾反从按下即生效，短按只挡一次，持续按住转举�
   g.actions.clear();
   assert.equal(g.actions.shield,null);
 });
+
+test('resonance windup dies with the actor while the paid timer survives revival and save replacement',t=>{
+  const g=game(t);
+  g.debugSetSlot(0,'relay');
+  assert.equal(g.tryActiveSkill('relay',0),'accepted');
+  assert.ok(g.pendingSkill);
+  g.damagePlayer(999,null);
+  assert.equal(g.mode,'dead');
+  g.updateDead(2.1);
+  assert.equal(g.pendingSkill,null);
+  assert.equal(g.tryActiveSkill('relay',0),'cooldown');
+  const save=g.collectSave(0);
+  g.applySave(save);
+  assert.equal(g.pendingSkill,null);
+  assert.equal(g.tryActiveSkill('relay',0),'cooldown');
+  g.cooldowns.advance(3);
+  assert.equal(g.tryActiveSkill('relay',0),'accepted');
+});

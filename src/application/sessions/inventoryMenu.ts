@@ -1,7 +1,7 @@
 import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
 import {
-  ACTIVE_SKILL_BY_ID,
+  ACTIVE_SKILL_BY_ID, patternMap, patterns,
   ACTIVE_SKILL_RANK_KEY,
   brushAvailable, WEAPON_BY_ID, BRUSH_TONES,COLOR, clothingBenefits, isReforgeAction, reforgeText, kitCost, armorStyle,
   SPEAR_SALVAGE, COPY_START,
@@ -344,7 +344,7 @@ export function createInventoryMenu(
 
   function skillNames(): Record<SkillKey, string> {
     return {
-      slash: '基础斩击',
+      ...patternMap(id=>patterns[id].name), slash: '基础斩击',
       fire: '火球术',
       rewrite: '像素改写',
       jumpSlash: '跳斩',

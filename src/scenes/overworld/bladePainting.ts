@@ -49,7 +49,40 @@ export function paintBattleArc(
   const cx = a.x - camX;
   const cy = a.y - camY;
   ctx.globalAlpha = alpha;
-  if (a.kind === 'hit') {
+  if(['bolt','return','orbit','crystal','meteor','dial','hive','flame','needle'].includes(a.kind)){
+    ctx.save();
+    ctx.translate(Math.round(cx),Math.round(cy));
+    ctx.rotate(a.angle);
+    ctx.fillStyle=a.color;
+    const lane=a.kind==='return'||a.kind==='needle';
+    const circle=!lane&&a.kind!=='bolt';
+    if(circle&&!lowDetail){
+      const n=a.kind==='dial'?1:a.kind==='crystal'?8:a.kind==='hive'?6:12;
+      for(let i=0;i<n;i++){
+        const angle=6.28*(i/n+(a.kind==='dial'?-prog:prog*.1));
+        const r=a.radius*(a.kind==='meteor'?1-prog:prog);
+        const x=Math.round(Math.cos(angle)*r),y=Math.round(Math.sin(angle)*r);
+        if(a.kind==='dial'){
+          for(let j=1;j<=24;j++)ctx.fillRect(Math.round(x*j/24),Math.round(y*j/24),2,2);
+        }else if(a.kind==='crystal'||a.kind==='hive'){
+          ctx.fillRect(x-3,y,7,1);
+          ctx.fillRect(x,y-3,1,7);
+        }else ctx.fillRect(x,y,2,a.kind==='flame'?-6:3);
+      }
+    }
+    const steps=Math.ceil(a.radius*(circle?6.28:1)/(lowDetail?5:2));
+    for(let i=0;i<=steps;i++){
+      const u=i/Math.max(steps,1), t=u*6.28;
+      const x=circle?Math.cos(t)*a.radius:u*a.radius;
+      const y=circle?Math.sin(t)*a.radius:a.kind==='return'?Math.sin(t)*6:Math.sin(t*3)*3;
+      ctx.fillRect(Math.round(x),Math.round(y),2,2);
+      if(lane&&i%3===0)for(const edge of [-10,10])ctx.fillRect(Math.round(x),edge,2,1);
+    }
+    ctx.fillStyle=a.accent;
+    const r=a.radius*(a.kind==='return'?1-Math.abs(2*prog-1):prog);
+    if(!circle)ctx.fillRect(Math.round(r)-2,-2,4,4);
+    ctx.restore();
+  } else if (a.kind === 'hit') {
     impact(ctx, cx, cy, a.radius, prog, a.color);
   } else if (a.kind === 'ring' || a.kind === 'burst') {
     const rr = a.radius * (0.45 + 0.55 * Math.min(1, prog * 2.4));

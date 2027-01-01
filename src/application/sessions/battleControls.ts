@@ -5,12 +5,12 @@ import { movementVector } from '../../input';
 import { present } from './battleFeedback';
 import { spawnRewriteRing } from '../../effects';
 import {
-  LOCK_RANGE, DODGE_SECONDS, PARRY_SECONDS, distinctTargets, liveTarget, lockAim, lockDirection, rewriteClears, rewriteImpact,
+  resonanceStrike, LOCK_RANGE, DODGE_SECONDS, PARRY_SECONDS, distinctTargets, liveTarget, lockAim, lockDirection, rewriteClears, rewriteImpact,
   skillCooldownDuration, stepLock, targetCenterY, type PendingSkill,
 } from '../../combat';
 import type { Monster } from '../../data';
 import {
-  ACTION_SAMPLING, KICK_SECONDS,brushTiming,footworkSpeed,moonlit,onLake,ACTIVE_SKILL_BY_ID,
+  patterns, isPattern, ACTION_SAMPLING, KICK_SECONDS,brushTiming,footworkSpeed,moonlit,onLake,ACTIVE_SKILL_BY_ID,
   COLOR,
   DEFAULT_SKILL_SLOTS,
   SKILL_SLOT_KEYS,
@@ -27,7 +27,7 @@ import { practiceAction } from '../../progression';
 import type { PlayState } from './state';
 
 export const battleControlsPort = sessionPort(
-  ['physics','physicsOwner','activeCollision','progression','areas', 'inn', 'valley', 'day', 'hours', 'pages', 'heroCastOrigin', 'suppressImpacts', 'lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
+  ['damageMonster','skillRank','sceneGeneration','physics','physicsOwner','activeCollision','progression','areas', 'inn', 'valley', 'day', 'hours', 'pages', 'heroCastOrigin', 'suppressImpacts', 'lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
     'particles', 'arcFx', 'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'time',
     'player', 'activeMonsters', 'projectiles', 'inDungeon', 'dungeon', 'startSwing',
     'equipment', 'skills', 'skillSlots', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'story',
@@ -153,7 +153,7 @@ export function createBattleControls(
 }
 
 export function createCombatInput(session: FighterPort<
-    'physics' | 'physicsOwner' | 'activeCollision' | 'progression' | 'actions' | 'activeMonsters' | 'activeSkillUnlocked' | 'addFloater' | 'addToast' | 'audio'
+    'damageMonster' | 'skillRank' | 'sceneGeneration' | 'physics' | 'physicsOwner' | 'activeCollision' | 'progression' | 'actions' | 'activeMonsters' | 'activeSkillUnlocked' | 'addFloater' | 'addToast' | 'audio'
     | 'castFireball' | 'casting' | 'cooldowns' | 'dash' | 'down' | 'entities'
     | 'equipment' | 'executeFrost' | 'executeCrescent' | 'executeRewrite' | 'executeStarlight' | 'faceLock' | 'flight'
     | 'heroCastOrigin' | 'input' | 'jump' | 'lockTarget' | 'lowDetail' | 'motion'
@@ -378,6 +378,34 @@ export function createCombatInput(session: FighterPort<
     // Changing weapons during windup cannot discharge a locked technique.
     // Interruption never pays back the already accepted cast or restarts it.
     if (ACTIVE_SKILL_BY_ID[id].families && !session.activeSkillUnlocked(id)) return;
+    if(isPattern(id)){
+      const p=session.player, scene=session.sceneGeneration(), def=ACTIVE_SKILL_BY_ID[id];
+      const solid=session.activeCollision().isSolidAt;
+      const plan=resonanceStrike(id,p,target,session.activeMonsters(),session.equipment.kit,session.skillRank(id),
+        (a,b)=>clearStrike(a,b,solid));
+      const practice=practiceAction('spell');
+      for(const h of plan.hits){
+        if(scene!==session.sceneGeneration()||p.hp<=0)return;
+        if(h.target.dead)continue;
+        session.damageMonster(h.target,h.damage,'skill',{kb:h.kb,stun:h.stun,color:def.color,practice});
+      }
+      if(scene!==session.sceneGeneration()||session.suppressImpacts)return;
+      present(()=>{
+        session.audio.play('heavy');
+        for(const {from,to,radius,kind} of plan.marks){
+          session.spawnSlashArc(from.x,from.y,Math.atan2(to.y-from.y,to.x-from.x),radius,Math.PI*2,def.color,'#fffde6',.35,kind);
+        }
+        if(!plan.hits.length)session.spawnSlashArc(p.x,p.y,0,14,6.28,def.color,def.color,.2,'ring');
+        else {
+          const {coat,trousers}=plan.proc;
+          if(coat)session.spawnSlashArc(p.x,p.y-13,0,16,6.28,def.color,'#ffdf85',.38,'burst');
+          if(trousers)session.spawnSlashArc(p.x,p.y,0,20,5,def.color,'#d1fffb',.42,'arc',true);
+          const names=[coat&&patterns[id].coat,trousers&&patterns[id].legs].filter(Boolean);
+          if(names.length||plan.pair)session.addFloater(p.x,p.y-48,(plan.pair?'共鸣 ':'')+names.join('·'),def.color);
+        }
+      });
+      return;
+    }
     switch (id) {
       case 'stone': {
         const credit={owner:session.physicsOwner,practice:practiceAction('spell')};

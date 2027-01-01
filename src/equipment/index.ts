@@ -185,7 +185,7 @@ export function createEquipment() {
     state=snapshot({...state,equipment:{...e,offhand:plan.offhand,tone:plan.tone??'neutral',weapon,sheathed:false,kit,finds,copies}});
     return true;
   }
-  function workOnKit(action:KitAction,draw:()=>number){
+  function workOnKit(action:KitAction|import('../data').Weave,draw:()=>number){
     const before=state,slot=selected;
     const update=work(before.equipment,slot,action,draw);
     if(typeof update==='string')return update;

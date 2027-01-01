@@ -1,3 +1,4 @@
+import { patternMap, patternIds, patterns } from '../../data';
 import {
   canEquipShield, equipmentAttributes, frostDuration, strikePower, crescentRadius, starlightCharges, ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
@@ -198,6 +199,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   // Keep text with the selected skill. Adding or moving a slot must not give
   // another technique's upgrade preview (or an undefined label).
   const hints = {
+    ...patternMap(()=>'伤害 +2 · 冷却 −0.2 秒'),
     jump_slash: '落地伤害 +3',
     starlight: rankOf('starlight') === 1 ? '伤害 +3 · 护盾 +1' : '震退伤害 +3',
     gust: '路径伤害 +2', crescent: '伤害 +4 · 范围 +6px',
@@ -272,6 +274,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     activeRow('frost', p.level < 3 ? '角色 Lv.3 解锁 · 冻结周围敌人' :
       `近身群体 ${damage('frost')} 伤害 · 冻结 ${frostDuration(rankOf('frost')).toFixed(1)} 秒 · 首领免冻 · 冷却 ${facts.skillCooldown('frost')} 秒`),
     activeRow('stone', `中距打头 · 落石可踢 · 冷却 ${facts.skillCooldown('stone')}s`),
+    ...patternIds.map(id=>activeRow(id,patterns[id].desc+' · '+facts.skillCooldown(id).toFixed(1)+'秒 · '+patterns[id].coat+'+'+patterns[id].legs+'：'+patterns[id].pair)),
   ];
   const readHint =
     facts.panelTab === 0 && facts.items.scroll > 0

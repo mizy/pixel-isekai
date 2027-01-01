@@ -66,7 +66,7 @@ test('技能不能与操作图标重用格位或超出图集，旧两行图集�
   assert.equal(data.WEAPON_BY_ID.reed_shortbow.icon,25);
   assert.ok(![...data.ACTIVE_SKILLS,...data.WEAPONS.filter(w=>w.id!=='reed_shortbow')].some(row=>row.icon===25));
   await assert.rejects(icons(ICON_COUNT), /fire icon/);
-  await assert.rejects(icons(32), /fire icon/);
+  await assert.rejects(icons(Math.ceil(ICON_COUNT/8)*8), /fire icon/);
   await assert.rejects(validateImages(content, path => {
     const bytes = readFileSync(path);
     if (path.endsWith('/icons.png')) bytes.writeUInt32BE(48, 20);

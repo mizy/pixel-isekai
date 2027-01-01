@@ -309,6 +309,7 @@ function ready(a, id) {
 export function offense(a, b, d, reach) {
   if (!b || a.attackT > 0 || a.buffered) return;
   if (a.tactic && a.combo && d <= reach) return;
+  for(const id of a.skillSlots)if(D.isPattern(id)&&ready(a,id)&&d<=120&&(id!=='halo'||d>=45))return id;
   if (ready(a, 'stone') && d>=35 && d<=80) return 'stone';
   if (ready(a, 'frost') && d < D.FROST_RADIUS) return 'frost';
   if (ready(a, 'rewrite') && !a.barrierT && d < 65) return 'rewrite';

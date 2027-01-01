@@ -1,3 +1,4 @@
+import { patternMap, type Pattern } from '../../data';
 // 存档结构、默认值与摘要。
 import { type ActiveSkillId, type OutfitId, type StrongholdSave } from '../../data';
 import {
@@ -31,7 +32,7 @@ export function validSlot(index: number) {
   return Number.isSafeInteger(index) && index >= 0 && index < SLOT_COUNT;
 }
 
-export interface SkillRanks {
+export interface SkillRanks extends Record<Pattern,number> {
   power?: number;
   guard?: number;
   slash: number;
@@ -192,7 +193,7 @@ export function defaultSave(slot = 0): SaveData {
       ward: 0,
       step: 0,
       rewrite: 0,
-      jumpSlash: 0,
+      ...patternMap(()=>0), jumpSlash: 0,
       starlight: 0,
       gust: 0,
       crescent: 0, frost: 0, stone: 0, parry: 0, dodge: 0,

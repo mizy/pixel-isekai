@@ -1,4 +1,4 @@
-import { MAX_REFINE, recipeDefinitions } from '../data';
+import { kitCost, KIT_SIZE, type Kit, type Weave, MAX_REFINE, recipeDefinitions } from '../data';
 import { quoteAction, type Action, type Cost, type Economy } from '../economy';
 export const RECIPES: readonly { label: string; action: Action; tip: string }[] = recipeDefinitions();
 
@@ -31,4 +31,10 @@ function spearBudget(economy: Economy, start: number, initial: Cost) {
     if (spendable < total[k]!) missing[k] = total[k]! - spendable;
   }
   return Object.freeze({ total: Object.freeze(total), missing: Object.freeze(missing) });
+}
+
+export function planWeave(id:Weave,gel:number,kit?:Kit){
+  const cost={gel:kitCost(id).gel};
+  const error=(kit?.items.length??0)>=KIT_SIZE?'衣裤栏已满':gel<cost.gel?'缺凝胶':'';
+  return {cost,error};
 }
