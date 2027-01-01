@@ -1,0 +1,16 @@
+{
+  "schema": "explicit-effect-timing-v1",
+  "contracts": [
+    {
+      "effect": "thunder-chain",
+      "clip": "atom",
+      "source": "art-source/chapter-one/A-elemental-vfx-lab-v1/build.mjs",
+      "sourceSHA256": "cb516403910141df98639b29fbd467430754996ff27f7ebbbb2fc94ac2fe78d4",
+      "allowedInteriorBlankTicks": [
+        200,
+        400
+      ],
+      "purpose": "Explicit authored three pulse sequence [null,0,1,2,3,null,4,5,6,7,null,8,9,10,11,null,null,null] at 40ms. Intentional flash breaks, not learned from candidate output."
+    }
+  ]
+}
