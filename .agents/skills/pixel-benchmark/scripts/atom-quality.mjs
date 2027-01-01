@@ -114,8 +114,10 @@ export function scoreAtom({ id, slot, measurements, exclusions = {}, reference =
   const candidateScore = possible > 0 && completedWeight === possible ? observedScore : null;
   const score = approved ? candidateScore : null;
   const level = grade(score);
-  const status = hardFailures.length ? 'FAIL' : score === null ? 'PENDING' : score >= 90 ? 'PASS' : score >= 80 ? 'REVIEW' : 'FAIL';
-  return { id, slot, reference, status, grade: level, score, candidateScore, candidateGrade:grade(candidateScore), observedScore,
+  const belowFloor=Object.entries(summary).filter(([k,v])=>v.score!==null&&v.score<80).map(([k,v])=>({dimension:k,score:v.score,required:80}));
+  const candidateEligible=candidateScore!==null&&candidateScore>=90&&!hardFailures.length&&!belowFloor.length;
+  const status = hardFailures.length ? 'FAIL' : score === null ? 'PENDING' : score >= 90 && !belowFloor.length ? 'PASS' : score >= 80 ? 'REVIEW' : 'FAIL';
+  return { id, slot, reference, status, grade: level, score, candidateScore, candidateGrade:grade(candidateScore),candidateEligible,belowFloor, observedScore,
     coverage: possible ? round(provisionalWeight / possible * 100) : 0,
     durationMs, hardFailures, dimensions: summary };
 }

@@ -15,6 +15,15 @@ function summary(q){
  $('summary').replaceChildren(stat('原子总数',q.assetCount),stat('正式通过',counts.PASS??0),stat('完整候选评分',full),stat('待定标',counts.PENDING??0),stat('失败 / 审查',(counts.FAIL??0)+' / '+(counts.REVIEW??0)));
  notice(q.approvedReferences?'候选分与正式分分别标记；只在门禁 PASS 后入库。':'本批未批准标准参考：候选与暂测分只用于诊断、排序和返工，不能直接入库。');
 }
+async function reference(run,serial){
+ $('reference').hidden=true;$('reference-data').replaceChildren();
+ if(!report.provenance?.referenceDigest)return;
+ const r=await fetch('/quality-data/'+encodeURIComponent(run)+'/reference');
+ if(!r.ok||serial!==token)return;
+ const data=await r.json();if(serial!==token)return;
+ const box=$('reference-data');box.append(el('p','参考指纹 '+data.digest,'small'),el('p','实际体型范围：'+data.bodyScope.join(' / ')+'；'+data.pose,'small'),el('p',data.approval.length?'已有明确审核记录':'未批准 · 不得用候选分入库','notice'));
+ const img=el('img');img.alt='标准宿主原生八向稽核图';img.src='/quality-data/'+encodeURIComponent(run)+'/reference/preview';box.append(img);$('reference').hidden=false;
+}
 function matches(a){
  const term=$('search').value.toLowerCase().trim();
  return (!term||(a.id+' '+a.slot+' '+(slots[a.slot]??'')).toLowerCase().includes(term))&&(!$('slot').value||a.slot===$('slot').value)&&(!$('status').value||a.status===$('status').value);
@@ -93,6 +102,7 @@ async function select(a){
 async function loadRun(){
  const my=++token;current=null;report=null;$('rows').replaceChildren(el('p','读取中…','empty'));$('detail').replaceChildren(el('p','选择原子查看详细证据。','muted'));
  try{const q=await json('/quality-data/'+encodeURIComponent($('run').value)+'/summary');if(my!==token)return;report=q;summary(q);
+ $('reference').hidden=true;if(q.provenance?.referenceReport)await reference($('run').value,my);
  $('slot').replaceChildren(new Option('全部',''),...[...new Set(q.assets.map(a=>a.slot))].sort().map(s=>new Option(slots[s]??s,s)));drawRows();const a=visibleRows()[0];if(a)select(a);}
  catch(e){if(my===token)notice(e.message);}
 }

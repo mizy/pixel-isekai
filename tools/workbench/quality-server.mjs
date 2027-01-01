@@ -61,7 +61,14 @@ export function qualityRepository(base=resolve('.verify/atoms')){
     const f=file(run,'parts-'+a.evidence.page+'.png',evidenceLimit);
     return f?readFileSync(f.path):null;
   }
-  return {runs,summary,asset,preview};
+  function reference(run,image=false){
+    if(!summary(run))return null;
+    const f=file(run,image?'quality-reference.png':'quality-reference.json',evidenceLimit);
+    if(!f)return null;
+    const raw=readFileSync(f.path);
+    return image?raw:JSON.parse(raw.toString('utf8'));
+  }
+  return {runs,summary,asset,preview,reference};
 }
 
 const staticFiles=new Map([['/quality','quality.html'],['/quality.css','quality.css'],['/quality.js','quality.js']]);
@@ -74,6 +81,13 @@ export function qualityFiles(repository=qualityRepository()){
       type=filename.endsWith('.html')?'text/html;charset=utf-8':filename.endsWith('.css')?'text/css;charset=utf-8':'text/javascript;charset=utf-8';
     } else if(path==='/quality-data')content=JSON.stringify({runs:repository.runs()});
     else if(path.startsWith('/quality-data/')){
+      const ref=path.match(/^\/quality-data\/([a-zA-Z0-9_-]{1,100})\/reference(\/preview)?$/);
+      if(ref){
+        const result=repository.reference(ref[1],!!ref[2]);
+        if(result){content=ref[2]?result:JSON.stringify(result);if(ref[2])type='image/png';}
+        else {status=404;content=JSON.stringify({error:'没有独立参考图'});}
+        res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff'});res.end(content);return true;
+      }
       const match=path.match(/^\/quality-data\/([a-zA-Z0-9_-]{1,100})(?:\/summary|\/asset\/([a-zA-Z0-9_-]{1,100})\/([a-zA-Z0-9_-]{1,100})(\/preview)?)$/);
       if(!match)return false;
       const [,run,slot,id,img]=match;

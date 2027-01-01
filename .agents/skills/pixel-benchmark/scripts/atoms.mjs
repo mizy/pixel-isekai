@@ -16,7 +16,7 @@ import { motionProfiles, actionPose, phaseList, capturedResidual, motionSequence
 import { pairCompatibilityBench } from './atom-compatibility.mjs';
 import { materialFacts, readabilitySampler } from './atom-material-quality.mjs';
 import { candidateContracts } from './atom-reference-contract.mjs';
-import { createHash } from 'node:crypto';
+import { referenceFingerprint,loadReferenceApprovals,applyReferenceApprovals,writeReferenceReview } from './atom-reference-approval.mjs';
 export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=[],gate=false}={}) {
   if(!Object.hasOwn(motionProfiles,profile))throw Error('invalid atoms profile: '+profile);
   const suiteStart=performance.now();
@@ -463,9 +463,10 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
   writeFileSync(out+'motion-quality.json',JSON.stringify({profile,engine:'native game sampleActorRig + MZ Animate inspectMotion captured poses',dependency:animationRevision,results:motionResults},null,2)+'\n');
   writeFileSync(out+'compatibility-quality.json',JSON.stringify({profile,scope:'diagnostic pairwise real native composite masks; declared-compatible semantics not yet approved',pairs:pairResults,pairMs},null,2)+'\n');
   writeFileSync(out+'material-quality.json',JSON.stringify({scope:'candidate standard interface regions and actual game-scale readability',results:materialResults},null,2)+'\n');
-  const referenceDigest=createHash('sha256').update(readFileSync('src/assets/atlases/bodies.json')).update(readFileSync('src/assets/atlases/face-expressions.json')).update(readFileSync(new URL('./atom-semantic-contracts.json',import.meta.url))).digest('hex');
-  const references=candidateContracts(lib,matrix,profile,referenceDigest);
-  const quality = fromLegacy(report,{references,extra:semanticExtra,provenance:{animationRevision,semanticSchema:semantic.schema,semanticReport:'semantic-visibility.json',structuralReport:'structural-registration.json',motionReport:'motion-quality.json',compatibilityReport:'compatibility-quality.json',materialReport:'material-quality.json',referenceDigest,pairs:matrix.length,pairMs,profile,suiteMeasurementMs:performance.now()-suiteStart}});
+  const referenceDigest=referenceFingerprint(animationRevision),approval=loadReferenceApprovals();
+  const references=applyReferenceApprovals(candidateContracts(lib,matrix,profile,referenceDigest),approval,{animationRevision});
+  writeReferenceReview(out,{controls,digest:referenceDigest,profile,animationRevision,hosts,slots:Object.keys(lib.catalog),approval:approval.approved.filter(a=>a.digest===referenceDigest)});
+  const quality = fromLegacy(report,{references,extra:semanticExtra,provenance:{animationRevision,semanticSchema:semantic.schema,semanticReport:'semantic-visibility.json',structuralReport:'structural-registration.json',motionReport:'motion-quality.json',compatibilityReport:'compatibility-quality.json',materialReport:'material-quality.json',referenceDigest,referenceReport:'quality-reference.json',pairs:matrix.length,pairMs,profile,suiteMeasurementMs:performance.now()-suiteStart}});
   writeQualityReport(out,quality);
   report.quality = {schema:quality.schema,counts:quality.counts,assetCount:quality.assetCount,approvedReferences:quality.approvedReferences,report:'quality.json'};
   rows.push('', '[单件质量 V2（暂测分与覆盖）](quality.md)');

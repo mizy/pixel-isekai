@@ -21,7 +21,7 @@ test('missing/reference-pending cannot yield a full score, even with good measur
 test('all measured approved metrics produce weighted full grade, without partial inflation',()=>{
   const rr=all().map(m=>({...m,score:metricSpecs[m.id].dimension==='A'?60:100}));
   const r=single(rr,ref);
-  assert.equal(r.score,90);assert.equal(r.grade,'A');assert.equal(r.status,'PASS');
+  assert.equal(r.score,90);assert.equal(r.grade,'A');assert.equal(r.status,'REVIEW');assert.deepEqual(r.belowFloor,[{dimension:'A',score:60,required:80}]);
   assert.equal(Object.values(dimensions).reduce((a,b)=>a+b),100);
   assert.equal(single(all(85),ref).status,'REVIEW');
   assert.equal(single(all(70),ref).status,'FAIL');
@@ -73,5 +73,5 @@ test('candidate explicit slot exclusions and full observed coverage yield candid
  const exclusion={'assembly.connection':'no arm coverage for hair'};
  const candidate={...ref,status:'candidate',exclusions:exclusion};
  const r=single(all(92).filter(m=>m.id!=='assembly.connection'),candidate,{exclusions:exclusion});
- assert.equal(r.candidateScore,92);assert.equal(r.candidateGrade,'A');assert.equal(r.score,null);assert.equal(r.status,'PENDING');
+ assert.equal(r.candidateScore,92);assert.equal(r.candidateGrade,'A');assert.equal(r.candidateEligible,true);assert.equal(r.score,null);assert.equal(r.status,'PENDING');
 });

@@ -50,3 +50,5 @@ V2 两份额外证据 `semantic-visibility.json`（实际 face/发帽层逐像�
 V2 候选合同从固定标准宿主、源骨映射和 profile 构造必测 sample（不从测试结果反向推导），记录每项缺失、候选整体分/候选等级、已测覆盖与 PENDING；只有标准经过批准才显示正式成绩，候选分不是入库资格。material-quality.json 包含候选语义界面覆盖、实际1×可见贡献。
 
 快速单件/批次用 `pnpm benchmark atoms <name> quick --asset=hair/dot-rosa-hair,face/dot-rosa-face`，也可多次指定 --asset；针对性模式仅测目标原子与其关联组合，不声称全库或正式cast通过。--gate 要求所有目标正式PASS，否则非零退出。
+
+标准参考文件 `quality-reference.json/png` 由真实标准体型原生采样记录；`atom-reference-approvals.json` 仅在独立确认后登记精确指纹、体型/槽位/profile范围和审核证据。候选分不能替代正式审批。 --cache 仅用于指定目标的同输入复用，保留原测时间/版本，另记缓存耗时；严格gate不会因缓存而变为PASS。正式通过同时要求每完整维度≥80。

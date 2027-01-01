@@ -53,7 +53,7 @@ export function candidateContracts(lib,matrix,profile,referenceDigest){
       for(const body of ['male','female'])for(const i of (profile==='quick'?[0,1,4]:[0,1,2,3,4,5,6,7]))
         add('assembly.compatibility',p.key+'/'+body+'/'+dirs[i]+'/run:.25/new-detached-percent');
     const expected=Object.fromEntries(Object.entries(expectedSamples).map(([k,v])=>[k,[...v]]));
-    contracts[slot+'/'+id]={id:'standard-slot/'+slot,version:1,status:'candidate',profile,
+    contracts[slot+'/'+id]={id:'standard-slot/'+slot,version:1,status:'candidate',profile,bodyScope:['male','female'],
       referenceDigest,expectedSamples:expected,exclusions:ex,
       basis:'existing native body, source declaration, fixed semantic interfaces; human standard approval pending'};
   }
