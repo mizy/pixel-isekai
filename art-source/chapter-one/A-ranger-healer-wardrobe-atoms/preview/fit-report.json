@@ -1,0 +1,971 @@
+{
+  "scope": "isolated request interception of candidate textures and boxes into actual unpublished main-session wardrobe; no main file writes or registration",
+  "painter": {
+    "tools/workbench/live/wardrobe.js": "b9ec27ed04f4fefa2e0ca831791479f9667905835bd9d38063fe88ac99e5e0f1",
+    "tools/workbench/live/wardrobe-mesh.js": "087ffc545831fe3a65d1bbc911b7aa43c272236d0887bbb37557e23421e0212e",
+    "tools/workbench/live/wardrobe-library.js": "8ffe647afa5d9012b4d55328a919062144c796811cd38a6fb0bdea0932e5c021",
+    "tools/workbench/live/wardrobe-looks.js": "f01d3b386b59f3b61984c1d032c7078d436cdb4e43f4309eac63a4f0eb414b25",
+    "tools/workbench/live/controls.js": "149237727b674eff01ab4961332c7a4cf03f4363d11447a5643828b90010da6a"
+  },
+  "checks": [
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "trail-vest",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "idle",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "run",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cut0",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "trail-skirt",
+      "a": "cast",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "idle",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "run",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cut0",
+      "d": "sw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "down",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "se",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "right",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "ne",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "up",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "nw",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "left",
+      "unique": 3
+    },
+    {
+      "coat": "moon-blouse",
+      "skirt": "moon-skirt",
+      "a": "cast",
+      "d": "sw",
+      "unique": 3
+    }
+  ],
+  "samples": [
+    {
+      "key": "trail-vest--trail-skirt",
+      "a": "run",
+      "count": 20,
+      "unique": 20
+    },
+    {
+      "key": "trail-vest--trail-skirt",
+      "a": "idle",
+      "count": 20,
+      "unique": 20
+    },
+    {
+      "key": "trail-vest--trail-skirt",
+      "a": "cut0",
+      "count": 20,
+      "unique": 20
+    },
+    {
+      "key": "moon-blouse--moon-skirt",
+      "a": "run",
+      "count": 20,
+      "unique": 20
+    },
+    {
+      "key": "moon-blouse--moon-skirt",
+      "a": "idle",
+      "count": 20,
+      "unique": 20
+    },
+    {
+      "key": "moon-blouse--moon-skirt",
+      "a": "cut0",
+      "count": 20,
+      "unique": 20
+    }
+  ],
+  "intercepted": [
+    "json",
+    "atlas"
+  ],
+  "errors": [],
+  "canvasGeometry": {
+    "samples": 504,
+    "unionAlphaBounds": [
+      384,
+      97,
+      696,
+      629
+    ],
+    "nativeCanvas": [
+      1080,
+      680
+    ],
+    "crop": [
+      350,
+      24,
+      730,
+      650
+    ],
+    "allInside": true
+  }
+}
