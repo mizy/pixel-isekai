@@ -1,0 +1,378 @@
+[
+  {
+    "w": 844,
+    "h": 390,
+    "run": "candidate/F.B2/actor/slime/slime-observe-v1-eight",
+    "checks": [
+      {
+        "name": "idle",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "f4d8cf5eb36c5495263cb7b32047e4d6714a81170f924182e49c31440d170424",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "9df98692084e90a7bb210e11af998fc50df6ff2d5efc44152226c9ad35b32058",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "91fa60d24dd5da20870a33e9672d96e439e3d946578fba447a0f7df2ba6279a5",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "58c498326942dbbd65e3c71cc4fd6460f79e4484fbb17850b27bbd17c4da4b4a",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "37213077df21b0a4009f700351848fcc9839b276732b094fef425afb94411b59",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "48597e281d411f4983db6980b0fa2acbb71ee4841754fcb239fa1d40acfaf41a",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "2359d645f5077ec034b7991df0b2a4fcbb539e1c19ccad6edcd549ec622c0d58",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "9e38ba1b4f034e56e3da808fcb69ab275c672675915fcf0b0bdaa929f43eff8e",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "jump",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "c59a58343fcd6335026bd97dfa236b8825d4bc0511f9218671a12dbcb5fa6190",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "a0c858e16fecb6e2a8c84d749c5923badfbc29e5c00c6ec8b3df80334c349b66",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "1f121081d12c5c96f6579808af5b7dabf659ad0bfb4fe7d846d9ec0abd13f0f6",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "7f0d4951b6c6230f8022bfda960f08690250121bde2769a458758b37063fe1ba",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "60f389adc7710c2ede72696cb85efc1fdd2df3f902ee034532853d3bdd88786b",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "b8ba5474dae2a5b69c90439fd47dd921193f369b13552d952b1b08231bc99538",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "011aa362aaf4f62e83c261a21c6cd96dd8ef81ba317de95463de3e835a319f89",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "2d40b1eeafc9d9f3400b20f295ba7d6d03dad5e20278db965b89f4177fb727ef",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "land_spread",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "0d20587b11a72a990bd8906519930f696dbc5824e3dbe5a49c4dd40570c0923f",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "bd7d0adabcb3c97988c91bfb0faa6ff26c91aadcd3d20f50a45eed0c9a554aa1",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "87edfacfd0685dfddcc644453e8c96947f5145f0c43f15915066336f53492511",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "cafa2a9eda7720311a4e262bcd8510bd648216b654cf36d032332e0ca65df533",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "9b05d5942196140398d4955bb5e2414ddf0016ffe3cc90ee304256c7f6de3074",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "35dc1294b0768a6dd11caafa37bb07096fc5366c132d9c5a84d421a03e0a7220",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "776787965d10129b098e1f7e343ec3b1500334a2a5877fc16de1d74f279802da",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "21a4847d31beb42ca26eb60b1cddeaaabea97ab0b78024d5d5231a30a92a9583",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "observe",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "11a6057126d751de0292696cb07ad742d4a5c52d02e7b310b8471fe0641d3d9c",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "99f78bf30b997bdfdcd8a1911e9031779ce94e7892ed1b015e85271d473b1e9f",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "da634c01e04cf777a8305fc37d730f8d176d02b0ad9781086f2fff4441eae798",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "f59e18e062b82d2bc060d9bd624f26d7558e245a3e96c6c8bfffc550571f636f",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "3ee83488d5006fcff5e3ba51108df85f6941b52fb6ad23007f141b9f7c1e8fcb",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "27f03f0cfd269b2839166de1c631aabd772cab30a164cb70483643e6a1dbfb6b",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "c9a369614ef8f7f4e5b61d2f67e930e4ec8c86f15ebf2e63af93db242e3cbc3a",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "621360fc8a50e4925fd36a40a39cc1f74bfa0e05a9fb6126a69fee601e2075b9",
+            "changed": true
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "run": "candidate/F.B2/actor/slime/slime-observe-v1-eight",
+    "checks": [
+      {
+        "name": "idle",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "f4d8cf5eb36c5495263cb7b32047e4d6714a81170f924182e49c31440d170424",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "9df98692084e90a7bb210e11af998fc50df6ff2d5efc44152226c9ad35b32058",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "91fa60d24dd5da20870a33e9672d96e439e3d946578fba447a0f7df2ba6279a5",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "58c498326942dbbd65e3c71cc4fd6460f79e4484fbb17850b27bbd17c4da4b4a",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "37213077df21b0a4009f700351848fcc9839b276732b094fef425afb94411b59",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "48597e281d411f4983db6980b0fa2acbb71ee4841754fcb239fa1d40acfaf41a",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "2359d645f5077ec034b7991df0b2a4fcbb539e1c19ccad6edcd549ec622c0d58",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "9e38ba1b4f034e56e3da808fcb69ab275c672675915fcf0b0bdaa929f43eff8e",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "jump",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "c59a58343fcd6335026bd97dfa236b8825d4bc0511f9218671a12dbcb5fa6190",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "a0c858e16fecb6e2a8c84d749c5923badfbc29e5c00c6ec8b3df80334c349b66",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "1f121081d12c5c96f6579808af5b7dabf659ad0bfb4fe7d846d9ec0abd13f0f6",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "7f0d4951b6c6230f8022bfda960f08690250121bde2769a458758b37063fe1ba",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "60f389adc7710c2ede72696cb85efc1fdd2df3f902ee034532853d3bdd88786b",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "b8ba5474dae2a5b69c90439fd47dd921193f369b13552d952b1b08231bc99538",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "011aa362aaf4f62e83c261a21c6cd96dd8ef81ba317de95463de3e835a319f89",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "2d40b1eeafc9d9f3400b20f295ba7d6d03dad5e20278db965b89f4177fb727ef",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "land_spread",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "0d20587b11a72a990bd8906519930f696dbc5824e3dbe5a49c4dd40570c0923f",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "bd7d0adabcb3c97988c91bfb0faa6ff26c91aadcd3d20f50a45eed0c9a554aa1",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "87edfacfd0685dfddcc644453e8c96947f5145f0c43f15915066336f53492511",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "cafa2a9eda7720311a4e262bcd8510bd648216b654cf36d032332e0ca65df533",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "9b05d5942196140398d4955bb5e2414ddf0016ffe3cc90ee304256c7f6de3074",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "35dc1294b0768a6dd11caafa37bb07096fc5366c132d9c5a84d421a03e0a7220",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "776787965d10129b098e1f7e343ec3b1500334a2a5877fc16de1d74f279802da",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "21a4847d31beb42ca26eb60b1cddeaaabea97ab0b78024d5d5231a30a92a9583",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "observe",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "11a6057126d751de0292696cb07ad742d4a5c52d02e7b310b8471fe0641d3d9c",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "99f78bf30b997bdfdcd8a1911e9031779ce94e7892ed1b015e85271d473b1e9f",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "da634c01e04cf777a8305fc37d730f8d176d02b0ad9781086f2fff4441eae798",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "f59e18e062b82d2bc060d9bd624f26d7558e245a3e96c6c8bfffc550571f636f",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "3ee83488d5006fcff5e3ba51108df85f6941b52fb6ad23007f141b9f7c1e8fcb",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "27f03f0cfd269b2839166de1c631aabd772cab30a164cb70483643e6a1dbfb6b",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "c9a369614ef8f7f4e5b61d2f67e930e4ec8c86f15ebf2e63af93db242e3cbc3a",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "621360fc8a50e4925fd36a40a39cc1f74bfa0e05a9fb6126a69fee601e2075b9",
+            "changed": true
+          }
+        ]
+      }
+    ],
+    "errors": []
+  }
+]

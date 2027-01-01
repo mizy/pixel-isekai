@@ -1,0 +1,201 @@
+{
+  "original": "public/assets/monsters/rigs/forest_wolf-1211e55cf26f.png",
+  "originalSha256": "1211e55cf26f713e4a682d51bfb48894852b7de2a7f75b362bfc44b1b23dbaa6",
+  "originalSize": [
+    476,
+    424
+  ],
+  "source": "diagonal-original.png",
+  "sourceSha256": "bab30cb23c27bf4364bdca545ff89b9a0784d7b1f4994399e6b5a0cf1a3ba130",
+  "sourceSize": [
+    1774,
+    887
+  ],
+  "originalPixelsChanged": 0,
+  "parts": [
+    {
+      "id": "se_head",
+      "sourceCrop": [
+        107,
+        116,
+        347,
+        349
+      ],
+      "threshold": 80,
+      "renderSize": [
+        38,
+        37
+      ],
+      "pivot": {
+        "x": 0,
+        "y": 424,
+        "width": 42,
+        "height": 41,
+        "pivotX": 13.78,
+        "pivotY": 19.02
+      },
+      "connectedPixels": 38549
+    },
+    {
+      "id": "ne_head",
+      "sourceCrop": [
+        542,
+        106,
+        785,
+        352
+      ],
+      "threshold": 80,
+      "renderSize": [
+        36,
+        37
+      ],
+      "pivot": {
+        "x": 76,
+        "y": 424,
+        "width": 40,
+        "height": 41,
+        "pivotX": 18.56,
+        "pivotY": 24.57
+      },
+      "connectedPixels": 37116
+    },
+    {
+      "id": "se_shoulder",
+      "sourceCrop": [
+        970,
+        99,
+        1236,
+        362
+      ],
+      "threshold": 80,
+      "renderSize": [
+        36,
+        34
+      ],
+      "pivot": {
+        "x": 152,
+        "y": 424,
+        "width": 40,
+        "height": 38,
+        "pivotX": 18.92,
+        "pivotY": 21.72
+      },
+      "connectedPixels": 44899
+    },
+    {
+      "id": "ne_shoulder",
+      "sourceCrop": [
+        1418,
+        104,
+        1686,
+        351
+      ],
+      "threshold": 80,
+      "renderSize": [
+        36,
+        34
+      ],
+      "pivot": {
+        "x": 228,
+        "y": 424,
+        "width": 40,
+        "height": 38,
+        "pivotX": 19.64,
+        "pivotY": 21.04
+      },
+      "connectedPixels": 38334
+    },
+    {
+      "id": "se_pelvis",
+      "sourceCrop": [
+        103,
+        554,
+        348,
+        798
+      ],
+      "threshold": 80,
+      "renderSize": [
+        34,
+        30
+      ],
+      "pivot": {
+        "x": 304,
+        "y": 424,
+        "width": 38,
+        "height": 34,
+        "pivotX": 18.66,
+        "pivotY": 19.7
+      },
+      "connectedPixels": 41384
+    },
+    {
+      "id": "ne_pelvis",
+      "sourceCrop": [
+        542,
+        551,
+        781,
+        790
+      ],
+      "threshold": 80,
+      "renderSize": [
+        34,
+        30
+      ],
+      "pivot": {
+        "x": 380,
+        "y": 424,
+        "width": 38,
+        "height": 34,
+        "pivotX": 19.34,
+        "pivotY": 18.8
+      },
+      "connectedPixels": 34389
+    },
+    {
+      "id": "se_loin",
+      "sourceCrop": [
+        942,
+        531,
+        1258,
+        796
+      ],
+      "threshold": 80,
+      "renderSize": [
+        47,
+        32
+      ],
+      "pivot": {
+        "x": 0,
+        "y": 500,
+        "width": 51,
+        "height": 36,
+        "pivotX": 26.44,
+        "pivotY": 18.64
+      },
+      "connectedPixels": 42610
+    },
+    {
+      "id": "ne_loin",
+      "sourceCrop": [
+        1406,
+        531,
+        1715,
+        816
+      ],
+      "threshold": 80,
+      "renderSize": [
+        47,
+        32
+      ],
+      "pivot": {
+        "x": 76,
+        "y": 500,
+        "width": 51,
+        "height": 36,
+        "pivotX": 25.5,
+        "pivotY": 17.36
+      },
+      "connectedPixels": 40093
+    }
+  ]
+}

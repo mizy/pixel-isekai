@@ -1,0 +1,155 @@
+{
+  "original": "public/assets/monsters/rigs/goblin-3c0c61553ec0.png",
+  "originalSha256": "3c0c61553ec0f64606e6039af909736cd2a4a4e7dc682a2d14f38b3037ccfc8c",
+  "originalSize": [
+    480,
+    376
+  ],
+  "source": "diagonal-original.png",
+  "sourceSha256": "8248c29d2b038391ac33e4ad1ddd3bede45579f8b503ae4215bfca4c712bfb73",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "originalPixelsChanged": 0,
+  "parts": [
+    {
+      "id": "se_head",
+      "sourceCrop": [
+        143,
+        117,
+        382,
+        384
+      ],
+      "threshold": 95,
+      "renderSize": [
+        33,
+        36
+      ],
+      "pivot": {
+        "x": 0,
+        "y": 376,
+        "width": 37,
+        "height": 40,
+        "pivotX": 17.51,
+        "pivotY": 29.72
+      },
+      "connectedPixels": 46838
+    },
+    {
+      "id": "ne_head",
+      "sourceCrop": [
+        653,
+        115,
+        876,
+        368
+      ],
+      "threshold": 95,
+      "renderSize": [
+        33,
+        36
+      ],
+      "pivot": {
+        "x": 76,
+        "y": 376,
+        "width": 37,
+        "height": 40,
+        "pivotX": 18.5,
+        "pivotY": 30.44
+      },
+      "connectedPixels": 40854
+    },
+    {
+      "id": "se_chest",
+      "sourceCrop": [
+        1141,
+        95,
+        1420,
+        421
+      ],
+      "threshold": 95,
+      "renderSize": [
+        32,
+        38
+      ],
+      "pivot": {
+        "x": 152,
+        "y": 376,
+        "width": 36,
+        "height": 42,
+        "pivotX": 18.64,
+        "pivotY": 32.02
+      },
+      "connectedPixels": 70265
+    },
+    {
+      "id": "ne_chest",
+      "sourceCrop": [
+        120,
+        606,
+        391,
+        924
+      ],
+      "threshold": 95,
+      "renderSize": [
+        32,
+        38
+      ],
+      "pivot": {
+        "x": 228,
+        "y": 376,
+        "width": 36,
+        "height": 42,
+        "pivotX": 18.0,
+        "pivotY": 32.02
+      },
+      "connectedPixels": 68120
+    },
+    {
+      "id": "se_waist",
+      "sourceCrop": [
+        595,
+        648,
+        916,
+        900
+      ],
+      "threshold": 95,
+      "renderSize": [
+        31,
+        23
+      ],
+      "pivot": {
+        "x": 304,
+        "y": 376,
+        "width": 35,
+        "height": 27,
+        "pivotX": 17.5,
+        "pivotY": 8.44
+      },
+      "connectedPixels": 55633
+    },
+    {
+      "id": "ne_waist",
+      "sourceCrop": [
+        1124,
+        642,
+        1418,
+        901
+      ],
+      "threshold": 95,
+      "renderSize": [
+        31,
+        23
+      ],
+      "pivot": {
+        "x": 380,
+        "y": 376,
+        "width": 35,
+        "height": 27,
+        "pivotX": 17.5,
+        "pivotY": 8.44
+      },
+      "connectedPixels": 54769
+    }
+  ]
+}

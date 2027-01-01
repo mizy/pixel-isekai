@@ -1,0 +1,155 @@
+{
+  "original": "public/assets/monsters/rigs/paper_crane-66e33f1c077d.png",
+  "originalSha256": "66e33f1c077ddd195040e271c2a1e668d3f7efcde4b3ecf9c0bfc65d733f527f",
+  "originalSize": [
+    336,
+    294
+  ],
+  "source": "diagonal-original.png",
+  "sourceSha256": "d0e0dfd45a45bfcc5e551d0d6a85315d6cf857598a79bb4df771d1f324ce624e",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "originalPixelsChanged": 0,
+  "parts": [
+    {
+      "id": "se_body",
+      "sourceCrop": [
+        142,
+        106,
+        377,
+        434
+      ],
+      "threshold": 95,
+      "renderSize": [
+        38,
+        40
+      ],
+      "pivot": {
+        "x": 0,
+        "y": 294,
+        "width": 42,
+        "height": 44,
+        "pivotX": 21.0,
+        "pivotY": 23.2
+      },
+      "connectedPixels": 40037
+    },
+    {
+      "id": "ne_body",
+      "sourceCrop": [
+        617,
+        184,
+        945,
+        347
+      ],
+      "threshold": 95,
+      "renderSize": [
+        40,
+        32
+      ],
+      "pivot": {
+        "x": 76,
+        "y": 294,
+        "width": 44,
+        "height": 36,
+        "pivotX": 22.0,
+        "pivotY": 19.28
+      },
+      "connectedPixels": 32411
+    },
+    {
+      "id": "se_neck",
+      "sourceCrop": [
+        1215,
+        93,
+        1343,
+        429
+      ],
+      "threshold": 95,
+      "renderSize": [
+        20,
+        43
+      ],
+      "pivot": {
+        "x": 152,
+        "y": 294,
+        "width": 24,
+        "height": 47,
+        "pivotX": 10.4,
+        "pivotY": 39.84
+      },
+      "connectedPixels": 22113
+    },
+    {
+      "id": "ne_neck",
+      "sourceCrop": [
+        225,
+        579,
+        342,
+        924
+      ],
+      "threshold": 95,
+      "renderSize": [
+        20,
+        42
+      ],
+      "pivot": {
+        "x": 228,
+        "y": 294,
+        "width": 24,
+        "height": 46,
+        "pivotX": 10.4,
+        "pivotY": 38.96
+      },
+      "connectedPixels": 18138
+    },
+    {
+      "id": "se_tail",
+      "sourceCrop": [
+        716,
+        644,
+        819,
+        848
+      ],
+      "threshold": 95,
+      "renderSize": [
+        14,
+        21
+      ],
+      "pivot": {
+        "x": 0,
+        "y": 370,
+        "width": 18,
+        "height": 25,
+        "pivotX": 8.72,
+        "pivotY": 20.06
+      },
+      "connectedPixels": 11128
+    },
+    {
+      "id": "ne_tail",
+      "sourceCrop": [
+        1189,
+        691,
+        1359,
+        840
+      ],
+      "threshold": 95,
+      "renderSize": [
+        20,
+        18
+      ],
+      "pivot": {
+        "x": 76,
+        "y": 370,
+        "width": 24,
+        "height": 22,
+        "pivotX": 16.0,
+        "pivotY": 16.76
+      },
+      "connectedPixels": 10198
+    }
+  ]
+}

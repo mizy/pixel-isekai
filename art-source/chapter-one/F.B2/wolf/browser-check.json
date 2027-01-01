@@ -1,0 +1,60 @@
+[
+  {
+    "w": 844,
+    "h": 390,
+    "checks": [
+      {
+        "clip": "idle",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "landing_slide",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "sniff",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "crouch_watch",
+        "directions": 8,
+        "step": true
+      }
+    ],
+    "slow": 2,
+    "full": 11,
+    "errors": []
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "checks": [
+      {
+        "clip": "idle",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "landing_slide",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "sniff",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "crouch_watch",
+        "directions": 8,
+        "step": true
+      }
+    ],
+    "slow": 3,
+    "full": 13,
+    "errors": []
+  }
+]

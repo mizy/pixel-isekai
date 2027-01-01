@@ -1,0 +1,816 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "rows": [
+    {
+      "id": "slime",
+      "source": "public/assets/monsters/rigs/slime-2ca2dd56e033.png",
+      "sha256": "2ca2dd56e0334c9e5f2cfd5493b7c6ec9ad8b66773b74c820578c52e48e8712e",
+      "views": [
+        "down",
+        "right",
+        "up"
+      ],
+      "clips": [
+        {
+          "id": "idle",
+          "frames": 16,
+          "fps": 20,
+          "loop": true
+        },
+        {
+          "id": "walk",
+          "frames": 16,
+          "fps": 32,
+          "loop": true
+        },
+        {
+          "id": "windup",
+          "frames": 17,
+          "fps": 40,
+          "loop": false
+        },
+        {
+          "id": "attack",
+          "frames": 17,
+          "fps": 40,
+          "loop": false
+        },
+        {
+          "id": "hurt",
+          "frames": 17,
+          "fps": 66.66666666666667,
+          "loop": false
+        },
+        {
+          "id": "death",
+          "frames": 17,
+          "fps": 24,
+          "loop": false
+        },
+        {
+          "id": "jump",
+          "frames": 17,
+          "fps": 32,
+          "loop": false
+        },
+        {
+          "id": "land_spread",
+          "frames": 17,
+          "fps": 32,
+          "loop": false
+        }
+      ],
+      "motion": [
+        {
+          "id": "idle",
+          "frames": 16,
+          "fps": 20,
+          "loop": true,
+          "takes": {
+            "down": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 15,
+              "rootMax": 0
+            }
+          }
+        },
+        {
+          "id": "walk",
+          "frames": 16,
+          "fps": 32,
+          "loop": true,
+          "takes": {
+            "down": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 15,
+              "rootMax": 0
+            }
+          }
+        },
+        {
+          "id": "jump",
+          "frames": 17,
+          "fps": 32,
+          "loop": false,
+          "takes": {
+            "down": {
+              "unique": 9,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 9,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 9,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 9,
+              "rootMax": 0
+            }
+          }
+        },
+        {
+          "id": "land_spread",
+          "frames": 17,
+          "fps": 32,
+          "loop": false,
+          "takes": {
+            "down": {
+              "unique": 16,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 16,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 16,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 16,
+              "rootMax": 0
+            }
+          }
+        }
+      ],
+      "actualPosePriority": {
+        "idle": "idle",
+        "walk": "walk",
+        "attack": "attack",
+        "hurt": "hurt"
+      },
+      "remaining": "existing jump and land_spread: reuse; missing observe pose and true SE/NE"
+    },
+    {
+      "id": "forest_wolf",
+      "source": "public/assets/monsters/rigs/forest_wolf-1211e55cf26f.png",
+      "sha256": "1211e55cf26f713e4a682d51bfb48894852b7de2a7f75b362bfc44b1b23dbaa6",
+      "views": [
+        "down",
+        "right",
+        "up"
+      ],
+      "clips": [
+        {
+          "id": "idle",
+          "frames": 16,
+          "fps": 20,
+          "loop": true
+        },
+        {
+          "id": "walk",
+          "frames": 16,
+          "fps": 32,
+          "loop": true
+        },
+        {
+          "id": "run",
+          "frames": 16,
+          "fps": 40,
+          "loop": true
+        },
+        {
+          "id": "windup",
+          "frames": 17,
+          "fps": 20,
+          "loop": false
+        },
+        {
+          "id": "attack",
+          "frames": 17,
+          "fps": 40,
+          "loop": false
+        },
+        {
+          "id": "hurt",
+          "frames": 17,
+          "fps": 66.66666666666667,
+          "loop": false
+        },
+        {
+          "id": "death",
+          "frames": 17,
+          "fps": 24,
+          "loop": false
+        },
+        {
+          "id": "landing_slide",
+          "frames": 17,
+          "fps": 32,
+          "loop": false
+        }
+      ],
+      "motion": [
+        {
+          "id": "idle",
+          "frames": 16,
+          "fps": 20,
+          "loop": true,
+          "takes": {
+            "down": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 15,
+              "rootMax": 0
+            }
+          }
+        },
+        {
+          "id": "walk",
+          "frames": 16,
+          "fps": 32,
+          "loop": true,
+          "takes": {
+            "down": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 15,
+              "rootMax": 0
+            }
+          }
+        },
+        {
+          "id": "landing_slide",
+          "frames": 17,
+          "fps": 32,
+          "loop": false,
+          "takes": {
+            "down": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 15,
+              "rootMax": 0
+            }
+          }
+        }
+      ],
+      "actualPosePriority": {
+        "idle": "idle",
+        "walk": "walk",
+        "attack": "attack",
+        "hurt": "hurt"
+      },
+      "remaining": "missing sniff and crouch, true SE/NE"
+    },
+    {
+      "id": "bristle_boar",
+      "source": "public/assets/monsters/rigs/bristle_boar-a9924a5786fd.png",
+      "sha256": "a9924a5786fd79fd89e68ec0f5659ccf8de385762650c790888cd9a52726f90b",
+      "views": [
+        "down",
+        "right",
+        "up"
+      ],
+      "clips": [
+        {
+          "id": "idle",
+          "frames": 16,
+          "fps": 20,
+          "loop": true
+        },
+        {
+          "id": "walk",
+          "frames": 16,
+          "fps": 32,
+          "loop": true
+        },
+        {
+          "id": "windup",
+          "frames": 17,
+          "fps": 21.333333333333332,
+          "loop": false
+        },
+        {
+          "id": "attack",
+          "frames": 17,
+          "fps": 40,
+          "loop": false
+        },
+        {
+          "id": "hurt",
+          "frames": 17,
+          "fps": 66.66666666666667,
+          "loop": false
+        },
+        {
+          "id": "death",
+          "frames": 17,
+          "fps": 24,
+          "loop": false
+        },
+        {
+          "id": "crash_stop",
+          "frames": 17,
+          "fps": 32,
+          "loop": false
+        }
+      ],
+      "motion": [
+        {
+          "id": "idle",
+          "frames": 16,
+          "fps": 20,
+          "loop": true,
+          "takes": {
+            "down": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 15,
+              "rootMax": 0
+            }
+          }
+        },
+        {
+          "id": "walk",
+          "frames": 16,
+          "fps": 32,
+          "loop": true,
+          "takes": {
+            "down": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 15,
+              "rootMax": 0
+            }
+          }
+        },
+        {
+          "id": "crash_stop",
+          "frames": 17,
+          "fps": 32,
+          "loop": false,
+          "takes": {
+            "down": {
+              "unique": 17,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 17,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 17,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 17,
+              "rootMax": 0
+            }
+          }
+        }
+      ],
+      "actualPosePriority": {
+        "idle": "idle",
+        "walk": "walk",
+        "attack": "attack",
+        "hurt": "hurt"
+      },
+      "remaining": "missing root and hoof scrape, true SE/NE"
+    },
+    {
+      "id": "goblin",
+      "source": "public/assets/monsters/rigs/goblin-3c0c61553ec0.png",
+      "sha256": "3c0c61553ec0f64606e6039af909736cd2a4a4e7dc682a2d14f38b3037ccfc8c",
+      "views": [
+        "down",
+        "right",
+        "up"
+      ],
+      "clips": [
+        {
+          "id": "idle",
+          "frames": 16,
+          "fps": 20,
+          "loop": true
+        },
+        {
+          "id": "walk",
+          "frames": 16,
+          "fps": 32,
+          "loop": true
+        },
+        {
+          "id": "windup",
+          "frames": 17,
+          "fps": 40,
+          "loop": false
+        },
+        {
+          "id": "attack",
+          "frames": 17,
+          "fps": 50,
+          "loop": false
+        },
+        {
+          "id": "hurt",
+          "frames": 17,
+          "fps": 66.66666666666667,
+          "loop": false
+        },
+        {
+          "id": "death",
+          "frames": 17,
+          "fps": 24,
+          "loop": false
+        },
+        {
+          "id": "alert_peek",
+          "frames": 17,
+          "fps": 28,
+          "loop": false
+        }
+      ],
+      "motion": [
+        {
+          "id": "idle",
+          "frames": 16,
+          "fps": 20,
+          "loop": true,
+          "takes": {
+            "down": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 15,
+              "rootMax": 0
+            }
+          }
+        },
+        {
+          "id": "walk",
+          "frames": 16,
+          "fps": 32,
+          "loop": true,
+          "takes": {
+            "down": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 15,
+              "rootMax": 0
+            }
+          }
+        },
+        {
+          "id": "alert_peek",
+          "frames": 17,
+          "fps": 28,
+          "loop": false,
+          "takes": {
+            "down": {
+              "unique": 16,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 16,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 16,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 16,
+              "rootMax": 0
+            }
+          }
+        }
+      ],
+      "actualPosePriority": {
+        "idle": "idle",
+        "walk": "walk",
+        "attack": "attack",
+        "hurt": "hurt"
+      },
+      "remaining": "existing alert_peek: reuse; verify and add distinct looking if needed; true SE/NE"
+    },
+    {
+      "id": "cave_bat",
+      "source": "public/assets/monsters/rigs/cave_bat-1770770b0d2e.png",
+      "sha256": "1770770b0d2e602ba4fdd09ca53a9a948832505b2bf47399d270a0a09ea376f0",
+      "views": [
+        "down",
+        "right",
+        "up"
+      ],
+      "clips": [
+        {
+          "id": "idle",
+          "frames": 16,
+          "fps": 20,
+          "loop": true
+        },
+        {
+          "id": "walk",
+          "frames": 16,
+          "fps": 32,
+          "loop": true
+        },
+        {
+          "id": "windup",
+          "frames": 17,
+          "fps": 35.55555555555556,
+          "loop": false
+        },
+        {
+          "id": "attack",
+          "frames": 17,
+          "fps": 40,
+          "loop": false
+        },
+        {
+          "id": "hurt",
+          "frames": 17,
+          "fps": 66.66666666666667,
+          "loop": false
+        }
+      ],
+      "motion": [
+        {
+          "id": "idle",
+          "frames": 16,
+          "fps": 20,
+          "loop": true,
+          "takes": {
+            "down": {
+              "unique": 16,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 16,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 16,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 16,
+              "rootMax": 0
+            }
+          }
+        },
+        {
+          "id": "walk",
+          "frames": 16,
+          "fps": 32,
+          "loop": true,
+          "takes": {
+            "down": {
+              "unique": 16,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 16,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 16,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 16,
+              "rootMax": 0
+            }
+          }
+        }
+      ],
+      "actualPosePriority": {
+        "idle": "idle",
+        "walk": "walk",
+        "attack": "attack",
+        "hurt": "hurt"
+      },
+      "remaining": "existing flight idle, prior F.B1 true diagonal head source; extend or reuse rather than generate duplicate"
+    },
+    {
+      "id": "paper_crane",
+      "source": "public/assets/monsters/rigs/paper_crane-66e33f1c077d.png",
+      "sha256": "66e33f1c077ddd195040e271c2a1e668d3f7efcde4b3ecf9c0bfc65d733f527f",
+      "views": [
+        "down",
+        "right",
+        "up"
+      ],
+      "clips": [
+        {
+          "id": "idle",
+          "frames": 16,
+          "fps": 20,
+          "loop": true
+        },
+        {
+          "id": "walk",
+          "frames": 16,
+          "fps": 32,
+          "loop": true
+        },
+        {
+          "id": "windup",
+          "frames": 17,
+          "fps": 35.55555555555556,
+          "loop": false
+        },
+        {
+          "id": "attack",
+          "frames": 17,
+          "fps": 40,
+          "loop": false
+        },
+        {
+          "id": "hurt",
+          "frames": 17,
+          "fps": 66.66666666666667,
+          "loop": false
+        },
+        {
+          "id": "death",
+          "frames": 17,
+          "fps": 24,
+          "loop": false
+        },
+        {
+          "id": "glide_turn",
+          "frames": 17,
+          "fps": 28,
+          "loop": false
+        }
+      ],
+      "motion": [
+        {
+          "id": "idle",
+          "frames": 16,
+          "fps": 20,
+          "loop": true,
+          "takes": {
+            "down": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 15,
+              "rootMax": 0
+            }
+          }
+        },
+        {
+          "id": "walk",
+          "frames": 16,
+          "fps": 32,
+          "loop": true,
+          "takes": {
+            "down": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 15,
+              "rootMax": 0
+            }
+          }
+        },
+        {
+          "id": "glide_turn",
+          "frames": 17,
+          "fps": 28,
+          "loop": false,
+          "takes": {
+            "down": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "right": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "up": {
+              "unique": 15,
+              "rootMax": 0
+            },
+            "left": {
+              "unique": 15,
+              "rootMax": 0
+            }
+          }
+        }
+      ],
+      "actualPosePriority": {
+        "idle": "idle",
+        "walk": "walk",
+        "attack": "attack",
+        "hurt": "hurt"
+      },
+      "remaining": "existing glide_turn: reuse, hover/turn quality and true SE/NE validation"
+    }
+  ],
+  "scope": "Read-only native original animation audit; no new AI, action dispatch or combat timing."
+}
