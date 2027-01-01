@@ -1,0 +1,117 @@
+{
+  "scope": "One original fantasy game-art sheet, four reusable separate sprite components, two blade silhouettes and two guard visual shapes; not recolors, each at true source 1x/4x/8x/16x. Candidate registry only; no actual gameplay registration.",
+  "times": {
+    "start": "2027-01-01T18:21:58Z",
+    "sourceReady": "2027-01-01T18:23:40Z",
+    "initialPackFailed": "2027-01-01T18:23:45Z",
+    "correctedPack": "2027-01-01T18:24:08Z",
+    "expandedNativeComplete": "2027-01-01T18:24:44Z",
+    "extraProofAndFactoryComplete": "2027-01-01T18:26:00Z"
+  },
+  "timesSec": {
+    "sourceReady": 102,
+    "initialPackFailed": 107,
+    "correctedPack": 130,
+    "expandedNativeComplete": 166,
+    "extraProofAndFactoryComplete": 242
+  },
+  "observedCandidateRatePerHour": 59.50413223140496,
+  "newAtoms": 4,
+  "newCombinations": 4,
+  "cumulativeNewInV2": 22,
+  "static": {
+    "parts": 24,
+    "passed": 24,
+    "images": 72,
+    "pairs": 192,
+    "failedPairs": 0,
+    "ourParts": [
+      {
+        "id": "tideglass-prism",
+        "score": 100,
+        "status": "OBSERVED",
+        "densityBoundsSpread": 1.5,
+        "pairs": 20
+      },
+      {
+        "id": "sunstone-crescent",
+        "score": 100,
+        "status": "OBSERVED",
+        "densityBoundsSpread": 1.5,
+        "pairs": 20
+      },
+      {
+        "id": "pearl-tide-guard",
+        "score": 100,
+        "status": "OBSERVED",
+        "densityBoundsSpread": 0.8125,
+        "pairs": 20
+      },
+      {
+        "id": "oak-sun-guard",
+        "score": 100,
+        "status": "OBSERVED",
+        "densityBoundsSpread": 0.8125,
+        "pairs": 20
+      }
+    ]
+  },
+  "native": {
+    "frames": 19200,
+    "pairs": 192,
+    "maxGrip": 0,
+    "maxTip": 4.0194366942304644e-14,
+    "maxPixelGrip": 0.7181379535588632,
+    "pixelGripObserved": 19200,
+    "mzIssues": 0,
+    "nonHeldLayerStable": true
+  },
+  "initialFinal": {
+    "initialContact": 0,
+    "finalContact": 4,
+    "count": 4,
+    "rootCause": "initial 1x art raster lost narrow lower tip alpha at connection despite HD art; visual source anchor correction only, all source pixels retained"
+  },
+  "regression": {
+    "oldParts": 20,
+    "newParts": 24,
+    "oldPairs": 128,
+    "newPairs": 192,
+    "oldFrames": 9984,
+    "newFrames": 19200,
+    "staticOldChanged": [],
+    "oldMotionMissing": [],
+    "oldMotionChanged": [],
+    "allOldUnchanged": true
+  },
+  "factory": {
+    "factory": [
+      {
+        "run": "candidate/A-fourth-modular-sword-atoms/weapon/dot-tideglass-prism/b0-h0",
+        "motion": true,
+        "eightDirections": true,
+        "errors": []
+      },
+      {
+        "run": "candidate/A-fourth-modular-sword-atoms/weapon/dot-tideglass-prism/b0-h1",
+        "motion": true,
+        "eightDirections": true,
+        "errors": []
+      },
+      {
+        "run": "candidate/A-fourth-modular-sword-atoms/weapon/dot-sunstone-crescent/b1-h0",
+        "motion": true,
+        "eightDirections": true,
+        "errors": []
+      },
+      {
+        "run": "candidate/A-fourth-modular-sword-atoms/weapon/dot-sunstone-crescent/b1-h1",
+        "motion": true,
+        "eightDirections": true,
+        "errors": []
+      }
+    ],
+    "registry": "candidate-only"
+  },
+  "limitations": "Different asset type from prior faces, no same-scope full line speed claim. Static equipment structural scores do not share character six-dimensional approval status."
+}

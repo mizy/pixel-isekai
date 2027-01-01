@@ -1,0 +1,478 @@
+{
+  "scope": "4 independent fantasy 2D sprite atoms; no gameplay, real-world design or skill effects",
+  "items": [
+    {
+      "id": "tideglass-prism",
+      "name": "潮汐琉璃刃",
+      "role": "blade",
+      "source": "source/sheet.png",
+      "sourceSha256": "e8b1dd546b436c7221aa4213928b7cb11977e5fd8c57f8bb70b0b568d8e2ad78",
+      "sourceRect": [
+        170,
+        0,
+        435,
+        780
+      ],
+      "sourceCrop": [
+        42,
+        6,
+        223,
+        752
+      ],
+      "sourceSize": [
+        181,
+        746
+      ],
+      "sourceVisualPoints": [
+        [
+          302,
+          11
+        ],
+        [
+          303,
+          710
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 29.125029804467346,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        34
+      ],
+      "gripAnchor": [
+        32,
+        38
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/tideglass-prism/raw.png",
+      "art": {
+        "1": "parts/tideglass-prism/art-1x.png",
+        "4": "parts/tideglass-prism/art-4x.png",
+        "8": "parts/tideglass-prism/art-8x.png",
+        "16": "parts/tideglass-prism/art-16x.png"
+      }
+    },
+    {
+      "id": "sunstone-crescent",
+      "name": "日曜弦晶刃",
+      "role": "blade",
+      "source": "source/sheet.png",
+      "sourceSha256": "e8b1dd546b436c7221aa4213928b7cb11977e5fd8c57f8bb70b0b568d8e2ad78",
+      "sourceRect": [
+        635,
+        0,
+        925,
+        780
+      ],
+      "sourceCrop": [
+        40,
+        34,
+        248,
+        750
+      ],
+      "sourceSize": [
+        208,
+        716
+      ],
+      "sourceVisualPoints": [
+        [
+          831,
+          39
+        ],
+        [
+          766,
+          710
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 28.08920561750051,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        34
+      ],
+      "gripAnchor": [
+        32,
+        38
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/sunstone-crescent/raw.png",
+      "art": {
+        "1": "parts/sunstone-crescent/art-1x.png",
+        "4": "parts/sunstone-crescent/art-4x.png",
+        "8": "parts/sunstone-crescent/art-8x.png",
+        "16": "parts/sunstone-crescent/art-16x.png"
+      }
+    },
+    {
+      "id": "pearl-tide-guard",
+      "name": "珍珠潮月柄",
+      "role": "hilt",
+      "source": "source/sheet.png",
+      "sourceSha256": "e8b1dd546b436c7221aa4213928b7cb11977e5fd8c57f8bb70b0b568d8e2ad78",
+      "sourceRect": [
+        50,
+        780,
+        535,
+        1415
+      ],
+      "sourceCrop": [
+        35,
+        18,
+        467,
+        600
+      ],
+      "sourceSize": [
+        432,
+        582
+      ],
+      "sourceVisualPoints": [
+        [
+          300,
+          865
+        ],
+        [
+          303,
+          1055
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 47.505920683636894,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        34
+      ],
+      "gripAnchor": [
+        32,
+        38
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/pearl-tide-guard/raw.png",
+      "art": {
+        "1": "parts/pearl-tide-guard/art-1x.png",
+        "4": "parts/pearl-tide-guard/art-4x.png",
+        "8": "parts/pearl-tide-guard/art-8x.png",
+        "16": "parts/pearl-tide-guard/art-16x.png"
+      }
+    },
+    {
+      "id": "oak-sun-guard",
+      "name": "橡冠金日柄",
+      "role": "hilt",
+      "source": "source/sheet.png",
+      "sourceSha256": "e8b1dd546b436c7221aa4213928b7cb11977e5fd8c57f8bb70b0b568d8e2ad78",
+      "sourceRect": [
+        525,
+        780,
+        1030,
+        1415
+      ],
+      "sourceCrop": [
+        20,
+        15,
+        473,
+        598
+      ],
+      "sourceSize": [
+        453,
+        583
+      ],
+      "sourceVisualPoints": [
+        [
+          768,
+          865
+        ],
+        [
+          770,
+          1055
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 47.502631506054485,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        34
+      ],
+      "gripAnchor": [
+        32,
+        38
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/oak-sun-guard/raw.png",
+      "art": {
+        "1": "parts/oak-sun-guard/art-1x.png",
+        "4": "parts/oak-sun-guard/art-4x.png",
+        "8": "parts/oak-sun-guard/art-8x.png",
+        "16": "parts/oak-sun-guard/art-16x.png"
+      }
+    }
+  ],
+  "blades": [
+    "tideglass-prism",
+    "sunstone-crescent"
+  ],
+  "hilts": [
+    "pearl-tide-guard",
+    "oak-sun-guard"
+  ],
+  "labels": {
+    "tideglass-prism": "潮汐琉璃刃",
+    "sunstone-crescent": "日曜弦晶刃",
+    "pearl-tide-guard": "珍珠潮月柄",
+    "oak-sun-guard": "橡冠金日柄"
+  },
+  "combinations": [
+    {
+      "blade": "tideglass-prism",
+      "hilt": "pearl-tide-guard",
+      "density": 1,
+      "overlap": 2,
+      "sha": "b59184a0485a21560d3ab14b6675a1e3f57b1f9e91359894476f548c3026af50",
+      "bodyBounds": [
+        28,
+        11,
+        36,
+        44
+      ]
+    },
+    {
+      "blade": "tideglass-prism",
+      "hilt": "oak-sun-guard",
+      "density": 1,
+      "overlap": 2,
+      "sha": "24e35c37f89d65651abdc0dbf0e70579ec7dd84d9dcf28d7d495db44b75f9734",
+      "bodyBounds": [
+        28,
+        11,
+        37,
+        44
+      ]
+    },
+    {
+      "blade": "sunstone-crescent",
+      "hilt": "pearl-tide-guard",
+      "density": 1,
+      "overlap": 2,
+      "sha": "7ea1ea9aecb553e210ca6258c81040f923bb45a01736d20a21aad6a1f0393fab",
+      "bodyBounds": [
+        28,
+        10,
+        36,
+        44
+      ]
+    },
+    {
+      "blade": "sunstone-crescent",
+      "hilt": "oak-sun-guard",
+      "density": 1,
+      "overlap": 2,
+      "sha": "ed8d89ff611d31bb2680b76666a8c75e7d3134cedd0c6d5effb78cd15717121d",
+      "bodyBounds": [
+        28,
+        10,
+        37,
+        44
+      ]
+    },
+    {
+      "blade": "tideglass-prism",
+      "hilt": "pearl-tide-guard",
+      "density": 4,
+      "overlap": 53,
+      "sha": "b6906d1303646a480cece552689bf3f4f4bdf9e93141dafc2a2f9da3cb9abbe9",
+      "bodyBounds": [
+        110,
+        40,
+        146,
+        179
+      ]
+    },
+    {
+      "blade": "tideglass-prism",
+      "hilt": "oak-sun-guard",
+      "density": 4,
+      "overlap": 54,
+      "sha": "86d1dfdd4a98144ee1bb91a8e31ca95013d56fb90eed6fdc1693d3741918d16c",
+      "bodyBounds": [
+        109,
+        40,
+        147,
+        179
+      ]
+    },
+    {
+      "blade": "sunstone-crescent",
+      "hilt": "pearl-tide-guard",
+      "density": 4,
+      "overlap": 55,
+      "sha": "34dd44f72ecb63a5a88dc939b31c9a7685d79100f4a7ef48f69b85a780e34d43",
+      "bodyBounds": [
+        110,
+        40,
+        146,
+        179
+      ]
+    },
+    {
+      "blade": "sunstone-crescent",
+      "hilt": "oak-sun-guard",
+      "density": 4,
+      "overlap": 56,
+      "sha": "b29d8c22f8fcc4d60c8a6118113e5861f1dfa3c3582cfbb43f90298fac4bb7f5",
+      "bodyBounds": [
+        109,
+        40,
+        147,
+        179
+      ]
+    },
+    {
+      "blade": "tideglass-prism",
+      "hilt": "pearl-tide-guard",
+      "density": 8,
+      "overlap": 199,
+      "sha": "6c541ed155d77258ac6dd8dd74db6c7f7ecdd1c2b0fac4d9437b097286257afa",
+      "bodyBounds": [
+        220,
+        79,
+        292,
+        358
+      ]
+    },
+    {
+      "blade": "tideglass-prism",
+      "hilt": "oak-sun-guard",
+      "density": 8,
+      "overlap": 209,
+      "sha": "c4105f20236478dbaa5e77bce2bcc2371ef3a5a88f33107c05a3334f353cd82f",
+      "bodyBounds": [
+        218,
+        79,
+        295,
+        358
+      ]
+    },
+    {
+      "blade": "sunstone-crescent",
+      "hilt": "pearl-tide-guard",
+      "density": 8,
+      "overlap": 201,
+      "sha": "771e17423320b098220c54e9e595cf60f9f403a1fe54320b4a96df9cccba9b79",
+      "bodyBounds": [
+        220,
+        79,
+        292,
+        358
+      ]
+    },
+    {
+      "blade": "sunstone-crescent",
+      "hilt": "oak-sun-guard",
+      "density": 8,
+      "overlap": 211,
+      "sha": "6d0aafc7192625d8eb6de11fb47394a99c9cb93990c0cf81d4efdad5cd1a93cf",
+      "bodyBounds": [
+        218,
+        79,
+        295,
+        358
+      ]
+    },
+    {
+      "blade": "tideglass-prism",
+      "hilt": "pearl-tide-guard",
+      "density": 16,
+      "overlap": 808,
+      "sha": "356f8a8629d6ddb70a7d793c37a678c5f4425963d67921bf82f4cf5a59eb22a8",
+      "bodyBounds": [
+        440,
+        158,
+        585,
+        717
+      ]
+    },
+    {
+      "blade": "tideglass-prism",
+      "hilt": "oak-sun-guard",
+      "density": 16,
+      "overlap": 839,
+      "sha": "bfa4e173e80851ee7f0eca24a65cb68183d3e4f4cdd3d20dc690ca0f2dc65c93",
+      "bodyBounds": [
+        437,
+        158,
+        589,
+        717
+      ]
+    },
+    {
+      "blade": "sunstone-crescent",
+      "hilt": "pearl-tide-guard",
+      "density": 16,
+      "overlap": 816,
+      "sha": "5ac3dcf22098c2c987ba09851266c81efe1b406e62d7ff2f47c8c229c56e9900",
+      "bodyBounds": [
+        440,
+        157,
+        585,
+        717
+      ]
+    },
+    {
+      "blade": "sunstone-crescent",
+      "hilt": "oak-sun-guard",
+      "density": 16,
+      "overlap": 848,
+      "sha": "cb3c3f9c64d82287809b8e5d5120cab460d74594063b96e6d786773e5cefdd65",
+      "bodyBounds": [
+        437,
+        157,
+        589,
+        717
+      ]
+    }
+  ],
+  "logicalCanvas": [
+    64,
+    64
+  ],
+  "gripAnchor": [
+    32,
+    38
+  ],
+  "visualSocket": [
+    32,
+    34
+  ],
+  "visualTipLength": 28
+}

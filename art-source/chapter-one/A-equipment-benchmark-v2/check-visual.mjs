@@ -2,8 +2,11 @@ import assert from 'node:assert/strict';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {auditEquipmentSprites} from '../../../.agents/skills/pixel-benchmark/scripts/atom-equipment-visual.mjs';
-const root=new URL('../',import.meta.url),output=new URL('./preview/',import.meta.url);
+const root=new URL('../',import.meta.url),extra=process.argv[2],family=process.argv[3];
+if(extra&&(!/^A-[a-z0-9-]+$/i.test(extra)||!['sword','staff'].includes(family)))throw Error('explicit asset batch folder and visual family required');
+const output=extra?new URL(extra+'/preview/',root):new URL('./preview/',import.meta.url);
 const batches=[['A-atomic-sword-ornaments','sword'],['A-atomic-magic-parts','staff'],['A-cc0-cethiel-weapon-atoms',null]];
+if(extra)batches.push([extra,family]);
 const items=[],images=new Map(),time=performance.now();
 for(const [folder,family] of batches){
  const dir=new URL(folder+'/',root),m=JSON.parse(readFileSync(new URL('asset-manifest.json',dir)));

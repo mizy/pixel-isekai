@@ -6,7 +6,9 @@ import {createCanvas,loadImage} from '@napi-rs/canvas';
 import {runnerImport} from 'vite';
 import {inspectMotion} from 'mz-animate';
 import {resolve} from 'node:path';
-const out=new URL('./preview/',import.meta.url),root=new URL('../',import.meta.url);
+const root=new URL('../',import.meta.url),extra=process.argv[2];
+if(extra&&!/^A-[a-z0-9-]+$/i.test(extra))throw Error('explicit asset batch folder required');
+const out=extra?new URL(extra+'/preview/',root):new URL('./preview/',import.meta.url);
 const manifest=JSON.parse(readFileSync(new URL('equipment-visual-quality.json',out)));
 const load=async p=>(await runnerImport(resolve(p),{configFile:false})).module;
 const {bindHero}=await load('src/assets/index.ts'),{sampleActorRig,drawSkin,sampleHeroAttack}=await load('src/animation/index.ts'),{WEAPON_BY_ID,weaponStage}=await load('src/data/index.ts');
@@ -23,6 +25,9 @@ const combos=manifest.pairs.map(p=>{
 const dirs=['down','se','right','ne','up','nw','left','sw'],times=[.1,.4,.75],W=192,H=192,origin={x:96,y:160};
 const frame=createCanvas(W,H),ctx=frame.getContext('2d'),single=createCanvas(W,H),sc=single.getContext('2d');
 const preview=createCanvas(W*8,H*2),pc=preview.getContext('2d');pc.fillStyle='#20304a';pc.fillRect(0,0,preview.width,preview.height);pc.fillStyle='white';pc.font='12px sans-serif';
+const newIds=new Set(manifest.items.filter(r=>r.folder===extra).map(r=>r.id));
+const newCombos=combos.filter(p=>p.density===4&&newIds.has(p.top)&&newIds.has(p.lower));
+const newBoard=newCombos.length?createCanvas(8*W,newCombos.length*H):null,nc=newBoard?.getContext('2d');if(nc){nc.fillStyle='#20304a';nc.fillRect(0,0,newBoard.width,newBoard.height);nc.fillStyle='white';nc.font='12px sans-serif';}
 const results=[],negatives=[],started=performance.now();
 const body=l=>l.layers.filter(x=>!x.name.includes('blade')).map(x=>[x.name,x.x,x.y,x.rotation,x.scaleX,x.scaleY,x.alpha]);
 function pixelGrip(rig,layer){
@@ -61,6 +66,7 @@ for(const fam of ['sword','staff']){
    const pg=pixelGrip(rig,layer);if(pg===null)actual.pixelGripMissing++;else{actual.pixelGripObserved++;actual.maxPixelGrip=Math.max(actual.maxPixelGrip,pg);}
    if(ctx.getImageData(0,0,W,H).data.some((v,i)=>i%4===3&&v>0))actual.nonEmpty++;
    if(i===0&&action===actions[0]&&t===.4){pc.drawImage(frame,k*W,fam==='sword'?0:H);pc.fillText(fam+' '+dirs[k],k*W+5,(fam==='sword'?0:H)+14);}
+   if(nc&&action===actions[0]&&t===.4){const at=newCombos.indexOf(p);if(at>=0){nc.drawImage(frame,k*W,at*H);nc.fillText(p.top+'/'+p.lower,k*W+4,at*H+13);}}
    if(i===0&&k===0&&action===actions[0]&&t===.4){
     const wrong={...Captured,points:{...Captured.points,grip:[layer.x+4,layer.y]}},wrongIssues=inspectMotion(project,action,t*1000,wrong,rules);
     assert(wrongIssues.some(e=>e.code==='attachment'&&e.part==='grip'),'MZ socket negative not detected');
@@ -88,4 +94,5 @@ const summary={scope:'Actual current game native candidate draw with cross-paire
 assert(summary.allNativeNonEmpty&&summary.mzIssues===0&&summary.maxGrip<1e-5&&summary.maxTip<1e-5&&summary.pixelGripMissing===0&&summary.maxPixelGrip<=1.5);
 writeFileSync(new URL('equipment-native-visual-motion.json',out),JSON.stringify(summary,null,2)+'\n');
 writeFileSync(new URL('equipment-native-visual-motion.png',out),preview.toBuffer('image/png'));
+if(newBoard)writeFileSync(new URL('equipment-native-new-combos.png',out),newBoard.toBuffer('image/png'));
 console.log({...summary,records:undefined});
