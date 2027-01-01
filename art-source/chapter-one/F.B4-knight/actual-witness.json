@@ -1,0 +1,221 @@
+{
+  "kind": "broken_thread_knight",
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "receipts": [
+    {
+      "mode": "miss",
+      "source": "actual roster monsterTurn, lock then relocate controlled hero outside ray; no damage",
+      "hits": 0,
+      "actualMiss": true
+    },
+    {
+      "mode": "front_guard",
+      "source": "actual resolveMonsterHit + monster roster damage and original field-bosses fixture",
+      "hpDelta": 6,
+      "cue": "front_guard"
+    },
+    {
+      "mode": "rear_hit",
+      "source": "actual resolveMonsterHit + monster roster damage and original field-bosses fixture",
+      "hpDelta": 11,
+      "cue": "rear_hit"
+    },
+    {
+      "mode": "parried",
+      "source": "original valley fixture, actual voluntary challenge then raiseShield on frame58, no player HP loss",
+      "playerHpBefore": 60,
+      "playerHpAfter": 60,
+      "bossHp": 172,
+      "thrustResult": "parried",
+      "stunT": 0,
+      "attackCd": 1.2166666666666668
+    }
+  ],
+  "rows": [
+    {
+      "label": "miss / first actual recovery",
+      "tick": 63,
+      "clip": "miss",
+      "frame": 0,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "f5f99c137c7c4c01076fc248613a3fa17ed04448c99ba4ba2236218e52c6c168",
+      "hero": {
+        "x": 30,
+        "y": 35,
+        "hp": 100
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 184,
+        "bossPhase": null
+      },
+      "shots": 0,
+      "source": "native owner fixture"
+    },
+    {
+      "label": "miss / mid recovery",
+      "tick": 94,
+      "clip": "miss",
+      "frame": 8.266666666666666,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "f5f99c137c7c4c01076fc248613a3fa17ed04448c99ba4ba2236218e52c6c168",
+      "hero": {
+        "x": 30,
+        "y": 35,
+        "hp": 100
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 184,
+        "bossPhase": null
+      },
+      "shots": 0,
+      "source": "native owner fixture"
+    },
+    {
+      "label": "front_guard / contact",
+      "tick": 0,
+      "clip": "front_guard",
+      "frame": 0,
+      "originalDirection": "down",
+      "candidateDirection": "right",
+      "candidateDiagonal": "se",
+      "warningSha": "bad6bd71db2e460899aaa04ce3c2a6f4b2994dc99c110724a6db32196a884c87",
+      "hero": {
+        "x": 30,
+        "y": 40,
+        "hp": 100
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 178,
+        "bossPhase": null
+      },
+      "shots": 0,
+      "source": "native owner fixture"
+    },
+    {
+      "label": "front_guard / mid",
+      "tick": 6,
+      "clip": "front_guard",
+      "frame": 6.666666666666666,
+      "originalDirection": "down",
+      "candidateDirection": "right",
+      "candidateDiagonal": "se",
+      "warningSha": "e10f631b8a4e83b5df6818feb0b0392058a2c1378d4a8188b3b46c6fe357672b",
+      "hero": {
+        "x": 30,
+        "y": 40,
+        "hp": 100
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 178,
+        "bossPhase": null
+      },
+      "shots": 0,
+      "source": "native owner fixture"
+    },
+    {
+      "label": "rear_hit / contact",
+      "tick": 0,
+      "clip": "rear_hit",
+      "frame": 0,
+      "originalDirection": "down",
+      "candidateDirection": "right",
+      "candidateDiagonal": "se",
+      "warningSha": "bad6bd71db2e460899aaa04ce3c2a6f4b2994dc99c110724a6db32196a884c87",
+      "hero": {
+        "x": 30,
+        "y": 40,
+        "hp": 100
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 173,
+        "bossPhase": null
+      },
+      "shots": 0,
+      "source": "native owner fixture"
+    },
+    {
+      "label": "rear_hit / mid",
+      "tick": 6,
+      "clip": "rear_hit",
+      "frame": 6.666666666666666,
+      "originalDirection": "down",
+      "candidateDirection": "right",
+      "candidateDiagonal": "se",
+      "warningSha": "e10f631b8a4e83b5df6818feb0b0392058a2c1378d4a8188b3b46c6fe357672b",
+      "hero": {
+        "x": 30,
+        "y": 40,
+        "hp": 100
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 173,
+        "bossPhase": null
+      },
+      "shots": 0,
+      "source": "native owner fixture"
+    },
+    {
+      "label": "native valley shield parry / contact",
+      "tick": 58,
+      "clip": "parried",
+      "frame": 0,
+      "originalDirection": "up",
+      "candidateDirection": "up",
+      "candidateDiagonal": null,
+      "warningSha": "f5f99c137c7c4c01076fc248613a3fa17ed04448c99ba4ba2236218e52c6c168",
+      "hero": {
+        "x": 1288,
+        "y": 741,
+        "hp": 60
+      },
+      "boss": {
+        "x": 1288,
+        "y": 776,
+        "hp": 172,
+        "bossPhase": null
+      },
+      "shots": 0,
+      "source": "native owner fixture"
+    },
+    {
+      "label": "native valley shield parry / mid",
+      "tick": 82,
+      "clip": "parried",
+      "frame": 6.133333333333331,
+      "originalDirection": "up",
+      "candidateDirection": "up",
+      "candidateDiagonal": null,
+      "warningSha": "f5f99c137c7c4c01076fc248613a3fa17ed04448c99ba4ba2236218e52c6c168",
+      "hero": {
+        "x": 1288,
+        "y": 741,
+        "hp": 60
+      },
+      "boss": {
+        "x": 1288,
+        "y": 776,
+        "hp": 172,
+        "bossPhase": null
+      },
+      "shots": 0,
+      "source": "native owner fixture"
+    }
+  ],
+  "scope": "Actual original replay/owner fixture states, original production warning and projectile painters, actual creaturePose and paintMonsterAction; same camera and warning bytes. Neutral native comparison stage, not full WebGPU gameplay or real user play."
+}
