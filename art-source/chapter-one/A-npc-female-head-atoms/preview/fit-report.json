@@ -1,0 +1,1867 @@
+{
+  "scope": "actual read-only main character factory, isolated kit and cast augmentation only, no main edits/formal registration",
+  "painter": {
+    "tools/workbench/live/wardrobe.js": "1c43c97a3ab630092a11055336aa7ac85170868100c8c0f820b333c6abac75f2",
+    "tools/workbench/live/wardrobe-sources.js": "dfa36a224dbfe360c5b77c2b22a307a45fceb23df7eba2abccfc08df449461c9",
+    "src/assets/loading/assembly.ts": "3d739cdbfcda11198f8914a9da37e492b12b0c90f2c63e424249de91cc03575a",
+    "src/animation/skeletal/assembly.ts": "159d2345ce5032682939ace174706e9825ecab35ec211955a9cf18fb1bcc6838",
+    "src/animation/frames/directions.ts": "fb8c7baf9b4df770e6d7b5243a899e4841173c60776d8d69db820abd09f15a2f"
+  },
+  "checks": [
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-before",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "rosa-after",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-before",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "vera-after",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-before",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "aila-after",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-before",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "idle",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "walk",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "run",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "down",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "se",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "right",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "ne",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "up",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "nw",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "left",
+      "frames": 3,
+      "unique": 3
+    },
+    {
+      "key": "lake_watcher-after",
+      "act": "greet",
+      "d": "sw",
+      "frames": 3,
+      "unique": 3
+    }
+  ],
+  "screens": [
+    {
+      "key": "rosa-before",
+      "intercepts": [],
+      "errors": []
+    },
+    {
+      "key": "rosa-after",
+      "intercepts": [
+        "catalog.json",
+        "cast.json",
+        "parts/hair-dot-female-npc-heads.webp",
+        "parts/face-dot-female-npc-heads.webp"
+      ],
+      "errors": []
+    },
+    {
+      "key": "vera-before",
+      "intercepts": [],
+      "errors": []
+    },
+    {
+      "key": "vera-after",
+      "intercepts": [
+        "catalog.json",
+        "cast.json",
+        "parts/hair-dot-female-npc-heads.webp",
+        "parts/face-dot-female-npc-heads.webp"
+      ],
+      "errors": []
+    },
+    {
+      "key": "aila-before",
+      "intercepts": [],
+      "errors": []
+    },
+    {
+      "key": "aila-after",
+      "intercepts": [
+        "catalog.json",
+        "cast.json",
+        "parts/hair-dot-female-npc-heads.webp",
+        "parts/face-dot-female-npc-heads.webp"
+      ],
+      "errors": []
+    },
+    {
+      "key": "lake_watcher-before",
+      "intercepts": [],
+      "errors": []
+    },
+    {
+      "key": "lake_watcher-after",
+      "intercepts": [
+        "catalog.json",
+        "cast.json",
+        "parts/hair-dot-female-npc-heads.webp",
+        "parts/face-dot-female-npc-heads.webp"
+      ],
+      "errors": []
+    }
+  ],
+  "errors": []
+}
