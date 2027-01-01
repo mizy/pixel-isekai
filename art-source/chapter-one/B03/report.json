@@ -1,0 +1,373 @@
+{
+  "source": "public/assets/actors/residents/5-parts.png",
+  "sourceSha256": "8ca30327c2459606f198fccafe22b51a92053f8c97f57a7ac49aae5ee0446dc7",
+  "fps": 25,
+  "release": 80,
+  "hitDemo": 520,
+  "maxFlightEnd": 1230,
+  "hitClear": 900,
+  "targetSource": "public/assets/monsters/slime.png, first existing frame, display only; absent in miss/cancel",
+  "hitTiming": "demonstration contact, not damage clock",
+  "outcomes": {
+    "down": {
+      "sdk": {
+        "frames": 64,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "releaseGapPx": 0,
+      "tip": [
+        234.23628044737865,
+        184.6834782411455
+      ],
+      "projectileDirection": 90,
+      "contact": [
+        234.23628044737865,
+        270.6834782411455
+      ],
+      "clips": {
+        "fire_hit": {
+          "frames": 24,
+          "unique": 24,
+          "events": {
+            "contact": 1,
+            "release": 1
+          }
+        },
+        "fire_miss": {
+          "frames": 32,
+          "unique": 32,
+          "events": {
+            "contact": 0,
+            "release": 1
+          }
+        },
+        "fire_cancel": {
+          "frames": 8,
+          "unique": 8,
+          "events": {
+            "contact": 0,
+            "release": 0
+          }
+        }
+      }
+    },
+    "se": {
+      "sdk": {
+        "frames": 64,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "releaseGapPx": 0,
+      "tip": [
+        239.84523211675074,
+        174.14717622154572
+      ],
+      "projectileDirection": 45,
+      "contact": [
+        300.65641529879383,
+        234.95835940358882
+      ],
+      "clips": {
+        "fire_hit": {
+          "frames": 24,
+          "unique": 24,
+          "events": {
+            "contact": 1,
+            "release": 1
+          }
+        },
+        "fire_miss": {
+          "frames": 32,
+          "unique": 32,
+          "events": {
+            "contact": 0,
+            "release": 1
+          }
+        },
+        "fire_cancel": {
+          "frames": 8,
+          "unique": 8,
+          "events": {
+            "contact": 0,
+            "release": 0
+          }
+        }
+      }
+    },
+    "right": {
+      "sdk": {
+        "frames": 64,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "releaseGapPx": 0,
+      "tip": [
+        231.29424571785844,
+        159.26741264783018
+      ],
+      "projectileDirection": 0,
+      "contact": [
+        317.2942457178584,
+        159.26741264783018
+      ],
+      "clips": {
+        "fire_hit": {
+          "frames": 24,
+          "unique": 24,
+          "events": {
+            "contact": 1,
+            "release": 1
+          }
+        },
+        "fire_miss": {
+          "frames": 32,
+          "unique": 32,
+          "events": {
+            "contact": 0,
+            "release": 1
+          }
+        },
+        "fire_cancel": {
+          "frames": 8,
+          "unique": 7,
+          "events": {
+            "contact": 0,
+            "release": 0
+          }
+        }
+      }
+    },
+    "ne": {
+      "sdk": {
+        "frames": 64,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "releaseGapPx": 0,
+      "tip": [
+        229.66327404852132,
+        138.63846858781992
+      ],
+      "projectileDirection": -45,
+      "contact": [
+        290.4744572305644,
+        77.82728540577683
+      ],
+      "clips": {
+        "fire_hit": {
+          "frames": 24,
+          "unique": 24,
+          "events": {
+            "contact": 1,
+            "release": 1
+          }
+        },
+        "fire_miss": {
+          "frames": 32,
+          "unique": 32,
+          "events": {
+            "contact": 0,
+            "release": 1
+          }
+        },
+        "fire_cancel": {
+          "frames": 8,
+          "unique": 8,
+          "events": {
+            "contact": 0,
+            "release": 0
+          }
+        }
+      }
+    },
+    "up": {
+      "sdk": {
+        "frames": 64,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "releaseGapPx": 0,
+      "tip": [
+        217.5673244392122,
+        131.8163040048238
+      ],
+      "projectileDirection": -90,
+      "contact": [
+        217.5673244392122,
+        45.81630400482379
+      ],
+      "clips": {
+        "fire_hit": {
+          "frames": 24,
+          "unique": 24,
+          "events": {
+            "contact": 1,
+            "release": 1
+          }
+        },
+        "fire_miss": {
+          "frames": 32,
+          "unique": 32,
+          "events": {
+            "contact": 0,
+            "release": 1
+          }
+        },
+        "fire_cancel": {
+          "frames": 8,
+          "unique": 8,
+          "events": {
+            "contact": 0,
+            "release": 0
+          }
+        }
+      }
+    },
+    "nw": {
+      "sdk": {
+        "frames": 64,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "releaseGapPx": 0,
+      "tip": [
+        154.33672595147868,
+        138.63846858781992
+      ],
+      "projectileDirection": -135,
+      "contact": [
+        93.5255427694356,
+        77.82728540577682
+      ],
+      "clips": {
+        "fire_hit": {
+          "frames": 24,
+          "unique": 24,
+          "events": {
+            "contact": 1,
+            "release": 1
+          }
+        },
+        "fire_miss": {
+          "frames": 32,
+          "unique": 32,
+          "events": {
+            "contact": 0,
+            "release": 1
+          }
+        },
+        "fire_cancel": {
+          "frames": 8,
+          "unique": 8,
+          "events": {
+            "contact": 0,
+            "release": 0
+          }
+        }
+      }
+    },
+    "left": {
+      "sdk": {
+        "frames": 64,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "releaseGapPx": 0,
+      "tip": [
+        152.70575428214156,
+        159.26741264783018
+      ],
+      "projectileDirection": 180,
+      "contact": [
+        66.70575428214156,
+        159.26741264783018
+      ],
+      "clips": {
+        "fire_hit": {
+          "frames": 24,
+          "unique": 24,
+          "events": {
+            "contact": 1,
+            "release": 1
+          }
+        },
+        "fire_miss": {
+          "frames": 32,
+          "unique": 32,
+          "events": {
+            "contact": 0,
+            "release": 1
+          }
+        },
+        "fire_cancel": {
+          "frames": 8,
+          "unique": 7,
+          "events": {
+            "contact": 0,
+            "release": 0
+          }
+        }
+      }
+    },
+    "sw": {
+      "sdk": {
+        "frames": 64,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "releaseGapPx": 0,
+      "tip": [
+        144.15476788324926,
+        174.14717622154572
+      ],
+      "projectileDirection": 135,
+      "contact": [
+        83.34358470120618,
+        234.95835940358882
+      ],
+      "clips": {
+        "fire_hit": {
+          "frames": 24,
+          "unique": 24,
+          "events": {
+            "contact": 1,
+            "release": 1
+          }
+        },
+        "fire_miss": {
+          "frames": 32,
+          "unique": 32,
+          "events": {
+            "contact": 0,
+            "release": 1
+          }
+        },
+        "fire_cancel": {
+          "frames": 8,
+          "unique": 8,
+          "events": {
+            "contact": 0,
+            "release": 0
+          }
+        }
+      }
+    }
+  }
+}
