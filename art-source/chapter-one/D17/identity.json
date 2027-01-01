@@ -1,0 +1,9 @@
+{
+ "task":"D17","identity":"lake_watcher","name":"晒网人·缇雅","existingLocation":[222,78],
+ "existingRole":"月影湖渔村晒网人（原临时共用肖像），以新角色美术扩充渔夫角色，不新增NPC",
+ "existingTarget":"fishing_lake","existingTargetTile":[202,66],
+ "firstDialogue":"保持原 lakeWatchDialogue 首次问候、原归舟石/旧栈桥引导与月光路时段",
+ "dayRoutine":"原地点使用可选待机、交谈、持竿样例；不新增实际巡逻/迁移规则。",
+ "fishingMotion":"独立美术候选；实际玩家的原钓鱼判定、一次奖励、独立冷却、触屏取消及重试保持。",
+ "presentationOnly":true
+}

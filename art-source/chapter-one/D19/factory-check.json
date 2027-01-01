@@ -1,0 +1,650 @@
+[
+  {
+    "w": 844,
+    "h": 390,
+    "run": "candidate/D19/actor/forest_hunter/hunter-role-v1-eight",
+    "checks": [
+      {
+        "name": "idle",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "96ae25175ce7d85fe62fca0203164160a952f9368b1ff5d5862a769024a4edd4",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "b15482fedfb216223f43a12c98bd347cfea7e9ad6cddc8f3f61b8d08212a1755",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "401b3ca72d556d3faa9ed64f07c46ca1fd6ff988212cd45e46ab34e2b846b32d",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "fbd17a9763b4a2a55db9d0db54a2b1a9878db51aaddf9d6734284af4607290bc",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "9e2ffa52835b273647c000e576032364d7f4b66ac6af1c4d8c0fe1348d3c1b13",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "bcd02dc67242f91cc96132d82b1094b159014cae1e71da176184e75f3dc47249",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "1381007b72f5a23cc9cb3ac989e5dbfa083e63c7891f591f0d5db329f9954605",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "66b3f695c8fcff915875b99abbfbef87178c2a0e24151895fae2912838e0fe9e",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "walk",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "306c958783a748166b5905f75702a7173325861bbfb9191625c5f59a586e3eda",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "3878ad63ce40e3cd3aed0d8ad434965a37b68e9017334aac7610373933ee3611",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "fab5635c5e49564d53806ec08f2b3727d86b644cc1f113a3af155a9192f0a6bd",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "b325379342c3fe3f6fb9fc283cae74f38ed07f25244810acd2849b8c0e7d3bae",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "5eabcead9928d9f8e14b7f2feb1d6db943cf6c4a04929351e366e52d5bdcd2bc",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "b64fa56dddab0b34591b4571f31907d6528d7f413962b7ec3fa0d9efa8e072fb",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "1c4744aec74468c019f9467cb311a998ca3252690c56b4fd0ff6411e67c8b35d",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "1ed7f11a27be5de6c026066ceae039696d03d5e4b2481cac7ac90113fecaab19",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "talk",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "52b1886cc44445fa887c36f0067e0c7900cb5fb7bade5f6cc3460dc3e68480a0",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "3c98f30290b85dfa6244b28755b2b9ea327c178e64c78c476cad8538311087d7",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "d865506882cc6dcbf990e6da8b51b82af22c7bebbb8cdf75a4764cece8d0a85c",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "7d9795136b0ef98f195906c745dd054d08d6fcdca315e8c31a6e9db1b8d38cab",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "14a2ecb9ba1a4fdc0f2100f3c4109e9ff1e53cfb267cc2ca634a0a3744b7af47",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "ef4122a75ee9008cea6e6191fdf8ef75abc58b98f565a008b4f61b8afd608c3c",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "9f2c201361326591ad7d93b55c3437a6fd379d76d1881c5544b9ca916b2dad48",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "4221ae31cc8c8431608c44a90997e2f16027e74d91d1c161a275fd1579676751",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "crouch_watch",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "75db61cf6da54119de626bd69e7627a686db28395412461d68cc78b75ebb9ed1",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "346aefb92f2b24ba490c1e8ef01ff3ff53d255e2069c5d6f27b7abcc911aca2c",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "94719288de009e37839370ff1f8fd358dc4a4e0a944b4bacb210c920b2dc9186",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "9037a216e45db21fb8e03a9f82df556a6d8c429fba21467f931d5ef2df1e4a2c",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "3eaf6d9c3e9c8d6d002f4fec316b9e0127285cf8284eea9d1adc130fba73401b",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "cc1ed3bca3c08921c21abe7084c32d3a85c2fa5a8cd0dc82c35ebd88ed19b275",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "e4591e12a732db5024ac792b4b8084305d609e405c6b26853b366b4f93f3a34b",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "0cdfe3d1e3ffa7c924ba4c24b225eef1535b1626bfef506d8500d356872dd1ea",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "track_step",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "bfc793157483b9a769c7daa036f6afa27728bf76bd4e3e1c3b64cf3a2a27cfa2",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "0abf978c772d861f3775b24b1c80e214d2484196bffb10e0edcf2ef85918e212",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "3734e9cdfb946db5b0612ed89b7022238c8ec6d4c8b1dcac2baeb37f67a7740b",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "821b8ea13e4ec6597a4218f97f1effd7cd18f72294cff1080013f49f8ed10452",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "10d2baa5cedc8d52828c459e62f403654208792909c9ba5ef775e55fbe5d257d",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "4c2bc6efebbc6251852c393b621869dd0585ea1d938fda1ddf19d996ca5c1647",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "8435032b4ee08be65392f724481c2f7b8bb5b745e07e22c85c3b4526c774c6ea",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "d50540dce1c0a540f1b43344d764d1f40a1a9105ffdc832c145d1f684221c753",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "inspect_track",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "8147ce488bf539da4ef95b3460dec860552307a55601a46048c48a832623415a",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "52f563e35fafb3a57f662c9e745e7d537ce0f15ecf5fc21143f076158d77ad00",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "fbec94ccb34b05776c77ab9c4c7a7bc359004d872a3f2f78a9e6eace1f305d7e",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "7977b952b844c9d5b027d11233d5b675df05648cdd3e343db71c64ea24b5de61",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "0bed9df7e9c8189d26ede39b8e7b3585915bd5475aa93feec16e077c03ac36e2",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "833ac1401c8a7ef892927e1e858a74e68f6472b3a982dae864aca4defcd1f148",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "83458c464294246618f6f20fca3a4816aae56d6109e9556acd5b74ef0157ba18",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "bf9ed3b87ce6488edd64e846d21d344ca00f59042cf336d671c007a7e7a594a9",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "track_cancel",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "6b63d2427e153653868b5e392fc7e1e04c0e38ace7193d4bee74c93cc95fa193",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "f974b6ed74ec328aeed14e2b4fec05368b39b60c332efc33c8c36d2ad6a3b39c",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "f8bc81fe0c7cd204cc51fb9d4dbb1e34b2660b93a01cbe4f76cfe49ebbd07400",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "197d60c9a22280b6279dc1d21d21235e791886db3069679386c5d21b55bc43aa",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "cea2a1f7c65fa0191bce52ebbbd745ea76a05e0d16255265dea7060bbb87b46e",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "6d4d0accc955be18a574c68fd4aff82d8634214dfa6697aaf8a457b79daa7252",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "4a784ef9779e656491fa0a3409e7f7b9f064fd8ddb17b757972005f82e4429e3",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "157fa0270dcd9c7ec6cd7b4565889a708b455a424d08ec278b2e1bbbecad1855",
+            "changed": true
+          }
+        ]
+      }
+    ],
+    "portraitHash": "1f19f9f052128d8d058788ede11d062b8e0591566e3c3983d6000460a245a396",
+    "errors": []
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "run": "candidate/D19/actor/forest_hunter/hunter-role-v1-eight",
+    "checks": [
+      {
+        "name": "idle",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "96ae25175ce7d85fe62fca0203164160a952f9368b1ff5d5862a769024a4edd4",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "b15482fedfb216223f43a12c98bd347cfea7e9ad6cddc8f3f61b8d08212a1755",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "401b3ca72d556d3faa9ed64f07c46ca1fd6ff988212cd45e46ab34e2b846b32d",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "fbd17a9763b4a2a55db9d0db54a2b1a9878db51aaddf9d6734284af4607290bc",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "9e2ffa52835b273647c000e576032364d7f4b66ac6af1c4d8c0fe1348d3c1b13",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "bcd02dc67242f91cc96132d82b1094b159014cae1e71da176184e75f3dc47249",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "1381007b72f5a23cc9cb3ac989e5dbfa083e63c7891f591f0d5db329f9954605",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "66b3f695c8fcff915875b99abbfbef87178c2a0e24151895fae2912838e0fe9e",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "walk",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "306c958783a748166b5905f75702a7173325861bbfb9191625c5f59a586e3eda",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "3878ad63ce40e3cd3aed0d8ad434965a37b68e9017334aac7610373933ee3611",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "fab5635c5e49564d53806ec08f2b3727d86b644cc1f113a3af155a9192f0a6bd",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "b325379342c3fe3f6fb9fc283cae74f38ed07f25244810acd2849b8c0e7d3bae",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "5eabcead9928d9f8e14b7f2feb1d6db943cf6c4a04929351e366e52d5bdcd2bc",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "b64fa56dddab0b34591b4571f31907d6528d7f413962b7ec3fa0d9efa8e072fb",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "1c4744aec74468c019f9467cb311a998ca3252690c56b4fd0ff6411e67c8b35d",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "1ed7f11a27be5de6c026066ceae039696d03d5e4b2481cac7ac90113fecaab19",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "talk",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "52b1886cc44445fa887c36f0067e0c7900cb5fb7bade5f6cc3460dc3e68480a0",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "3c98f30290b85dfa6244b28755b2b9ea327c178e64c78c476cad8538311087d7",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "d865506882cc6dcbf990e6da8b51b82af22c7bebbb8cdf75a4764cece8d0a85c",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "7d9795136b0ef98f195906c745dd054d08d6fcdca315e8c31a6e9db1b8d38cab",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "14a2ecb9ba1a4fdc0f2100f3c4109e9ff1e53cfb267cc2ca634a0a3744b7af47",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "ef4122a75ee9008cea6e6191fdf8ef75abc58b98f565a008b4f61b8afd608c3c",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "9f2c201361326591ad7d93b55c3437a6fd379d76d1881c5544b9ca916b2dad48",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "4221ae31cc8c8431608c44a90997e2f16027e74d91d1c161a275fd1579676751",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "crouch_watch",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "75db61cf6da54119de626bd69e7627a686db28395412461d68cc78b75ebb9ed1",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "346aefb92f2b24ba490c1e8ef01ff3ff53d255e2069c5d6f27b7abcc911aca2c",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "94719288de009e37839370ff1f8fd358dc4a4e0a944b4bacb210c920b2dc9186",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "9037a216e45db21fb8e03a9f82df556a6d8c429fba21467f931d5ef2df1e4a2c",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "3eaf6d9c3e9c8d6d002f4fec316b9e0127285cf8284eea9d1adc130fba73401b",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "cc1ed3bca3c08921c21abe7084c32d3a85c2fa5a8cd0dc82c35ebd88ed19b275",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "e4591e12a732db5024ac792b4b8084305d609e405c6b26853b366b4f93f3a34b",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "0cdfe3d1e3ffa7c924ba4c24b225eef1535b1626bfef506d8500d356872dd1ea",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "track_step",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "bfc793157483b9a769c7daa036f6afa27728bf76bd4e3e1c3b64cf3a2a27cfa2",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "0abf978c772d861f3775b24b1c80e214d2484196bffb10e0edcf2ef85918e212",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "3734e9cdfb946db5b0612ed89b7022238c8ec6d4c8b1dcac2baeb37f67a7740b",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "821b8ea13e4ec6597a4218f97f1effd7cd18f72294cff1080013f49f8ed10452",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "10d2baa5cedc8d52828c459e62f403654208792909c9ba5ef775e55fbe5d257d",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "4c2bc6efebbc6251852c393b621869dd0585ea1d938fda1ddf19d996ca5c1647",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "8435032b4ee08be65392f724481c2f7b8bb5b745e07e22c85c3b4526c774c6ea",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "d50540dce1c0a540f1b43344d764d1f40a1a9105ffdc832c145d1f684221c753",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "inspect_track",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "8147ce488bf539da4ef95b3460dec860552307a55601a46048c48a832623415a",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "52f563e35fafb3a57f662c9e745e7d537ce0f15ecf5fc21143f076158d77ad00",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "fbec94ccb34b05776c77ab9c4c7a7bc359004d872a3f2f78a9e6eace1f305d7e",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "7977b952b844c9d5b027d11233d5b675df05648cdd3e343db71c64ea24b5de61",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "0bed9df7e9c8189d26ede39b8e7b3585915bd5475aa93feec16e077c03ac36e2",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "833ac1401c8a7ef892927e1e858a74e68f6472b3a982dae864aca4defcd1f148",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "83458c464294246618f6f20fca3a4816aae56d6109e9556acd5b74ef0157ba18",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "bf9ed3b87ce6488edd64e846d21d344ca00f59042cf336d671c007a7e7a594a9",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "track_cancel",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "6b63d2427e153653868b5e392fc7e1e04c0e38ace7193d4bee74c93cc95fa193",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "f974b6ed74ec328aeed14e2b4fec05368b39b60c332efc33c8c36d2ad6a3b39c",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "f8bc81fe0c7cd204cc51fb9d4dbb1e34b2660b93a01cbe4f76cfe49ebbd07400",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "197d60c9a22280b6279dc1d21d21235e791886db3069679386c5d21b55bc43aa",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "cea2a1f7c65fa0191bce52ebbbd745ea76a05e0d16255265dea7060bbb87b46e",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "6d4d0accc955be18a574c68fd4aff82d8634214dfa6697aaf8a457b79daa7252",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "4a784ef9779e656491fa0a3409e7f7b9f064fd8ddb17b757972005f82e4429e3",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "157fa0270dcd9c7ec6cd7b4565889a708b455a424d08ec278b2e1bbbecad1855",
+            "changed": true
+          }
+        ]
+      }
+    ],
+    "portraitHash": "1f19f9f052128d8d058788ede11d062b8e0591566e3c3983d6000460a245a396",
+    "errors": []
+  }
+]

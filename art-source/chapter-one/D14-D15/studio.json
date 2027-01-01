@@ -1,0 +1,120 @@
+[
+  {
+    "factory": "actor",
+    "target": "farmer",
+    "name": "D14 农夫赫克 · 八向劳作",
+    "kind": "project",
+    "version": "farmer-role-v1-eight",
+    "views": {
+      "down": "farmer/down",
+      "se": "farmer/se",
+      "right": "farmer/right",
+      "ne": "farmer/ne",
+      "up": "farmer/up",
+      "nw": "farmer/nw",
+      "left": "farmer/left",
+      "sw": "farmer/sw"
+    },
+    "feet": {
+      "down": [
+        192,
+        192
+      ],
+      "se": [
+        192,
+        192
+      ],
+      "right": [
+        192,
+        192
+      ],
+      "ne": [
+        192,
+        192
+      ],
+      "up": [
+        192,
+        192
+      ],
+      "nw": [
+        192,
+        192
+      ],
+      "left": [
+        192,
+        192
+      ],
+      "sw": [
+        192,
+        192
+      ]
+    }
+  },
+  {
+    "factory": "actor",
+    "target": "farmer",
+    "name": "D14 农夫赫克 · 八向劳作 · 原创头像",
+    "kind": "portrait",
+    "version": "farmer-portrait-v1",
+    "image": "source/farmer-portrait.png"
+  },
+  {
+    "factory": "actor",
+    "target": "town_child",
+    "name": "D15 儿童小洛 · 八向玩耍",
+    "kind": "project",
+    "version": "child-role-v1-eight",
+    "views": {
+      "down": "child/down",
+      "se": "child/se",
+      "right": "child/right",
+      "ne": "child/ne",
+      "up": "child/up",
+      "nw": "child/nw",
+      "left": "child/left",
+      "sw": "child/sw"
+    },
+    "feet": {
+      "down": [
+        192,
+        192
+      ],
+      "se": [
+        192,
+        192
+      ],
+      "right": [
+        192,
+        192
+      ],
+      "ne": [
+        192,
+        192
+      ],
+      "up": [
+        192,
+        192
+      ],
+      "nw": [
+        192,
+        192
+      ],
+      "left": [
+        192,
+        192
+      ],
+      "sw": [
+        192,
+        192
+      ]
+    }
+  },
+  {
+    "factory": "actor",
+    "target": "town_child",
+    "name": "D15 儿童小洛 · 八向玩耍 · 原创头像",
+    "kind": "portrait",
+    "version": "child-portrait-v1",
+    "image": "source/child-portrait.png"
+  }
+]

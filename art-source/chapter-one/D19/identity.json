@@ -1,0 +1,41 @@
+{
+  "task": "D19",
+  "identity": "forest_hunter",
+  "name": "洛奎",
+  "role": "猎人",
+  "candidateOnly": true,
+  "originalArea": "东部森林",
+  "candidateAnchor": [
+    270,
+    180
+  ],
+  "candidatePatrol": [
+    [
+      270,
+      180
+    ],
+    [
+      270,
+      181
+    ],
+    [
+      271,
+      181
+    ],
+    [
+      271,
+      180
+    ],
+    [
+      270,
+      180
+    ]
+  ],
+  "staticRouteReceipt": "route-report.json",
+  "firstDialogueCandidate": "风把枝叶吹动了，先看地上的脚印，再往林深处走。",
+  "repeatDialogueCandidate": "脚印只说明有什么经过，不表示前方安全。",
+  "appearanceRule": "沿原林间干路，伏低观察足迹，勿借追踪名义新增怪物或任务。",
+  "existingGroundTexture": "public/assets/ai/env/forest-life/mud-footprints.webp",
+  "existingPropIsNotNewWorldPlacement": true,
+  "runtimeBoundary": "仅供主会话审阅后决定正式接入；不写状态、不新增奖励、不改变现有NPC、怪物、碰撞或主线。未注册为游戏运行时NPC。"
+}

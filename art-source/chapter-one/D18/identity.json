@@ -1,0 +1,20 @@
+{
+  "task":"D18",
+  "identity":"traveler_forest",
+  "name":"梵恩",
+  "sourceIdentity":"迷路旅人 / 受助旅人 / 归来的旅人·梵恩（原C04事件同一身份）",
+  "originalArea":"东部森林",
+  "originalTile":[258,168],
+  "existingReturn":"page_return",
+  "appearanceRules":[
+    {"originalState":"unset","originalKind":"traveler","allowedPresentation":["idle","map_read","talk","map_cancel"],"noNewActor":true},
+    {"originalState":"helped","originalKind":"traveler","allowedPresentation":["idle","rest_sit","map_read","talk","map_cancel"],"noNewActor":true},
+    {"originalState":"directed or rested","originalKind":"stele","allowedPresentation":[],"note":"保留原旅人路标，不在林边额外生成梵恩"},
+    {"originalReturn":"existing page_return display only","allowedPresentation":["idle","rest_sit","talk"],"note":"原归镇触发和区域由主线决定，无新增状态"}
+  ],
+  "firstDialogue":"原首次台词不替换：戴破草帽迷路，攥着画歪地图，指向原官道与石拱门。",
+  "returnDialogue":"引用 src/data/maps/discoveries.ts 的 travelerHomecomingLines，不另写重复对话。",
+  "presentationOnly":true,
+  "mapGraphic":"原创虚构折叠纸图纹理仅作为手持道具，不代表实际地图几何或路径数据",
+  "walkClip":"仅独立动作样片；不指定新巡逻路线或真实迁移规则"
+}
