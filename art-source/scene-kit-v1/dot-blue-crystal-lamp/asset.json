@@ -1,0 +1,67 @@
+{
+  "id": "dot-blue-crystal-lamp",
+  "type": "scene-atom-kit",
+  "renderCanvas": [
+    96,
+    96
+  ],
+  "sourceCanvas4x": [
+    384,
+    384
+  ],
+  "densities": [
+    1,
+    4
+  ],
+  "sourcePixels": {
+    "frame": [
+      323,
+      522
+    ],
+    "core": [
+      120,
+      220
+    ],
+    "glow": [
+      376,
+      381
+    ]
+  },
+  "wallAttachment": [
+    24,
+    16
+  ],
+  "emitterAnchor": [
+    59,
+    61
+  ],
+  "layersBackToFront": [
+    "glow",
+    "core",
+    "frame"
+  ],
+  "optional": [
+    "glow"
+  ],
+  "parts": [
+    {
+      "id": "dot-lamp-frame",
+      "file": "frame.png",
+      "slot": "light-frame",
+      "sourceHD": "frame-4x.png"
+    },
+    {
+      "id": "dot-lamp-core",
+      "file": "core.png",
+      "slot": "light-core",
+      "sourceHD": "core-4x.png"
+    },
+    {
+      "id": "dot-lamp-glow",
+      "file": "glow.png",
+      "slot": "light-glow",
+      "sourceHD": "glow-4x.png"
+    }
+  ],
+  "notes": "Only independent candidate visual artwork and optional emissive overlay; no runtime light, collision, or placement integration."
+}

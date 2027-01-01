@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "seed": 20270101,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-lamp-frame",
+        "label": "蓝晶壁灯铜木框",
+        "group": "室内原子 · 蓝晶壁灯",
+        "slot": "light-frame",
+        "material": "铜与木",
+        "source": "art-source/scene-kit-v1/dot-blue-crystal-lamp/frame-4x.png"
+      },
+      {
+        "id": "dot-lamp-core",
+        "label": "蓝晶可替换灯芯",
+        "group": "室内原子 · 蓝晶壁灯",
+        "slot": "light-core",
+        "material": "晶体",
+        "source": "art-source/scene-kit-v1/dot-blue-crystal-lamp/core-4x.png"
+      },
+      {
+        "id": "dot-lamp-glow",
+        "label": "独立青色光晕",
+        "group": "室内原子 · 蓝晶壁灯",
+        "slot": "light-glow",
+        "material": "魔法光",
+        "source": "art-source/scene-kit-v1/dot-blue-crystal-lamp/glow-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-lamp-unlit",
+        "label": "蓝晶壁灯·熄灭",
+        "group": "室内原子 · 组合验证",
+        "slot": "light",
+        "w": 2,
+        "h": 2,
+        "parts": [
+          {
+            "ref": "dot-lamp-core",
+            "box": [
+              0,
+              0,
+              2,
+              2
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-lamp-frame",
+            "box": [
+              0,
+              0,
+              2,
+              2
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-lit",
+        "label": "蓝晶壁灯·点亮",
+        "group": "室内原子 · 组合验证",
+        "slot": "light",
+        "w": 2,
+        "h": 2,
+        "parts": [
+          {
+            "ref": "dot-lamp-glow",
+            "box": [
+              0,
+              0,
+              2,
+              2
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-lamp-core",
+            "box": [
+              0,
+              0,
+              2,
+              2
+            ],
+            "swap": true
+          },
+          {
+            "ref": "dot-lamp-frame",
+            "box": [
+              0,
+              0,
+              2,
+              2
+            ],
+            "swap": true
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-wall-timber",
+        "label": "木构墙·熄灯",
+        "group": "室内原子 · 复用验证",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-lamp-unlit",
+            "box": [
+              1.38,
+              0.48,
+              1.05,
+              1.05
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dot-lamp-wall-stone",
+        "label": "砌石墙·亮灯",
+        "group": "室内原子 · 复用验证",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "ref": "dot-lamp-lit",
+            "box": [
+              1.38,
+              0.48,
+              1.05,
+              1.05
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
