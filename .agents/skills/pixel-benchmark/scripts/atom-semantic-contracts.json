@@ -234,6 +234,44 @@
           240.343928
         ]
       }
+    },
+    {
+      "target": "hair/dot-aila-hair",
+      "actor": "aila",
+      "face": "dot-aila-face",
+      "omitSlots": [
+        "hat"
+      ],
+      "regions": {
+        "leftEye": [
+          0.3,
+          0.6,
+          0.125,
+          0.085
+        ],
+        "rightEye": [
+          0.71,
+          0.6,
+          0.125,
+          0.085
+        ],
+        "mouth": [
+          0.505,
+          0.825,
+          0.115,
+          0.02975
+        ]
+      },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "Source-authored face expression landmarks for clear-eyed Aila, normal front pairing, exclude optional hat only for head-specific check.",
+      "negative": {
+        "hairBox": [
+          -135,
+          -319,
+          270,
+          300
+        ]
+      }
     }
   ]
 }
