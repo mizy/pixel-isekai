@@ -47,7 +47,7 @@ flowchart LR
 
 **2027-01-01 16:46 最新优先级：** 用户要求转去做装备和场景。暂停新增特效（基础 12/12 已齐，高级属性额外 10/12 保留）与剩余音效，不重复计算已合格素材。继续原创高清装备、场景，按实测共享接口，允许确认后的开源美术补充。
 
-### 第一阶段原子资产交付进度（18:16，独立分支候选）
+### 第一阶段原子资产交付进度（18:34，用户确认 72 项范围）
 
 | 工厂 | 已独立验收 / 目标 | 状态 |
 |---|---:|---|
@@ -56,9 +56,9 @@ flowchart LR
 | 场景/地图素材 | 24/24 | 已完成；继续补重大美术缺口 |
 | 角色/穿戴 | 16/16 | 已完成候选，男女实际工作台适配 |
 | 声音 | 8/12 | 用户最新装备/场景优先，剩余四组暂缓 |
-| **总计** | **72/76** | 四项待用户决定；无提前合入 main |
+| **总计** | **72/76** | 用户确认按 72 项提交；无提前合入 main |
 
-穿戴新增 16 组的直接证据：[晨雾游侠上衣与下装（2）](../../art-source/chapter-one/A-dawnmist-ranger/review.html)、[森径/月华帽靴（4）](../../art-source/chapter-one/A-headwear-footwear-atoms/review.html)、[森径/月华衣裙（4）](../../art-source/chapter-one/A-ranger-healer-wardrobe-atoms/review.html)、[晨钢/暮叶男性上衣、腰甲与腿靴（6）](../../art-source/chapter-one/A-male-patrol-scout-equipment/review.html)。新角色工厂当前仍在主会话开发，实测均隔离验证或旧稳定接口预览，不代表正式游戏登记。按用户最新优先级保留音效缺口，先确认第一阶段 PR 是否按当前 72 项范围统一验收，或待补齐四组后提交；期间继续装备/场景质量优化，不影响既有分工。
+穿戴新增 16 组的直接证据：[晨雾游侠上衣与下装（2）](../../art-source/chapter-one/A-dawnmist-ranger/review.html)、[森径/月华帽靴（4）](../../art-source/chapter-one/A-headwear-footwear-atoms/review.html)、[森径/月华衣裙（4）](../../art-source/chapter-one/A-ranger-healer-wardrobe-atoms/review.html)、[晨钢/暮叶男性上衣、腰甲与腿靴（6）](../../art-source/chapter-one/A-male-patrol-scout-equipment/review.html)。新角色工厂当前仍在主会话开发，实测均隔离验证或旧稳定接口预览，不代表正式游戏登记。18:34 用户确认按当前 72 项统一提交一个 PR；剩余 4 组音效暂缓，不计算为完成。高级属性额外 10/12 不计入第一阶段。第一阶段 PR 固定验收范围由用户审查和合入；后续装备、场景质量优化放独立后续分支，避免 PR 范围不断扩大。
 
 ### 每 30 分钟的推进循环
 
