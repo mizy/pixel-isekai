@@ -1,0 +1,300 @@
+{
+  "schema": "atom-reference-review-packet-v2",
+  "status": "PENDING_EXPLICIT_USER_APPROVAL",
+  "referenceDigest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+  "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+  "scope": "adult face/hair only; not all other actor slots, child, equipment, terrain or formal runtime",
+  "proposedEntries": [
+    {
+      "digest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+      "slots": [
+        "face",
+        "hair"
+      ],
+      "profiles": [
+        "quick"
+      ],
+      "bodyScope": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "digest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+      "slots": [
+        "face",
+        "hair"
+      ],
+      "profiles": [
+        "batch",
+        "full"
+      ],
+      "bodyScope": [
+        "male",
+        "female",
+        "sturdy"
+      ]
+    }
+  ],
+  "actualProposedControls": [
+    {
+      "body": "male",
+      "host": 3,
+      "role": "roland",
+      "hair": "umber",
+      "regions": {
+        "leftEye": [
+          0.365,
+          0.66,
+          0.09,
+          0.08
+        ],
+        "rightEye": [
+          0.655,
+          0.66,
+          0.09,
+          0.08
+        ],
+        "mouth": [
+          0.515,
+          0.86,
+          0.085,
+          0.027999999999999997
+        ]
+      },
+      "good": {
+        "regions": {
+          "leftEye": {
+            "total": 1257,
+            "support": 1052,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 83.69132856006364,
+            "occluded": 0
+          },
+          "rightEye": {
+            "total": 1257,
+            "support": 1064,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 84.64598249801114,
+            "occluded": 0
+          },
+          "mouth": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          }
+        }
+      },
+      "bad": {
+        "regions": {
+          "leftEye": {
+            "total": 1257,
+            "support": 1052,
+            "covered": 230,
+            "outside": 0,
+            "faceSupport": 83.69132856006364,
+            "occluded": 21.863117870722434
+          },
+          "rightEye": {
+            "total": 1257,
+            "support": 1064,
+            "covered": 206,
+            "outside": 0,
+            "faceSupport": 84.64598249801114,
+            "occluded": 19.360902255639097
+          },
+          "mouth": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          }
+        }
+      },
+      "restored": true,
+      "positiveHard": 0,
+      "negativeHard": 2
+    },
+    {
+      "body": "female",
+      "host": 2,
+      "role": "mira",
+      "hair": "wine",
+      "regions": {
+        "leftEye": [
+          0.3,
+          0.605,
+          0.11,
+          0.09
+        ],
+        "rightEye": [
+          0.705,
+          0.605,
+          0.11,
+          0.09
+        ],
+        "mouth": [
+          0.505,
+          0.84,
+          0.085,
+          0.0315
+        ]
+      },
+      "good": {
+        "regions": {
+          "leftEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          },
+          "rightEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          },
+          "mouth": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          }
+        }
+      },
+      "bad": {
+        "regions": {
+          "leftEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1210,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 96.26093874303898
+          },
+          "rightEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 573,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 45.58472553699284
+          },
+          "mouth": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          }
+        }
+      },
+      "restored": true,
+      "positiveHard": 0,
+      "negativeHard": 2
+    },
+    {
+      "body": "sturdy",
+      "host": 4,
+      "role": "geln",
+      "hair": "umber",
+      "regions": {
+        "leftEye": [
+          0.365,
+          0.66,
+          0.09,
+          0.08
+        ],
+        "rightEye": [
+          0.655,
+          0.66,
+          0.09,
+          0.08
+        ],
+        "mouth": [
+          0.515,
+          0.86,
+          0.085,
+          0.027999999999999997
+        ]
+      },
+      "good": {
+        "regions": {
+          "leftEye": {
+            "total": 1257,
+            "support": 1052,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 83.69132856006364,
+            "occluded": 0
+          },
+          "rightEye": {
+            "total": 1257,
+            "support": 1064,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 84.64598249801114,
+            "occluded": 0
+          },
+          "mouth": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          }
+        }
+      },
+      "bad": {
+        "regions": {
+          "leftEye": {
+            "total": 1257,
+            "support": 1052,
+            "covered": 230,
+            "outside": 0,
+            "faceSupport": 83.69132856006364,
+            "occluded": 21.863117870722434
+          },
+          "rightEye": {
+            "total": 1257,
+            "support": 1064,
+            "covered": 206,
+            "outside": 0,
+            "faceSupport": 84.64598249801114,
+            "occluded": 19.360902255639097
+          },
+          "mouth": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          }
+        }
+      },
+      "restored": true,
+      "positiveHard": 0,
+      "negativeHard": 2
+    }
+  ],
+  "manifestApprovalCount": 0,
+  "ruleDelta": "Old reference 99e6d512... -> current. Existing native hideHair helmet -32*unit corrected from raw displacement to expected residual; same zero-residual thresholds, missing scale PENDING. No face/hair threshold lowered. Current reference independently bound to actual code and MZ revision.",
+  "runtimeBoundary": "Four legacy ATM-007 roles remain failed in official runtime even though isolated MZ candidate fixes 26/26 frames.",
+  "note": "Proposal only. The actual approval manifest must remain unchanged until user explicitly approves this precise digest and both ordered scopes."
+}
