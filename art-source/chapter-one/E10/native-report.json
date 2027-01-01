@@ -1,0 +1,267 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "anchor": [
+    2424,
+    2544
+  ],
+  "source": {
+    "file": "town-life/florist-stall.webp",
+    "ox": -29.5,
+    "oy": -62
+  },
+  "view": {
+    "x": 2334,
+    "y": 2412,
+    "w": 246,
+    "h": 198
+  },
+  "regions": {
+    "day": {
+      "hour": 10,
+      "sun": -0.4999999999999996,
+      "weather": {
+        "rain": false,
+        "open": true
+      },
+      "originalPetal": {
+        "x": 2439,
+        "y": 2522,
+        "p": [
+          210,
+          220
+        ],
+        "alpha": 0.6949850888669269
+      },
+      "difference": {
+        "n": 8,
+        "bounds": [
+          210,
+          220,
+          214,
+          222
+        ]
+      },
+      "jobs": 32
+    },
+    "night": {
+      "hour": 22,
+      "sun": 0.5000000000000006,
+      "weather": {
+        "rain": false,
+        "open": false
+      },
+      "originalPetal": {
+        "x": 2439,
+        "y": 2522,
+        "p": [
+          210,
+          220
+        ],
+        "alpha": 0.6949850888669269
+      },
+      "difference": {
+        "n": 8,
+        "bounds": [
+          210,
+          220,
+          214,
+          222
+        ]
+      },
+      "jobs": 32
+    },
+    "rain": {
+      "hour": 15,
+      "sun": 0.7071067811865468,
+      "weather": {
+        "rain": true,
+        "open": true
+      },
+      "originalPetal": {
+        "x": 2439,
+        "y": 2522,
+        "p": [
+          210,
+          220
+        ],
+        "alpha": 0.6949850888669269
+      },
+      "difference": {
+        "n": 7,
+        "bounds": [
+          210,
+          220,
+          214,
+          222
+        ]
+      },
+      "jobs": 32
+    }
+  },
+  "native": {
+    "guild-sign": {
+      "source": "town-life/guild-sign.webp",
+      "motion": {
+        "x": 25,
+        "y": 33,
+        "w": 48,
+        "h": 53,
+        "anchor": "top",
+        "amplitude": 1.65,
+        "phase": 1.1
+      },
+      "diff": {
+        "n": 1361,
+        "bounds": [
+          32,
+          46,
+          75,
+          90
+        ]
+      },
+      "loop": {
+        "n": 0,
+        "bounds": [
+          97,
+          113,
+          0,
+          0
+        ]
+      }
+    },
+    "tiered-planters": {
+      "source": "town-life/tiered-planters.webp",
+      "motion": {
+        "x": 14,
+        "y": 5,
+        "w": 80,
+        "h": 39,
+        "anchor": "bottom",
+        "amplitude": 1.25,
+        "phase": 2.2
+      },
+      "diff": {
+        "n": 1663,
+        "bounds": [
+          22,
+          10,
+          101,
+          39
+        ]
+      },
+      "loop": {
+        "n": 0,
+        "bounds": [
+          115,
+          116,
+          0,
+          0
+        ]
+      }
+    },
+    "bread-barrel": {
+      "source": "town-life/bread-barrel.webp",
+      "motion": {
+        "x": 68,
+        "y": 71,
+        "w": 58,
+        "h": 61,
+        "anchor": "top",
+        "amplitude": 0.85,
+        "phase": 1.8
+      },
+      "diff": {
+        "n": 2183,
+        "bounds": [
+          75,
+          93,
+          135,
+          136
+        ]
+      },
+      "loop": {
+        "n": 0,
+        "bounds": [
+          148,
+          161,
+          0,
+          0
+        ]
+      }
+    },
+    "bakery-cart": {
+      "source": "town-life/bakery-cart.webp",
+      "motion": {
+        "x": 12,
+        "y": 9,
+        "w": 142,
+        "h": 51,
+        "anchor": "top",
+        "amplitude": 1.45,
+        "phase": 0
+      },
+      "diff": {
+        "n": 5360,
+        "bounds": [
+          20,
+          22,
+          159,
+          64
+        ]
+      },
+      "loop": {
+        "n": 0,
+        "bounds": [
+          181,
+          182,
+          0,
+          0
+        ]
+      }
+    },
+    "apple-crate": {
+      "source": "town-life/apple-crate.webp",
+      "motion": {
+        "x": 21,
+        "y": 35,
+        "w": 35,
+        "h": 29,
+        "anchor": "top",
+        "amplitude": 0.85,
+        "phase": 0.7
+      },
+      "diff": {
+        "n": 610,
+        "bounds": [
+          29,
+          51,
+          65,
+          68
+        ]
+      },
+      "loop": {
+        "n": 0,
+        "bounds": [
+          100,
+          86,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "curtain": {
+    "source": "public/assets/web/keyart.webp",
+    "sha": "0d969ad07b1f2d234ef8bfe952fd1b864b1e93a1f755e69bc8d4abb442fdeda7",
+    "size": [
+      1920,
+      1080
+    ],
+    "frame": [
+      960,
+      540
+    ],
+    "scope": "native prologue presentation no actual player gameplay"
+  },
+  "scope": "Native existing world scenery uses actual hours and townWeather, original rain texture tiles at 15h; not runtime whole-screen lighting; petal removal intercept only actual 2x1 old pixel; five existing local texture motions original and unchanged"
+}

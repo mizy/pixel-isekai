@@ -1,0 +1,173 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "batch": "783361e0790bb1c8",
+  "originalPrefab": {
+    "id": "kit-hall",
+    "key": "hall",
+    "label": "镇议事厅",
+    "slot": "hall",
+    "level": "prefab",
+    "pixels": [
+      624,
+      576
+    ],
+    "anchor": [
+      312,
+      576
+    ],
+    "light": "左上",
+    "layers": [
+      {
+        "ref": "stone",
+        "box": [
+          127,
+          410,
+          281,
+          156
+        ],
+        "swap": false,
+        "depth": 0
+      },
+      {
+        "ref": "tower",
+        "box": [
+          12,
+          0,
+          230,
+          576
+        ],
+        "swap": false,
+        "depth": 1
+      },
+      {
+        "ref": "stone-front",
+        "box": [
+          240,
+          384,
+          336,
+          192
+        ],
+        "swap": false,
+        "depth": 2
+      },
+      {
+        "ref": "loft",
+        "box": [
+          240,
+          294,
+          336,
+          96
+        ],
+        "swap": false,
+        "depth": 3
+      },
+      {
+        "ref": "inn-roof",
+        "box": [
+          216,
+          119,
+          384,
+          192
+        ],
+        "swap": false,
+        "depth": 4
+      },
+      {
+        "ref": "flag",
+        "box": [
+          211,
+          288,
+          63,
+          108
+        ],
+        "swap": false,
+        "depth": 5
+      },
+      {
+        "ref": "flag",
+        "box": [
+          542,
+          288,
+          63,
+          108
+        ],
+        "swap": false,
+        "depth": 6
+      }
+    ],
+    "coverage": 60.5,
+    "use": "house",
+    "w": 13,
+    "h": 12,
+    "door": [
+      8,
+      12
+    ],
+    "type": "hall",
+    "variant": 1
+  },
+  "originalAtom": {
+    "id": "kit-flag",
+    "key": "flag",
+    "label": "绣金旗帜",
+    "group": "建筑",
+    "slot": "banner",
+    "level": "atom",
+    "pixels": [
+      199,
+      240
+    ],
+    "anchor": [
+      99,
+      240
+    ],
+    "light": "左上",
+    "material": "布",
+    "source": "art-source/scene-kit-v1/detail.png",
+    "rect": [
+      277,
+      262,
+      199,
+      240
+    ],
+    "coverage": 51.7
+  },
+  "layerSrc": {
+    "stone": "6e35adbeafadd80e8a7a4d2e1cede205c45f782477ebea4be9dac3dbf7db2874",
+    "tower": "c047a2b3da8fdfca10084656975cde69695033b3feb5d1588ef28a69fbc86939",
+    "stone-front": "5a6fdd4c474aca1e07fd663d57a01511121ddbadb40a1c39016a08558e3cea58",
+    "loft": "b53f60a948489b54b11429a416e573614c92d9492002a5f824a760987e2786c7",
+    "inn-roof": "e4e135903ab8c7d0ec84c472b59285a8ed8da30a97376b38ab2082d8bf9f4269",
+    "flag": "09a66ba6a2464f03c22659cfb747cb542952c65c247a5d12877630ce11b3d95a"
+  },
+  "reconstruction": {
+    "changedChannels": 23485,
+    "maxChannelDifference": 255,
+    "meanChannelDifference": 0.16690315616096865,
+    "visibleMean": 0.11029591791310542,
+    "visibleMax": 87,
+    "visibleChanged": 21076
+  },
+  "sdk": {
+    "frames": 200,
+    "flipped": 0,
+    "gripPx": 0,
+    "footPx": 0,
+    "eventFrames": 0
+  },
+  "topDrift": 0,
+  "stillDrift": 0,
+  "loopGap": 0.00019114739433234718,
+  "endpointGap": 2.220446049250313e-15,
+  "maxDrift": 7.730196781486569,
+  "clips": {
+    "wind_breeze": {
+      "frames": 100,
+      "unique": 100
+    },
+    "wind_still": {
+      "frames": 100,
+      "unique": 1
+    }
+  }
+}

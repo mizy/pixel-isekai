@@ -1,0 +1,10 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {runnerImport} from 'vite';
+const load=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module,{createWorldQuery}=await load('src/world/generation/layout.ts'),{T,tileToWorld}=await load('src/world/generation/tiles.ts'),{POI_BY_ID}=await load('src/data/maps/discoveries.ts'),{lakeLandingCells}=await load('src/world/generation/lake-life-art.ts'),{riverReturnFlowJob,moonRiverBridgeCells}=await load('src/world/generation/river-life-art.ts'),world=createWorldQuery('full'),input={getG:world.surfaceAt,query:{circleBlocked:world.circleBlocked}};
+const lake=POI_BY_ID.fishing_lake,river=POI_BY_ID.fishing_river,wet=t=>[T.WATER,T.WATER_DEEP].includes(t);
+const layout=(x,z,w,h)=>Array.from({length:h},(_,j)=>Array.from({length:w},(_,i)=>({x:x+i,z:z+j,tile:world.surfaceAt(x+i,z+j),wet:wet(world.surfaceAt(x+i,z+j)),walkable:!world.circleBlocked(tileToWorld(x+i),tileToWorld(z+j),5)})));
+const lakePatch=layout(201,64,3,3),riverPatch=layout(145,313,3,3),landing=lakeLandingCells(input),bridge=moonRiverBridgeCells(input);
+assert.equal(lake.tx,202);assert.equal(lake.tz,66);assert.equal(river.tx,146);assert.equal(river.tz,312);
+assert(lakePatch[1][1].wet&&lakePatch[2][1].tile===T.WOOD);
+assert(wet(world.surfaceAt(river.tx,river.tz+2)));assert(riverReturnFlowJob(input));
+const p={base:'044b3a342ed512b6daf0f3629c3009b348b70e58',lakePatch,riverPatch,oldLandingCells:landing,oldMoonBridgeCells:bridge.length,originalLakeFoam:'already dynamic; preserve',originalRiverReturnFlow:'two simple painted lines; only propose textured candidate in original wet cell',lakePoint:[lake.tx,lake.tz],riverPoint:[river.tx,river.tz],scope:'existing exact tile coordinates; no new water route or collision, no global light change; original moon path/float/reward untouched'};
+fs.writeFileSync('art-source/chapter-one/E6/coverage.json',JSON.stringify(p,null,2)+'\n');console.log(lakePatch.map(r=>r.map(c=>c.tile)),riverPatch.map(r=>r.map(c=>c.tile)),landing.length,bridge.length);

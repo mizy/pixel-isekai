@@ -1,0 +1,419 @@
+{
+  "source": "public/assets/actors/residents/4-parts.png",
+  "sourceSha256": "9557551b01176369ab1e6b276a9668019dd3973af76680e9b59d8e4ab3ff165d",
+  "fps": 25,
+  "contact": 560,
+  "clear": 800,
+  "anvilOriginal": "smithy_v2_anvil.webp",
+  "hearthOriginal": "smithy_v2_hearth.webp",
+  "directions": {
+    "down": {
+      "sdk": {
+        "frames": 50,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "target": [
+        219.83486945512854,
+        179.67099860211528
+      ],
+      "hammerFace": [
+        18.3312,
+        10.079999999999998
+      ],
+      "atContact": [
+        219.83486945528134,
+        179.670998601874
+      ],
+      "contactGapPx": 2.855844378928422e-10,
+      "before": [
+        222.32181300088232,
+        157.73865975593986
+      ],
+      "after": [
+        223.8263691423911,
+        168.0484570292179
+      ],
+      "clips": {
+        "forge_strike": {
+          "frames": 30,
+          "unique": 20,
+          "drift": 0,
+          "gripGap": 0,
+          "earlySparks": 0,
+          "minOtherGap": 4.866717019686885,
+          "contactFrames": 1
+        },
+        "forge_cancel": {
+          "frames": 20,
+          "unique": 15,
+          "drift": 0,
+          "gripGap": 0,
+          "earlySparks": 0,
+          "minOtherGap": 4.1706341512282235,
+          "contactFrames": 0
+        }
+      }
+    },
+    "se": {
+      "sdk": {
+        "frames": 50,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "target": [
+        227.8465485613404,
+        174.238762342758
+      ],
+      "hammerFace": [
+        22.404799999999998,
+        10.079999999999998
+      ],
+      "atContact": [
+        227.8465485619581,
+        174.23876234280777
+      ],
+      "contactGapPx": 6.196905762210498e-10,
+      "before": [
+        226.44237164365882,
+        152.92020014451302
+      ],
+      "after": [
+        229.32903167073343,
+        160.3813284631372
+      ],
+      "clips": {
+        "forge_strike": {
+          "frames": 30,
+          "unique": 20,
+          "drift": 0,
+          "gripGap": 2.842170943040401e-14,
+          "earlySparks": 0,
+          "minOtherGap": 9.037483852504591,
+          "contactFrames": 1
+        },
+        "forge_cancel": {
+          "frames": 20,
+          "unique": 15,
+          "drift": 0,
+          "gripGap": 0,
+          "earlySparks": 0,
+          "minOtherGap": 6.813802962797115,
+          "contactFrames": 0
+        }
+      }
+    },
+    "right": {
+      "sdk": {
+        "frames": 50,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "target": [
+        224.24164690031222,
+        164.82265734640941
+      ],
+      "hammerFace": [
+        25.459999999999997,
+        10.079999999999998
+      ],
+      "atContact": [
+        224.24164689995325,
+        164.82265734617133
+      ],
+      "contactGapPx": 4.3074695078604993e-10,
+      "before": [
+        220.38279062761995,
+        145.95635544404809
+      ],
+      "after": [
+        223.5546987156605,
+        149.4729137165997
+      ],
+      "clips": {
+        "forge_strike": {
+          "frames": 30,
+          "unique": 20,
+          "drift": 0,
+          "gripGap": 0,
+          "earlySparks": 0,
+          "minOtherGap": 7.3284757873001345,
+          "contactFrames": 1
+        },
+        "forge_cancel": {
+          "frames": 20,
+          "unique": 15,
+          "drift": 0,
+          "gripGap": 0,
+          "earlySparks": 0,
+          "minOtherGap": 5.205513810662703,
+          "contactFrames": 0
+        }
+      }
+    },
+    "ne": {
+      "sdk": {
+        "frames": 50,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "target": [
+        230.54940328643036,
+        150.9530274498684
+      ],
+      "hammerFace": [
+        22.404799999999998,
+        10.079999999999998
+      ],
+      "atContact": [
+        230.5494032860767,
+        150.95302744938067
+      ],
+      "contactGapPx": 6.024422635329875e-10,
+      "before": [
+        226.442371644526,
+        142.52020014935147
+      ],
+      "after": [
+        227.61462704621556,
+        136.8854920156459
+      ],
+      "clips": {
+        "forge_strike": {
+          "frames": 30,
+          "unique": 20,
+          "drift": 0,
+          "gripGap": 2.842170943040401e-14,
+          "earlySparks": 0,
+          "minOtherGap": 5.315922890899575,
+          "contactFrames": 1
+        },
+        "forge_cancel": {
+          "frames": 20,
+          "unique": 15,
+          "drift": 0,
+          "gripGap": 0,
+          "earlySparks": 0,
+          "minOtherGap": 9.116845554065579,
+          "contactFrames": 0
+        }
+      }
+    },
+    "up": {
+      "sdk": {
+        "frames": 50,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "target": [
+        224.7976904326889,
+        144.74270823639475
+      ],
+      "hammerFace": [
+        18.3312,
+        10.079999999999998
+      ],
+      "atContact": [
+        224.79769043145927,
+        144.74270823288703
+      ],
+      "contactGapPx": 3.7170043275249217e-09,
+      "before": [
+        222.32181300129164,
+        142.53865975630467
+      ],
+      "after": [
+        221.88151234930814,
+        132.4786785727169
+      ],
+      "clips": {
+        "forge_strike": {
+          "frames": 30,
+          "unique": 20,
+          "drift": 0,
+          "gripGap": 2.842170943040401e-14,
+          "earlySparks": 0,
+          "minOtherGap": 3.314784873546051,
+          "contactFrames": 1
+        },
+        "forge_cancel": {
+          "frames": 20,
+          "unique": 15,
+          "drift": 0,
+          "gripGap": 0,
+          "earlySparks": 0,
+          "minOtherGap": 16.000000000590973,
+          "contactFrames": 0
+        }
+      }
+    },
+    "nw": {
+      "sdk": {
+        "frames": 50,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "target": [
+        153.45059671356964,
+        150.9530274498684
+      ],
+      "hammerFace": [
+        -22.404799999999998,
+        10.079999999999998
+      ],
+      "atContact": [
+        153.4505967139233,
+        150.95302744938067
+      ],
+      "contactGapPx": 6.024422635329875e-10,
+      "before": [
+        157.557628355474,
+        142.52020014935147
+      ],
+      "after": [
+        156.38537295378444,
+        136.8854920156459
+      ],
+      "clips": {
+        "forge_strike": {
+          "frames": 30,
+          "unique": 20,
+          "drift": 0,
+          "gripGap": 2.842170943040401e-14,
+          "earlySparks": 0,
+          "minOtherGap": 5.315922890899575,
+          "contactFrames": 1
+        },
+        "forge_cancel": {
+          "frames": 20,
+          "unique": 15,
+          "drift": 0,
+          "gripGap": 0,
+          "earlySparks": 0,
+          "minOtherGap": 9.116845554065579,
+          "contactFrames": 0
+        }
+      }
+    },
+    "left": {
+      "sdk": {
+        "frames": 50,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "target": [
+        159.75835309968778,
+        164.82265734640941
+      ],
+      "hammerFace": [
+        -25.459999999999997,
+        10.079999999999998
+      ],
+      "atContact": [
+        159.75835310004675,
+        164.82265734617133
+      ],
+      "contactGapPx": 4.3074695078604993e-10,
+      "before": [
+        163.61720937238005,
+        145.95635544404809
+      ],
+      "after": [
+        160.4453012843395,
+        149.4729137165997
+      ],
+      "clips": {
+        "forge_strike": {
+          "frames": 30,
+          "unique": 20,
+          "drift": 0,
+          "gripGap": 0,
+          "earlySparks": 0,
+          "minOtherGap": 7.3284757873001345,
+          "contactFrames": 1
+        },
+        "forge_cancel": {
+          "frames": 20,
+          "unique": 15,
+          "drift": 0,
+          "gripGap": 0,
+          "earlySparks": 0,
+          "minOtherGap": 5.205513810662703,
+          "contactFrames": 0
+        }
+      }
+    },
+    "sw": {
+      "sdk": {
+        "frames": 50,
+        "flipped": 0,
+        "gripPx": 0,
+        "footPx": 0,
+        "eventFrames": 0
+      },
+      "target": [
+        156.1534514386596,
+        174.238762342758
+      ],
+      "hammerFace": [
+        -22.404799999999998,
+        10.079999999999998
+      ],
+      "atContact": [
+        156.1534514380419,
+        174.23876234280777
+      ],
+      "contactGapPx": 6.196905762210498e-10,
+      "before": [
+        157.55762835634118,
+        152.92020014451302
+      ],
+      "after": [
+        154.67096832926657,
+        160.3813284631372
+      ],
+      "clips": {
+        "forge_strike": {
+          "frames": 30,
+          "unique": 20,
+          "drift": 0,
+          "gripGap": 2.842170943040401e-14,
+          "earlySparks": 0,
+          "minOtherGap": 9.037483852504591,
+          "contactFrames": 1
+        },
+        "forge_cancel": {
+          "frames": 20,
+          "unique": 15,
+          "drift": 0,
+          "gripGap": 0,
+          "earlySparks": 0,
+          "minOtherGap": 6.813802962797115,
+          "contactFrames": 0
+        }
+      }
+    }
+  },
+  "actualFactory": {
+    "base": "47da8f0c1a74f5155777cb5a20b508cdb3e2a98d",
+    "seekNormalized": {
+      "forge_strike": 467,
+      "forge_cancel": 350
+    },
+    "validation": "actual cloud factory, not official game"
+  }
+}

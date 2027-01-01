@@ -1,0 +1,9 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {runnerImport} from 'vite';
+const root='art-source/chapter-one/E5',load=async p=>(await runnerImport(path.resolve(p),{configFile:false})).module,{worldLayout}=await load('src/world/generation/layout.ts'),{envPropVariant}=await load('src/world/generation/artwork.ts'),{TILE}=await load('src/data/index.ts'),{POI_BY_ID}=await load('src/data/maps/discoveries.ts'),w=worldLayout('full');
+const near=(p,a)=>Math.hypot(p.x/TILE-.5-a.tx,p.y/TILE-.5-a.tz),trees=w.props.filter(p=>p.kind==='tree'&&p.x/TILE>=248&&p.x/TILE<=300&&p.y/TILE>=158&&p.y/TILE<=205);
+const targets=trees.map(p=>({x:p.x,y:p.y,tile:[p.x/TILE-.5,p.y/TILE-.5],r:p.r,variant:envPropVariant(p),originalSolid:w.query.circleBlocked(p.x,p.y,5),nearestPoi:Object.values(POI_BY_ID).map(a=>({id:a.id,d:near(p,a)})).toSorted((a,b)=>a.d-b.d)[0]}));
+const counts=[0,1,2].map(v=>targets.filter(t=>t.variant===v).length);assert(counts.every(n=>n>0));
+const proposed=targets.filter(p=>p.originalSolid&&p.nearestPoi.d>3);assert(proposed.length>15);
+const forestMonsters=w.query.monsterSpawns.filter(p=>p.tx>=248&&p.tx<=300&&p.tz>=158&&p.tz<=205);
+fs.writeFileSync(path.join(root,'coverage.json'),JSON.stringify({base:'044b3a342ed512b6daf0f3629c3009b348b70e58',trees:trees.length,counts,proposedVisualTargets:proposed,existingMonsterSpawns:forestMonsters,existingTrail:'src/world/generation/forest-trail-art.ts remains untouched',scope:'Existing tree sprite variants and original static collision; candidate leaf drops only visual, not new props, AI, light sources, routes or collision.'},null,2)+'\n');
+console.log('actual forest',trees.length,'original tree variants',counts,'visual targets',proposed.length,'original monsters',forestMonsters.length);

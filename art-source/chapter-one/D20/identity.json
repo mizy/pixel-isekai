@@ -1,0 +1,41 @@
+{
+  "task": "D20",
+  "identity": "ruins_scholar",
+  "name": "伊芙琳",
+  "role": "遗迹调查员",
+  "candidateOnly": true,
+  "originalArea": "西北遗迹",
+  "candidateAnchor": [
+    80,
+    74
+  ],
+  "candidatePatrol": [
+    [
+      80,
+      74
+    ],
+    [
+      80,
+      73
+    ],
+    [
+      79,
+      73
+    ],
+    [
+      79,
+      74
+    ],
+    [
+      80,
+      74
+    ]
+  ],
+  "staticRouteReceipt": "route-report.json",
+  "firstDialogueCandidate": "每块残片都值得记下来。你看，纹路和断面未必来自同一个年代。",
+  "repeatDialogueCandidate": "这本笔记只记录观察，不是开启遗迹的钥匙。",
+  "appearanceRule": "在现有西北遗迹边独立候选位置，不占艾拉位置，不修改废墟谜题、石碑或遗迹守卫。",
+  "existingGroundTexture": "public/assets/ai/env/ruin-life/inscription-shard.webp",
+  "existingPropIsNotNewWorldPlacement": true,
+  "runtimeBoundary": "仅供主会话审阅后决定正式接入；不写状态、不新增奖励、不改变现有NPC、怪物、碰撞或主线。未注册为游戏运行时NPC。"
+}

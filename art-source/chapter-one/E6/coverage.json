@@ -1,0 +1,243 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "lakePatch": [
+    [
+      {
+        "x": 201,
+        "z": 64,
+        "tile": 10,
+        "wet": true,
+        "walkable": false
+      },
+      {
+        "x": 202,
+        "z": 64,
+        "tile": 10,
+        "wet": true,
+        "walkable": false
+      },
+      {
+        "x": 203,
+        "z": 64,
+        "tile": 10,
+        "wet": true,
+        "walkable": false
+      }
+    ],
+    [
+      {
+        "x": 201,
+        "z": 65,
+        "tile": 10,
+        "wet": true,
+        "walkable": false
+      },
+      {
+        "x": 202,
+        "z": 65,
+        "tile": 10,
+        "wet": true,
+        "walkable": false
+      },
+      {
+        "x": 203,
+        "z": 65,
+        "tile": 13,
+        "wet": false,
+        "walkable": true
+      }
+    ],
+    [
+      {
+        "x": 201,
+        "z": 66,
+        "tile": 17,
+        "wet": false,
+        "walkable": true
+      },
+      {
+        "x": 202,
+        "z": 66,
+        "tile": 17,
+        "wet": false,
+        "walkable": true
+      },
+      {
+        "x": 203,
+        "z": 66,
+        "tile": 17,
+        "wet": false,
+        "walkable": true
+      }
+    ]
+  ],
+  "riverPatch": [
+    [
+      {
+        "x": 145,
+        "z": 313,
+        "tile": 10,
+        "wet": true,
+        "walkable": false
+      },
+      {
+        "x": 146,
+        "z": 313,
+        "tile": 13,
+        "wet": false,
+        "walkable": true
+      },
+      {
+        "x": 147,
+        "z": 313,
+        "tile": 13,
+        "wet": false,
+        "walkable": true
+      }
+    ],
+    [
+      {
+        "x": 145,
+        "z": 314,
+        "tile": 11,
+        "wet": true,
+        "walkable": false
+      },
+      {
+        "x": 146,
+        "z": 314,
+        "tile": 10,
+        "wet": true,
+        "walkable": false
+      },
+      {
+        "x": 147,
+        "z": 314,
+        "tile": 10,
+        "wet": true,
+        "walkable": false
+      }
+    ],
+    [
+      {
+        "x": 145,
+        "z": 315,
+        "tile": 11,
+        "wet": true,
+        "walkable": false
+      },
+      {
+        "x": 146,
+        "z": 315,
+        "tile": 11,
+        "wet": true,
+        "walkable": false
+      },
+      {
+        "x": 147,
+        "z": 315,
+        "tile": 11,
+        "wet": true,
+        "walkable": false
+      }
+    ]
+  ],
+  "oldLandingCells": [
+    {
+      "x": 201,
+      "z": 66
+    },
+    {
+      "x": 202,
+      "z": 66
+    },
+    {
+      "x": 203,
+      "z": 66
+    },
+    {
+      "x": 201,
+      "z": 67
+    },
+    {
+      "x": 202,
+      "z": 67
+    },
+    {
+      "x": 203,
+      "z": 67
+    },
+    {
+      "x": 200,
+      "z": 68
+    },
+    {
+      "x": 201,
+      "z": 68
+    },
+    {
+      "x": 202,
+      "z": 68
+    },
+    {
+      "x": 203,
+      "z": 68
+    },
+    {
+      "x": 204,
+      "z": 68
+    },
+    {
+      "x": 200,
+      "z": 69
+    },
+    {
+      "x": 201,
+      "z": 69
+    },
+    {
+      "x": 202,
+      "z": 69
+    },
+    {
+      "x": 203,
+      "z": 69
+    },
+    {
+      "x": 204,
+      "z": 69
+    },
+    {
+      "x": 200,
+      "z": 70
+    },
+    {
+      "x": 201,
+      "z": 70
+    },
+    {
+      "x": 202,
+      "z": 70
+    },
+    {
+      "x": 203,
+      "z": 70
+    },
+    {
+      "x": 204,
+      "z": 70
+    }
+  ],
+  "oldMoonBridgeCells": 105,
+  "originalLakeFoam": "already dynamic; preserve",
+  "originalRiverReturnFlow": "two simple painted lines; only propose textured candidate in original wet cell",
+  "lakePoint": [
+    202,
+    66
+  ],
+  "riverPoint": [
+    146,
+    312
+  ],
+  "scope": "existing exact tile coordinates; no new water route or collision, no global light change; original moon path/float/reward untouched"
+}

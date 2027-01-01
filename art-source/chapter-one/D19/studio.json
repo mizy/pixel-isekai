@@ -1,0 +1,61 @@
+[
+  {
+    "factory": "actor",
+    "target": "forest_hunter",
+    "name": "D19 洛奎 · 森林猎人八向角色",
+    "kind": "project",
+    "version": "hunter-role-v1-eight",
+    "views": {
+      "down": "hunter/down",
+      "se": "hunter/se",
+      "right": "hunter/right",
+      "ne": "hunter/ne",
+      "up": "hunter/up",
+      "nw": "hunter/nw",
+      "left": "hunter/left",
+      "sw": "hunter/sw"
+    },
+    "feet": {
+      "down": [
+        192,
+        192
+      ],
+      "se": [
+        192,
+        192
+      ],
+      "right": [
+        192,
+        192
+      ],
+      "ne": [
+        192,
+        192
+      ],
+      "up": [
+        192,
+        192
+      ],
+      "nw": [
+        192,
+        192
+      ],
+      "left": [
+        192,
+        192
+      ],
+      "sw": [
+        192,
+        192
+      ]
+    }
+  },
+  {
+    "factory": "actor",
+    "target": "forest_hunter",
+    "name": "D19 洛奎 · 同一身份高清透明头像",
+    "kind": "portrait",
+    "version": "hunter-portrait-v1",
+    "image": "source/hunter-portrait.png"
+  }
+]

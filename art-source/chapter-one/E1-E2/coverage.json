@@ -1,0 +1,930 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "scope": "E1/E2 existing live world source audit plus isolated scene factory art candidates; no game implementation",
+  "anchors": {
+    "fountain": {
+      "x": 2488,
+      "y": 2632,
+      "r": 40
+    },
+    "board": {
+      "x": 2488,
+      "y": 2544,
+      "r": 24
+    },
+    "guild_door": {
+      "x": 2427.2,
+      "y": 2478.4,
+      "r": 20
+    },
+    "smithy_door": {
+      "x": 2808,
+      "y": 2425.6,
+      "r": 18
+    },
+    "tavern_door": {
+      "x": 2768,
+      "y": 2881.6,
+      "r": 20
+    },
+    "tower_door": {
+      "x": 2353.6,
+      "y": 2865.6,
+      "r": 20
+    },
+    "town_flower_trough": {
+      "x": 2520,
+      "y": 2878.4,
+      "r": 22
+    },
+    "herb_garden": {
+      "x": 2328,
+      "y": 3016,
+      "r": 44
+    }
+  },
+  "buildings": [
+    {
+      "kind": "guild",
+      "tiles": [
+        146,
+        142,
+        12,
+        11
+      ],
+      "door": [
+        2432,
+        2448
+      ]
+    },
+    {
+      "kind": "smithy",
+      "tiles": [
+        171,
+        142,
+        9,
+        9
+      ],
+      "door": [
+        2800,
+        2416
+      ]
+    },
+    {
+      "kind": "tavern",
+      "tiles": [
+        168,
+        170,
+        11,
+        9
+      ],
+      "door": [
+        2768,
+        2864
+      ]
+    },
+    {
+      "kind": "tower",
+      "tiles": [
+        144,
+        170,
+        6,
+        8
+      ],
+      "door": [
+        2352,
+        2848
+      ]
+    },
+    {
+      "kind": "house",
+      "tiles": [
+        132,
+        139,
+        7,
+        7
+      ],
+      "door": [
+        2160,
+        2336
+      ]
+    },
+    {
+      "kind": "house",
+      "tiles": [
+        172,
+        133,
+        7,
+        7
+      ],
+      "door": [
+        2800,
+        2240
+      ]
+    },
+    {
+      "kind": "house",
+      "tiles": [
+        162,
+        133,
+        7,
+        6
+      ],
+      "door": [
+        2640,
+        2224
+      ]
+    },
+    {
+      "kind": "house",
+      "tiles": [
+        130,
+        166,
+        7,
+        7
+      ],
+      "door": [
+        2128,
+        2768
+      ]
+    },
+    {
+      "kind": "house",
+      "tiles": [
+        130,
+        175,
+        7,
+        7
+      ],
+      "door": [
+        2128,
+        2912
+      ]
+    },
+    {
+      "kind": "house",
+      "tiles": [
+        180,
+        171,
+        6,
+        6
+      ],
+      "door": [
+        2928,
+        2832
+      ]
+    }
+  ],
+  "thresholds": [
+    {
+      "x": 154,
+      "z": 162,
+      "tile": 6,
+      "mark": "drain-north"
+    },
+    {
+      "x": 155,
+      "z": 162,
+      "tile": 6,
+      "mark": "drain-north"
+    },
+    {
+      "x": 157,
+      "z": 163,
+      "tile": 8,
+      "mark": "drain-east"
+    },
+    {
+      "x": 157,
+      "z": 165,
+      "tile": 8,
+      "mark": "drain-east"
+    },
+    {
+      "x": 155,
+      "z": 166,
+      "tile": 8,
+      "mark": "drain-south"
+    },
+    {
+      "x": 156,
+      "z": 166,
+      "tile": 8,
+      "mark": "drain-south"
+    },
+    {
+      "x": 151,
+      "z": 155,
+      "tile": 6,
+      "mark": "guild-wear"
+    },
+    {
+      "x": 152,
+      "z": 155,
+      "tile": 6,
+      "mark": "guild-wear"
+    },
+    {
+      "x": 172,
+      "z": 151,
+      "tile": 6,
+      "mark": "smithy-coal"
+    },
+    {
+      "x": 173,
+      "z": 151,
+      "tile": 6,
+      "mark": "smithy-coal"
+    },
+    {
+      "x": 173,
+      "z": 152,
+      "tile": 6,
+      "mark": "smithy-coal"
+    },
+    {
+      "x": 172,
+      "z": 180,
+      "tile": 8,
+      "mark": "tavern-wear"
+    },
+    {
+      "x": 173,
+      "z": 180,
+      "tile": 8,
+      "mark": "tavern-wear"
+    },
+    {
+      "x": 146,
+      "z": 179,
+      "tile": 8,
+      "mark": "tower-step"
+    },
+    {
+      "x": 147,
+      "z": 179,
+      "tile": 8,
+      "mark": "tower-step"
+    }
+  ],
+  "tower": [
+    {
+      "x": 145,
+      "z": 180
+    },
+    {
+      "x": 146,
+      "z": 180
+    },
+    {
+      "x": 147,
+      "z": 180
+    },
+    {
+      "x": 145,
+      "z": 181
+    },
+    {
+      "x": 146,
+      "z": 181
+    },
+    {
+      "x": 147,
+      "z": 181
+    }
+  ],
+  "life": [
+    {
+      "id": "florist-stall",
+      "path": "public/assets/ai/env/town-life/florist-stall.webp",
+      "sha256": "3c067f9430ea6e0afd7fffeb3615136ff1eca01bc23d15d6a56eb5680e770670",
+      "motion": null
+    },
+    {
+      "id": "alchemist-stall",
+      "path": "public/assets/ai/env/town-life/alchemist-stall.webp",
+      "sha256": "ce9811a721301dd494ddecfc260d1856ee558eb75e18e3b36d524afd6a59c752",
+      "motion": null
+    },
+    {
+      "id": "bakery-cart",
+      "path": "public/assets/ai/env/town-life/bakery-cart.webp",
+      "sha256": "832b0b5cc3da50ded7f524fa5cdb396263c6a568d27bdfa84fd2cab4c239f486",
+      "motion": {
+        "x": 12,
+        "y": 9,
+        "w": 142,
+        "h": 51,
+        "anchor": "top",
+        "amplitude": 1.45,
+        "phase": 0
+      }
+    },
+    {
+      "id": "bread-barrel",
+      "path": "public/assets/ai/env/town-life/bread-barrel.webp",
+      "sha256": "d3f9186f2ee0da7cfa525b0459a9b9ef0ea6dae7d0954aae8c97805ea5332156",
+      "motion": {
+        "x": 68,
+        "y": 71,
+        "w": 58,
+        "h": 61,
+        "anchor": "top",
+        "amplitude": 0.85,
+        "phase": 1.8
+      }
+    },
+    {
+      "id": "tiered-planters",
+      "path": "public/assets/ai/env/town-life/tiered-planters.webp",
+      "sha256": "7a9a688db91d7f61449d302a9cbe0781d551274ca64cfab57a0883bad92f4ce2",
+      "motion": {
+        "x": 14,
+        "y": 5,
+        "w": 80,
+        "h": 39,
+        "anchor": "bottom",
+        "amplitude": 1.25,
+        "phase": 2.2
+      }
+    },
+    {
+      "id": "guild-sign",
+      "path": "public/assets/ai/env/town-life/guild-sign.webp",
+      "sha256": "6b1127c7f2aa83018093ee89cf2ee0e69848df0ed9eff3ee96499ff85cfa7275",
+      "motion": {
+        "x": 25,
+        "y": 33,
+        "w": 48,
+        "h": 53,
+        "anchor": "top",
+        "amplitude": 1.65,
+        "phase": 1.1
+      }
+    },
+    {
+      "id": "reading-bench",
+      "path": "public/assets/ai/env/town-life/reading-bench.webp",
+      "sha256": "65941ca48f3b3ae44850ba17ab4d45d958f410f265927b423ca329af93eacc49",
+      "motion": null
+    },
+    {
+      "id": "apple-crate",
+      "path": "public/assets/ai/env/town-life/apple-crate.webp",
+      "sha256": "2dc8beff10ffde674ffda6a204b754774d0fcafee8b200f7e35b368dbb89d4fd",
+      "motion": {
+        "x": 21,
+        "y": 35,
+        "w": 35,
+        "h": 29,
+        "anchor": "top",
+        "amplitude": 0.85,
+        "phase": 0.7
+      }
+    },
+    {
+      "id": "herb-trough",
+      "path": "public/assets/ai/env/town-life/herb-trough.webp",
+      "sha256": "938c9ef85375caca840c8b4faa44088a9303de49acc8aa65bf01e221d8e88cdb",
+      "motion": null
+    }
+  ],
+  "current": {
+    "e1": [
+      {
+        "id": "plaza",
+        "scope": "原广场铺地与路口",
+        "sources": [
+          {
+            "path": "src/world/generation/settlement.ts",
+            "sha256": "b49484beb9c4b53f9530f9a30c4a93859b11f98a32f49aca6b2a656e40130286"
+          },
+          {
+            "path": "src/world/generation/town-threshold-art.ts",
+            "sha256": "07532e36e9f1a8736a4a403b3501f5c912a73b17931f074fe49b457b6c98c327"
+          }
+        ],
+        "evidence": "旧广场与四室实景验收直接引用",
+        "gap": null
+      },
+      {
+        "id": "fountain",
+        "scope": "原喷泉与地面排水",
+        "sources": [
+          {
+            "path": "public/assets/web/dawn-decor.webp",
+            "sha256": "f9164e240f0d70e3819e6e5f524a0b605c14f0fe19d235f766a12bde039fe842"
+          },
+          {
+            "path": "src/world/generation/town-life-art.ts",
+            "sha256": "6f881a31dcffe3a9f6e5b4ab641e781ac812123d1e759bd398a3875a1ab1ff04"
+          }
+        ],
+        "gap": "既有水面线条/方形粒子为简化表现；补真实原像素水纹流动候选，不改治疗或照明"
+      },
+      {
+        "id": "town-sign-and-benches",
+        "scope": "原路牌、长椅与花槽",
+        "sources": [
+          {
+            "path": "public/assets/ai/env/town-life/guild-sign.webp",
+            "sha256": "6b1127c7f2aa83018093ee89cf2ee0e69848df0ed9eff3ee96499ff85cfa7275"
+          },
+          {
+            "path": "public/assets/ai/env/town-life/reading-bench.webp",
+            "sha256": "65941ca48f3b3ae44850ba17ab4d45d958f410f265927b423ca329af93eacc49"
+          },
+          {
+            "path": "public/assets/ai/env/town-life/tiered-planters.webp",
+            "sha256": "7a9a688db91d7f61449d302a9cbe0781d551274ca64cfab57a0883bad92f4ce2"
+          }
+        ],
+        "gap": null
+      },
+      {
+        "id": "street-cloth",
+        "scope": "原新场景工厂旗帜母版及三种成品已有静态旗",
+        "sources": [
+          {
+            "path": "art-source/scene-kit-v1/detail.png",
+            "sha256": "d4ac57bdbb4df70570dd1f58041feb24aaae97be0e3cf85a451fb85475dc3e10"
+          },
+          {
+            "path": "tools/scenes/prefabs.mjs",
+            "sha256": "bc15f5b4bf683b04c3d268a1295483df9cd0d0d7fdaff8bff791353b69d03a24"
+          }
+        ],
+        "gap": "新现有旗帜原子和成品仅静态; 局部布风候选，保持固定横杆和屋体，不改变地图"
+      }
+    ],
+    "e2": [
+      {
+        "id": "guild",
+        "source": {
+          "path": "public/assets/web/guild.webp",
+          "sha256": "d8fea2c3eed19e296063b92dade7b7885cd38fb025b1282b1b0961f7d51d4e1d"
+        },
+        "rect": [
+          10,
+          0,
+          370,
+          349
+        ],
+        "anchor": "guild_door",
+        "note": "现有外部徽章复用室内正式资产"
+      },
+      {
+        "id": "smithy",
+        "source": {
+          "path": "public/assets/web/guild.webp",
+          "sha256": "d8fea2c3eed19e296063b92dade7b7885cd38fb025b1282b1b0961f7d51d4e1d"
+        },
+        "rect": [
+          396,
+          0,
+          370,
+          349
+        ],
+        "anchor": "smithy_door"
+      },
+      {
+        "id": "tower",
+        "source": {
+          "path": "public/assets/web/guild.webp",
+          "sha256": "d8fea2c3eed19e296063b92dade7b7885cd38fb025b1282b1b0961f7d51d4e1d"
+        },
+        "rect": [
+          86,
+          354,
+          222,
+          409
+        ],
+        "anchor": "tower_door"
+      },
+      {
+        "id": "tavern",
+        "source": {
+          "path": "public/assets/web/lanes.webp",
+          "sha256": "3448c54478aa4d903065c7cdb7dc23d5cd2dc6055e456cca26ff047cd044a22d"
+        },
+        "rect": [
+          251,
+          495,
+          249,
+          255
+        ],
+        "anchor": "tavern_door"
+      },
+      {
+        "id": "lily",
+        "sources": [
+          {
+            "path": "public/assets/ai/env/town-life/florist-stall.webp",
+            "sha256": "3c067f9430ea6e0afd7fffeb3615136ff1eca01bc23d15d6a56eb5680e770670"
+          },
+          {
+            "path": "public/assets/ai/env/town-life/alchemist-stall.webp",
+            "sha256": "ce9811a721301dd494ddecfc260d1856ee558eb75e18e3b36d524afd6a59c752"
+          },
+          {
+            "path": "public/assets/ai/env/town-life/bakery-cart.webp",
+            "sha256": "832b0b5cc3da50ded7f524fa5cdb396263c6a568d27bdfa84fd2cab4c239f486"
+          },
+          {
+            "path": "public/assets/ai/env/town-life/bread-barrel.webp",
+            "sha256": "d3f9186f2ee0da7cfa525b0459a9b9ef0ea6dae7d0954aae8c97805ea5332156"
+          }
+        ],
+        "actor": {
+          "id": "lily",
+          "name": "杂货商·莉莉",
+          "sprite": "lily",
+          "portrait": 10,
+          "tx": 164.5,
+          "tz": 165.5,
+          "wander": false,
+          "range": 0,
+          "speed": 0
+        },
+        "note": "原镇商人和四个露天摊位，保留已有服务；未新增室内或声称每个摊与Lily一一绑定"
+      },
+      {
+        "id": "herbalist",
+        "sources": [
+          {
+            "path": "public/assets/ai/env/town-life/herb-trough.webp",
+            "sha256": "938c9ef85375caca840c8b4faa44088a9303de49acc8aa65bf01e221d8e88cdb"
+          },
+          {
+            "path": "public/assets/ai/env/buildings/herb_drying_shed.webp",
+            "sha256": "46ce063b369fc5a8162b2e54a8360806b00eccdd061bff9373970e3e39cfcb49"
+          },
+          {
+            "path": "src/world/generation/herb-workshop-art.ts",
+            "sha256": "ebc48713a4221feed4fb1442d41aa50da3d96c1a1e27b2237a6e15cff7857d16"
+          }
+        ],
+        "actor": {
+          "id": "vera",
+          "name": "草药师·薇拉",
+          "sprite": "villager",
+          "portrait": 17,
+          "tx": 151.8,
+          "tz": 190.2,
+          "wander": false,
+          "range": 0,
+          "speed": 0
+        },
+        "note": "原药园、草药建筑为场景外观，保留原闭合装饰和原入口"
+      },
+      {
+        "id": "residences",
+        "sources": [
+          {
+            "path": "public/assets/ai/env/town-residences/green-herb-home.webp",
+            "sha256": "890225d96b2a0fd85e1e99cb7660fdc3b0b97bf852013058ddb320a57d56f5a8"
+          },
+          {
+            "path": "public/assets/ai/env/town-residences/indigo-balcony.webp",
+            "sha256": "15bdda79aa50b63bddd301efb00b93876356d4c07e8b97c060c07e03f3b22532"
+          },
+          {
+            "path": "public/assets/ai/env/town-residences/plum-dormer.webp",
+            "sha256": "b07a439787aa0dab2f0390f23446c4e87b2935eef5dc6cef971e22aa0af3f0e1"
+          },
+          {
+            "path": "public/assets/ai/env/town-residences/slate-river-cottage.webp",
+            "sha256": "03ea593deeaa645484d2073cfaf864d62e139ffba83b9740cff05b4c8665b28e"
+          },
+          {
+            "path": "public/assets/ai/env/town-residences/terracotta-rainbarrel.webp",
+            "sha256": "11725d4f576ed7f352fb5b2222f0eb27a0cf0e7a8b4ff645d237bb1b692b7bf8"
+          },
+          {
+            "path": "public/assets/ai/env/town-residences/violet-bay-window.webp",
+            "sha256": "aed21514090bb9097444acda1c12aa9d08bdf1c99748198c0810a0c99fa3f0e1"
+          }
+        ],
+        "note": "现有民居外观、闭合装饰门，不新开房间"
+      },
+      {
+        "id": "gate",
+        "source": {
+          "path": "public/assets/web/guild.webp",
+          "sha256": "d8fea2c3eed19e296063b92dade7b7885cd38fb025b1282b1b0961f7d51d4e1d"
+        },
+        "note": "原市镇北/南门墙、原罗兰与贝恩守位；不重做门、墙或角色"
+      }
+    ]
+  },
+  "kit": {
+    "id": "783361e0790bb1c8",
+    "pieces": 145,
+    "finished": 39,
+    "levels": {
+      "atom": 126,
+      "module": 19
+    },
+    "buildings": [
+      {
+        "id": "kit-cottage",
+        "label": "麦田农舍",
+        "anchor": [
+          216,
+          384
+        ],
+        "door": [
+          4,
+          8
+        ],
+        "pixels": [
+          432,
+          384
+        ],
+        "layers": [
+          "plaster-front",
+          "thatch",
+          "wheat",
+          "harvest"
+        ]
+      },
+      {
+        "id": "kit-forge",
+        "label": "山脚铁匠铺",
+        "anchor": [
+          312,
+          432
+        ],
+        "door": [
+          8,
+          9
+        ],
+        "pixels": [
+          624,
+          432
+        ],
+        "layers": [
+          "stone",
+          "porch",
+          "stone-front",
+          "smoke-roof",
+          "iron-sign",
+          "anvil",
+          "barrel"
+        ]
+      },
+      {
+        "id": "kit-lodge",
+        "label": "双窗旅店",
+        "anchor": [
+          216,
+          528
+        ],
+        "door": [
+          4,
+          11
+        ],
+        "pixels": [
+          432,
+          528
+        ],
+        "layers": [
+          "plaster-front",
+          "upper",
+          "inn-roof",
+          "pubsign"
+        ]
+      },
+      {
+        "id": "kit-chapel",
+        "label": "晨光礼拜堂",
+        "anchor": [
+          312,
+          528
+        ],
+        "door": [
+          8,
+          11
+        ],
+        "pixels": [
+          624,
+          528
+        ],
+        "layers": [
+          "stone",
+          "tower",
+          "stone-front",
+          "church-roof",
+          "flag"
+        ]
+      },
+      {
+        "id": "kit-storehouse",
+        "label": "谷物仓库",
+        "anchor": [
+          312,
+          432
+        ],
+        "door": [
+          4,
+          9
+        ],
+        "pixels": [
+          624,
+          432
+        ],
+        "layers": [
+          "stone",
+          "bay",
+          "wood-front",
+          "loft",
+          "tile",
+          "barrel"
+        ]
+      },
+      {
+        "id": "kit-watch",
+        "label": "双塔卫所",
+        "anchor": [
+          360,
+          480
+        ],
+        "door": [
+          7,
+          10
+        ],
+        "pixels": [
+          720,
+          480
+        ],
+        "layers": [
+          "stone",
+          "stone",
+          "tower",
+          "tower",
+          "stone-front",
+          "jade",
+          "flag",
+          "flag"
+        ]
+      },
+      {
+        "id": "kit-villa",
+        "label": "商人宅邸",
+        "anchor": [
+          408,
+          576
+        ],
+        "door": [
+          8,
+          12
+        ],
+        "pixels": [
+          816,
+          576
+        ],
+        "layers": [
+          "stone",
+          "stone",
+          "bay",
+          "bay",
+          "plaster-front",
+          "upper",
+          "smoke-roof",
+          "flowers",
+          "flowers"
+        ]
+      },
+      {
+        "id": "kit-mill",
+        "label": "木工坊",
+        "anchor": [
+          264,
+          432
+        ],
+        "door": [
+          6,
+          9
+        ],
+        "pixels": [
+          528,
+          432
+        ],
+        "layers": [
+          "stone",
+          "bay",
+          "wood-front",
+          "gable",
+          "light"
+        ]
+      },
+      {
+        "id": "kit-herb-shop",
+        "label": "药师花房",
+        "anchor": [
+          312,
+          480
+        ],
+        "door": [
+          4,
+          10
+        ],
+        "pixels": [
+          624,
+          480
+        ],
+        "layers": [
+          "stone",
+          "bay",
+          "plaster-front",
+          "upper",
+          "jade",
+          "flowers",
+          "flowers"
+        ]
+      },
+      {
+        "id": "kit-hall",
+        "label": "镇议事厅",
+        "anchor": [
+          312,
+          576
+        ],
+        "door": [
+          8,
+          12
+        ],
+        "pixels": [
+          624,
+          576
+        ],
+        "layers": [
+          "stone",
+          "tower",
+          "stone-front",
+          "loft",
+          "inn-roof",
+          "flag",
+          "flag"
+        ]
+      },
+      {
+        "id": "kit-winter",
+        "label": "雪顶山屋",
+        "anchor": [
+          216,
+          384
+        ],
+        "door": [
+          4,
+          8
+        ],
+        "pixels": [
+          432,
+          384
+        ],
+        "layers": [
+          "wood-front",
+          "tile",
+          "cap",
+          "light"
+        ]
+      },
+      {
+        "id": "kit-workshop",
+        "label": "修缮中的作坊",
+        "anchor": [
+          264,
+          384
+        ],
+        "door": [
+          4,
+          8
+        ],
+        "pixels": [
+          528,
+          384
+        ],
+        "layers": [
+          "wood-front",
+          "thatch",
+          "moss",
+          "patch",
+          "cellar"
+        ]
+      }
+    ],
+    "flagUsers": [
+      "kit-chapel",
+      "kit-watch",
+      "kit-hall"
+    ]
+  },
+  "oldEvidence": [
+    "art-source/final-world-art-2026-12-29/after-844-guild_door-focused-facade.webp",
+    "art-source/final-world-art-2026-12-29/after-568-guild_door-focused-facade.webp",
+    "art-source/final-world-art-2026-12-29/after-844-smithy_door-before.webp",
+    "art-source/final-world-art-2026-12-29/after-568-tavern_door-before.webp",
+    "art-source/final-world-art-2026-12-29/after-844-tower_door-focused-facade.webp"
+  ]
+}
