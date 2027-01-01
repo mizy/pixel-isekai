@@ -2,7 +2,16 @@ import {rulesDigest} from '../../../../scripts/simulation/evidence.mjs';
 import { runSuite } from './runner.mjs';
 if (process.argv[2] === "atoms") {
   const { benchmarkAtoms } = await import("./atoms.mjs");
-  await benchmarkAtoms(process.argv[3],process.argv[4]??'quick');
+  const [name, ...options] = process.argv.slice(3);
+  let profile='quick',targets=[],gate=false;
+  for(const option of options){
+    if(['quick','batch','full'].includes(option))profile=option;
+    else if(option.startsWith('--asset='))targets.push(...option.slice(8).split(',').filter(Boolean));
+    else if(option==='--gate')gate=true;
+    else throw Error('Unknown atoms option: '+option);
+  }
+  if(new Set(targets).size!==targets.length)throw Error('Duplicate atom target');
+  await benchmarkAtoms(name,profile,{targets,gate});
 } else {
 const before=rulesDigest();
 const { createSimulator }=await import('../../../../scripts/simulation/engine.mjs');

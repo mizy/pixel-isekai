@@ -48,3 +48,5 @@ V2 两份额外证据 `semantic-visibility.json`（实际 face/发帽层逐像�
 `pnpm benchmark atoms <name> [quick|batch|full]`：quick 使用原生待机/跑步/攻击代表相位及相邻类别的互相覆盖；batch 额外走路、施法、跳跃和全部相邻对的八方向；full 按支持动作的原生帧展开。动态采集真实游戏层坐标，使用最新已提交 MZ Animate `inspectMotion` 检查控制相对轨迹；API 未安装只标 PENDING，不造平行动画。详细指标以 `quality-details/*.json.gz` 保存全部可复算样本，`quality.json` 小型汇总；`motion-quality.json`、`compatibility-quality.json` 记录诊断而非全审批。
 
 V2 候选合同从固定标准宿主、源骨映射和 profile 构造必测 sample（不从测试结果反向推导），记录每项缺失、候选整体分/候选等级、已测覆盖与 PENDING；只有标准经过批准才显示正式成绩，候选分不是入库资格。material-quality.json 包含候选语义界面覆盖、实际1×可见贡献。
+
+快速单件/批次用 `pnpm benchmark atoms <name> quick --asset=hair/dot-rosa-hair,face/dot-rosa-face`，也可多次指定 --asset；针对性模式仅测目标原子与其关联组合，不声称全库或正式cast通过。--gate 要求所有目标正式PASS，否则非零退出。

@@ -17,7 +17,7 @@ import { pairCompatibilityBench } from './atom-compatibility.mjs';
 import { materialFacts, readabilitySampler } from './atom-material-quality.mjs';
 import { candidateContracts } from './atom-reference-contract.mjs';
 import { createHash } from 'node:crypto';
-export async function benchmarkAtoms(name = 'latest', profile='quick') {
+export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=[],gate=false}={}) {
   if(!Object.hasOwn(motionProfiles,profile))throw Error('invalid atoms profile: '+profile);
   const suiteStart=performance.now();
   if (!/^[a-z0-9_-]+$/i.test(name)) throw Error('仅接受批次名');
@@ -30,6 +30,10 @@ export async function benchmarkAtoms(name = 'latest', profile='quick') {
     json = (p) => JSON.parse(readFileSync('public/assets/' + p));
   const hero = await image('web/dawn-hero.webp'),
     lib = await loadAssembly(image, json);
+  const wanted=new Set(targets);
+  for(const target of wanted){const [slot,id,...rest]=target.split('/');if(rest.length||!lib.catalog[slot]||!Object.hasOwn(lib.catalog[slot],id))throw Error('unknown atom '+target);}
+  const selected=(target)=>!wanted.size||wanted.has(target);
+  const fullCast=!wanted.size;
   const prev = globalThis.document;
   let skin;
   try {
@@ -51,6 +55,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick') {
   const report = {
     directions: ['down', 'se', 'right', 'ne', 'up', 'nw', 'left', 'sw'],
     expressions: ['neutral', 'speak', 'think', 'blink', 'surprise'],
+    scope:fullCast?'full':'targeted',targets:[...wanted],profile,
     revision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     inputs: execFileSync(
       'git',
@@ -81,7 +86,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick') {
     ctx = canvas.getContext('2d');
   const blink = faceExpressions.motion.blink,
     clock = blink.start - blink.offset;
-  for (const [j, [idx, actor]] of Object.entries(lib.cells).entries()) {
+  for (const [j, [idx, actor]] of (fullCast?Object.entries(lib.cells):[]).entries()) {
     const cell = +idx;
     function frame(mood, elapsed, time, col) {
       ctx.clearRect(0, 0, 400, 400);
@@ -223,6 +228,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick') {
     writeFileSync(out + 'parts-' + Math.ceil(row / 12) + '.png', page.toBuffer('image/png'));
   for (const [slot, table] of Object.entries(lib.catalog))
     for (const id of Object.keys(table)) {
+      if(!selected(slot+'/'+id))continue;
       const began = performance.now();
       const slots = { [slot]: id };
       await lib.prepare(slots);
@@ -354,14 +360,14 @@ export async function benchmarkAtoms(name = 'latest', profile='quick') {
       });
     }
   if (row % 12) flush();
-  const {matrix,pairs:pairResults,pairMs}=await pairCompatibilityBench({lib,profile,hosts,render,directions:report.directions,extra:semanticExtra});
+  const {matrix,pairs:pairResults,pairMs}=await pairCompatibilityBench({lib,profile,hosts,render,directions:report.directions,extra:semanticExtra,selected});
   const bodyBoard = createCanvas(8 * 128 + 200, Object.keys(lib.cells).length * 128);
   const bodyCtx = bodyBoard.getContext('2d');
   bodyCtx.fillStyle = '#20304a';
   bodyCtx.fillRect(0, 0, bodyBoard.width, bodyBoard.height);
   bodyCtx.fillStyle = 'white';
   bodyCtx.font = '15px sans-serif';
-  for (const [j, [cell, recipe]] of Object.entries(lib.cells).entries()) {
+  for (const [j, [cell, recipe]] of (fullCast?Object.entries(lib.cells):[]).entries()) {
     const samples = [];
     const audit = anatomy.actor(+cell, recipe);
     bodyCtx.fillText(recipe.id, 10, j * 128 + 70);
@@ -477,5 +483,5 @@ export async function benchmarkAtoms(name = 'latest', profile='quick') {
     first: failed.slice(0, 4).map((r) => r.target),
     out,
   });
-  if (failed.length || lib.missing.length) process.exitCode = 1;
+  if (failed.length || lib.missing.length || gate&&quality.assets.some(a=>a.status!=='PASS')) process.exitCode = 1;
 }

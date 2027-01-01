@@ -35,8 +35,8 @@ export function compositeCompatibility(pairPixels,aPixels,bPixels,width,sample){
 }
 
 // Keep the unified atom runner focused on the legacy/native rendering contract.
-export async function pairCompatibilityBench({lib,profile,hosts,render,directions,extra}) {
-  const matrix=pairMatrix(lib.catalog,profile),pairs=[],cache=new Map();
+export async function pairCompatibilityBench({lib,profile,hosts,render,directions,extra,selected=()=>true}) {
+  const matrix=pairMatrix(lib.catalog,profile).filter(p=>[p.left,p.right].some(x=>selected(x.slot+'/'+x.id))),pairs=[],cache=new Map();
   const start=performance.now();
   function single(cell,slot,id,i){
     const key=[cell,slot,id,i].join(':');
