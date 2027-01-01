@@ -1,0 +1,558 @@
+{
+  "schema": "native-coat-fit-v1",
+  "basis": "source texture and UV unchanged; measured shoulder and elbow interface, three adult body controls, balanced width 125% and fitted shoulder offset 50% for Mira; held-out actual cast/jump full poses corrected Mage far front sleeve length, diagonal far sleeve and 8% diagonal torso width; zero remaining >1px physical seam gaps across batch poses",
+  "targets": {
+    "mage-coat": {
+      "down": {
+        "farArm": {
+          "before": {
+            "box": [
+              -66,
+              -50,
+              134,
+              172
+            ]
+          },
+          "after": {
+            "box": [
+              -88.7,
+              -70,
+              147.4,
+              189.2
+            ]
+          },
+          "fitLossBefore": 46.681096681096676,
+          "fitLossAfter": 0
+        },
+        "nearArm": {
+          "before": {
+            "box": [
+              -63,
+              -50,
+              128,
+              172
+            ]
+          },
+          "after": {
+            "box": [
+              -53.4,
+              -70,
+              140.8,
+              189.2
+            ]
+          },
+          "fitLossBefore": 58.48214285714286,
+          "fitLossAfter": 0
+        }
+      },
+      "se": {
+        "farArm": {
+          "before": {
+            "box": [
+              -64,
+              -50,
+              130,
+              172
+            ]
+          },
+          "after": {
+            "box": [
+              -89,
+              -62,
+              164,
+              218
+            ]
+          },
+          "fitLossBefore": 114.49007407407407,
+          "fitLossAfter": 104.43199999999999
+        },
+        "nearArm": {
+          "before": {
+            "box": [
+              -64,
+              -50,
+              130,
+              172
+            ]
+          },
+          "after": {
+            "box": [
+              -93,
+              -70,
+              156,
+              206.4
+            ]
+          },
+          "fitLossBefore": 61.223974808816905,
+          "fitLossAfter": 0
+        },
+        "body": {
+          "before": {
+            "box": [
+              -178,
+              -10,
+              312,
+              484
+            ]
+          },
+          "after": {
+            "box": [
+              -190.48,
+              -10,
+              336.96,
+              484
+            ]
+          }
+        }
+      },
+      "right": {
+        "farArm": {
+          "before": {
+            "box": [
+              -61,
+              -50,
+              124,
+              172
+            ]
+          },
+          "after": {
+            "box": [
+              -73.4,
+              -70,
+              148.8,
+              206.4
+            ]
+          },
+          "fitLossBefore": 28.52797720797721,
+          "fitLossAfter": 0
+        },
+        "nearArm": {
+          "before": {
+            "box": [
+              -61,
+              -50,
+              124,
+              172
+            ]
+          },
+          "after": {
+            "box": [
+              -73.4,
+              -70,
+              148.8,
+              206.4
+            ]
+          },
+          "fitLossBefore": 23.35275835275835,
+          "fitLossAfter": 0
+        }
+      },
+      "ne": {
+        "farArm": {
+          "before": {
+            "box": [
+              -63,
+              -50,
+              126,
+              172
+            ]
+          },
+          "after": {
+            "box": [
+              -91.6,
+              -70,
+              151.2,
+              206.4
+            ]
+          },
+          "fitLossBefore": 98.55866666666668,
+          "fitLossAfter": 17.285333333333334
+        },
+        "nearArm": {
+          "before": {
+            "box": [
+              -63,
+              -50,
+              126,
+              172
+            ]
+          },
+          "after": {
+            "box": [
+              -91.6,
+              -70,
+              151.2,
+              206.4
+            ]
+          },
+          "fitLossBefore": 55.45713094330027,
+          "fitLossAfter": 10.584
+        }
+      },
+      "up": {
+        "farArm": {
+          "before": {
+            "box": [
+              -65,
+              -50,
+              130,
+              172
+            ]
+          },
+          "after": {
+            "box": [
+              -87.5,
+              -70,
+              143,
+              189.2
+            ]
+          },
+          "fitLossBefore": 79.67127601809955,
+          "fitLossAfter": 17.378666666666668
+        },
+        "nearArm": {
+          "before": {
+            "box": [
+              -65,
+              -50,
+              130,
+              172
+            ]
+          },
+          "after": {
+            "box": [
+              -87.5,
+              -50,
+              143,
+              189.2
+            ]
+          },
+          "fitLossBefore": 47.87157287157287,
+          "fitLossAfter": 12.3015873015873
+        }
+      }
+    },
+    "mira": {
+      "down": {
+        "farArm": {
+          "before": {
+            "box": [
+              -68.37,
+              -42.706,
+              104,
+              142
+            ],
+            "shoulderX": -16
+          },
+          "after": {
+            "box": [
+              -62.77,
+              -62.706,
+              124.8,
+              170.4
+            ],
+            "shoulderX": -8
+          },
+          "fitLossBefore": 236.44971428571426,
+          "fitLossAfter": 164.28521212121214
+        },
+        "nearArm": {
+          "before": {
+            "box": [
+              -35.63,
+              -42.706,
+              104,
+              142
+            ],
+            "shoulderX": 24
+          },
+          "after": {
+            "box": [
+              -56.83,
+              -62.706,
+              114.4,
+              156.2
+            ],
+            "shoulderX": 12
+          },
+          "fitLossBefore": 241.2601706785644,
+          "fitLossAfter": 148.62933333333334
+        },
+        "body": {
+          "before": {
+            "box": [
+              -82.5,
+              0,
+              166,
+              210
+            ]
+          },
+          "after": {
+            "box": [
+              -103.25,
+              0,
+              207.5,
+              210
+            ]
+          }
+        }
+      },
+      "se": {
+        "farArm": {
+          "before": {
+            "box": [
+              -50.486,
+              -42.406,
+              100,
+              142
+            ],
+            "shoulderX": 4
+          },
+          "after": {
+            "box": [
+              -55.486,
+              -42.406,
+              110,
+              156.2
+            ],
+            "shoulderX": 2
+          },
+          "fitLossBefore": 69.65066666666667,
+          "fitLossAfter": 53.429333333333325
+        },
+        "nearArm": {
+          "before": {
+            "box": [
+              -50.486,
+              -42.406,
+              100,
+              142
+            ],
+            "shoulderX": -22
+          },
+          "after": {
+            "box": [
+              -60.486,
+              -62.406,
+              120,
+              170.4
+            ],
+            "shoulderX": -11
+          },
+          "fitLossBefore": 85.63943859649125,
+          "fitLossAfter": 50.917333333333346
+        },
+        "body": {
+          "before": {
+            "box": [
+              -145.5,
+              0,
+              292,
+              216
+            ]
+          },
+          "after": {
+            "box": [
+              -182,
+              0,
+              365,
+              216
+            ]
+          }
+        }
+      },
+      "right": {
+        "farArm": {
+          "before": {
+            "box": [
+              -50.486,
+              -42.706,
+              100,
+              142
+            ],
+            "shoulderX": 26
+          },
+          "after": {
+            "box": [
+              -76.486,
+              -62.706,
+              120,
+              170.4
+            ],
+            "shoulderX": 13
+          },
+          "fitLossBefore": 73.62019373219374,
+          "fitLossAfter": 14.665435897435898
+        },
+        "nearArm": {
+          "before": {
+            "box": [
+              -50.486,
+              -42.706,
+              100,
+              142
+            ],
+            "shoulderX": -18
+          },
+          "after": {
+            "box": [
+              -55.486,
+              -42.706,
+              110,
+              156.2
+            ],
+            "shoulderX": -9
+          },
+          "fitLossBefore": 31.395999999999997,
+          "fitLossAfter": 7.86
+        },
+        "body": {
+          "before": {
+            "box": [
+              -119,
+              0,
+              238,
+              212
+            ]
+          },
+          "after": {
+            "box": [
+              -148.75,
+              0,
+              297.5,
+              212
+            ]
+          }
+        }
+      },
+      "ne": {
+        "farArm": {
+          "before": {
+            "box": [
+              -50.486,
+              -42.406,
+              100,
+              142
+            ],
+            "shoulderX": 4
+          },
+          "after": {
+            "box": [
+              -55.486,
+              -42.406,
+              110,
+              156.2
+            ],
+            "shoulderX": 2
+          },
+          "fitLossBefore": 45.49733333333334,
+          "fitLossAfter": 20.305333333333337
+        },
+        "nearArm": {
+          "before": {
+            "box": [
+              -50.486,
+              -42.406,
+              100,
+              142
+            ],
+            "shoulderX": 16
+          },
+          "after": {
+            "box": [
+              -60.486,
+              -42.406,
+              120,
+              170.4
+            ],
+            "shoulderX": 8
+          },
+          "fitLossBefore": 63.016286803966445,
+          "fitLossAfter": 25.128
+        },
+        "body": {
+          "before": {
+            "box": [
+              -139.5,
+              0,
+              280,
+              208
+            ]
+          },
+          "after": {
+            "box": [
+              -174.5,
+              0,
+              350,
+              208
+            ]
+          }
+        }
+      },
+      "up": {
+        "farArm": {
+          "before": {
+            "box": [
+              -50.486,
+              -42.406,
+              100,
+              142
+            ],
+            "shoulderX": -15
+          },
+          "after": {
+            "box": [
+              -44.486,
+              -42.406,
+              120,
+              170.4
+            ],
+            "shoulderX": -7.5
+          },
+          "fitLossBefore": 229.87979012341074,
+          "fitLossAfter": 130.76000000000002
+        },
+        "nearArm": {
+          "before": {
+            "box": [
+              -50.486,
+              -42.406,
+              100,
+              142
+            ],
+            "shoulderX": 15
+          },
+          "after": {
+            "box": [
+              -76.486,
+              -42.406,
+              120,
+              170.4
+            ],
+            "shoulderX": 7.5
+          },
+          "fitLossBefore": 175.2539610028063,
+          "fitLossAfter": 117.09866666666666
+        },
+        "body": {
+          "before": {
+            "box": [
+              -152.5,
+              0,
+              306,
+              204
+            ]
+          },
+          "after": {
+            "box": [
+              -190.75,
+              0,
+              382.5,
+              204
+            ]
+          }
+        }
+      }
+    }
+  }
+}
