@@ -1,0 +1,1419 @@
+{
+  "schema": 1,
+  "seed": 20270103,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-arch-bookcase-edge-v2",
+        "label": "拱形书柜 · 边缘修复",
+        "group": "原子 · 道具边缘修复候选",
+        "slot": "shelf",
+        "material": "胡桃木、纸",
+        "source": "art-source/scene-kit-v1/dot-prop-edge-repair-v2/arch-bookcase-4x.png"
+      },
+      {
+        "id": "dc-edge-arch-bookcase-ca",
+        "label": "arch-bookcase cast",
+        "group": "原子 · 道具边缘修复候选",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-prop-edge-repair-v2/shadows/arch-bookcase-cast-4x.png"
+      },
+      {
+        "id": "dc-edge-arch-bookcase-co",
+        "label": "arch-bookcase contact",
+        "group": "原子 · 道具边缘修复候选",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-prop-edge-repair-v2/shadows/arch-bookcase-contact-4x.png"
+      },
+      {
+        "id": "dot-town-market-stall-edge-v2",
+        "label": "青篷市集 · 边缘修复",
+        "group": "原子 · 道具边缘修复候选",
+        "slot": "stall",
+        "material": "蜂蜜木、青布、陶",
+        "source": "art-source/scene-kit-v1/dot-prop-edge-repair-v2/market-stall-4x.png"
+      },
+      {
+        "id": "dc-edge-market-stall-ca",
+        "label": "market-stall cast",
+        "group": "原子 · 道具边缘修复候选",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-prop-edge-repair-v2/shadows/market-stall-cast-4x.png"
+      },
+      {
+        "id": "dc-edge-market-stall-co",
+        "label": "market-stall contact",
+        "group": "原子 · 道具边缘修复候选",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-prop-edge-repair-v2/shadows/market-stall-contact-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "edge-arch-bookcase-room",
+        "label": "拱形书柜 · 边缘修复 room",
+        "group": "原子 · 独立复用",
+        "slot": "room",
+        "w": 6,
+        "h": 5,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-edge-arch-bookcase-ca",
+            "box": [
+              1.821875,
+              2.9203125,
+              2.5734375000000003,
+              0.675
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-edge-arch-bookcase-co",
+            "box": [
+              1.5687499999999999,
+              2.6250000000000004,
+              2.3625000000000003,
+              0.7171875000000001
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-arch-bookcase-edge-v2",
+            "box": [
+              1.4,
+              0.6,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "edge-arch-bookcase-yard",
+        "label": "拱形书柜 · 边缘修复 yard",
+        "group": "原子 · 独立复用",
+        "slot": "room",
+        "w": 6,
+        "h": 5,
+        "parts": [
+          {
+            "ref": "brick",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-edge-arch-bookcase-ca",
+            "box": [
+              1.821875,
+              2.9203125,
+              2.5734375000000003,
+              0.675
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-edge-arch-bookcase-co",
+            "box": [
+              1.5687499999999999,
+              2.6250000000000004,
+              2.3625000000000003,
+              0.7171875000000001
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-arch-bookcase-edge-v2",
+            "box": [
+              1.4,
+              0.6,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "edge-market-stall-room",
+        "label": "青篷市集 · 边缘修复 room",
+        "group": "原子 · 独立复用",
+        "slot": "room",
+        "w": 6,
+        "h": 5,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-edge-market-stall-ca",
+            "box": [
+              1.6109375,
+              2.9203125,
+              3.121875,
+              0.759375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-edge-market-stall-co",
+            "box": [
+              1.23125,
+              2.4140625,
+              2.9953125000000003,
+              1.0546875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-market-stall-edge-v2",
+            "box": [
+              1.4,
+              0.6,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "edge-market-stall-yard",
+        "label": "青篷市集 · 边缘修复 yard",
+        "group": "原子 · 独立复用",
+        "slot": "room",
+        "w": 6,
+        "h": 5,
+        "parts": [
+          {
+            "ref": "brick",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-edge-market-stall-ca",
+            "box": [
+              1.6109375,
+              2.9203125,
+              3.121875,
+              0.759375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-edge-market-stall-co",
+            "box": [
+              1.23125,
+              2.4140625,
+              2.9953125000000003,
+              1.0546875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-market-stall-edge-v2",
+            "box": [
+              1.4,
+              0.6,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          }
+        ]
+      }
+    ]
+  }
+}

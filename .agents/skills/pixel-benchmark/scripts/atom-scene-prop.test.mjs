@@ -6,3 +6,10 @@ const base={id:'fixture',low:make(1),high:make(4),canvas:[64,64],anchor:[32,58],
 test('scene prop bounds, true source and alpha registration independently pass',()=>{const r=auditSceneProp(base);assert.equal(r.status,'OBSERVED');assert.equal(r.structuralScore,100);assert.equal(r.alphaIoU,100);});
 test('physical displacement or density mismatch cannot be scored as passed',()=>{const r=auditSceneProp({...base,high:make(4,6)});assert.equal(r.status,'FAIL');assert.equal(r.fields.anchored,false);assert.equal(r.fields.registered,false);});
 test('opaque background and undersized source are hard failures',()=>{const r=auditSceneProp({...base,high:make(4,0,true),sourceSize:[10,10]});assert.equal(r.status,'FAIL');assert.equal(r.fields.matte,false);assert.equal(r.fields.sourceNative,false);});
+
+test('explicit mounted roles use top or center rather than falsely requiring a ground contact',()=>{
+ const top=auditSceneProp({...base,mount:'top',anchor:[32,16]});assert.equal(top.status,'OBSERVED');
+ const center=auditSceneProp({...base,mount:'center',anchor:[32,37]});assert.equal(center.status,'OBSERVED');
+ assert.equal(auditSceneProp({...base,mount:'ground',anchor:[32,16]}).status,'FAIL');
+ assert.throws(()=>auditSceneProp({...base,mount:'auto'}),/explicit scene mount/);
+});
