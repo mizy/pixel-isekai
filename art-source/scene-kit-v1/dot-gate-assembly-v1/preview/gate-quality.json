@@ -1,0 +1,115 @@
+{
+  "schema": "scene-gate-pilot-v1",
+  "scope": "candidate local plane and actual native state pixels; not formal simulation, closed art derived from original leaf projection",
+  "batch": "9f8e8b7c3b0ed9b8",
+  "openSourceExact": true,
+  "nativeOpenExact": true,
+  "nativePrefabsExact": true,
+  "states": [
+    {
+      "density": 1,
+      "openSourceExact": true,
+      "fixedOpaquePixels": 611,
+      "fixedChanged": 0,
+      "openGapInk": 0,
+      "closedGapInk": 123,
+      "stateDiff": {
+        "pixels": 1095,
+        "max": 255
+      },
+      "shadows": {
+        "cast": {
+          "pixels": 325,
+          "max": 85
+        },
+        "contact": {
+          "pixels": 90,
+          "max": 85
+        }
+      }
+    },
+    {
+      "density": 4,
+      "openSourceExact": true,
+      "fixedOpaquePixels": 10759,
+      "fixedChanged": 0,
+      "openGapInk": 0,
+      "closedGapInk": 1765,
+      "stateDiff": {
+        "pixels": 15295,
+        "max": 255
+      },
+      "shadows": {
+        "cast": {
+          "pixels": 5084,
+          "max": 85
+        },
+        "contact": {
+          "pixels": 1278,
+          "max": 67
+        }
+      }
+    }
+  ],
+  "walk": {
+    "open": {
+      "status": "OBSERVED",
+      "count": 93,
+      "inside": 49,
+      "collision": 0,
+      "undeclared": 0,
+      "minClearance": 1.75,
+      "step": 0.25,
+      "continuousCollisionClear": true
+    },
+    "closed": {
+      "status": "REVIEW",
+      "count": 93,
+      "inside": 49,
+      "collision": 27,
+      "undeclared": 49,
+      "minClearance": -1.5,
+      "step": 0.25,
+      "continuousCollisionClear": false
+    },
+    "openLeaf": {
+      "status": "REVIEW",
+      "count": 93,
+      "inside": 49,
+      "collision": 35,
+      "undeclared": 49,
+      "minClearance": -1.5,
+      "step": 0.25,
+      "continuousCollisionClear": false
+    },
+    "post": {
+      "status": "REVIEW",
+      "count": 93,
+      "inside": 49,
+      "collision": 35,
+      "undeclared": 49,
+      "minClearance": -1.5,
+      "step": 0.25,
+      "continuousCollisionClear": false
+    }
+  },
+  "logicalAnchor": [
+    32,
+    58
+  ],
+  "nativeAnchor": [
+    96,
+    174
+  ],
+  "hinges": [
+    [
+      17.25,
+      55.5
+    ],
+    [
+      46.75,
+      55.5
+    ]
+  ],
+  "explicitStates": true
+}

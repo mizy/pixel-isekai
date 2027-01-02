@@ -1,0 +1,133 @@
+{
+  "scope": "two reusable moving leaves and one immutable frame; original open preserved; closed candidate geometry projected from the same leaf textures",
+  "rows": [
+    {
+      "density": 1,
+      "source": "art-source/scene-kit-v1/dot-travel-structures-v2/iron-garden-gate-1x.png",
+      "sourceSha256": "dbf936c0a303d78bdabf85171680b911de080155c98384e12560aeaf39af99ac",
+      "parts": {
+        "left": "b2cdec0e255c62a081056264e2da21ae2a87e5765380491c4ae6ae4b0971b5d7",
+        "right": "4412c8f925cf70cab5d3f93d91f718adc35ff962684c852ac533758167b82ea3",
+        "frame": "7bf3dfd7c2fae1771fd7a00f8c9fb20c504241d045bafb050ae6a27a61edab79",
+        "left-closed": "4c7a594c99587dcafd789c6fe9f64fb00130994b03002673f9fad1d0659fb42d",
+        "right-closed": "cf2d45093eb4d8c52d9d31cf05c343c6497d52e78e0bb996bf06c73650465d7a"
+      },
+      "openExact": true
+    },
+    {
+      "density": 4,
+      "source": "art-source/scene-kit-v1/dot-travel-structures-v2/iron-garden-gate-4x.png",
+      "sourceSha256": "e322f0e430323f8d5508719d9c25bd8c490640e23b39786c22840eb28630494e",
+      "parts": {
+        "left": "da73bff7aba9fde59639e92f366a8940e253b7bbbae42b85895b06eae6c0b77f",
+        "right": "57e3fd1ba0c33144758e4bfa467d8e9f2ecf27a908059123b8547d7f4038dcb0",
+        "frame": "4609c4f8bab3e1f41bbcd3cb478333e04851ada565032d533080ab36485eb897",
+        "left-closed": "6e11c518d18a8e0d3240c319d217de95995aec00a436faed9d6f442ed430c182",
+        "right-closed": "25b61175b90a74c138d370faa6eb63c72561c53c2e9f7aab09a7143e8f91da7f"
+      },
+      "openExact": true
+    }
+  ],
+  "sourcePolygons4x": {
+    "left": [
+      [
+        75,
+        75
+      ],
+      [
+        124,
+        75
+      ],
+      [
+        124,
+        232
+      ],
+      [
+        69,
+        232
+      ],
+      [
+        69,
+        219
+      ],
+      [
+        65,
+        207
+      ],
+      [
+        65,
+        168
+      ],
+      [
+        65,
+        119
+      ],
+      [
+        68,
+        111
+      ],
+      [
+        75,
+        104
+      ]
+    ],
+    "right": [
+      [
+        132,
+        75
+      ],
+      [
+        181,
+        75
+      ],
+      [
+        181,
+        104
+      ],
+      [
+        188,
+        111
+      ],
+      [
+        192,
+        119
+      ],
+      [
+        192,
+        168
+      ],
+      [
+        192,
+        207
+      ],
+      [
+        187,
+        219
+      ],
+      [
+        187,
+        232
+      ],
+      [
+        132,
+        232
+      ]
+    ]
+  },
+  "leafGeometry4x": [
+    {
+      "id": "left",
+      "hinge": 69,
+      "openEdge": 110,
+      "closedEdge": 128,
+      "thresholdShift": 17
+    },
+    {
+      "id": "right",
+      "hinge": 187,
+      "openEdge": 142,
+      "closedEdge": 128,
+      "thresholdShift": 17
+    }
+  ]
+}

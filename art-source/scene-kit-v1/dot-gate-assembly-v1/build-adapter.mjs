@@ -1,0 +1,8 @@
+import{createCanvas,loadImage}from'@napi-rs/canvas';import{readFileSync,writeFileSync}from'node:fs';import{createHash}from'node:crypto';
+const root=new URL('./',import.meta.url),source='art-source/scene-kit-v1/dot-travel-structures-v2/iron-garden-gate-4x.png',m=JSON.parse(readFileSync(new URL('source-manifest.json',root))),sha=b=>createHash('sha256').update(b).digest('hex');
+const c=createCanvas(192,192),g=c.getContext('2d');g.drawImage(await loadImage(source),0,0,192,192);const original=g.getImageData(0,0,192,192).data;
+const hit=(x,y,p)=>{let inside=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;};
+const hashes={};async function save(name){const bytes=c.toBuffer('image/png'),path='parts/gate-'+name+'-3x.png';writeFileSync(new URL(path,root),bytes);hashes[path]=sha(bytes);}
+for(const label of ['left','right','frame']){const id=g.createImageData(192,192);for(let y=0;y<192;y++)for(let x=0;x<192;x++){const which=['left','right'].find(k=>hit((x+.5)*4/3,(y+.5)*4/3,m.sourcePolygons4x[k]))??'frame';if(which===label){const k=(y*192+x)*4;id.data.set(original.subarray(k,k+4),k);}}g.clearRect(0,0,192,192);g.putImageData(id,0,0);await save(label);}
+for(const label of ['left','right']){g.clearRect(0,0,192,192);g.drawImage(await loadImage(new URL('parts/gate-'+label+'-closed-4x.png',root).pathname),0,0,192,192);await save(label+'-closed');}
+writeFileSync(new URL('preview/native-density-adapter.json',root),JSON.stringify({scope:'original open native exact by sampling complete source once; independent closed leaf art remains independently sampled',sourceSha256:sha(readFileSync(source)),hashes},null,2)+'\n');
