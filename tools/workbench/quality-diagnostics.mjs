@@ -1,5 +1,6 @@
 // Read-only structural diagnostics for other art-factory categories.
 // Explicit fixed source report paths, never a user-supplied filesystem path.
+import {isMeasuredWallProjection} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-wall-projection.mjs';
 import {openingCoverage} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs';
 import {createHash} from 'node:crypto';
 import {existsSync,realpathSync,readFileSync,statSync} from 'node:fs';
@@ -32,14 +33,15 @@ function focusApertures(root){
 const propAdditions=[
  {batch:'dot-village-supply-v2',from:28,to:32,originals:30},
  {batch:'dot-forest-landmarks-v2',from:32,to:36,originals:34},
- {batch:'dot-town-garden-v2',from:36,to:40,originals:38}
+ {batch:'dot-town-garden-v2',from:36,to:40,originals:38},
+ {batch:'dot-wall-hangings-v2',from:40,to:44,originals:42}
 ];
 function propAggregate(root,prior,bytes){
  let result=null;
  for(const def of propAdditions){
   const candidate=safeRead(root,'scene-kit-v1/'+def.batch+'/preview/aggregate-quality.json');if(!candidate)break;
   try{const r=JSON.parse(candidate);
-   const valid=r.schema===prior.schema&&prior.count===def.from&&r.count===def.to&&r.distinctOriginals===def.originals&&r.addedRows===4&&r.rows?.length===def.to&&r.priorRowsSha256===createHash('sha256').update(bytes).digest('hex')&&JSON.stringify(r.rows.slice(0,def.from))===JSON.stringify(prior.rows)&&r.rows.slice(def.from).every(x=>x.sourceBatch===def.batch&&x.status==='OBSERVED')&&new Set(r.rows.map(x=>x.id)).size===r.rows.length;
+   const valid=r.schema===prior.schema&&prior.count===def.from&&r.count===def.to&&r.distinctOriginals===def.originals&&r.addedRows===4&&r.rows?.length===def.to&&r.priorRowsSha256===createHash('sha256').update(bytes).digest('hex')&&JSON.stringify(r.rows.slice(0,def.from))===JSON.stringify(prior.rows)&&r.rows.slice(def.from).every(x=>x.sourceBatch===def.batch&&x.status==='OBSERVED'&&(def.batch!=='dot-wall-hangings-v2'||(x.mount==='top'&&x.shadow?.status==='NOT_APPLICABLE'&&isMeasuredWallProjection(x.wallProjection))))&&new Set(r.rows.map(x=>x.id)).size===r.rows.length;
    if(!valid)break;result=r;prior=r;bytes=candidate;
   }catch{break;}
  }
@@ -81,7 +83,7 @@ export function diagnosticRepository(root=resolve('art-source')){
   if(!buf)return null;
   try{const baseReport=JSON.parse(buf.toString('utf8')),extra=id==='props'?propAggregate(root,baseReport,buf):null,equipmentExtra=id==='equipment'?newerEquipment(root,baseReport):null,report=equipmentExtra??extra??baseReport,source=report[def.rows];if(report.schema!==def.schema||!Array.isArray(source)||report.count!==source.length||new Set(source.map(r=>r.id)).size!==source.length)return null;
    const context=id==='vfx'?contextEvidence(root):null,bow=id==='equipment'?bowControl(root):null,apertures=id==='equipment'&&equipmentExtra?focusApertures(root):null,water=id==='props'?fountainWater(root):null;
-   const rows=source.map(r=>{let summary=def.summary(r);if(id==='equipment'&&r.id==='emerald-astrolabe')summary+=apertures?' · 高清孔隙审阅（不计分）：'+apertures.slice(1).map(a=>(100*Math.min(...a.real.map(v=>v.coverage))).toFixed(1)+'%').join('/'):' · 高清孔隙审阅：PENDING';if(id==='props'&&r.id==='dot-fl-broken-arch'){const passage=report.semanticEvidence?.[r.id];summary+=openingCoverage(passage)==='OBSERVED'?' · 透明通道独立审阅（不计分）：'+passage.original.map(x=>(x.coverage*100).toFixed(0)+'%').join('/'):' · 透明通道独立审阅：PENDING（未验证）';}if(id==='props'&&r.id==='dot-tg-carved-fountain')summary+=water?' · 可选独立水流：48帧 / 双流向审阅通过（不计分）':' · 水流动态审阅：PENDING';const group=context?.groups.filter(g=>g.effect===r.id&&g.width===568)??[];if(group.length===2)summary+=' · 场景审阅（不计分）：'+group.map(g=>(g.context==='goblin-dark-floor'?'暗底':'亮底')+g.weakReviewFrames+'/'+g.activeFrames).join('，');return {id:r.id,score:r[def.scoreKey],status:r.status,summary};});
+   const rows=source.map(r=>{let summary=def.summary(r);if(id==='props'&&r.wallProjection?.status==='OBSERVED')summary+=' · 墙面独立投影 '+r.wallProjection.structuralScore.toFixed(0);if(id==='equipment'&&r.id==='emerald-astrolabe')summary+=apertures?' · 高清孔隙审阅（不计分）：'+apertures.slice(1).map(a=>(100*Math.min(...a.real.map(v=>v.coverage))).toFixed(1)+'%').join('/'):' · 高清孔隙审阅：PENDING';if(id==='props'&&r.id==='dot-fl-broken-arch'){const passage=report.semanticEvidence?.[r.id];summary+=openingCoverage(passage)==='OBSERVED'?' · 透明通道独立审阅（不计分）：'+passage.original.map(x=>(x.coverage*100).toFixed(0)+'%').join('/'):' · 透明通道独立审阅：PENDING（未验证）';}if(id==='props'&&r.id==='dot-tg-carved-fountain')summary+=water?' · 可选独立水流：48帧 / 双流向审阅通过（不计分）':' · 水流动态审阅：PENDING';const group=context?.groups.filter(g=>g.effect===r.id&&g.width===568)??[];if(group.length===2)summary+=' · 场景审阅（不计分）：'+group.map(g=>(g.context==='goblin-dark-floor'?'暗底':'亮底')+g.weakReviewFrames+'/'+g.activeFrames).join('，');return {id:r.id,score:r[def.scoreKey],status:r.status,summary};});
    if(rows.some(r=>typeof r.id!=='string'||!Number.isFinite(r.score)||r.score<0||r.score>100||!['OBSERVED','REVIEW','FAIL','NOT_COVERED'].includes(r.status)))return null;
    return {id,name:def.name,scope:extra?extra.distinctOriginals+'种独立道具及2个修复版本：早期28行原始实测保留，新增候选分批校验，地面/悬挂/墙面锚和双密度，未正式审批。':def.scope,scoreName:def.score,total:rows.length,observed:rows.filter(r=>r.status==='OBSERVED').length,review:rows.filter(r=>r.status==='REVIEW').length,failed:rows.filter(r=>r.status==='FAIL').length,pending:rows.filter(r=>r.status==='NOT_COVERED').length,rows,report,rawUrl:'/quality-diagnostics/'+id+'/report',previewUrl:safeRead(root,equipmentExtra?'chapter-one/A-tenth-modular-focus-atoms/preview/equipment-native-new-combos.png':def.preview)?'/quality-diagnostics/'+id+'/preview':null,contextUrl:context?'/quality-diagnostics/vfx/context-report':null,contextPreviewUrl:context&&safeRead(root,contextPreviewPath)?'/quality-diagnostics/vfx/context-preview':null,bowControlUrl:bow?'/quality-diagnostics/equipment/bow-control-report':null,bowControlPreviewUrl:bow&&safeRead(root,bowPreviewPath)?'/quality-diagnostics/equipment/bow-control-preview':null,bowCandidateStatus:bow?'NOT_COVERED':null};
   }catch{return null;}

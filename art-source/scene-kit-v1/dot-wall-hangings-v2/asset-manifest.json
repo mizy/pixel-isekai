@@ -1,0 +1,221 @@
+{
+  "scope": "4 original wall hangings, optional vertical wall shadow, not floor shadow or runtime registration",
+  "items": [
+    {
+      "id": "dot-wh-guild-notice",
+      "name": "公会告示板",
+      "slot": "wall-hanging",
+      "material": "oak, brass, paper",
+      "source": "source/wall-hangings.png",
+      "sourceSha256": "9dc16a3cd28cb79c0e8ed2a3885cfddf60a84de1a40b7aa7b31c5bab0fcab744",
+      "sourceRect": [
+        0,
+        0,
+        646,
+        574
+      ],
+      "crop": [
+        45,
+        100,
+        626,
+        542
+      ],
+      "sourceSize": [
+        581,
+        442
+      ],
+      "logicalSize": [
+        54,
+        41
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "mount": "top",
+      "anchor": [
+        32,
+        5
+      ],
+      "raw": "guild-notice-raw.png",
+      "art1x": "guild-notice-1x.png",
+      "art4x": "guild-notice-4x.png",
+      "shadow": {
+        "mount": "wall-local",
+        "offset": [
+          2,
+          2.5
+        ],
+        "lightDirection": [
+          -1,
+          -1
+        ],
+        "art1x": "shadows/guild-notice-1x.png",
+        "art4x": "shadows/guild-notice-4x.png",
+        "casterSha256": "4f74de466a2baab6eba53e83874ea32c049e1804b0a3a73f0b6c618945ecde72"
+      }
+    },
+    {
+      "id": "dot-wh-herb-garland",
+      "name": "悬挂药草束",
+      "slot": "wall-hanging",
+      "material": "herbs, cord, oak",
+      "source": "source/wall-hangings.png",
+      "sourceSha256": "9dc16a3cd28cb79c0e8ed2a3885cfddf60a84de1a40b7aa7b31c5bab0fcab744",
+      "sourceRect": [
+        646,
+        0,
+        1292,
+        574
+      ],
+      "crop": [
+        36,
+        104,
+        608,
+        550
+      ],
+      "sourceSize": [
+        572,
+        446
+      ],
+      "logicalSize": [
+        54,
+        42
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "mount": "top",
+      "anchor": [
+        32,
+        5
+      ],
+      "raw": "herb-garland-raw.png",
+      "art1x": "herb-garland-1x.png",
+      "art4x": "herb-garland-4x.png",
+      "shadow": {
+        "mount": "wall-local",
+        "offset": [
+          2,
+          2.5
+        ],
+        "lightDirection": [
+          -1,
+          -1
+        ],
+        "art1x": "shadows/herb-garland-1x.png",
+        "art4x": "shadows/herb-garland-4x.png",
+        "casterSha256": "418ff79111e1c000e42aecd66d465371f3acebc3f8474426b62501aa43126b1c"
+      }
+    },
+    {
+      "id": "dot-wh-scribe-scroll",
+      "name": "卷轴展示架",
+      "slot": "wall-hanging",
+      "material": "parchment, carved wood",
+      "source": "source/wall-hangings.png",
+      "sourceSha256": "9dc16a3cd28cb79c0e8ed2a3885cfddf60a84de1a40b7aa7b31c5bab0fcab744",
+      "sourceRect": [
+        0,
+        574,
+        646,
+        1218
+      ],
+      "crop": [
+        48,
+        56,
+        629,
+        534
+      ],
+      "sourceSize": [
+        581,
+        478
+      ],
+      "logicalSize": [
+        54,
+        44
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "mount": "top",
+      "anchor": [
+        32,
+        5
+      ],
+      "raw": "scribe-scroll-raw.png",
+      "art1x": "scribe-scroll-1x.png",
+      "art4x": "scribe-scroll-4x.png",
+      "shadow": {
+        "mount": "wall-local",
+        "offset": [
+          2,
+          2.5
+        ],
+        "lightDirection": [
+          -1,
+          -1
+        ],
+        "art1x": "shadows/scribe-scroll-1x.png",
+        "art4x": "shadows/scribe-scroll-4x.png",
+        "casterSha256": "c98c061d25948a1345fb8ff1cb88070d56620732dfd1ebac3643be33f162af43"
+      }
+    },
+    {
+      "id": "dot-wh-brass-lantern",
+      "name": "黄铜吊灯",
+      "slot": "wall-hanging",
+      "material": "brass, honey glass",
+      "source": "source/wall-hangings.png",
+      "sourceSha256": "9dc16a3cd28cb79c0e8ed2a3885cfddf60a84de1a40b7aa7b31c5bab0fcab744",
+      "sourceRect": [
+        646,
+        574,
+        1292,
+        1218
+      ],
+      "crop": [
+        153,
+        41,
+        459,
+        567
+      ],
+      "sourceSize": [
+        306,
+        526
+      ],
+      "logicalSize": [
+        31,
+        54
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "mount": "top",
+      "anchor": [
+        32,
+        5
+      ],
+      "raw": "brass-lantern-raw.png",
+      "art1x": "brass-lantern-1x.png",
+      "art4x": "brass-lantern-4x.png",
+      "shadow": {
+        "mount": "wall-local",
+        "offset": [
+          2,
+          2.5
+        ],
+        "lightDirection": [
+          -1,
+          -1
+        ],
+        "art1x": "shadows/brass-lantern-1x.png",
+        "art4x": "shadows/brass-lantern-4x.png",
+        "casterSha256": "ff70232c77dd70c894fbae1e6737e0f27651db303662a18ae9c379512e360ff9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,744 @@
+{
+  "schema": "scene-prop-structural-v1",
+  "scope": "4 actual original wall hangings, explicit top anchor and separate vertical wall projection, no ground shadow; 8 native on/off pairs",
+  "count": 4,
+  "observed": 4,
+  "rows": [
+    {
+      "id": "dot-wh-guild-notice",
+      "mount": "top",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.68,
+      "anchorDelta": [
+        -0.12,
+        0.25
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.486328125,
+        "opaque": 0.45361328125,
+        "edge": 0,
+        "bbox": [
+          5,
+          5,
+          59,
+          46
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.4613189697265625,
+        "opaque": 0.452880859375,
+        "edge": 0,
+        "bbox": [
+          5,
+          5.25,
+          58.75,
+          46
+        ]
+      },
+      "sourceSize": [
+        581,
+        442
+      ],
+      "shadow": {
+        "status": "NOT_APPLICABLE",
+        "reason": "wall mounted, no ground shadow"
+      },
+      "wallProjection": {
+        "status": "OBSERVED",
+        "structuralScore": 100,
+        "samples": [
+          {
+            "density": 1,
+            "fields": {
+              "dimensions": true,
+              "notClipped": true,
+              "coverage": true,
+              "lightOffset": true,
+              "opacity": true
+            },
+            "score": 100,
+            "status": "OBSERVED",
+            "dx": 2.004294096620889,
+            "dy": 2.485324564493059,
+            "peak": 76,
+            "alphaRatio": 0.298134820006641,
+            "edge": 0
+          },
+          {
+            "density": 4,
+            "fields": {
+              "dimensions": true,
+              "notClipped": true,
+              "coverage": true,
+              "lightOffset": true,
+              "opacity": true
+            },
+            "score": 100,
+            "status": "OBSERVED",
+            "dx": 1.9994150997384956,
+            "dy": 2.497313448562579,
+            "peak": 76,
+            "alphaRatio": 0.29854008115675307,
+            "edge": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-wh-herb-garland",
+      "mount": "top",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 97.64,
+      "anchorDelta": [
+        -0.12,
+        0.25
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.33544921875,
+        "opaque": 0.24462890625,
+        "edge": 0,
+        "bbox": [
+          5,
+          5,
+          59,
+          47
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.2794342041015625,
+        "opaque": 0.246124267578125,
+        "edge": 0,
+        "bbox": [
+          5,
+          5.25,
+          58.75,
+          46.75
+        ]
+      },
+      "sourceSize": [
+        572,
+        446
+      ],
+      "shadow": {
+        "status": "NOT_APPLICABLE",
+        "reason": "wall mounted, no ground shadow"
+      },
+      "wallProjection": {
+        "status": "OBSERVED",
+        "structuralScore": 100,
+        "samples": [
+          {
+            "density": 1,
+            "fields": {
+              "dimensions": true,
+              "notClipped": true,
+              "coverage": true,
+              "lightOffset": true,
+              "opacity": true
+            },
+            "score": 100,
+            "status": "OBSERVED",
+            "dx": 1.9766426051646278,
+            "dy": 2.4785924973656535,
+            "peak": 76,
+            "alphaRatio": 0.29996491131235636,
+            "edge": 0
+          },
+          {
+            "density": 4,
+            "fields": {
+              "dimensions": true,
+              "notClipped": true,
+              "coverage": true,
+              "lightOffset": true,
+              "opacity": true
+            },
+            "score": 100,
+            "status": "OBSERVED",
+            "dx": 2.000907943543485,
+            "dy": 2.4982790675560693,
+            "peak": 76,
+            "alphaRatio": 0.2999502998020366,
+            "edge": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-wh-scribe-scroll",
+      "mount": "top",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.8,
+      "anchorDelta": [
+        0,
+        0.25
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.4013671875,
+        "opaque": 0.362060546875,
+        "edge": 0,
+        "bbox": [
+          5,
+          5,
+          59,
+          49
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.3733062744140625,
+        "opaque": 0.3624114990234375,
+        "edge": 0,
+        "bbox": [
+          5,
+          5.25,
+          59,
+          49
+        ]
+      },
+      "sourceSize": [
+        581,
+        478
+      ],
+      "shadow": {
+        "status": "NOT_APPLICABLE",
+        "reason": "wall mounted, no ground shadow"
+      },
+      "wallProjection": {
+        "status": "OBSERVED",
+        "structuralScore": 100,
+        "samples": [
+          {
+            "density": 1,
+            "fields": {
+              "dimensions": true,
+              "notClipped": true,
+              "coverage": true,
+              "lightOffset": true,
+              "opacity": true
+            },
+            "score": 100,
+            "status": "OBSERVED",
+            "dx": 1.9974596457228024,
+            "dy": 2.5122019332767174,
+            "peak": 76,
+            "alphaRatio": 0.29843789566978984,
+            "edge": 0
+          },
+          {
+            "density": 4,
+            "fields": {
+              "dimensions": true,
+              "notClipped": true,
+              "coverage": true,
+              "lightOffset": true,
+              "opacity": true
+            },
+            "score": 100,
+            "status": "OBSERVED",
+            "dx": 2.000101827307713,
+            "dy": 2.500648553454905,
+            "peak": 76,
+            "alphaRatio": 0.2987514998633788,
+            "edge": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-wh-brass-lantern",
+      "mount": "top",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.04,
+      "anchorDelta": [
+        -0.37,
+        0.25
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.20654296875,
+        "opaque": 0.1767578125,
+        "edge": 0,
+        "bbox": [
+          16,
+          5,
+          47,
+          59
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.1883544921875,
+        "opaque": 0.1779937744140625,
+        "edge": 0,
+        "bbox": [
+          16.25,
+          5.25,
+          47,
+          59
+        ]
+      },
+      "sourceSize": [
+        306,
+        526
+      ],
+      "shadow": {
+        "status": "NOT_APPLICABLE",
+        "reason": "wall mounted, no ground shadow"
+      },
+      "wallProjection": {
+        "status": "OBSERVED",
+        "structuralScore": 100,
+        "samples": [
+          {
+            "density": 1,
+            "fields": {
+              "dimensions": true,
+              "notClipped": true,
+              "coverage": true,
+              "lightOffset": true,
+              "opacity": true
+            },
+            "score": 100,
+            "status": "OBSERVED",
+            "dx": 2.0108886727177584,
+            "dy": 2.462971883356559,
+            "peak": 76,
+            "alphaRatio": 0.299104352137268,
+            "edge": 0
+          },
+          {
+            "density": 4,
+            "fields": {
+              "dimensions": true,
+              "notClipped": true,
+              "coverage": true,
+              "lightOffset": true,
+              "opacity": true
+            },
+            "score": 100,
+            "status": "OBSERVED",
+            "dx": 2.0065347929452884,
+            "dy": 2.484288879785204,
+            "peak": 76,
+            "alphaRatio": 0.2993026767995883,
+            "edge": 0
+          }
+        ]
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "id": "dot-wh-guild-notice",
+      "name": "white",
+      "status": "FAIL",
+      "score": 30,
+      "fields": {
+        "dimensions": true,
+        "matte": false,
+        "anchored": false,
+        "registered": false,
+        "sourceNative": true
+      }
+    },
+    {
+      "id": "dot-wh-guild-notice",
+      "name": "shift",
+      "status": "FAIL",
+      "score": 55,
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": false,
+        "registered": false,
+        "sourceNative": true
+      }
+    },
+    {
+      "id": "dot-wh-guild-notice",
+      "name": "insufficient",
+      "status": "FAIL",
+      "score": 90,
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": false
+      }
+    },
+    {
+      "id": "dot-wh-guild-notice",
+      "name": "reverse-wall-shadow",
+      "status": "FAIL",
+      "score": 80,
+      "fields": {
+        "dimensions": true,
+        "notClipped": true,
+        "coverage": true,
+        "lightOffset": false,
+        "opacity": true
+      }
+    },
+    {
+      "id": "dot-wh-guild-notice",
+      "name": "missing-wall-shadow",
+      "status": "FAIL",
+      "score": 40,
+      "fields": {
+        "dimensions": true,
+        "notClipped": true,
+        "coverage": false,
+        "lightOffset": false,
+        "opacity": false
+      }
+    },
+    {
+      "id": "dot-wh-herb-garland",
+      "name": "white",
+      "status": "FAIL",
+      "score": 30,
+      "fields": {
+        "dimensions": true,
+        "matte": false,
+        "anchored": false,
+        "registered": false,
+        "sourceNative": true
+      }
+    },
+    {
+      "id": "dot-wh-herb-garland",
+      "name": "shift",
+      "status": "FAIL",
+      "score": 55,
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": false,
+        "registered": false,
+        "sourceNative": true
+      }
+    },
+    {
+      "id": "dot-wh-herb-garland",
+      "name": "insufficient",
+      "status": "FAIL",
+      "score": 90,
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": false
+      }
+    },
+    {
+      "id": "dot-wh-herb-garland",
+      "name": "reverse-wall-shadow",
+      "status": "FAIL",
+      "score": 80,
+      "fields": {
+        "dimensions": true,
+        "notClipped": true,
+        "coverage": true,
+        "lightOffset": false,
+        "opacity": true
+      }
+    },
+    {
+      "id": "dot-wh-herb-garland",
+      "name": "missing-wall-shadow",
+      "status": "FAIL",
+      "score": 40,
+      "fields": {
+        "dimensions": true,
+        "notClipped": true,
+        "coverage": false,
+        "lightOffset": false,
+        "opacity": false
+      }
+    },
+    {
+      "id": "dot-wh-scribe-scroll",
+      "name": "white",
+      "status": "FAIL",
+      "score": 30,
+      "fields": {
+        "dimensions": true,
+        "matte": false,
+        "anchored": false,
+        "registered": false,
+        "sourceNative": true
+      }
+    },
+    {
+      "id": "dot-wh-scribe-scroll",
+      "name": "shift",
+      "status": "FAIL",
+      "score": 55,
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": false,
+        "registered": false,
+        "sourceNative": true
+      }
+    },
+    {
+      "id": "dot-wh-scribe-scroll",
+      "name": "insufficient",
+      "status": "FAIL",
+      "score": 90,
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": false
+      }
+    },
+    {
+      "id": "dot-wh-scribe-scroll",
+      "name": "reverse-wall-shadow",
+      "status": "FAIL",
+      "score": 80,
+      "fields": {
+        "dimensions": true,
+        "notClipped": true,
+        "coverage": true,
+        "lightOffset": false,
+        "opacity": true
+      }
+    },
+    {
+      "id": "dot-wh-scribe-scroll",
+      "name": "missing-wall-shadow",
+      "status": "FAIL",
+      "score": 40,
+      "fields": {
+        "dimensions": true,
+        "notClipped": true,
+        "coverage": false,
+        "lightOffset": false,
+        "opacity": false
+      }
+    },
+    {
+      "id": "dot-wh-brass-lantern",
+      "name": "white",
+      "status": "FAIL",
+      "score": 30,
+      "fields": {
+        "dimensions": true,
+        "matte": false,
+        "anchored": false,
+        "registered": false,
+        "sourceNative": true
+      }
+    },
+    {
+      "id": "dot-wh-brass-lantern",
+      "name": "shift",
+      "status": "FAIL",
+      "score": 55,
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": false,
+        "registered": false,
+        "sourceNative": true
+      }
+    },
+    {
+      "id": "dot-wh-brass-lantern",
+      "name": "insufficient",
+      "status": "FAIL",
+      "score": 90,
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": false
+      }
+    },
+    {
+      "id": "dot-wh-brass-lantern",
+      "name": "reverse-wall-shadow",
+      "status": "FAIL",
+      "score": 80,
+      "fields": {
+        "dimensions": true,
+        "notClipped": true,
+        "coverage": true,
+        "lightOffset": false,
+        "opacity": true
+      }
+    },
+    {
+      "id": "dot-wh-brass-lantern",
+      "name": "missing-wall-shadow",
+      "status": "FAIL",
+      "score": 40,
+      "fields": {
+        "dimensions": true,
+        "notClipped": true,
+        "coverage": false,
+        "lightOffset": false,
+        "opacity": false
+      }
+    }
+  ],
+  "nativeAtoms": [
+    {
+      "id": "dot-wh-guild-notice",
+      "nativePixelsExact": true,
+      "shadowPixelsExact": true
+    },
+    {
+      "id": "dot-wh-herb-garland",
+      "nativePixelsExact": true,
+      "shadowPixelsExact": true
+    },
+    {
+      "id": "dot-wh-scribe-scroll",
+      "nativePixelsExact": true,
+      "shadowPixelsExact": true
+    },
+    {
+      "id": "dot-wh-brass-lantern",
+      "nativePixelsExact": true,
+      "shadowPixelsExact": true
+    }
+  ],
+  "layouts": [
+    {
+      "id": "dot-wh-guild-notice",
+      "wall": "frame",
+      "unchangedOpaqueObjectPixels": 6429,
+      "changed": 2068,
+      "darkened": 2041,
+      "opaqueChanged": 0
+    },
+    {
+      "id": "dot-wh-guild-notice",
+      "wall": "stone",
+      "unchangedOpaqueObjectPixels": 6429,
+      "changed": 2111,
+      "darkened": 2088,
+      "opaqueChanged": 0
+    },
+    {
+      "id": "dot-wh-herb-garland",
+      "wall": "frame",
+      "unchangedOpaqueObjectPixels": 1648,
+      "changed": 5011,
+      "darkened": 4971,
+      "opaqueChanged": 0
+    },
+    {
+      "id": "dot-wh-herb-garland",
+      "wall": "stone",
+      "unchangedOpaqueObjectPixels": 1648,
+      "changed": 4955,
+      "darkened": 4940,
+      "opaqueChanged": 0
+    },
+    {
+      "id": "dot-wh-scribe-scroll",
+      "wall": "frame",
+      "unchangedOpaqueObjectPixels": 4911,
+      "changed": 2460,
+      "darkened": 2451,
+      "opaqueChanged": 0
+    },
+    {
+      "id": "dot-wh-scribe-scroll",
+      "wall": "stone",
+      "unchangedOpaqueObjectPixels": 4911,
+      "changed": 2434,
+      "darkened": 2425,
+      "opaqueChanged": 0
+    },
+    {
+      "id": "dot-wh-brass-lantern",
+      "wall": "frame",
+      "unchangedOpaqueObjectPixels": 2051,
+      "changed": 2239,
+      "darkened": 2229,
+      "opaqueChanged": 0
+    },
+    {
+      "id": "dot-wh-brass-lantern",
+      "wall": "stone",
+      "unchangedOpaqueObjectPixels": 2051,
+      "changed": 2201,
+      "darkened": 2196,
+      "opaqueChanged": 0
+    }
+  ],
+  "batch": "07d5919b62e9c1a7",
+  "measuredMs": 118.44295899999999
+}

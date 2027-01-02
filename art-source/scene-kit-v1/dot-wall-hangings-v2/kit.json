@@ -1,0 +1,635 @@
+{
+  "schema": 1,
+  "seed": 20270102,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-wh-guild-notice",
+        "label": "公会告示板",
+        "group": "原子 · 室内墙挂",
+        "slot": "wall-hanging",
+        "material": "original fantasy art",
+        "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/guild-notice-4x.png"
+      },
+      {
+        "id": "wh-sh-guild-notice",
+        "label": "公会告示板墙面阴影",
+        "group": "原子 · 墙面投影",
+        "slot": "wall-shadow",
+        "material": "original fantasy art",
+        "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/shadows/guild-notice-4x.png"
+      },
+      {
+        "id": "dot-wh-herb-garland",
+        "label": "悬挂药草束",
+        "group": "原子 · 室内墙挂",
+        "slot": "wall-hanging",
+        "material": "original fantasy art",
+        "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/herb-garland-4x.png"
+      },
+      {
+        "id": "wh-sh-herb-garland",
+        "label": "悬挂药草束墙面阴影",
+        "group": "原子 · 墙面投影",
+        "slot": "wall-shadow",
+        "material": "original fantasy art",
+        "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/shadows/herb-garland-4x.png"
+      },
+      {
+        "id": "dot-wh-scribe-scroll",
+        "label": "卷轴展示架",
+        "group": "原子 · 室内墙挂",
+        "slot": "wall-hanging",
+        "material": "original fantasy art",
+        "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/scribe-scroll-4x.png"
+      },
+      {
+        "id": "wh-sh-scribe-scroll",
+        "label": "卷轴展示架墙面阴影",
+        "group": "原子 · 墙面投影",
+        "slot": "wall-shadow",
+        "material": "original fantasy art",
+        "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/shadows/scribe-scroll-4x.png"
+      },
+      {
+        "id": "dot-wh-brass-lantern",
+        "label": "黄铜吊灯",
+        "group": "原子 · 室内墙挂",
+        "slot": "wall-hanging",
+        "material": "original fantasy art",
+        "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/brass-lantern-4x.png"
+      },
+      {
+        "id": "wh-sh-brass-lantern",
+        "label": "黄铜吊灯墙面阴影",
+        "group": "原子 · 墙面投影",
+        "slot": "wall-shadow",
+        "material": "original fantasy art",
+        "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/shadows/brass-lantern-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-wh-guild-notice-frame-off",
+        "label": "公会告示板 · frame · off",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-guild-notice",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-guild-notice-frame-on",
+        "label": "公会告示板 · frame · on",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "wh-sh-guild-notice",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-guild-notice",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-guild-notice-stone-off",
+        "label": "公会告示板 · stone · off",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-guild-notice",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-guild-notice-stone-on",
+        "label": "公会告示板 · stone · on",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "wh-sh-guild-notice",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-guild-notice",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-herb-garland-frame-off",
+        "label": "悬挂药草束 · frame · off",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-herb-garland",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-herb-garland-frame-on",
+        "label": "悬挂药草束 · frame · on",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "wh-sh-herb-garland",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-herb-garland",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-herb-garland-stone-off",
+        "label": "悬挂药草束 · stone · off",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-herb-garland",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-herb-garland-stone-on",
+        "label": "悬挂药草束 · stone · on",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "wh-sh-herb-garland",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-herb-garland",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-scribe-scroll-frame-off",
+        "label": "卷轴展示架 · frame · off",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-scribe-scroll",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-scribe-scroll-frame-on",
+        "label": "卷轴展示架 · frame · on",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "wh-sh-scribe-scroll",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-scribe-scroll",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-scribe-scroll-stone-off",
+        "label": "卷轴展示架 · stone · off",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-scribe-scroll",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-scribe-scroll-stone-on",
+        "label": "卷轴展示架 · stone · on",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "wh-sh-scribe-scroll",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-scribe-scroll",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-brass-lantern-frame-off",
+        "label": "黄铜吊灯 · frame · off",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-brass-lantern",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-brass-lantern-frame-on",
+        "label": "黄铜吊灯 · frame · on",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "frame",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "wh-sh-brass-lantern",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-brass-lantern",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-brass-lantern-stone-off",
+        "label": "黄铜吊灯 · stone · off",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-brass-lantern",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-wh-brass-lantern-stone-on",
+        "label": "黄铜吊灯 · stone · on",
+        "group": "原子 · 墙挂组合",
+        "slot": "decorated-wall",
+        "w": 4,
+        "h": 3,
+        "parts": [
+          {
+            "ref": "stone",
+            "box": [
+              0,
+              0,
+              4,
+              3
+            ],
+            "swap": false
+          },
+          {
+            "ref": "wh-sh-brass-lantern",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-wh-brass-lantern",
+            "box": [
+              0.7,
+              0.15,
+              2.6,
+              2.6
+            ],
+            "swap": false
+          }
+        ]
+      }
+    ]
+  }
+}

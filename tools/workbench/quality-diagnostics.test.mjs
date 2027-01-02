@@ -82,3 +82,11 @@ test('fountain water evidence is supplementary, requires actual direction and fr
  writeFileSync(join(f.root,rel[5]),readFileSync('art-source/'+rel[5]));writeFileSync(join(f.root,rel[4]),'unrelated');assert.match(row().summary,/PENDING/);
  }finally{f.clean();}
 });
+test('four real wall projection candidates extend forty preserved rows, with no ground shadows or fabricated missing wall evidence',()=>{
+ const f=fixture();try {
+ const rel=['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json'].map(x=>'scene-kit-v1/'+x);
+ for(const p of rel){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const r=diagnosticRepository(f.root),d=r.detail('props');assert.equal(d.total,44);assert.equal(d.failed,2);assert(d.rows.slice(-4).every(x=>x.score===100&&/无地面阴影.*墙面独立投影 100/.test(x.summary)));
+ const last=join(f.root,rel.at(-1)),data=JSON.parse(readFileSync(last));data.rows.at(-1).wallProjection.samples[0].fields.lightOffset=false;writeFileSync(last,JSON.stringify(data));assert.equal(r.detail('props').total,40);
+ }finally{f.clean()}
+});
