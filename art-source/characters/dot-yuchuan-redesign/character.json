@@ -1,0 +1,37 @@
+{
+  "id": "dot-yuchuan-redesign",
+  "name": "榆川",
+  "role": "修桥人·溪岸",
+  "body": "sturdy",
+  "standard": "S0",
+  "host": "creek_bridgekeeper",
+  "targetHeads": 3.5,
+  "ratioTolerance": 0.08,
+  "gender": "male",
+  "age": "adult",
+  "status": "candidate",
+  "constrainOccludedScalp": true,
+  "hasHat": false,
+  "compareOriginal": true,
+  "fillOriginalForegroundGaps": true,
+  "fillOriginalMatteHoles": true,
+  "matteRecoveryMax": 215,
+  "identityScalpDetail": true,
+  "allowIdentityJawVariation": true,
+  "identityHeadRefinement": true,
+  "pruneHiddenOnlyComponents": true,
+  "preserveBaldSourceTexture": true,
+  "registerBaldFeatures": true,
+  "rearChinFromNeck": true,
+  "useSemanticHeadOwnership": true,
+  "disableNearestSkinBlend": true,
+  "neckAnchors": {
+    "up": [
+      1540,
+      293,
+      76,
+      20
+    ]
+  },
+  "fillHiddenCollar": true
+}

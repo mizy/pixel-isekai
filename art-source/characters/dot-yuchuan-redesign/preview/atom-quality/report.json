@@ -1,0 +1,1182 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-yuchuan-redesign-face",
+    "hair/dot-yuchuan-redesign-hair",
+    "coat/dot-yuchuan-redesign-coat",
+    "skirt/dot-yuchuan-redesign-skirt",
+    "socks/dot-yuchuan-redesign-socks",
+    "shoes/dot-yuchuan-redesign-shoes"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "4ee502c865cfde0387451dca657772f977687c08",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-yuchuan-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-yuchuan-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-yuchuan-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-yuchuan-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-yuchuan-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-yuchuan-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-yuchuan-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 26553,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 10.7
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 27068,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 51,
+            "contrast": 9.82
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 28051,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 8.96
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 27029,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 7.97
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 27606,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 48,
+            "contrast": 7.13
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-yuchuan-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            490,
+            508,
+            516,
+            495,
+            515,
+            495,
+            516,
+            507
+          ],
+          [
+            383,
+            394,
+            405,
+            388,
+            405,
+            388,
+            405,
+            394
+          ]
+        ],
+        "differences": [
+          [
+            572,
+            589,
+            599,
+            580,
+            569,
+            580,
+            599,
+            589
+          ],
+          [
+            416,
+            420,
+            449,
+            434,
+            421,
+            434,
+            449,
+            420
+          ]
+        ],
+        "durationMs": 540.4206400000003,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-yuchuan-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 15457,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 19,
+            "contrast": 14.21
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 20169,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 40,
+            "contrast": 12.53
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 24778,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 45,
+            "contrast": 10.37
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 31281,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 3,
+            "fringe": 0,
+            "edge": 38,
+            "contrast": 10.04
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 33568,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 10.9
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-yuchuan-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            269,
+            353,
+            435,
+            547,
+            582,
+            547,
+            435,
+            353
+          ],
+          [
+            207,
+            271,
+            330,
+            413,
+            451,
+            413,
+            330,
+            271
+          ]
+        ],
+        "differences": [
+          [
+            269,
+            353,
+            435,
+            547,
+            582,
+            547,
+            435,
+            353
+          ],
+          [
+            207,
+            271,
+            330,
+            413,
+            451,
+            413,
+            330,
+            271
+          ]
+        ],
+        "durationMs": 284.9089220000001,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-yuchuan-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 35195,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 18,
+            "contrast": 16.1
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 8944,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 11.82
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 6187,
+            "soft": 19,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 15.55
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 8162,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 23,
+            "contrast": 12.3
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 5734,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 16.14
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 36468,
+            "soft": 176,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 48,
+            "contrast": 15.93
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 6727,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 11.86
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 4819,
+            "soft": 7,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 17,
+            "contrast": 17.72
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 11929,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 10.49
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 6548,
+            "soft": 21,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 14.69
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 33467,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 21,
+            "contrast": 15.29
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 12272,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 8.52
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 6521,
+            "soft": 27,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 7.31
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 12272,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 8.52
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 6107,
+            "soft": 25,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 7.58
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 32951,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 12.67
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 7885,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 18,
+            "contrast": 11.22
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 4640,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 18.39
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 10675,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 25,
+            "contrast": 11.3
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 5957,
+            "soft": 14,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 16.14
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 38205,
+            "soft": 44,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 52,
+            "contrast": 11.33
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 8827,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 30,
+            "contrast": 10.78
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 5225,
+            "soft": 15,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 16.51
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 8764,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 11.27
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 5723,
+            "soft": 9,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 48,
+            "contrast": 16.21
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-yuchuan-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            610,
+            606,
+            414,
+            475,
+            628,
+            475,
+            414,
+            606
+          ],
+          [
+            537,
+            488,
+            397,
+            410,
+            552,
+            410,
+            397,
+            488
+          ]
+        ],
+        "differences": [
+          [
+            724,
+            701,
+            487,
+            553,
+            744,
+            553,
+            487,
+            701
+          ],
+          [
+            598,
+            568,
+            412,
+            451,
+            588,
+            451,
+            412,
+            568
+          ]
+        ],
+        "durationMs": 493.08548299999984,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-yuchuan-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 30588,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 79,
+            "contrast": 15.55
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 28088,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 64,
+            "contrast": 14.94
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 26050,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 58,
+            "contrast": 14.47
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 25464,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 251,
+            "contrast": 12.71
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 31023,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 106,
+            "contrast": 13.58
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-yuchuan-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            292,
+            267,
+            239,
+            254,
+            282,
+            254,
+            239,
+            267
+          ],
+          [
+            298,
+            316,
+            241,
+            256,
+            308,
+            256,
+            241,
+            316
+          ]
+        ],
+        "differences": [
+          [
+            290,
+            277,
+            242,
+            252,
+            282,
+            252,
+            243,
+            277
+          ],
+          [
+            321,
+            339,
+            241,
+            287,
+            334,
+            287,
+            241,
+            339
+          ]
+        ],
+        "durationMs": 339.71336299999984,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-yuchuan-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 21751,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 147,
+            "contrast": 9.98
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 22219,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 114,
+            "contrast": 10.21
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 16638,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 183,
+            "contrast": 8.49
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 7633,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 92,
+            "contrast": 7
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 17600,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 181,
+            "contrast": 10.4
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 10679,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 100,
+            "contrast": 9.21
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 28287,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 309,
+            "contrast": 10.11
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 14362,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 162,
+            "contrast": 9.27
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 28287,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 309,
+            "contrast": 10.13
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 14362,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 162,
+            "contrast": 9.26
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 14720,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 156,
+            "contrast": 8.31
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 7524,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 89,
+            "contrast": 7.57
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 18173,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 214,
+            "contrast": 10.66
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 10799,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 137,
+            "contrast": 9.33
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 21978,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 119,
+            "contrast": 9.24
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 22150,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 125,
+            "contrast": 9.37
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-yuchuan-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            282,
+            328,
+            423,
+            200,
+            282,
+            201,
+            423,
+            328
+          ],
+          [
+            313,
+            329,
+            472,
+            211,
+            312,
+            211,
+            472,
+            329
+          ]
+        ],
+        "differences": [
+          [
+            457,
+            557,
+            631,
+            366,
+            455,
+            367,
+            632,
+            557
+          ],
+          [
+            390,
+            454,
+            593,
+            295,
+            389,
+            295,
+            593,
+            454
+          ]
+        ],
+        "durationMs": 288.9597050000002,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-yuchuan-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 6942,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 106,
+            "contrast": 13.88
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 6863,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 102,
+            "contrast": 13.88
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 7939,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 88,
+            "contrast": 11.32
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 8414,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 96,
+            "contrast": 12.91
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 10450,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 112,
+            "contrast": 12.11
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 10450,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 112,
+            "contrast": 12.18
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 6436,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 59,
+            "contrast": 8.47
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 9558,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 115,
+            "contrast": 11.49
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 7982,
+            "soft": 164,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 122,
+            "contrast": 10.93
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 8004,
+            "soft": 177,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 147,
+            "contrast": 10.31
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-yuchuan-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            114,
+            173,
+            214,
+            128,
+            129,
+            128,
+            214,
+            173
+          ],
+          [
+            116,
+            172,
+            213,
+            129,
+            143,
+            129,
+            212,
+            172
+          ]
+        ],
+        "differences": [
+          [
+            198,
+            254,
+            244,
+            191,
+            196,
+            191,
+            244,
+            254
+          ],
+          [
+            117,
+            184,
+            223,
+            145,
+            145,
+            145,
+            222,
+            184
+          ]
+        ],
+        "durationMs": 262.65058300000055,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 6
+    },
+    "assetCount": 6,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}
