@@ -1,0 +1,39 @@
+{
+  "id": "dot-tiya-redesign",
+  "name": "缇雅",
+  "role": "晒网人·月影湖",
+  "body": "female",
+  "standard": "F0",
+  "host": "lake_watcher",
+  "targetHeads": 3.5,
+  "ratioTolerance": 0.08,
+  "gender": "female",
+  "age": "adult",
+  "status": "candidate",
+  "constrainOccludedScalp": true,
+  "hasHat": false,
+  "compareOriginal": true,
+  "fillOriginalForegroundGaps": true,
+  "fillOriginalMatteHoles": true,
+  "matteRecoveryMax": 215,
+  "identityScalpDetail": true,
+  "allowIdentityJawVariation": true,
+  "identityHeadRefinement": true,
+  "pruneHiddenOnlyComponents": true,
+  "preserveBaldSourceTexture": true,
+  "registerBaldFeatures": true,
+  "rearChinFromNeck": true,
+  "useSemanticHeadOwnership": true,
+  "disableNearestSkinBlend": true,
+  "hasCapeOverlay": true,
+  "fillHairCoveredGarments": true,
+  "neckAnchors": {
+    "up": [
+      1542,
+      291,
+      68,
+      24
+    ]
+  },
+  "fillHiddenCollar": true
+}

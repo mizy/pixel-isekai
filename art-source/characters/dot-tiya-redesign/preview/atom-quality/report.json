@@ -1,0 +1,1182 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-tiya-redesign-face",
+    "hair/dot-tiya-redesign-hair",
+    "coat/dot-tiya-redesign-coat",
+    "skirt/dot-tiya-redesign-skirt",
+    "socks/dot-tiya-redesign-socks",
+    "shoes/dot-tiya-redesign-shoes"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "f2ae4dd26f1449c806d3b63838b5bbcc88deeb6e",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-tiya-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-tiya-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-tiya-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-tiya-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-tiya-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-tiya-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-tiya-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 35630,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 70,
+            "contrast": 6.85
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 37924,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 79,
+            "contrast": 5.89
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 38094,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 68,
+            "contrast": 4.56
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 36738,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 116,
+            "contrast": 3.63
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 36978,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 106,
+            "contrast": 3.38
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-tiya-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            629,
+            668,
+            679,
+            648,
+            638,
+            648,
+            679,
+            667
+          ],
+          [
+            490,
+            527,
+            530,
+            511,
+            513,
+            511,
+            530,
+            527
+          ]
+        ],
+        "differences": [
+          [
+            555,
+            542,
+            517,
+            507,
+            478,
+            507,
+            517,
+            541
+          ],
+          [
+            308,
+            382,
+            480,
+            420,
+            397,
+            420,
+            480,
+            382
+          ]
+        ],
+        "durationMs": 644.409952,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-tiya-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 39583,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 18,
+            "contrast": 14.4
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 41262,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 19,
+            "contrast": 14.05
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 44487,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 45,
+            "contrast": 11.49
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 53068,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 25,
+            "contrast": 11.3
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 52625,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 32,
+            "contrast": 10.61
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-tiya-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            618,
+            629,
+            684,
+            815,
+            805,
+            815,
+            684,
+            629
+          ],
+          [
+            465,
+            489,
+            524,
+            621,
+            617,
+            621,
+            524,
+            489
+          ]
+        ],
+        "differences": [
+          [
+            618,
+            629,
+            684,
+            815,
+            805,
+            815,
+            684,
+            629
+          ],
+          [
+            465,
+            489,
+            524,
+            621,
+            617,
+            621,
+            524,
+            489
+          ]
+        ],
+        "durationMs": 310.90126899999996,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-tiya-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 15694,
+            "soft": 44,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 17.84
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 6654,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 17,
+            "contrast": 16.46
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 2524,
+            "soft": 10,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 36,
+            "contrast": 27.6
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 6286,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 16.98
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 2515,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 1,
+            "edge": 43,
+            "contrast": 27.4
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 14114,
+            "soft": 80,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 8,
+            "contrast": 18.7
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 5700,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 12,
+            "contrast": 18.21
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 1774,
+            "soft": 10,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 11,
+            "contrast": 27.13
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 7551,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 15.95
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 2800,
+            "soft": 20,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 25,
+            "contrast": 26.7
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 9649,
+            "soft": 183,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 17.58
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 8785,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 15.02
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 2830,
+            "soft": 29,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 16.04
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 7941,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 14.86
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 2623,
+            "soft": 24,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 16.11
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 10542,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 9.74
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 6675,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 17,
+            "contrast": 15.66
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 2229,
+            "soft": 7,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 21,
+            "contrast": 27.24
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 7884,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 9,
+            "contrast": 14.86
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 2446,
+            "soft": 14,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 24.66
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 15673,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 10,
+            "contrast": 10.91
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 7732,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 16.74
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 2507,
+            "soft": 10,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 18,
+            "contrast": 28.2
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 6773,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 22,
+            "contrast": 17.51
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 2390,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 21,
+            "contrast": 29.14
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-tiya-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            308,
+            312,
+            208,
+            253,
+            268,
+            253,
+            208,
+            312
+          ],
+          [
+            269,
+            266,
+            193,
+            208,
+            232,
+            208,
+            193,
+            266
+          ]
+        ],
+        "differences": [
+          [
+            692,
+            667,
+            482,
+            565,
+            703,
+            565,
+            482,
+            667
+          ],
+          [
+            483,
+            488,
+            339,
+            403,
+            463,
+            402,
+            339,
+            488
+          ]
+        ],
+        "durationMs": 569.4135829999996,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-tiya-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 42315,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 88,
+            "contrast": 17.05
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 41169,
+            "soft": 0,
+            "isolated": 1,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 70,
+            "contrast": 17.63
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 37699,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 81,
+            "contrast": 18.78
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 40084,
+            "soft": 0,
+            "isolated": 1,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 69,
+            "contrast": 17.58
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 41696,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 67,
+            "contrast": 17.91
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-tiya-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            447,
+            465,
+            403,
+            448,
+            472,
+            448,
+            403,
+            466
+          ],
+          [
+            445,
+            535,
+            405,
+            433,
+            449,
+            433,
+            405,
+            535
+          ]
+        ],
+        "differences": [
+          [
+            451,
+            481,
+            412,
+            464,
+            482,
+            464,
+            412,
+            482
+          ],
+          [
+            448,
+            537,
+            405,
+            435,
+            452,
+            435,
+            405,
+            537
+          ]
+        ],
+        "durationMs": 362.86470199999985,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-tiya-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 18639,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 85,
+            "contrast": 7.85
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 17662,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 69,
+            "contrast": 7.3
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 14454,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 122,
+            "contrast": 6.86
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 5493,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 91,
+            "contrast": 6.42
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 16503,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 118,
+            "contrast": 6.98
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 6394,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 86,
+            "contrast": 8.98
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 19546,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 128,
+            "contrast": 7.87
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 6589,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 96,
+            "contrast": 7.64
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 19546,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 128,
+            "contrast": 7.88
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 6589,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 96,
+            "contrast": 7.66
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 16174,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 115,
+            "contrast": 5.5
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 5949,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 57,
+            "contrast": 7.26
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 15141,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 107,
+            "contrast": 6.85
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 6051,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 71,
+            "contrast": 7.97
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 18416,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 116,
+            "contrast": 7.18
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 18224,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 184,
+            "contrast": 6.73
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-tiya-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            208,
+            265,
+            332,
+            212,
+            239,
+            213,
+            332,
+            265
+          ],
+          [
+            208,
+            277,
+            349,
+            206,
+            206,
+            205,
+            349,
+            277
+          ]
+        ],
+        "differences": [
+          [
+            392,
+            485,
+            550,
+            378,
+            415,
+            379,
+            550,
+            485
+          ],
+          [
+            324,
+            402,
+            514,
+            296,
+            327,
+            296,
+            514,
+            402
+          ]
+        ],
+        "durationMs": 350.09029400000054,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-tiya-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 5104,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 79,
+            "contrast": 16.43
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 5026,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 17.03
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 5954,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 55,
+            "contrast": 13.56
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 6473,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 77,
+            "contrast": 14.26
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 7990,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 71,
+            "contrast": 13.87
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 7990,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 71,
+            "contrast": 13.89
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 5826,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 11.43
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 7200,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 33,
+            "contrast": 13.34
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 6081,
+            "soft": 140,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 128,
+            "contrast": 13.08
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 6089,
+            "soft": 146,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 108,
+            "contrast": 12.55
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-tiya-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            98,
+            157,
+            203,
+            127,
+            122,
+            127,
+            203,
+            157
+          ],
+          [
+            98,
+            160,
+            196,
+            128,
+            127,
+            128,
+            196,
+            159
+          ]
+        ],
+        "differences": [
+          [
+            165,
+            243,
+            244,
+            178,
+            183,
+            178,
+            244,
+            243
+          ],
+          [
+            120,
+            168,
+            201,
+            139,
+            133,
+            139,
+            201,
+            167
+          ]
+        ],
+        "durationMs": 256.12024199999996,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 6
+    },
+    "assetCount": 6,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}
