@@ -1,0 +1,745 @@
+{
+  "schema": "scene-assembly-v1",
+  "parts": [
+    {
+      "id": "pilot-chest-lid-open",
+      "art": "lid-open",
+      "material": "jade-oak-silver",
+      "family": "chest-lid",
+      "support": "hinge",
+      "facing": "front",
+      "logicalSize": [
+        64,
+        64
+      ],
+      "plug": [
+        32,
+        20
+      ],
+      "anchor": [
+        32,
+        20
+      ],
+      "footprint": [
+        50,
+        16
+      ]
+    },
+    {
+      "id": "pilot-chest-body",
+      "art": "body",
+      "material": "jade-oak-silver",
+      "family": "chest-body",
+      "support": "ground",
+      "facing": "front",
+      "logicalSize": [
+        64,
+        64
+      ],
+      "plug": [
+        32,
+        58
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "footprint": [
+        50,
+        17
+      ]
+    },
+    {
+      "id": "pilot-chest-lid-closed",
+      "art": "lid-closed",
+      "material": "jade-oak-silver",
+      "family": "chest-lid",
+      "support": "hinge",
+      "facing": "front",
+      "logicalSize": [
+        64,
+        64
+      ],
+      "plug": [
+        32,
+        20
+      ],
+      "anchor": [
+        32,
+        20
+      ],
+      "footprint": [
+        50,
+        16
+      ]
+    }
+  ],
+  "recipe": {
+    "id": "pilot-chest",
+    "logicalSize": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "sortPoint": [
+      32,
+      56
+    ],
+    "facing": "front",
+    "footprint": [
+      -25,
+      -17,
+      50,
+      19
+    ],
+    "collision": [
+      [
+        -25,
+        -17,
+        50,
+        19
+      ]
+    ],
+    "walkable": [],
+    "surfaces": [],
+    "interactionPoints": [
+      {
+        "id": "operate",
+        "point": [
+          0,
+          6
+        ]
+      }
+    ],
+    "mounts": [
+      {
+        "id": "lid-open",
+        "family": "chest-lid",
+        "support": "hinge",
+        "facing": "front",
+        "point": [
+          32,
+          20
+        ],
+        "maxSize": [
+          64,
+          64
+        ],
+        "maxFootprint": [
+          50,
+          16
+        ],
+        "acceptedIds": [
+          "pilot-chest-lid-open"
+        ],
+        "optional": true
+      },
+      {
+        "id": "body",
+        "family": "chest-body",
+        "support": "ground",
+        "facing": "front",
+        "point": [
+          32,
+          58
+        ],
+        "maxSize": [
+          64,
+          64
+        ],
+        "maxFootprint": [
+          50,
+          17
+        ],
+        "acceptedIds": [
+          "pilot-chest-body"
+        ],
+        "optional": false
+      },
+      {
+        "id": "lid-closed",
+        "family": "chest-lid",
+        "support": "hinge",
+        "facing": "front",
+        "point": [
+          32,
+          20
+        ],
+        "maxSize": [
+          64,
+          64
+        ],
+        "maxFootprint": [
+          50,
+          16
+        ],
+        "acceptedIds": [
+          "pilot-chest-lid-closed"
+        ],
+        "optional": true
+      }
+    ],
+    "layers": [
+      {
+        "id": "lid-open",
+        "mount": "lid-open",
+        "z": 0,
+        "swap": false
+      },
+      {
+        "id": "body",
+        "mount": "body",
+        "z": 1,
+        "swap": false
+      },
+      {
+        "id": "lid-closed",
+        "mount": "lid-closed",
+        "z": 2,
+        "swap": false
+      }
+    ],
+    "occlusion": [
+      {
+        "id": "lid-open",
+        "phase": "behind"
+      },
+      {
+        "id": "body",
+        "phase": "split"
+      },
+      {
+        "id": "lid-closed",
+        "phase": "front"
+      }
+    ],
+    "variants": [
+      {
+        "id": "open",
+        "assignments": {
+          "body": "pilot-chest-body",
+          "lid-open": "pilot-chest-lid-open",
+          "lid-closed": null
+        }
+      },
+      {
+        "id": "closed",
+        "assignments": {
+          "body": "pilot-chest-body",
+          "lid-open": null,
+          "lid-closed": "pilot-chest-lid-closed"
+        }
+      }
+    ]
+  },
+  "prefabs": [
+    {
+      "id": "pilot-chest-open-room",
+      "label": "石室宝箱 · 开箱",
+      "use": "room",
+      "w": 10,
+      "h": 7,
+      "assembly": {
+        "logicalSize": [
+          160,
+          112
+        ],
+        "anchor": [
+          80,
+          112
+        ],
+        "sortPoint": [
+          80,
+          112
+        ],
+        "worldBounds": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "instances": [
+          {
+            "id": "chest",
+            "origin": [
+              80,
+              82
+            ],
+            "facing": "front",
+            "assemblyId": "pilot-chest",
+            "state": "open"
+          }
+        ]
+      },
+      "parts": [
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            0,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            2.5,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            5,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            7.5,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            0,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            2.5,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            5,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            7.5,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            0,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            2.5,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            5,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            7.5,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            0,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            2.5,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            5,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            7.5,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-open-cast",
+          "box": [
+            3.3125,
+            4.9375,
+            4,
+            0.9375
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-contact",
+          "box": [
+            3.3125,
+            4.875,
+            3.375,
+            0.5
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-open-object",
+          "box": [
+            3,
+            1.5,
+            4,
+            4
+          ],
+          "swap": false
+        }
+      ]
+    },
+    {
+      "id": "pilot-chest-closed-room",
+      "label": "石室宝箱 · 关箱",
+      "use": "room",
+      "w": 10,
+      "h": 7,
+      "assembly": {
+        "logicalSize": [
+          160,
+          112
+        ],
+        "anchor": [
+          80,
+          112
+        ],
+        "sortPoint": [
+          80,
+          112
+        ],
+        "worldBounds": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "instances": [
+          {
+            "id": "chest",
+            "origin": [
+              80,
+              82
+            ],
+            "facing": "front",
+            "assemblyId": "pilot-chest",
+            "state": "closed"
+          }
+        ]
+      },
+      "parts": [
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            0,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            2.5,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            5,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            7.5,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            0,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            2.5,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            5,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            7.5,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            0,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            2.5,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            5,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            7.5,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            0,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            2.5,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            5,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-floor",
+          "box": [
+            7.5,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-closed-cast",
+          "box": [
+            3.3125,
+            4.9375,
+            3.875,
+            0.8125
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-contact",
+          "box": [
+            3.3125,
+            4.875,
+            3.375,
+            0.5
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-chest-closed-object",
+          "box": [
+            3,
+            1.5,
+            4,
+            4
+          ],
+          "swap": false
+        }
+      ]
+    }
+  ],
+  "worldProof": {
+    "open": [
+      {
+        "id": "chest",
+        "rect": [
+          55,
+          65,
+          50,
+          19
+        ]
+      }
+    ],
+    "closed": [
+      {
+        "id": "chest",
+        "rect": [
+          55,
+          65,
+          50,
+          19
+        ]
+      }
+    ]
+  },
+  "hinge": [
+    32,
+    20
+  ],
+  "interaction": {
+    "at": [
+      0,
+      6
+    ],
+    "closed": {
+      "verb": "open",
+      "next": "open"
+    },
+    "open": {
+      "verb": "close",
+      "next": "closed"
+    },
+    "scope": "candidate state transitions and stand position only, no game loot/inventory logic"
+  }
+}

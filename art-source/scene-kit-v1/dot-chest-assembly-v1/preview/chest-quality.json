@@ -1,0 +1,108 @@
+{
+  "scope": "candidate two physical end states and stand position; no continuous lid animation, collision/loot/inventory runtime not registered",
+  "batch": "9c3d37e3032ed3f2",
+  "projection": {
+    "value": 1,
+    "ok": true,
+    "actual": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "limit": "≤3°"
+  },
+  "interaction": {
+    "operateOpen": {
+      "ok": true,
+      "state": "open",
+      "verb": "open"
+    },
+    "operateClose": {
+      "ok": true,
+      "state": "closed",
+      "verb": "close"
+    },
+    "invalid": [
+      {
+        "ok": false,
+        "state": "closed",
+        "reason": "collision"
+      },
+      {
+        "ok": false,
+        "state": "closed",
+        "reason": "out-of-reach"
+      },
+      {
+        "ok": false,
+        "state": "unknown",
+        "reason": "invalid"
+      }
+    ]
+  },
+  "hinge": [
+    32,
+    20
+  ],
+  "nativeAnchor": [
+    96,
+    174
+  ],
+  "sharedContact": {
+    "rect": [
+      5,
+      54,
+      54,
+      8
+    ],
+    "art4x": "shadows/chest-contact-4x.png",
+    "art1x": "shadows/chest-contact-1x.png",
+    "peakAlpha": 83,
+    "sourceSha256": "31f9118aedf9ec1ea6a03f429311f4dadae949ec34e365928ca7cfe29047e651"
+  },
+  "stateResults": [
+    {
+      "density": 1,
+      "fixedOpaquePixels": 600,
+      "fixedChanged": 0,
+      "closedMouthCoverage": 1,
+      "mouthPixels": 408,
+      "stateDiff": {
+        "pixels": 1677,
+        "max": 255
+      },
+      "castDiff": {
+        "pixels": 434,
+        "max": 85
+      }
+    },
+    {
+      "density": 3,
+      "fixedOpaquePixels": 5490,
+      "fixedChanged": 0,
+      "closedMouthCoverage": 0.9997276688453159,
+      "mouthPixels": 3672,
+      "stateDiff": {
+        "pixels": 14434,
+        "max": 255
+      },
+      "nativeExact": true
+    },
+    {
+      "density": 4,
+      "fixedOpaquePixels": 10013,
+      "fixedChanged": 0,
+      "closedMouthCoverage": 0.9961703431372549,
+      "mouthPixels": 6528,
+      "stateDiff": {
+        "pixels": 25443,
+        "max": 255
+      },
+      "castDiff": {
+        "pixels": 6884,
+        "max": 85
+      }
+    }
+  ]
+}

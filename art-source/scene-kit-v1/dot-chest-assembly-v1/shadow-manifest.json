@@ -1,0 +1,47 @@
+{
+  "contact": {
+    "rect": [
+      5,
+      54,
+      54,
+      8
+    ],
+    "art4x": "shadows/chest-contact-4x.png",
+    "art1x": "shadows/chest-contact-1x.png",
+    "peakAlpha": 83,
+    "sourceSha256": "31f9118aedf9ec1ea6a03f429311f4dadae949ec34e365928ca7cfe29047e651"
+  },
+  "open": {
+    "rect": [
+      5,
+      55,
+      64,
+      15
+    ],
+    "art4x": "shadows/chest-open-cast-4x.png",
+    "art1x": "shadows/chest-open-cast-1x.png",
+    "peakAlpha": 84,
+    "sourceSha256": "a8bbef790807820661bdd4610f43dd78257c8fbcc8c589ac1db60803c73f6fd7"
+  },
+  "closed": {
+    "rect": [
+      5,
+      55,
+      62,
+      13
+    ],
+    "art4x": "shadows/chest-closed-cast-4x.png",
+    "art1x": "shadows/chest-closed-cast-1x.png",
+    "peakAlpha": 84,
+    "sourceSha256": "389e63b752427dd4ad121c30237aeb344ac5711d5799aa8f592d4b6e22690a46"
+  },
+  "lightDirection": [
+    -1,
+    -1
+  ],
+  "projectedOffset": [
+    0.2,
+    0.16
+  ],
+  "scope": "single fixed contact from true shared body, separate cast from each actual lid state"
+}
