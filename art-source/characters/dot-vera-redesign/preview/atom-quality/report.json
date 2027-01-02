@@ -1,0 +1,1182 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-vera-redesign-face",
+    "hair/dot-vera-redesign-hair",
+    "coat/dot-vera-redesign-coat",
+    "skirt/dot-vera-redesign-skirt",
+    "socks/dot-vera-redesign-socks",
+    "shoes/dot-vera-redesign-shoes"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "6306951d76a764a4965bfcdc061d9dd3908d824a",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-vera-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-vera-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-vera-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-vera-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-vera-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-vera-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-vera-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 28997,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 51,
+            "contrast": 7.83
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 30515,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 95,
+            "contrast": 7.12
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 33510,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 130,
+            "contrast": 5.29
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 31859,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 42,
+            "contrast": 4.09
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 29239,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 86,
+            "contrast": 2.79
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-vera-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            552,
+            614,
+            658,
+            610,
+            582,
+            610,
+            658,
+            614
+          ],
+          [
+            434,
+            480,
+            520,
+            475,
+            461,
+            475,
+            520,
+            480
+          ]
+        ],
+        "differences": [
+          [
+            546,
+            612,
+            697,
+            564,
+            592,
+            564,
+            697,
+            612
+          ],
+          [
+            208,
+            283,
+            397,
+            221,
+            291,
+            221,
+            397,
+            284
+          ]
+        ],
+        "durationMs": 302.96008299999994,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-vera-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 34777,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 19.86
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 37104,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 24,
+            "contrast": 18.32
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 42398,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 36,
+            "contrast": 16.5
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 45791,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 57,
+            "contrast": 17.47
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 49901,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 3,
+            "fringe": 0,
+            "edge": 50,
+            "contrast": 18.14
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-vera-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            593,
+            632,
+            724,
+            789,
+            850,
+            789,
+            724,
+            632
+          ],
+          [
+            452,
+            486,
+            551,
+            593,
+            649,
+            593,
+            551,
+            486
+          ]
+        ],
+        "differences": [
+          [
+            593,
+            632,
+            724,
+            789,
+            850,
+            789,
+            724,
+            632
+          ],
+          [
+            452,
+            486,
+            551,
+            593,
+            649,
+            593,
+            551,
+            486
+          ]
+        ],
+        "durationMs": 169.0001659999998,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-vera-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 15353,
+            "soft": 100,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 4,
+            "contrast": 20.89
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 5593,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 32,
+            "contrast": 22.78
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 3372,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 24.73
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 4844,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 22,
+            "contrast": 23.44
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 3374,
+            "soft": 10,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 11,
+            "contrast": 25.05
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 14304,
+            "soft": 172,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 18,
+            "contrast": 20.57
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 2817,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 13,
+            "contrast": 29.76
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 1672,
+            "soft": 10,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 23,
+            "contrast": 37.95
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 6687,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 22.22
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 3637,
+            "soft": 9,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 21.04
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 9728,
+            "soft": 233,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 14,
+            "edge": 67,
+            "contrast": 21.34
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 7753,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 20.62
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 3977,
+            "soft": 18,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 23,
+            "contrast": 12.24
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 7658,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 20.47
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 3683,
+            "soft": 15,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 23,
+            "contrast": 12.49
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 10940,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 70,
+            "contrast": 14.9
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 4415,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 25,
+            "contrast": 19.65
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 3033,
+            "soft": 7,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 26.13
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 6663,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 25,
+            "contrast": 20.36
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 3472,
+            "soft": 13,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 21,
+            "contrast": 18.28
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 14605,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 14.57
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 5491,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 17,
+            "contrast": 21.98
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 3493,
+            "soft": 10,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 23.77
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 5438,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 16,
+            "contrast": 23.34
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 3433,
+            "soft": 13,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 11,
+            "contrast": 24.48
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-vera-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            362,
+            326,
+            258,
+            264,
+            293,
+            264,
+            258,
+            326
+          ],
+          [
+            324,
+            292,
+            243,
+            209,
+            259,
+            209,
+            243,
+            292
+          ]
+        ],
+        "differences": [
+          [
+            670,
+            669,
+            498,
+            494,
+            709,
+            494,
+            498,
+            669
+          ],
+          [
+            477,
+            497,
+            376,
+            367,
+            463,
+            367,
+            376,
+            497
+          ]
+        ],
+        "durationMs": 243.01087499999994,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-vera-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 37941,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 58,
+            "contrast": 19.05
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 36297,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 30,
+            "contrast": 17.99
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 36576,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 61,
+            "contrast": 15.35
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 36168,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 53,
+            "contrast": 15.5
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 38621,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 56,
+            "contrast": 16.5
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-vera-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            473,
+            476,
+            438,
+            449,
+            490,
+            449,
+            438,
+            476
+          ],
+          [
+            458,
+            526,
+            439,
+            430,
+            471,
+            430,
+            439,
+            526
+          ]
+        ],
+        "differences": [
+          [
+            476,
+            491,
+            438,
+            464,
+            497,
+            464,
+            438,
+            491
+          ],
+          [
+            457,
+            522,
+            439,
+            431,
+            470,
+            431,
+            439,
+            522
+          ]
+        ],
+        "durationMs": 184.83470799999986,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-vera-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 15676,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 199,
+            "contrast": 5.19
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 15349,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 206,
+            "contrast": 5.34
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 14495,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 144,
+            "contrast": 4.6
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 5221,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 61,
+            "contrast": 7.04
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 13910,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 135,
+            "contrast": 4.23
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 5355,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 103,
+            "contrast": 7.16
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 19379,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 168,
+            "contrast": 5.24
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 5919,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 93,
+            "contrast": 7.14
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 19379,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 168,
+            "contrast": 5.23
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 5919,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 93,
+            "contrast": 7.14
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 13582,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 194,
+            "contrast": 4.12
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 5386,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 96,
+            "contrast": 7.21
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 15140,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 132,
+            "contrast": 4.66
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 5526,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 69,
+            "contrast": 7.37
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 16612,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 134,
+            "contrast": 5.47
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 15394,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 122,
+            "contrast": 4.66
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-vera-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            211,
+            254,
+            347,
+            206,
+            228,
+            206,
+            347,
+            254
+          ],
+          [
+            205,
+            271,
+            360,
+            201,
+            210,
+            200,
+            360,
+            272
+          ]
+        ],
+        "differences": [
+          [
+            446,
+            522,
+            656,
+            421,
+            460,
+            421,
+            657,
+            522
+          ],
+          [
+            310,
+            392,
+            550,
+            296,
+            322,
+            295,
+            550,
+            393
+          ]
+        ],
+        "durationMs": 158.57304200000044,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-vera-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 4731,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 73,
+            "contrast": 19.98
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 4732,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 77,
+            "contrast": 19.69
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 5856,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 62,
+            "contrast": 15.42
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 6240,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 46,
+            "contrast": 16.94
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 7818,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 65,
+            "contrast": 15.18
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 7818,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 65,
+            "contrast": 15.2
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 5545,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 44,
+            "contrast": 13.25
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 7105,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 84,
+            "contrast": 14.1
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 5880,
+            "soft": 24,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 120,
+            "contrast": 14.09
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 5907,
+            "soft": 42,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 120,
+            "contrast": 14.04
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-vera-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            110,
+            168,
+            201,
+            127,
+            130,
+            127,
+            201,
+            168
+          ],
+          [
+            106,
+            169,
+            195,
+            132,
+            134,
+            133,
+            196,
+            169
+          ]
+        ],
+        "differences": [
+          [
+            175,
+            244,
+            266,
+            177,
+            202,
+            177,
+            267,
+            244
+          ],
+          [
+            119,
+            171,
+            217,
+            131,
+            139,
+            131,
+            217,
+            171
+          ]
+        ],
+        "durationMs": 136.4418340000002,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 6
+    },
+    "assetCount": 6,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}

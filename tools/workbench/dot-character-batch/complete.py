@@ -28,7 +28,7 @@ sleevePath=D/'standing/completion-sleeves.png';sleeveMaskPath=D/'standing/comple
 sleeveRef=np.array(Image.open(sleevePath).convert('RGBA')) if sleevePath.exists() and sleeveMaskPath.exists() else None
 sleeveRefMask=np.array(Image.open(sleeveMaskPath).convert('RGB')) if sleeveRef is not None else None
 capeMaskPath=D/'standing/mantle-semantic.png'
-capeMask=np.array(Image.open(capeMaskPath).convert('RGB')) if capeMaskPath.exists() else None
+capeMask=np.array(Image.open(capeMaskPath).convert('RGB')) if capeMaskPath.exists() else None;capeVisiblePath=D/'standing/mantle-visible-semantic.png'
 assert source.shape==head.shape==garment.shape==legs.shape, (source.shape,head.shape,garment.shape,legs.shape)
 height,width=source.shape[:2]
 dirs=['down','se','right','ne','up']
@@ -215,7 +215,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    wrong=(visible[k][:,:,3]>0)&(Y<=sp['y']+sp['height'])&(bb>rr+7)&(bb>gg+4)&(rr<130)
    visible['skirt'][wrong]=visible[k][wrong];visible[k][wrong]=0
  if capeMask is not None and config.get('hasCapeOverlay'):
-  split_mantle(capeMask,start,end,owner,visible,blank)
+  split_mantle(np.array(Image.open(capeVisiblePath).convert('RGB')) if capeVisiblePath.exists() else capeMask,start,end,owner,visible,blank,capeVisiblePath.exists())
  full={k:a.copy() for k,a in visible.items()};hidden={k:zero.copy() for k in visible}
  def add(k,allowed,reference):
   if k not in full:full[k]=blank();hidden[k]=zero.copy()
@@ -493,7 +493,7 @@ board=Image.new('RGBA',(width,height*2),'#d8d8d8');board.alpha_composite(Image.f
 for d in dirs:
  p=parts[d];board.alpha_composite(Image.open(D/'preview'/(d+'-reassembled.png')).convert('RGBA'),(p['start'],height))
 board.save(D/'preview/reassembled.png')
-out={'schema':1,'source':sha(D/'standing/concept.png'),'mask':sha(D/'standing/semantic.png'),'completionHeadLegs':sha(D/'standing/completion-head-legs.png'),'completionGarment':sha(D/'standing/completion-garment.png'),'completionSleeves':sha(sleevePath) if sleeveRef is not None else None,'completionSleevesMask':sha(sleeveMaskPath) if sleeveRef is not None else None,'mantleMask':sha(capeMaskPath) if capeMask is not None else None,'completionHair':sha(D/'standing/completion-hair.png') if hairRef is not None else None,'completionScalpDetail':sha(scalpFile) if scalpRef is not None else None,'completionLegs':sha(D/'standing/completion-legs.png') if (D/'standing/completion-legs.png').exists() else sha(D/'standing/completion-head-legs.png'),'views':parts,'metrics':reports,'standard':config['standard'],'targetHeads':config['targetHeads'],'ratioTolerance':config['ratioTolerance'],'proportionPass':all(abs(r['ratio']-config['targetHeads'])<=config['ratioTolerance'] for r in reports)}
+out={'schema':1,'source':sha(D/'standing/concept.png'),'mask':sha(D/'standing/semantic.png'),'completionHeadLegs':sha(D/'standing/completion-head-legs.png'),'completionGarment':sha(D/'standing/completion-garment.png'),'completionSleeves':sha(sleevePath) if sleeveRef is not None else None,'completionSleevesMask':sha(sleeveMaskPath) if sleeveRef is not None else None,'mantleMask':sha(capeMaskPath) if capeMask is not None else None,**({'mantleVisibleMask':sha(capeVisiblePath)} if capeVisiblePath.exists() else {}),'completionHair':sha(D/'standing/completion-hair.png') if hairRef is not None else None,'completionScalpDetail':sha(scalpFile) if scalpRef is not None else None,'completionLegs':sha(D/'standing/completion-legs.png') if (D/'standing/completion-legs.png').exists() else sha(D/'standing/completion-head-legs.png'),'views':parts,'metrics':reports,'standard':config['standard'],'targetHeads':config['targetHeads'],'ratioTolerance':config['ratioTolerance'],'proportionPass':all(abs(r['ratio']-config['targetHeads'])<=config['ratioTolerance'] for r in reports)}
 (D/'assembly-completed.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
 assert all(r['visibleRgbDifferences']==0 and r['extraPixels']==0 for r in reports),reports
 if not out['proportionPass']: raise SystemExit('裸头比例未达目标±0.08，先返工原画/裸头补全，不进入正式挂点。')

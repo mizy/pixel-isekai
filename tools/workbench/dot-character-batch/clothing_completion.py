@@ -1,14 +1,31 @@
 """Registered shoulder-mantle and sleeve source ownership/completion."""
 import numpy as np
-from scipy.ndimage import binary_dilation,binary_fill_holes,distance_transform_edt
+from scipy.ndimage import binary_dilation,binary_fill_holes,distance_transform_edt,label
 
 def green_mask(rgb,expand=0):
     cm=rgb.astype('int16');mask=(cm[:,:,1]>150)&(cm[:,:,1]>cm[:,:,0]+65)&(cm[:,:,1]>cm[:,:,2]+65)
     return binary_dilation(binary_fill_holes(mask),iterations=expand) if expand else mask
 
-def split_mantle(capeMask,start,end,owner,visible,blank):
+def split_mantle(capeMask,start,end,owner,visible,blank,visibleOwnership=False):
     cm=green_mask(capeMask[:,start:end],2);visible['cape']=blank()
-    sel=cm&owner('coat');visible['cape'][sel]=visible['coat'][sel];visible['coat'][sel]=0
+    for k in (['coat','sleeve0','sleeve1'] if visibleOwnership else ['coat']):
+        if k not in visible:continue
+        sel=cm&owner(k);visible['cape'][sel]=visible[k][sel];visible[k][sel]=0
+    if visibleOwnership:
+        # A true visible mantle can have disconnected antialiased dark
+        # edge fragments left by the generated zone map. Only original
+        # fragments near the known cape and wholly in its vertical band
+        # move to its own layer; keep the main connected vest intact.
+        coat=visible['coat'];lab,n=label(coat[:,:,3]>0)
+        sizes=np.bincount(lab.ravel());sizes[0]=0;main=sizes.argmax()
+        cy,_=np.where(visible['cape'][:,:,3]>0)
+        if len(cy):
+            dist=distance_transform_edt(~(visible['cape'][:,:,3]>0))
+            for j in range(1,n+1):
+                if j==main:continue
+                sel=lab==j;yy,_=np.where(sel)
+                if len(yy) and yy.min()>=cy.min()-5 and yy.max()<=cy.max()+12 and dist[sel].min()<=35:
+                    visible['cape'][sel]=coat[sel];coat[sel]=0
     return cm
 
 def complete_sleeves(sleeveRef,sleeveRefMask,start,end,owner,visible,add,maskfg,capeMask,config,gs,G,Y,coatP,skirtP):

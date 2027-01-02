@@ -1,0 +1,39 @@
+{
+  "id": "dot-vera-redesign",
+  "name": "薇拉",
+  "role": "药圃·草药师",
+  "body": "female",
+  "standard": "F0",
+  "host": "vera",
+  "targetHeads": 3.5,
+  "ratioTolerance": 0.08,
+  "gender": "female",
+  "age": "adult",
+  "status": "candidate",
+  "constrainOccludedScalp": true,
+  "hasHat": false,
+  "compareOriginal": true,
+  "fillOriginalForegroundGaps": true,
+  "fillOriginalMatteHoles": true,
+  "matteRecoveryMax": 215,
+  "identityScalpDetail": true,
+  "allowIdentityJawVariation": true,
+  "identityHeadRefinement": true,
+  "pruneHiddenOnlyComponents": true,
+  "preserveBaldSourceTexture": true,
+  "registerBaldFeatures": true,
+  "rearChinFromNeck": true,
+  "useSemanticHeadOwnership": true,
+  "disableNearestSkinBlend": true,
+  "hasCapeOverlay": true,
+  "fillHairCoveredGarments": true,
+  "neckAnchors": {
+    "right": [
+      863,
+      305,
+      75,
+      33
+    ]
+  },
+  "sourceContourWidthTolerance": 0.215
+}
