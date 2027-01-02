@@ -1,0 +1,1182 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-balo-redesign-face",
+    "hair/dot-balo-redesign-hair",
+    "coat/dot-balo-redesign-coat",
+    "skirt/dot-balo-redesign-skirt",
+    "socks/dot-balo-redesign-socks",
+    "shoes/dot-balo-redesign-shoes"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "4c89228329b3adc8a1c70f947ca316d7ccdca843",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-balo-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-balo-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-balo-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-balo-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-balo-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-balo-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-balo-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 28054,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 9.66
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 28937,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 53,
+            "contrast": 8.25
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 28625,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 43,
+            "contrast": 7.5
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 29044,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 55,
+            "contrast": 6.33
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 28556,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 48,
+            "contrast": 5.35
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-balo-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            542,
+            559,
+            542,
+            541,
+            520,
+            542,
+            541,
+            559
+          ],
+          [
+            425,
+            436,
+            427,
+            427,
+            409,
+            427,
+            427,
+            436
+          ]
+        ],
+        "differences": [
+          [
+            483,
+            512,
+            558,
+            532,
+            501,
+            533,
+            558,
+            512
+          ],
+          [
+            436,
+            437,
+            447,
+            450,
+            431,
+            450,
+            447,
+            437
+          ]
+        ],
+        "durationMs": 300.13358300000004,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-balo-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 17102,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 9.8
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 20114,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 9.35
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 23996,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 41,
+            "contrast": 7.41
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 29137,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 32,
+            "contrast": 6.64
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 32365,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 6.39
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-balo-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            305,
+            356,
+            423,
+            516,
+            579,
+            516,
+            423,
+            356
+          ],
+          [
+            234,
+            271,
+            329,
+            398,
+            444,
+            398,
+            329,
+            271
+          ]
+        ],
+        "differences": [
+          [
+            305,
+            356,
+            423,
+            516,
+            579,
+            516,
+            423,
+            356
+          ],
+          [
+            234,
+            271,
+            329,
+            398,
+            444,
+            398,
+            329,
+            271
+          ]
+        ],
+        "durationMs": 167.81549999999993,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-balo-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 25301,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 8,
+            "contrast": 14.33
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 7069,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 13.48
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 5774,
+            "soft": 13,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 32,
+            "contrast": 15.17
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 6983,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 13.73
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 5679,
+            "soft": 13,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 25,
+            "contrast": 15.32
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 24707,
+            "soft": 176,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 13.88
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 5566,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 18.93
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 5308,
+            "soft": 16,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 16.65
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 8049,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 11.95
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 5808,
+            "soft": 16,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 41,
+            "contrast": 14.98
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 24458,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 12,
+            "contrast": 13.54
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 8891,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 33,
+            "contrast": 9.87
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 5454,
+            "soft": 15,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 45,
+            "contrast": 7.4
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 8891,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 33,
+            "contrast": 9.9
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 5057,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 45,
+            "contrast": 7.64
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 24120,
+            "soft": 112,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 73,
+            "contrast": 12.86
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 6727,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 17,
+            "contrast": 13.45
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 5034,
+            "soft": 14,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 17.25
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 8310,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 23,
+            "contrast": 11.37
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 5915,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 30,
+            "contrast": 14.39
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 25666,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 18,
+            "contrast": 10.93
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 6877,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 36,
+            "contrast": 12.6
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 5778,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 30,
+            "contrast": 14.54
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 7053,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 46,
+            "contrast": 13.93
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 5810,
+            "soft": 18,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 15.11
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-balo-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            492,
+            468,
+            336,
+            393,
+            488,
+            393,
+            336,
+            468
+          ],
+          [
+            425,
+            381,
+            312,
+            326,
+            422,
+            326,
+            312,
+            381
+          ]
+        ],
+        "differences": [
+          [
+            671,
+            640,
+            427,
+            487,
+            693,
+            487,
+            427,
+            640
+          ],
+          [
+            497,
+            468,
+            322,
+            365,
+            471,
+            365,
+            322,
+            468
+          ]
+        ],
+        "durationMs": 240.63149999999996,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-balo-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 22326,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 78,
+            "contrast": 15.74
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 20574,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 64,
+            "contrast": 15.45
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 18403,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 59,
+            "contrast": 14.96
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 17846,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 62,
+            "contrast": 10.52
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 22143,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 67,
+            "contrast": 13.89
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-balo-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            173,
+            165,
+            132,
+            151,
+            163,
+            151,
+            132,
+            165
+          ],
+          [
+            175,
+            193,
+            138,
+            145,
+            189,
+            145,
+            138,
+            193
+          ]
+        ],
+        "differences": [
+          [
+            172,
+            166,
+            133,
+            146,
+            163,
+            146,
+            133,
+            166
+          ],
+          [
+            218,
+            234,
+            144,
+            181,
+            233,
+            181,
+            144,
+            234
+          ]
+        ],
+        "durationMs": 177.35845800000016,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-balo-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 21919,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 187,
+            "contrast": 13.07
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 22835,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 146,
+            "contrast": 14.6
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 18246,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 168,
+            "contrast": 14.4
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 7455,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 109,
+            "contrast": 8.26
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 18265,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 157,
+            "contrast": 12.7
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 8767,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 142,
+            "contrast": 10.07
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 29298,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 249,
+            "contrast": 14.01
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 10723,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 113,
+            "contrast": 11.11
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 29298,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 249,
+            "contrast": 14.02
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 10723,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 113,
+            "contrast": 11.13
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 14204,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 140,
+            "contrast": 9.53
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 6697,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 63,
+            "contrast": 8.15
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 20196,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 175,
+            "contrast": 11.55
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 9037,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 131,
+            "contrast": 10
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 23180,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 102,
+            "contrast": 10.74
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 21874,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 132,
+            "contrast": 16.03
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-balo-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            260,
+            295,
+            355,
+            198,
+            260,
+            198,
+            355,
+            295
+          ],
+          [
+            289,
+            314,
+            420,
+            203,
+            283,
+            203,
+            420,
+            314
+          ]
+        ],
+        "differences": [
+          [
+            467,
+            549,
+            607,
+            386,
+            465,
+            386,
+            607,
+            549
+          ],
+          [
+            365,
+            432,
+            548,
+            284,
+            356,
+            284,
+            548,
+            432
+          ]
+        ],
+        "durationMs": 164.3190840000002,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-balo-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 6108,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 71,
+            "contrast": 11.18
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 6150,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 90,
+            "contrast": 11
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 7739,
+            "soft": 309,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 8.44
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 8504,
+            "soft": 303,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 82,
+            "contrast": 9.27
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 9265,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 86,
+            "contrast": 9.7
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 9265,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 86,
+            "contrast": 9.69
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 6129,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 24,
+            "contrast": 7.54
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 7551,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 58,
+            "contrast": 9.55
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 7200,
+            "soft": 205,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 110,
+            "contrast": 8.25
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 7076,
+            "soft": 18,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 111,
+            "contrast": 8.38
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-balo-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            104,
+            170,
+            194,
+            93,
+            126,
+            92,
+            194,
+            170
+          ],
+          [
+            105,
+            182,
+            189,
+            98,
+            123,
+            98,
+            189,
+            182
+          ]
+        ],
+        "differences": [
+          [
+            197,
+            267,
+            220,
+            173,
+            213,
+            173,
+            220,
+            267
+          ],
+          [
+            111,
+            198,
+            211,
+            115,
+            126,
+            115,
+            211,
+            198
+          ]
+        ],
+        "durationMs": 136.44620799999984,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 6
+    },
+    "assetCount": 6,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}

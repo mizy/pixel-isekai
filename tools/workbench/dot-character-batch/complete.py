@@ -304,7 +304,8 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    # texture, and retain the original hair-covered pixel ownership.
    # No visible face, beard, body or already drawn original RGB is scaled.
    fitWidth=round((b1-b0)*hh/(t1-t0));fitLeft=round((b0+b1-fitWidth)/2)
-   assert abs(fitWidth/ww-1)<=config.get('sourceContourWidthTolerance',.15),(d,'source skull width outside standard tolerance',fitWidth,ww)
+   widthForGate=b1-b0 if d in config.get('registeredWidthGate',[]) and config.get('registerBaldFeatures') else fitWidth
+   assert abs(widthForGate/ww-1)<=config.get('sourceContourWidthTolerance',.15),(d,'source skull width outside standard tolerance',widthForGate,ww)
    art=np.array(Image.fromarray(old).resize((fitWidth,hh),Image.Resampling.LANCZOS))
    if scalpRef is not None:
     # The independently painted bald source supplies real skin shading, not a

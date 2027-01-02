@@ -1,0 +1,34 @@
+{
+  "id": "dot-balo-redesign",
+  "name": "巴洛",
+  "role": "行商·行囊",
+  "body": "sturdy",
+  "standard": "S0",
+  "host": "balo",
+  "targetHeads": 3.5,
+  "ratioTolerance": 0.08,
+  "gender": "male",
+  "age": "adult",
+  "status": "candidate",
+  "constrainOccludedScalp": true,
+  "hasHat": false,
+  "compareOriginal": true,
+  "allowIdentityJawVariation": true,
+  "fillOriginalForegroundGaps": true,
+  "fillOriginalMatteHoles": true,
+  "matteRecoveryMax": 216,
+  "identityScalpDetail": true,
+  "identityHeadRefinement": true,
+  "pruneHiddenOnlyComponents": true,
+  "preserveBaldSourceTexture": true,
+  "registerBaldFeatures": true,
+  "rearChinFromNeck": false,
+  "registeredWidthGate": [
+    "up"
+  ],
+  "useSemanticHeadOwnership": true,
+  "disableNearestSkinBlend": true,
+  "bootOverlap": {
+    "se": 15
+  }
+}

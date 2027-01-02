@@ -69,7 +69,18 @@ for(const [i,d]of dirs.entries()){
     const c=createCanvas(leg.rect[2],hh);c.getContext('2d').drawImage(leg.im,0,y0,leg.rect[2],hh,0,0,leg.rect[2],hh);
     map.socks[bone]=put('socks',c,[leg.rect[0],leg.rect[1]+y0,leg.rect[2],hh],anchor);
    }
-   const sh=put('shoes',boot.im,boot.rect,lower);map.shoes[side+'Boot']={...sh,mode:'boot',hideBelow:sh.box[1]+2};
+   // A true source boot rim may need concealed overlap during ankle
+   // rotation. Extend only existing boot material, keep the old cutoff.
+   const cap=config.bootOverlap?.[d]??0;
+   if(cap){
+    const bc=createCanvas(boot.im.width,boot.im.height+cap),bg=bc.getContext('2d'),src=createCanvas(boot.im.width,boot.im.height),sg=src.getContext('2d');sg.drawImage(boot.im,0,0);bg.drawImage(boot.im,0,cap);const px=sg.getImageData(0,0,src.width,src.height).data;
+    for(let x=Math.floor(src.width*.15);x<Math.ceil(src.width*.85);x++){
+     let y=0;while(y<src.height-2&&px[(y*src.width+x)*4+3]<128)y++;
+     if(y>=src.height-2||y>12)continue;bg.drawImage(src,x,y,1,2,x,0,1,cap+y);
+    }
+    const sh=put('shoes',bc,[boot.rect[0],boot.rect[1]-cap,boot.rect[2],boot.rect[3]+cap],lower);
+    map.shoes[side+'Boot']={...sh,mode:'boot',hideBelow:sh.box[1]+cap*uniform/lower.scaleY+2};
+   }else{const sh=put('shoes',boot.im,boot.rect,lower);map.shoes[side+'Boot']={...sh,mode:'boot',hideBelow:sh.box[1]+2};}
   }else{
    map.socks[side]=put('socks',leg.im,leg.rect,upper);
    // Preserve an opaque trousers cuff under the boot during the rear run
