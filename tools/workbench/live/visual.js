@@ -14,6 +14,7 @@ import { weaponForm } from '../../../art-source/animation/combat/weapon-moves.mj
 import { weaponSound,attackLight,afterimages,arrow } from './weapon-feedback.js';
 import { roomPlayer } from './interiors.js';
 import { projectPlayer, heldArt } from './projects.js';
+import { bowCandidate } from './bow-candidate.js';
 import { sample } from 'mz-animate/core';
 import { draw } from 'mz-animate/canvas';
 import { resident, heroSheets, officialActor } from './actors.js';
@@ -178,6 +179,9 @@ export async function sword(d, ui, fittedSheets) {
   const weapon = d.id === 'weapon' ? (d.base ?? d.value) : (d.weapon ?? 'iron_sword'),
     def = WEAPON_BY_ID[weapon];
   if (!def) throw Error('基础武器未登记 '+weapon);
+  const keepBowOverlay=!!held&&d.preview?.kind==='weapon'&&d.preview.config.preserveNativeBowOverlays===true;
+  if(keepBowOverlay&&weapon!=='reed_shortbow')throw Error('当前弓视觉候选仅适配芦羽短弓');
+  const weaponRig=(body,cell,pose,origin,scale)=>{const rig=sampleActorRig(body,cell,keepBowOverlay?{...pose,heldArt:undefined}:pose,origin,scale).live;return keepBowOverlay?bowCandidate(rig,held):rig;};
   const branch=weaponBranch(weapon);
   const available=d.value!=='strike' && branch.forms.length>1;
   const form=available?ui.select('攻击招式',Object.fromEntries(
@@ -242,8 +246,8 @@ export async function sword(d, ui, fittedSheets) {
           const view=turn?views[(views.indexOf(dir)-turn+8)%8]:dir;
           const frame=clip.motion?{...pose,strike,aimAngle:pose.aimAngle+turn*Math.PI/4,
             swordMotion:clip.motion(view,strike)}:pose;
-          return sampleActorRig(bodies[index],cast[index-1]?.cell??0,frame,
-            pursuit?.offset(strike)??{x:0,y:0},2.35*zoom).live;
+          return weaponRig(bodies[index],cast[index-1]?.cell??0,frame,
+            pursuit?.offset(strike)??{x:0,y:0},2.35*zoom);
         };
         const light=front=>{
           if(clip.breaker)breakLight(ctx,clip,attack.strike,pursuit?.offset(attack.strike)??{x:0,y:0},
@@ -314,15 +318,14 @@ export async function sword(d, ui, fittedSheets) {
   });
   player.drawBase = (ctx, dir, pose) => {
     const aimAngle = ((2 - views.indexOf(dir)) * Math.PI) / 4;
-    const live=sampleActorRig(bodies[Number(picker?.value??0)], cast[Number(picker?.value??0)-1]?.cell??0, { dir: 'down', phase: 0, weapon, heldArt:held, offhand:offhand(), aimAngle, ...pose }, { x: 0, y: 0 }, 2.35)
-        .live;
+    const live=weaponRig(bodies[Number(picker?.value??0)], cast[Number(picker?.value??0)-1]?.cell??0, { dir: 'down', phase: 0, weapon, heldArt:held, offhand:offhand(), aimAngle, ...pose }, { x: 0, y: 0 }, 2.35);
     drawSkin(ctx,live);
     if(pose.airTarget&&trail?.value==='0'&&(branch.key==='single'||branch.key==='bow')){
       airLight(ctx,live.nearHand,{x:0,y:0},pose.jump,pose.aimAngle??aimAngle,pose.airTarget,branch.key==='bow',def.accent);
     }
   };
   const standard='当前游戏骨骼 · 实时渲染';
-  player.source=standard;
+  player.source=keepBowOverlay?'原生弓动作 · 独立外观候选（仅工厂）':standard;
   player.dispose=()=>sound?.dispose();
   player.canGuard=!!slot;
   if(factory)player.heavy=()=>heavyStroke(def,branch.key,!!offhand());
@@ -339,7 +342,7 @@ export async function sword(d, ui, fittedSheets) {
         ()=>camera.value==='0',()=>trail.value==='0');
       if(factory&&slot)next.push({...original.at(-1),manual:true});
       player.setClips(next);
-      player.source=chosen ? '候选普攻 · 实时渲染' : standard;
+      player.source=keepBowOverlay?'原生弓动作 · 独立外观候选（仅工厂）':chosen ? '候选普攻 · 实时渲染' : standard;
       player.summary=chosen ? chosen.steps.map(s=>s.name).join(' → ')+
         (chase&&factory?' · 放大左或右查看对练':'')+' · 攻速 ×'+def.speed+(factory?' · 长按攻击蓄力，松手重击':'')+(factory?' · K 后按 J 跳击':'') : undefined;
     };

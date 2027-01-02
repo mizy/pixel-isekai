@@ -1,0 +1,417 @@
+{
+  "schema": "dot-modular-bow-visual-atoms-v1",
+  "scope": "Reusable fantasy game artwork only; independent bow upper/lower graphical pieces and grip decoration in default reed shortbow pixel sprite coordinates, dynamic overlay separate.",
+  "sourceHash": "6e523beb3bbf43ac5a23b47b6934f18fcee3d6d5852389fb68b6d7bb86504033",
+  "logicalCanvas": [
+    15,
+    46
+  ],
+  "visualPivot": [
+    7,
+    24
+  ],
+  "visualLineTips": [
+    [
+      2.5,
+      7.5
+    ],
+    [
+      2.5,
+      40.5
+    ]
+  ],
+  "densities": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "items": [
+    {
+      "id": "forest-upper",
+      "theme": "forest",
+      "slot": "upper",
+      "cell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "a": [
+        145,
+        60
+      ],
+      "b": [
+        410,
+        444
+      ],
+      "A": [
+        2.5,
+        7.5
+      ],
+      "B": [
+        7,
+        21.2
+      ],
+      "cleanSourceBox": [
+        117,
+        23,
+        380,
+        430
+      ],
+      "removed": 55005,
+      "position": [
+        0.037735849056603765,
+        5.359375,
+        8.69433962264151,
+        18.266666666666666
+      ],
+      "files": {
+        "1x": "parts/forest-upper-1x.png",
+        "4x": "parts/forest-upper-4x.png",
+        "8x": "parts/forest-upper-8x.png",
+        "16x": "parts/forest-upper-16x.png"
+      },
+      "hashes": {
+        "1x": "957ed00e852a02518659ac85602f45328ab4e57e0fe657d3179c3c91d6e005ae",
+        "4x": "ad524c0dd2793cf21af2dcc7edcd2a46cdf7b85c570a37dad35ced6adb541c4b",
+        "8x": "8ac834b67a084b177204befc8ecc922bd6814ceb09d7913669569524346be7c1",
+        "16x": "8ef013905638b447364b3c2cbe8e8f4f1a0330f8fcb97ae1002eeae5f88c64bc"
+      }
+    },
+    {
+      "id": "forest-grip",
+      "theme": "forest",
+      "slot": "grip",
+      "cell": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "a": [
+        782,
+        94
+      ],
+      "b": [
+        782,
+        444
+      ],
+      "A": [
+        7,
+        19.7
+      ],
+      "B": [
+        7,
+        28.3
+      ],
+      "cleanSourceBox": [
+        695,
+        88,
+        174,
+        363
+      ],
+      "removed": 28855,
+      "position": [
+        -1.6896551724137936,
+        17.390285714285714,
+        16.47816091954023,
+        12.58057142857143
+      ],
+      "files": {
+        "1x": "parts/forest-grip-1x.png",
+        "4x": "parts/forest-grip-4x.png",
+        "8x": "parts/forest-grip-8x.png",
+        "16x": "parts/forest-grip-16x.png"
+      },
+      "hashes": {
+        "1x": "e863aae20e8ce2c08a6f3f874062a5d213386b7bfe7efb3752d9673340e7fcf4",
+        "4x": "f2e8f0c8b3b18ca5345e59f90cc6cd4a85fa4c5f6960bff230dfe5080f62750a",
+        "8x": "442455e1ab013096669b3de3c48cd539b06723f877dff5093872d592b9ec7988",
+        "16x": "e806010971b1cae8795eb45fef5e64a9c1766b75991d036f9f58e0b926f34374"
+      }
+    },
+    {
+      "id": "forest-lower",
+      "theme": "forest",
+      "slot": "lower",
+      "cell": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "a": [
+        1360,
+        61
+      ],
+      "b": [
+        1110,
+        440
+      ],
+      "A": [
+        7,
+        26.8
+      ],
+      "B": [
+        2.5,
+        40.5
+      ],
+      "cleanSourceBox": [
+        1077,
+        54,
+        374,
+        428
+      ],
+      "removed": 21660,
+      "position": [
+        0.9520000000000017,
+        24.594986807387862,
+        9.216,
+        18.507651715039575
+      ],
+      "files": {
+        "1x": "parts/forest-lower-1x.png",
+        "4x": "parts/forest-lower-4x.png",
+        "8x": "parts/forest-lower-8x.png",
+        "16x": "parts/forest-lower-16x.png"
+      },
+      "hashes": {
+        "1x": "7541c43a0bb5308ca9db14f970cc686c5a080c5260d07531ffa2c63ac31cc74e",
+        "4x": "b1685ce3bb1356ad363958d8b64ca058b909953c290b71d4eb1a2532e2f3f6a6",
+        "8x": "cf86caad4edd70a98776a282616973e6f71f801677841e4385a502e6f1db948f",
+        "16x": "d034990314a7211d8b19c4f3a5a86b27a4f2291d567663b11f9ba63c827f7b5b"
+      }
+    },
+    {
+      "id": "moon-upper",
+      "theme": "moon",
+      "slot": "upper",
+      "cell": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "a": [
+        147,
+        548
+      ],
+      "b": [
+        410,
+        933
+      ],
+      "A": [
+        2.5,
+        7.5
+      ],
+      "B": [
+        7,
+        21.2
+      ],
+      "cleanSourceBox": [
+        117,
+        512,
+        378,
+        433
+      ],
+      "removed": 39716,
+      "position": [
+        -0.015209125475285301,
+        6.218961038961041,
+        8.760456273764259,
+        18.219220779220777
+      ],
+      "files": {
+        "1x": "parts/moon-upper-1x.png",
+        "4x": "parts/moon-upper-4x.png",
+        "8x": "parts/moon-upper-8x.png",
+        "16x": "parts/moon-upper-16x.png"
+      },
+      "hashes": {
+        "1x": "b8b709d85c63a2e6359ef8e1baaee2edc919a66538b51622089d276c79cc9db4",
+        "4x": "c33108239d786497e948090fc031e7088710cd5c26a413040b0de9ef8fbc17d3",
+        "8x": "cc43d791c4ded4c92fe9109c11303fbe78ef4f7ec7adabfba9f7b425d204f80b",
+        "16x": "cd862d59f72e3d0cde540cdc1103aff20b5fe85d9539518953452a7066857cfa"
+      }
+    },
+    {
+      "id": "moon-grip",
+      "theme": "moon",
+      "slot": "grip",
+      "cell": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "a": [
+        780,
+        579
+      ],
+      "b": [
+        780,
+        922
+      ],
+      "A": [
+        7,
+        19.7
+      ],
+      "B": [
+        7,
+        28.3
+      ],
+      "cleanSourceBox": [
+        692,
+        573,
+        181,
+        356
+      ],
+      "removed": 25939,
+      "position": [
+        -1.2917127071823185,
+        18.0201166180758,
+        15.840883977900551,
+        12.837317784256562
+      ],
+      "files": {
+        "1x": "parts/moon-grip-1x.png",
+        "4x": "parts/moon-grip-4x.png",
+        "8x": "parts/moon-grip-8x.png",
+        "16x": "parts/moon-grip-16x.png"
+      },
+      "hashes": {
+        "1x": "0f82a7ddbbedfb210b8f1887b93421917ae2d4035551fcca4eb824a3e6e4466f",
+        "4x": "1c2aebcd00d51fb56f8ffa5502cdd05c714cf437ed30a425713f9c4ff5f880df",
+        "8x": "341871375c2b7a644f355f33bc15c4a06575d53475b02a834789bfbf27dae946",
+        "16x": "faebd1a53dd5ba551e0ebe487ec80d3fe091d562f3638bbdcb108050c8dd8f5e"
+      }
+    },
+    {
+      "id": "moon-lower",
+      "theme": "moon",
+      "slot": "lower",
+      "cell": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "a": [
+        1360,
+        552
+      ],
+      "b": [
+        1101,
+        943
+      ],
+      "A": [
+        7,
+        26.8
+      ],
+      "B": [
+        2.5,
+        40.5
+      ],
+      "cleanSourceBox": [
+        1072,
+        544,
+        370,
+        437
+      ],
+      "removed": 48766,
+      "position": [
+        1.1621621621621614,
+        25.39846547314578,
+        8.895752895752896,
+        17.939641943734014
+      ],
+      "files": {
+        "1x": "parts/moon-lower-1x.png",
+        "4x": "parts/moon-lower-4x.png",
+        "8x": "parts/moon-lower-8x.png",
+        "16x": "parts/moon-lower-16x.png"
+      },
+      "hashes": {
+        "1x": "7b77691c6aee7bf251589c3684a31c60d132502b7bf3803b0f2360c141b3adba",
+        "4x": "0e46de02f463d726bfaaa87a253a509ee4b962a92e21652debcf0cbfcacc0b2b",
+        "8x": "ad7edd1acbaaf9ea4450ed8fafefe73531e1a23f480ecc8ebf95521ddf77b371",
+        "16x": "4c894f728140860780c9f1b9a9ccf3db260040f5086f2ce585f3965aac79365b"
+      }
+    }
+  ],
+  "combinations": [
+    {
+      "id": "forest-forest",
+      "upper": "forest-upper",
+      "lower": "forest-lower",
+      "grip": "forest-grip",
+      "files": {
+        "1x": "combinations/forest-forest-1x.png",
+        "4x": "combinations/forest-forest-4x.png",
+        "8x": "combinations/forest-forest-8x.png",
+        "16x": "combinations/forest-forest-16x.png"
+      },
+      "hashes": {
+        "1x": "465fc687c1e8675f5dd5dee2090c9cd57f866ec9ed09192d29ba48661731d90f",
+        "4x": "d0c9f669260418c6ff74dc3743ae591b7b5dd65532981dee9f95d46a1661a298",
+        "8x": "6a3397d0378bf8a388f2b38cbb4e86403b5e12a253716ddaa05e83e68ba56cdc",
+        "16x": "b5e95f95f6312eec5e8e09a4202a491e2e0dcc86d30338122125e72a841d248d"
+      }
+    },
+    {
+      "id": "forest-moon",
+      "upper": "forest-upper",
+      "lower": "forest-lower",
+      "grip": "moon-grip",
+      "files": {
+        "1x": "combinations/forest-moon-1x.png",
+        "4x": "combinations/forest-moon-4x.png",
+        "8x": "combinations/forest-moon-8x.png",
+        "16x": "combinations/forest-moon-16x.png"
+      },
+      "hashes": {
+        "1x": "7f200e4ef2ae00fc95738efe23a40ef5540ea788e83f113e33ef140ff1e10de5",
+        "4x": "868e20fd2ed6b997d972c3d30837301c777c57f0823d66e0dd3fdbd559ed48ba",
+        "8x": "b3316753c4ebbce0a86ab13871964c570c65541cc6cb1617d297ad05d8f9d9b0",
+        "16x": "e1a442cf85e015cf80077ea881576f4c50e4ba2bdb13c1d907c976dba6e4d9da"
+      }
+    },
+    {
+      "id": "moon-forest",
+      "upper": "moon-upper",
+      "lower": "moon-lower",
+      "grip": "forest-grip",
+      "files": {
+        "1x": "combinations/moon-forest-1x.png",
+        "4x": "combinations/moon-forest-4x.png",
+        "8x": "combinations/moon-forest-8x.png",
+        "16x": "combinations/moon-forest-16x.png"
+      },
+      "hashes": {
+        "1x": "f38a35bf3ed1bec173b90f76579ac0ecbe4616ec134cc7697c20b77199f4517f",
+        "4x": "cd63e88cc2858326f38e153f01dc3d91455a1707553d043d6e4754619f554ba7",
+        "8x": "333e19e800ccdb1e3880cb35cfe2c4e497ca68ba693cc266724d387a29328173",
+        "16x": "07b8f03aa494d84cc1756d362926a0e66b0fd9174f94982d21f10645fc7736f3"
+      }
+    },
+    {
+      "id": "moon-moon",
+      "upper": "moon-upper",
+      "lower": "moon-lower",
+      "grip": "moon-grip",
+      "files": {
+        "1x": "combinations/moon-moon-1x.png",
+        "4x": "combinations/moon-moon-4x.png",
+        "8x": "combinations/moon-moon-8x.png",
+        "16x": "combinations/moon-moon-16x.png"
+      },
+      "hashes": {
+        "1x": "78c1b95f0f23f3303226f08422fd450af3f18ca5540810fa2daecac76e4b6f3c",
+        "4x": "8eddb4cb25f3b93dc82c0de314130c20773a8c88bed59bdcc440d6b1a47a5744",
+        "8x": "6f8dd45a389b6df37e48a54b010c90953c8ae6487b4fd9f7d7225f7d4add1df5",
+        "16x": "16233b2c9f46502e08afe97244a6bee754387dcbcd93c89a764be88524428cc8"
+      }
+    }
+  ]
+}
