@@ -1,0 +1,32 @@
+{
+  "id": "dot-bain-redesign",
+  "name": "贝恩",
+  "role": "守卫·北路巡逻",
+  "body": "male",
+  "standard": "M0",
+  "host": "bain",
+  "targetHeads": 3.5,
+  "ratioTolerance": 0.08,
+  "gender": "male",
+  "age": "adult",
+  "status": "candidate",
+  "constrainOccludedScalp": true,
+  "hasHat": false,
+  "compareOriginal": true,
+  "fillOriginalForegroundGaps": true,
+  "fillOriginalMatteHoles": true,
+  "matteRecoveryMax": 215,
+  "identityScalpDetail": true,
+  "allowIdentityJawVariation": true,
+  "identityHeadRefinement": true,
+  "pruneHiddenOnlyComponents": true,
+  "preserveBaldSourceTexture": true,
+  "registerBaldFeatures": true,
+  "rearChinFromNeck": true,
+  "useSemanticHeadOwnership": true,
+  "registeredWidthGate": [
+    "down",
+    "se"
+  ],
+  "disableNearestSkinBlend": true
+}
