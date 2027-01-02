@@ -1,0 +1,1098 @@
+{
+  "schemaVersion": 3,
+  "rig": {
+    "size": [
+      256,
+      256
+    ],
+    "bones": {
+      "root": [
+        null,
+        128,
+        232
+      ]
+    },
+    "layers": [
+      "static",
+      "wind-00",
+      "wind-01",
+      "wind-02",
+      "wind-03",
+      "wind-04",
+      "wind-05",
+      "wind-06",
+      "wind-07",
+      "wind-08",
+      "wind-09",
+      "wind-10",
+      "wind-11",
+      "wind-12",
+      "wind-13",
+      "wind-14",
+      "wind-15",
+      "wind-16",
+      "wind-17",
+      "wind-18",
+      "wind-19",
+      "wind-20",
+      "wind-21",
+      "wind-22",
+      "wind-23",
+      "wind-24",
+      "wind-25",
+      "wind-26",
+      "wind-27",
+      "wind-28",
+      "wind-29",
+      "wind-30",
+      "wind-31",
+      "wind-32",
+      "wind-33",
+      "wind-34",
+      "wind-35",
+      "wind-36",
+      "wind-37",
+      "wind-38",
+      "wind-39",
+      "wind-40",
+      "wind-41",
+      "wind-42",
+      "wind-43",
+      "wind-44",
+      "wind-45",
+      "wind-46",
+      "wind-47"
+    ],
+    "attach": {
+      "static": "root",
+      "wind-00": "root",
+      "wind-01": "root",
+      "wind-02": "root",
+      "wind-03": "root",
+      "wind-04": "root",
+      "wind-05": "root",
+      "wind-06": "root",
+      "wind-07": "root",
+      "wind-08": "root",
+      "wind-09": "root",
+      "wind-10": "root",
+      "wind-11": "root",
+      "wind-12": "root",
+      "wind-13": "root",
+      "wind-14": "root",
+      "wind-15": "root",
+      "wind-16": "root",
+      "wind-17": "root",
+      "wind-18": "root",
+      "wind-19": "root",
+      "wind-20": "root",
+      "wind-21": "root",
+      "wind-22": "root",
+      "wind-23": "root",
+      "wind-24": "root",
+      "wind-25": "root",
+      "wind-26": "root",
+      "wind-27": "root",
+      "wind-28": "root",
+      "wind-29": "root",
+      "wind-30": "root",
+      "wind-31": "root",
+      "wind-32": "root",
+      "wind-33": "root",
+      "wind-34": "root",
+      "wind-35": "root",
+      "wind-36": "root",
+      "wind-37": "root",
+      "wind-38": "root",
+      "wind-39": "root",
+      "wind-40": "root",
+      "wind-41": "root",
+      "wind-42": "root",
+      "wind-43": "root",
+      "wind-44": "root",
+      "wind-45": "root",
+      "wind-46": "root",
+      "wind-47": "root"
+    }
+  },
+  "revision": 1,
+  "template": "custom",
+  "width": 256,
+  "height": 256,
+  "fps": 24,
+  "timebase": 1000,
+  "parts": [
+    {
+      "id": "static",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/static.png",
+      "hash": "c28a22b5e691221094303426866cf4cd65d8208dbe95baf403d63f953df7fe91",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-00",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-00.png",
+      "hash": "e8f660a8e40fe42355421701d96269eccca1a7da1681d49cb733cb486a11ad9c",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-01",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-01.png",
+      "hash": "9821d3d2de1dd595f71fefd1555dfbccaa4d9c450de02cd51fffeefe3cb74430",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-02",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-02.png",
+      "hash": "5cccdfc409794e50846fae955390f8cf105bad70d3a96ab8d1413419008f20c9",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-03",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-03.png",
+      "hash": "ea7f94b2822432d098c19d1df4db4148ea1c7808d5612c35d394de25adb0c65c",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-04",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-04.png",
+      "hash": "e52e127a736441b5cd61fdc5c073faa74a70b406c7265bc5c76a7680ebe5f6d4",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-05",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-05.png",
+      "hash": "2888045089b7506dac9a1fb83e80ad0f08d71e69c0e5b8a244b67f4e3cb81894",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-06",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-06.png",
+      "hash": "5efd5978ff03f61a74dc5cd2add704c668af37aa8a009dde6293a90367863eb3",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-07",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-07.png",
+      "hash": "e4a840ace2261104a7339dfaeda41088a4f242c8e48d9dac0c081c5b40de6fac",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-08",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-08.png",
+      "hash": "b0f5029f22efc1f1803644bff5a95b7e221f6fb6b2a7d9a32806710cda9e2805",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-09",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-09.png",
+      "hash": "d0765a706f6b056b00b92244f3288637e87ef71eca958f935a5d1b0029ab875e",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-10",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-10.png",
+      "hash": "335daacd8f7ad5d87d7ed75b04163a9fced299e3d2294606c0921ee374faf616",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-11",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-11.png",
+      "hash": "39cef8ec62e6b28363bc50b2b2c791690668b687a11394b6114757a48fc525b0",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-12",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-12.png",
+      "hash": "b5f207b8fd2793aabb385a1fb8ad016181b898f8e66be2485c6ba6771cbda512",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-13",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-13.png",
+      "hash": "71c2540f843614c1a1b1fac5e557b50cf6a435cbfc084818590f305ea35b236c",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-14",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-14.png",
+      "hash": "bbf672ff0681a1c6b4249da78eb3ff6725ec8aaed2bc2c875ecb3be2c34872b8",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-15",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-15.png",
+      "hash": "1f08fe085d858778beabdfbe4b2d052ac8d702bf7fbc07e9140173c5d5ed4e6e",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-16",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-16.png",
+      "hash": "d963a35c8576aff761f1e4f4552f5e5982bfe890fd70e37da773b806febf1a0e",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-17",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-17.png",
+      "hash": "6361a20de967e4eadfd10f0eb0f4507026b4baab057858b209e897f96419dacd",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-18",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-18.png",
+      "hash": "23498adf072e9b1f1dc412e7b9682ac956cd41911e62bedea4cf6d97c7cbe260",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-19",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-19.png",
+      "hash": "6356f89a2f736c426aeda77ab0f7e973a3f0e30a556254b4654e73c1627e10a6",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-20",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-20.png",
+      "hash": "4c9d5437e4a36c023ce75310c14b25a70c342300f6415f0edfa52da22d37c4fa",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-21",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-21.png",
+      "hash": "1e28296bb99c0abbecbd4c4fd407a5572296bdf250247dbc0af884ff3d937e39",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-22",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-22.png",
+      "hash": "c1966f2d90732dbe4e9cbd46fdab9ce03551c8d0f1858a4534aebac58eec90c1",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-23",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-23.png",
+      "hash": "5f21a50b9035379f252121b5bddd8aac79c08d33d1ada53992ce6b010c904670",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-24",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-24.png",
+      "hash": "d1e908fad1fe9a8680f74a698e59adfc473eb7ccd427aab89898cb97b22f9c10",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-25",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-25.png",
+      "hash": "0bfa1665b6b39b8e6682088ed7b04841dbe62b1933b8e182216c890bc4d5c392",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-26",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-26.png",
+      "hash": "46565bcf9f3b19e4e1226ea43368523d8903ad93653e36a6a30c7aaffbbf0f5a",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-27",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-27.png",
+      "hash": "055697b333782c80b0556c51afc8c5ef09ff2c461b330d596dda0d6b0e477316",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-28",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-28.png",
+      "hash": "6f878de7c3eb0865699b5cef7c8b626233dcb479762aed350017fdc983176eb2",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-29",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-29.png",
+      "hash": "e7040029121bb452836a4ddc1af172ec87841598c4fab00f6e7b599c5d0094db",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-30",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-30.png",
+      "hash": "51fa918f64b51c8408333fd3f77434fc166cb0429d88fdb953eec6011a8feaa8",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-31",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-31.png",
+      "hash": "cfbf37dae18ec68966c2f14dac3285e8c45b641783ac524ae752464ce102148e",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-32",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-32.png",
+      "hash": "68364003aef125bff3e21b962ab99888d9d3e2c2c5b650305ad08c6ec6b93349",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-33",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-33.png",
+      "hash": "d6bbdab24d8af759a499f9c11b80564c6101c18d2d0f4ed61529f971d84e8fb7",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-34",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-34.png",
+      "hash": "bfdcd916b7c1515e11026f171fcfdd8f0aca176dccbfc4220270c16f52ed07a5",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-35",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-35.png",
+      "hash": "73f836cf69d25d3cf1ced8615080e3efffc133907004140fdfe848abbe41d6e8",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-36",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-36.png",
+      "hash": "606f0b911a7baff885f9d806c165cfdd45a7ce0f11e571442647167b538532d9",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-37",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-37.png",
+      "hash": "184abbc2a94afcf4841849d3d4a7aaca38fe136572198ab8bbc4a3714bc24175",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-38",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-38.png",
+      "hash": "629080be3b024ed8118bc6dbd47c070b2ff57625f31e891fd0a35ff2b70450dd",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-39",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-39.png",
+      "hash": "aa27f13cb9996860108672a01c65d117476d8a28a3fab4ccfd21833dad9947f6",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-40",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-40.png",
+      "hash": "14631e74fd0d1de5c70b5cd1d910ccba8a674a422010e9ed37372f07f5b89641",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-41",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-41.png",
+      "hash": "95ec058618c63cfa2413f876d197675d10a34782e1f6d466337bc005f266178c",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-42",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-42.png",
+      "hash": "56c1fc58648a6a6a3a84370426913f0aa7d1be3d9367c71920c6e6c842a47d17",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-43",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-43.png",
+      "hash": "dba236b49f9dea3bfd51c9fefe7277e642b49e4774c0e8f780a430011e0b8ba5",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-44",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-44.png",
+      "hash": "426c7ce1933fd15906051deb0642eaede6b1ba35100418d772a271c4dec79e9d",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-45",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-45.png",
+      "hash": "28bae497d4549d3d49c4eb1f79d3f3ea7362d0079e4a86531dacc47f673bb2c1",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-46",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-46.png",
+      "hash": "6af10910c08f332f7f7b17e3e5582da3c210f609a83b2e4f65e8c1b37bc7f860",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "wind-47",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai source texture, optional deformation",
+      "texture": "textures/wind-47.png",
+      "hash": "37b9ba6c25e4af299c612172bc9c47d7f9f0f03332ee36ca849475446938021f",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    }
+  ],
+  "clips": {
+    "static": {
+      "duration": 2000,
+      "loop": true,
+      "events": [],
+      "tracks": {},
+      "sequences": [
+        {
+          "parts": [
+            "static",
+            "wind-00",
+            "wind-01",
+            "wind-02",
+            "wind-03",
+            "wind-04",
+            "wind-05",
+            "wind-06",
+            "wind-07",
+            "wind-08",
+            "wind-09",
+            "wind-10",
+            "wind-11",
+            "wind-12",
+            "wind-13",
+            "wind-14",
+            "wind-15",
+            "wind-16",
+            "wind-17",
+            "wind-18",
+            "wind-19",
+            "wind-20",
+            "wind-21",
+            "wind-22",
+            "wind-23",
+            "wind-24",
+            "wind-25",
+            "wind-26",
+            "wind-27",
+            "wind-28",
+            "wind-29",
+            "wind-30",
+            "wind-31",
+            "wind-32",
+            "wind-33",
+            "wind-34",
+            "wind-35",
+            "wind-36",
+            "wind-37",
+            "wind-38",
+            "wind-39",
+            "wind-40",
+            "wind-41",
+            "wind-42",
+            "wind-43",
+            "wind-44",
+            "wind-45",
+            "wind-46",
+            "wind-47"
+          ],
+          "keys": [
+            [
+              0,
+              "static"
+            ]
+          ]
+        }
+      ]
+    },
+    "dynamic": {
+      "duration": 2000,
+      "loop": true,
+      "events": [],
+      "tracks": {},
+      "sequences": [
+        {
+          "parts": [
+            "static",
+            "wind-00",
+            "wind-01",
+            "wind-02",
+            "wind-03",
+            "wind-04",
+            "wind-05",
+            "wind-06",
+            "wind-07",
+            "wind-08",
+            "wind-09",
+            "wind-10",
+            "wind-11",
+            "wind-12",
+            "wind-13",
+            "wind-14",
+            "wind-15",
+            "wind-16",
+            "wind-17",
+            "wind-18",
+            "wind-19",
+            "wind-20",
+            "wind-21",
+            "wind-22",
+            "wind-23",
+            "wind-24",
+            "wind-25",
+            "wind-26",
+            "wind-27",
+            "wind-28",
+            "wind-29",
+            "wind-30",
+            "wind-31",
+            "wind-32",
+            "wind-33",
+            "wind-34",
+            "wind-35",
+            "wind-36",
+            "wind-37",
+            "wind-38",
+            "wind-39",
+            "wind-40",
+            "wind-41",
+            "wind-42",
+            "wind-43",
+            "wind-44",
+            "wind-45",
+            "wind-46",
+            "wind-47"
+          ],
+          "keys": [
+            [
+              0,
+              "wind-00"
+            ],
+            [
+              42,
+              "wind-01"
+            ],
+            [
+              83,
+              "wind-02"
+            ],
+            [
+              125,
+              "wind-03"
+            ],
+            [
+              167,
+              "wind-04"
+            ],
+            [
+              208,
+              "wind-05"
+            ],
+            [
+              250,
+              "wind-06"
+            ],
+            [
+              292,
+              "wind-07"
+            ],
+            [
+              333,
+              "wind-08"
+            ],
+            [
+              375,
+              "wind-09"
+            ],
+            [
+              417,
+              "wind-10"
+            ],
+            [
+              458,
+              "wind-11"
+            ],
+            [
+              500,
+              "wind-12"
+            ],
+            [
+              542,
+              "wind-13"
+            ],
+            [
+              583,
+              "wind-14"
+            ],
+            [
+              625,
+              "wind-15"
+            ],
+            [
+              667,
+              "wind-16"
+            ],
+            [
+              708,
+              "wind-17"
+            ],
+            [
+              750,
+              "wind-18"
+            ],
+            [
+              792,
+              "wind-19"
+            ],
+            [
+              833,
+              "wind-20"
+            ],
+            [
+              875,
+              "wind-21"
+            ],
+            [
+              917,
+              "wind-22"
+            ],
+            [
+              958,
+              "wind-23"
+            ],
+            [
+              1000,
+              "wind-24"
+            ],
+            [
+              1042,
+              "wind-25"
+            ],
+            [
+              1083,
+              "wind-26"
+            ],
+            [
+              1125,
+              "wind-27"
+            ],
+            [
+              1167,
+              "wind-28"
+            ],
+            [
+              1208,
+              "wind-29"
+            ],
+            [
+              1250,
+              "wind-30"
+            ],
+            [
+              1292,
+              "wind-31"
+            ],
+            [
+              1333,
+              "wind-32"
+            ],
+            [
+              1375,
+              "wind-33"
+            ],
+            [
+              1417,
+              "wind-34"
+            ],
+            [
+              1458,
+              "wind-35"
+            ],
+            [
+              1500,
+              "wind-36"
+            ],
+            [
+              1542,
+              "wind-37"
+            ],
+            [
+              1583,
+              "wind-38"
+            ],
+            [
+              1625,
+              "wind-39"
+            ],
+            [
+              1667,
+              "wind-40"
+            ],
+            [
+              1708,
+              "wind-41"
+            ],
+            [
+              1750,
+              "wind-42"
+            ],
+            [
+              1792,
+              "wind-43"
+            ],
+            [
+              1833,
+              "wind-44"
+            ],
+            [
+              1875,
+              "wind-45"
+            ],
+            [
+              1917,
+              "wind-46"
+            ],
+            [
+              1958,
+              "wind-47"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "bones": {
+    "root": [
+      null,
+      128,
+      232
+    ]
+  },
+  "chains": [],
+  "order": [
+    "root"
+  ]
+}
