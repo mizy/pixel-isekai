@@ -1,0 +1,85 @@
+{
+  "schema": "headwear-production-v1",
+  "status": "CANDIDATE_COMPLETE",
+  "fingerprint": {
+    "digest": "5fac72d8c52045c68f04b03c437d5568c018bb413258481f4e95085dec03aeb3",
+    "files": 76
+  },
+  "gate": {
+    "status": "OBSERVED",
+    "groups": 8,
+    "frames": 960,
+    "regions": 960,
+    "negativeHats": 2,
+    "scope": "declared native phase/region completeness and contact; not formal approval"
+  },
+  "profiles": [
+    {
+      "profile": "batch",
+      "reference": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+      "animation": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+      "valid": true,
+      "rows": [
+        {
+          "id": "dot-moon-apothecary-cap",
+          "score": 99.11,
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "formal": false
+        },
+        {
+          "id": "dot-moss-ranger-cap",
+          "score": 96.13,
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "profile": "full",
+      "reference": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+      "animation": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+      "valid": true,
+      "rows": [
+        {
+          "id": "dot-moon-apothecary-cap",
+          "score": 99.11,
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "formal": false
+        },
+        {
+          "id": "dot-moss-ranger-cap",
+          "score": 96.13,
+          "coverage": 100,
+          "eligible": true,
+          "hard": 0,
+          "formal": false
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stage": "independent-native",
+      "ms": 3927.067333,
+      "exit": 0
+    },
+    {
+      "stage": "batch",
+      "ms": 2529.4724170000004,
+      "exit": 0
+    },
+    {
+      "stage": "full",
+      "ms": 3233.235084,
+      "exit": 0
+    }
+  ],
+  "elapsedMs": 9753.539959,
+  "note": "Prepared source only, independent actual native gate first; no source generation, formal approval or full library regression included."
+}

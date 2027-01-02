@@ -1,0 +1,33 @@
+{
+  "schema": "atom-profile-regression-v1",
+  "status": "PASS",
+  "before": "e11459a14a2bed9d3077d274196e85c55362c59e7a82e006983e4caf1ca9fb31",
+  "after": "5fac72d8c52045c68f04b03c437d5568c018bb413258481f4e95085dec03aeb3",
+  "comparable": true,
+  "maxScoreLoss": 0.05,
+  "targets": [],
+  "allowedAdds": [
+    "hat/dot-moon-apothecary-cap",
+    "hat/dot-moss-ranger-cap"
+  ],
+  "matched": 186,
+  "changes": [],
+  "impacted": [],
+  "unintended": [],
+  "regressions": [],
+  "observations": [
+    {
+      "id": "hat/dot-moon-apothecary-cap",
+      "added": true,
+      "candidate": true,
+      "formal": false
+    },
+    {
+      "id": "hat/dot-moss-ranger-cap",
+      "added": true,
+      "candidate": true,
+      "formal": false
+    }
+  ],
+  "note": "PASSED regression check is not formal asset acceptance. It only preserves measured quality between comparable sealed native runs."
+}

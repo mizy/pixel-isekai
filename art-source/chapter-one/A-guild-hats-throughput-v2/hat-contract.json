@@ -1,0 +1,9 @@
+{
+  "schema":"headwear-native-contract-v1",
+  "hats":["dot-moss-ranger-cap","dot-moon-apothecary-cap"],
+  "hosts":{"lily":{"body":"female","landmarks":"five-view"},"nico":{"body":"female","landmarks":"five-view"},"bain":{"body":"male","landmarks":"front"},"geln":{"body":"sturdy","landmarks":"front"}},
+  "directions":["down","se","right","ne","up","nw","left","sw"],
+  "actions":{"idle":[0,0.5,0.875],"walk":[0.125,0.375,0.75],"run":[0.125,0.375,0.75],"attack":[0,0.5,1],"cast":[0.15,0.5,0.85]},
+  "landmarks":{"five-view":{"down":["leftEye","rightEye","mouth"],"se":["nearEye","farEye","mouth"],"right":["nearEye","mouth"],"ne":[],"up":[],"nw":[],"left":["nearEye","mouth"],"sw":["nearEye","farEye","mouth"]},"front":{"down":["leftEye","rightEye","mouth"]}},
+  "thresholds":{"minimumContactPixels":10,"minimumContactPercent":5,"minimumFaceSupport":80,"maxEye":10,"maxMouth":2}
+}
