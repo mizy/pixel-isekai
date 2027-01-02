@@ -19,6 +19,42 @@
       "approvedBy": "zhuang miao",
       "approvedAt": "2027-01-02T01:49:39Z",
       "evidence": "Owner approved exact three adult native face/hair standard (99e6d512), response to original approval question on 2027-01-02 09:49:39 +08:00. Original image at commit 20f48985; not approval of 8d3589dd or quick, children, other slots, or runtime assets."
+    },
+    {
+      "digest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+      "slots": [
+        "face",
+        "hair"
+      ],
+      "profiles": [
+        "quick"
+      ],
+      "bodyScope": [
+        "male",
+        "female"
+      ],
+      "approvedBy": "zhuang miao",
+      "approvedAt": "2027-01-02T02:09:23Z",
+      "evidence": "Owner explicitly selected approval of R2 adult face/hair standard and formal acceptance of 56 candidate atoms, 2027-01-02 10:09:23 +08:00; reference packet commit 8307f897. Excludes other slots, child, gameplay and any changed fingerprint."
+    },
+    {
+      "digest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+      "slots": [
+        "face",
+        "hair"
+      ],
+      "profiles": [
+        "batch",
+        "full"
+      ],
+      "bodyScope": [
+        "male",
+        "female",
+        "sturdy"
+      ],
+      "approvedBy": "zhuang miao",
+      "approvedAt": "2027-01-02T02:09:23Z",
+      "evidence": "Owner explicitly selected approval of R2 adult face/hair standard and formal acceptance of 56 candidate atoms, 2027-01-02 10:09:23 +08:00; reference packet commit 8307f897. Excludes other slots, child, gameplay and any changed fingerprint."
     }
   ]
 }
