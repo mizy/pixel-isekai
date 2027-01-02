@@ -4,7 +4,7 @@ import sys
 import json,hashlib
 import numpy as np
 from PIL import Image,ImageDraw
-from clothing_completion import split_mantle,complete_sleeves
+from clothing_completion import split_mantle,complete_sleeves,hand_tool_ownership
 from head_completion import clean_hidden_reference_face
 from scipy.ndimage import label,binary_dilation,binary_erosion,binary_fill_holes,distance_transform_edt
 D=Path(sys.argv[1]).resolve()
@@ -216,7 +216,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    visible['skirt'][wrong]=visible[k][wrong];visible[k][wrong]=0
  if capeMask is not None and config.get('hasCapeOverlay'):
   split_mantle(np.array(Image.open(capeVisiblePath).convert('RGB')) if capeVisiblePath.exists() else capeMask,start,end,owner,visible,blank,capeVisiblePath.exists())
- full={k:a.copy() for k,a in visible.items()};hidden={k:zero.copy() for k in visible}
+ hand_tool_ownership(visible,start,config.get('handArtifactRegions',{}).get(d,[]));full={k:a.copy() for k,a in visible.items()};hidden={k:zero.copy() for k in visible}
  def add(k,allowed,reference):
   if k not in full:full[k]=blank();hidden[k]=zero.copy()
   sel=allowed&(~owner(k))&(reference[:,:,3]>0)

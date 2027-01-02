@@ -47,3 +47,18 @@ def complete_sleeves(sleeveRef,sleeveRefMask,start,end,owner,visible,add,maskfg,
             add('cape',mask&G&owner('hair'),gs)
             covered|=(owner('hair')|owner('sleeve0')|owner('sleeve1')|owner('hand0')|owner('hand1'))&(Y>=coatP['y'])&(Y<skirtP['y'])
         add('coat',maskfg(sf)&covered&(~sm),sf)
+
+def hand_tool_ownership(visible,start,regions):
+    """Move actual independent notebook/chalk fragments, not any hand skin."""
+    if not regions or 'skirt' not in visible:return
+    for k in ['hand0','hand1']:
+        if k not in visible:continue
+        a=visible[k];lab,n=label(a[:,:,3]>0);counts=np.bincount(lab.ravel());counts[0]=0
+        if n<2:continue
+        primary=counts.argmax()
+        for j in range(1,n+1):
+            if j==primary:continue
+            sel=lab==j;yy,xx=np.where(sel)
+            if not len(yy):continue
+            if any(xx.min()+start>=x0-3 and xx.max()+start<=x1+3 and yy.min()>=y0-3 and yy.max()<=y1+3 for x0,y0,x1,y1 in regions):
+                visible['skirt'][sel]=a[sel];a[sel]=0

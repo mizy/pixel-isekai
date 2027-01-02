@@ -65,9 +65,11 @@ writeFileSync(out+'/native-report.json',JSON.stringify(summary,null,2)+'\n');
 writeFileSync(out+'/outfit.json',JSON.stringify({...recipe,id:cfg.id},null,2)+'\n');
 const detached=records.filter(r=>r.components.slice(1).some(x=>x>=20)).length;console.log({...summary,records:undefined,detached});assert(!missing&&!clipped&&!nonfinite&&summary.castUnchanged&&!detached);
 // Export actual native 8-way synchronized walk frames, not interpolated sprites.
-const anim=createCanvas(960,540),ag=anim.getContext('2d');const videoOut='.verify/'+cfg.id+'/motion-frames';mkdirSync(videoOut,{recursive:true});
+const anim=createCanvas(960,540),ag=anim.getContext('2d');const videoOut='.verify/'+cfg.id+'/motion-frames';mkdirSync(videoOut,{recursive:true});const walkAudit=[];
 for(let f=0;hostId===cfg.host&&f<32;f++){
  ag.fillStyle='#203347';ag.fillRect(0,0,960,540);ag.fillStyle='white';ag.font='17px sans-serif';
- for(let i=0;i<8;i++){const x=i%4*240,y=Math.floor(i/4)*270;render(originalCell,recipe,i,'walk',f/32);ag.fillText(dirNames[i],x+12,y+24);ag.drawImage(canvas,0,230,440,460,x+24,y+32,192,200.72);}
+ for(let i=0;i<8;i++){const x=i%4*240,y=Math.floor(i/4)*270;const sample=render(originalCell,recipe,i,'walk',f/32);walkAudit.push({dir:dirNames[i],phase:f/32,border:sample.border,largestSecondary:sample.components[1]??0,components:sample.components.slice(0,5)});ag.fillText(dirNames[i],x+12,y+24);ag.drawImage(canvas,0,230,440,460,x+24,y+32,192,200.72);}
  writeFileSync(videoOut+'/'+String(f).padStart(3,'0')+'.png',anim.toBuffer('image/png'));
 }
+
+if(walkAudit.length){const flags=walkAudit.filter(r=>r.border>0||r.largestSecondary>=20);writeFileSync(out+'/native-walk-audit.json',JSON.stringify({scope:'advisory; actual exported GIF walk samples, visually inspect flags',samples:walkAudit.length,flags,records:walkAudit},null,2)+'\n');console.log('Actual walk GIF audit:',walkAudit.length,'frames;',flags.length,'advisories');}

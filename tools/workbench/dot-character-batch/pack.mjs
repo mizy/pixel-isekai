@@ -99,7 +99,7 @@ for(const [i,d]of dirs.entries()){
    // Preserve an opaque trousers cuff under the boot during the rear run
    // when the apron hides virtually the entire thigh. Only actual trouser
    // pixels from the source leg are extended, no new color is painted.
-   const cap=d==='up'?18:0,bc=createCanvas(boot.im.width,boot.im.height+cap),bg=bc.getContext('2d');
+   const cap=config.bootOverlap?.[d]??(d==='up'?18:0),bc=createCanvas(boot.im.width,boot.im.height+cap),bg=bc.getContext('2d');
    bg.drawImage(boot.im,0,cap);
    if(cap){const lc=createCanvas(leg.im.width,leg.im.height),lg=lc.getContext('2d');lg.drawImage(leg.im,0,0);
     const ld=lg.getImageData(0,0,lc.width,lc.height).data;
