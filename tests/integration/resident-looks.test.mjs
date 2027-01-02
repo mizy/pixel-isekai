@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { load } from '../../tools/workbench/frames.mjs';
 
-const { bindHero, bindResidentLibrary, loadAssembly, withRecipe, residentLooks, residentCell } =
+const { bodyProfile, bindHero, bindResidentLibrary, loadAssembly, withRecipe, residentLooks, residentCell } =
   await load('assets');
 const { createWorldQuery } = await load('world');
 const { sampleActorRig, assembleStory, paintChapterFrame } = await load('animation');
@@ -160,7 +160,7 @@ test('罗莎的剧情动作保留正式颈层、袖子和前臂', async () => {
       const take = assembleStory(sheets, {
         actor: project.actor, view: 'down', joints: project.joints.down, cuts: project.cuts, frame, image,
       });
-      for (const name of ['neck', 'nearSleeve', 'nearForearm']) {
+      for (const name of ['neck', 'nearSleeve', 'nearForearm', 'torso', 'pelvis', 'nearShorts', 'farShorts']) {
         const { x, y } = live.layers.find(l => l.name === name).part;
         assert(take.frame.some(([i]) => take.sources[i] === sheets.production &&
           take.cuts[i][0] === x && take.cuts[i][1] === y), action + '/' + name);
@@ -393,7 +393,7 @@ test('全员正面按裸头量比例、脸部中轴与眼位，帽发不遮瞳�
     }
     const height=bottom-top+1, width=r-l+1;
     const target = recipe.id === 'luna' ? 3.75 : recipe.body === 'child' ? 2.75 :
-      recipe.body === 'tall' ? 4 : 3.5;
+      bodyProfile(recipe.body).displayHeads ?? 3.5;
     assert(Math.abs((origin.y-top)/height-target)<.15, recipe.id+' 头身比');
     if (recipe.body !== 'child') assert((origin.y-top)/height >= 3 && (origin.y-top)/height <= 4, recipe.id);
     assert(width/height>.8 && width/height<1.22, recipe.id+' 脸宽');

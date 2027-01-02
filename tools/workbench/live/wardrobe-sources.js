@@ -183,13 +183,22 @@ export async function wardrobeSources(preview) {
     ctx.scale(zoom, zoom);
     drawActorSkin(ctx, rig);
     ctx.restore();
-    if (points)
+    if (points) {
       for (const l of live.layers) {
         ctx.fillStyle = '#4affe0';
         ctx.beginPath();
         ctx.arc(l.x * zoom, l.y * zoom, 2, 0, Math.PI * 2);
         ctx.fill();
       }
+      for (const name of ['chestLeft','chestRight']) {
+        const joint=rig.attachment(name);
+        if(joint.fallback) continue;
+        ctx.fillStyle='#ffcd79';
+        ctx.beginPath();
+        ctx.arc(joint.x*zoom,joint.y*zoom,2.5,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
   }
   function portrait(ctx, mood, t, look, x = 120, y = 20, size = 300, target) {
     const [text, elapsed, clock, emotion] = expression(mood, t);

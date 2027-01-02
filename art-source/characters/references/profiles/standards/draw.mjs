@@ -77,6 +77,14 @@ export function draw(p, dir, face) {
         );
         return;
       }
+      if (p.id === 'tall') {
+        // Extend the inner seam under the clavicle, taper the outer deltoid into the arm.
+        const outward = Math.sign(a[0] - axis) || sign;
+        g.scale(outward * r / 21, h / 110);
+        paint(g, 'M-26 -13 L5 -10 Q19 -8 20 9 C21 39 16 71 15 110 Q0 127 -15 110 L-19 33Z',
+          flesh(g, 42, skin), edge);
+        return;
+      }
       paint(
         g,
         `M${-r} 0 Q0 ${-1.5 * r} ${r} 0 L${r * 0.74} ${h} Q0 ${h + r} ${-r * 0.74} ${h} Z`,
@@ -288,6 +296,13 @@ export function draw(p, dir, face) {
       h = a[1] - b[1],
       n = w.neck * 0.6;
     g.translate(...b);
+    if (p.id === 'tall') {
+      const cap = shoulder + 3;
+      paint(g, `M${-n} -23 Q0 -3 ${n} -23 Q${cap + 3} -12 ${cap - 5} 20
+        Q${wa * .46} 72 ${wa * .52} ${h + 4} H${-wa * .52}
+        Q${-wa * .46} 72 ${5 - cap} 20 Q${-cap - 3} -12 ${-n} -23 Z`, cloth(g, t));
+      return;
+    }
     if (athletic) {
       g.scale(t / 156, h / 129);
       const cap = (shoulder * 156) / t;

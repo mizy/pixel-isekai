@@ -26,13 +26,13 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
   if (!/^[a-z0-9_-]+$/i.test(name)) throw Error('仅接受批次名');
   const out = '.verify/atoms/' + name + '/';
   mkdirSync(out, { recursive: true });
-  const { loadAssembly, bindHero, bindResidentLibrary, withRecipe, assemblyBase, faceExpressions, actorProduction } =
+  const { loadActorAppearance, bindHero, bindResidentLibrary, withRecipe, assemblyBase, faceExpressions, actorProduction } =
     await load('assets');
   const { sampleActorRig, paintActorPortrait, portraitEyes, drawSkin, facePose } = await load('animation');
   const image = (p) => loadImage('public/assets/' + p),
     json = (p) => JSON.parse(readFileSync('public/assets/' + p));
   const hero = await image('web/dawn-hero.webp'),
-    lib = await loadAssembly(image, json);
+    { assembly: lib, production } = await loadActorAppearance(image, json);
   const wanted=new Set(targets);
   for(const target of wanted){const [slot,id,...rest]=target.split('/');if(rest.length||!lib.catalog[slot]||!Object.hasOwn(lib.catalog[slot],id))throw Error('unknown atom '+target);}
   const selected=(target)=>!wanted.size||wanted.has(target);
@@ -51,7 +51,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
   const sheets = {
     hero,
     skill: hero,
-    production: await image('actors/production.webp'),
+    production,
     assembly: lib,
     skins,
   };

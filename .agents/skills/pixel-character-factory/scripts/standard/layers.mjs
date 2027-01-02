@@ -156,11 +156,16 @@ async function dressedMira(dir, view) {
   // against the neck rather than centering the frame over the waist.
   const profile = dir === 'right';
   const [nx, ny] = bones.neck.xy;
-  if (profile) {
+  const diagonal = dir === 'se';
+  if (profile || diagonal) {
     const body = view.layers.find((l) => l.name === 'body');
     const [u, v, w] = body.uv;
     const g = ctx();
-    g.drawImage(atlas, u, v, w, 24, body.origin[0] + 10, ny - 56, w, 65);
+    if (diagonal) {
+      // The cropped three-quarter face ends above the collar. Bridge it
+      // with the narrow neck of the undressed rig, behind both layers.
+      g.drawImage(atlas, u, v, w, 14, body.origin[0] + 4, ny - 48, w, 55);
+    } else g.drawImage(atlas, u, v, w, 24, body.origin[0] + 10, ny - 56, w, 65);
     tiles.neck = [segment(g, 'neck', 'body')];
   }
   for (const type of ['faces', 'hair', 'hats', 'coats', 'skirts', 'shoes']) {
@@ -180,8 +185,8 @@ async function dressedMira(dir, view) {
           v,
           w,
           h,
-          (profile ? nx - 34 : axis) - (w * scale) / 2,
-          profile ? ny - 363 : 12,
+          (profile ? nx - 34 : diagonal ? nx - 11 : axis) - (w * scale) / 2,
+          profile ? ny - 363 : diagonal ? 21 : 12,
           w * scale,
           h * scale,
         );
@@ -196,9 +201,9 @@ async function dressedMira(dir, view) {
         name = side + 'Shoe';
       } else if (key === 'skirt') {
         name = 'skirt0';
-        g.drawImage(img, u, v, w, h, axis - w, 564, w * 2, 190);
+        g.drawImage(img, u, v, w, h, axis - w, diagonal ? 558 : 564, w * 2, diagonal ? 196 : 190);
       } else if (key === 'body') {
-        const width = w * 1.24;
+        const width = w * (diagonal ? 1.36 : 1.24);
         g.drawImage(img, u, v, w, h, axis - width / 2, 384, width, 198);
       } else {
         const [x, y] = pose[key],
@@ -216,7 +221,7 @@ async function dressedMira(dir, view) {
     'near',
     'nearShoe',
     'skirt0',
-    ...(profile ? ['neck'] : []),
+    ...(profile || diagonal ? ['neck'] : []),
     'body',
     'nearArm',
     'nearHand',

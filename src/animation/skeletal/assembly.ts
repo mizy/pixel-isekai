@@ -1,6 +1,7 @@
+import { bindChest } from './chest';
 import { anatomyGroup, anatomyPiece } from './anatomy';
 import { composeLayers } from './composition';
-import { projectCycle } from './retarget';
+import { projectCycle, registerSockets } from './retarget';
 import { fittedLayers, locomotion } from './standard';
 import {
   assemblyBase,
@@ -73,6 +74,20 @@ function crop(p: Piece, end: number) {
 }
 // Body scale is relative to the feet. Head attachments scale together around the neck.
 export function costumeLayers(...args: Parameters<typeof baseCostumeLayers>) {
+  const recipe = args[1];
+  const profile = bodyProfile(recipe.body);
+  const personal = recipe.proportions;
+  if ('displayScale' in profile) {
+    // Resolve once for both skin layers and their world-space attachments.
+    args[1] = {
+      ...recipe,
+      proportions: {
+        ...personal,
+        scale: profile.displayScale * (personal?.scale ?? 1),
+        head: profile.displayHead * (personal?.head ?? 1),
+      },
+    };
+  }
   const proportions = args[1].proportions;
   if (!proportions) return baseCostumeLayers(...args);
   const layers = baseCostumeLayers(...args);
@@ -80,6 +95,8 @@ export function costumeLayers(...args: Parameters<typeof baseCostumeLayers>) {
   const pivot = layers?.find((l) => l.name === 'head');
   if (!layers || !pivot) return layers;
   const { scale, head } = proportions;
+  // Use rig units so a different face, hat or partially hidden back view never shifts the neck.
+  const drop = 'neckShortening' in profile ? (args[4] * profile.neckShortening) / 1130 : 0;
   return layers.map((l) => {
     const onHead = ['head', 'hat', 'hair', 'hairBack'].includes(l.name);
     const factor = onHead ? head : 1;
@@ -87,7 +104,7 @@ export function costumeLayers(...args: Parameters<typeof baseCostumeLayers>) {
     return {
       ...l,
       x: origin.x + scale * ((l.x - origin.x) * width + (factor - 1) * (l.x - pivot.x)),
-      y: origin.y + scale * (l.y - origin.y + (factor - 1) * (l.y - pivot.y)),
+      y: origin.y + scale * (l.y - origin.y + (factor - 1) * (l.y - pivot.y) + (onHead ? drop : 0)),
       scaleX: l.scaleX * scale * factor * width,
       scaleY: l.scaleY * scale * factor,
     };
@@ -312,6 +329,9 @@ function baseCostumeLayers(
       }
     } else draw(raw);
   }
+  if (projection && calibration?.layers.some((l) => l.name === 'pelvis') && recipe.body === 'tall')
+    registerSockets(result, calibration.layers, projection.region, origin,
+      !bodice && !slots.skirt && !slots.shoes, !!recipe.anatomy?.arms);
   // The illustrated sleeve and cuff share a pivot inside their opaque overlap.
   // Rotate that point with the upper arm, including mirrored views.
   for (const side of ['near', 'far']) {
@@ -362,7 +382,7 @@ function baseCostumeLayers(
           shoes: binding,
         }
       : undefined);
-  return composeLayers(
+  const composed = composeLayers(
     result,
     calibration?.layers ?? native,
     expected,
@@ -372,6 +392,7 @@ function baseCostumeLayers(
     recipe.anatomy,
     projection?.region,
   );
+  return bindChest(composed,recipe,locomotion[recipe.body],key,i,r,origin,unit,sign);
 }
 
 export function dressRig(rig: ReturnType<typeof articulateHumanoid>, layers: SkinLayer[]) {
@@ -408,7 +429,7 @@ export function dressRig(rig: ReturnType<typeof articulateHumanoid>, layers: Ski
     nearHand,
     farHand,
     tip,
-    joints: { ...rig.joints, nearHand, farHand, tip },
+    joints: { ...rig.joints, ...layers.find(l=>l.chest)?.chest, nearHand, farHand, tip },
     cast: tip ?? { x: (nearHand.x + farHand.x) / 2, y: (nearHand.y + farHand.y) / 2 },
   };
 }

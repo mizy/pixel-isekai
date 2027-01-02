@@ -89,6 +89,21 @@ export function assembleStory(
       layer.alpha * j.alpha,
     ]);
   }
+  const armX = (side: string) => layers.find((l) => l.name === side + 'Arm')?.x ?? 0;
+  const armSpan = (anchors.get('nearUpper')?.x ?? 0) - (anchors.get('farUpper')?.x ?? 0);
+  const reverseArms = (armX('near') - armX('far')) * armSpan < 0;
+  // A segmented arm inherits its shoulder from the dressed torso. Match the
+  // authored elbow without assuming the sleeve was painted perfectly vertical.
+  function armSocket(elbow: Joint, arm: SkinLayer, lower: SkinLayer) {
+    const dx = arm.x - center!.x, dy = arm.y - neck!.y - 1;
+    const c = Math.cos(waist!.angle), s = Math.sin(waist!.angle);
+    const x = head!.x + c * dx - s * dy, y = head!.y + s * dx + c * dy;
+    const length = Math.hypot(elbow.x - x, elbow.y - y);
+    const ux = lower.x - arm.x, uy = lower.y - arm.y;
+    const stretch = Math.max(0.25, length / Math.max(0.01, Math.hypot(ux, uy)));
+    const angle = Math.atan2(x - elbow.x, elbow.y - y) - Math.atan2(-ux, uy * stretch);
+    return { x, y, angle, stretch };
+  }
   function leg(side: string, segment: string, j: Joint) {
     const root = anchors.get(side + 'Thigh') ?? j;
     const shin = anchors.get(side + 'Boot') ?? anchors.get(side + 'Shin'),
@@ -107,7 +122,7 @@ export function assembleStory(
           ? start + Math.hypot(j.x - foot.x, j.y - foot.y)
           : Infinity;
     for (const l of layers.filter((l) =>
-      ['', 'Thigh', 'Trouser', 'Shin', 'Cuff', 'Calf', 'Shoe-shaft', 'Shoe', 'Boot', 'BootShoe'].some(
+      ['', 'Thigh', 'Shorts', 'Trouser', 'Shin', 'Cuff', 'Calf', 'Shoe-shaft', 'Shoe', 'Boot', 'BootShoe'].some(
         (s) => l.name === side + s,
       ),
     )) {
@@ -125,10 +140,19 @@ export function assembleStory(
       );
     }
   }
+  // When a foreground surface separates sleeves from hands, carry the
+  // articulated sleeves over that surface, still behind held objects.
+  const upperIndex = take.frame.findIndex(([i]) => joints[i]?.[0] === 'nearUpper');
+  const handIndex = take.frame.findIndex(([i]) => joints[i]?.[0] === 'farGlove');
+  const surface = upperIndex >= 0 && handIndex > upperIndex + 1 &&
+    layers.some((l) => l.name === 'nearForearm') && !joints[take.frame[upperIndex + 1][0]]
+    ? take.frame[upperIndex + 1] : undefined;
+  const sleeves: number[][] = [];
   for (const row of take.frame) {
     const bone = joints[row[0]];
     if (!bone) {
       frame.push(row);
+      if (row === surface) frame.push(...sleeves);
       continue;
     }
     const name = bone[0],
@@ -148,8 +172,8 @@ export function assembleStory(
       }
     } else if (name === 'torso') {
       for (const l of layers) {
-        if (l.name === 'neck' || l.name === 'body') stamp(l, head, l.x - center.x, l.y - neck.y - 1, j.angle);
-        if (l.name.startsWith('skirt') || l.name === 'scarf') stamp(l, hip, l.x - center.x, l.y - legY + 2);
+        if (['neck', 'torso', 'body'].includes(l.name)) stamp(l, head, l.x - center.x, l.y - neck.y - 1, j.angle);
+        if (l.name.startsWith('skirt') || l.name === 'scarf' || l.name === 'pelvis') stamp(l, hip, l.x - center.x, l.y - legY + 2);
       }
     } else if (name === 'leftLeg' || name === 'rightLeg') {
       leg(name === 'leftLeg' ? 'far' : 'near', 'Thigh', { ...j, x: j.x + 4, y: j.y - 5 });
@@ -157,13 +181,24 @@ export function assembleStory(
       const side = name.startsWith('near') ? 'near' : 'far',
         part = name.slice(side.length);
       if (part === 'Upper' || part === 'Glove') {
-        const upper = part === 'Upper',
-          elbow = anchors.get(side + 'Glove');
-        const angle = upper && elbow ? Math.atan2(j.x - elbow.x, elbow.y - j.y) : j.angle;
+        const upper = part === 'Upper';
+        const elbow = anchors.get(side + 'Glove');
+        const limb = reverseArms ? (side === 'near' ? 'far' : 'near') : side;
+        const arm = layers.find((l) => l.name === limb + 'Arm');
+        const lower = layers.find((l) => l.name === limb + 'Forearm');
+        const socket = upper && elbow && arm && lower && arm.source === lower.source
+          ? armSocket(elbow, arm, lower) : undefined;
+        const angle = socket?.angle ?? (upper && elbow ? Math.atan2(j.x - elbow.x, elbow.y - j.y) : j.angle);
         const pieces = upper ? ['Arm', 'Sleeve'] : ['Forearm', 'Hand', '-palm'];
-        const group = layers.filter((l) => pieces.some((s) => l.name === side + s));
-        const pivot = group.find((l) => l.name === side + 'Forearm' || l.name === side + 'Hand') ?? group[0];
-        for (const l of group) stamp(l, j, l.x - pivot.x, l.y - pivot.y, angle);
+        const group = layers.filter((l) => pieces.some((s) => l.name === limb + s));
+        const pivot = upper ? arm ?? group[0] : lower ?? group.find((l) => l.name === limb + 'Hand') ?? group[0];
+        const start = frame.length;
+        for (const l of group) {
+          const joint = socket ? { ...j, x: socket.x, y: socket.y } : j;
+          stamp(l, joint, l.x - pivot.x, l.y - pivot.y, angle, l.scaleY * (socket?.stretch ?? 1));
+        }
+        if (socket && surface && (side === 'near' || view === 'down'))
+          sleeves.push(...frame.splice(start));
       } else leg(side, part, j);
     }
   }

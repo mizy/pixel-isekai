@@ -26,6 +26,9 @@
 - [x] 游戏和 Studio 共用正式八向怪物包。人形生产只接受完整五向站姿，未登记的候选不参加正式重建。历史审片和临时报告不入库。
 
 - [ ] [露娜原画拆件实验](../../.agents/skills/pixel-character-factory/references/visible-split.md) · 核对斜向远袖、侧颈和背面衣身，确认拆件质量后再评估遮挡补全。
+- [x] [游戏与工厂共用角色资源](../technical/modules/animation.md#人形拼装) · 地图、对话招呼、剧情与工厂共用配方及正式图集，卸鞋仅替换关联部件。
+- [x] [高挑女性比例](../technical/modules/animation.md#居民基础动作) · 罗莎与换体型预览共用比例，按主角、米拉同尺检查裸头和身高。补齐肩颈、骨盆与大腿连接，八向检查穿脱前后的挂点和接缝。
+- [x] [五体型步态与成女胸部挂点](../technical/modules/animation.md#胸部挂点) · 米拉和罗莎复核斜跑颈肩、屈肘和裙摆，工厂骨点显示左右挂点。
 - [x] [体型共享基础动作](../technical/modules/animation.md#居民基础动作) · 五套体型共用待机、走路、跑步的骨点及层序，换装与匿名角色复用由 actor-anatomy.test.mjs 和角色 Benchmark 检查。
 - [x] [角色工厂 P1-01 与 P1-02](actor-factory-assembly.md#人脸表情) · 共享可见五官方向标定与对白时钟。工厂和游戏按同尺度逐像素对照，见 tests/integration/actor-preview.test.mjs。
 - [x] [角色工厂 P0](actor-factory-assembly.md) · 中性体型预览、五向挂点校验、四组动态底模、按槽合成和比例适配。回归见 tests/integration/actor-anatomy.test.mjs。

@@ -3,7 +3,7 @@ import type { ActorSheets, BoundActorRig, HumanoidPart, RigMotion } from '../../
 import { ACTOR_ATLAS as atlas, type Dir } from '../../data';
 import { sampleAction, type FramePose } from '../transitions/action';
 import type { articulateHumanoid, SkinLayer } from './humanoid';
-import { RIG_REFERENCE_SIZE, rigOrigin, solveRigMotion, type MotionNode } from './motion';
+import { RIG_REFERENCE_SIZE, rigOrigin, poseFor, solveRigMotion, type MotionNode } from './motion';
 import type { Point } from './pose';
 
 type MotionSample = Readonly<{ actor: BoundActorRig; clip: RigMotion; frame: number; driven: boolean }>;
@@ -74,41 +74,54 @@ export function playRig(
   input: FramePose,
   feet: Point,
   width: number,
-  library?: ActorSheets['assembly'],
+  sheets?: ActorSheets,
 ): ReturnType<typeof articulateHumanoid> {
   const { actor, clip, frame, driven } = sample;
   const { dir } = input;
   const pose = driven
     ? { ...input, weapon: input.weapon ?? (actor.weapon === 'none' ? undefined : actor.weapon) }
     : undefined;
-  const {
-    rig,
-    order,
-    solved,
-    joints: j,
-    pose: rest,
-  } = solveRigMotion(actor.skin, actor, clip, frame, dir, pose, input.aimAngle);
-  // One authored pixel must have the same world size in both package formats.
-  // The 86px reference body is already scaled within the 96px game cell.
-  const factor = width / atlas.cell;
+  const library = sheets?.assembly;
+  const recipe = library?.cells[actor.cell === 1 ? 0 : actor.cell];
+  const rest = pose ?? { ...poseFor(actor.weapon, clip, frame, dir), aimAngle: input.aimAngle };
+  const atoms = library && recipe
+    ? costumeLayers(library, recipe, { ...rest, wardrobe: input.wardrobe }, rigOrigin,
+        RIG_REFERENCE_SIZE, undefined, undefined, sheets?.production, actor.cell === 1 ? 1 : 0)
+    : undefined;
+  // Front and rear templates can label opposite screen sides as near.
+  const near = atoms?.find((l) => l.name === 'nearArm');
+  const far = atoms?.find((l) => l.name === 'farArm');
+  const reverse = (dir === 'down' || dir === 'up') && near && far && near.x < far.x;
+  const boneOf = (name: string) => binding(reverse
+    ? name.replace(/^(near|far)(?=Arm|Hand|Sleeve|Forearm|palm)/, (side) => side === 'near' ? 'far' : 'near')
+    : name);
+  const pivots = new Map<string, SkinLayer>();
+  for (const part of atoms ?? []) {
+    const name = boneOf(part.name);
+    if (!pivots.has(name) || /^(body|head|nearArm|farArm|nearForearm|farForearm)$/.test(part.name))
+      pivots.set(name, part);
+  }
+  const { rig, order, solved, joints: j } =
+    solveRigMotion(actor.skin, actor, clip, frame, dir, rest, input.aimAngle, pivots);
+  const factor = width / (atoms ? RIG_REFERENCE_SIZE : atlas.cell);
   const world = (p: Point) => ({
     x: feet.x + (p.x - rigOrigin.x) * factor,
     y: feet.y + (p.y - rigOrigin.y) * factor,
   });
-  const recipe = library?.cells[actor.cell === 1 ? 0 : actor.cell];
-  const atoms =
-    library && recipe
-      ? costumeLayers(library, recipe, { ...rest, wardrobe: input.wardrobe }, rigOrigin, RIG_REFERENCE_SIZE)
-      : undefined;
   const layers: SkinLayer[] = [];
   for (const name of order) {
     const node = solved.get(name)!;
     if (atoms && node.layer && !node.definition.image && !name.endsWith('-blade')) {
       if (!node.definition.hidden)
         for (const atom of atoms) {
-          if (binding(atom.name) !== name) continue;
+          if (boneOf(atom.name) !== name) continue;
+          const chest = atom.chest && {
+            chestLeft: world(node.transform(atom.chest.chestLeft)),
+            chestRight: world(node.transform(atom.chest.chestRight)),
+          };
           layers.push({
             ...atom,
+            ...(chest && { chest }),
             ...world(node.transform(atom)),
             rotation: atom.rotation + node.delta,
             scaleX: atom.scaleX * factor,
@@ -130,6 +143,11 @@ export function playRig(
       scaleY: sy * factor,
       alpha: 1,
     });
+  }
+  // Motion-only clips inherit the same occlusion order as the base cycle.
+  if (atoms && !actor.bones.some((b) => b.image || (b.order && b.order !== 'auto'))) {
+    const depth = new Map(atoms.map((atom, i) => [atom.part, i]));
+    layers.sort((a, b) => (depth.get(a.part) ?? 0) - (depth.get(b.part) ?? 0));
   }
   const echoes: SkinLayer[] = [];
   const blade = solved.get('near-blade');
@@ -176,12 +194,13 @@ export function playRig(
 
 function binding(name: string) {
   if (['head', 'hair', 'hat', 'hairBack'].includes(name)) return 'head';
-  if (name === 'body') return 'torso';
-  if (name.startsWith('skirt')) return 'coat';
-  const side = name.startsWith('near') ? 'near' : 'far';
-  return (
-    side +
-    '-' +
-    (name.endsWith('Arm') ? 'sleeve' : name.endsWith('Hand') ? 'glove' : name.includes('Boot') ? 'boot' : 'thigh')
-  );
+  if (['body', 'neck', 'torso'].includes(name)) return 'torso';
+  if (name === 'pelvis' || name.startsWith('skirt') || name === 'pants') return 'coat';
+  if (name === 'cape' || name === 'back') return 'torso';
+  if (!/^(near|far)/.test(name)) return name;
+  const side = name.startsWith('near') ? 'near-' : 'far-';
+  if (/Arm$|Sleeve$/.test(name)) return side + 'sleeve';
+  if (/Hand|Forearm|Sleeve-cuff|palm/.test(name)) return side + 'glove';
+  if (/Boot|Shin|Shoe|Calf|Cuff|Foot/.test(name)) return side + 'boot';
+  return side + 'thigh';
 }

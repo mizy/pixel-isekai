@@ -162,7 +162,7 @@ test('米拉正面跑步换脚时后肘外展，肩线交替侧倾且视线稳�
   assert(poses.every(p=>Math.abs(p.head.r)<1.5));
 });
 
-test('四套标定居民在正式图集走八向，换发保留身体，卸鞋回到逐槽绑定', async () => {
+test('四套标定居民在正式图集走八向，换发和卸鞋不触发整套回退', async () => {
   const production = await image('actors/production.webp');
   const assets = { assembly, production, skins: bindResidentLibrary(skin) };
   for (const [cell, id, body] of [[2,'mira','female'],[6,'rosa','tall'],[4,'geln','sturdy'],[22,'town_child','child']]) {
@@ -191,7 +191,11 @@ test('四套标定居民在正式图集走八向，换发保留身体，卸鞋�
     assert.equal(changed.find(l=>l.name==='body').source,production);
     assert.equal(changed.find(l=>l.name==='hair').source,assembly.items.down.hair.navy.head.source);
     const removed=draw({},{...actor.slots,shoes:'none'});
-    assert(!removed.some(l=>l.source===production));
+    const unchanged = (layers) => layers.filter((l) => /^(head|hair|neck|body|torso|pelvis|skirt|nearArm|farArm)$/.test(l.name));
+    assert.deepEqual(unchanged(removed), unchanged(draw({})), id);
+    assert(!removed.some(l => l.name.includes('Shoe')), id);
+    for (const side of ['near', 'far'])
+      assert(removed.some(l => l.name === side && l.source !== production), id + '/' + side);
     assert(draw({}).every(l=>l.source===production));
   }
 });

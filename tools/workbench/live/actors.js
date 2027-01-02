@@ -1,5 +1,5 @@
 import {
-  loadAssembly,
+  loadActorAppearance,
   bindHero,
   bindResidentLibrary,
   royalSheet,
@@ -18,20 +18,22 @@ import { data, image, timeline, label } from './controls.js';
 const texture = (path) => image('/assets/' + path);
 let library;
 export function resetAssembly(){library=undefined;}
-export function sharedAssembly(){
-  return library??=loadAssembly(texture,path=>data('/assets/'+path)).catch(e=>{library=undefined;throw e});
+function appearance(){
+  return library??=loadActorAppearance(texture,path=>data('/assets/'+path)).catch(e=>{library=undefined;throw e});
+}
+export async function sharedAssembly() {
+  return (await appearance()).assembly;
 }
 export async function heroSheets(royal = false) {
   const hero = await texture('web/dawn-hero.webp'),
     alt = royal ? royalSheet(hero) : hero;
   return {
     hero,
-    assembly:await sharedAssembly(),
+    ...await appearance(),
     royal: alt,
     skill: hero,
     royalSkill: alt,
     skins: [bindHero(hero), royal ? bindHero(alt) : undefined],
-    production: await texture('actors/production.webp'),
   };
 }
 export async function resident(cell, extra = [], weapon) {
@@ -42,10 +44,10 @@ export async function resident(cell, extra = [], weapon) {
       if (!bones?.some((b) => b.id === key.bone)) throw Error('未登记的骨骼 ' + key.bone);
     }
   const src = residentLooks.find((r) => r.cell === cell);
-  const [clips, parts, assembly] = await Promise.all([
+  const [clips, parts, look] = await Promise.all([
     loadActorClips([], texture, [src]),
     texture('web/dawn-hero.webp'),
-    sharedAssembly(),
+    appearance(),
   ]);
   const skins=bindResidentLibrary(bindHero(parts));
   const rigs = await loadActorRigs(
@@ -60,7 +62,7 @@ export async function resident(cell, extra = [], weapon) {
     texture,
     clips,
   );
-  return { clips, skins, rigs, assembly, production: await texture('actors/production.webp') };
+  return { clips, skins, rigs, ...look };
 }
 const names = {
   idle: '待机',

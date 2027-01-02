@@ -135,7 +135,7 @@ export function sampleActorRig(
 
   const holding=weaponPose(pose.weapon).grip;
   const shield = !!readOffhand(pose.weapon,pose.offhand).offhand && !pose.customClip;
-  const tracked='motion' in frame && frame.motion && pose.customClip?.id===frame.motion.clip.id && pose.customClip.id!=='greet';
+  const tracked='motion' in frame && frame.motion && pose.customClip?.id===frame.motion.clip.id;
   const recipe=tracked?undefined:sheets.assembly?.cells[id===1?0:id];
   // Only legacy sheets and held weapon constraints need the standalone rig during a cycle.
   const shared = recipe && usesBodyMotion(pose);
@@ -143,7 +143,7 @@ export function sampleActorRig(
   const original = (hd && sheets.skins?.[id] ? productionPose(sheets.production!, sheets.skins[id]!, id, pose, origin, frame.w * scale) : undefined) ?? (
     (shield || pose.starStaff) && skin ? articulateHumanoid(skin, pose, origin, frame.w * scale) :
     'motion' in frame && frame.motion
-      ? playRig(frame.motion, pose, origin, frame.w * scale, tracked?sheets.assembly:undefined)
+      ? playRig(frame.motion, pose, origin, frame.w * scale, tracked?sheets:undefined)
       : skin && !('custom' in frame) && (oblique(pose) || (pose.starStaff && action==='cast') || ((pose.weapon || pose.kick!==undefined) && (action === 'walk' || action === 'idle')) || !sheets.clips?.find(id, action))
         ? articulateHumanoid(skin, pose, origin, frame.w * scale)
         : undefined);
@@ -179,7 +179,11 @@ export function sampleActorRig(
     ...placement,
     live,
     expression: pose.expression ? sampleExpression(sheets,id,pose) : undefined,
-    attachment(name: 'cast' | 'nearHand' | 'farHand') {
+    attachment(name: 'cast' | 'nearHand' | 'farHand' | 'chestLeft' | 'chestRight') {
+      if(name==='chestLeft'||name==='chestRight'){
+        const point=live?.layers.find(l=>l.chest)?.chest?.[name];
+        return point ? {...point,layer:'near' as const,fallback:false} : frameAttachment(placement.body);
+      }
       if (live)
         return {
           ...live[name],
@@ -242,16 +246,17 @@ export function sampleActorAttachment(
   pose: FramePose,
   origin: Point,
   scale: number,
-  name: 'nearHand' | 'farHand' | 'cast',
+  name: 'nearHand' | 'farHand' | 'cast' | 'chestLeft' | 'chestRight',
 ) {
   const frame = sheets && sampleActorRig(sheets, id, pose, origin, scale);
   if (frame) return frame.attachment(name);
   const bones = sampleSkeleton(pose);
-  const local = name === 'cast' ? bones.spell : name === 'nearHand' ? bones.near.hand : bones.far.hand;
+  const chest = name === 'chestLeft' || name === 'chestRight';
+  const local = chest ? bones.chest : name === 'cast' ? bones.spell : name === 'nearHand' ? bones.near.hand : bones.far.hand;
   return {
     x: origin.x + ((bones.action.mirror ? -1 : 1) * local.x * scale) / 2,
     y: origin.y + (local.y * scale) / 2,
     layer: name === 'farHand' ? 'far' : 'near',
-    fallback: false,
+    fallback: chest,
   } as const;
 }

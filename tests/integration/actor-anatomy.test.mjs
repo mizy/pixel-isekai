@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
+import { coverage, rasterizer } from '../../.agents/skills/pixel-benchmark/scripts/atom-layers.mjs';
+import { measureProportion } from '../../.agents/skills/pixel-benchmark/scripts/actor-proportion.mjs';
 import { load } from '../../tools/workbench/frames.mjs';
 
 const { actorProduction, bindHero, bindResidentLibrary, loadAssembly, withRecipe, previewBody } =
@@ -35,6 +37,35 @@ const metrics = (layers) =>
     scaleY,
     part,
   ]);
+
+test('高挑女性在游戏和换体型预览中都高于主角，裸头接近主角', () => {
+  const idle = { dir: 'down', moving: false, phase: 0, time: 0, stride: 0 };
+  const measure = (lib, cell) =>
+    measureProportion(
+      lib.cells[cell],
+      (origin, scale) => sampleActorRig({ ...sheets, assembly: lib }, cell, idle, origin, scale).live,
+      drawSkin,
+    );
+  const hero = measure(assembly, 0);
+  const mira = measure(assembly, 2);
+  assert.equal(assembly.cells[6].id, 'rosa');
+  for (const tall of [measure(assembly, 6), measure(previewBody(assembly, 2, 'tall', {}), 2)]) {
+    assert.ok(tall.height > hero.height * 1.02 && tall.height < hero.height * 1.07, JSON.stringify(tall));
+    assert.ok(tall.headHeight > mira.headHeight && Math.abs(tall.headHeight / hero.headHeight - 1) < 0.05);
+    assert.ok(tall.ratio >= 3.5 && tall.ratio <= 3.8);
+  }
+});
+
+test('罗莎待机时下巴与领口之间保留一小段颈部', () => {
+  const layers = sample(assembly, 6, { ...pose, moving: false, time: 0, stride: 0 });
+  const head = layers.find((layer) => layer.name === 'head');
+  const chin = head.y + (head.part.height - head.part.pivotY) * head.scaleY;
+  const collar = Math.min(
+    ...layers.filter((layer) => layer.name === 'body').map((l) => l.y - l.part.pivotY * l.scaleY),
+  );
+  const gap = (collar - chin) / (head.part.height * head.scaleY);
+  assert.ok(gap > 0.02 && gap < 0.07, '颈部间距占头高 ' + gap);
+});
 
 test('切体型与载体身份无关，保留正式角色个人比例', () => {
   for (const body of ['male', 'female', 'sturdy', 'child', 'tall']) {
@@ -241,5 +272,97 @@ test('短上衣换到标准裙装后八向腰线连续，不能依赖手臂遮�
         for (let j = 3; j < top.length; j += 4) if (top[j] >= 128 && skirt[j] >= 128) overlap++;
         assert(overlap > 0, [id, i, stride, '腰部断开'].join('/'));
       }
+  }
+});
+
+test('成年女性与高挑女性独享胸廓双挂点，换装、镜像和跳跃保持绑定', () => {
+  const origin = { x: 120, y: 280 };
+  for (const [body, { slots, chest }] of Object.entries(actorProduction.locomotion)) {
+    const enabled = body === 'female' || body === 'tall';
+    assert.equal(!!chest, enabled);
+    const rig = (wardrobe, p) =>
+      sampleActorRig(
+        { ...sheets, assembly: previewBody(assembly, 2, body, wardrobe) },
+        2,
+        { ...pose, ...p },
+        origin,
+        6,
+      );
+    const sample = rig(slots, {});
+    assert.equal(sample.attachment('chestLeft').fallback, !enabled);
+    assert.equal(sample.attachment('chestRight').fallback, !enabled);
+    if (!enabled) continue;
+    assert.equal(chest.parent, 'body');
+    for (const name of ['chestLeft', 'chestRight']) {
+      for (const p of [{ moving: false }, { stride: 0.42 }, { sprint: true, stride: 0.3 }, { jump: 0.5 }]) {
+        const a = rig(slots, p).attachment(name);
+        assert(!a.fallback && Number.isFinite(a.x + a.y));
+        assert.deepEqual(a, rig({ ...slots, coat: 'luna' }, p).attachment(name));
+      }
+      const left = rig(slots, { dir: 'left', aimAngle: Math.PI }).attachment(name);
+      const right = rig(slots, { dir: 'right', aimAngle: 0 }).attachment(name);
+      assert(Math.abs(left.x + right.x - 2 * origin.x) < 1e-6);
+      assert.equal(left.y, right.y);
+      const swing = (action) => Math.max(...chest.tracks['down-' + action][name].offset.map(Math.abs));
+      assert(swing('idle') < swing('walk') && swing('walk') < swing('run') && swing('run') <= 8);
+    }
+    const parts = sample.live.layers.filter((l) => l.name === 'body');
+    assert.equal(parts.length, 2);
+    assert.notEqual(parts[0].scaleY, parts[1].scaleY);
+    const [lower, upper] = parts;
+    assert(
+      Math.abs((upper.part.height - upper.part.pivotY) * upper.scaleY + lower.part.pivotY * lower.scaleY) <
+        1e-6,
+    );
+    assert.equal(
+      rig(slots, { dir: 'up', aimAngle: -Math.PI / 2 }).live.layers.filter((l) => l.name === 'body').length,
+      1,
+    );
+  }
+});
+
+test('高挑女性八向走跑时肩颈与髋膝连续，脱去衣服后骨点不动', () => {
+  const raster = rasterizer(drawSkin, 320);
+  const { slots } = actorProduction.locomotion.tall;
+  const dressed = previewBody(assembly, 2, 'tall', slots);
+  const withoutCoat = previewBody(assembly, 2, 'tall', { ...slots, coat: 'none' });
+  const under = previewBody(assembly, 2, 'tall', { ...slots, coat: 'none', skirt: 'none' });
+  const base = previewBody(assembly, 2, 'tall', {});
+  const seams = [['head', 'neck'], ['neck', 'torso'], ['neck', 'body'], ['torso', 'pelvis']];
+  for (const side of ['near', 'far']) {
+    seams.push(
+      ['torso', side + 'Arm'], ['body', side + 'Sleeve'], [side + 'Arm', side + 'Forearm'],
+      ['pelvis', side + 'Thigh'], ['pelvis', side + 'Shorts'], [side + 'Thigh', side + 'Shin'],
+    );
+  }
+  const points = (layers, pattern) => layers
+    .filter((l) => pattern.test(l.name)).map((l) => [l.x, l.y]).sort(([a], [b]) => a - b);
+  for (let i = 0; i < 8; i++) {
+    for (const n of [1, 20, 14]) for (let f = 0; f < n; f++) {
+      const p = {
+        ...pose, time: 0, moving: n > 1, sprint: n === 14, stride: f / n,
+        dir: ['down', 'right', 'right', 'right', 'up', 'left', 'left', 'left'][i],
+        aimAngle: (2 - i) * Math.PI / 4,
+      };
+      const rig = (lib) => sampleActorRig({ ...sheets, assembly: lib }, 2, p, { x: 160, y: 300 }, 8).live;
+      const full = rig(dressed);
+      const { groups } = raster(full);
+      for (const [a, b] of seams) {
+        assert(coverage(groups[a], groups[b]) > 0, [i, n, f, a, b].join('/'));
+      }
+      const plain = rig(base).layers;
+      const open = rig(withoutCoat).layers;
+      assert(!open.some((l) => l.name.endsWith('Sleeve')));
+      const inner = rig(under).layers;
+      assert(!inner.some((l) => /^skirt|Sleeve$/.test(l.name)));
+      for (const name of ['neck', 'body', 'pelvis', 'nearShorts', 'farShorts'])
+        assert(inner.some((l) => l.name === name), name);
+      for (const [pattern, raw] of [[/Arm$/], [/Thigh$/, /^(near|far)$/], [/^head$/]]) {
+        const expected = points(full.layers, pattern);
+        assert.deepEqual(points(open, pattern), expected);
+        assert.deepEqual(points(inner, pattern), expected);
+        assert.deepEqual(points(plain, raw ?? pattern), expected);
+      }
+    }
   }
 });

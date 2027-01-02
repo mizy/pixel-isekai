@@ -11,9 +11,12 @@ const bones = Object.freeze(Object.entries(parents).map(([id, parent]) =>
 const greet: RigMotion = Object.freeze({
   id: 'greet', base: 'idle', frames: 12, fps: 15, loop: false,
   keys: Object.freeze([
-    [0, 0, 0, 0], [3, 3, -5, -45], [5, 4, -6, -62],
-    [7, 3, -5, -40], [9, 3, -5, -55], [11, 0, 0, 0],
-  ].map(([frame, x, y, angle]) => Object.freeze({ bone: 'near-sleeve', frame, x, y, angle }))),
+    [0, 0, 0], [3, -26, -62], [5, -37, -89],
+    [7, -31, -62], [9, -35, -83], [11, 0, 0],
+  ].flatMap(([frame, shoulder, elbow]) => [
+    Object.freeze({ bone: 'near-sleeve', frame, x: 0, y: 0, angle: shoulder }),
+    Object.freeze({ bone: 'near-glove', frame, x: 0, y: 0, angle: elbow }),
+  ])),
 });
 
 export const townRigs: readonly ActorRigSource[] = Object.freeze(

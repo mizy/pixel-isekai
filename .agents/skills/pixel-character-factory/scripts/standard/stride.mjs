@@ -1,3 +1,4 @@
+import { gaitFor } from '../../../../../art-source/animation/locomotion/gaits.mjs';
 import {
   axis,
   directions,
@@ -58,29 +59,40 @@ export function pose(rig, dir, action, t, fitted = false) {
   const theta = (directions.indexOf(dir) * Math.PI) / 4,
     s = Math.sin(theta),
     c = Math.cos(theta);
-  const female = rig.spec.base === 'female',
+  const gait = gaitFor(rig.spec.id),
     run = action === 'run',
     idle = action === 'idle';
+  const diagonal = dir === 'se' && gait.diagonalReach;
   const weight = idle ? 0 : run ? 1 : 0.53,
-    stride = female ? 0.86 : 1;
+    speed = run ? 1 : 0,
+    stride = gait.stride[speed];
+  const delay = gait.delay * (run ? 0.6 : 1);
+  const breath = wave(t) - gait.settle * 8 * wave(2 * t);
   const phase = wave(t + 0.25),
     sway = weight * wave(t + 0.06),
     bounce = wave(2 * t - 0.06);
-  const sink = idle ? 0 : run ? 17 + 19 * bounce : 9 - 5 * bounce;
-  const shift = idle ? 0 : 8 * c * sway;
+  const sink = idle ? 0 : run ? 17 + gait.rise[1] * bounce : 9 - gait.rise[0] * bounce;
+  const shift = idle ? 0 : gait.transfer * c * sway;
   const root = at('root'),
     neck = at('neck');
   const anchor = [axis + shift, root[1] + sink];
-  const pelvis = point(root, anchor, -c * weight * phase * 0.065);
+  const pelvis = point(root, anchor, -c * weight * phase * gait.roll);
   const waist = at('waist');
   const body = point(
     waist,
     move(pelvis, waist),
-    s * weight * (female ? 0.095 : 0.14) + c * weight * phase * 0.055,
-    idle ? 1 + 0.015 * wave(t) : 1,
+    s * weight * gait.lean +
+      c * (idle ? gait.settle * breath : weight * wave(t + 0.25 - delay) * gait.counter),
+    idle ? 1 + gait.breath * breath : 1,
   );
-  const head = point(neck, move(body, neck), body.angle * 0.33 + 0.014 * wave((idle ? 1 : 2) * t - 0.12));
-  const hair = point(neck, head.b, head.angle + 0.025 * weight * wave(2 * t - 0.22));
+  // At rest, counterbalance the shifting shoulders to keep the gaze steady.
+  const nod = idle ? 0.014 * wave(t - 0.12) : body.angle * 0.33 + 0.014 * wave(2 * t - 0.12 - delay);
+  const head = point(neck, move(body, neck), nod);
+  const hair = point(
+    neck,
+    head.b,
+    head.angle + (idle ? gait.settle * 0.6 : 0.025 * weight) * wave((idle ? 1 : 2) * t - 0.22 - delay),
+  );
   const scarf = point(
     at('chest'),
     move(body, at('chest')),
@@ -125,7 +137,11 @@ export function pose(rig, dir, action, t, fitted = false) {
       wrist = at(side + 'Wrist');
     const hand = move(body, shoulder);
     const swing = sign * wave(t + 0.18) * weight;
-    hand[0] -= s * 13 * swing;
+    const wristSwing = sign * wave(t + 0.18 - delay) * weight;
+    // Keep the far sleeve seated. Project the forward reach from the
+    // elbow; the frontal inward swing otherwise cancels its flexion.
+    hand[0] -= s * (diagonal ? 5 : 13) * swing;
+    if (diagonal && sign < 0) hand[0] -= 14;
     const outward = Math.sign(shoulder[0] - axis) || sign;
     // A forward forearm is foreshortened in the frontal projection.
     const reach = Math.max(0, -swing) * Math.max(0, c);
@@ -133,35 +149,44 @@ export function pose(rig, dir, action, t, fitted = false) {
     const away = dir === 'up' ? Math.max(0, -swing) : 0;
     // Broader rigs start farther from the torso relative to their arm length.
     const inward = Math.max(0, Math.abs(shoulder[0] - axis) / (wrist[1] - shoulder[1]) - 0.5);
+    const forward = diagonal && side === 'far' ? Math.max(0,-swing) : 0;
     const upper = point(
       shoulder,
       hand,
-      s * (swing * 0.66 + 0.15 * weight) -
+      s * (swing * gait.arm[speed] + (diagonal ? 0.045 : 0.15) * weight) -
         outward * Math.abs(c) * weight * 0.11 +
-        0.016 * wave(t) +
+        0.016 * wave(t) + 0.15 * forward +
         outward * (reach * 0.075 + away * (0.36 + 2 * inward)),
       1 - 0.19 * reach - 0.21 * away,
     );
     const forearm = point(
       elbow,
       move(upper, elbow),
-      s * (swing * 0.57 - (female ? 0.78 : 0.91) * weight) +
-        outward * Math.abs(c) * (0.36 * weight - 0.49 * swing) +
-        outward * (reach * 0.51 + away * 0.5),
+      s * (wristSwing * 0.57 * gait.carriage - gait.bend[speed] * weight) +
+        outward * (diagonal ? 0.27 : 1) * (Math.abs(c) * (0.36 * weight - 0.49 * wristSwing) * gait.carriage +
+        reach * 0.51 + away * 0.5) - (diagonal ? 0.24 * weight : 0) - 0.64 * forward,
       1 - 0.3 * Math.abs(c) * weight + 0.05 * reach,
     );
-    forearm.behind = dir === 'up' && swing < 0;
+    // Keep the hand behind the back until the delayed wrist clears the waist.
+    forearm.behind = dir === 'up' && (swing < 0 || (gait.wristOcclusion && wristSwing < 0));
     result[side + 'Shoulder'] = upper;
     result[side + 'Elbow'] = forearm;
-    result[side + 'Wrist'] = point(wrist, move(forearm, wrist), forearm.angle * 0.8);
+    result[side + 'Wrist'] = point(
+      wrist,
+      move(forearm, wrist),
+      forearm.angle * 0.8 + gait.follow * sign * s * weight * wave(t - delay),
+    );
   }
-  if (fitted && !idle) {
+  if ((fitted || diagonal) && !idle) {
     // Let the leading knee carry the hem forward while the top stays on the belt.
     const ahead = Math.max(0, result.nearKnee.b[0] - body.b[0], result.farKnee.b[0] - body.b[0]);
     const runUp = Math.max(0, ahead - rig.spec.widths.hips * 0.34);
     const lift = Math.min(0.48, Math.atan2(runUp, at('nearKnee')[1] - waist[1]));
-    hem.angle = hem.angle * 0.35 - s * lift;
-    hem.sx = 1 + lift * 0.62;
+    hem.angle = hem.angle * 0.35 - s * lift * (diagonal ? 0.5 : 1);
+    if (diagonal && !fitted) {
+      // The shorter skirt clears the leading knee with a modest flare.
+      hem.sx = 1 + Math.min(0.19, lift * 0.65);
+    } else hem.sx = 1 + lift * 0.62;
   }
   return result;
 }

@@ -3,7 +3,13 @@ import type { SkinLayer } from './humanoid';
 import type { Point } from './pose';
 
 export type Body = ActorRecipe['body'];
+export type Track = Readonly<{ x: number; y: number; offset: readonly number[] }>;
+type ChestBinding = {
+  parent: string;
+  tracks: Record<string, { chestLeft: Track; chestRight: Track }>;
+};
 type Template = {
+  chest?: ChestBinding;
   bones: string[];
   motions: Record<string, number[][][]>;
   skins: { tiles: (number[] | null)[] }[];

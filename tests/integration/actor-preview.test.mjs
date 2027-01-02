@@ -201,3 +201,40 @@ test('剧情转头按头层实际朝向绑定，保留手臂、道具和所有�
   }
   assert.equal(turns.size, 3);
 });
+
+test('正式图集不可缺失，全部居民招呼沿用地图图层、肩部和胸部挂点', async (t) => {
+  const { loadActorAppearance, loadActorRigs, townRigs } = await load('assets');
+  await assert.rejects(
+    loadActorAppearance((path) => path === 'actors/production.webp' ? null : viaGame(path), read),
+    /production.webp/,
+  );
+  const sheets = context(t);
+  sheets.rigs = await loadActorRigs(townRigs, sheets.skins, viaGame);
+  const shape = (l) => [l.name, l.source === production, l.part.x, l.part.y, l.part.width, l.part.height];
+  for (const { cell, actorId } of townRigs) {
+    for (let i = 0; i < 8; i++) {
+      const look = { ...pose, dir: ['down', 'right', 'right', 'right', 'up', 'left', 'left', 'left'][i],
+        aimAngle: ((2 - i) * Math.PI) / 4 };
+      const at = (p) => sampleActorRig(sheets, cell, p, origin, sceneScale);
+      const rest = at(look);
+      const label = actorId + '/' + i;
+      for (const seconds of [0, 5 / 15, 11 / 15]) {
+        const wave = at({ ...look, customClip: { id: 'greet', seconds } });
+        const idle = at({ ...look, time: (seconds * 15 / 11) * 2 * Math.PI / 3 });
+        assert.deepEqual(wave.live.layers.map(shape), idle.live.layers.map(shape), label);
+        for (const name of ['head', 'nearArm', 'farArm', 'nearThigh', 'farThigh', 'pelvis']) {
+          const joint = (rig) => rig.live.layers.find((l) => l.name === name);
+          const a = joint(wave), b = joint(idle);
+          if (b) assert(Math.hypot(a.x - b.x, a.y - b.y) < 1e-5, label + '/' + name);
+        }
+        for (const name of ['chestLeft', 'chestRight']) {
+          const a = wave.attachment(name), b = idle.attachment(name);
+          if (!b.fallback) assert(!a.fallback && Math.hypot(a.x - b.x, a.y - b.y) < 1e-5, label);
+        }
+        if (seconds === 5 / 15)
+          assert(wave.live.layers.some((l, k) => l.name.endsWith('Arm') &&
+            Math.abs(l.rotation - rest.live.layers[k].rotation) > 0.3), label);
+      }
+    }
+  }
+});

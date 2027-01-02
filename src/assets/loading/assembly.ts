@@ -245,6 +245,16 @@ export function withRecipe(library: AssemblyLibrary, cell: number, recipe: Actor
     cells: { ...library.cells, [cell]: row },
   };
 }
+// Both runtime consumers acquire the calibrated atlas with its matching wardrobe.
+export async function loadActorAppearance(...args: Parameters<typeof loadAssembly>) {
+  const [assembly, production] = await Promise.all([
+    loadAssembly(...args),
+    args[0]('actors/production.webp'),
+  ]);
+  if (!production) throw Error('缺少正式角色图集 actors/production.webp');
+  return { assembly, production };
+}
+
 export async function loadAssembly(
   texture: (path: string) => Promise<HTMLImageElement | null | undefined>,
   data: (path: string) => Promise<unknown>,

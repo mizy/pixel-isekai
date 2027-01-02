@@ -1,3 +1,4 @@
+import { chestTracks } from '../../../../../art-source/animation/locomotion/chest.mjs';
 import assert from 'node:assert/strict';
 
 // Local indices address directional joints. Only the skin knows atlas indices.
@@ -38,7 +39,7 @@ export function compileLocomotion(parts, tracks, fits) {
         return rows;
       });
     }
-    result[body] = { bones, motions, skins, slots: fits[body] };
+    result[body] = { bones, motions, skins, slots: fits[body], chest: chestTracks(body, bones, motions) };
   }
   return result;
 }

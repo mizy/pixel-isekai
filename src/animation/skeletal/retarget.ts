@@ -1,3 +1,5 @@
+import type { SkinLayer } from './humanoid';
+import type { Point } from './pose';
 import type { AssemblyLibrary } from '../../assets';
 import { locomotion, type Body } from './standard';
 
@@ -100,4 +102,58 @@ export function projectCycle(body: Body, dir: string, view: View, frames: number
       });
   }
   return { frame: project(frames[i]), next: project(frames[(i + 1) % frames.length]), region };
+}
+
+// Register collar-based replacement art to the same sockets as segmented standards.
+// One-piece legs retain their sole, while the shoulder and elbow move independently.
+export function registerSockets(
+  parts: SkinLayer[],
+  track: readonly SkinLayer[],
+  region: (name: string) => string,
+  origin: Point,
+  bare: boolean,
+  donorArms: boolean,
+) {
+  const original = new Map(parts.map((l) => [region(l.name), l]));
+  const joints = new Map(track.map((l) => [l.name, l]));
+  const head = joints.get('head')!;
+  const waist = joints.get('body')!;
+  const collar = original.get('body');
+  const baseHead = original.get('head');
+  if (!collar || !baseHead) return;
+  const rise = head.y - baseHead.y;
+  const span = waist.y - collar.y;
+  const torsoScale = span ? 1 - rise / span : 1;
+  for (const [i, layer] of parts.entries()) {
+    const key = region(layer.name);
+    if (['head', 'hair', 'hat', 'hairBack'].includes(key)) {
+      const target = head.part.height * head.scaleY;
+      const fit = key === 'head' ? target / (layer.part.height * layer.scaleY) : 1;
+      parts[i] = {
+        ...layer, x: head.x, y: head.y,
+        scaleX: layer.scaleX * fit, scaleY: layer.scaleY * fit,
+        part: key === 'head' ? { ...layer.part, pivotY: layer.part.height } : layer.part,
+      };
+    } else if (key === 'body') {
+      parts[i] = { ...layer, y: layer.y + rise, scaleY: layer.scaleY * torsoScale };
+    } else if (/^(near|far)(Arm|Hand)?$/.test(key)) {
+      const leg = key === 'near' || key === 'far';
+      const joint = joints.get(leg ? key + 'Thigh' : key.replace('Hand', 'Forearm'))!;
+      if (bare && key.endsWith('Arm')) {
+        parts[i] = donorArms
+          ? { ...layer, x: joint.x, y: joint.y, rotation: joint.rotation }
+          : { ...joint, name: layer.name, bone: layer.bone };
+        continue;
+      }
+      if (!leg && !bare && key.endsWith('Hand')) {
+        const arm = region(layer.name.replace('Hand', 'Arm'));
+        const shoulder = joints.get(arm)!;
+        const upper = original.get(arm)!;
+        parts[i] = { ...layer, x: layer.x + shoulder.x - upper.x, y: layer.y + shoulder.y - upper.y };
+        continue;
+      }
+      const ratio = leg && layer.y !== origin.y ? (origin.y - joint.y) / (origin.y - layer.y) : 1;
+      parts[i] = { ...layer, x: joint.x, y: joint.y, scaleY: layer.scaleY * ratio };
+    }
+  }
 }

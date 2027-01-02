@@ -1,3 +1,4 @@
+import profiles from '../../../../art-source/actor-parts/bodies/profiles.json' with { type: 'json' };
 import { deflateSync, inflateSync } from 'node:zlib';
 function silhouette(look) {
   const bits = Buffer.alloc(Math.ceil(look.owner.length / 8));
@@ -197,7 +198,7 @@ export function bodyBench({ drawSkin, check, out, directions, sample }) {
       const look = inspect(sample(cell, recipe.slots, i, null), i, null);
       views.push(proportions(base, look));
     }
-    const target = targetHeads(recipe.body);
+    const target = profiles[recipe.body]?.displayHeads ?? targetHeads(recipe.body);
     const accepted = rules.approved[id];
     if (accepted)
       check('ATM-008', id, compareReference(views, accepted).length === 0, {

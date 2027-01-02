@@ -9,8 +9,11 @@ import type { Point } from './pose';
 export const SWORD_REACH = 1.18;
 
 type Joint = Readonly<{ x: number; y: number; angle: number }>;
+export type ChestJoints = Readonly<{ chestLeft: Point; chestRight: Point }>;
+
 export type SkinLayer = Readonly<{
   bone?: string;
+  chest?: ChestJoints;
   binding?: string;
   name: string;
   part: HumanoidPart;

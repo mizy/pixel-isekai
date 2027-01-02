@@ -169,10 +169,10 @@ sampleMonsterAtlas 接受 forest_wolf，蓄力 10–13 列，扑击 6–9 列。
 
 ## 工厂预览调用
 
-FramePose.wardrobe 按高清分件下标替换局部图像，heldArt 指定武器纹理、枢轴和像素密度。覆盖只在本次采样生效。CreaturePose.diagonal 按斜向关节采样，左侧镜像，缺图沿用侧面。居民沿用单手剑的共享重心与肢体轨道。 [调用样例与反例](../../../tools/workbench/submissions.md)
+FramePose.wardrobe 按高清分件下标替换局部图像，heldArt 指定武器纹理、枢轴和像素密度。覆盖只在本次采样生效。CreaturePose.diagonal 按斜向关节采样，左侧镜像，缺图沿用侧面。居民按体型选择共用动作和关节。 [调用样例与反例](../../../tools/workbench/submissions.md)
 
 ### 人形拼装
-游戏和 Studio 通过 `sampleActorRig(sheets, cell, pose, origin, scale)` 读取同一份图层顺序和握点。基础动作按体型采样，主角保留精调战斗轨道。具名剧情通过 assembleStory 将搭配绑定到动作骨点，沿用原有道具、关键帧和绘制顺序。Canvas 和 GPU 复用图层，工具不参与运行时依赖。
+游戏和 Studio 通过 `sampleActorRig(sheets, cell, pose, origin, scale)` 读取同一份图层顺序和握点。基础动作按体型采样，主角保留精调战斗轨道。居民招呼等自定义动作从同一搭配取得旋转中心和遮挡顺序。具名剧情通过 assembleStory 将完整搭配绑定到动作骨点，肩部跟随躯干，短裤跟随大腿，前景桌面与手持道具保留各自的层次。Canvas 和 GPU 复用图层，工具不参与运行时依赖。
 
 ## 人形动作和装备
 
@@ -199,8 +199,25 @@ flowchart LR
   A[个人剧情与战斗轨道] --> C
 ```
 
-例如 `sampleActorRig(sheets, cell, { ...pose, moving: true, sprint: true, stride: 0.25 }, origin, scale)` 只按配方体型读取 `actorProduction.locomotion[body]`。待机、走路、跑步每向分别有 40、20、14 帧。角色身份、上衣和鞋均不参与选轨。现代与公会外观共享男性骨点，发布时校验共同关节变换及相对层序。图块和局部枢轴由皮肤绑定持有。替换件从静止姿势接收位移、角度与缩放，绕腰旋转领口和肩点，整腿依据髋踝距离伸缩。这样允许不同裁片共用动作，仍需检查袖口等局部接缝。特殊剧情、持械约束和战斗继续由原有入口求解。
+例如 `sampleActorRig(sheets, cell, { ...pose, moving: true, sprint: true, stride: 0.25 }, origin, scale)` 只按配方体型读取 `actorProduction.locomotion[body]`。待机、走路、跑步每向分别有 40、20、14 帧。五种体型只共享采样时钟、触地时点与骨骼求解方法。[步态参数](../../../art-source/animation/locomotion/gaits.mjs) 分别控制每种体型的呼吸、步幅、重心转移、前倾和手臂跟随。角色身份、上衣和鞋均不参与选轨。现代与公会外观共享男性骨点，发布时校验共同关节变换及相对层序。图块和局部枢轴由皮肤绑定持有。替换件从静止姿势接收位移、角度与缩放，绕腰旋转领口和肩点，整腿依据髋踝距离伸缩。这样允许不同裁片共用动作，仍需检查袖口等局部接缝。特殊剧情、持械约束和战斗继续由原有入口求解。
+
+高挑女性在原画骨架标定完成后应用 [体型比例](../../../art-source/actor-parts/bodies/profiles.json)。`displayScale` 以脚底为中心缩放全身，`displayHead` 以颈部为中心同步缩放脸、前后发和帽子，二者与个人比例相乘。`neckShortening` 按 1130 单位的骨架基准下移整个头组，避免换发型或转身时颈长跳变。原画标定保留原始尺寸，拼装评分用 `displayHeads` 表示裸头目标头身比。罗莎与切换到高挑女性的预览均须比主角高 2% 到 7%，裸头高度与主角相差不到 5%。
+
+高挑女性的标定装保留颈部、躯干、骨盆和两侧短裤。上衣与袖子覆盖躯干和上臂，短裤跟随髋点，裙摆沿腰线摆动。恢复体型默认上衣和裙装后，保留原有肩髋挂点。八向回归在待机、走跑逐帧检查头颈、肩肘、髋膝的实际像素重叠。
 
 单件试穿直接使用部件图集。组合穿戴时，主角和居民共用 composeLayers，按头、躯干、双臂、裙装和双腿保留命中的标定层，鞋袜共用裁剪边界。跨体型底模沿用目标的关节与层序，按肩髋投影判断左右，躯干与骨盆按髋点对齐。居民姿态缓存区分图集来源。剧情按骨点投影，颈层随躯干、袖子随上臂、前臂随肘点。缺省脸由基础体型头层提供。
+
+### 胸部挂点
+
+```mermaid
+flowchart LR
+  A[成年女性或高挑女性] --> B[躯干骨点加速度]
+  B --> C[循环阻尼采样]
+  C --> D[左右挂点]
+  D --> E[正面与侧面衣片跟随]
+  D --> F[工厂金色骨点]
+```
+
+`sampleActorRig(sheets, cell, pose, origin, scale)?.attachment('chestLeft')` 和 `chestRight` 返回世界坐标。使用前检查 fallback，未绑定的体型不绘制。仅 female 和 tall 在 [chest.mjs](../../../art-source/animation/locomotion/chest.mjs) 登记。左右骨点从躯干派生，正侧面走跑使用平均位移驱动连续上衣，两段共用接缝，固定领口和下摆。背面保持衣片，待机保留呼吸。非循环拼装动作保留领口相对挂点，不套用走跑振幅。
 
 居民可引用共享 fit 适配值，也可在 `ActorRecipe` 上声明个人参数 `proportions: { scale: 0.98, head: 0.94, stance: 0.6, bodyWidth: 1.08 }`。bodyWidth 仅调整非头部图层的宽度与横向偏移。整体缩放以足底为原点，头、发、帽围绕颈点再乘头部倍率。可选站距倍率作用于静止髋点水平偏移，沿用原动作位移。未配置时各倍率都为 1。参数必须为有限正数，换装时保留宿主参数。配方与分件由 assets 持有，动画和角色工厂使用同一采样入口。

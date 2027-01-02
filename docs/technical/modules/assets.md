@@ -35,6 +35,8 @@ flowchart LR
   E --> F[七槽与动作]
 ```
 
+正式游戏、角色工厂和角色评分通过 `loadActorAppearance(texture, data)` 取得同一组 `{ assembly, production }`。一次加载同时读取配方与正式图集，缺图时报告错误。只检查原子件数据的离线工具仍可单独调用 `loadAssembly`。
+
 通过 assets 公开入口调用 `previewBody(lib, cell, 'male', slots)`，格号只承载渲染资源。正式角色通过 withRecipe 绑定，禁止更改身份和体型。fit 可引用同体型的 female-town、male-town、sturdy-town，显式 proportions 优先。loadAssembly 为正式配方准备底模纹理并校验五向父骨和图层。临时替换先加载，再创建独立配方。
 
 ```ts

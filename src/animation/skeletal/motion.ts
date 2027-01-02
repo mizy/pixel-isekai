@@ -26,7 +26,7 @@ export type MotionNode<T = RigRegion> = Reference &
     layer?: SkinLayer;
   }>;
 
-function poseFor(weapon: BoundActorRig['weapon'], clip: RigMotion, frame: number, dir: Dir) {
+export function poseFor(weapon: BoundActorRig['weapon'], clip: RigMotion, frame: number, dir: Dir) {
   const t = frame / (clip.loop ? clip.frames : clip.frames - 1);
   const base = clip.base;
   const pose: FramePose = {
@@ -55,12 +55,13 @@ function rotate(x: number, y: number, r: number) {
 }
 
 // Parent-relative corrections over the sampled game pose. Inherit each delta once.
-function arrange<T>(project: RigProject<T>, clip: RigMotion, frame: number, rig: Rig, dir: Dir) {
+function arrange<T>(project: RigProject<T>, clip: RigMotion, frame: number, rig: Rig, dir: Dir, pivots?: ReadonlyMap<string, SkinLayer>) {
   const sign = dir === 'left' ? -1 : 1;
   const layers = new Map(rig.layers.map((layer) => [layer.name, layer]));
   const raw = new Map<string, Reference>(layers);
   raw.set('root', { ...foot, rotation: 0 });
   raw.set('hips', { ...rig.joints.hips, rotation: 0 });
+  pivots?.forEach((point, name) => raw.set(name, point));
   const solved = new Map<string, MotionNode<T>>();
   for (const definition of project.bones) {
     const b = rigBinding(definition, dir);
@@ -135,10 +136,11 @@ export function solveRigMotion<T>(
   dir: Dir,
   driven?: FramePose,
   aimAngle?: number,
+  pivots?: ReadonlyMap<string, SkinLayer>,
 ) {
   const pose = driven ?? { ...poseFor(project.weapon, clip, frame, dir), aimAngle };
   const rig = articulateHumanoid(skin, pose, foot, RIG_REFERENCE_SIZE);
-  const nodes = arrange(project, clip, frame, rig, dir);
+  const nodes = arrange(project, clip, frame, rig, dir, pivots);
   const order = rigDrawOrder(rig.layers, nodes);
   return {
     rig,

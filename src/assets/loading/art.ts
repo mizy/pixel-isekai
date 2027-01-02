@@ -1,4 +1,4 @@
-import {loadAssembly,type AssemblyLibrary} from './assembly';
+import {loadActorAppearance,type AssemblyLibrary} from './assembly';
 import {chapterArt,type ChapterArt} from './chapter-one';
 import { loadStudio, loadRooms, type RoomImages, type RoomSources, type RoomArtMap } from './room';
 import type { WildKind } from '../../data';
@@ -382,12 +382,11 @@ async function loadBundle(
       hero && skill
         ? {
             chapter: chapterArt(base,images),
-            assembly: await loadAssembly(imageForActor,async path=>{
+            ...await loadActorAppearance(imageForActor,async path=>{
               const response=await fetch(base+path,{signal:images.signal});
               if(!response.ok)throw Error(path);
               return response.json();
             }),
-            production: await imageForActor('actors/production.webp'),
             clips,
             rigs,
             hero,
