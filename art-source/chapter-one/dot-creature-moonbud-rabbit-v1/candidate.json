@@ -1,0 +1,6765 @@
+{
+  "version": 1,
+  "density": 4,
+  "parts": {
+    "body_down": {
+      "x": 1,
+      "y": 1,
+      "width": 55,
+      "height": 54,
+      "pivotX": 28,
+      "pivotY": 27
+    },
+    "body_se": {
+      "x": 129,
+      "y": 1,
+      "width": 70,
+      "height": 59,
+      "pivotX": 35,
+      "pivotY": 30
+    },
+    "body_right": {
+      "x": 257,
+      "y": 1,
+      "width": 76,
+      "height": 53,
+      "pivotX": 38,
+      "pivotY": 27
+    },
+    "body_ne": {
+      "x": 385,
+      "y": 1,
+      "width": 68,
+      "height": 59,
+      "pivotX": 34,
+      "pivotY": 30
+    },
+    "body_up": {
+      "x": 513,
+      "y": 1,
+      "width": 54,
+      "height": 54,
+      "pivotX": 27,
+      "pivotY": 27
+    },
+    "head_down": {
+      "x": 1,
+      "y": 129,
+      "width": 48,
+      "height": 42,
+      "pivotX": 24,
+      "pivotY": 21
+    },
+    "head_se": {
+      "x": 129,
+      "y": 129,
+      "width": 50,
+      "height": 45,
+      "pivotX": 25,
+      "pivotY": 23
+    },
+    "head_right": {
+      "x": 257,
+      "y": 129,
+      "width": 50,
+      "height": 37,
+      "pivotX": 25,
+      "pivotY": 19
+    },
+    "head_ne": {
+      "x": 385,
+      "y": 129,
+      "width": 46,
+      "height": 38,
+      "pivotX": 23,
+      "pivotY": 19
+    },
+    "head_up": {
+      "x": 513,
+      "y": 129,
+      "width": 47,
+      "height": 40,
+      "pivotX": 24,
+      "pivotY": 20
+    },
+    "ears_down": {
+      "x": 1,
+      "y": 257,
+      "width": 45,
+      "height": 48,
+      "pivotX": 23,
+      "pivotY": 43
+    },
+    "ears_se": {
+      "x": 129,
+      "y": 257,
+      "width": 45,
+      "height": 47,
+      "pivotX": 31,
+      "pivotY": 42
+    },
+    "ears_right": {
+      "x": 257,
+      "y": 257,
+      "width": 56,
+      "height": 37,
+      "pivotX": 46,
+      "pivotY": 33
+    },
+    "ears_ne": {
+      "x": 385,
+      "y": 257,
+      "width": 50,
+      "height": 40,
+      "pivotX": 40,
+      "pivotY": 36
+    },
+    "ears_up": {
+      "x": 513,
+      "y": 257,
+      "width": 45,
+      "height": 49,
+      "pivotX": 23,
+      "pivotY": 44
+    },
+    "front_down": {
+      "x": 1,
+      "y": 385,
+      "width": 23,
+      "height": 37,
+      "pivotX": 12,
+      "pivotY": 7
+    },
+    "front_se": {
+      "x": 129,
+      "y": 385,
+      "width": 24,
+      "height": 33,
+      "pivotX": 10,
+      "pivotY": 6
+    },
+    "front_right": {
+      "x": 257,
+      "y": 385,
+      "width": 25,
+      "height": 26,
+      "pivotX": 10,
+      "pivotY": 5
+    },
+    "front_ne": {
+      "x": 385,
+      "y": 385,
+      "width": 24,
+      "height": 35,
+      "pivotX": 10,
+      "pivotY": 7
+    },
+    "front_up": {
+      "x": 513,
+      "y": 385,
+      "width": 23,
+      "height": 33,
+      "pivotX": 12,
+      "pivotY": 6
+    },
+    "hind_down": {
+      "x": 1,
+      "y": 513,
+      "width": 31,
+      "height": 42,
+      "pivotX": 16,
+      "pivotY": 8
+    },
+    "hind_se": {
+      "x": 129,
+      "y": 513,
+      "width": 34,
+      "height": 43,
+      "pivotX": 14,
+      "pivotY": 9
+    },
+    "hind_right": {
+      "x": 257,
+      "y": 513,
+      "width": 36,
+      "height": 37,
+      "pivotX": 15,
+      "pivotY": 8
+    },
+    "hind_ne": {
+      "x": 385,
+      "y": 513,
+      "width": 34,
+      "height": 43,
+      "pivotX": 14,
+      "pivotY": 9
+    },
+    "hind_up": {
+      "x": 513,
+      "y": 513,
+      "width": 31,
+      "height": 46,
+      "pivotX": 16,
+      "pivotY": 9
+    },
+    "tail_down": {
+      "x": 1,
+      "y": 641,
+      "width": 24,
+      "height": 22,
+      "pivotX": 12,
+      "pivotY": 11
+    },
+    "tail_se": {
+      "x": 129,
+      "y": 641,
+      "width": 24,
+      "height": 21,
+      "pivotX": 13,
+      "pivotY": 11
+    },
+    "tail_right": {
+      "x": 257,
+      "y": 641,
+      "width": 24,
+      "height": 21,
+      "pivotX": 15,
+      "pivotY": 11
+    },
+    "tail_ne": {
+      "x": 385,
+      "y": 641,
+      "width": 24,
+      "height": 25,
+      "pivotX": 13,
+      "pivotY": 13
+    },
+    "tail_up": {
+      "x": 513,
+      "y": 641,
+      "width": 24,
+      "height": 24,
+      "pivotX": 12,
+      "pivotY": 12
+    },
+    "shadow": {
+      "x": 1,
+      "y": 769,
+      "width": 68,
+      "height": 20,
+      "pivotX": 34,
+      "pivotY": 10
+    }
+  },
+  "views": {
+    "down": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "z": -20,
+        "angle": 0,
+        "part": "shadow"
+      },
+      {
+        "id": "body",
+        "parent": "root",
+        "x": 0,
+        "y": -8,
+        "z": 0,
+        "angle": 0,
+        "part": "body_down"
+      },
+      {
+        "id": "frontFar",
+        "parent": "body",
+        "x": -3.2,
+        "y": 3.0500000000000007,
+        "z": -3,
+        "angle": 0,
+        "part": "front_down",
+        "flip": true
+      },
+      {
+        "id": "hindFar",
+        "parent": "body",
+        "x": -4.1,
+        "y": -1.5499999999999998,
+        "z": -4,
+        "angle": 0,
+        "part": "hind_down",
+        "flip": true
+      },
+      {
+        "id": "frontNear",
+        "parent": "body",
+        "x": 3.2,
+        "y": 3.0500000000000007,
+        "z": 2,
+        "angle": 0,
+        "part": "front_down"
+      },
+      {
+        "id": "hindNear",
+        "parent": "body",
+        "x": 4.1,
+        "y": -1.5499999999999998,
+        "z": 1,
+        "angle": 0,
+        "part": "hind_down"
+      },
+      {
+        "id": "tail",
+        "parent": "body",
+        "x": 0,
+        "y": -6.3,
+        "z": -2,
+        "angle": 0,
+        "part": "tail_down"
+      },
+      {
+        "id": "head",
+        "parent": "body",
+        "x": 0,
+        "y": -1.2000000000000002,
+        "z": 4,
+        "angle": 0,
+        "part": "head_down"
+      },
+      {
+        "id": "ears",
+        "parent": "head",
+        "x": 0,
+        "y": -2.8,
+        "z": 3,
+        "angle": 0,
+        "part": "ears_down"
+      }
+    ],
+    "se": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "z": -20,
+        "angle": 0,
+        "part": "shadow"
+      },
+      {
+        "id": "body",
+        "parent": "root",
+        "x": 0,
+        "y": -8,
+        "z": 0,
+        "angle": 0,
+        "part": "body_se"
+      },
+      {
+        "id": "frontFar",
+        "parent": "body",
+        "x": 2.5599999999999996,
+        "y": 2.4320000000000004,
+        "z": -3,
+        "angle": 0,
+        "part": "front_se"
+      },
+      {
+        "id": "hindFar",
+        "parent": "body",
+        "x": -4.819999999999999,
+        "y": -1.838,
+        "z": -4,
+        "angle": 0,
+        "part": "hind_se"
+      },
+      {
+        "id": "frontNear",
+        "parent": "body",
+        "x": 4.352,
+        "y": 4.088000000000001,
+        "z": 2,
+        "angle": 0,
+        "part": "front_se"
+      },
+      {
+        "id": "hindNear",
+        "parent": "body",
+        "x": -2.524,
+        "y": -0.18200000000000038,
+        "z": 1,
+        "angle": 0,
+        "part": "hind_se"
+      },
+      {
+        "id": "tail",
+        "parent": "body",
+        "x": -5.76,
+        "y": -4.59,
+        "z": -2,
+        "angle": 0,
+        "part": "tail_se"
+      },
+      {
+        "id": "head",
+        "parent": "body",
+        "x": 4.824,
+        "y": -1.8000000000000003,
+        "z": 4,
+        "angle": 0,
+        "part": "head_se"
+      },
+      {
+        "id": "ears",
+        "parent": "head",
+        "x": 1.6,
+        "y": -2.7,
+        "z": 3,
+        "angle": 0,
+        "part": "ears_se"
+      }
+    ],
+    "right": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "z": -20,
+        "angle": 0,
+        "part": "shadow"
+      },
+      {
+        "id": "body",
+        "parent": "root",
+        "x": 0,
+        "y": -8,
+        "z": 0,
+        "angle": 0,
+        "part": "body_right"
+      },
+      {
+        "id": "frontFar",
+        "parent": "body",
+        "x": 4.8,
+        "y": 2.3499999999999996,
+        "z": -3,
+        "angle": 0,
+        "part": "front_right"
+      },
+      {
+        "id": "hindFar",
+        "parent": "body",
+        "x": -5.1,
+        "y": 0.34999999999999964,
+        "z": -4,
+        "angle": 0,
+        "part": "hind_right"
+      },
+      {
+        "id": "frontNear",
+        "parent": "body",
+        "x": 4.8,
+        "y": 4.65,
+        "z": 2,
+        "angle": 0,
+        "part": "front_right"
+      },
+      {
+        "id": "hindNear",
+        "parent": "body",
+        "x": -5.1,
+        "y": 2.6500000000000004,
+        "z": 1,
+        "angle": 0,
+        "part": "hind_right"
+      },
+      {
+        "id": "tail",
+        "parent": "body",
+        "x": -8,
+        "y": -0.6,
+        "z": -2,
+        "angle": 0,
+        "part": "tail_right"
+      },
+      {
+        "id": "head",
+        "parent": "body",
+        "x": 6.7,
+        "y": -3.2,
+        "z": 4,
+        "angle": 0,
+        "part": "head_right"
+      },
+      {
+        "id": "ears",
+        "parent": "head",
+        "x": 2,
+        "y": -2.6,
+        "z": 3,
+        "angle": 0,
+        "part": "ears_right"
+      }
+    ],
+    "ne": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "z": -20,
+        "angle": 0,
+        "part": "shadow"
+      },
+      {
+        "id": "body",
+        "parent": "root",
+        "x": 0,
+        "y": -8,
+        "z": 0,
+        "angle": 0,
+        "part": "body_ne"
+      },
+      {
+        "id": "frontFar",
+        "parent": "body",
+        "x": 2.5599999999999996,
+        "y": -0.3380000000000001,
+        "z": -3,
+        "angle": 0,
+        "part": "front_ne"
+      },
+      {
+        "id": "hindFar",
+        "parent": "body",
+        "x": -4.819999999999999,
+        "y": 0.6820000000000004,
+        "z": -4,
+        "angle": 0,
+        "part": "hind_ne"
+      },
+      {
+        "id": "frontNear",
+        "parent": "body",
+        "x": 4.352,
+        "y": 1.3179999999999996,
+        "z": 2,
+        "angle": 0,
+        "part": "front_ne"
+      },
+      {
+        "id": "hindNear",
+        "parent": "body",
+        "x": -2.524,
+        "y": 2.338000000000001,
+        "z": 1,
+        "angle": 0,
+        "part": "hind_ne"
+      },
+      {
+        "id": "tail",
+        "parent": "body",
+        "x": -5.76,
+        "y": 3.3899999999999997,
+        "z": 3,
+        "angle": 0,
+        "part": "tail_ne"
+      },
+      {
+        "id": "head",
+        "parent": "body",
+        "x": 4.824,
+        "y": -4.6,
+        "z": -1,
+        "angle": 0,
+        "part": "head_ne"
+      },
+      {
+        "id": "ears",
+        "parent": "head",
+        "x": 1.7,
+        "y": -2.7,
+        "z": -2,
+        "angle": 0,
+        "part": "ears_ne"
+      }
+    ],
+    "up": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "z": -20,
+        "angle": 0,
+        "part": "shadow"
+      },
+      {
+        "id": "body",
+        "parent": "root",
+        "x": 0,
+        "y": -8,
+        "z": 0,
+        "angle": 0,
+        "part": "body_up"
+      },
+      {
+        "id": "frontFar",
+        "parent": "body",
+        "x": -3.2,
+        "y": 0.20000000000000018,
+        "z": -3,
+        "angle": 0,
+        "part": "front_up",
+        "flip": true
+      },
+      {
+        "id": "hindFar",
+        "parent": "body",
+        "x": -4.1,
+        "y": 1.3000000000000007,
+        "z": -4,
+        "angle": 0,
+        "part": "hind_up",
+        "flip": true
+      },
+      {
+        "id": "frontNear",
+        "parent": "body",
+        "x": 3.2,
+        "y": 0.20000000000000018,
+        "z": 2,
+        "angle": 0,
+        "part": "front_up"
+      },
+      {
+        "id": "hindNear",
+        "parent": "body",
+        "x": 4.1,
+        "y": 1.3000000000000007,
+        "z": 1,
+        "angle": 0,
+        "part": "hind_up"
+      },
+      {
+        "id": "tail",
+        "parent": "body",
+        "x": 0,
+        "y": 5.1000000000000005,
+        "z": 3,
+        "angle": 0,
+        "part": "tail_up"
+      },
+      {
+        "id": "head",
+        "parent": "body",
+        "x": 0,
+        "y": -5.2,
+        "z": -1,
+        "angle": 0,
+        "part": "head_up"
+      },
+      {
+        "id": "ears",
+        "parent": "head",
+        "x": 0,
+        "y": -2.8,
+        "z": -2,
+        "angle": 0,
+        "part": "ears_up"
+      }
+    ]
+  },
+  "clips": [
+    {
+      "id": "idle",
+      "frames": 32,
+      "fps": 24,
+      "loop": true,
+      "keys": [
+        {
+          "bone": "body",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "head",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 8,
+          "x": 0,
+          "y": -0.25,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 5
+        },
+        {
+          "bone": "head",
+          "frame": 8,
+          "x": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": -1.9
+        },
+        {
+          "bone": "frontNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0.25,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0.25,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0.25,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0.25,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": -0.5249999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": -0.5249999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0.5249999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0.5249999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": -0.75,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": -0.75,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0.75,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0.75,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": -0.5249999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": -0.5249999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0.5249999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0.5249999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "head",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 24,
+          "x": 0,
+          "y": 0.2,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": -3
+        },
+        {
+          "bone": "head",
+          "frame": 24,
+          "x": 0,
+          "y": 0.1,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 1.1400000000000001
+        },
+        {
+          "bone": "frontNear",
+          "frame": 24,
+          "x": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 24,
+          "x": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 24,
+          "x": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 24,
+          "x": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0.42000000000000004,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0.42000000000000004,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": -0.42000000000000004,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": -0.42000000000000004,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0.6000000000000001,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0.6000000000000001,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": -0.6000000000000001,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": -0.6000000000000001,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0.42000000000000004,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0.42000000000000004,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": -0.42000000000000004,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": -0.42000000000000004,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 24,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "head",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 31,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "frames": 24,
+      "fps": 30,
+      "loop": true,
+      "keys": [
+        {
+          "bone": "body",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "head",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 3,
+          "x": 0,
+          "y": 1.15,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 8
+        },
+        {
+          "bone": "head",
+          "frame": 3,
+          "x": 0,
+          "y": 0.5,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -3.04
+        },
+        {
+          "bone": "frontNear",
+          "frame": 3,
+          "x": 0,
+          "y": -1.15,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 3,
+          "x": 0,
+          "y": -1.15,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 3,
+          "x": 0,
+          "y": -1.15,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 3,
+          "x": 0,
+          "y": -1.15,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 2.4149999999999996,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 2.4149999999999996,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -2.4149999999999996,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -2.4149999999999996,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 3.4499999999999997,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 3.4499999999999997,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -3.4499999999999997,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -3.4499999999999997,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 2.4149999999999996,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 2.4149999999999996,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -2.4149999999999996,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -2.4149999999999996,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 6,
+          "x": 0,
+          "y": -0.25,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": -12
+        },
+        {
+          "bone": "head",
+          "frame": 6,
+          "x": 0,
+          "y": -0.4,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 4.5600000000000005
+        },
+        {
+          "bone": "frontNear",
+          "frame": 6,
+          "x": 0,
+          "y": -2.2,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 6,
+          "x": 0,
+          "y": -1.8,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0.25,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0.25,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 6,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": 15.12,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 6,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": 14.279999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 6,
+          "x": -1.19,
+          "y": 0,
+          "angle": 14.524999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 6,
+          "x": -1.19,
+          "y": 0,
+          "angle": 14.524999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 6,
+          "x": -0.65,
+          "y": 0,
+          "angle": 21.6,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 6,
+          "x": -0.65,
+          "y": 0,
+          "angle": 20.4,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 6,
+          "x": -1.7,
+          "y": 0,
+          "angle": 20.75,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 6,
+          "x": -1.7,
+          "y": 0,
+          "angle": 20.75,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 6,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": 15.12,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 6,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": 14.279999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 6,
+          "x": -1.19,
+          "y": 0,
+          "angle": 14.524999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 6,
+          "x": -1.19,
+          "y": 0,
+          "angle": 14.524999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 9,
+          "x": 0,
+          "y": -4.5,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 9,
+          "x": 0,
+          "y": 0,
+          "angle": -22
+        },
+        {
+          "bone": "head",
+          "frame": 9,
+          "x": 0,
+          "y": -0.25,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 9,
+          "x": 0,
+          "y": 0,
+          "angle": 8.36
+        },
+        {
+          "bone": "frontNear",
+          "frame": 9,
+          "x": 0,
+          "y": -0.8,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 9,
+          "x": 0,
+          "y": -0.8,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 9,
+          "x": 0,
+          "y": 1,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 9,
+          "x": 0,
+          "y": 1,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 9,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 9,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 9,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 9,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 9,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": 12.179999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 9,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": 12.179999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 9,
+          "x": -1.19,
+          "y": 0,
+          "angle": 16.099999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 9,
+          "x": -1.19,
+          "y": 0,
+          "angle": 16.099999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 9,
+          "x": -0.65,
+          "y": 0,
+          "angle": 17.4,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 9,
+          "x": -0.65,
+          "y": 0,
+          "angle": 17.4,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 9,
+          "x": -1.7,
+          "y": 0,
+          "angle": 23,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 9,
+          "x": -1.7,
+          "y": 0,
+          "angle": 23,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 9,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": 12.179999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 9,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": 12.179999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 9,
+          "x": -1.19,
+          "y": 0,
+          "angle": 16.099999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 9,
+          "x": -1.19,
+          "y": 0,
+          "angle": 16.099999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 9,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 9,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 9,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 9,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 12,
+          "x": 0,
+          "y": -5.6,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": -25
+        },
+        {
+          "bone": "head",
+          "frame": 12,
+          "x": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 9.5
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0.3,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0.3,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0,
+          "y": -0.3,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0,
+          "y": -0.3,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0.7,
+          "y": 0,
+          "angle": -10.43,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0.7,
+          "y": 0,
+          "angle": -10.43,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": -6.93,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": -6.93,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 1,
+          "y": 0,
+          "angle": -14.9,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 1,
+          "y": 0,
+          "angle": -14.9,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": -0.65,
+          "y": 0,
+          "angle": -9.9,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": -0.65,
+          "y": 0,
+          "angle": -9.9,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0.7,
+          "y": 0,
+          "angle": -10.43,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0.7,
+          "y": 0,
+          "angle": -10.43,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": -6.93,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": -6.93,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 15,
+          "x": 0,
+          "y": -3,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -12
+        },
+        {
+          "bone": "head",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 4.5600000000000005
+        },
+        {
+          "bone": "frontNear",
+          "frame": 15,
+          "x": 0,
+          "y": 1.1,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 15,
+          "x": 0,
+          "y": 1.1,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 15,
+          "x": 0,
+          "y": -1.4,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 15,
+          "x": 0,
+          "y": -1.4,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 15,
+          "x": 0.6649999999999999,
+          "y": 0,
+          "angle": -12.11,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 15,
+          "x": 0.6649999999999999,
+          "y": 0,
+          "angle": -12.11,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 15,
+          "x": 0.63,
+          "y": 0,
+          "angle": -9.239999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 15,
+          "x": 0.63,
+          "y": 0,
+          "angle": -9.239999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 15,
+          "x": 0.95,
+          "y": 0,
+          "angle": -17.3,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 15,
+          "x": 0.95,
+          "y": 0,
+          "angle": -17.3,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 15,
+          "x": 0.9,
+          "y": 0,
+          "angle": -13.2,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 15,
+          "x": 0.9,
+          "y": 0,
+          "angle": -13.2,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 15,
+          "x": 0.6649999999999999,
+          "y": 0,
+          "angle": -12.11,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 15,
+          "x": 0.6649999999999999,
+          "y": 0,
+          "angle": -12.11,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 15,
+          "x": 0.63,
+          "y": 0,
+          "angle": -9.239999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 15,
+          "x": 0.63,
+          "y": 0,
+          "angle": -9.239999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 18,
+          "x": 0,
+          "y": -0.8,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 12
+        },
+        {
+          "bone": "head",
+          "frame": 18,
+          "x": 0,
+          "y": 0.1,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -4.5600000000000005
+        },
+        {
+          "bone": "frontNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0.8,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0.8,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 18,
+          "x": 0,
+          "y": -1.2,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 18,
+          "x": 0,
+          "y": -1.2,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -1.6800000000000002,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -1.6800000000000002,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -2.5199999999999996,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -2.5199999999999996,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -2.4000000000000004,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -2.4000000000000004,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -3.5999999999999996,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -3.5999999999999996,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -1.6800000000000002,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -1.6800000000000002,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -2.5199999999999996,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": -2.5199999999999996,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 6
+        },
+        {
+          "bone": "head",
+          "frame": 21,
+          "x": 0,
+          "y": 0.1,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": -2.2800000000000002
+        },
+        {
+          "bone": "frontNear",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 21,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "head",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 23,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        }
+      ]
+    },
+    {
+      "id": "windup",
+      "frames": 17,
+      "fps": 30,
+      "loop": false,
+      "keys": [
+        {
+          "bone": "body",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "head",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 5,
+          "x": 0,
+          "y": 0.7,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 9
+        },
+        {
+          "bone": "head",
+          "frame": 5,
+          "x": 0,
+          "y": 0.2,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": -3.42
+        },
+        {
+          "bone": "frontNear",
+          "frame": 5,
+          "x": 0,
+          "y": -0.7,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 5,
+          "x": 0,
+          "y": -0.7,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 5,
+          "x": 0,
+          "y": -0.7,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 5,
+          "x": 0,
+          "y": -0.7,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 1.4699999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 1.4699999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": -1.4699999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": -1.4699999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 2.0999999999999996,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 2.0999999999999996,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": -2.0999999999999996,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": -2.0999999999999996,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 1.4699999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 1.4699999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": -1.4699999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": -1.4699999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 5,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 10,
+          "x": 0,
+          "y": 1.6,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 18
+        },
+        {
+          "bone": "head",
+          "frame": 10,
+          "x": 0,
+          "y": 0.4,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": -6.84
+        },
+        {
+          "bone": "frontNear",
+          "frame": 10,
+          "x": 0,
+          "y": -1.6,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 10,
+          "x": 0,
+          "y": -1.6,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 10,
+          "x": 0,
+          "y": -1.6,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 10,
+          "x": 0,
+          "y": -1.6,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 3.3600000000000003,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 3.3600000000000003,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": -3.3600000000000003,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": -3.3600000000000003,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 4.800000000000001,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 4.800000000000001,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": -4.800000000000001,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": -4.800000000000001,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 3.3600000000000003,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 3.3600000000000003,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": -3.3600000000000003,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": -3.3600000000000003,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 16,
+          "x": 0,
+          "y": 2,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 24
+        },
+        {
+          "bone": "head",
+          "frame": 16,
+          "x": 0,
+          "y": 0.65,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": -9.120000000000001
+        },
+        {
+          "bone": "frontNear",
+          "frame": 16,
+          "x": 0,
+          "y": -2,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 16,
+          "x": 0,
+          "y": -2,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 16,
+          "x": 0,
+          "y": -2,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 16,
+          "x": 0,
+          "y": -2,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 4.199999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 4.199999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": -4.199999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": -4.199999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 6,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 6,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": -6,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": -6,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 4.199999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 4.199999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": -4.199999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": -4.199999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "frames": 19,
+      "fps": 42,
+      "loop": false,
+      "keys": [
+        {
+          "bone": "body",
+          "frame": 0,
+          "x": 0,
+          "y": 2,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 24
+        },
+        {
+          "bone": "head",
+          "frame": 0,
+          "x": 0,
+          "y": 0.65,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": -9.120000000000001
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": -2,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": -2,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": -2,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": -2,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 4.199999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 4.199999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": -4.199999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": -4.199999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 6,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 6,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": -6,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": -6,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 4.199999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 4.199999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": -4.199999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": -4.199999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 4,
+          "x": 0,
+          "y": -1,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 4,
+          "x": 0,
+          "y": 0,
+          "angle": -18
+        },
+        {
+          "bone": "head",
+          "frame": 4,
+          "x": 0,
+          "y": -0.6,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 6.84
+        },
+        {
+          "bone": "frontNear",
+          "frame": 4,
+          "x": 0,
+          "y": -2,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 4,
+          "x": 0,
+          "y": -2,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 4,
+          "x": 0,
+          "y": 1,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 4,
+          "x": 0,
+          "y": 1,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 4,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": 14.7,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 4,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": 14.7,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 4,
+          "x": -1.19,
+          "y": 0,
+          "angle": 16.099999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 4,
+          "x": -1.19,
+          "y": 0,
+          "angle": 16.099999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 4,
+          "x": -0.65,
+          "y": 0,
+          "angle": 21,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 4,
+          "x": -0.65,
+          "y": 0,
+          "angle": 21,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 4,
+          "x": -1.7,
+          "y": 0,
+          "angle": 23,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 4,
+          "x": -1.7,
+          "y": 0,
+          "angle": 23,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 4,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": 14.7,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 4,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": 14.7,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 4,
+          "x": -1.19,
+          "y": 0,
+          "angle": 16.099999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 4,
+          "x": -1.19,
+          "y": 0,
+          "angle": 16.099999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 8,
+          "x": 0,
+          "y": -6.5,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": -27
+        },
+        {
+          "bone": "head",
+          "frame": 8,
+          "x": 0,
+          "y": -0.5,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 10.26
+        },
+        {
+          "bone": "frontNear",
+          "frame": 8,
+          "x": 0,
+          "y": 1.2,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 8,
+          "x": 0,
+          "y": 1.2,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 8,
+          "x": 0,
+          "y": -0.6,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 8,
+          "x": 0,
+          "y": -0.6,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 8,
+          "x": 0.7,
+          "y": 0,
+          "angle": -12.32,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 8,
+          "x": 0.7,
+          "y": 0,
+          "angle": -12.32,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 8,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": -7.56,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 8,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": -7.56,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 8,
+          "x": 1,
+          "y": 0,
+          "angle": -17.6,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 8,
+          "x": 1,
+          "y": 0,
+          "angle": -17.6,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 8,
+          "x": -0.65,
+          "y": 0,
+          "angle": -10.8,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 8,
+          "x": -0.65,
+          "y": 0,
+          "angle": -10.8,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 8,
+          "x": 0.7,
+          "y": 0,
+          "angle": -12.32,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 8,
+          "x": 0.7,
+          "y": 0,
+          "angle": -12.32,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 8,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": -7.56,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 8,
+          "x": -0.45499999999999996,
+          "y": 0,
+          "angle": -7.56,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 12,
+          "x": 0,
+          "y": -3,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": -8
+        },
+        {
+          "bone": "head",
+          "frame": 12,
+          "x": 0,
+          "y": -0.1,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 3.04
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0,
+          "y": 1.4,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0,
+          "y": 1.4,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0,
+          "y": -1.1,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0,
+          "y": -1.1,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0.6649999999999999,
+          "y": 0,
+          "angle": -12.739999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0.6649999999999999,
+          "y": 0,
+          "angle": -12.739999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0.63,
+          "y": 0,
+          "angle": -8.61,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0.63,
+          "y": 0,
+          "angle": -8.61,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0.95,
+          "y": 0,
+          "angle": -18.2,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0.95,
+          "y": 0,
+          "angle": -18.2,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0.9,
+          "y": 0,
+          "angle": -12.3,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0.9,
+          "y": 0,
+          "angle": -12.3,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0.6649999999999999,
+          "y": 0,
+          "angle": -12.739999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0.6649999999999999,
+          "y": 0,
+          "angle": -12.739999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0.63,
+          "y": 0,
+          "angle": -8.61,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0.63,
+          "y": 0,
+          "angle": -8.61,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 15,
+          "x": 0,
+          "y": -0.5,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 12
+        },
+        {
+          "bone": "head",
+          "frame": 15,
+          "x": 0,
+          "y": 0.1,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -4.5600000000000005
+        },
+        {
+          "bone": "frontNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0.5,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0.5,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 15,
+          "x": 0,
+          "y": -0.3,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 15,
+          "x": 0,
+          "y": -0.3,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -1.0499999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -1.0499999999999998,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -0.6299999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -0.6299999999999999,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -1.5,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -1.5,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -0.8999999999999999,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -0.8999999999999999,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -1.0499999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -1.0499999999999998,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -0.6299999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": -0.6299999999999999,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 15,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "head",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 18,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        }
+      ]
+    },
+    {
+      "id": "hurt",
+      "frames": 13,
+      "fps": 40,
+      "loop": false,
+      "keys": [
+        {
+          "bone": "body",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "head",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 3,
+          "x": 0,
+          "y": 0.8,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -24
+        },
+        {
+          "bone": "head",
+          "frame": 3,
+          "x": 0,
+          "y": 0.8,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 9.120000000000001
+        },
+        {
+          "bone": "frontNear",
+          "frame": 3,
+          "x": 0,
+          "y": -0.8,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 3,
+          "x": 0,
+          "y": -0.8,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 3,
+          "x": 0,
+          "y": -0.8,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 3,
+          "x": 0,
+          "y": -0.8,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 1.6800000000000002,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 1.6800000000000002,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -1.6800000000000002,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -1.6800000000000002,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 2.4000000000000004,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 2.4000000000000004,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -2.4000000000000004,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -2.4000000000000004,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 1.6800000000000002,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 1.6800000000000002,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -1.6800000000000002,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": -1.6800000000000002,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 6,
+          "x": 0,
+          "y": -1.2,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 14
+        },
+        {
+          "bone": "head",
+          "frame": 6,
+          "x": 0,
+          "y": -0.5,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": -5.32
+        },
+        {
+          "bone": "frontNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0.4,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0.4,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0.4,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0.4,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": -0.8400000000000001,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": -0.8400000000000001,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0.8400000000000001,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0.8400000000000001,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": -1.2000000000000002,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": -1.2000000000000002,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 1.2000000000000002,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 1.2000000000000002,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": -0.8400000000000001,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": -0.8400000000000001,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0.8400000000000001,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0.8400000000000001,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "body",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "ears",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "head",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "tail",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "se"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "ne"
+        },
+        {
+          "bone": "frontNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "frontFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindNear",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "hindFar",
+          "frame": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        }
+      ]
+    }
+  ]
+}
