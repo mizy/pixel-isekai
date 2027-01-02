@@ -5,7 +5,10 @@ const {loadAssembly,bindHero,bindResidentLibrary,withRecipe}=await load('assets'
 const D=process.argv[2]?.replace(/\/$/,'')+'/',m=JSON.parse(readFileSync(D+'assembly-completed.json')),cal=JSON.parse(readFileSync(D+'native-pivots.json')),cfg=cal.config,
 hero=await image('web/dawn-hero.webp'),lib=await loadAssembly(image,json);globalThis.document={createElement:()=>createCanvas(1,1)};
 const skins=bindResidentLibrary(bindHero(hero)),sheets={skins,assembly:lib,production:await image('actors/production.webp')};
-const cell=+Object.keys(lib.cells).find(k=>lib.cells[k].id===cfg.host),host=lib.cells[cell],recipe={...host,slots:Object.fromEntries(['face','hair','coat','skirt','socks','shoes'].map(s=>[s,cfg.id+'-'+s]))};await lib.prepare(recipe.slots);
+const cell=+Object.keys(lib.cells).find(k=>lib.cells[k].id===cfg.host),host=lib.cells[cell],recipe={...host,slots:Object.fromEntries(['face','hair','coat','skirt','socks','shoes',...(cfg.hasHat?['hat']:[])].map(s=>[s,cfg.id+'-'+s]))};await lib.prepare(recipe.slots);
+// Reworked identity candidate simulates its installed original recipe in
+// memory, instead of wrongly invoking temporary wardrobe face normalization.
+const candidateLib=cfg.compareOriginal?{...lib,originalCast:{...(lib.originalCast??lib.cast),[host.id]:recipe}}:lib;
 const view=['down','se','right','ne','up'],original=await loadImage(D+'standing/concept.png'),W=original.width,H=original.height,out=createCanvas(W,H*2),g=out.getContext('2d');
 g.fillStyle='#d8d8d8';g.fillRect(0,0,out.width,out.height);g.drawImage(original,0,0);
 const rows=[];
@@ -13,7 +16,7 @@ const bbox=(data,w,h)=>{let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=
 for(const [i,d]of view.entries()){
  const v=m.views[d],c=createCanvas(v.end-v.start,H),a=c.getContext('2d'),orig=await loadImage(D+'preview/'+d+'-reassembled.png'),r=createCanvas(c.width,c.height),rg=r.getContext('2d');rg.drawImage(orig,0,0);
  const pose={dir:i===0?'down':i===4?'up':'right',aimAngle:(2-i)*Math.PI/4,phase:0,stride:0,time:0,moving:false};
- const live=sampleActorRig({...sheets,assembly:withRecipe(lib,cell,recipe)},cell,pose,{x:v.center-v.start,y:v.foot},27/cal.uniformScale).live;
+ const live=sampleActorRig({...sheets,assembly:withRecipe(candidateLib,cell,recipe)},cell,pose,{x:v.center-v.start,y:v.foot},27/cal.uniformScale).live;
  drawSkin(a,live);g.drawImage(c,v.start,H);
  const head=createCanvas(c.width,c.height).getContext('2d');drawSkin(head,{...live,layers:live.layers.filter(l=>l.name==='head')});
  const src=rg.getImageData(0,0,c.width,c.height).data,act=a.getImageData(0,0,c.width,c.height).data,headA=head.getImageData(0,0,c.width,c.height).data,headBox=bbox(headA,c.width,c.height),bodyBox=bbox(act,c.width,c.height),ratio=(bodyBox[3]+1-headBox[1])/(headBox[3]-headBox[1]+1);

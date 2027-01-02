@@ -17,16 +17,17 @@ const D=process.argv[2]?.replace(/\/$/,'')+'/',cfg=JSON.parse(readFileSync(D+'ch
 const dirNames=['down','se','right','ne','up','nw','left','sw'],actual=['down','right','right','right','up','left','left','left'],native=['down','se','right','ne','up','ne','right','se'];
 const actions={idle:[0,.5,.875],walk:[.125,.375,.75],run:[.125,.375,.75],attack:[0,.5,1],cast:[.15,.5,.85]};
 const originalCell=+Object.keys(lib.cells).find(k=>lib.cells[k].id===hostId),host=lib.cells[originalCell];
-const all=Object.fromEntries(['face','hair','coat','skirt','socks','shoes'].map(s=>[s,cfg.id+'-'+s]));
+const all=Object.fromEntries(['face','hair','coat','skirt','socks','shoes',...(cfg.hasHat?['hat']:[])].map(s=>[s,cfg.id+'-'+s]));
 const slots=mix==='baseline'?host.slots:mix==='full'?all:{...host.slots,...Object.fromEntries(Object.entries(all).filter(([slot])=>(mix==='upper')===['face','hair','coat'].includes(slot)))};
 const recipe={...host,slots};
+const candidateLib=cfg.compareOriginal?{...lib,originalCast:{...(lib.originalCast??lib.cast),[host.id]:recipe}}:lib;
 withRecipe(lib,originalCell,recipe);await lib.prepare(recipe.slots);await lib.prepare(host.slots);
 const W=440,H=720,sha=d=>createHash('sha256').update(d).digest('hex'),canvas=createCanvas(W,H),ctx=canvas.getContext('2d'),castBefore=sha(readFileSync('public/assets/actors/cast.json'));
 const records=[];
 function render(cell,r,d,action,phase,target=canvas){
  const n=lib.bases[assemblyBase(r.body)].views[native[d]].frames[action]?.length;assert(n);
  const pose={dir:actual[d],aimAngle:(2-d)*Math.PI/4,phase:0,...actionPose(action,phase,n)};
- const live=sampleActorRig({...sheets,assembly:withRecipe(lib,cell,r)},cell,pose,{x:220,y:675},12).live;
+ const live=sampleActorRig({...sheets,assembly:withRecipe(r===recipe?candidateLib:lib,cell,r)},cell,pose,{x:220,y:675},12).live;
  assert(live&&live.layers.length);
  const g=target.getContext('2d');g.clearRect(0,0,W,H);drawSkin(g,live);
  const data=g.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1,pixels=0,border=0;
@@ -34,7 +35,7 @@ function render(cell,r,d,action,phase,target=canvas){
  let seen=new Uint8Array(W*H),comps=[];for(let k=0;k<W*H;k++){if(seen[k]||data[k*4+3]<128)continue;seen[k]=1;let q=[k];for(let j=0;j<q.length;j++){let n=q[j],x=n%W,y=Math.floor(n/W);for(let yy=Math.max(0,y-1);yy<=Math.min(H-1,y+1);yy++)for(let xx=Math.max(0,x-1);xx<=Math.min(W-1,x+1);xx++){const z=yy*W+xx;if(!seen[z]&&data[z*4+3]>=128){seen[z]=1;q.push(z)}}}comps.push(q.length);}
  return{live,bounds:[x0,y0,x1,y1],pixels,border,components:comps.sort((a,b)=>b-a),hash:sha(data)};
 }
-let missing=0,clipped=0,nonfinite=0,otherSlotsStable=0,frames=0;const sheet=createCanvas(8*200,4*230),g=sheet.getContext('2d');g.fillStyle='#203347';g.fillRect(0,0,sheet.width,sheet.height);g.fillStyle='#f4eee2';g.font='15px sans-serif';
+let missing=0,clipped=0,nonfinite=0,otherSlotsStable=0,frames=0;const sheet=createCanvas(8*200,4*230),g=sheet.getContext('2d');g.fillStyle='#203347';g.fillRect(0,0,sheet.width,sheet.height);g.fillStyle='#f4eee2';g.font='15px sans-serif';const oldSheet=createCanvas(8*200,4*230),og=oldSheet.getContext('2d');og.fillStyle='#203347';og.fillRect(0,0,oldSheet.width,oldSheet.height);og.fillStyle='#f4eee2';og.font='15px sans-serif';
 const snapshots=[['idle',.5],['walk',.375],['run',.375],['cast',.5]];
 for(let dir=0;dir<8;dir++)for(const [action,phases]of Object.entries(actions)){
  let hashes=[];
@@ -51,12 +52,15 @@ for(let dir=0;dir<8;dir++)for(const [action,phases]of Object.entries(actions)){
   const b=render(originalCell,{...recipe,slots:{...recipe.slots,face:host.slots.face,hair:host.slots.hair,coat:host.slots.coat}},dir,action,phase);
   const layers=z=>z.live.layers.filter(l=>['skirt','nearBoot','farBoot','near','far'].includes(l.name)).map(l=>[l.name,l.x,l.y,l.rotation,l.scaleX,l.scaleY,l.part]);
   if(JSON.stringify(layers(a))===JSON.stringify(layers(b)))otherSlotsStable++;
-  records.push({dir:dirNames[dir],action,phase,bounds:a.bounds,pixels:a.pixels,mayClip:a.border,matches,components:a.components,hash:a.hash});
+  let before=null;
+  if(cfg.compareOriginal){const old=render(originalCell,host,dir,action,phase);before={components:old.components,pixels:old.pixels,hash:old.hash,border:old.border};if(row>=0){og.fillStyle='#f4eee2';og.fillText(dirNames[dir]+' / '+action,dir*200+6,row*230+18);og.drawImage(canvas,0,235,440,455,dir*200+3,row*230+25,194,200.61);}}
+  records.push({dir:dirNames[dir],action,phase,bounds:a.bounds,pixels:a.pixels,mayClip:a.border,matches,components:a.components,hash:a.hash,...(before?{before}:{} )});
  }
  assert(new Set(hashes).size>1,'static '+dirNames[dir]+' '+action);
 }
 writeFileSync(out+'/native-eight.png',sheet.toBuffer('image/png'));
-const summary={candidate:{...recipe,id:cfg.id},host:host.id,frames,controls:frames,missing,clipped,nonfinite,otherSlotsStable,castUnchanged:castBefore===sha(readFileSync('public/assets/actors/cast.json')),records};
+if(cfg.compareOriginal)writeFileSync(out+'/old-native-eight.png',oldSheet.toBuffer('image/png'));
+const summary={candidate:{...recipe,id:cfg.id},host:host.id,frames,controls:frames,missing,clipped,nonfinite,otherSlotsStable,originalFullControlFrames:cfg.compareOriginal?frames:0,originalDetachedFrames:cfg.compareOriginal?records.filter(r=>r.before?.components.slice(1).some(x=>x>=20)).length:undefined,castUnchanged:castBefore===sha(readFileSync('public/assets/actors/cast.json')),records};
 writeFileSync(out+'/native-report.json',JSON.stringify(summary,null,2)+'\n');
 writeFileSync(out+'/outfit.json',JSON.stringify({...recipe,id:cfg.id},null,2)+'\n');
 const detached=records.filter(r=>r.components.slice(1).some(x=>x>=20)).length;console.log({...summary,records:undefined,detached});assert(!missing&&!clipped&&!nonfinite&&summary.castUnchanged&&!detached);

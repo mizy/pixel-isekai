@@ -2,7 +2,7 @@ import{createCanvas,loadImage}from'@napi-rs/canvas';
 import{readFileSync,writeFileSync}from'node:fs';
 const D=process.argv[2]?.replace(/\/$/,'')+'/',m=JSON.parse(readFileSync(D+'assembly-completed.json')),cal=JSON.parse(readFileSync(D+'native-pivots.json')),pivots=cal.views,config=cal.config,uniform=cal.uniformScale;
 if(!m.proportionPass)throw Error('source ratio outside existing body constraint');
-const dirs=['down','se','right','ne','up'],nearDir=[1,0,0,1,1],slots=['face','hair','coat','skirt','socks','shoes'],names=['脸','发型','衣身与手臂','裙','袜裤','鞋靴'],folder={face:'faces',hair:'hair',coat:'coats',skirt:'skirts',socks:'socks',shoes:'shoes'};
+const dirs=['down','se','right','ne','up'],nearDir=[1,0,0,1,1],slots=['face','hair','coat','skirt','socks','shoes',...(config.hasHat?['hat']:[])],names=['脸','发型','衣身与手臂','裙','袜裤','鞋靴','头饰'],folder={face:'faces',hair:'hair',coat:'coats',skirt:'skirts',socks:'socks',shoes:'shoes',hat:'hats'};
 const id=config.id,atlas=Object.fromEntries(slots.map(s=>[s,createCanvas(2400,s==='coat'?1450:s==='socks'?1450:500)])),data=Object.fromEntries(slots.map((s,i)=>[s,{slot:s,id:id+'-'+s,name:config.name+'·'+names[i],views:{}}]));
 for(const [i,d]of dirs.entries()){
  const v=m.views[d],list=Object.fromEntries(v.parts.map(p=>[p.id,p])),layers=pivots[d],p=(n)=>layers.find(l=>l.name===n),far=1-nearDir[i],near=nearDir[i],foot=v.foot,center=v.center;
@@ -10,12 +10,12 @@ for(const [i,d]of dirs.entries()){
  const map=Object.fromEntries(slots.map(s=>[s,{}]));
  async function source(k){const b=list[k];if(!b)throw Error(d+' missing '+k);return{im:await loadImage(D+'parts/'+d+'/'+k+'.png'),rect:b.rect};}
  function put(slot,img,rect,anchor,extra={}){
-  const [x,y,w,h]=rect,ax=anchor.x,ay=anchor.y,sx=Math.abs(anchor.scaleX)*(slot==='hair'?cal.bodyProfile.hair:1),sy=anchor.scaleY*(slot==='hair'?cal.bodyProfile.hair:1),uv=[start,ys[slot],w,h];
+  const [x,y,w,h]=rect,ax=anchor.x,ay=anchor.y,sx=Math.abs(anchor.scaleX)*(['hair','hat'].includes(slot)?cal.bodyProfile.hair:1),sy=anchor.scaleY*(['hair','hat'].includes(slot)?cal.bodyProfile.hair:1),uv=[start,ys[slot],w,h];
   if(w>476||uv[1]+h>atlas[slot].height)throw Error(d+' '+slot+' atlas fit '+rect);
   atlas[slot].getContext('2d').drawImage(img,0,0,w,h,...uv);ys[slot]+=h+3;
   return{uv,box:[((x-center)*uniform-ax)/sx,((y-foot)*uniform-ay)/sy,w*uniform/sx,h*uniform/sy],mode:'replace',...(anchor.rotation?{restAngle:anchor.rotation}:{}),...extra};
  }
- for(const s of ['face','hair']){const t=await source(s);map[s].head=put(s,t.im,t.rect,p('head'));}
+ for(const s of ['face','hair',...(config.hasHat?['hat']:[])]){const t=await source(s);map[s].head=put(s,t.im,t.rect,p('head'));}
  const neck=await source('neck'),coatRaw=await source('coat'),skirtRaw=await source('skirt');
  // Real cloth at the central waist seam supports dynamic torso/pelvis divergence.
  function waistUnderlap(t,up){const pad=26,src=createCanvas(t.im.width,t.im.height),sg=src.getContext('2d');sg.drawImage(t.im,0,0);const a=sg.getImageData(0,0,src.width,src.height).data,c=createCanvas(src.width,src.height+pad),g=c.getContext('2d'),dy=up?pad:0;g.drawImage(src,0,dy);const x0=Math.round(center-t.rect[0]);for(let x=Math.max(0,x0-22);x<Math.min(src.width,x0+23);x++){let at=-1;for(let y=0;y<src.height;y++)if(a[(y*src.width+x)*4+3]>=128){if(at<0||!up)at=y;}if(at<0)continue;const from=up?at:at-2;if(from<0||from+3>src.height)continue;g.drawImage(src,x,from,1,3,x,up?at+dy-pad:at+dy,1,pad);}return{im:c,rect:[t.rect[0],t.rect[1]-dy,t.rect[2],t.rect[3]+pad]};}
@@ -42,7 +42,11 @@ for(const [i,d]of dirs.entries()){
   const sd=sleeveG.getImageData(0,0,sleeveC.width,sleeveC.height).data,ss=[];
   for(let yy=0;yy<Math.min(20,sleeveC.height);yy++)for(let xx=0;xx<sleeveC.width;xx++)if(sd[(yy*sleeveC.width+xx)*4+3]>=128)ss.push(xx);
   if(!ss.length)throw Error('shoulder source missing '+d+side);
-  const desiredX=(sl.rect[0]+ss.reduce((sum,x)=>sum+x,0)/ss.length-center)*uniform;
+  let desiredX=(sl.rect[0]+ss.reduce((sum,x)=>sum+x,0)/ss.length-center)*uniform;
+  // Rear smith garment shoulders are tucked under the straps. A pivot
+  // inward correction changes rotation only; the source rest box follows
+  // the anchor so the original static painting is not moved.
+  if(d==='up'&&config.rearShoulderInward)desiredX-=Math.sign(desiredX)*config.rearShoulderInward*uniform;
   const shift=(desiredX-a.x)/(Math.abs(a.scaleX)/cal.bodyProfile.width);
   // Native shoulderX is an existing explicit per-slot interface, not a new runtime branch.
   map.coat[side+'Arm']=put('coat',sl.im,sl.rect,{...a,x:desiredX},{shoulderX:shift});

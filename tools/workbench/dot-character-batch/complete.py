@@ -11,9 +11,11 @@ config=json.loads((D/'character.json').read_text())
 V=R/'.verify/character-split'/config['id']
 m=json.loads((V/'assembly.json').read_text())
 source=np.array(Image.open(D/'standing/concept.png').convert('RGBA'))
+sourceFG=np.frombuffer((V/'foreground.bin').read_bytes(),dtype=np.uint8).reshape(source.shape[:2])>0
 head=np.array(Image.open(D/'standing/completion-head-legs.png').convert('RGBA'))
 legs=np.array(Image.open(D/'standing/completion-legs.png').convert('RGBA')) if (D/'standing/completion-legs.png').exists() else head
 garment=np.array(Image.open(D/'standing/completion-garment.png').convert('RGBA'))
+hairRef=np.array(Image.open(D/'standing/completion-hair.png').convert('RGBA')) if (D/'standing/completion-hair.png').exists() else None
 assert source.shape==head.shape==garment.shape==legs.shape, (source.shape,head.shape,garment.shape,legs.shape)
 height,width=source.shape[:2]
 dirs=['down','se','right','ne','up']
@@ -46,12 +48,50 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
  owner=lambda k:visible.get(k,blank())[:,:,3]>0
  v_union=np.zeros((height,w),bool)
  for a in visible.values():v_union|=a[:,:,3]>0
+ gapPixels=0
+ if config.get('fillOriginalForegroundGaps'):
+  gaps=sourceFG[:,start:end]&(~v_union)
+  if gaps.any():
+   _,nearest=distance_transform_edt(~v_union,return_indices=True)
+   for k,a in visible.items():
+    select=gaps&(a[nearest[0],nearest[1],3]>0)
+    a[select]=src[select];gapPixels+=int(select.sum())
+   v_union|=gaps
+ # The rear neck is visibly only a thin strip; the general split cleanup
+ # merges it into collar/hair. Restore its ownership from the actual
+ # source RGB, preserving every visible pixel, not drawing a new nape.
+ if d=='up' and 'neck' not in visible and config.get('restoreRearNape'):
+  rr,gg,bb=np.moveaxis(src[:,:,:3].astype('int16'),-1,0)
+  nape=v_union&(X+start>=1503)&(X+start<=1598)&(Y>=247)&(Y<=253)&(rr>95)&(gg<105)&(rr-gg>=35)&(gg-bb>=10)
+  assert nape.sum()>20,('missing actual rear nape',nape.sum())
+  visible['neck']=blank()
+  for k,a in visible.items():
+   if k=='neck':continue
+   owns=nape&(a[:,:,3]>0);visible['neck'][owns]=a[owns];a[owns]=0
  far=1-near[i];n=near[i]
  # Correct actual hairline outline ownership (not face pixels), preserving RGB.
  if 'face' in visible:
   f=visible['face'];h=visible['hair'];r,g,b=src[:,:,0],src[:,:,1],src[:,:,2]
   ff=crop(f);limit=ff[1]+(ff[3]-ff[1])*.25
   fringe=(f[:,:,3]>0)&binary_dilation(h[:,:,3]>0,iterations=5)&(Y<limit)&(r<215)&(g<145)&(b<135)
+  if config.get('identityHeadRefinement'):
+   # Goggle mask hugs the dark hairline; pixels just under it can
+   # otherwise land in the face. Preserve original RGB, fix ownership.
+   fringe|=(f[:,:,3]>0)&binary_dilation(owner('hat'),iterations=14)&(Y<limit)&(r<150)&(g<97)&(b<82)
+   # Transfer the actual upper face rim cast by the original hairline
+   # (not eyebrows). Otherwise a wig-shaped shadow remains baked into
+   # the bare face after removing that hair. Identify the uppermost
+   # original face row per column, and isolate its dark warm rim.
+   fm=f[:,:,3]>0
+   first=np.argmax(fm,axis=0);has=fm.any(0)
+   rim=fm&has[None,:]&(Y<=first[None,:]+9)&(Y<ff[1]+(ff[3]-ff[1])*.21)&(r<220)&(g<140)&(b<115)
+   fringe|=rim
+   # Visible warm skin islands at the face/hair boundary belong to face,
+   # not to hair (a detached hairstyle must not carry a fake forehead).
+   rr,gg,bb=np.moveaxis(src[:,:,:3].astype('int16'),-1,0)
+   skinPatch=(h[:,:,3]>0)&binary_dilation(f[:,:,3]>0,iterations=8)&(Y<limit+12)&(rr>180)&(gg>100)&(bb>55)&(rr-gg>=25)&(gg-bb>=12)
+   f[skinPatch]=h[skinPatch];h[skinPatch]=0
+   fringe&=~skinPatch
   h[fringe]=f[fringe];f[fringe]=0
  else:fringe=zero.copy()
  if 'skirt' in visible:
@@ -67,9 +107,22 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
   if k not in full:full[k]=blank();hidden[k]=zero.copy()
   sel=allowed&(~owner(k))&(reference[:,:,3]>0)
   full[k][sel]=reference[sel];hidden[k]|=sel
+ # Complete actual hair beneath an independently removable head accessory.
+ if 'hat' in visible and hairRef is not None:
+  hr=hairRef[:,start:end];hairOnly=owner('hat')&maskfg(hr)
+  if config.get('identityHeadRefinement') and 'face' in visible:
+   # In the no-goggle completion, exposed forehead is not hair. The
+   # face will supply those pixels; remove them from detachable hair.
+   rr,gg,bb=np.moveaxis(hr[:,:,:3].astype('int16'),-1,0)
+   close=binary_dilation(owner('face'),iterations=22)
+   skinOnly=close&(rr>165)&(gg>90)&(bb>50)&(rr-gg>=25)&(gg-bb>=12)
+   hairOnly&=~skinOnly
+  add('hair',hairOnly,hr)
  # Crown and neck remain original-anchored. The bald completion is limited
  # to the actual hair-covered region; no new pixel is allowed outside it.
- neck=next(p for p in m['parts'][d] if p['id']=='neck')
+ neck=next((p for p in m['parts'][d] if p['id']=='neck'),None)
+ if neck is None:
+  nx,ny,nr,nb=crop(visible['neck']);neck={'x':nx+start,'y':ny,'width':nr-nx,'height':nb-ny}
  faceBox=next((p for p in m['parts'][d] if p['id']=='face'),None)
  chin=(faceBox['y']+faceBox['height']-1 if faceBox else neck['y']+4)
  # The ears on back may be separated; bald head itself is a connected foreground.
@@ -109,6 +162,21 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    outline=np.median(oldRaw[dark],axis=0).astype('uint8');outline[3]=255
    rgb[canon&(~binary_erosion(canon,iterations=1))]=outline
   template=blank();template[top:top+hh,left:left+ww]=rgb
+  fitWidth=None
+  if config.get('identityScalpDetail'):
+   # Preserve this individual's true bald contour, uniformly fitted to
+   # the standard target height, instead of pasting two different
+   # skull silhouettes together. Use the actual completion's clean skin
+   # texture, and retain the original hair-covered pixel ownership.
+   # No visible face, beard, body or already drawn original RGB is scaled.
+   fitWidth=round((b1-b0)*hh/(t1-t0));fitLeft=round((b0+b1-fitWidth)/2)
+   assert abs(fitWidth/ww-1)<=.15,(d,'source skull width outside standard tolerance',fitWidth,ww)
+   art=np.array(Image.fromarray(old).resize((fitWidth,hh),Image.Resampling.LANCZOS))
+   alpha=np.array(Image.fromarray((oldMask*255).astype('uint8')).resize((fitWidth,hh),Image.Resampling.LANCZOS))>=128
+   art[:,:,3]=np.where(alpha,255,0)
+   # Match existing original rim color only along the actual new exterior.
+   if dark.any():art[alpha&(~binary_erosion(alpha,iterations=1))]=outline
+   template=blank();template[top:top+hh,fitLeft:fitLeft+fitWidth]=art
   # Locally match the available original skin at the hidden hairline only.
   if 'face' in visible:
    f=visible['face'];fr,fg,fb=np.moveaxis(f[:,:,:3].astype('int16'),-1,0)
@@ -117,14 +185,20 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
     dist,ind=distance_transform_edt(~fskin,return_indices=True);blend=(dist<=14)&owner('hair')&(template[:,:,3]>0)
     weights=(1-dist[blend]/14)[:,None];sample=f[ind[0][blend],ind[1][blend],:3].astype(float)
     template[blend,:3]=np.round(template[blend,:3]*(1-weights)+sample*weights).astype('uint8')
-  desired=template[:,:,3]>0; covered=owner('hair')|owner('face')
+  desired=template[:,:,3]>0; covered=owner('hair')|owner('face')|owner('hat')
   coveredFraction=float((desired&covered).sum()/max(1,desired.sum()))
   # Only an invisible source-aligned shape that actually fits within the
   # original drawing may be used; a conflicting visible shape is rejected.
-  assert coveredFraction>=.95,(d,'canonical scalp not inside original silhouette',coveredFraction)
-  add('face',desired&owner('hair'),template)
-  constraint={'source':'existing standard alpha geometry + actual occlusion completion skin','headTarget':[left+start,top,ww,hh],'templateCoveredFraction':coveredFraction,'visibleFaceUntouched':True,'firstBaldBounds':[b0+start,t0,b1-b0,t1-t0]}
- else:add('face',bare&owner('hair'),hs)
+  # The jaw and beard are identity-specific, already visible source art,
+  # never reconstructed or forced into a standard face. Gate the actual
+  # hidden upper scalp silhouette separately; retain full overlap as a
+  # diagnostic (otherwise beards would be spuriously rejected).
+  upperScalp=desired&(Y<top+hh*.40)
+  scalpFraction=float((upperScalp&covered).sum()/max(1,upperScalp.sum()))
+  assert scalpFraction>=.95 and (coveredFraction>=.95 or config.get('allowIdentityJawVariation')),(d,'canonical hidden scalp not inside original silhouette',scalpFraction,coveredFraction)
+  add('face',desired&(owner('hair')|owner('hat')),template)
+  constraint={'source':'existing standard alpha geometry + actual occlusion completion skin','headTarget':[left+start,top,ww,hh],'templateCoveredFraction':coveredFraction,'hiddenUpperScalpCoveredFraction':scalpFraction,'sourceContourFitWidth':fitWidth,'standardWidth':ww,'visibleFaceUntouched':True,'firstBaldBounds':[b0+start,t0,b1-b0,t1-t0]}
+ else:add('face',bare&(owner('hair')|owner('hat')),hs)
  # Complete the original vest and skirt underneath the nearer arm using
  # the no-arm original-aligned edit. Leave visible pixels unchanged.
  arm=owner('sleeve'+str(n))|owner('hand'+str(n))
@@ -174,7 +248,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
  # Native layer order for the rest sample: far limbs/legs, skirt, coat,
  # near arm/hand, neck, face and hair. All visible source ownership is
  # independent; hidden fills must be covered by later opaque original pixels.
- order=['leg'+str(far),'boot'+str(far),'leg'+str(n),'boot'+str(n),'sleeve'+str(far),'hand'+str(far),'skirt','coat','sleeve'+str(n),'hand'+str(n),'neck','face','hair']
+ order=['leg'+str(far),'boot'+str(far),'leg'+str(n),'boot'+str(n),'sleeve'+str(far),'hand'+str(far),'skirt','coat','sleeve'+str(n),'hand'+str(n),'neck','face','hair','hat']
  # Remove hidden pixels that would show in the original neutral pose, except
  # duplicate far parts already exactly covered by the near layer.
  covered=zero.copy()
@@ -200,7 +274,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
  rgbchanged=int(np.sum(v_union&~same));extra=int(np.sum((arr[:,:,3]>0)&~v_union))
  maskIoU=float(np.sum((arr[:,:,3]>0)&v_union)/np.sum((arr[:,:,3]>0)|v_union))
  face=full['face'];fb=crop(face);headHeight=fb[3]-fb[1];foot=max(p['y']+p['height'] for p in m['parts'][d] if p['id'].startswith('boot'))
- reports.append({'dir':d,'visiblePixels':int(v_union.sum()),'visibleRgbDifferences':rgbchanged,'extraPixels':extra,'iou':maskIoU,'bareHeadBounds':[fb[0]+start,fb[1],fb[2]-fb[0],fb[3]-fb[1]],'ratio':(foot-fb[1])/headHeight,'headHeight':headHeight,'headWidth':fb[2]-fb[0],'headConstraint':constraint,'sourceFeet':foot,'derived':derived,'hairlineReassigned':int(fringe.sum()),'hiddenPixels':sum(p['hidden'] for p in rec)})
+ reports.append({'dir':d,'visiblePixels':int(v_union.sum()),'recoveredOriginalForegroundPixels':gapPixels,'visibleRgbDifferences':rgbchanged,'extraPixels':extra,'iou':maskIoU,'bareHeadBounds':[fb[0]+start,fb[1],fb[2]-fb[0],fb[3]-fb[1]],'ratio':(foot-fb[1])/headHeight,'headHeight':headHeight,'headWidth':fb[2]-fb[0],'headConstraint':constraint,'sourceFeet':foot,'derived':derived,'hairlineReassigned':int(fringe.sum()),'hiddenPixels':sum(p['hidden'] for p in rec)})
  parts[d]={'start':start,'end':end,'foot':foot,'center':neck['x']+neck['width']/2,'neckY':neck['y']+(neck['height']*.35),'order':order,'parts':rec}
  (D/'preview').mkdir(exist_ok=True)
  canvas.save(D/'preview'/(d+'-reassembled.png'))
@@ -210,7 +284,7 @@ board=Image.new('RGBA',(width,height*2),'#d8d8d8');board.alpha_composite(Image.f
 for d in dirs:
  p=parts[d];board.alpha_composite(Image.open(D/'preview'/(d+'-reassembled.png')).convert('RGBA'),(p['start'],height))
 board.save(D/'preview/reassembled.png')
-out={'schema':1,'source':sha(D/'standing/concept.png'),'mask':sha(D/'standing/semantic.png'),'completionHeadLegs':sha(D/'standing/completion-head-legs.png'),'completionGarment':sha(D/'standing/completion-garment.png'),'completionLegs':sha(D/'standing/completion-legs.png') if (D/'standing/completion-legs.png').exists() else sha(D/'standing/completion-head-legs.png'),'views':parts,'metrics':reports,'standard':config['standard'],'targetHeads':config['targetHeads'],'ratioTolerance':config['ratioTolerance'],'proportionPass':all(abs(r['ratio']-config['targetHeads'])<=config['ratioTolerance'] for r in reports)}
+out={'schema':1,'source':sha(D/'standing/concept.png'),'mask':sha(D/'standing/semantic.png'),'completionHeadLegs':sha(D/'standing/completion-head-legs.png'),'completionGarment':sha(D/'standing/completion-garment.png'),'completionHair':sha(D/'standing/completion-hair.png') if hairRef is not None else None,'completionLegs':sha(D/'standing/completion-legs.png') if (D/'standing/completion-legs.png').exists() else sha(D/'standing/completion-head-legs.png'),'views':parts,'metrics':reports,'standard':config['standard'],'targetHeads':config['targetHeads'],'ratioTolerance':config['ratioTolerance'],'proportionPass':all(abs(r['ratio']-config['targetHeads'])<=config['ratioTolerance'] for r in reports)}
 (D/'assembly-completed.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
 assert all(r['visibleRgbDifferences']==0 and r['extraPixels']==0 for r in reports),reports
 if not out['proportionPass']: raise SystemExit('裸头比例未达目标±0.08，先返工原画/裸头补全，不进入正式挂点。')

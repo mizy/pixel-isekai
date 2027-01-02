@@ -1,0 +1,72 @@
+[
+  {
+    "dir": "down",
+    "iou": 0.9424084069302227,
+    "headIoU": 0.7933713955932972,
+    "edge": 42,
+    "actualHeadBox": [
+      98,
+      0,
+      323,
+      248
+    ],
+    "actualRatio": 3.076305220883534,
+    "ratioPass": false
+  },
+  {
+    "dir": "se",
+    "iou": 0.9193685833705312,
+    "headIoU": 0.740227434257285,
+    "edge": 0,
+    "actualHeadBox": [
+      31,
+      1,
+      274,
+      248
+    ],
+    "actualRatio": 3.0846774193548385,
+    "ratioPass": false
+  },
+  {
+    "dir": "right",
+    "iou": 0.8785095672836418,
+    "headIoU": 0.7177485396080144,
+    "edge": 0,
+    "actualHeadBox": [
+      14,
+      1,
+      264,
+      248
+    ],
+    "actualRatio": 3.0846774193548385,
+    "ratioPass": false
+  },
+  {
+    "dir": "ne",
+    "iou": 0.9143984790508507,
+    "headIoU": 0.7399195023783388,
+    "edge": 0,
+    "actualHeadBox": [
+      75,
+      1,
+      319,
+      248
+    ],
+    "actualRatio": 3.0846774193548385,
+    "ratioPass": false
+  },
+  {
+    "dir": "up",
+    "iou": 0.9469971314350238,
+    "headIoU": 0.8019237465181058,
+    "edge": 0,
+    "actualHeadBox": [
+      72,
+      1,
+      302,
+      249
+    ],
+    "actualRatio": 3.076305220883534,
+    "ratioPass": false
+  }
+]
