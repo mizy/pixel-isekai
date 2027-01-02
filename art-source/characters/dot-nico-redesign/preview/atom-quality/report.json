@@ -1,0 +1,1182 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-nico-redesign-face",
+    "hair/dot-nico-redesign-hair",
+    "coat/dot-nico-redesign-coat",
+    "skirt/dot-nico-redesign-skirt",
+    "socks/dot-nico-redesign-socks",
+    "shoes/dot-nico-redesign-shoes"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "3b9388d8d9b2bf6ab628d66e235c40b8d002faac",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-nico-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-nico-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-nico-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-nico-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-nico-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-nico-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-nico-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 32852,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 62,
+            "contrast": 8.56
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 33424,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 58,
+            "contrast": 7.47
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 35919,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 74,
+            "contrast": 5.87
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 35060,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 137,
+            "contrast": 4.52
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 32315,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 124,
+            "contrast": 4.24
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-nico-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            629,
+            648,
+            691,
+            667,
+            643,
+            667,
+            691,
+            648
+          ],
+          [
+            492,
+            512,
+            543,
+            528,
+            506,
+            528,
+            543,
+            512
+          ]
+        ],
+        "differences": [
+          [
+            595,
+            617,
+            676,
+            644,
+            582,
+            644,
+            676,
+            617
+          ],
+          [
+            229,
+            249,
+            317,
+            267,
+            311,
+            267,
+            317,
+            249
+          ]
+        ],
+        "durationMs": 363.6090419999998,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-nico-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 36811,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 14.41
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 39258,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 40,
+            "contrast": 13.89
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 43051,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 3,
+            "fringe": 0,
+            "edge": 39,
+            "contrast": 12.04
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 49278,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 36,
+            "contrast": 11.4
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 51012,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 36,
+            "contrast": 9.5
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-nico-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            619,
+            665,
+            736,
+            834,
+            856,
+            834,
+            736,
+            665
+          ],
+          [
+            478,
+            507,
+            552,
+            632,
+            660,
+            632,
+            552,
+            507
+          ]
+        ],
+        "differences": [
+          [
+            619,
+            665,
+            736,
+            834,
+            856,
+            834,
+            736,
+            665
+          ],
+          [
+            478,
+            507,
+            552,
+            632,
+            660,
+            632,
+            552,
+            507
+          ]
+        ],
+        "durationMs": 173.88449999999966,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-nico-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 15702,
+            "soft": 172,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 4,
+            "contrast": 21.07
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 4274,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 17,
+            "contrast": 22.39
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 4431,
+            "soft": 15,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 21,
+            "contrast": 23.2
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 3799,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 16,
+            "contrast": 25.36
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 4439,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 33,
+            "contrast": 24.94
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 15679,
+            "soft": 148,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 21,
+            "contrast": 20.3
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 3723,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 28.39
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 3202,
+            "soft": 9,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 15,
+            "contrast": 24.05
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 5632,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 18,
+            "contrast": 19.22
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 4814,
+            "soft": 15,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 8,
+            "contrast": 21.57
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 14426,
+            "soft": 84,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 4,
+            "contrast": 17.39
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 5729,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 17.19
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 5121,
+            "soft": 34,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 13,
+            "contrast": 9.81
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 5729,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 17.17
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 4875,
+            "soft": 28,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 13,
+            "contrast": 10.13
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 14363,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 4,
+            "contrast": 15.44
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 3537,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 12,
+            "contrast": 22.58
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 4212,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 15,
+            "contrast": 23.07
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 5192,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 40,
+            "contrast": 18.14
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 4431,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 17.79
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 14793,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 9,
+            "contrast": 14.59
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 4293,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 19,
+            "contrast": 21.92
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 4597,
+            "soft": 10,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 23.44
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 4130,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 18,
+            "contrast": 22.78
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 4452,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 24,
+            "contrast": 24.21
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-nico-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            410,
+            434,
+            310,
+            371,
+            394,
+            371,
+            310,
+            434
+          ],
+          [
+            402,
+            386,
+            291,
+            318,
+            367,
+            318,
+            291,
+            386
+          ]
+        ],
+        "differences": [
+          [
+            684,
+            623,
+            415,
+            486,
+            700,
+            486,
+            415,
+            623
+          ],
+          [
+            437,
+            421,
+            295,
+            330,
+            423,
+            330,
+            295,
+            421
+          ]
+        ],
+        "durationMs": 255.4256250000003,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-nico-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 38057,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 1,
+            "edge": 6,
+            "contrast": 15.49
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 36286,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 16.14
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 34132,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 8,
+            "contrast": 15.62
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 34565,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 57,
+            "contrast": 12.68
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 38126,
+            "soft": 0,
+            "isolated": 2,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 56,
+            "contrast": 12.02
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-nico-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            470,
+            469,
+            423,
+            450,
+            480,
+            450,
+            423,
+            469
+          ],
+          [
+            463,
+            528,
+            417,
+            429,
+            472,
+            429,
+            417,
+            528
+          ]
+        ],
+        "differences": [
+          [
+            473,
+            486,
+            424,
+            466,
+            489,
+            466,
+            424,
+            486
+          ],
+          [
+            462,
+            533,
+            417,
+            428,
+            471,
+            428,
+            417,
+            533
+          ]
+        ],
+        "durationMs": 205.42858399999977,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-nico-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 16062,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 190,
+            "contrast": 5.63
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 15713,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 194,
+            "contrast": 5.3
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 15223,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 289,
+            "contrast": 4.72
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 5169,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 90,
+            "contrast": 6.62
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 13543,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 270,
+            "contrast": 4.2
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 5344,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 65,
+            "contrast": 7.36
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 20707,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 212,
+            "contrast": 5.09
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 6107,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 100,
+            "contrast": 6.55
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 20707,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 212,
+            "contrast": 5.1
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 6107,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 100,
+            "contrast": 6.58
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 14032,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 130,
+            "contrast": 4.54
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 5305,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 59,
+            "contrast": 7.82
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 14365,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 158,
+            "contrast": 4.5
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 5491,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 116,
+            "contrast": 6.23
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 16733,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 214,
+            "contrast": 5.58
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 15792,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 223,
+            "contrast": 4.49
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-nico-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            203,
+            265,
+            345,
+            211,
+            234,
+            211,
+            345,
+            265
+          ],
+          [
+            207,
+            270,
+            375,
+            203,
+            206,
+            203,
+            374,
+            270
+          ]
+        ],
+        "differences": [
+          [
+            413,
+            498,
+            596,
+            401,
+            439,
+            401,
+            596,
+            498
+          ],
+          [
+            317,
+            411,
+            520,
+            287,
+            322,
+            287,
+            519,
+            411
+          ]
+        ],
+        "durationMs": 201.40112500000032,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-nico-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 4949,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 122,
+            "contrast": 19.93
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 4882,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 84,
+            "contrast": 19.83
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 5998,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 59,
+            "contrast": 16.62
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 6472,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 17.51
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 7995,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 40,
+            "contrast": 15.53
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 7995,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 40,
+            "contrast": 15.52
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 5800,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 46,
+            "contrast": 13.7
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 7097,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 14.97
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 6081,
+            "soft": 104,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 108,
+            "contrast": 14.42
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 6136,
+            "soft": 121,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 104,
+            "contrast": 13.22
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-nico-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            114,
+            171,
+            225,
+            128,
+            128,
+            128,
+            225,
+            171
+          ],
+          [
+            115,
+            172,
+            221,
+            133,
+            141,
+            133,
+            221,
+            172
+          ]
+        ],
+        "differences": [
+          [
+            177,
+            256,
+            258,
+            173,
+            198,
+            173,
+            258,
+            256
+          ],
+          [
+            123,
+            184,
+            224,
+            136,
+            140,
+            136,
+            224,
+            184
+          ]
+        ],
+        "durationMs": 152.8704170000001,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 6
+    },
+    "assetCount": 6,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}

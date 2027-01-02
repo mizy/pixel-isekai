@@ -1,0 +1,41 @@
+{
+  "id": "dot-nico-redesign",
+  "name": "妮可",
+  "role": "采药少女·月光草",
+  "body": "female",
+  "standard": "F0",
+  "host": "nico",
+  "targetHeads": 3.5,
+  "ratioTolerance": 0.08,
+  "gender": "female",
+  "age": "adult",
+  "status": "candidate",
+  "constrainOccludedScalp": true,
+  "hasHat": false,
+  "compareOriginal": true,
+  "fillOriginalForegroundGaps": true,
+  "fillOriginalMatteHoles": true,
+  "matteRecoveryMax": 215,
+  "identityScalpDetail": true,
+  "allowIdentityJawVariation": true,
+  "identityHeadRefinement": true,
+  "pruneHiddenOnlyComponents": true,
+  "preserveBaldSourceTexture": true,
+  "registerBaldFeatures": true,
+  "rearChinFromNeck": true,
+  "useSemanticHeadOwnership": true,
+  "disableNearestSkinBlend": true,
+  "registeredWidthGate": [
+    "down",
+    "up"
+  ],
+  "neckAnchors": {
+    "right": [
+      850,
+      305,
+      60,
+      32
+    ]
+  },
+  "fillHiddenCollar": true
+}
