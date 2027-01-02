@@ -1,0 +1,799 @@
+{
+  "schema": "scene-prop-structural-v1",
+  "scope": "Four original roadside structure assets; actual scene prop alpha, anchors, density consistency and separately measured physical contact-shadow structure; candidate only.",
+  "count": 4,
+  "observed": 4,
+  "rows": [
+    {
+      "id": "dot-rs-split-rail-fence",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.87,
+      "anchorDelta": [
+        0,
+        -0.25
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.224609375,
+        "opaque": 0.190185546875,
+        "edge": 0,
+        "bbox": [
+          5,
+          29,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.2012939453125,
+        "opaque": 0.1905670166015625,
+        "edge": 0,
+        "bbox": [
+          5,
+          29,
+          59,
+          57.75
+        ]
+      },
+      "sourceSize": [
+        557,
+        301
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-rs-split-rail-fence",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 75,
+              "visible": 279,
+              "mass": 10096,
+              "centroid": [
+                35.05309033280507,
+                60.11172741679873
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 522,
+              "mass": 24162,
+              "centroid": [
+                31.990936180779737,
+                57.38109428027481
+              ]
+            },
+            "support": {
+              "count": 54,
+              "covered": 54,
+              "coverage": 1
+            },
+            "delta": [
+              3.0621541520253324,
+              2.7306331365239203
+            ],
+            "direction": 4.09611917370441,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-rs-split-rail-fence",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 76,
+              "visible": 4823,
+              "mass": 10074.1875,
+              "centroid": [
+                35.069496144229994,
+                60.11409961721479
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 8092,
+              "mass": 24177.1875,
+              "centroid": [
+                31.993524693990977,
+                57.38043190249073
+              ]
+            },
+            "support": {
+              "count": 216,
+              "covered": 216,
+              "coverage": 1
+            },
+            "delta": [
+              3.0759714502390167,
+              2.7336677147240636
+            ],
+            "direction": 4.108035249792345,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-rs-moss-stone-wall",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.9,
+      "anchorDelta": [
+        0.13,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.2509765625,
+        "opaque": 0.232666015625,
+        "edge": 0,
+        "bbox": [
+          5,
+          27,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.237335205078125,
+        "opaque": 0.2321624755859375,
+        "edge": 0,
+        "bbox": [
+          5.25,
+          27,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        594,
+        342
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-rs-moss-stone-wall",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 62,
+              "visible": 286,
+              "mass": 11264,
+              "centroid": [
+                35.35990767045455,
+                60.01535866477273
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 470,
+              "mass": 20989,
+              "centroid": [
+                26.894635285149363,
+                57.18926580589833
+              ]
+            },
+            "support": {
+              "count": 42,
+              "covered": 42,
+              "coverage": 1
+            },
+            "delta": [
+              8.465272385305184,
+              2.8260928588743965
+            ],
+            "direction": 7.9842009330134776,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-rs-moss-stone-wall",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 62,
+              "visible": 4741,
+              "mass": 11266.5,
+              "centroid": [
+                35.357504826254825,
+                60.01354125061022
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 7349,
+              "mass": 20990.125,
+              "centroid": [
+                26.89540393994795,
+                57.18266848696709
+              ]
+            },
+            "support": {
+              "count": 174,
+              "covered": 174,
+              "coverage": 1
+            },
+            "delta": [
+              8.462100886306875,
+              2.8308727636431286
+            ],
+            "direction": 7.985338247640644,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-rs-plank-footbridge",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        0,
+        -0.25
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.33740234375,
+        "opaque": 0.3115234375,
+        "edge": 0,
+        "bbox": [
+          5,
+          14,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.318817138671875,
+        "opaque": 0.3097076416015625,
+        "edge": 0,
+        "bbox": [
+          5,
+          14,
+          59,
+          57.75
+        ]
+      },
+      "sourceSize": [
+        603,
+        495
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-rs-plank-footbridge",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 380,
+              "mass": 17040,
+              "centroid": [
+                36.11232394366197,
+                61.66965962441314
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 186,
+              "mass": 8075,
+              "centroid": [
+                26.483529411764707,
+                56.98321981424149
+              ]
+            },
+            "support": {
+              "count": 15,
+              "covered": 15,
+              "coverage": 1
+            },
+            "delta": [
+              9.628794531897263,
+              4.686439810171656
+            ],
+            "direction": 10.122399277551477,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-rs-plank-footbridge",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 5957,
+              "mass": 17034.4375,
+              "centroid": [
+                36.11790958389439,
+                61.667802998337926
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 3027,
+              "mass": 8088.5,
+              "centroid": [
+                26.483253616245285,
+                56.97618339308895
+              ]
+            },
+            "support": {
+              "count": 62,
+              "covered": 62,
+              "coverage": 1
+            },
+            "delta": [
+              9.634655967649103,
+              4.691619605248974
+            ],
+            "direction": 10.13020660674342,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-rs-bell-shrine",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        -0.5,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.390625,
+        "opaque": 0.349365234375,
+        "edge": 0,
+        "bbox": [
+          7,
+          4,
+          56,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.3612518310546875,
+        "opaque": 0.3452606201171875,
+        "edge": 0,
+        "bbox": [
+          7,
+          4,
+          56,
+          58
+        ]
+      },
+      "sourceSize": [
+        525,
+        569
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-rs-bell-shrine",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 449,
+              "mass": 20207,
+              "centroid": [
+                37.15200178156085,
+                62.41270351858267
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 446,
+              "mass": 20559,
+              "centroid": [
+                30.466778539812246,
+                57.376988180358964
+              ]
+            },
+            "support": {
+              "count": 45,
+              "covered": 45,
+              "coverage": 1
+            },
+            "delta": [
+              6.685223241748602,
+              5.035715338223703
+            ],
+            "direction": 8.28795515176944,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-rs-bell-shrine",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 83,
+              "visible": 7490,
+              "mass": 20225.8125,
+              "centroid": [
+                37.154098800110006,
+                62.411218415205816
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 6900,
+              "mass": 20555.875,
+              "centroid": [
+                30.4654706379563,
+                57.378092181675555
+              ]
+            },
+            "support": {
+              "count": 184,
+              "covered": 184,
+              "coverage": 1
+            },
+            "delta": [
+              6.688628162153705,
+              5.033126233530261
+            ],
+            "direction": 8.288532020591353,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "name": "actual raw atlas control",
+      "result": {
+        "id": "dot-rs-split-rail-fence",
+        "mount": "ground",
+        "structuralScore": 75,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": true,
+          "sourceNative": true
+        },
+        "alphaIoU": 99.59,
+        "anchorDelta": [
+          -2.12,
+          -4.5
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.2529296875,
+          "opaque": 0.23974609375,
+          "edge": 0,
+          "bbox": [
+            2,
+            18,
+            58,
+            53
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.253570556640625,
+          "opaque": 0.242156982421875,
+          "edge": 0,
+          "bbox": [
+            2,
+            18,
+            57.75,
+            53.5
+          ]
+        },
+        "sourceSize": [
+          557,
+          301
+        ]
+      }
+    },
+    {
+      "name": "actual white background retained",
+      "result": {
+        "id": "dot-rs-split-rail-fence",
+        "mount": "ground",
+        "structuralScore": 30,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": false,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 19.02,
+        "anchorDelta": [
+          0,
+          6
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.224609375,
+          "opaque": 0.190185546875,
+          "edge": 0,
+          "bbox": [
+            5,
+            29,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 1,
+          "opaque": 1,
+          "edge": 4032,
+          "bbox": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "sourceSize": [
+          557,
+          301
+        ]
+      }
+    },
+    {
+      "name": "actual high-density asset shifted 4 logical pixels",
+      "result": {
+        "id": "dot-rs-split-rail-fence",
+        "mount": "ground",
+        "structuralScore": 55,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 58.23,
+        "anchorDelta": [
+          4,
+          -0.25
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.224609375,
+          "opaque": 0.190185546875,
+          "edge": 0,
+          "bbox": [
+            5,
+            29,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.2012939453125,
+          "opaque": 0.1905670166015625,
+          "edge": 0,
+          "bbox": [
+            9,
+            29,
+            63,
+            57.75
+          ]
+        },
+        "sourceSize": [
+          557,
+          301
+        ]
+      }
+    },
+    {
+      "name": "insufficient native source resolution",
+      "result": {
+        "id": "dot-rs-split-rail-fence",
+        "mount": "ground",
+        "structuralScore": 90,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": true,
+          "sourceNative": false
+        },
+        "alphaIoU": 100,
+        "anchorDelta": [
+          0,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.2099609375,
+          "opaque": 0.1962890625,
+          "edge": 0,
+          "bbox": [
+            6,
+            30,
+            58,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.2099609375,
+          "opaque": 0.1962890625,
+          "edge": 0,
+          "bbox": [
+            6,
+            30,
+            58,
+            58
+          ]
+        },
+        "sourceSize": [
+          32,
+          32
+        ]
+      }
+    }
+  ],
+  "measuredMs": 126.37679200000001
+}

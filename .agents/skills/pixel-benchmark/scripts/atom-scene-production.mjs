@@ -12,6 +12,7 @@ import {auditMaterialAccent,materialAccentStatus,dungeonAccents,alterMaterialAcc
 import {auditSceneProp} from './atom-scene-prop.mjs';
 import {openingContract,evaluateOpening,openingCoverage} from './atom-scene-semantic.mjs';
 import {auditShadowAsset} from './atom-scene-shadow.mjs';
+import {roadsideStructureDetails,evaluateStructureDetails,structureDetailStatus} from './atom-scene-structure-detail.mjs';
 import {buildKit} from '../../../../tools/scenes/kit.mjs';
 const ok=(v,msg)=>{if(!v)throw Error(msg);};
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -149,6 +150,16 @@ async function runBatch(name,root){
    const status=measuredThinAlpha(result)==='OBSERVED'&&sourceRows.every(r=>r.status==='OBSERVED')&&exact(result,old)?'OBSERVED':'REVIEW';semantic.push({id:a.id,kind:'thin-alpha-area',status,oldFactsExact:exact(result,old),fresh:result});
   }
  }
+ if(name==='dot-roadside-structure-v2'||Object.keys(roadsideStructureDetails).some(id=>inputs.has(id))){
+  const report=existsSync(resolve(dir,'preview/structure-detail.json'))?json('preview/structure-detail.json'):null;
+  for(const id of Object.keys(roadsideStructureDetails)){
+   const item=m.items.find(r=>r.id===id),x=inputs.get(id)?.x,old=report?.rows?.find(r=>r.id===id);
+   if(!item||!x||!old){semantic.push({id,kind:'visual-gap-support',status:'PENDING',reason:'declared local gap or support evidence missing'});continue;}
+   const fresh=evaluateStructureDetails(id,x.low,x.high,{low:sha(read(item.art1x)),high:sha(read(item.art4x))},(low,high)=>auditSceneProp({...x,low,high}).structuralScore);
+   const status=structureDetailStatus(fresh)==='OBSERVED'&&fresh.negatives.every(r=>r.genericScore===100)&&exact(fresh,old)?'OBSERVED':'REVIEW';
+   semantic.push({id,kind:'visual-gap-support',status,oldFactsExact:exact(fresh,old),fresh});
+  }
+ }
  const semanticStatus=semantic.length?semantic.every(x=>x.status==='OBSERVED')?'OBSERVED':semantic.some(x=>x.status==='REVIEW')?'REVIEW':'PENDING':'NOT_APPLICABLE';
  const staticMs=performance.now()-start;
  // Source references of actual native kit, including reused real terrain, are frozen.
@@ -186,7 +197,7 @@ async function runBatch(name,root){
 }
 async function main(opts){
  const start=performance.now(),repo=realpathSync(process.cwd()),base=resolve(repo,'.verify/scene-production');mkdirSync(base,{recursive:true});ok(realpathSync(base)===base,'unsafe output root');const out=resolve(base,opts.run);ok(!existsSync(out),'run exists; choose new label');mkdirSync(out);ok(realpathSync(out)===out,'unsafe output');
- const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-alpha-area.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
+ const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-alpha-area.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-structure-detail.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
  try{
   const batches=[];for(const name of opts.batches)batches.push(await runBatch(name,resolve(repo,'art-source/scene-kit-v1')));
   ok(tools.every(([p,d])=>sha(safeRead(repo,p).bytes)===d),'checker source changed');

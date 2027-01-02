@@ -144,3 +144,12 @@ test('thin foliage extension preserves 52 rows and requires exact source provena
  writeFileSync(p,readFileSync('art-source/'+names[7]));writeFileSync(join(f.root,names[8]),'wrong leaf source');assert.match(r().summary,/细叶alpha覆盖：PENDING/);
  }finally{f.clean();}
 });
+test('roadside local gap/support receipt preserves previous 56 rows and requires real source and two visual contexts',()=>{
+ const f=fixture();try{
+ const base='scene-kit-v1/',batch='dot-roadside-structure-v2/',previous=['dot-prop-edge-repair-v2/preview/prop-library-quality.json',...['dot-village-supply-v2','dot-forest-landmarks-v2','dot-town-garden-v2','dot-wall-hangings-v2','dot-dungeon-fixtures-v2','dot-tabletop-props-v2','dot-wild-ecology-v2','dot-roadside-structure-v2'].map(x=>x+'/preview/aggregate-quality.json')],files=[...previous,batch+'preview/structure-detail.json',batch+'split-rail-fence-1x.png',batch+'split-rail-fence-4x.png','dot-seamless-terrain-20270101/materials/meadow-4x.png','dot-seamless-terrain-20270101/materials/deepwater-4x.png'].map(x=>base+x);
+ for(const p of files){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const repo=diagnosticRepository(f.root),row=()=>repo.detail('props').rows.find(x=>x.id==='dot-rs-split-rail-fence');assert.equal(repo.detail('props').total,60);assert.equal(repo.detail('props').failed,2);assert.equal(row().score,100);assert.match(row().summary,/局部孔隙\/支撑双密度.*通过/);
+ const p=join(f.root,base+batch+'preview/structure-detail.json'),v=JSON.parse(readFileSync(p));v.contexts[0].variants[1].regions[0].meanBackgroundDelta=0;writeFileSync(p,JSON.stringify(v));assert.match(row().summary,/PENDING/);assert.equal(row().score,100);
+ writeFileSync(p,readFileSync('art-source/'+base+batch+'preview/structure-detail.json'));writeFileSync(join(f.root,base+batch+'split-rail-fence-4x.png'),'changed');assert.match(row().summary,/PENDING/);
+ }finally{f.clean();}
+});
