@@ -11,3 +11,7 @@
 [原画、分区、复原](preview/original-zone-reassembled.png) · [分件](preview/completed-parts.png) · [原生五向](preview/native-standing.png) · [原生八向动作](preview/native-eight.png) · [真实步行](preview/native-walk.gif) · [质量报告](preview/quality.md)。各轮真实失败留存。
 
 复现自仓库根执行，D=art-source/characters/dot-hedor-rescue：semantic-refine.py、pnpm character:split dot-hedor-rescue --auto、tools/workbench/dot-character-batch/complete.py / preview-board.py / calibrate.mjs / pack.mjs、现有 pack-parts.mjs 与 appearance.mjs、native-standing.mjs / native-motion.mjs、portrait-check.mjs。禁止将此角色当成已经正式登记的 NPC。
+
+## 20:50 同步主线复验
+
+已 rebase 至 6c288dca，保留主会话最新远/近发分层与露娜修改，重新编译全部角色原生资产。真实原生裸头比例 3.509–3.514（五向通过）、站姿 IoU 98.923–99.527%、头部 96.906–99.435%；变化来自主线共享头部尺寸与层排序。120候选+120对照动态再次0断裂/裁切/非有限/槽缺，头像实际说话差367px、停顿0、眨眼通过。20:48 用户要求先重做现有角色，暂停余下新角色，赫铎保留候选而不登记。
