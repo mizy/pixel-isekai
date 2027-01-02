@@ -13,6 +13,7 @@ import {auditSceneProp} from './atom-scene-prop.mjs';
 import {openingContract,evaluateOpening,openingCoverage} from './atom-scene-semantic.mjs';
 import {auditShadowAsset} from './atom-scene-shadow.mjs';
 import {roadsideStructureDetails,travelStructureDetails,evaluateStructureDetails,structureDetailStatus} from './atom-scene-structure-detail.mjs';
+import {auditSourceReflow} from './atom-scene-source-reflow.mjs';
 import {stairContract,evaluateStair,stairReadabilityStatus} from './atom-scene-stair-readability.mjs';
 import {buildKit} from '../../../../tools/scenes/kit.mjs';
 const ok=(v,msg)=>{if(!v)throw Error(msg);};
@@ -104,6 +105,16 @@ async function runBatch(name,root){
  }
  const gate=gateSceneRows(rows,prior);ok(gate.status==='CANDIDATE_COMPLETE',gate.errors.join('; '));const negatives=await replayNegatives(m,read,inputs,prior);
  const semantic=[];
+ if(name==='dot-artisan-textiles-v2'){
+  const file='preview/reflow-source.json';
+  if(!existsSync(resolve(dir,file)))semantic.push({id:name,kind:'native-source-reflow',status:'PENDING',reason:'original-to-atlas mapping is required'});
+  else{
+   const r=json(file),o=read('source/artisan-textiles-original.png'),a=read('source/artisan-textiles.png');
+   const fresh=auditSourceReflow(await decoded(o),await decoded(a),r);
+   const status=fresh.status==='OBSERVED'&&r.sourceSha256===sha(o)&&r.atlasSha256===sha(a)&&r.old?.status==='FAIL'&&r.new?.status==='OBSERVED'?'OBSERVED':'REVIEW';
+   semantic.push({id:name,kind:'native-source-reflow',status,fresh});
+  }
+ }
  if(name==='dot-forest-landmarks-v2'||inputs.has(openingContract.id)){
   const item=m.items.find(i=>i.id===openingContract.id),input=inputs.get(openingContract.id)?.x;
   if(!item||!input||!existsSync(resolve(dir,'preview/arch-opening.json')))semantic.push({id:openingContract.id,status:'PENDING',reason:'declared opening or historical receipt missing'});
@@ -207,7 +218,7 @@ async function runBatch(name,root){
 }
 async function main(opts){
  const start=performance.now(),repo=realpathSync(process.cwd()),base=resolve(repo,'.verify/scene-production');mkdirSync(base,{recursive:true});ok(realpathSync(base)===base,'unsafe output root');const out=resolve(base,opts.run);ok(!existsSync(out),'run exists; choose new label');mkdirSync(out);ok(realpathSync(out)===out,'unsafe output');
- const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-alpha-area.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-structure-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-stair-readability.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
+ const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-alpha-area.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-structure-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-stair-readability.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-source-reflow.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
  try{
   const batches=[];for(const name of opts.batches)batches.push(await runBatch(name,resolve(repo,'art-source/scene-kit-v1')));
   ok(tools.every(([p,d])=>sha(safeRead(repo,p).bytes)===d),'checker source changed');

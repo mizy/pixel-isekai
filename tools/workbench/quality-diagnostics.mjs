@@ -46,7 +46,8 @@ const propAdditions=[
  {batch:'dot-tabletop-props-v2',from:48,to:52,originals:50},
  {batch:'dot-wild-ecology-v2',from:52,to:56,originals:54},
  {batch:'dot-roadside-structure-v2',from:56,to:60,originals:58},
- {batch:'dot-travel-structures-v2',from:60,to:64,originals:62}
+ {batch:'dot-travel-structures-v2',from:60,to:64,originals:62},
+ {batch:'dot-artisan-textiles-v2',from:64,to:68,originals:66}
 ];
 function propAggregate(root,prior,bytes){
  let result=null;

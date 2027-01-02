@@ -1,0 +1,799 @@
+{
+  "schema": "scene-prop-structural-v1",
+  "scope": "Four original artisan textiles assets; actual scene prop alpha, anchors, density consistency and separately measured physical contact-shadow structure; candidate only.",
+  "count": 4,
+  "observed": 4,
+  "rows": [
+    {
+      "id": "dot-at-cloth-display-rack",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        -0.12,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.389892578125,
+        "opaque": 0.36962890625,
+        "edge": 0,
+        "bbox": [
+          5,
+          14,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.37579345703125,
+        "opaque": 0.3681640625,
+        "edge": 0,
+        "bbox": [
+          5,
+          14,
+          58.75,
+          58
+        ]
+      },
+      "sourceSize": [
+        526,
+        430
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-at-cloth-display-rack",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 83,
+              "visible": 383,
+              "mass": 18995,
+              "centroid": [
+                37.83387733614109,
+                61.366280600157936
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 487,
+              "mass": 20005,
+              "centroid": [
+                29.44396400899775,
+                57.10194951262184
+              ]
+            },
+            "support": {
+              "count": 36,
+              "covered": 36,
+              "coverage": 1
+            },
+            "delta": [
+              8.389913327143343,
+              4.2643310875360925
+            ],
+            "direction": 8.947902036411822,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-at-cloth-display-rack",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 83,
+              "visible": 6301,
+              "mass": 18997.0625,
+              "centroid": [
+                37.84849919230934,
+                61.36701521287831
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 7566,
+              "mass": 19990.0625,
+              "centroid": [
+                29.44392878023768,
+                57.099196553912726
+              ]
+            },
+            "support": {
+              "count": 147,
+              "covered": 147,
+              "coverage": 1
+            },
+            "delta": [
+              8.40457041207166,
+              4.267818658965581
+            ],
+            "direction": 8.960732245964726,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-at-hand-loom",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.93,
+      "anchorDelta": [
+        -0.62,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.4052734375,
+        "opaque": 0.373291015625,
+        "edge": 0,
+        "bbox": [
+          10,
+          4,
+          53,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.38555908203125,
+        "opaque": 0.372955322265625,
+        "edge": 0,
+        "bbox": [
+          10,
+          4.25,
+          52.75,
+          58
+        ]
+      },
+      "sourceSize": [
+        463,
+        580
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-at-hand-loom",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 384,
+              "mass": 20571,
+              "centroid": [
+                38.467915998249964,
+                62.331607602936174
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 381,
+              "mass": 16934,
+              "centroid": [
+                31.154895476556042,
+                57.35100980276367
+              ]
+            },
+            "support": {
+              "count": 36,
+              "covered": 36,
+              "coverage": 1
+            },
+            "delta": [
+              7.313020521693922,
+              4.980597800172504
+            ],
+            "direction": 8.692900880710933,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-at-hand-loom",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 6322,
+              "mass": 20580.75,
+              "centroid": [
+                38.46675594912722,
+                62.332744949771026
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 5881,
+              "mass": 16931.4375,
+              "centroid": [
+                31.162150751375954,
+                57.350737625644605
+              ]
+            },
+            "support": {
+              "count": 146,
+              "covered": 146,
+              "coverage": 1
+            },
+            "delta": [
+              7.304605197751265,
+              4.982007324126421
+            ],
+            "direction": 8.687947032031259,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-at-leather-tool-chest",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        -0.62,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.546142578125,
+        "opaque": 0.5244140625,
+        "edge": 0,
+        "bbox": [
+          5,
+          4,
+          58,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.5313873291015625,
+        "opaque": 0.5233612060546875,
+        "edge": 0,
+        "bbox": [
+          5,
+          4.25,
+          57.75,
+          58
+        ]
+      },
+      "sourceSize": [
+        504,
+        508
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-at-leather-tool-chest",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 533,
+              "mass": 30613,
+              "centroid": [
+                38.377568353313954,
+                62.523650083297944
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 490,
+              "mass": 21816,
+              "centroid": [
+                29.006142280894757,
+                57.19054822148882
+              ]
+            },
+            "support": {
+              "count": 46,
+              "covered": 46,
+              "coverage": 1
+            },
+            "delta": [
+              9.371426072419197,
+              5.333101861809126
+            ],
+            "direction": 10.397671416439863,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-at-leather-tool-chest",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 8661,
+              "mass": 30631.8125,
+              "centroid": [
+                38.3751836326205,
+                62.523944928577116
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 7605,
+              "mass": 21809.5625,
+              "centroid": [
+                29.00657144371878,
+                57.1865347912183
+              ]
+            },
+            "support": {
+              "count": 180,
+              "covered": 180,
+              "coverage": 1
+            },
+            "delta": [
+              9.368612188901718,
+              5.337410137358816
+            ],
+            "direction": 10.39872811117959,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-at-tailor-mannequin",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        -0.5,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.1708984375,
+        "opaque": 0.151123046875,
+        "edge": 0,
+        "bbox": [
+          21,
+          4,
+          42,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.1575469970703125,
+        "opaque": 0.1517486572265625,
+        "edge": 0,
+        "bbox": [
+          21,
+          4.25,
+          42,
+          58
+        ]
+      },
+      "sourceSize": [
+        235,
+        603
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-at-tailor-mannequin",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 188,
+              "mass": 8283,
+              "centroid": [
+                37.95877097669926,
+                62.6769890136424
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 216,
+              "mass": 9366,
+              "centroid": [
+                31.097480247704464,
+                57.18908819133034
+              ]
+            },
+            "support": {
+              "count": 20,
+              "covered": 20,
+              "coverage": 1
+            },
+            "delta": [
+              6.861290728994799,
+              5.4879008223120564
+            ],
+            "direction": 8.732197088100698,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-at-tailor-mannequin",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 3059,
+              "mass": 8291.6875,
+              "centroid": [
+                37.95805946467471,
+                62.675662561149345
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 3320,
+              "mass": 9366.4375,
+              "centroid": [
+                31.092615422085505,
+                57.18301798976398
+              ]
+            },
+            "support": {
+              "count": 77,
+              "covered": 77,
+              "coverage": 1
+            },
+            "delta": [
+              6.865444042589207,
+              5.492644571385362
+            ],
+            "direction": 8.73848826144568,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "name": "actual raw atlas control",
+      "result": {
+        "id": "dot-at-cloth-display-rack",
+        "mount": "ground",
+        "structuralScore": 75,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": true,
+          "sourceNative": true
+        },
+        "alphaIoU": 99.2,
+        "anchorDelta": [
+          -0.87,
+          -4
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.40380859375,
+          "opaque": 0.397705078125,
+          "edge": 0,
+          "bbox": [
+            2,
+            11,
+            60,
+            54
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.404327392578125,
+          "opaque": 0.397064208984375,
+          "edge": 0,
+          "bbox": [
+            2,
+            10.5,
+            60.25,
+            54
+          ]
+        },
+        "sourceSize": [
+          526,
+          430
+        ]
+      }
+    },
+    {
+      "name": "actual white background retained",
+      "result": {
+        "id": "dot-at-cloth-display-rack",
+        "mount": "ground",
+        "structuralScore": 30,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": false,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 36.96,
+        "anchorDelta": [
+          0,
+          6
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.389892578125,
+          "opaque": 0.36962890625,
+          "edge": 0,
+          "bbox": [
+            5,
+            14,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 1,
+          "opaque": 1,
+          "edge": 4032,
+          "bbox": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "sourceSize": [
+          526,
+          430
+        ]
+      }
+    },
+    {
+      "name": "actual high-density asset shifted 4 logical pixels",
+      "result": {
+        "id": "dot-at-cloth-display-rack",
+        "mount": "ground",
+        "structuralScore": 55,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 76.56,
+        "anchorDelta": [
+          3.88,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.389892578125,
+          "opaque": 0.36962890625,
+          "edge": 0,
+          "bbox": [
+            5,
+            14,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.37579345703125,
+          "opaque": 0.3681640625,
+          "edge": 0,
+          "bbox": [
+            9,
+            14,
+            62.75,
+            58
+          ]
+        },
+        "sourceSize": [
+          526,
+          430
+        ]
+      }
+    },
+    {
+      "name": "insufficient native source resolution",
+      "result": {
+        "id": "dot-at-cloth-display-rack",
+        "mount": "ground",
+        "structuralScore": 90,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": true,
+          "sourceNative": false
+        },
+        "alphaIoU": 100,
+        "anchorDelta": [
+          0,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.3798828125,
+          "opaque": 0.3642578125,
+          "edge": 0,
+          "bbox": [
+            6,
+            14,
+            58,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.3798828125,
+          "opaque": 0.3642578125,
+          "edge": 0,
+          "bbox": [
+            6,
+            14,
+            58,
+            58
+          ]
+        },
+        "sourceSize": [
+          32,
+          32
+        ]
+      }
+    }
+  ],
+  "measuredMs": 154.438625
+}
