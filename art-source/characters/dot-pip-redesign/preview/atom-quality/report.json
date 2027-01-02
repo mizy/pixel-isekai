@@ -1,0 +1,1182 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-pip-redesign-face",
+    "hair/dot-pip-redesign-hair",
+    "coat/dot-pip-redesign-coat",
+    "skirt/dot-pip-redesign-skirt",
+    "socks/dot-pip-redesign-socks",
+    "shoes/dot-pip-redesign-shoes"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "2c4e7bc76fb5ca3878b7a0a7a4a816298d26f654",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-pip-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-pip-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-pip-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-pip-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-pip-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-pip-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-pip-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 29650,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 11.59
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 29391,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 48,
+            "contrast": 10.53
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 31374,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 71,
+            "contrast": 9.02
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 30163,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 47,
+            "contrast": 7.66
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 31054,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 66,
+            "contrast": 6.12
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-pip-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            589,
+            575,
+            610,
+            576,
+            565,
+            576,
+            609,
+            575
+          ],
+          [
+            460,
+            453,
+            483,
+            448,
+            452,
+            448,
+            483,
+            453
+          ]
+        ],
+        "differences": [
+          [
+            522,
+            514,
+            522,
+            451,
+            447,
+            451,
+            521,
+            514
+          ],
+          [
+            450,
+            446,
+            498,
+            453,
+            454,
+            453,
+            498,
+            446
+          ]
+        ],
+        "durationMs": 325.2209170000001,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-pip-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 18084,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 43,
+            "contrast": 11.64
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 21522,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 11.11
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 27453,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 32,
+            "contrast": 9.79
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 33686,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 36,
+            "contrast": 10.28
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 39071,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 70,
+            "contrast": 10.63
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-pip-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            325,
+            394,
+            492,
+            611,
+            709,
+            611,
+            492,
+            394
+          ],
+          [
+            237,
+            288,
+            362,
+            446,
+            521,
+            446,
+            362,
+            288
+          ]
+        ],
+        "differences": [
+          [
+            325,
+            394,
+            492,
+            611,
+            709,
+            611,
+            492,
+            394
+          ],
+          [
+            237,
+            288,
+            362,
+            446,
+            521,
+            446,
+            362,
+            288
+          ]
+        ],
+        "durationMs": 170.939208,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-pip-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 28421,
+            "soft": 164,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 43,
+            "contrast": 13.84
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 8517,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 13.01
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 6101,
+            "soft": 9,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 41,
+            "contrast": 15.29
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 7803,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 50,
+            "contrast": 13.72
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 5933,
+            "soft": 18,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 15.44
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 33414,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 6,
+            "contrast": 15.08
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 5896,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 12.72
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 4889,
+            "soft": 8,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 16.56
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 10106,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 11.23
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 6684,
+            "soft": 25,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 13.44
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 27983,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 14.24
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 11073,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 38,
+            "contrast": 9.34
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 6631,
+            "soft": 22,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 40,
+            "contrast": 7.65
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 11073,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 38,
+            "contrast": 9.34
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 6173,
+            "soft": 21,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 40,
+            "contrast": 7.69
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 27717,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 79,
+            "contrast": 11.42
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 4873,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 14.34
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 4830,
+            "soft": 7,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 19,
+            "contrast": 16.59
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 9773,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 11.27
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 6173,
+            "soft": 13,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 49,
+            "contrast": 14.97
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 28900,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 9.46
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 7760,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 16,
+            "contrast": 12.4
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 5911,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 38,
+            "contrast": 15.08
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 8376,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 36,
+            "contrast": 13.33
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 6021,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 15.17
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-pip-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            567,
+            543,
+            386,
+            430,
+            551,
+            430,
+            386,
+            543
+          ],
+          [
+            492,
+            444,
+            368,
+            362,
+            477,
+            362,
+            368,
+            444
+          ]
+        ],
+        "differences": [
+          [
+            675,
+            645,
+            416,
+            501,
+            695,
+            501,
+            416,
+            645
+          ],
+          [
+            541,
+            495,
+            360,
+            383,
+            508,
+            383,
+            360,
+            495
+          ]
+        ],
+        "durationMs": 257.48345800000016,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-pip-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 21977,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 68,
+            "contrast": 15.74
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 19836,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 64,
+            "contrast": 15.41
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 18144,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 65,
+            "contrast": 14.1
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 15462,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 69,
+            "contrast": 10.05
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 20089,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 17,
+            "contrast": 10.44
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-pip-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            173,
+            163,
+            133,
+            128,
+            156,
+            128,
+            133,
+            163
+          ],
+          [
+            176,
+            189,
+            149,
+            128,
+            180,
+            128,
+            149,
+            189
+          ]
+        ],
+        "differences": [
+          [
+            172,
+            163,
+            134,
+            128,
+            156,
+            128,
+            134,
+            163
+          ],
+          [
+            215,
+            228,
+            157,
+            183,
+            238,
+            183,
+            157,
+            228
+          ]
+        ],
+        "durationMs": 187.38029099999994,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-pip-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 17866,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 142,
+            "contrast": 9.34
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 18634,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 143,
+            "contrast": 8.82
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 10203,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 77,
+            "contrast": 8.19
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 9541,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 86,
+            "contrast": 7.36
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 15304,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 237,
+            "contrast": 8.57
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 12780,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 132,
+            "contrast": 8.11
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 31612,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 300,
+            "contrast": 9.47
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 15819,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 142,
+            "contrast": 9.11
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 31612,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 300,
+            "contrast": 9.49
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 15819,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 142,
+            "contrast": 9.13
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 13719,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 146,
+            "contrast": 9.22
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 8881,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 89,
+            "contrast": 7.55
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 22190,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 218,
+            "contrast": 9.85
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 12804,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 132,
+            "contrast": 8.91
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 24844,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 139,
+            "contrast": 9.24
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 25009,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 121,
+            "contrast": 8.88
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-pip-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            296,
+            371,
+            473,
+            245,
+            314,
+            245,
+            473,
+            371
+          ],
+          [
+            320,
+            367,
+            510,
+            242,
+            339,
+            243,
+            510,
+            367
+          ]
+        ],
+        "differences": [
+          [
+            415,
+            530,
+            563,
+            356,
+            419,
+            356,
+            563,
+            531
+          ],
+          [
+            390,
+            489,
+            614,
+            300,
+            394,
+            300,
+            614,
+            489
+          ]
+        ],
+        "durationMs": 172.19170799999984,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-pip-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 4979,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 45,
+            "contrast": 10.99
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 5033,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 59,
+            "contrast": 10.82
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 5212,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 8.63
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 6135,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 63,
+            "contrast": 9.26
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 7463,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 103,
+            "contrast": 10.17
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 7463,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 103,
+            "contrast": 10.18
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 4695,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 68,
+            "contrast": 6.74
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 6325,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 74,
+            "contrast": 9.04
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 5823,
+            "soft": 229,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 85,
+            "contrast": 8.86
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 5877,
+            "soft": 162,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 141,
+            "contrast": 8.62
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-pip-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            87,
+            120,
+            171,
+            91,
+            106,
+            91,
+            170,
+            120
+          ],
+          [
+            86,
+            122,
+            168,
+            95,
+            106,
+            95,
+            167,
+            122
+          ]
+        ],
+        "differences": [
+          [
+            146,
+            183,
+            189,
+            138,
+            160,
+            138,
+            187,
+            183
+          ],
+          [
+            92,
+            139,
+            187,
+            110,
+            107,
+            110,
+            186,
+            139
+          ]
+        ],
+        "durationMs": 152.23412499999995,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 6
+    },
+    "assetCount": 6,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}

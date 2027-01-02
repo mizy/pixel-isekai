@@ -1,7 +1,11 @@
 [
   {
-    "genderTags": ["male"],
-    "ageGroups": ["adult"],
+    "genderTags": [
+      "male"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
     "evidence": "男主、男镇民、诺兰与男性底模搭配",
     "keys": [
       "face/dawn",
@@ -75,12 +79,22 @@
     ]
   },
   {
-    "genderTags": ["female"],
-    "ageGroups": ["adult"],
+    "genderTags": [
+      "female"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
     "evidence": "米拉、女性镇民、四位外来女性及女性底模搭配",
     "keys": [
       "face/mira",
-      "face/luna", "hair/luna", "hat/luna", "coat/luna", "skirt/luna", "socks/luna", "shoes/luna",
+      "face/luna",
+      "hair/luna",
+      "hat/luna",
+      "coat/luna",
+      "skirt/luna",
+      "socks/luna",
+      "shoes/luna",
       "face/dot-rosa-face",
       "face/dot-vera-face",
       "face/dot-aila-face",
@@ -162,8 +176,13 @@
     ]
   },
   {
-    "genderTags": ["male", "female"],
-    "ageGroups": ["adult"],
+    "genderTags": [
+      "male",
+      "female"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
     "evidence": "跨男女配方复用发型、公用头饰、短衫和章节装备",
     "keys": [
       "hair/navy",
@@ -207,8 +226,12 @@
     ]
   },
   {
-    "genderTags": ["female"],
-    "ageGroups": ["child"],
+    "genderTags": [
+      "female"
+    ],
+    "ageGroups": [
+      "child"
+    ],
     "evidence": "小洛双马尾与两批童装",
     "keys": [
       "hair/sunny-hair",
@@ -221,22 +244,46 @@
     ]
   },
   {
-    "genderTags": ["female"],
-    "ageGroups": ["child"],
+    "genderTags": [
+      "female"
+    ],
+    "ageGroups": [
+      "child"
+    ],
     "evidence": "小晴儿童五向原子脸，C0标准同槽适配，独立原图和原生角色候选",
-    "keys": ["face/dot-sunny-child-face"]
+    "keys": [
+      "face/dot-sunny-child-face"
+    ]
   },
   {
-    "genderTags": ["female"],
-    "ageGroups": ["adult"],
+    "genderTags": [
+      "female"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
     "evidence": "维珀五向原画、分区与遮挡补全；六独立槽候选，F0共用骨架逐向校准",
-    "keys": ["face/dot-mineral-appraiser-face", "hair/dot-mineral-appraiser-hair", "coat/dot-mineral-appraiser-coat", "skirt/dot-mineral-appraiser-skirt", "socks/dot-mineral-appraiser-socks", "shoes/dot-mineral-appraiser-shoes"]
+    "keys": [
+      "face/dot-mineral-appraiser-face",
+      "hair/dot-mineral-appraiser-hair",
+      "coat/dot-mineral-appraiser-coat",
+      "skirt/dot-mineral-appraiser-skirt",
+      "socks/dot-mineral-appraiser-socks",
+      "shoes/dot-mineral-appraiser-shoes"
+    ]
   },
   {
-    "genderTags": ["female"],
-    "ageGroups": ["adult"],
+    "genderTags": [
+      "female"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
     "evidence": "维珀原画同源服饰通用挂点派生；保留宿主原手和肤色，不计新增原画；F0与男性几何试穿",
-    "keys": ["coat/dot-mineral-appraiser-coat-wardrobe", "socks/dot-mineral-appraiser-socks-wardrobe"]
+    "keys": [
+      "coat/dot-mineral-appraiser-coat-wardrobe",
+      "socks/dot-mineral-appraiser-socks-wardrobe"
+    ]
   },
   {
     "genderTags": [
@@ -290,13 +337,175 @@
       "shoes/dot-roland-redesign-shoes"
     ]
   },
-  {"genderTags": ["male"], "ageGroups": ["adult"], "evidence": "农夫原画身份、M0原装候选与独立草帽补全；通用混搭资格另审", "keys": ["face/dot-farmer-redesign-face", "hair/dot-farmer-redesign-hair", "hat/dot-farmer-redesign-hat", "coat/dot-farmer-redesign-coat", "skirt/dot-farmer-redesign-skirt", "socks/dot-farmer-redesign-socks", "shoes/dot-farmer-redesign-shoes"]},
-  {"genderTags": ["male"], "ageGroups": ["adult"], "evidence": "守驿人诺伊原画身份、M0原装候选、真实袖下补全和肩披叠层；通用混搭资格另审", "keys": ["face/dot-south-keeper-redesign-face", "hair/dot-south-keeper-redesign-hair", "coat/dot-south-keeper-redesign-coat", "skirt/dot-south-keeper-redesign-skirt", "socks/dot-south-keeper-redesign-socks", "shoes/dot-south-keeper-redesign-shoes"]},
-  {"genderTags": ["male"], "ageGroups": ["adult"], "evidence": "装帧师佑岚原画身份、M0原装候选、银发与工具围裙；通用混搭资格另审", "keys": ["face/dot-portal-bookbinder-redesign-face", "hair/dot-portal-bookbinder-redesign-hair", "coat/dot-portal-bookbinder-redesign-coat", "skirt/dot-portal-bookbinder-redesign-skirt", "socks/dot-portal-bookbinder-redesign-socks", "shoes/dot-portal-bookbinder-redesign-shoes"]},
-  {"genderTags":["female"],"ageGroups":["adult"],"evidence":"艾拉画师导师独立原画、F0原装候选，实际脱离长发的袖身补全与肩披叠层；通用混搭资格另审","keys":["face/dot-aila-redesign-face","hair/dot-aila-redesign-hair","coat/dot-aila-redesign-coat","skirt/dot-aila-redesign-skirt","socks/dot-aila-redesign-socks","shoes/dot-aila-redesign-shoes"]},
-  {"genderTags":["male"],"ageGroups":["adult"],"evidence":"巴洛行商独立原画、S0原装候选，卷发八字胡、真实腰带算盘货签及鞋靴；通用混搭资格另审","keys":["face/dot-balo-redesign-face","hair/dot-balo-redesign-hair","coat/dot-balo-redesign-coat","skirt/dot-balo-redesign-skirt","socks/dot-balo-redesign-socks","shoes/dot-balo-redesign-shoes"]},
-  {"genderTags":["female"],"ageGroups":["adult"],"evidence":"莉莉裁缝独立原画、F0原装候选，暖栗短波、琥珀杏眼、实际裙摆与藏青袜裤；通用混搭资格另审","keys":["face/dot-lily-redesign-face","hair/dot-lily-redesign-hair","coat/dot-lily-redesign-coat","skirt/dot-lily-redesign-skirt","socks/dot-lily-redesign-socks","shoes/dot-lily-redesign-shoes"]},
-  {"genderTags":["female"],"ageGroups":["adult"],"evidence":"薇拉药圃独立原画、F0原装候选，苔绿短辫、单独肩披与无发衣身补全；通用混搭资格另审","keys":["face/dot-vera-redesign-face","hair/dot-vera-redesign-hair","coat/dot-vera-redesign-coat","skirt/dot-vera-redesign-skirt","socks/dot-vera-redesign-socks","shoes/dot-vera-redesign-shoes"]},
-  {"genderTags":["male"],"ageGroups":["adult"],"evidence":"芬林间向导独立原画、M0原装候选，旧兜帽折背和真实肩袖分区；通用混搭资格另审","keys":["face/dot-ranger-redesign-face","hair/dot-ranger-redesign-hair","coat/dot-ranger-redesign-coat","skirt/dot-ranger-redesign-skirt","socks/dot-ranger-redesign-socks","shoes/dot-ranger-redesign-shoes"]},
-  {"genderTags":["male"],"ageGroups":["adult"],"evidence":"托姆街灯独立原画、M0原装候选，蜜栗卷发雀斑笑容与星灯马甲、笔记小物；通用混搭资格另审","keys":["face/dot-tom-redesign-face","hair/dot-tom-redesign-hair","coat/dot-tom-redesign-coat","skirt/dot-tom-redesign-skirt","socks/dot-tom-redesign-socks","shoes/dot-tom-redesign-shoes"]}
+  {
+    "genderTags": [
+      "male"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
+    "evidence": "农夫原画身份、M0原装候选与独立草帽补全；通用混搭资格另审",
+    "keys": [
+      "face/dot-farmer-redesign-face",
+      "hair/dot-farmer-redesign-hair",
+      "hat/dot-farmer-redesign-hat",
+      "coat/dot-farmer-redesign-coat",
+      "skirt/dot-farmer-redesign-skirt",
+      "socks/dot-farmer-redesign-socks",
+      "shoes/dot-farmer-redesign-shoes"
+    ]
+  },
+  {
+    "genderTags": [
+      "male"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
+    "evidence": "守驿人诺伊原画身份、M0原装候选、真实袖下补全和肩披叠层；通用混搭资格另审",
+    "keys": [
+      "face/dot-south-keeper-redesign-face",
+      "hair/dot-south-keeper-redesign-hair",
+      "coat/dot-south-keeper-redesign-coat",
+      "skirt/dot-south-keeper-redesign-skirt",
+      "socks/dot-south-keeper-redesign-socks",
+      "shoes/dot-south-keeper-redesign-shoes"
+    ]
+  },
+  {
+    "genderTags": [
+      "male"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
+    "evidence": "装帧师佑岚原画身份、M0原装候选、银发与工具围裙；通用混搭资格另审",
+    "keys": [
+      "face/dot-portal-bookbinder-redesign-face",
+      "hair/dot-portal-bookbinder-redesign-hair",
+      "coat/dot-portal-bookbinder-redesign-coat",
+      "skirt/dot-portal-bookbinder-redesign-skirt",
+      "socks/dot-portal-bookbinder-redesign-socks",
+      "shoes/dot-portal-bookbinder-redesign-shoes"
+    ]
+  },
+  {
+    "genderTags": [
+      "female"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
+    "evidence": "艾拉画师导师独立原画、F0原装候选，实际脱离长发的袖身补全与肩披叠层；通用混搭资格另审",
+    "keys": [
+      "face/dot-aila-redesign-face",
+      "hair/dot-aila-redesign-hair",
+      "coat/dot-aila-redesign-coat",
+      "skirt/dot-aila-redesign-skirt",
+      "socks/dot-aila-redesign-socks",
+      "shoes/dot-aila-redesign-shoes"
+    ]
+  },
+  {
+    "genderTags": [
+      "male"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
+    "evidence": "巴洛行商独立原画、S0原装候选，卷发八字胡、真实腰带算盘货签及鞋靴；通用混搭资格另审",
+    "keys": [
+      "face/dot-balo-redesign-face",
+      "hair/dot-balo-redesign-hair",
+      "coat/dot-balo-redesign-coat",
+      "skirt/dot-balo-redesign-skirt",
+      "socks/dot-balo-redesign-socks",
+      "shoes/dot-balo-redesign-shoes"
+    ]
+  },
+  {
+    "genderTags": [
+      "female"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
+    "evidence": "莉莉裁缝独立原画、F0原装候选，暖栗短波、琥珀杏眼、实际裙摆与藏青袜裤；通用混搭资格另审",
+    "keys": [
+      "face/dot-lily-redesign-face",
+      "hair/dot-lily-redesign-hair",
+      "coat/dot-lily-redesign-coat",
+      "skirt/dot-lily-redesign-skirt",
+      "socks/dot-lily-redesign-socks",
+      "shoes/dot-lily-redesign-shoes"
+    ]
+  },
+  {
+    "genderTags": [
+      "female"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
+    "evidence": "薇拉药圃独立原画、F0原装候选，苔绿短辫、单独肩披与无发衣身补全；通用混搭资格另审",
+    "keys": [
+      "face/dot-vera-redesign-face",
+      "hair/dot-vera-redesign-hair",
+      "coat/dot-vera-redesign-coat",
+      "skirt/dot-vera-redesign-skirt",
+      "socks/dot-vera-redesign-socks",
+      "shoes/dot-vera-redesign-shoes"
+    ]
+  },
+  {
+    "genderTags": [
+      "male"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
+    "evidence": "芬林间向导独立原画、M0原装候选，旧兜帽折背和真实肩袖分区；通用混搭资格另审",
+    "keys": [
+      "face/dot-ranger-redesign-face",
+      "hair/dot-ranger-redesign-hair",
+      "coat/dot-ranger-redesign-coat",
+      "skirt/dot-ranger-redesign-skirt",
+      "socks/dot-ranger-redesign-socks",
+      "shoes/dot-ranger-redesign-shoes"
+    ]
+  },
+  {
+    "genderTags": [
+      "male"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
+    "evidence": "托姆街灯独立原画、M0原装候选，蜜栗卷发雀斑笑容与星灯马甲、笔记小物；通用混搭资格另审",
+    "keys": [
+      "face/dot-tom-redesign-face",
+      "hair/dot-tom-redesign-hair",
+      "coat/dot-tom-redesign-coat",
+      "skirt/dot-tom-redesign-skirt",
+      "socks/dot-tom-redesign-socks",
+      "shoes/dot-tom-redesign-shoes"
+    ]
+  },
+  {
+    "genderTags": [
+      "male"
+    ],
+    "ageGroups": [
+      "adult"
+    ],
+    "evidence": "老皮酒杯故事老人独立原画、S0原装候选，银白卷发胡须、暖眼、修补酒红马甲与渡船纪念牌；通用混搭资格另审",
+    "keys": [
+      "face/dot-pip-redesign-face",
+      "hair/dot-pip-redesign-hair",
+      "coat/dot-pip-redesign-coat",
+      "skirt/dot-pip-redesign-skirt",
+      "socks/dot-pip-redesign-socks",
+      "shoes/dot-pip-redesign-shoes"
+    ]
+  }
 ]
