@@ -1,0 +1,3770 @@
+{
+  "scope": "actual native Canvas layer compositing and same repo pixel-diff metric; not formal character registration nor dynamic pass",
+  "views": [
+    {
+      "direction": "down",
+      "width": 320,
+      "height": 800,
+      "pass": true,
+      "exact": false,
+      "box": [
+        0,
+        0,
+        320,
+        800
+      ],
+      "iou": 0.999980183304434,
+      "mae": 0.0032724099465564443,
+      "union": 100925,
+      "changed": 17,
+      "extra": 2,
+      "missing": 0,
+      "color": 9,
+      "peak": 227,
+      "worst": [
+        96,
+        90
+      ],
+      "centroidDelta": [
+        -0.001,
+        -0.005
+      ],
+      "hotspots": [
+        {
+          "box": [
+            96,
+            48,
+            144,
+            96
+          ],
+          "count": 4,
+          "score": 436
+        },
+        {
+          "box": [
+            96,
+            144,
+            144,
+            192
+          ],
+          "count": 6,
+          "score": 240
+        },
+        {
+          "box": [
+            48,
+            48,
+            96,
+            96
+          ],
+          "count": 1,
+          "score": 46
+        }
+      ],
+      "joints": {
+        "farKnee": {
+          "pivot": [
+            532.98,
+            null
+          ],
+          "box": [
+            485,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farHip": {
+          "pivot": [
+            405.24,
+            null
+          ],
+          "box": [
+            357,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearKnee": {
+          "pivot": [
+            533.98,
+            null
+          ],
+          "box": [
+            486,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearHip": {
+          "pivot": [
+            405.17,
+            null
+          ],
+          "box": [
+            357,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farAnkle": {
+          "pivot": [
+            671.74,
+            null
+          ],
+          "box": [
+            624,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearAnkle": {
+          "pivot": [
+            672.23,
+            null
+          ],
+          "box": [
+            624,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "body": {
+          "pivot": [
+            168,
+            null
+          ],
+          "box": [
+            120,
+            null,
+            216,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farShoulder": {
+          "pivot": [
+            194.69,
+            null
+          ],
+          "box": [
+            147,
+            null,
+            243,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farElbow": {
+          "pivot": [
+            263.06,
+            null
+          ],
+          "box": [
+            215,
+            null,
+            311,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farWrist": {
+          "pivot": [
+            354.63,
+            null
+          ],
+          "box": [
+            307,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearShoulder": {
+          "pivot": [
+            194.57,
+            null
+          ],
+          "box": [
+            147,
+            null,
+            243,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearElbow": {
+          "pivot": [
+            263.07,
+            null
+          ],
+          "box": [
+            215,
+            null,
+            311,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearWrist": {
+          "pivot": [
+            355.76,
+            null
+          ],
+          "box": [
+            308,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "head": {
+          "pivot": [
+            160,
+            null
+          ],
+          "box": [
+            112,
+            null,
+            208,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        }
+      },
+      "rawSourceVisibleRgbPreservation": 1,
+      "visibleRebuiltRgbaExact": 0.9998382123415432,
+      "shiftNegative": {
+        "iou": 0.46754785845675106,
+        "mae": 70.81730947202304,
+        "pass": false
+      },
+      "parts": [
+        {
+          "id": "leg-far-lower",
+          "x": 100,
+          "y": 521,
+          "w": 59,
+          "h": 145,
+          "observed": 6831,
+          "filled": 447,
+          "sha256": "da42365d6da4886272bb953476b18490ac83a0e5c2bd08415e82f97bba8d4358",
+          "group": "farKnee",
+          "pivot": [
+            130.5,
+            532.98
+          ],
+          "pivotLocal": [
+            30.5,
+            11.980000000000018
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-far-upper",
+          "x": 51,
+          "y": 365,
+          "w": 109,
+          "h": 165,
+          "observed": 8643,
+          "filled": 362,
+          "sha256": "5bf2629e33ae31aaf4d43aed0faeb6c98c14f97f90ca28474a2af70993457a53",
+          "group": "farHip",
+          "pivot": [
+            123.71,
+            405.24
+          ],
+          "pivotLocal": [
+            72.71,
+            40.24000000000001
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-near-lower",
+          "x": 169,
+          "y": 522,
+          "w": 56,
+          "h": 144,
+          "observed": 6690,
+          "filled": 432,
+          "sha256": "484516b856289c569aa3c5f090fdd4eb80261c91abdc9299e9bcac423065c563",
+          "group": "nearKnee",
+          "pivot": [
+            196,
+            533.98
+          ],
+          "pivotLocal": [
+            27,
+            11.980000000000018
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-near-upper",
+          "x": 160,
+          "y": 365,
+          "w": 103,
+          "h": 166,
+          "observed": 9212,
+          "filled": 445,
+          "sha256": "9e3c9b0995dcf7acad5d1717ec03c3760ad3eb96e436bdf6c1fff115b66b94de",
+          "group": "nearHip",
+          "pivot": [
+            197.85,
+            405.17
+          ],
+          "pivotLocal": [
+            37.849999999999994,
+            40.170000000000016
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "boot-far",
+          "x": 102,
+          "y": 666,
+          "w": 57,
+          "h": 104,
+          "observed": 5100,
+          "filled": 0,
+          "sha256": "7e296542f6131e3cc994fb957e94251d9d3c723ef99a0d0a94ecc9ceacb3c727",
+          "group": "farAnkle",
+          "pivot": [
+            131.85,
+            671.74
+          ],
+          "pivotLocal": [
+            29.849999999999994,
+            5.740000000000009
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "boot-near",
+          "x": 169,
+          "y": 666,
+          "w": 55,
+          "h": 104,
+          "observed": 5043,
+          "filled": 0,
+          "sha256": "3da7274b98a0377e55c8b4622b067bf38eba6576c767a5ca67f7293d96ddbeef",
+          "group": "nearAnkle",
+          "pivot": [
+            193.43,
+            672.23
+          ],
+          "pivotLocal": [
+            24.430000000000007,
+            6.230000000000018
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "torso",
+          "x": 46,
+          "y": 160,
+          "w": 229,
+          "h": 245,
+          "observed": 26011,
+          "filled": 1632,
+          "sha256": "3f0080ddd546cdfef80c796138070f0e47a175bf82081e0578e624e501151155",
+          "group": "body",
+          "pivot": [
+            160,
+            168
+          ],
+          "pivotLocal": [
+            114,
+            8
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-far-upper",
+          "x": 61,
+          "y": 181,
+          "w": 55,
+          "h": 87,
+          "observed": 2565,
+          "filled": 390,
+          "sha256": "4c9c0f14a4983c6a7b994e380ea3495dc27935de614d8d1e86d9cd2957e1e5be",
+          "group": "farShoulder",
+          "pivot": [
+            96.02,
+            194.69
+          ],
+          "pivotLocal": [
+            35.019999999999996,
+            13.689999999999998
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-far-lower",
+          "x": 46,
+          "y": 258,
+          "w": 60,
+          "h": 93,
+          "observed": 4359,
+          "filled": 0,
+          "sha256": "b99d4f22b4364323b1a8dbbf1ad8fc7de5df4c429ed4527a47cbd81a0624f168",
+          "group": "farElbow",
+          "pivot": [
+            80.46,
+            263.06
+          ],
+          "pivotLocal": [
+            34.459999999999994,
+            5.060000000000002
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hand-far",
+          "x": 48,
+          "y": 350,
+          "w": 45,
+          "h": 96,
+          "observed": 2718,
+          "filled": 0,
+          "sha256": "8d4e817a5cdff107ea2e1bcc5219791fe559aed73ac3ea11b9c2336861d84747",
+          "group": "farWrist",
+          "pivot": [
+            71.81,
+            354.63
+          ],
+          "pivotLocal": [
+            23.810000000000002,
+            4.6299999999999955
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-near-upper",
+          "x": 197,
+          "y": 180,
+          "w": 59,
+          "h": 88,
+          "observed": 2664,
+          "filled": 380,
+          "sha256": "086d4a502babfd31d4fdce93ec147e475d1dee42e900ba57900d8b42f006504b",
+          "group": "nearShoulder",
+          "pivot": [
+            216.1,
+            194.57
+          ],
+          "pivotLocal": [
+            19.099999999999994,
+            14.569999999999993
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-near-lower",
+          "x": 213,
+          "y": 258,
+          "w": 60,
+          "h": 93,
+          "observed": 4395,
+          "filled": 0,
+          "sha256": "440a739f276c43fd9571d278e4fabfc2540a3db012a692e6fe9edb595a517b52",
+          "group": "nearElbow",
+          "pivot": [
+            235.6,
+            263.07
+          ],
+          "pivotLocal": [
+            22.599999999999994,
+            5.069999999999993
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hand-near",
+          "x": 230,
+          "y": 351,
+          "w": 43,
+          "h": 96,
+          "observed": 2676,
+          "filled": 0,
+          "sha256": "f84bb5227ec7ba8b40f7eb253648134c3d1b001dd0c450ed3710de6370dc148e",
+          "group": "nearWrist",
+          "pivot": [
+            248.9,
+            355.76
+          ],
+          "pivotLocal": [
+            18.900000000000006,
+            4.759999999999991
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "face",
+          "x": 110,
+          "y": 51,
+          "w": 105,
+          "h": 117,
+          "observed": 4939,
+          "filled": 3904,
+          "sha256": "3571a7bebdc508d2bcc0a12d851ffdcaf7feee4f8973926603a6b795ae6798cc",
+          "group": "head",
+          "pivot": [
+            160,
+            160
+          ],
+          "pivotLocal": [
+            50,
+            109
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hair",
+          "x": 83,
+          "y": 16,
+          "w": 162,
+          "h": 145,
+          "observed": 7861,
+          "filled": 2908,
+          "sha256": "f10587a09728e51fca9266f0a963717c8946fff1d5fcb21f472a9490a5160eea",
+          "group": "head",
+          "pivot": [
+            160,
+            160
+          ],
+          "pivotLocal": [
+            77,
+            144
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hat",
+          "x": 79,
+          "y": 5,
+          "w": 130,
+          "h": 86,
+          "observed": 5369,
+          "filled": 0,
+          "sha256": "b74d891cdaa10bfc469177b0229e297c2510af5be1477dd426ba3180843102c6",
+          "group": "head",
+          "pivot": [
+            160,
+            160
+          ],
+          "pivotLocal": [
+            81,
+            155
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        }
+      ]
+    },
+    {
+      "direction": "se",
+      "width": 320,
+      "height": 800,
+      "pass": true,
+      "exact": false,
+      "box": [
+        0,
+        0,
+        320,
+        800
+      ],
+      "iou": 0.9999006645541328,
+      "mae": 0.009939673518799751,
+      "union": 100669,
+      "changed": 20,
+      "extra": 10,
+      "missing": 0,
+      "color": 9,
+      "peak": 235,
+      "worst": [
+        91,
+        94
+      ],
+      "centroidDelta": [
+        -0.006,
+        -0.027
+      ],
+      "hotspots": [
+        {
+          "box": [
+            48,
+            48,
+            96,
+            96
+          ],
+          "count": 13,
+          "score": 2084
+        },
+        {
+          "box": [
+            192,
+            96,
+            240,
+            144
+          ],
+          "count": 5,
+          "score": 398
+        },
+        {
+          "box": [
+            192,
+            0,
+            240,
+            48
+          ],
+          "count": 1,
+          "score": 41
+        }
+      ],
+      "joints": {
+        "farKnee": {
+          "pivot": [
+            527.01,
+            null
+          ],
+          "box": [
+            479,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farHip": {
+          "pivot": [
+            405.31,
+            null
+          ],
+          "box": [
+            357,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearKnee": {
+          "pivot": [
+            525.99,
+            null
+          ],
+          "box": [
+            478,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearHip": {
+          "pivot": [
+            405.02,
+            null
+          ],
+          "box": [
+            357,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farAnkle": {
+          "pivot": [
+            671.06,
+            null
+          ],
+          "box": [
+            623,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearAnkle": {
+          "pivot": [
+            670.65,
+            null
+          ],
+          "box": [
+            623,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "body": {
+          "pivot": [
+            168,
+            null
+          ],
+          "box": [
+            120,
+            null,
+            216,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "waist": {
+          "pivot": [
+            332,
+            null
+          ],
+          "box": [
+            284,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farShoulder": {
+          "pivot": [
+            195.65,
+            null
+          ],
+          "box": [
+            148,
+            null,
+            244,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farElbow": {
+          "pivot": [
+            264.93,
+            null
+          ],
+          "box": [
+            217,
+            null,
+            313,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farWrist": {
+          "pivot": [
+            355.84,
+            null
+          ],
+          "box": [
+            308,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearShoulder": {
+          "pivot": [
+            194.61,
+            null
+          ],
+          "box": [
+            147,
+            null,
+            243,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearElbow": {
+          "pivot": [
+            262.98,
+            null
+          ],
+          "box": [
+            215,
+            null,
+            311,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearWrist": {
+          "pivot": [
+            355.69,
+            null
+          ],
+          "box": [
+            308,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "head": {
+          "pivot": [
+            162,
+            null
+          ],
+          "box": [
+            114,
+            null,
+            210,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        }
+      },
+      "rawSourceVisibleRgbPreservation": 1,
+      "visibleRebuiltRgbaExact": 0.9998076072108817,
+      "shiftNegative": {
+        "iou": 0.49121910391159107,
+        "mae": 67.55323779189365,
+        "pass": false
+      },
+      "parts": [
+        {
+          "id": "leg-far-lower",
+          "x": 157,
+          "y": 515,
+          "w": 67,
+          "h": 150,
+          "observed": 7001,
+          "filled": 432,
+          "sha256": "3278f453df03cf4f655cb95efd1da26185986c64bc2bc56b5af1ec22c90e17bd",
+          "group": "farKnee",
+          "pivot": [
+            194.5,
+            527.01
+          ],
+          "pivotLocal": [
+            37.5,
+            12.009999999999991
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-far-upper",
+          "x": 167,
+          "y": 365,
+          "w": 85,
+          "h": 159,
+          "observed": 7647,
+          "filled": 113,
+          "sha256": "198fe86623c6bebbdc45a6416cdf15135c9e18e4a996ec67146dd5bb47b50c23",
+          "group": "farHip",
+          "pivot": [
+            204.96,
+            405.31
+          ],
+          "pivotLocal": [
+            37.96000000000001,
+            40.31
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-near-lower",
+          "x": 91,
+          "y": 514,
+          "w": 72,
+          "h": 151,
+          "observed": 7415,
+          "filled": 476,
+          "sha256": "9ce82d75182a229494053dd705fca8ef2a349412f31e8e0fe2a3789da9594e70",
+          "group": "nearKnee",
+          "pivot": [
+            133.28,
+            525.99
+          ],
+          "pivotLocal": [
+            42.28,
+            11.990000000000009
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-near-upper",
+          "x": 71,
+          "y": 365,
+          "w": 105,
+          "h": 158,
+          "observed": 8580,
+          "filled": 757,
+          "sha256": "4541feede5ce90b6142f5c15712f73996c81d9fc022d5055d9e7457526bc5db5",
+          "group": "nearHip",
+          "pivot": [
+            140,
+            405.02
+          ],
+          "pivotLocal": [
+            69,
+            40.01999999999998
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "boot-far",
+          "x": 157,
+          "y": 665,
+          "w": 98,
+          "h": 102,
+          "observed": 5891,
+          "filled": 0,
+          "sha256": "abf288d18f265a609bfa17e8f77f47f55086bcd32b122874cd1ad76c81643f94",
+          "group": "farAnkle",
+          "pivot": [
+            183.31,
+            671.06
+          ],
+          "pivotLocal": [
+            26.310000000000002,
+            6.059999999999945
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "boot-near",
+          "x": 93,
+          "y": 665,
+          "w": 85,
+          "h": 108,
+          "observed": 6681,
+          "filled": 0,
+          "sha256": "63ac80aece660d921f05e3c72ea69282de2dff41abe6f5a19f5024765a089129",
+          "group": "nearAnkle",
+          "pivot": [
+            120.72,
+            670.65
+          ],
+          "pivotLocal": [
+            27.72,
+            5.649999999999977
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "torso",
+          "x": 94,
+          "y": 162,
+          "w": 166,
+          "h": 242,
+          "observed": 22137,
+          "filled": 3333,
+          "sha256": "aa2cb34410c5de6428c6a66556f758d5ff8bee20c6e83886543a08245be7c0db",
+          "group": "body",
+          "pivot": [
+            160,
+            168
+          ],
+          "pivotLocal": [
+            66,
+            6
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "pouch",
+          "x": 93,
+          "y": 320,
+          "w": 50,
+          "h": 93,
+          "observed": 1460,
+          "filled": 0,
+          "sha256": "00f51a612529094ff24ee4938bafbb898957e983a83159b82f7a1c48e831b1f4",
+          "group": "waist",
+          "pivot": [
+            118,
+            332
+          ],
+          "pivotLocal": [
+            25,
+            12
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-far-upper",
+          "x": 213,
+          "y": 187,
+          "w": 34,
+          "h": 83,
+          "observed": 1416,
+          "filled": 240,
+          "sha256": "94d4a1d3cee5a3ad776a0df92100bf6479277d8d28439f647a5f57bca5b15ffd",
+          "group": "farShoulder",
+          "pivot": [
+            221.43,
+            195.65
+          ],
+          "pivotLocal": [
+            8.430000000000007,
+            8.650000000000006
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-far-lower",
+          "x": 220,
+          "y": 260,
+          "w": 42,
+          "h": 92,
+          "observed": 2764,
+          "filled": 0,
+          "sha256": "d75b6dac881a0671edc931436aa52ce5d2a5eaf1ed4d0a5a294a4e4adc1dcf0f",
+          "group": "farElbow",
+          "pivot": [
+            233.28,
+            264.93
+          ],
+          "pivotLocal": [
+            13.280000000000001,
+            4.930000000000007
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hand-far",
+          "x": 231,
+          "y": 351,
+          "w": 34,
+          "h": 92,
+          "observed": 2160,
+          "filled": 0,
+          "sha256": "ad57aa8952a3008985719ab499195ca2560e1611cb1280cea4214fec6748a063",
+          "group": "farWrist",
+          "pivot": [
+            244.67,
+            355.84
+          ],
+          "pivotLocal": [
+            13.669999999999987,
+            4.839999999999975
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-near-upper",
+          "x": 71,
+          "y": 180,
+          "w": 66,
+          "h": 88,
+          "observed": 3281,
+          "filled": 488,
+          "sha256": "059db36919bc077dd1442f9c1cb6f36af909a7426234fc63384ab4bc947a35f9",
+          "group": "nearShoulder",
+          "pivot": [
+            111.86,
+            194.61
+          ],
+          "pivotLocal": [
+            40.86,
+            14.610000000000014
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-near-lower",
+          "x": 56,
+          "y": 258,
+          "w": 68,
+          "h": 94,
+          "observed": 5113,
+          "filled": 0,
+          "sha256": "878b5fd18206d3c84b11411dfd97ee7b1e1502e60a28e4f5bd8a1ea4e57f2064",
+          "group": "nearElbow",
+          "pivot": [
+            96.59,
+            262.98
+          ],
+          "pivotLocal": [
+            40.59,
+            4.980000000000018
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hand-near",
+          "x": 60,
+          "y": 351,
+          "w": 49,
+          "h": 93,
+          "observed": 3003,
+          "filled": 0,
+          "sha256": "c424ac64379a22887af9568f204acf6553f0ecb8ecee90f25ce1d5a3c1610c14",
+          "group": "nearWrist",
+          "pivot": [
+            83.15,
+            355.69
+          ],
+          "pivotLocal": [
+            23.150000000000006,
+            4.689999999999998
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "face",
+          "x": 124,
+          "y": 50,
+          "w": 97,
+          "h": 120,
+          "observed": 4710,
+          "filled": 4329,
+          "sha256": "a99d5adc04e03ccea01aa98d83f399b20f338edbdd45eb96f74f0b07d68c98b6",
+          "group": "head",
+          "pivot": [
+            160,
+            162
+          ],
+          "pivotLocal": [
+            36,
+            112
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hair",
+          "x": 83,
+          "y": 18,
+          "w": 161,
+          "h": 145,
+          "observed": 8597,
+          "filled": 3379,
+          "sha256": "9ea76d23c80dd1e351e5350f0dc9f3c8343c26b64a526ffaad5c20a1c2710c93",
+          "group": "head",
+          "pivot": [
+            160,
+            162
+          ],
+          "pivotLocal": [
+            77,
+            144
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hat",
+          "x": 77,
+          "y": 6,
+          "w": 135,
+          "h": 90,
+          "observed": 6098,
+          "filled": 0,
+          "sha256": "848ea8d14ec33ac186aa6a4b293e48cc47bab5d97805b0dd7a20bde65f7c6e71",
+          "group": "head",
+          "pivot": [
+            160,
+            162
+          ],
+          "pivotLocal": [
+            83,
+            156
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "width": 320,
+      "height": 800,
+      "pass": true,
+      "exact": false,
+      "box": [
+        0,
+        0,
+        320,
+        800
+      ],
+      "iou": 0.9993670708036795,
+      "mae": 0.06662943553747132,
+      "union": 71098,
+      "changed": 174,
+      "extra": 45,
+      "missing": 0,
+      "color": 84,
+      "peak": 241,
+      "worst": [
+        89,
+        99
+      ],
+      "centroidDelta": [
+        -0.033,
+        -0.175
+      ],
+      "hotspots": [
+        {
+          "box": [
+            48,
+            48,
+            96,
+            96
+          ],
+          "count": 51,
+          "score": 5126
+        },
+        {
+          "box": [
+            48,
+            96,
+            96,
+            144
+          ],
+          "count": 24,
+          "score": 3626
+        },
+        {
+          "box": [
+            192,
+            144,
+            240,
+            192
+          ],
+          "count": 18,
+          "score": 1215
+        },
+        {
+          "box": [
+            96,
+            0,
+            144,
+            48
+          ],
+          "count": 13,
+          "score": 1177
+        },
+        {
+          "box": [
+            192,
+            96,
+            240,
+            144
+          ],
+          "count": 13,
+          "score": 811
+        },
+        {
+          "box": [
+            144,
+            144,
+            192,
+            192
+          ],
+          "count": 6,
+          "score": 367
+        },
+        {
+          "box": [
+            96,
+            96,
+            144,
+            144
+          ],
+          "count": 4,
+          "score": 256
+        }
+      ],
+      "joints": {
+        "farKnee": {
+          "pivot": [
+            536.94,
+            null
+          ],
+          "box": [
+            489,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farHip": {
+          "pivot": [
+            405,
+            null
+          ],
+          "box": [
+            357,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearKnee": {
+          "pivot": [
+            536.99,
+            null
+          ],
+          "box": [
+            489,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearHip": {
+          "pivot": [
+            406.12,
+            null
+          ],
+          "box": [
+            358,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farAnkle": {
+          "pivot": [
+            671.63,
+            null
+          ],
+          "box": [
+            624,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearAnkle": {
+          "pivot": [
+            677.09,
+            null
+          ],
+          "box": [
+            629,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "body": {
+          "pivot": [
+            168,
+            null
+          ],
+          "box": [
+            120,
+            null,
+            216,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "waist": {
+          "pivot": [
+            342,
+            null
+          ],
+          "box": [
+            294,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearShoulder": {
+          "pivot": [
+            194.45,
+            null
+          ],
+          "box": [
+            146,
+            null,
+            242,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearElbow": {
+          "pivot": [
+            262.97,
+            null
+          ],
+          "box": [
+            215,
+            null,
+            311,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearWrist": {
+          "pivot": [
+            352.66,
+            null
+          ],
+          "box": [
+            305,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "head": {
+          "pivot": [
+            162,
+            null
+          ],
+          "box": [
+            114,
+            null,
+            210,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        }
+      },
+      "rawSourceVisibleRgbPreservation": 1,
+      "visibleRebuiltRgbaExact": 0.9976299767083918,
+      "shiftNegative": {
+        "iou": 0.39977154786170765,
+        "mae": 66.13754041564559,
+        "pass": false
+      },
+      "parts": [
+        {
+          "id": "leg-far-lower",
+          "x": 99,
+          "y": 525,
+          "w": 87,
+          "h": 141,
+          "observed": 990,
+          "filled": 7723,
+          "sha256": "d8ef5603c141c44e7df99c4956808c0acbe9ae6f7ffdd45900063635c5aeacb7",
+          "group": "farKnee",
+          "pivot": [
+            177.94,
+            536.94
+          ],
+          "pivotLocal": [
+            78.94,
+            11.940000000000055
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-far-upper",
+          "x": 92,
+          "y": 365,
+          "w": 130,
+          "h": 169,
+          "observed": 2415,
+          "filled": 7352,
+          "sha256": "bb2a6077fe0b154a5b959c46ed54fd1a31d03121271fbcf7373b46938d433c46",
+          "group": "farHip",
+          "pivot": [
+            198.88,
+            405
+          ],
+          "pivotLocal": [
+            106.88,
+            40
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-near-lower",
+          "x": 97,
+          "y": 525,
+          "w": 77,
+          "h": 141,
+          "observed": 8023,
+          "filled": 536,
+          "sha256": "c3d58034f939bffaefae784a0a4886bbe4404328c2b49d520726e41c20050dcb",
+          "group": "nearKnee",
+          "pivot": [
+            141.14,
+            536.99
+          ],
+          "pivotLocal": [
+            44.139999999999986,
+            11.990000000000009
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-near-upper",
+          "x": 88,
+          "y": 365,
+          "w": 103,
+          "h": 169,
+          "observed": 7556,
+          "filled": 586,
+          "sha256": "298e868246388371a7071d3b48fa70d650dbab34e99438b1f930e256c474c675",
+          "group": "nearHip",
+          "pivot": [
+            129.17,
+            406.12
+          ],
+          "pivotLocal": [
+            41.16999999999999,
+            41.120000000000005
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "boot-far",
+          "x": 102,
+          "y": 666,
+          "w": 126,
+          "h": 104,
+          "observed": 926,
+          "filled": 7643,
+          "sha256": "fbdfb6e4964e0f0a9e6c37aa71b75b23a2111fdeef03fd3f5f3cd590727d8a5b",
+          "group": "farAnkle",
+          "pivot": [
+            162.81,
+            671.63
+          ],
+          "pivotLocal": [
+            60.81,
+            5.6299999999999955
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "boot-near",
+          "x": 100,
+          "y": 666,
+          "w": 123,
+          "h": 106,
+          "observed": 8282,
+          "filled": 0,
+          "sha256": "b7fd0abe8ea181658e5fdde5504516dd2a4da6804be4dc9035845b1d7daf2be2",
+          "group": "nearAnkle",
+          "pivot": [
+            127.99,
+            677.09
+          ],
+          "pivotLocal": [
+            27.989999999999995,
+            11.090000000000032
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "torso",
+          "x": 115,
+          "y": 162,
+          "w": 110,
+          "h": 244,
+          "observed": 10249,
+          "filled": 8192,
+          "sha256": "45f472abd1d1c63988ad3376e8ec0eca0e2ae4f26754420178784ebd70c55daf",
+          "group": "body",
+          "pivot": [
+            160,
+            168
+          ],
+          "pivotLocal": [
+            45,
+            6
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "pouch",
+          "x": 91,
+          "y": 330,
+          "w": 52,
+          "h": 92,
+          "observed": 2888,
+          "filled": 0,
+          "sha256": "534b2b21049a2f49baf83e3bf5bce39bca744c0454fcbf7f02446c51dd9e4a06",
+          "group": "waist",
+          "pivot": [
+            117,
+            342
+          ],
+          "pivotLocal": [
+            26,
+            12
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-far-upper",
+          "x": 122,
+          "y": 178,
+          "w": 64,
+          "h": 80,
+          "observed": 0,
+          "filled": 4317,
+          "sha256": "a0d93fc5bec971102ba0c5f50d4b4a58b95f1b7bfb51d111ba64eaeb4816feb1",
+          "group": "farShoulder",
+          "pivot": null,
+          "pivotLocal": null,
+          "pivotEvidence": "PENDING occluded or outside current marked band"
+        },
+        {
+          "id": "arm-far-lower",
+          "x": 124,
+          "y": 258,
+          "w": 61,
+          "h": 90,
+          "observed": 0,
+          "filled": 4657,
+          "sha256": "acf75ddea4bebd712ef41a3482eda76b17a817c0b9488d0ea4753d4616128e99",
+          "group": "farElbow",
+          "pivot": null,
+          "pivotLocal": null,
+          "pivotEvidence": "PENDING occluded or outside current marked band"
+        },
+        {
+          "id": "hand-far",
+          "x": 137,
+          "y": 348,
+          "w": 52,
+          "h": 101,
+          "observed": 0,
+          "filled": 3464,
+          "sha256": "fdeb3259c4255cbf12b0f8c08b9e06102f8ab5e8d5a915b58ca7fbb59a57db72",
+          "group": "farWrist",
+          "pivot": null,
+          "pivotLocal": null,
+          "pivotEvidence": "PENDING occluded or outside current marked band"
+        },
+        {
+          "id": "arm-near-upper",
+          "x": 122,
+          "y": 178,
+          "w": 64,
+          "h": 90,
+          "observed": 4332,
+          "filled": 598,
+          "sha256": "c47438b0b823faf47d1f5f3ffce5e10e5606f341160634ac17076dec0d6e2121",
+          "group": "nearShoulder",
+          "pivot": [
+            153.48,
+            194.45
+          ],
+          "pivotLocal": [
+            31.47999999999999,
+            16.44999999999999
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-near-lower",
+          "x": 121,
+          "y": 258,
+          "w": 64,
+          "h": 90,
+          "observed": 4788,
+          "filled": 0,
+          "sha256": "2f28af43291f5af3bd25e70fe25fb30f8db99c7d77e93e3997e1a91fda0921eb",
+          "group": "nearElbow",
+          "pivot": [
+            153.05,
+            262.97
+          ],
+          "pivotLocal": [
+            32.05000000000001,
+            4.970000000000027
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hand-near",
+          "x": 137,
+          "y": 348,
+          "w": 52,
+          "h": 101,
+          "observed": 3464,
+          "filled": 0,
+          "sha256": "fdeb3259c4255cbf12b0f8c08b9e06102f8ab5e8d5a915b58ca7fbb59a57db72",
+          "group": "nearWrist",
+          "pivot": [
+            154.09,
+            352.66
+          ],
+          "pivotLocal": [
+            17.090000000000003,
+            4.660000000000025
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "face",
+          "x": 129,
+          "y": 48,
+          "w": 100,
+          "h": 122,
+          "observed": 4085,
+          "filled": 5032,
+          "sha256": "511a10c00a28fc33aa91457428fe1cc8d319de7470ab1b2c07e24ea5c1199d88",
+          "group": "head",
+          "pivot": [
+            160,
+            162
+          ],
+          "pivotLocal": [
+            31,
+            114
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hair",
+          "x": 76,
+          "y": 16,
+          "w": 170,
+          "h": 146,
+          "observed": 8459,
+          "filled": 5535,
+          "sha256": "3c7cc7e49eb5ef7480cade517abb4587a145b67a99e5955d336194a15499d91d",
+          "group": "head",
+          "pivot": [
+            160,
+            162
+          ],
+          "pivotLocal": [
+            84,
+            146
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hat",
+          "x": 76,
+          "y": 9,
+          "w": 135,
+          "h": 92,
+          "observed": 6960,
+          "filled": 0,
+          "sha256": "0e8a309e3d5f9683cd4b04a5a503b15fea036201aaea31e17d031f70d0498409",
+          "group": "head",
+          "pivot": [
+            160,
+            162
+          ],
+          "pivotLocal": [
+            84,
+            153
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        }
+      ]
+    },
+    {
+      "direction": "ne",
+      "width": 320,
+      "height": 800,
+      "pass": true,
+      "exact": false,
+      "box": [
+        0,
+        0,
+        320,
+        800
+      ],
+      "iou": 0.9999273353887038,
+      "mae": 0.012362618257244802,
+      "union": 96333,
+      "changed": 59,
+      "extra": 7,
+      "missing": 0,
+      "color": 30,
+      "peak": 232,
+      "worst": [
+        96,
+        100
+      ],
+      "centroidDelta": [
+        -0.005,
+        -0.022
+      ],
+      "hotspots": [
+        {
+          "box": [
+            96,
+            96,
+            144,
+            144
+          ],
+          "count": 8,
+          "score": 793
+        },
+        {
+          "box": [
+            48,
+            48,
+            96,
+            96
+          ],
+          "count": 10,
+          "score": 719
+        },
+        {
+          "box": [
+            144,
+            144,
+            192,
+            192
+          ],
+          "count": 7,
+          "score": 522
+        },
+        {
+          "box": [
+            192,
+            144,
+            240,
+            192
+          ],
+          "count": 8,
+          "score": 409
+        },
+        {
+          "box": [
+            48,
+            96,
+            96,
+            144
+          ],
+          "count": 3,
+          "score": 357
+        },
+        {
+          "box": [
+            192,
+            96,
+            240,
+            144
+          ],
+          "count": 1,
+          "score": 73
+        }
+      ],
+      "joints": {
+        "farKnee": {
+          "pivot": [
+            532.01,
+            null
+          ],
+          "box": [
+            484,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farHip": {
+          "pivot": [
+            406.15,
+            null
+          ],
+          "box": [
+            358,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearKnee": {
+          "pivot": [
+            536,
+            null
+          ],
+          "box": [
+            488,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearHip": {
+          "pivot": [
+            405.06,
+            null
+          ],
+          "box": [
+            357,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farAnkle": {
+          "pivot": [
+            673.4,
+            null
+          ],
+          "box": [
+            625,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearAnkle": {
+          "pivot": [
+            672.75,
+            null
+          ],
+          "box": [
+            625,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "body": {
+          "pivot": [
+            168,
+            null
+          ],
+          "box": [
+            120,
+            null,
+            216,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "waist": {
+          "pivot": [
+            335,
+            null
+          ],
+          "box": [
+            287,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farShoulder": {
+          "pivot": [
+            195.19,
+            null
+          ],
+          "box": [
+            147,
+            null,
+            243,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farElbow": {
+          "pivot": [
+            264.98,
+            null
+          ],
+          "box": [
+            217,
+            null,
+            313,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farWrist": {
+          "pivot": [
+            353.69,
+            null
+          ],
+          "box": [
+            306,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearShoulder": {
+          "pivot": [
+            194.93,
+            null
+          ],
+          "box": [
+            147,
+            null,
+            243,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearElbow": {
+          "pivot": [
+            263.93,
+            null
+          ],
+          "box": [
+            216,
+            null,
+            312,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearWrist": {
+          "pivot": [
+            355.99,
+            null
+          ],
+          "box": [
+            308,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "head": {
+          "pivot": [
+            163,
+            null
+          ],
+          "box": [
+            115,
+            null,
+            211,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        }
+      },
+      "rawSourceVisibleRgbPreservation": 1,
+      "visibleRebuiltRgbaExact": 0.9994049119975793,
+      "shiftNegative": {
+        "iou": 0.5070793829594168,
+        "mae": 57.36709331625261,
+        "pass": false
+      },
+      "parts": [
+        {
+          "id": "leg-far-lower",
+          "x": 88,
+          "y": 520,
+          "w": 67,
+          "h": 147,
+          "observed": 7965,
+          "filled": 449,
+          "sha256": "5d3100ef9f0ed467f142c380386fcebf758eb84d5c775a5ad5367774ef868981",
+          "group": "farKnee",
+          "pivot": [
+            128.78,
+            532.01
+          ],
+          "pivotLocal": [
+            40.78,
+            12.009999999999991
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-far-upper",
+          "x": 72,
+          "y": 365,
+          "w": 86,
+          "h": 164,
+          "observed": 6216,
+          "filled": 1034,
+          "sha256": "a14059762cbb30fd8230058bff71567005b2de8a0b95e2836e653fd9dde542cc",
+          "group": "farHip",
+          "pivot": [
+            137.63,
+            406.15
+          ],
+          "pivotLocal": [
+            65.63,
+            41.14999999999998
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-near-lower",
+          "x": 154,
+          "y": 524,
+          "w": 56,
+          "h": 143,
+          "observed": 5870,
+          "filled": 477,
+          "sha256": "689baab206d9c0fda9512d7faabb770138e1143e6adc2164337328a97fde06f0",
+          "group": "nearKnee",
+          "pivot": [
+            182,
+            536
+          ],
+          "pivotLocal": [
+            28,
+            12
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-near-upper",
+          "x": 155,
+          "y": 365,
+          "w": 94,
+          "h": 168,
+          "observed": 8955,
+          "filled": 680,
+          "sha256": "1292f10e2596d8e8b970b9f163e602291359c4762e9e0250f95f15421aeeb0a4",
+          "group": "nearHip",
+          "pivot": [
+            188.01,
+            405.06
+          ],
+          "pivotLocal": [
+            33.00999999999999,
+            40.06
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "boot-far",
+          "x": 86,
+          "y": 667,
+          "w": 62,
+          "h": 103,
+          "observed": 5647,
+          "filled": 0,
+          "sha256": "d244b7ca1640c6dc199530d2ef2f492a198bd5d34e2fb7d7b7aaab3db633a5ed",
+          "group": "farAnkle",
+          "pivot": [
+            116.45,
+            673.4
+          ],
+          "pivotLocal": [
+            30.450000000000003,
+            6.399999999999977
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "boot-near",
+          "x": 146,
+          "y": 667,
+          "w": 98,
+          "h": 105,
+          "observed": 6886,
+          "filled": 0,
+          "sha256": "db37984841c4faff514b7914f943f5ab632fc866cbcedd16202e6d0ba246648f",
+          "group": "nearAnkle",
+          "pivot": [
+            172.24,
+            672.75
+          ],
+          "pivotLocal": [
+            26.24000000000001,
+            5.75
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "torso",
+          "x": 105,
+          "y": 162,
+          "w": 120,
+          "h": 239,
+          "observed": 16901,
+          "filled": 7798,
+          "sha256": "ba59ded4440f5caee93f3bf07c50e2030ac990613cd2f50ff0ec5895d6b01b23",
+          "group": "body",
+          "pivot": [
+            160,
+            168
+          ],
+          "pivotLocal": [
+            55,
+            6
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "pouch",
+          "x": 93,
+          "y": 323,
+          "w": 73,
+          "h": 99,
+          "observed": 4517,
+          "filled": 0,
+          "sha256": "0fd77cf27b14f92640d294312bf7dd99bbacb71c8160fca8eb10a1567458655b",
+          "group": "waist",
+          "pivot": [
+            129.5,
+            335
+          ],
+          "pivotLocal": [
+            36.5,
+            12
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-far-upper",
+          "x": 81,
+          "y": 185,
+          "w": 47,
+          "h": 85,
+          "observed": 2075,
+          "filled": 324,
+          "sha256": "a3e03abb32581de247db791522e5da7a0785d6981805565496a250e11df84339",
+          "group": "farShoulder",
+          "pivot": [
+            111.52,
+            195.19
+          ],
+          "pivotLocal": [
+            30.519999999999996,
+            10.189999999999998
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-far-lower",
+          "x": 65,
+          "y": 260,
+          "w": 54,
+          "h": 90,
+          "observed": 3826,
+          "filled": 0,
+          "sha256": "2ad9007928e0d163ecce133cefc045b41af9dc8e4372d819841e9f3e4154608d",
+          "group": "farElbow",
+          "pivot": [
+            97.23,
+            264.98
+          ],
+          "pivotLocal": [
+            32.230000000000004,
+            4.980000000000018
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hand-far",
+          "x": 69,
+          "y": 349,
+          "w": 42,
+          "h": 90,
+          "observed": 2102,
+          "filled": 0,
+          "sha256": "d1a8e66088f11e20d525d273305258dfa4dfda7d431c196cb097c15f20682b15",
+          "group": "farWrist",
+          "pivot": [
+            90.05,
+            353.69
+          ],
+          "pivotLocal": [
+            21.049999999999997,
+            4.689999999999998
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-near-upper",
+          "x": 195,
+          "y": 183,
+          "w": 43,
+          "h": 86,
+          "observed": 2323,
+          "filled": 345,
+          "sha256": "144f61bf812f17428f639f6afd38a2eca030fc5415b6d4ec819090f3c2196c49",
+          "group": "nearShoulder",
+          "pivot": [
+            211.76,
+            194.93
+          ],
+          "pivotLocal": [
+            16.75999999999999,
+            11.930000000000007
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-near-lower",
+          "x": 200,
+          "y": 259,
+          "w": 51,
+          "h": 93,
+          "observed": 3377,
+          "filled": 0,
+          "sha256": "1ab6f0b3be27f4a359064c3d1d26ce5f033e1b63dd75d51d64ee4d6d3a82ea70",
+          "group": "nearElbow",
+          "pivot": [
+            219.45,
+            263.93
+          ],
+          "pivotLocal": [
+            19.44999999999999,
+            4.930000000000007
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hand-near",
+          "x": 218,
+          "y": 351,
+          "w": 38,
+          "h": 94,
+          "observed": 2730,
+          "filled": 0,
+          "sha256": "04a9c3318cf529b5d43ca6a2387e62b4709fd2852aed44685e0335abd32dc459",
+          "group": "nearWrist",
+          "pivot": [
+            230.18,
+            355.99
+          ],
+          "pivotLocal": [
+            12.180000000000007,
+            4.990000000000009
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "face",
+          "x": 118,
+          "y": 49,
+          "w": 107,
+          "h": 122,
+          "observed": 2444,
+          "filled": 7113,
+          "sha256": "ba6825341f204d60891619fc2af55129d0f228067cc42a1c5b998a61b113cbb9",
+          "group": "head",
+          "pivot": [
+            160,
+            163
+          ],
+          "pivotLocal": [
+            42,
+            114
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hair",
+          "x": 82,
+          "y": 15,
+          "w": 168,
+          "h": 148,
+          "observed": 8419,
+          "filled": 7210,
+          "sha256": "78e306eae54ce6e5b9837e9193d063ee8c93f1242110509b68d7193bbb8e7836",
+          "group": "head",
+          "pivot": [
+            160,
+            163
+          ],
+          "pivotLocal": [
+            78,
+            148
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hat",
+          "x": 77,
+          "y": 9,
+          "w": 140,
+          "h": 94,
+          "observed": 8892,
+          "filled": 0,
+          "sha256": "4e8f4206594e62f3502e4a21f33ec887a705604c2d90f866d287bc6de72a5325",
+          "group": "head",
+          "pivot": [
+            160,
+            163
+          ],
+          "pivotLocal": [
+            83,
+            154
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        }
+      ]
+    },
+    {
+      "direction": "up",
+      "width": 320,
+      "height": 800,
+      "pass": true,
+      "exact": false,
+      "box": [
+        0,
+        0,
+        320,
+        800
+      ],
+      "iou": 0.9999018607207348,
+      "mae": 0.008683581516666233,
+      "union": 101896,
+      "changed": 56,
+      "extra": 10,
+      "missing": 0,
+      "color": 25,
+      "peak": 226,
+      "worst": [
+        221,
+        49
+      ],
+      "centroidDelta": [
+        0.004,
+        -0.032
+      ],
+      "hotspots": [
+        {
+          "box": [
+            192,
+            48,
+            240,
+            96
+          ],
+          "count": 15,
+          "score": 1543
+        },
+        {
+          "box": [
+            192,
+            0,
+            240,
+            48
+          ],
+          "count": 8,
+          "score": 746
+        },
+        {
+          "box": [
+            48,
+            48,
+            96,
+            96
+          ],
+          "count": 4,
+          "score": 250
+        },
+        {
+          "box": [
+            144,
+            144,
+            192,
+            192
+          ],
+          "count": 4,
+          "score": 222
+        },
+        {
+          "box": [
+            48,
+            0,
+            96,
+            48
+          ],
+          "count": 1,
+          "score": 143
+        },
+        {
+          "box": [
+            96,
+            48,
+            144,
+            96
+          ],
+          "count": 2,
+          "score": 38
+        },
+        {
+          "box": [
+            96,
+            0,
+            144,
+            48
+          ],
+          "count": 1,
+          "score": 32
+        }
+      ],
+      "joints": {
+        "farKnee": {
+          "pivot": [
+            532.98,
+            null
+          ],
+          "box": [
+            485,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farHip": {
+          "pivot": [
+            406.17,
+            null
+          ],
+          "box": [
+            358,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearKnee": {
+          "pivot": [
+            532.97,
+            null
+          ],
+          "box": [
+            485,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearHip": {
+          "pivot": [
+            404.98,
+            null
+          ],
+          "box": [
+            357,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farAnkle": {
+          "pivot": [
+            674.71,
+            null
+          ],
+          "box": [
+            627,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearAnkle": {
+          "pivot": [
+            674.68,
+            null
+          ],
+          "box": [
+            627,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "body": {
+          "pivot": [
+            168,
+            null
+          ],
+          "box": [
+            120,
+            null,
+            216,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "waist": {
+          "pivot": [
+            335,
+            null
+          ],
+          "box": [
+            287,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farShoulder": {
+          "pivot": [
+            194.81,
+            null
+          ],
+          "box": [
+            147,
+            null,
+            243,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farElbow": {
+          "pivot": [
+            262.99,
+            null
+          ],
+          "box": [
+            215,
+            null,
+            311,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "farWrist": {
+          "pivot": [
+            355.57,
+            null
+          ],
+          "box": [
+            308,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearShoulder": {
+          "pivot": [
+            194.39,
+            null
+          ],
+          "box": [
+            146,
+            null,
+            242,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearElbow": {
+          "pivot": [
+            263.01,
+            null
+          ],
+          "box": [
+            215,
+            null,
+            311,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "nearWrist": {
+          "pivot": [
+            355.69,
+            null
+          ],
+          "box": [
+            308,
+            null,
+            320,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        },
+        "head": {
+          "pivot": [
+            162,
+            null
+          ],
+          "box": [
+            114,
+            null,
+            210,
+            null
+          ],
+          "iou": null,
+          "mae": null,
+          "union": 0,
+          "changed": 0,
+          "extra": 0,
+          "missing": 0,
+          "color": 0,
+          "peak": 0,
+          "worst": null,
+          "centroidDelta": null,
+          "shift": null
+        }
+      },
+      "rawSourceVisibleRgbPreservation": 1,
+      "visibleRebuiltRgbaExact": 0.9994703389830508,
+      "shiftNegative": {
+        "iou": 0.4647719267980621,
+        "mae": 57.149147694039684,
+        "pass": false
+      },
+      "parts": [
+        {
+          "id": "leg-far-lower",
+          "x": 94,
+          "y": 521,
+          "w": 59,
+          "h": 148,
+          "observed": 7114,
+          "filled": 455,
+          "sha256": "9c47f3d6b476bdd9289edf15d6c201e09a1eff94c8eeb1c75246ec041b6ff037",
+          "group": "farKnee",
+          "pivot": [
+            124,
+            532.98
+          ],
+          "pivotLocal": [
+            30,
+            11.980000000000018
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-far-upper",
+          "x": 50,
+          "y": 365,
+          "w": 111,
+          "h": 165,
+          "observed": 8018,
+          "filled": 1314,
+          "sha256": "746e5fb20206c4096294d2fb36bf43f3a4f8be1bd3f0ad45ca70e2ee356d0ad9",
+          "group": "farHip",
+          "pivot": [
+            130.23,
+            406.17
+          ],
+          "pivotLocal": [
+            80.22999999999999,
+            41.170000000000016
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-near-lower",
+          "x": 162,
+          "y": 521,
+          "w": 60,
+          "h": 148,
+          "observed": 7139,
+          "filled": 458,
+          "sha256": "133d8f744453c917b033ebc75651dfed23c066e4b18e4096d2b233313b624299",
+          "group": "nearKnee",
+          "pivot": [
+            189.51,
+            532.97
+          ],
+          "pivotLocal": [
+            27.50999999999999,
+            11.970000000000027
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "leg-near-upper",
+          "x": 161,
+          "y": 365,
+          "w": 95,
+          "h": 165,
+          "observed": 8757,
+          "filled": 710,
+          "sha256": "628849221b77c26fe8a1dfa8b1650d962ab8d0ed2a21f8cdc3de54d1dc871149",
+          "group": "nearHip",
+          "pivot": [
+            193.97,
+            404.98
+          ],
+          "pivotLocal": [
+            32.97,
+            39.98000000000002
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "boot-far",
+          "x": 92,
+          "y": 669,
+          "w": 60,
+          "h": 103,
+          "observed": 5160,
+          "filled": 0,
+          "sha256": "f8a674f1da059ebb777bf825c51e9b8d6bf45369d2efd3129c98cff48149bfe5",
+          "group": "farAnkle",
+          "pivot": [
+            124.79,
+            674.71
+          ],
+          "pivotLocal": [
+            32.790000000000006,
+            5.710000000000036
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "boot-near",
+          "x": 162,
+          "y": 669,
+          "w": 59,
+          "h": 103,
+          "observed": 5161,
+          "filled": 0,
+          "sha256": "929d50005b5e2ee6b175fbe6cc35c3184b0d32d503e6cb22c52267c859f57918",
+          "group": "nearAnkle",
+          "pivot": [
+            187.59,
+            674.68
+          ],
+          "pivotLocal": [
+            25.590000000000003,
+            5.67999999999995
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "torso",
+          "x": 43,
+          "y": 162,
+          "w": 234,
+          "h": 239,
+          "observed": 19114,
+          "filled": 7529,
+          "sha256": "b018e0aac18e1c44954591139531c45c6ba520383803b5294ad63204fc2663a8",
+          "group": "body",
+          "pivot": [
+            160,
+            168
+          ],
+          "pivotLocal": [
+            117,
+            6
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "pouch",
+          "x": 87,
+          "y": 323,
+          "w": 79,
+          "h": 90,
+          "observed": 4896,
+          "filled": 0,
+          "sha256": "1a40eaa98032f32319b6e57f2b815b853516e8b4961d63320620e3b5b9db60da",
+          "group": "waist",
+          "pivot": [
+            126.5,
+            335
+          ],
+          "pivotLocal": [
+            39.5,
+            12
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-far-upper",
+          "x": 58,
+          "y": 181,
+          "w": 67,
+          "h": 87,
+          "observed": 3320,
+          "filled": 522,
+          "sha256": "48b8535efd7ae25fe5a72ad851c72e897cfac9f91cac9079d9a13a489e408bbd",
+          "group": "farShoulder",
+          "pivot": [
+            106.03,
+            194.81
+          ],
+          "pivotLocal": [
+            48.03,
+            13.810000000000002
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-far-lower",
+          "x": 42,
+          "y": 258,
+          "w": 72,
+          "h": 94,
+          "observed": 5193,
+          "filled": 0,
+          "sha256": "3b67c8696a1027e936396db1b2994aa7afa99c8a0b5f9793bd775383f3278fd1",
+          "group": "farElbow",
+          "pivot": [
+            83.77,
+            262.99
+          ],
+          "pivotLocal": [
+            41.769999999999996,
+            4.990000000000009
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hand-far",
+          "x": 45,
+          "y": 351,
+          "w": 44,
+          "h": 98,
+          "observed": 2831,
+          "filled": 0,
+          "sha256": "88b5782234a1ad77b659b4a506d34c2a2c8d31c517223843cfbeac8c8414c24f",
+          "group": "farWrist",
+          "pivot": [
+            67.91,
+            355.57
+          ],
+          "pivotLocal": [
+            22.909999999999997,
+            4.569999999999993
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-near-upper",
+          "x": 194,
+          "y": 181,
+          "w": 66,
+          "h": 87,
+          "observed": 3437,
+          "filled": 512,
+          "sha256": "7e1a2c545e067b4d9efba5608e2e56b64f0f93b0ce54e9771a9333eb3ddcf564",
+          "group": "nearShoulder",
+          "pivot": [
+            217.77,
+            194.39
+          ],
+          "pivotLocal": [
+            23.77000000000001,
+            13.389999999999986
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "arm-near-lower",
+          "x": 207,
+          "y": 258,
+          "w": 71,
+          "h": 94,
+          "observed": 4983,
+          "filled": 0,
+          "sha256": "23b7c97ad37552a42c1b2cb78d651c404f6b558421e2aef6ca68404134259be5",
+          "group": "nearElbow",
+          "pivot": [
+            232.68,
+            263.01
+          ],
+          "pivotLocal": [
+            25.680000000000007,
+            5.009999999999991
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hand-near",
+          "x": 231,
+          "y": 351,
+          "w": 44,
+          "h": 97,
+          "observed": 2773,
+          "filled": 0,
+          "sha256": "72b83e783d27e24375e88e4e7673bcd365e7c3c9b0d429f30410d5afe44fcb5d",
+          "group": "nearWrist",
+          "pivot": [
+            250.07,
+            355.69
+          ],
+          "pivotLocal": [
+            19.069999999999993,
+            4.689999999999998
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "face",
+          "x": 110,
+          "y": 49,
+          "w": 100,
+          "h": 116,
+          "observed": 429,
+          "filled": 8026,
+          "sha256": "6726dcc62f4e9edd206e1444f542d9f4031df8e72ca0c282f5dcf753453602c3",
+          "group": "head",
+          "pivot": [
+            160,
+            162
+          ],
+          "pivotLocal": [
+            50,
+            113
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hair",
+          "x": 73,
+          "y": 14,
+          "w": 168,
+          "h": 148,
+          "observed": 7550,
+          "filled": 8313,
+          "sha256": "f3e23587f1ef12e4db734de085f502d47ef08f267025975b43642596d4fcd07b",
+          "group": "head",
+          "pivot": [
+            160,
+            162
+          ],
+          "pivotLocal": [
+            87,
+            148
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        },
+        {
+          "id": "hat",
+          "x": 91,
+          "y": 9,
+          "w": 134,
+          "h": 97,
+          "observed": 9853,
+          "filled": 0,
+          "sha256": "9ba79438a6196b24ec2f55bb2d618073f991032663d7188f1e0d9d22536cb4f8",
+          "group": "head",
+          "pivot": [
+            160,
+            162
+          ],
+          "pivotLocal": [
+            69,
+            153
+          ],
+          "pivotEvidence": "visible source band or explicit neckline/waist"
+        }
+      ]
+    }
+  ]
+}

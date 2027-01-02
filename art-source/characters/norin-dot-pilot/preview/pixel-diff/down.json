@@ -1,0 +1,384 @@
+{
+  "width": 320,
+  "height": 800,
+  "pass": true,
+  "exact": false,
+  "box": [
+    0,
+    0,
+    320,
+    800
+  ],
+  "iou": 0.999980183304434,
+  "mae": 0.0032724099465564443,
+  "union": 100925,
+  "changed": 17,
+  "extra": 2,
+  "missing": 0,
+  "color": 9,
+  "peak": 227,
+  "worst": [
+    96,
+    90
+  ],
+  "centroidDelta": [
+    -0.001,
+    -0.005
+  ],
+  "hotspots": [
+    {
+      "box": [
+        96,
+        48,
+        144,
+        96
+      ],
+      "count": 4,
+      "score": 436
+    },
+    {
+      "box": [
+        96,
+        144,
+        144,
+        192
+      ],
+      "count": 6,
+      "score": 240
+    },
+    {
+      "box": [
+        48,
+        48,
+        96,
+        96
+      ],
+      "count": 1,
+      "score": 46
+    }
+  ],
+  "joints": {
+    "farKnee": {
+      "pivot": [
+        532.98,
+        null
+      ],
+      "box": [
+        485,
+        null,
+        320,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "farHip": {
+      "pivot": [
+        405.24,
+        null
+      ],
+      "box": [
+        357,
+        null,
+        320,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "nearKnee": {
+      "pivot": [
+        533.98,
+        null
+      ],
+      "box": [
+        486,
+        null,
+        320,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "nearHip": {
+      "pivot": [
+        405.17,
+        null
+      ],
+      "box": [
+        357,
+        null,
+        320,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "farAnkle": {
+      "pivot": [
+        671.74,
+        null
+      ],
+      "box": [
+        624,
+        null,
+        320,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "nearAnkle": {
+      "pivot": [
+        672.23,
+        null
+      ],
+      "box": [
+        624,
+        null,
+        320,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "body": {
+      "pivot": [
+        168,
+        null
+      ],
+      "box": [
+        120,
+        null,
+        216,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "farShoulder": {
+      "pivot": [
+        194.69,
+        null
+      ],
+      "box": [
+        147,
+        null,
+        243,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "farElbow": {
+      "pivot": [
+        263.06,
+        null
+      ],
+      "box": [
+        215,
+        null,
+        311,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "farWrist": {
+      "pivot": [
+        354.63,
+        null
+      ],
+      "box": [
+        307,
+        null,
+        320,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "nearShoulder": {
+      "pivot": [
+        194.57,
+        null
+      ],
+      "box": [
+        147,
+        null,
+        243,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "nearElbow": {
+      "pivot": [
+        263.07,
+        null
+      ],
+      "box": [
+        215,
+        null,
+        311,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "nearWrist": {
+      "pivot": [
+        355.76,
+        null
+      ],
+      "box": [
+        308,
+        null,
+        320,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    },
+    "head": {
+      "pivot": [
+        160,
+        null
+      ],
+      "box": [
+        112,
+        null,
+        208,
+        null
+      ],
+      "iou": null,
+      "mae": null,
+      "union": 0,
+      "changed": 0,
+      "extra": 0,
+      "missing": 0,
+      "color": 0,
+      "peak": 0,
+      "worst": null,
+      "centroidDelta": null,
+      "shift": null
+    }
+  }
+}

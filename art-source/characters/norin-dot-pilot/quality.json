@@ -1,0 +1,157 @@
+{
+  "scope": "static original-pixel extraction and candidate hidden fills; full dynamic and all-slot independent quality not yet certified",
+  "sourceHashes": {
+    "body-completion-five.png": "a4f79c94547b3a0d31d374053536192de01fabf6d2bfa432de121c8576771da7",
+    "head-completion-five.png": "4848407daba498cddf93b5b2ea8fd9061e363c0f54d634f26a7cf0d6c0072a39",
+    "original-five.png": "924f54954859a1697dbf5713624322613c7aeacd0a115ed89a5c6eb9ae839669"
+  },
+  "views": [
+    {
+      "direction": "down",
+      "referenceCore": 100923,
+      "visiblePixels": 105076,
+      "rawCorePixels": 100923,
+      "rawCoreRgbPreserved": 100923,
+      "visibleSourcePreserved": 105076,
+      "changedPixels": 17,
+      "contourIoU": 0.999980183304434,
+      "visibleRebuiltRgbaExact": 0.9998382123415432,
+      "visibleRgbPreservation": 1.0,
+      "fills": {
+        "hair": 2908,
+        "face": 3904,
+        "torso": 1693,
+        "leg-far-upper": 411,
+        "leg-near-upper": 446
+      },
+      "derivedUnderlap": {
+        "leg-far-lower-underlap": 474,
+        "arm-far-upper-underlap": 405,
+        "leg-near-lower-underlap": 467,
+        "arm-near-upper-underlap": 380
+      },
+      "parts": 16,
+      "emptyOwner": [
+        "pouch"
+      ]
+    },
+    {
+      "direction": "se",
+      "referenceCore": 100659,
+      "visiblePixels": 103954,
+      "rawCorePixels": 100659,
+      "rawCoreRgbPreserved": 100659,
+      "visibleSourcePreserved": 103954,
+      "changedPixels": 20,
+      "contourIoU": 0.9999006645541328,
+      "visibleRebuiltRgbaExact": 0.9998076072108817,
+      "visibleRgbPreservation": 1.0,
+      "fills": {
+        "hair": 3379,
+        "face": 4329,
+        "torso": 3389,
+        "leg-near-upper": 757,
+        "leg-far-upper": 113
+      },
+      "derivedUnderlap": {
+        "leg-far-lower-underlap": 456,
+        "arm-far-upper-underlap": 262,
+        "leg-near-lower-underlap": 505,
+        "arm-near-upper-underlap": 509
+      },
+      "parts": 17,
+      "emptyOwner": []
+    },
+    {
+      "direction": "right",
+      "referenceCore": 71053,
+      "visiblePixels": 73417,
+      "rawCorePixels": 71053,
+      "rawCoreRgbPreserved": 71053,
+      "visibleSourcePreserved": 73417,
+      "changedPixels": 174,
+      "contourIoU": 0.9993670708036795,
+      "visibleRebuiltRgbaExact": 0.9976299767083918,
+      "visibleRgbPreservation": 1.0,
+      "fills": {
+        "hair": 5535,
+        "face": 5032,
+        "torso": 8228,
+        "leg-near-upper": 586,
+        "leg-far-upper": 207
+      },
+      "derivedUnderlap": {
+        "arm-far-upper": 4327,
+        "arm-far-lower": 4745,
+        "hand-far": 3464,
+        "leg-far-upper": 7386,
+        "leg-far-lower": 7855,
+        "boot-far": 8019,
+        "leg-far-lower-underlap": 103,
+        "arm-far-upper-underlap": 0,
+        "leg-near-lower-underlap": 552,
+        "arm-near-upper-underlap": 611
+      },
+      "parts": 17,
+      "emptyOwner": [
+        "arm-far-upper",
+        "arm-far-lower",
+        "hand-far"
+      ]
+    },
+    {
+      "direction": "ne",
+      "referenceCore": 96326,
+      "visiblePixels": 99145,
+      "rawCorePixels": 96326,
+      "rawCoreRgbPreserved": 96326,
+      "visibleSourcePreserved": 99145,
+      "changedPixels": 59,
+      "contourIoU": 0.9999273353887038,
+      "visibleRebuiltRgbaExact": 0.9994049119975793,
+      "visibleRgbPreservation": 1.0,
+      "fills": {
+        "hair": 7210,
+        "face": 7113,
+        "torso": 7870,
+        "leg-far-upper": 1057,
+        "leg-near-upper": 680
+      },
+      "derivedUnderlap": {
+        "leg-far-lower-underlap": 465,
+        "arm-far-upper-underlap": 341,
+        "leg-near-lower-underlap": 486,
+        "arm-near-upper-underlap": 359
+      },
+      "parts": 17,
+      "emptyOwner": []
+    },
+    {
+      "direction": "up",
+      "referenceCore": 101886,
+      "visiblePixels": 105728,
+      "rawCorePixels": 101886,
+      "rawCoreRgbPreserved": 101886,
+      "visibleSourcePreserved": 105728,
+      "changedPixels": 56,
+      "contourIoU": 0.9999018607207348,
+      "visibleRebuiltRgbaExact": 0.9994703389830508,
+      "visibleRgbPreservation": 1.0,
+      "fills": {
+        "hair": 8313,
+        "face": 8026,
+        "torso": 7720,
+        "leg-far-upper": 1324,
+        "leg-near-upper": 729
+      },
+      "derivedUnderlap": {
+        "leg-far-lower-underlap": 480,
+        "arm-far-upper-underlap": 548,
+        "leg-near-lower-underlap": 483,
+        "arm-near-upper-underlap": 512
+      },
+      "parts": 17,
+      "emptyOwner": []
+    }
+  ]
+}
