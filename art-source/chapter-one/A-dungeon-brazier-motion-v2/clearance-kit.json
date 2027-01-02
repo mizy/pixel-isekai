@@ -1,0 +1,623 @@
+{
+  "schema": 1,
+  "seed": 20270102,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-df-ritual-brazier",
+        "label": "狮纹祭祀火盆",
+        "group": "原子 · 地牢设施",
+        "slot": "brazier",
+        "material": "青铜、铸铁、雕花石座",
+        "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/ritual-brazier-4x.png"
+      },
+      {
+        "id": "df-sh-ritual-brazier-ca",
+        "label": "ritual-brazier cast 独立阴影",
+        "group": "原子 · 地牢独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/shadows/ritual-brazier-cast-4x.png"
+      },
+      {
+        "id": "df-sh-ritual-brazier-co",
+        "label": "ritual-brazier contact 独立阴影",
+        "group": "原子 · 地牢独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/shadows/ritual-brazier-contact-4x.png"
+      },
+      {
+        "id": "dot-df-jade-chest",
+        "label": "翡翠锁纹宝箱",
+        "group": "原子 · 地牢设施",
+        "slot": "chest",
+        "material": "橡木、银铁、翡翠扣",
+        "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/jade-chest-4x.png"
+      },
+      {
+        "id": "df-sh-jade-chest-ca",
+        "label": "jade-chest cast 独立阴影",
+        "group": "原子 · 地牢独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/shadows/jade-chest-cast-4x.png"
+      },
+      {
+        "id": "df-sh-jade-chest-co",
+        "label": "jade-chest contact 独立阴影",
+        "group": "原子 · 地牢独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/shadows/jade-chest-contact-4x.png"
+      },
+      {
+        "id": "dot-df-rune-pillar",
+        "label": "古石符文柱",
+        "group": "原子 · 地牢设施",
+        "slot": "pillar",
+        "material": "古石、青绿镶嵌",
+        "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/rune-pillar-4x.png"
+      },
+      {
+        "id": "df-sh-rune-pillar-ca",
+        "label": "rune-pillar cast 独立阴影",
+        "group": "原子 · 地牢独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/shadows/rune-pillar-cast-4x.png"
+      },
+      {
+        "id": "df-sh-rune-pillar-co",
+        "label": "rune-pillar contact 独立阴影",
+        "group": "原子 · 地牢独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/shadows/rune-pillar-contact-4x.png"
+      },
+      {
+        "id": "dot-df-floor-lever",
+        "label": "石座机关拉杆",
+        "group": "原子 · 地牢设施",
+        "slot": "lever",
+        "material": "青铜、古石",
+        "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/floor-lever-4x.png"
+      },
+      {
+        "id": "df-sh-floor-lever-ca",
+        "label": "floor-lever cast 独立阴影",
+        "group": "原子 · 地牢独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/shadows/floor-lever-cast-4x.png"
+      },
+      {
+        "id": "df-sh-floor-lever-co",
+        "label": "floor-lever contact 独立阴影",
+        "group": "原子 · 地牢独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/shadows/floor-lever-contact-4x.png"
+      },
+      {
+        "id": "df-ground-cobble",
+        "label": "cobble 既有无缝地表",
+        "group": "原子 · 现有地表复用",
+        "slot": "ground-cobble",
+        "material": "已有实际地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/cobble-4x.png"
+      },
+      {
+        "id": "df-ground-earth",
+        "label": "earth 既有无缝地表",
+        "group": "原子 · 现有地表复用",
+        "slot": "ground-earth",
+        "material": "已有实际地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/earth-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-df-entry-clear-off",
+        "label": "火盆上方动效净空 · 无影",
+        "group": "原子 · 地牢设施组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-df-floor-lever",
+            "box": [
+              0.8,
+              0.8,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-df-rune-pillar",
+            "box": [
+              5.8,
+              0.25,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-df-jade-chest",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-df-ritual-brazier",
+            "box": [
+              5.7,
+              3.5,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-df-entry-clear-on",
+        "label": "火盆上方动效净空 · 阴影",
+        "group": "原子 · 地牢设施组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-ground-earth",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-sh-floor-lever-ca",
+            "box": [
+              1.2375,
+              3.20625,
+              2.4499999999999997,
+              0.7
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-sh-floor-lever-co",
+            "box": [
+              0.84375,
+              2.8125,
+              2.40625,
+              0.875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-df-floor-lever",
+            "box": [
+              0.8,
+              0.8,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-sh-rune-pillar-ca",
+            "box": [
+              6.434375,
+              2.7421875,
+              2.175,
+              0.8156249999999999
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-sh-rune-pillar-co",
+            "box": [
+              6.0718749999999995,
+              2.3343750000000005,
+              2.3109375,
+              0.90625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-df-rune-pillar",
+            "box": [
+              5.8,
+              0.25,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-sh-jade-chest-ca",
+            "box": [
+              1.6171875,
+              5.9921875,
+              2.7640625,
+              0.6796875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-sh-jade-chest-co",
+            "box": [
+              1.1640625,
+              5.584375,
+              2.8093749999999997,
+              0.90625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-df-jade-chest",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-sh-ritual-brazier-ca",
+            "box": [
+              6.121875,
+              5.8203125,
+              2.4046875,
+              0.7171875000000001
+            ],
+            "swap": false
+          },
+          {
+            "ref": "df-sh-ritual-brazier-co",
+            "box": [
+              5.7421875,
+              5.440625,
+              2.53125,
+              0.84375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-df-ritual-brazier",
+            "box": [
+              5.7,
+              3.5,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          }
+        ]
+      }
+    ]
+  }
+}

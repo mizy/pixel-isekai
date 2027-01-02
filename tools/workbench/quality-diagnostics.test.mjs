@@ -99,3 +99,12 @@ test('dungeon material supplemental diagnostics preserve 44 prior rows and fail 
  writeFileSync(p,readFileSync('art-source/'+paths[5]));writeFileSync(join(f.root,paths[6]),'wrong source');assert.match(row().summary,/PENDING/);
  }finally{f.clean();}
 });
+test('brazier optional dynamic evidence preserves candidate structural score and flags measured overlap, never a global pass',()=>{
+ const f=fixture();try{
+ const files=[...['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/ritual-brazier-4x.png'].map(x=>'scene-kit-v1/'+x),...['source/flame-atlas.png','preview/native-quality.json','preview/context-quality.json'].map(x=>'chapter-one/A-dungeon-brazier-motion-v2/'+x)];
+ for(const p of files){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const r=diagnosticRepository(f.root),row=()=>r.detail('props').rows.find(x=>x.id==='dot-df-ritual-brazier');assert.equal(row().score,100);assert.match(row().summary,/48帧.*REVIEW 119px/);
+ const file=join(f.root,files.at(-1)),value=JSON.parse(readFileSync(file));value.rows[4].maxNeighborChanged=0;writeFileSync(file,JSON.stringify(value));assert.match(row().summary,/PENDING/);assert.equal(row().score,100);
+ writeFileSync(file,readFileSync('art-source/'+files.at(-1)));writeFileSync(join(f.root,files[7]),'not original flame atlas');assert.match(row().summary,/PENDING/);
+ }finally{f.clean();}
+});
