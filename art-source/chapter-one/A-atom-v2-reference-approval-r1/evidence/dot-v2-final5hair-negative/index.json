@@ -1,0 +1,74 @@
+{
+  "run": "dot-v2-final5hair-negative",
+  "originalReportSha256": "01ae40404a4ef7efdea1a4fe046c2e9ba986ec70ac03330fb44e63b4a38be79e",
+  "reference": {
+    "digest": "99e6d512ad9692ca989d15c9ef7d4a2fbd284b01cdc637146273bfcde63d3eed",
+    "profile": "batch",
+    "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+    "bodyScope": [
+      "male",
+      "female",
+      "sturdy"
+    ],
+    "hosts": [
+      3,
+      2,
+      4
+    ],
+    "slots": [
+      "face",
+      "hair",
+      "hat",
+      "coat",
+      "skirt",
+      "socks",
+      "shoes"
+    ],
+    "pose": "真实 standard bare body · run .25 · eight directions",
+    "approval": [],
+    "referenceSource": "frozen native base textures, motions, standard landmark/region definitions and scoring rules",
+    "exclusions": "child not in this baseline; no original illustration library"
+  },
+  "receipts": [
+    {
+      "id": "dot-bain-hair",
+      "slot": "hair",
+      "file": "hair--dot-bain-hair.json.gz",
+      "sha256": "025f9dee3d2e4c31312b733cfee79c69bacc70d31b7831921b0af6bb8f939644",
+      "candidateScore": 91.66,
+      "candidateEligible": false
+    },
+    {
+      "id": "dot-farmer-hair",
+      "slot": "hair",
+      "file": "hair--dot-farmer-hair.json.gz",
+      "sha256": "b63b3078517da791e5b5d4649af2b4be4edb01b13578283acf7a6cbb79ee07d3",
+      "candidateScore": 90.38,
+      "candidateEligible": false
+    },
+    {
+      "id": "dot-forest_hunter-hair",
+      "slot": "hair",
+      "file": "hair--dot-forest_hunter-hair.json.gz",
+      "sha256": "60effc694597edcb4153e9b084d681d6ccca5eb4dd5fc180158d7e4d60cac46b",
+      "candidateScore": 88.85,
+      "candidateEligible": false
+    },
+    {
+      "id": "dot-ranger-hair",
+      "slot": "hair",
+      "file": "hair--dot-ranger-hair.json.gz",
+      "sha256": "5171ede9b1be8e0212518093c5da86e18367cf7edfdc9828fe215a6e2c045ba9",
+      "candidateScore": 90.28,
+      "candidateEligible": false
+    },
+    {
+      "id": "dot-tom-hair",
+      "slot": "hair",
+      "file": "hair--dot-tom-hair.json.gz",
+      "sha256": "794891f3c801afb5ca676bf34faaa0f98eaba0c01a24d5203a35fd7798889b65",
+      "candidateScore": 88.55,
+      "candidateEligible": false
+    }
+  ]
+}

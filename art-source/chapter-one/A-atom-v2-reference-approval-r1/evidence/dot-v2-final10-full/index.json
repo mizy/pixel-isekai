@@ -1,0 +1,114 @@
+{
+  "run": "dot-v2-final10-full",
+  "originalReportSha256": "e815b55e852316f4f624fd86da09eba187089047337a403d77795738f7c0a4ae",
+  "reference": {
+    "digest": "99e6d512ad9692ca989d15c9ef7d4a2fbd284b01cdc637146273bfcde63d3eed",
+    "profile": "full",
+    "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+    "bodyScope": [
+      "male",
+      "female",
+      "sturdy"
+    ],
+    "hosts": [
+      3,
+      2,
+      4
+    ],
+    "slots": [
+      "face",
+      "hair",
+      "hat",
+      "coat",
+      "skirt",
+      "socks",
+      "shoes"
+    ],
+    "pose": "真实 standard bare body · run .25 · eight directions",
+    "approval": [],
+    "referenceSource": "frozen native base textures, motions, standard landmark/region definitions and scoring rules",
+    "exclusions": "child not in this baseline; no original illustration library"
+  },
+  "receipts": [
+    {
+      "id": "dot-bain-face",
+      "slot": "face",
+      "file": "face--dot-bain-face.json.gz",
+      "sha256": "44581fc639c202dcc4f9ed985c79a0bb0c327fd890bcb4184ecb8d0325ea88a1",
+      "candidateScore": 98.39,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-farmer-face",
+      "slot": "face",
+      "file": "face--dot-farmer-face.json.gz",
+      "sha256": "7e2b722505b8f18fabd2b3996d8e5a4cea616a47dbbedcc91e7a50048da116fd",
+      "candidateScore": 96.71,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-forest_hunter-face",
+      "slot": "face",
+      "file": "face--dot-forest_hunter-face.json.gz",
+      "sha256": "8361a01004dd3dba2fabd9bd2c6be018c45cc2c715b0cf5e450a981bd0155862",
+      "candidateScore": 96.85,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-ranger-face",
+      "slot": "face",
+      "file": "face--dot-ranger-face.json.gz",
+      "sha256": "351e1ee21de0b587e6714b677cef2259c029d9c0bc23a8e0b7711ea1efc3ec3c",
+      "candidateScore": 98,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-tom-face",
+      "slot": "face",
+      "file": "face--dot-tom-face.json.gz",
+      "sha256": "ace3c31111c60f2efdb1380f5044e0cf2439abb043e60b22149be6b5019c59e7",
+      "candidateScore": 98.51,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-bain-hair",
+      "slot": "hair",
+      "file": "hair--dot-bain-hair.json.gz",
+      "sha256": "3aaa076d4dcbb3e40df12ec1916fd7ece97d80e287642114f72830eea350d159",
+      "candidateScore": 99.85,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-farmer-hair",
+      "slot": "hair",
+      "file": "hair--dot-farmer-hair.json.gz",
+      "sha256": "75f31452785a54dfd984b6b4ef4be52344bcadbadcd5a8b6d325e55f839b4f8b",
+      "candidateScore": 96.78,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-forest_hunter-hair",
+      "slot": "hair",
+      "file": "hair--dot-forest_hunter-hair.json.gz",
+      "sha256": "f3119bfc5b4df190fd806cc638108418a3c6267b56bae56f7435a2a226f34266",
+      "candidateScore": 100,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-ranger-hair",
+      "slot": "hair",
+      "file": "hair--dot-ranger-hair.json.gz",
+      "sha256": "cb6a53e9b642a72190c7e8b12bcb5ba543b4da48aa65efbfc1ee9198062d4309",
+      "candidateScore": 99.8,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-tom-hair",
+      "slot": "hair",
+      "file": "hair--dot-tom-hair.json.gz",
+      "sha256": "b2382fe1c6048ccdb021976663fe2b888c672837579643dffeed9ae1c8a80109",
+      "candidateScore": 99.44,
+      "candidateEligible": true
+    }
+  ]
+}

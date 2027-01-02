@@ -1,4 +1,24 @@
 {
   "schema": "atom-reference-approvals-v1",
-  "approved": []
+  "approved": [
+    {
+      "digest": "99e6d512ad9692ca989d15c9ef7d4a2fbd284b01cdc637146273bfcde63d3eed",
+      "slots": [
+        "face",
+        "hair"
+      ],
+      "profiles": [
+        "batch",
+        "full"
+      ],
+      "bodyScope": [
+        "male",
+        "female",
+        "sturdy"
+      ],
+      "approvedBy": "zhuang miao",
+      "approvedAt": "2027-01-02T01:49:39Z",
+      "evidence": "Owner approved exact three adult native face/hair standard (99e6d512), response to original approval question on 2027-01-02 09:49:39 +08:00. Original image at commit 20f48985; not approval of 8d3589dd or quick, children, other slots, or runtime assets."
+    }
+  ]
 }

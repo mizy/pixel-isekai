@@ -1,0 +1,42 @@
+{
+  "run": "dot-v2-aila-repaired-full",
+  "originalReportSha256": "15e59a4b753d836669b62b49c162f897ecca9c07478b47e8666ae7448129c9e3",
+  "reference": {
+    "digest": "99e6d512ad9692ca989d15c9ef7d4a2fbd284b01cdc637146273bfcde63d3eed",
+    "profile": "full",
+    "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+    "bodyScope": [
+      "male",
+      "female",
+      "sturdy"
+    ],
+    "hosts": [
+      3,
+      2,
+      4
+    ],
+    "slots": [
+      "face",
+      "hair",
+      "hat",
+      "coat",
+      "skirt",
+      "socks",
+      "shoes"
+    ],
+    "pose": "真实 standard bare body · run .25 · eight directions",
+    "approval": [],
+    "referenceSource": "frozen native base textures, motions, standard landmark/region definitions and scoring rules",
+    "exclusions": "child not in this baseline; no original illustration library"
+  },
+  "receipts": [
+    {
+      "id": "dot-aila-hair",
+      "slot": "hair",
+      "file": "hair--dot-aila-hair.json.gz",
+      "sha256": "8629c38540259e632ea35639f90f4b9535e499ad68311735acd020f81d506e7c",
+      "candidateScore": 95.01,
+      "candidateEligible": true
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "run": "dot-v2-fresh-final-full",
+  "originalReportSha256": "ad7573396703ca5c91f8456b7be19222da415d4f4ed6d58defe574b9d7a91a41",
+  "reference": {
+    "digest": "99e6d512ad9692ca989d15c9ef7d4a2fbd284b01cdc637146273bfcde63d3eed",
+    "profile": "full",
+    "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+    "bodyScope": [
+      "male",
+      "female",
+      "sturdy"
+    ],
+    "hosts": [
+      3,
+      2,
+      4
+    ],
+    "slots": [
+      "face",
+      "hair",
+      "hat",
+      "coat",
+      "skirt",
+      "socks",
+      "shoes"
+    ],
+    "pose": "真实 standard bare body · run .25 · eight directions",
+    "approval": [],
+    "referenceSource": "frozen native base textures, motions, standard landmark/region definitions and scoring rules",
+    "exclusions": "child not in this baseline; no original illustration library"
+  },
+  "receipts": [
+    {
+      "id": "dot-creek_bridgekeeper-face",
+      "slot": "face",
+      "file": "face--dot-creek_bridgekeeper-face.json.gz",
+      "sha256": "6d5d1a592491b0062a2377e5cf9fd4f45ee2e790affe060129d1b2061bf25609",
+      "candidateScore": 96.86,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-south_keeper-face",
+      "slot": "face",
+      "file": "face--dot-south_keeper-face.json.gz",
+      "sha256": "2c706786b89d09882fa04962e18b984ec83f331bc643012845728bcd7416367d",
+      "candidateScore": 96.67,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-creek_bridgekeeper-hair",
+      "slot": "hair",
+      "file": "hair--dot-creek_bridgekeeper-hair.json.gz",
+      "sha256": "da536fb213693297622c08720eb95ca29170e70721e636e70a5f5e24f86b0654",
+      "candidateScore": 97.86,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-south_keeper-hair",
+      "slot": "hair",
+      "file": "hair--dot-south_keeper-hair.json.gz",
+      "sha256": "9a6a08db171c5a5e870c51638a4688a55b6239250d5b3cd9da524058cfb90153",
+      "candidateScore": 97.91,
+      "candidateEligible": true
+    }
+  ]
+}
