@@ -15,15 +15,22 @@ for(const [i,d]of dirs.entries()){
   atlas[slot].getContext('2d').drawImage(img,0,0,w,h,...uv);ys[slot]+=h+3;
   return{uv,box:[((x-center)*uniform-ax)/sx,((y-foot)*uniform-ay)/sy,w*uniform/sx,h*uniform/sy],mode:'replace',...(anchor.rotation?{restAngle:anchor.rotation}:{}),...extra};
  }
- for(const s of ['face','hair',...(config.hasHat?['hat']:[])]){const t=await source(s);map[s].head=put(s,t.im,t.rect,p('head'));}
- const neck=await source('neck'),coatRaw=await source('coat'),skirtRaw=await source('skirt');
+ for(const s of ['face','hair',...(config.hasHat?['hat']:[])]){
+  let t=await source(s);
+  // Decorative goggles are integral to this particular hairstyle rather
+  // than a wearable helmet. Preserve separately authored source layers,
+  // combine at their actual source offsets for the single hair slot.
+  if(s==='hair'&&config.mergeHeadwearIntoHair){const q=await source('hat');const x=Math.min(t.rect[0],q.rect[0]),y=Math.min(t.rect[1],q.rect[1]);const r=Math.max(t.rect[0]+t.rect[2],q.rect[0]+q.rect[2]),b=Math.max(t.rect[1]+t.rect[3],q.rect[1]+q.rect[3]);const c=createCanvas(r-x,b-y),g=c.getContext('2d');g.drawImage(t.im,t.rect[0]-x,t.rect[1]-y);g.drawImage(q.im,q.rect[0]-x,q.rect[1]-y);t={im:c,rect:[x,y,r-x,b-y]};}
+  map[s].head=put(s,t.im,t.rect,p('head'));
+ }
+ const neck=list.neck?await source('neck'):null,coatRaw=await source('coat'),skirtRaw=await source('skirt');
  // Real cloth at the central waist seam supports dynamic torso/pelvis divergence.
  function waistUnderlap(t,up){const pad=26,src=createCanvas(t.im.width,t.im.height),sg=src.getContext('2d');sg.drawImage(t.im,0,0);const a=sg.getImageData(0,0,src.width,src.height).data,c=createCanvas(src.width,src.height+pad),g=c.getContext('2d'),dy=up?pad:0;g.drawImage(src,0,dy);const x0=Math.round(center-t.rect[0]);for(let x=Math.max(0,x0-22);x<Math.min(src.width,x0+23);x++){let at=-1;for(let y=0;y<src.height;y++)if(a[(y*src.width+x)*4+3]>=128){if(at<0||!up)at=y;}if(at<0)continue;const from=up?at:at-2;if(from<0||from+3>src.height)continue;g.drawImage(src,x,from,1,3,x,up?at+dy-pad:at+dy,1,pad);}return{im:c,rect:[t.rect[0],t.rect[1]-dy,t.rect[2],t.rect[3]+pad]};}
  const coat=waistUnderlap(coatRaw,false),skirt=waistUnderlap(skirtRaw,true);
  // Extend only the actual source neck's inner skin under the head.
  function neckUnderlap(t){const pad=26,c=createCanvas(t.im.width,t.im.height+pad),g=c.getContext('2d'),src=createCanvas(t.im.width,t.im.height),sg=src.getContext('2d');sg.drawImage(t.im,0,0);const a=sg.getImageData(0,0,src.width,src.height).data;g.drawImage(t.im,0,pad);for(let x=Math.round(src.width*.18);x<Math.round(src.width*.82);x++){let y=0;while(y<src.height&&a[(y*src.width+x)*4+3]<128)y++;if(y+2>=src.height)continue;g.drawImage(src,x,y,1,2,x,y,1,pad+1);}return{im:c,rect:[t.rect[0],t.rect[1]-pad,t.rect[2],t.rect[3]+pad]};}
- const neckCap=neckUnderlap(neck);
- map.coat.body={...put('coat',coat.im,coat.rect,p('body')),under:[{...put('coat',neckCap.im,neckCap.rect,p('body')),tag:'neck'}]};
+ const neckCap=neck?neckUnderlap(neck):null;
+ map.coat.body={...put('coat',coat.im,coat.rect,p('body')),...(neckCap?{under:[{...put('coat',neckCap.im,neckCap.rect,p('body')),tag:'neck'}]}:{})};
  map.skirt.skirt=put('skirt',skirt.im,skirt.rect,p('skirt'),{aligned:true});
  const armN=p('nearArm').x>p('farArm').x?1:0,legN=p('near').x>p('far').x?1:0;
  for(const side of ['far','near']){

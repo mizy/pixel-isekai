@@ -19,3 +19,7 @@
 [原画+分区+重拼](preview/original-zone-reassembled.png) · [完整独立层](preview/completed-parts.png) · [五向原生站姿](preview/native-standing.png) · [原八向动作](preview/old-native-eight.png) · [新八向动作](preview/native-eight.png) · [真实步行](preview/native-walk.gif) · [头饰/发型卸载原生近景](preview/native-head-variants.png) · [V2 单件质量](preview/quality.md)。
 
 复现：从仓库根目录 `D=art-source/characters/dot-geln-redesign`，执行 `python $D/semantic-refine.py`、`pnpm character:split dot-geln-redesign --auto`、`python tools/workbench/dot-character-batch/complete.py $D`、`python tools/workbench/dot-character-batch/preview-board.py $D`、`node tools/workbench/dot-character-batch/calibrate.mjs $D`、`node tools/workbench/dot-character-batch/pack.mjs $D`、现有 pack-parts.mjs 与 appearance.mjs、native-standing.mjs、native-motion.mjs、native-head-variants.mjs 及 $D/portrait-check.mjs。所有正式登记身份/属性/玩法保持不变。
+
+## 21:29 用户决定：护目镜属于发型，不占帽槽
+
+保留全部真实原画、独立护目镜图层及分件资料；将护目镜与棕发原坐标精确复合成 **单一 hair 原子**。最终角色候选为六槽（face/hair/coat/skirt/socks/shoes）；独立帽槽资源移出活跃目录并留在 [独立原始配件归档](preview/goggles-before-merge)，并无另一个活跃头饰候选。无需专门摘下护目镜，只有换下完整发型时随发型移除。真实合并前后站姿全帧像素97.33%完全一致、RGB平均绝对误差0.053（仅独立层采样复合差异）；120原生动作118帧轮廓边界完全一致，另2帧仅采样边界差；0断裂、0空、0裁切、0非有限、0槽缺。前後实际站姿比例不变，实际头像说话465px/停顿0/眨眼通过。新 Full 六槽100%覆盖、0硬失败，头发候选92.85；其它角色专属部件的跨体型诊断仍不冒称正式通用资格。[合并对照](preview/goggles-merge-regression.json) · [新六槽实测分](preview/goggles-integrated-quality/quality.md)。

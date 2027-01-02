@@ -12,14 +12,15 @@
     "age": "adult",
     "status": "candidate",
     "constrainOccludedScalp": true,
-    "hasHat": true,
+    "hasHat": false,
     "compareOriginal": true,
     "allowIdentityJawVariation": true,
     "fillOriginalForegroundGaps": true,
     "restoreRearNape": true,
     "identityHeadRefinement": true,
     "rearShoulderInward": 12,
-    "identityScalpDetail": true
+    "identityScalpDetail": true,
+    "mergeHeadwearIntoHair": true
   },
   "bodyProfile": {
     "base": "male",
