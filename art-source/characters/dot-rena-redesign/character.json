@@ -1,0 +1,43 @@
+{
+  "id": "dot-rena-redesign",
+  "name": "芮娜",
+  "role": "补网人·南方河湾",
+  "body": "female",
+  "standard": "F0",
+  "host": "river_netmender",
+  "targetHeads": 3.5,
+  "ratioTolerance": 0.08,
+  "gender": "female",
+  "age": "adult",
+  "status": "candidate",
+  "constrainOccludedScalp": true,
+  "hasHat": false,
+  "compareOriginal": true,
+  "fillOriginalForegroundGaps": true,
+  "fillOriginalMatteHoles": true,
+  "matteRecoveryMax": 215,
+  "allowIdentityJawVariation": true,
+  "identityHeadRefinement": true,
+  "pruneHiddenOnlyComponents": true,
+  "preserveBaldSourceTexture": true,
+  "rearChinFromNeck": true,
+  "useSemanticHeadOwnership": true,
+  "disableNearestSkinBlend": true,
+  "neckAnchors": {
+    "right": [
+      843,
+      291,
+      53,
+      31
+    ],
+    "up": [
+      1535,
+      292,
+      65,
+      29
+    ]
+  },
+  "fillHiddenCollar": true,
+  "identityScalpDetail": true,
+  "registerBaldFeatures": true
+}
