@@ -1,0 +1,1958 @@
+{
+  "schema": "scene-shared-static-atlas-v1",
+  "scope": "legacy static L2 texture candidate only; all 48 prior source bytes preserved; no formal runtime registration, dynamic L1 separate",
+  "sets": [
+    {
+      "density": 1,
+      "atlas": "props-1x.png",
+      "atlasSha256": "7acbbc5ca6ca2a672eb29adc80b67bacb42466921354a2a7af68ee4ea1ec07e7",
+      "size": [
+        476,
+        476
+      ],
+      "paddingPx": 2,
+      "rgba8Bytes": 906304,
+      "originalRgba8Bytes": 786432,
+      "count": 48,
+      "nativeRgbaBytesExact": true,
+      "frames": [
+        {
+          "id": "dot-at-cloth-display-rack",
+          "source": "art-source/scene-kit-v1/dot-artisan-textiles-v2/cloth-display-rack-1x.png",
+          "sourceSha256": "08d37078470f0a3a43b7937ec847d83f3760fcdc00dd45b424acbbd68cacac20",
+          "frame": [
+            2,
+            2,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木架、刺绣布卷"
+        },
+        {
+          "id": "dot-at-hand-loom",
+          "source": "art-source/scene-kit-v1/dot-artisan-textiles-v2/hand-loom-1x.png",
+          "sourceSha256": "aeaa06ce9d6a1d9e6f063a6ad905c580cc5ada56e2c755e69107d68a0f6cd740",
+          "frame": [
+            70,
+            2,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木织机、靛蓝经线"
+        },
+        {
+          "id": "dot-at-leather-tool-chest",
+          "source": "art-source/scene-kit-v1/dot-artisan-textiles-v2/leather-tool-chest-1x.png",
+          "sourceSha256": "d8e9cdae3e4b243abd032d7443d84bd8d707977ee4aaafe257b7d307cae23abe",
+          "frame": [
+            138,
+            2,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木箱、皮料与工具"
+        },
+        {
+          "id": "dot-at-tailor-mannequin",
+          "source": "art-source/scene-kit-v1/dot-artisan-textiles-v2/tailor-mannequin-1x.png",
+          "sourceSha256": "469c9fe7c63233e5cd1d4fc84c3f9f6650a1a634d25ef5b76efad8412748c000",
+          "frame": [
+            206,
+            2,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "苔绿色绣边短衣、木制支架"
+        },
+        {
+          "id": "dot-craft-weaver-loom",
+          "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/weaver-loom-1x.png",
+          "sourceSha256": "1bc242177dc8b03dc8a9c8f6530afdb078cc3ddbc809db9f3f5c6229adb09332",
+          "frame": [
+            274,
+            2,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "蜂蜜木、青织物、金属"
+        },
+        {
+          "id": "dot-craft-merchant-scale-counter",
+          "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/merchant-scale-counter-1x.png",
+          "sourceSha256": "d451b34b17cfaa175eca9154fb427eac82c946b568da8e0a2f137d558504cede",
+          "frame": [
+            342,
+            2,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "深橡木、黄铜、织物"
+        },
+        {
+          "id": "dot-craft-ceramic-workbench",
+          "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/ceramic-workbench-1x.png",
+          "sourceSha256": "0a8e071ca73090c71c755f89f9f81f8058cafdcaab5cb0b58981f6dcba44aefd",
+          "frame": [
+            410,
+            2,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "蓝灰石、蜂蜜木、陶土"
+        },
+        {
+          "id": "dot-craft-reagent-cabinet",
+          "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/reagent-cabinet-1x.png",
+          "sourceSha256": "6613b7e7117519ce9e20603216ceccaebcf446582f333d69063212afe6ba763f",
+          "frame": [
+            2,
+            70,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "橡木、玻璃、布帘"
+        },
+        {
+          "id": "dot-df-ritual-brazier",
+          "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/ritual-brazier-1x.png",
+          "sourceSha256": "dff6db2cd811f9d79aed4642dba133e0219de0fcfb172620578bab7cd9e7f471",
+          "frame": [
+            70,
+            70,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "青铜、铸铁、雕花石座"
+        },
+        {
+          "id": "dot-df-jade-chest",
+          "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/jade-chest-1x.png",
+          "sourceSha256": "3e5e77f73fd1863af07b3f96be6897263895c9f36901f97fa41e73c24ca0b446",
+          "frame": [
+            138,
+            70,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "橡木、银铁、翡翠扣"
+        },
+        {
+          "id": "dot-df-rune-pillar",
+          "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/rune-pillar-1x.png",
+          "sourceSha256": "786c6465334bc0e99139e7d4c13a8ca2286f1f2cb5a5155ed87410fc2e863dc4",
+          "frame": [
+            206,
+            70,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "古石、青绿镶嵌"
+        },
+        {
+          "id": "dot-df-floor-lever",
+          "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/floor-lever-1x.png",
+          "sourceSha256": "9712987544341ea43277440a3608b522eba10e2b9ef50af83283bb2f20f97294",
+          "frame": [
+            274,
+            70,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "青铜、古石"
+        },
+        {
+          "id": "dot-fl-moss-monument",
+          "source": "art-source/scene-kit-v1/dot-forest-landmarks-v2/moss-monument-1x.png",
+          "sourceSha256": "0d50666ef836b4c9095126eebc0b60980664caa02db66381962f0ab5bb9c8452",
+          "frame": [
+            342,
+            70,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "风化灰石、青纹、苔藓"
+        },
+        {
+          "id": "dot-fl-broken-arch",
+          "source": "art-source/scene-kit-v1/dot-forest-landmarks-v2/broken-arch-1x.png",
+          "sourceSha256": "b5453f7a3632f962c2a86485820144a1795fc0c793573e592608dd59ee43d9aa",
+          "frame": [
+            410,
+            70,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "浅灰石灰岩、雕纹、苔藓"
+        },
+        {
+          "id": "dot-fl-hollow-stump",
+          "source": "art-source/scene-kit-v1/dot-forest-landmarks-v2/hollow-stump-1x.png",
+          "sourceSha256": "86531e486853ff5d26c644697ad9dedfff9bf706f812745ea8eb555443bd9029",
+          "frame": [
+            2,
+            138,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "古木、蕨类、苔藓"
+        },
+        {
+          "id": "dot-fl-crystal-outcrop",
+          "source": "art-source/scene-kit-v1/dot-forest-landmarks-v2/crystal-outcrop-1x.png",
+          "sourceSha256": "f641c77ade34b65390f425f8647faab834aa709a394b77f7e5c7da0d202a03f2",
+          "frame": [
+            70,
+            138,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "页岩、紫晶、青晶、苔藓"
+        },
+        {
+          "id": "dot-mw-ore-minecart",
+          "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/ore-minecart-1x.png",
+          "sourceSha256": "6f1c49c53b8f0111f490c5411a0623da7b04748a4ca080ce4bbe8b82f8087e3b",
+          "frame": [
+            138,
+            138,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木车、矿石、铁轮"
+        },
+        {
+          "id": "dot-mw-ore-washing-trough",
+          "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/ore-washing-trough-1x.png",
+          "sourceSha256": "f0b2989726945f21f7065fd3e15f6e918cac1bf6ae7195c6fe26a789b7039700",
+          "frame": [
+            206,
+            138,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木槽、清水、浅砾石"
+        },
+        {
+          "id": "dot-mw-wooden-crank-winch",
+          "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/wooden-crank-winch-1x.png",
+          "sourceSha256": "83e1041b06f54d9f8a2e9247cbf720942c7c222b3681daafe3c222675f714aeb",
+          "frame": [
+            274,
+            138,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木架、轴轮、麻绳"
+        },
+        {
+          "id": "dot-mw-ore-sorting-sieve",
+          "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/ore-sorting-sieve-1x.png",
+          "sourceSha256": "bed34e3f0933d52f826aa65505466d2747459f36c19e569b73e876365cd545a0",
+          "frame": [
+            342,
+            138,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木框、筛网、矿石"
+        },
+        {
+          "id": "dot-rs-split-rail-fence",
+          "source": "art-source/scene-kit-v1/dot-roadside-structure-v2/split-rail-fence-1x.png",
+          "sourceSha256": "1c8b9dba2c858a83e76bf78bea09fa08209f53a5164a73fb9b15ca6da1e5b449",
+          "frame": [
+            410,
+            138,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "旧栗木、雕花木柱、双横木"
+        },
+        {
+          "id": "dot-rs-moss-stone-wall",
+          "source": "art-source/scene-kit-v1/dot-roadside-structure-v2/moss-stone-wall-1x.png",
+          "sourceSha256": "507b7a0db135a063bbb02c5001e532b2c591daeb8e9471936e0e140a569e9c71",
+          "frame": [
+            2,
+            206,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "灰石、石缝、青苔"
+        },
+        {
+          "id": "dot-rs-plank-footbridge",
+          "source": "art-source/scene-kit-v1/dot-roadside-structure-v2/plank-footbridge-1x.png",
+          "sourceSha256": "8a15fd794ac9c21425b4bd29259a296244824594d3c44ecfe2748e7aaeae8790",
+          "frame": [
+            70,
+            206,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "深木栈板、侧栏木架"
+        },
+        {
+          "id": "dot-rs-bell-shrine",
+          "source": "art-source/scene-kit-v1/dot-roadside-structure-v2/bell-shrine-1x.png",
+          "sourceSha256": "014a4d6bf92417498ae410fa4f06cf7a433f9f72c18973beecb61226a7a5f66d",
+          "frame": [
+            138,
+            206,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木檐、青铜铃、石座与细花"
+        },
+        {
+          "id": "dot-tp-scribe-kit",
+          "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/scribe-kit-1x.png",
+          "sourceSha256": "9bb637f357660b07eedc523a7f2c949909624e1f822e85c9fb4e0b27e128ec3b",
+          "frame": [
+            206,
+            206,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "皮革、黄铜、羽毛、木"
+        },
+        {
+          "id": "dot-tp-potion-rack",
+          "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/potion-rack-1x.png",
+          "sourceSha256": "0fc57394d8347ea5d57edc7e4949dd74512606198e03a7987d3e6b2bbf03a913",
+          "frame": [
+            274,
+            206,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木、玻璃、软木"
+        },
+        {
+          "id": "dot-tp-bread-honey",
+          "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/bread-honey-1x.png",
+          "sourceSha256": "cdfbc7d339d4ca70bcbcf34071ef969ac1195f8adc4efd1da00d0da1cf2932f1",
+          "frame": [
+            342,
+            206,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "面包、蜂蜜、木、布"
+        },
+        {
+          "id": "dot-tp-tea-service",
+          "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/tea-service-1x.png",
+          "sourceSha256": "221efea5e4c5adea8bff9588518bbfc8ac99e1f002ff55d5d0676eb727b885c0",
+          "frame": [
+            410,
+            206,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "釉瓷、黄铜、茶"
+        },
+        {
+          "id": "dot-tg-carved-fountain",
+          "source": "art-source/scene-kit-v1/dot-town-garden-v2/carved-fountain-1x.png",
+          "sourceSha256": "60045687cb16bae1c2c0e6a2afbc1ebbd6f062ae10d58da00223e1453e41717b",
+          "frame": [
+            2,
+            274,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "雕刻砂岩、青绿泉水、蔷薇"
+        },
+        {
+          "id": "dot-tg-floral-planter",
+          "source": "art-source/scene-kit-v1/dot-town-garden-v2/floral-planter-1x.png",
+          "sourceSha256": "fe4271b8979ae3d57c7ef071f0f41fd061651469cae85ea5360e7307605ba306",
+          "frame": [
+            70,
+            274,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "雕花木材、黄铜、薰衣草"
+        },
+        {
+          "id": "dot-tg-brass-sundial",
+          "source": "art-source/scene-kit-v1/dot-town-garden-v2/brass-sundial-1x.png",
+          "sourceSha256": "8c3941f70213cbf2d9741663836c362c3b5d60f6d8d892d708c9007a2b04c4ca",
+          "frame": [
+            138,
+            274,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "黄铜、石板、雕刻基座"
+        },
+        {
+          "id": "dot-tg-songbird-post",
+          "source": "art-source/scene-kit-v1/dot-town-garden-v2/songbird-post-1x.png",
+          "sourceSha256": "a2bdda909a2ec06d86438c1f5b9895187db866a4e97147ceaba62c2423a041e6",
+          "frame": [
+            206,
+            274,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "红瓦、橡木、藤蔓、石脚"
+        },
+        {
+          "id": "dot-ts-stone-stairs",
+          "source": "art-source/scene-kit-v1/dot-travel-structures-v2/stone-stairs-1x.png",
+          "sourceSha256": "00322b207167ac209ac1f4a4ccbc827273e66aa5b62dd12c83620ef31fe6db13",
+          "frame": [
+            274,
+            274,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "青灰石阶、苔藓短护墙"
+        },
+        {
+          "id": "dot-ts-iron-garden-gate",
+          "source": "art-source/scene-kit-v1/dot-travel-structures-v2/iron-garden-gate-1x.png",
+          "sourceSha256": "dbf936c0a303d78bdabf85171680b911de080155c98384e12560aeaf39af99ac",
+          "frame": [
+            342,
+            274,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "黑铁镂纹、砂岩立柱"
+        },
+        {
+          "id": "dot-ts-wayfarer-shelter",
+          "source": "art-source/scene-kit-v1/dot-travel-structures-v2/wayfarer-shelter-1x.png",
+          "sourceSha256": "078ca41a472c782c568d0d933068843eb3ebb990ca0fac1f6f52847aa08876d6",
+          "frame": [
+            410,
+            274,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木瓦、梁柱、旅人木凳"
+        },
+        {
+          "id": "dot-ts-mill-waterwheel",
+          "source": "art-source/scene-kit-v1/dot-travel-structures-v2/mill-waterwheel-1x.png",
+          "sourceSha256": "2947170c05a6fa148d10720fc3bb957be191c655f210f45509a1d6390e4816d6",
+          "frame": [
+            2,
+            342,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木轮、铁轴、石基"
+        },
+        {
+          "id": "dot-vs-herb-rack",
+          "source": "art-source/scene-kit-v1/dot-village-supply-v2/herb-rack-1x.png",
+          "sourceSha256": "d7ba59307b8f98d43f1526b051411632d0d1d93b67445754e464f2e5d7cf9893",
+          "frame": [
+            70,
+            342,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "蜂蜜橡木、鼠尾草、薰衣草"
+        },
+        {
+          "id": "dot-vs-supply-cart",
+          "source": "art-source/scene-kit-v1/dot-village-supply-v2/supply-cart-1x.png",
+          "sourceSha256": "2b6f23c45eb778c4049c62201019c018571b87a6a7ec113cf8a4eac4074ff82e",
+          "frame": [
+            138,
+            342,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "深橡木、麻布、编织"
+        },
+        {
+          "id": "dot-vs-prayer-stone",
+          "source": "art-source/scene-kit-v1/dot-village-supply-v2/prayer-stone-1x.png",
+          "sourceSha256": "02f8102d6602674fdaee1f3ffb071d7740b82b05ffdd0bff87fe2b439dda94e8",
+          "frame": [
+            206,
+            342,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "青灰石、绿玻璃、苔藓"
+        },
+        {
+          "id": "dot-vs-apple-baskets",
+          "source": "art-source/scene-kit-v1/dot-village-supply-v2/apple-baskets-1x.png",
+          "sourceSha256": "95bed6072c40623728f678d58a7bc79fe8d0b9f7058ba659f4fb31fc30b615db",
+          "frame": [
+            274,
+            342,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "藤编、苹果、麻布"
+        },
+        {
+          "id": "dot-wh-guild-notice",
+          "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/guild-notice-1x.png",
+          "sourceSha256": "fdebfbfcfc4fcaa5c45e1da7baccf97c86af93559521817146b77aafa7715874",
+          "frame": [
+            342,
+            342,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            5
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "oak, brass, paper"
+        },
+        {
+          "id": "dot-wh-herb-garland",
+          "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/herb-garland-1x.png",
+          "sourceSha256": "f43540f47528c1e3c62abb8cb2543c10b1543950bfd7e304c1dd1ff5677bdfd1",
+          "frame": [
+            410,
+            342,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            5
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "herbs, cord, oak"
+        },
+        {
+          "id": "dot-wh-scribe-scroll",
+          "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/scribe-scroll-1x.png",
+          "sourceSha256": "b104014f28132df4435364fe9371404dd031e5c0ee8ff03cfb98e0ee9607bf5a",
+          "frame": [
+            2,
+            410,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            5
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "parchment, carved wood"
+        },
+        {
+          "id": "dot-wh-brass-lantern",
+          "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/brass-lantern-1x.png",
+          "sourceSha256": "93f2321d49be65a59d37c03b33cc7022e9a26235c0dec86c7e4c5f72ca804219",
+          "frame": [
+            70,
+            410,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            5
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "brass, honey glass"
+        },
+        {
+          "id": "dot-we-redcap-cluster",
+          "source": "art-source/scene-kit-v1/dot-wild-ecology-v2/redcap-cluster-1x.png",
+          "sourceSha256": "e9d0e1b449ae601576271d40793538f3cdc5881527b8e270d473a578597807b4",
+          "frame": [
+            138,
+            410,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "红伞菌、苔藓、树根"
+        },
+        {
+          "id": "dot-we-moonbell-flowers",
+          "source": "art-source/scene-kit-v1/dot-wild-ecology-v2/moonbell-flowers-1x.png",
+          "sourceSha256": "2fa3c8a81ff1d14f0bb5cfa025fb859db6237a7579d1d2fa07e7947c8a59a159",
+          "frame": [
+            206,
+            410,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "蓝铃花、青绿叶、细根"
+        },
+        {
+          "id": "dot-we-cattail-reeds",
+          "source": "art-source/scene-kit-v1/dot-wild-ecology-v2/cattail-reeds-1x.png",
+          "sourceSha256": "f8cb38cefc3a8e117e426df78fa8565bd66cb78dc3a60cb141eb45774dc805f0",
+          "frame": [
+            274,
+            410,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "绿叶、香蒲籽穗、细根"
+        },
+        {
+          "id": "dot-we-moss-fallen-log",
+          "source": "art-source/scene-kit-v1/dot-wild-ecology-v2/moss-fallen-log-1x.png",
+          "sourceSha256": "5f5300a7d268a6e0abbafea82607d6801f96a2123b8afb1124fb7c7082182235",
+          "frame": [
+            342,
+            410,
+            64,
+            64
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木纹、苔藓、蕨叶与木耳"
+        }
+      ]
+    },
+    {
+      "density": 4,
+      "atlas": "props-4x.png",
+      "atlasSha256": "41903bbac0d6638cca9deac9f97f65c8813a30807166cec50ea3a27255d3f731",
+      "size": [
+        1820,
+        1820
+      ],
+      "paddingPx": 2,
+      "rgba8Bytes": 13249600,
+      "originalRgba8Bytes": 12582912,
+      "count": 48,
+      "nativeRgbaBytesExact": true,
+      "frames": [
+        {
+          "id": "dot-at-cloth-display-rack",
+          "source": "art-source/scene-kit-v1/dot-artisan-textiles-v2/cloth-display-rack-4x.png",
+          "sourceSha256": "0d6d08c70a60b813dacc435fd274b941a2c7701b4ae9dfceb9ed2fc9e3dd6dd7",
+          "frame": [
+            2,
+            2,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木架、刺绣布卷"
+        },
+        {
+          "id": "dot-at-hand-loom",
+          "source": "art-source/scene-kit-v1/dot-artisan-textiles-v2/hand-loom-4x.png",
+          "sourceSha256": "f4ba7a61be655e7d691164096ee25827a6f2fe1f3a46d517fc5b59a325710232",
+          "frame": [
+            262,
+            2,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木织机、靛蓝经线"
+        },
+        {
+          "id": "dot-at-leather-tool-chest",
+          "source": "art-source/scene-kit-v1/dot-artisan-textiles-v2/leather-tool-chest-4x.png",
+          "sourceSha256": "88cc2a0a38ef512cd3f190a449208b7e8e8822733c9e042bf1c8b9a0e2259bc5",
+          "frame": [
+            522,
+            2,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木箱、皮料与工具"
+        },
+        {
+          "id": "dot-at-tailor-mannequin",
+          "source": "art-source/scene-kit-v1/dot-artisan-textiles-v2/tailor-mannequin-4x.png",
+          "sourceSha256": "13d0e39641f84e1f30a84dbb0f58a88b4d1302af8c8b39f9fe7710cea4db7a86",
+          "frame": [
+            782,
+            2,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "苔绿色绣边短衣、木制支架"
+        },
+        {
+          "id": "dot-craft-weaver-loom",
+          "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/weaver-loom-4x.png",
+          "sourceSha256": "55d3418334e98668c3261a084a01231c2097d0e5ddc03f37e7239c65714d9c67",
+          "frame": [
+            1042,
+            2,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "蜂蜜木、青织物、金属"
+        },
+        {
+          "id": "dot-craft-merchant-scale-counter",
+          "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/merchant-scale-counter-4x.png",
+          "sourceSha256": "ce8981da4f0fb93410575ee6d4cc04e251475da12399f3052b09709069ce8330",
+          "frame": [
+            1302,
+            2,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "深橡木、黄铜、织物"
+        },
+        {
+          "id": "dot-craft-ceramic-workbench",
+          "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/ceramic-workbench-4x.png",
+          "sourceSha256": "1bb18362f80bd2579f7a93079bb0b42c3d417ccdfa3665f70bef096e8c6d86a5",
+          "frame": [
+            1562,
+            2,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "蓝灰石、蜂蜜木、陶土"
+        },
+        {
+          "id": "dot-craft-reagent-cabinet",
+          "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/reagent-cabinet-4x.png",
+          "sourceSha256": "aae9207c78b29e3f92acf681e94a14a125d2343d22ad63e4a26418ccf34f8fbd",
+          "frame": [
+            2,
+            262,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "橡木、玻璃、布帘"
+        },
+        {
+          "id": "dot-df-ritual-brazier",
+          "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/ritual-brazier-4x.png",
+          "sourceSha256": "9ec78e91cd1a043925847bf5a898068081794cf05c45a0586d880310fe402322",
+          "frame": [
+            262,
+            262,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "青铜、铸铁、雕花石座"
+        },
+        {
+          "id": "dot-df-jade-chest",
+          "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/jade-chest-4x.png",
+          "sourceSha256": "4c49e8a2c4faeeee0ddbfe88094f2e4cb0ee7431a01b4200f16077ac4ec6194e",
+          "frame": [
+            522,
+            262,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "橡木、银铁、翡翠扣"
+        },
+        {
+          "id": "dot-df-rune-pillar",
+          "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/rune-pillar-4x.png",
+          "sourceSha256": "c9d11e2312d70c3a0592fbc7fadfacc629cba71b868d1c2cd432616796790754",
+          "frame": [
+            782,
+            262,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "古石、青绿镶嵌"
+        },
+        {
+          "id": "dot-df-floor-lever",
+          "source": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/floor-lever-4x.png",
+          "sourceSha256": "37c6d125e9be0a72623b608644ab9af514b5c86d95747fa49970e0e9c4e4e615",
+          "frame": [
+            1042,
+            262,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "青铜、古石"
+        },
+        {
+          "id": "dot-fl-moss-monument",
+          "source": "art-source/scene-kit-v1/dot-forest-landmarks-v2/moss-monument-4x.png",
+          "sourceSha256": "f51a2386c46ba280a688552bddfd93b3a8e2c1db4023d371b7c579e6b15c7803",
+          "frame": [
+            1302,
+            262,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "风化灰石、青纹、苔藓"
+        },
+        {
+          "id": "dot-fl-broken-arch",
+          "source": "art-source/scene-kit-v1/dot-forest-landmarks-v2/broken-arch-4x.png",
+          "sourceSha256": "79e4fe56e6a2ca3abd70069938f3aa005b4f4c60d28c02b58f48feb8d1b00542",
+          "frame": [
+            1562,
+            262,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "浅灰石灰岩、雕纹、苔藓"
+        },
+        {
+          "id": "dot-fl-hollow-stump",
+          "source": "art-source/scene-kit-v1/dot-forest-landmarks-v2/hollow-stump-4x.png",
+          "sourceSha256": "f4809a7d8b61a38aea73145f4b093f43da093d4a8a4592d31d3257ee894a19b7",
+          "frame": [
+            2,
+            522,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "古木、蕨类、苔藓"
+        },
+        {
+          "id": "dot-fl-crystal-outcrop",
+          "source": "art-source/scene-kit-v1/dot-forest-landmarks-v2/crystal-outcrop-4x.png",
+          "sourceSha256": "36a61665e5405c6686c64657ac00fbffe3da60be3fa84f43985ab8cb02aae545",
+          "frame": [
+            262,
+            522,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "页岩、紫晶、青晶、苔藓"
+        },
+        {
+          "id": "dot-mw-ore-minecart",
+          "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/ore-minecart-4x.png",
+          "sourceSha256": "572866a0fd3f8e39d86114252fe12d86856f0edcccbdafdaf7df9c33b65abd19",
+          "frame": [
+            522,
+            522,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木车、矿石、铁轮"
+        },
+        {
+          "id": "dot-mw-ore-washing-trough",
+          "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/ore-washing-trough-4x.png",
+          "sourceSha256": "7c9aaf02da5a7c32b10c16f9db4feaf410ee8233698ad04ce98c33f65ccfe080",
+          "frame": [
+            782,
+            522,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木槽、清水、浅砾石"
+        },
+        {
+          "id": "dot-mw-wooden-crank-winch",
+          "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/wooden-crank-winch-4x.png",
+          "sourceSha256": "cf036ec8695a2972e516c06e7ebfbd4c58b09e9ba5a268ea8ad5484866dbe639",
+          "frame": [
+            1042,
+            522,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木架、轴轮、麻绳"
+        },
+        {
+          "id": "dot-mw-ore-sorting-sieve",
+          "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/ore-sorting-sieve-4x.png",
+          "sourceSha256": "91754a1523d23d4562bc97997fde1c50639ff8840fe1d45d985a699e5798443d",
+          "frame": [
+            1302,
+            522,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木框、筛网、矿石"
+        },
+        {
+          "id": "dot-rs-split-rail-fence",
+          "source": "art-source/scene-kit-v1/dot-roadside-structure-v2/split-rail-fence-4x.png",
+          "sourceSha256": "48b27528558486a1704de735d413b84e3111ad9ad7b47afdc53fa5dae97305f9",
+          "frame": [
+            1562,
+            522,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "旧栗木、雕花木柱、双横木"
+        },
+        {
+          "id": "dot-rs-moss-stone-wall",
+          "source": "art-source/scene-kit-v1/dot-roadside-structure-v2/moss-stone-wall-4x.png",
+          "sourceSha256": "6c3ce05fef01e043cac2103dbfe5c7188c68956036271f8e1066a276a94e7124",
+          "frame": [
+            2,
+            782,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "灰石、石缝、青苔"
+        },
+        {
+          "id": "dot-rs-plank-footbridge",
+          "source": "art-source/scene-kit-v1/dot-roadside-structure-v2/plank-footbridge-4x.png",
+          "sourceSha256": "a18e5eb7604857c292d9a0ad958e50cd1535c75df7a210dd074aa76807e062be",
+          "frame": [
+            262,
+            782,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "深木栈板、侧栏木架"
+        },
+        {
+          "id": "dot-rs-bell-shrine",
+          "source": "art-source/scene-kit-v1/dot-roadside-structure-v2/bell-shrine-4x.png",
+          "sourceSha256": "fd5a6ce9c67df7aa7ec026a18c64145723773e97bbfe54936c15bb1a349eb9ac",
+          "frame": [
+            522,
+            782,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木檐、青铜铃、石座与细花"
+        },
+        {
+          "id": "dot-tp-scribe-kit",
+          "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/scribe-kit-4x.png",
+          "sourceSha256": "c56c5fa479a3923d87b9bf0a6187101f51067692eeabddcd163eb2009f602b8f",
+          "frame": [
+            782,
+            782,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "皮革、黄铜、羽毛、木"
+        },
+        {
+          "id": "dot-tp-potion-rack",
+          "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/potion-rack-4x.png",
+          "sourceSha256": "787cf31dbf6a15136e4f956ea55a9171a72a1b639d0fcf402e30a8b905a92932",
+          "frame": [
+            1042,
+            782,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木、玻璃、软木"
+        },
+        {
+          "id": "dot-tp-bread-honey",
+          "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/bread-honey-4x.png",
+          "sourceSha256": "a4f14c95eef2a616eb9ce3a74695e4a3826a46ec1205d386157c645b82e95dc2",
+          "frame": [
+            1302,
+            782,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "面包、蜂蜜、木、布"
+        },
+        {
+          "id": "dot-tp-tea-service",
+          "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/tea-service-4x.png",
+          "sourceSha256": "1af0d7b57e86ff54ec16e2fd99d2255ec9d697ea4b950199c221afc412efc09f",
+          "frame": [
+            1562,
+            782,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "釉瓷、黄铜、茶"
+        },
+        {
+          "id": "dot-tg-carved-fountain",
+          "source": "art-source/scene-kit-v1/dot-town-garden-v2/carved-fountain-4x.png",
+          "sourceSha256": "2ec2ebdb4edbed65a88a895fa25d60c14d18d358ba3fe831d4db4d0a6a71d5fd",
+          "frame": [
+            2,
+            1042,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "雕刻砂岩、青绿泉水、蔷薇"
+        },
+        {
+          "id": "dot-tg-floral-planter",
+          "source": "art-source/scene-kit-v1/dot-town-garden-v2/floral-planter-4x.png",
+          "sourceSha256": "69d61cd1f7af7a739154c11402065046a6dcbf2dad63771bfa60acb85f0b63e6",
+          "frame": [
+            262,
+            1042,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "雕花木材、黄铜、薰衣草"
+        },
+        {
+          "id": "dot-tg-brass-sundial",
+          "source": "art-source/scene-kit-v1/dot-town-garden-v2/brass-sundial-4x.png",
+          "sourceSha256": "88b723e26bdef7530e6920fb1887c7fe2a06da5a3de763d8b70737b3492790d8",
+          "frame": [
+            522,
+            1042,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "黄铜、石板、雕刻基座"
+        },
+        {
+          "id": "dot-tg-songbird-post",
+          "source": "art-source/scene-kit-v1/dot-town-garden-v2/songbird-post-4x.png",
+          "sourceSha256": "1b2872a6c167683e8cffcf7c9cb63b60798e49f95ed553f347fc6293dae26bc4",
+          "frame": [
+            782,
+            1042,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "红瓦、橡木、藤蔓、石脚"
+        },
+        {
+          "id": "dot-ts-stone-stairs",
+          "source": "art-source/scene-kit-v1/dot-travel-structures-v2/stone-stairs-4x.png",
+          "sourceSha256": "31e7c0ba7ba46a5fbf22515eec5e5f5c84e114299ebf2900fb494704a1885ba4",
+          "frame": [
+            1042,
+            1042,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "青灰石阶、苔藓短护墙"
+        },
+        {
+          "id": "dot-ts-iron-garden-gate",
+          "source": "art-source/scene-kit-v1/dot-travel-structures-v2/iron-garden-gate-4x.png",
+          "sourceSha256": "e322f0e430323f8d5508719d9c25bd8c490640e23b39786c22840eb28630494e",
+          "frame": [
+            1302,
+            1042,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "黑铁镂纹、砂岩立柱"
+        },
+        {
+          "id": "dot-ts-wayfarer-shelter",
+          "source": "art-source/scene-kit-v1/dot-travel-structures-v2/wayfarer-shelter-4x.png",
+          "sourceSha256": "58f8160ec4227c12a4b53e860163860423615f155a873e342acfdd7b87e2bd47",
+          "frame": [
+            1562,
+            1042,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木瓦、梁柱、旅人木凳"
+        },
+        {
+          "id": "dot-ts-mill-waterwheel",
+          "source": "art-source/scene-kit-v1/dot-travel-structures-v2/mill-waterwheel-4x.png",
+          "sourceSha256": "30a53039d5b9db9351b5ad6dcf188f12d8cec6654bf23f10f706b11d7f1fceae",
+          "frame": [
+            2,
+            1302,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木轮、铁轴、石基"
+        },
+        {
+          "id": "dot-vs-herb-rack",
+          "source": "art-source/scene-kit-v1/dot-village-supply-v2/herb-rack-4x.png",
+          "sourceSha256": "965295b7251f8bf9873f5a80983a361a0452d36779814b4a6cfcad113e14a293",
+          "frame": [
+            262,
+            1302,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "蜂蜜橡木、鼠尾草、薰衣草"
+        },
+        {
+          "id": "dot-vs-supply-cart",
+          "source": "art-source/scene-kit-v1/dot-village-supply-v2/supply-cart-4x.png",
+          "sourceSha256": "57c2044b6d3da4c7f09f679eb304b0e613402c019c5a18b140e5560503e1860f",
+          "frame": [
+            522,
+            1302,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "深橡木、麻布、编织"
+        },
+        {
+          "id": "dot-vs-prayer-stone",
+          "source": "art-source/scene-kit-v1/dot-village-supply-v2/prayer-stone-4x.png",
+          "sourceSha256": "4f62a2a068cce566840a1ac459350c6df20b031ac4271d6cb368d3f3ffedf5c3",
+          "frame": [
+            782,
+            1302,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "青灰石、绿玻璃、苔藓"
+        },
+        {
+          "id": "dot-vs-apple-baskets",
+          "source": "art-source/scene-kit-v1/dot-village-supply-v2/apple-baskets-4x.png",
+          "sourceSha256": "f9d8aa43277b7e6d0503b1949217fd5e7e096854b6c9e08e411f277421215ee0",
+          "frame": [
+            1042,
+            1302,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "藤编、苹果、麻布"
+        },
+        {
+          "id": "dot-wh-guild-notice",
+          "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/guild-notice-4x.png",
+          "sourceSha256": "4f74de466a2baab6eba53e83874ea32c049e1804b0a3a73f0b6c618945ecde72",
+          "frame": [
+            1302,
+            1302,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            5
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "oak, brass, paper"
+        },
+        {
+          "id": "dot-wh-herb-garland",
+          "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/herb-garland-4x.png",
+          "sourceSha256": "418ff79111e1c000e42aecd66d465371f3acebc3f8474426b62501aa43126b1c",
+          "frame": [
+            1562,
+            1302,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            5
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "herbs, cord, oak"
+        },
+        {
+          "id": "dot-wh-scribe-scroll",
+          "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/scribe-scroll-4x.png",
+          "sourceSha256": "c98c061d25948a1345fb8ff1cb88070d56620732dfd1ebac3643be33f162af43",
+          "frame": [
+            2,
+            1562,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            5
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "parchment, carved wood"
+        },
+        {
+          "id": "dot-wh-brass-lantern",
+          "source": "art-source/scene-kit-v1/dot-wall-hangings-v2/brass-lantern-4x.png",
+          "sourceSha256": "ff70232c77dd70c894fbae1e6737e0f27651db303662a18ae9c379512e360ff9",
+          "frame": [
+            262,
+            1562,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            5
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "brass, honey glass"
+        },
+        {
+          "id": "dot-we-redcap-cluster",
+          "source": "art-source/scene-kit-v1/dot-wild-ecology-v2/redcap-cluster-4x.png",
+          "sourceSha256": "8947cdcf97de3727bcd95bee7c88252b265931097a2cc5ee4ded88b6e6d0349e",
+          "frame": [
+            522,
+            1562,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "红伞菌、苔藓、树根"
+        },
+        {
+          "id": "dot-we-moonbell-flowers",
+          "source": "art-source/scene-kit-v1/dot-wild-ecology-v2/moonbell-flowers-4x.png",
+          "sourceSha256": "c28a22b5e691221094303426866cf4cd65d8208dbe95baf403d63f953df7fe91",
+          "frame": [
+            782,
+            1562,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "蓝铃花、青绿叶、细根"
+        },
+        {
+          "id": "dot-we-cattail-reeds",
+          "source": "art-source/scene-kit-v1/dot-wild-ecology-v2/cattail-reeds-4x.png",
+          "sourceSha256": "189d0fee51d5b3dff8592bb6eb85fdaf2bfdde6b5e96c90a2415364cceb4107d",
+          "frame": [
+            1042,
+            1562,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "绿叶、香蒲籽穗、细根"
+        },
+        {
+          "id": "dot-we-moss-fallen-log",
+          "source": "art-source/scene-kit-v1/dot-wild-ecology-v2/moss-fallen-log-4x.png",
+          "sourceSha256": "4fc5e7cc81225625ef4ee3bb3e4d8dd29eeea4a0b8c26465901e92405772fae3",
+          "frame": [
+            1302,
+            1562,
+            256,
+            256
+          ],
+          "logicalAnchor": [
+            32,
+            58
+          ],
+          "logicalSize": [
+            64,
+            64
+          ],
+          "material": "木纹、苔藓、蕨叶与木耳"
+        }
+      ]
+    }
+  ]
+}

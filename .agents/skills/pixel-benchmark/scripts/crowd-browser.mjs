@@ -30,11 +30,12 @@ export async function measureCrowd({count, frames, warmup, width, height, compar
   const snapshot = {sceneId:'world', time:0, tick:0, camera:{x:0,y:0}, viewport:{width,height}, actors, projectiles:[]};
   const empty = Object.freeze([]);
   const stageProbe = scenery ? await (await import('/scene-stage.js')).prepareStage(scenery,snapshot,sheets) : null;
-  const build = createWorldSceneBuilder({
+  const buildWorld = createWorldSceneBuilder({
     ...stageProbe?.query,
     mode:'play', sceneGeneration:()=>1, sceneSnapshot:()=>snapshot, heroPose:()=>({}), heroCell:()=>0,
     world:{npcSpawns:[...cells.keys()].map(id=>({id, portrait:0})), visibleTerrainChunks:()=>empty, visibleDecorations:()=>empty,...stageProbe?.world}
   }, {actors:sheets});
+  const build = stageProbe?.transform ? () => stageProbe.transform(buildWorld()) : buildWorld;
   const advance = tick => {
     snapshot.time=tick/60;
     snapshot.tick=tick;
