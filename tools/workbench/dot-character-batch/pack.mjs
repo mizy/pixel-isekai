@@ -17,6 +17,11 @@ for(const [i,d]of dirs.entries()){
  }
  for(const s of ['face','hair',...(config.hasHat?['hat']:[])]){
   let t=await source(s);
+  // An independently redrawn, complete no-hat hairstyle may be used as
+  // the native reusable atom rather than stitching two incompatible
+  // strand textures at the original hat line. The exact hatted source
+  // segmentation and its reconstruction evidence stay unchanged.
+  if(s==='hair'&&config.nativeIndependentHair&&v.nativeHair){t={im:await loadImage(D+'parts/'+d+'/hair-native.png'),rect:v.nativeHair.rect};}
   // Decorative goggles are integral to this particular hairstyle rather
   // than a wearable helmet. Preserve separately authored source layers,
   // combine at their actual source offsets for the single hair slot.

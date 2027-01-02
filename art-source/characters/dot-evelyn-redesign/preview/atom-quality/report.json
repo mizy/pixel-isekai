@@ -1,0 +1,1305 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-evelyn-redesign-face",
+    "hair/dot-evelyn-redesign-hair",
+    "coat/dot-evelyn-redesign-coat",
+    "skirt/dot-evelyn-redesign-skirt",
+    "socks/dot-evelyn-redesign-socks",
+    "shoes/dot-evelyn-redesign-shoes",
+    "hat/dot-evelyn-redesign-hat"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "7a9127e6681067da738277ef8b011f5aabcd7b83",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-evelyn-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-evelyn-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-evelyn-redesign.webp",
+    "?? public/assets/actors/parts/hat-dot-evelyn-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-evelyn-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-evelyn-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-evelyn-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-evelyn-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 32361,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 66,
+            "contrast": 7.6
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 33437,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 6.95
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 33412,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 69,
+            "contrast": 5.73
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 34059,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 44,
+            "contrast": 3.96
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 31833,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 110,
+            "contrast": 3.71
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-evelyn-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            533,
+            525,
+            557,
+            526,
+            542,
+            526,
+            557,
+            525
+          ],
+          [
+            423,
+            415,
+            443,
+            412,
+            429,
+            412,
+            443,
+            415
+          ]
+        ],
+        "differences": [
+          [
+            562,
+            577,
+            591,
+            535,
+            479,
+            535,
+            591,
+            577
+          ],
+          [
+            226,
+            260,
+            306,
+            169,
+            292,
+            169,
+            306,
+            260
+          ]
+        ],
+        "durationMs": 555.9875120000002,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-evelyn-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 28659,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 35,
+            "fringe": 0,
+            "edge": 30,
+            "contrast": 11.45
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 30257,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 20,
+            "fringe": 0,
+            "edge": 54,
+            "contrast": 10.55
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 35808,
+            "soft": 0,
+            "isolated": 2,
+            "holes": 30,
+            "fringe": 0,
+            "edge": 74,
+            "contrast": 9.92
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 42822,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 17,
+            "fringe": 0,
+            "edge": 61,
+            "contrast": 10.99
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 41302,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 10,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 10.47
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-evelyn-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            430,
+            459,
+            534,
+            636,
+            608,
+            636,
+            534,
+            459
+          ],
+          [
+            328,
+            344,
+            405,
+            483,
+            463,
+            483,
+            405,
+            344
+          ]
+        ],
+        "differences": [
+          [
+            430,
+            459,
+            534,
+            636,
+            608,
+            636,
+            534,
+            459
+          ],
+          [
+            328,
+            344,
+            405,
+            483,
+            463,
+            483,
+            405,
+            344
+          ]
+        ],
+        "durationMs": 271.0851929999999,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hat/dot-evelyn-redesign-hat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 13701,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 41,
+            "contrast": 11.09
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 14681,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 53,
+            "contrast": 10.12
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 17262,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 39,
+            "contrast": 7.97
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 19762,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 55,
+            "contrast": 7.38
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 22703,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 53,
+            "contrast": 6.63
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hat/dot-evelyn-redesign-hat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            206,
+            220,
+            261,
+            295,
+            339,
+            295,
+            260,
+            220
+          ],
+          [
+            157,
+            172,
+            196,
+            223,
+            256,
+            223,
+            196,
+            172
+          ]
+        ],
+        "differences": [
+          [
+            206,
+            220,
+            261,
+            295,
+            339,
+            295,
+            260,
+            220
+          ],
+          [
+            157,
+            172,
+            196,
+            223,
+            256,
+            223,
+            196,
+            172
+          ]
+        ],
+        "durationMs": 223.08776699999999,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-evelyn-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 16347,
+            "soft": 40,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 9,
+            "contrast": 19.53
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 7304,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 18.2
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 2215,
+            "soft": 16,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 25,
+            "contrast": 28.68
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 6598,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 13,
+            "contrast": 18.62
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 2153,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 45,
+            "contrast": 28.71
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 16186,
+            "soft": 60,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 20.01
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 4069,
+            "soft": 9,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 16,
+            "contrast": 23.5
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 1789,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 9,
+            "contrast": 31.48
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 8633,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 16.97
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 2540,
+            "soft": 13,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 27.2
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 14543,
+            "soft": 96,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 24,
+            "contrast": 19.52
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 8863,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 39,
+            "contrast": 14.81
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 2639,
+            "soft": 22,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 43,
+            "contrast": 14.78
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 8863,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 39,
+            "contrast": 14.83
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 2473,
+            "soft": 19,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 43,
+            "contrast": 14.91
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 15870,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 15.73
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 7371,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 16,
+            "contrast": 19.95
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 2154,
+            "soft": 8,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 30,
+            "contrast": 29.03
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 8068,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 16,
+            "contrast": 16.25
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 2272,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 23,
+            "contrast": 27.96
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 16430,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 13,
+            "contrast": 15.55
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 7168,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 18.08
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 2213,
+            "soft": 9,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 52,
+            "contrast": 30.27
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 7262,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 21,
+            "contrast": 18.43
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 2160,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 41,
+            "contrast": 30.95
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-evelyn-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            402,
+            397,
+            287,
+            390,
+            404,
+            391,
+            287,
+            397
+          ],
+          [
+            385,
+            351,
+            265,
+            325,
+            381,
+            325,
+            265,
+            351
+          ]
+        ],
+        "differences": [
+          [
+            708,
+            674,
+            485,
+            548,
+            703,
+            549,
+            485,
+            674
+          ],
+          [
+            477,
+            477,
+            322,
+            381,
+            459,
+            381,
+            322,
+            477
+          ]
+        ],
+        "durationMs": 470.33318899999995,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-evelyn-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 41403,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 73,
+            "contrast": 15.89
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 39622,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 13,
+            "contrast": 16.11
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 38162,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 58,
+            "contrast": 15.33
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 39192,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 66,
+            "contrast": 15.66
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 41197,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 55,
+            "contrast": 15.19
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-evelyn-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            417,
+            434,
+            389,
+            423,
+            448,
+            423,
+            389,
+            434
+          ],
+          [
+            429,
+            503,
+            392,
+            409,
+            425,
+            409,
+            392,
+            503
+          ]
+        ],
+        "differences": [
+          [
+            416,
+            455,
+            404,
+            446,
+            458,
+            446,
+            404,
+            455
+          ],
+          [
+            429,
+            511,
+            394,
+            417,
+            435,
+            417,
+            394,
+            511
+          ]
+        ],
+        "durationMs": 322.29092400000036,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-evelyn-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 18836,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 103,
+            "contrast": 7.44
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 17779,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 162,
+            "contrast": 7.46
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 17236,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 293,
+            "contrast": 6.72
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 5819,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 94,
+            "contrast": 8.55
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 14839,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 143,
+            "contrast": 6.39
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 6114,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 70,
+            "contrast": 9.18
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 21636,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 152,
+            "contrast": 7.76
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 7168,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 114,
+            "contrast": 7.29
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 21636,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 152,
+            "contrast": 7.77
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 7168,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 114,
+            "contrast": 7.31
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 15307,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 142,
+            "contrast": 5.63
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 6244,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 72,
+            "contrast": 7.07
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 16744,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 136,
+            "contrast": 6.75
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 6359,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 94,
+            "contrast": 7.94
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 17594,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 94,
+            "contrast": 6.65
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 19946,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 101,
+            "contrast": 8
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-evelyn-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            201,
+            262,
+            330,
+            211,
+            238,
+            211,
+            330,
+            262
+          ],
+          [
+            198,
+            262,
+            372,
+            204,
+            205,
+            205,
+            372,
+            262
+          ]
+        ],
+        "differences": [
+          [
+            377,
+            488,
+            552,
+            379,
+            399,
+            379,
+            552,
+            488
+          ],
+          [
+            317,
+            407,
+            504,
+            282,
+            328,
+            282,
+            504,
+            407
+          ]
+        ],
+        "durationMs": 318.62491299999965,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-evelyn-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 5030,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 87,
+            "contrast": 18.07
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 4961,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 89,
+            "contrast": 17.97
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 5712,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 40,
+            "contrast": 16.24
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 6295,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 41,
+            "contrast": 16.62
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 7985,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 41,
+            "contrast": 15.93
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 7985,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 41,
+            "contrast": 15.93
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 5589,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 12.64
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 6726,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 15.21
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 5927,
+            "soft": 111,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 88,
+            "contrast": 14.74
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 5795,
+            "soft": 100,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 71,
+            "contrast": 14.02
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-evelyn-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            99,
+            147,
+            205,
+            100,
+            110,
+            100,
+            205,
+            146
+          ],
+          [
+            98,
+            146,
+            194,
+            113,
+            116,
+            113,
+            194,
+            146
+          ]
+        ],
+        "differences": [
+          [
+            159,
+            236,
+            316,
+            158,
+            164,
+            158,
+            316,
+            236
+          ],
+          [
+            110,
+            161,
+            244,
+            117,
+            126,
+            117,
+            244,
+            161
+          ]
+        ],
+        "durationMs": 224.838796,
+        "page": 1,
+        "line": 7
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 7
+    },
+    "assetCount": 7,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}

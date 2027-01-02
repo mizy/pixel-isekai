@@ -275,6 +275,10 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    if d in ['down','up']:left=round(faceBox['x']+faceBox['width']/2-start-ww/2)
    else:left=faceBox['x']+faceBox['width']-start-ww
   else:left=round((b0+b1-ww)/2)
+  # A partial oblique face may end too early under an opaque hairstyle.
+  # The visible face remains fixed; use the actual independently drawn
+  # bare-head registration for an explicit canonical diagnostic offset.
+  left+=config.get('canonicalHeadOffset',{}).get(d,0)
   assert top>=0 and left>=0 and left+ww<=w and endY<=height,(d,top,left,ww,w,endY,height)
   old=hs[t0:t1,b0:b1].copy();oldMask=bare[t0:t1,b0:b1]
   rr,gg,bb=np.moveaxis(old[:,:,:3].astype('int16'),-1,0)
