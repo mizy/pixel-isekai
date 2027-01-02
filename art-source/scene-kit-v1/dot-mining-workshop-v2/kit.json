@@ -1,0 +1,1123 @@
+{
+  "schema": 1,
+  "seed": 20270102,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-mw-ore-minecart",
+        "label": "载矿小车",
+        "group": "原子 · 矿镇工坊",
+        "slot": "cart",
+        "material": "木车、矿石、铁轮",
+        "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/ore-minecart-4x.png"
+      },
+      {
+        "id": "mw-sh-ore-minecart-ca",
+        "label": "ore-minecart cast 独立阴影",
+        "group": "原子 · 矿镇工坊独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/shadows/ore-minecart-cast-4x.png"
+      },
+      {
+        "id": "mw-sh-ore-minecart-co",
+        "label": "ore-minecart contact 独立阴影",
+        "group": "原子 · 矿镇工坊独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/shadows/ore-minecart-contact-4x.png"
+      },
+      {
+        "id": "dot-mw-ore-washing-trough",
+        "label": "洗矿水槽",
+        "group": "原子 · 矿镇工坊",
+        "slot": "trough",
+        "material": "木槽、清水、浅砾石",
+        "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/ore-washing-trough-4x.png"
+      },
+      {
+        "id": "mw-sh-ore-washing-trough-ca",
+        "label": "ore-washing-trough cast 独立阴影",
+        "group": "原子 · 矿镇工坊独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/shadows/ore-washing-trough-cast-4x.png"
+      },
+      {
+        "id": "mw-sh-ore-washing-trough-co",
+        "label": "ore-washing-trough contact 独立阴影",
+        "group": "原子 · 矿镇工坊独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/shadows/ore-washing-trough-contact-4x.png"
+      },
+      {
+        "id": "dot-mw-wooden-crank-winch",
+        "label": "木架绞盘",
+        "group": "原子 · 矿镇工坊",
+        "slot": "winch",
+        "material": "木架、轴轮、麻绳",
+        "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/wooden-crank-winch-4x.png"
+      },
+      {
+        "id": "mw-sh-wooden-crank-winch-ca",
+        "label": "wooden-crank-winch cast 独立阴影",
+        "group": "原子 · 矿镇工坊独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/shadows/wooden-crank-winch-cast-4x.png"
+      },
+      {
+        "id": "mw-sh-wooden-crank-winch-co",
+        "label": "wooden-crank-winch contact 独立阴影",
+        "group": "原子 · 矿镇工坊独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/shadows/wooden-crank-winch-contact-4x.png"
+      },
+      {
+        "id": "dot-mw-ore-sorting-sieve",
+        "label": "矿石筛台",
+        "group": "原子 · 矿镇工坊",
+        "slot": "sieve",
+        "material": "木框、筛网、矿石",
+        "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/ore-sorting-sieve-4x.png"
+      },
+      {
+        "id": "mw-sh-ore-sorting-sieve-ca",
+        "label": "ore-sorting-sieve cast 独立阴影",
+        "group": "原子 · 矿镇工坊独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/shadows/ore-sorting-sieve-cast-4x.png"
+      },
+      {
+        "id": "mw-sh-ore-sorting-sieve-co",
+        "label": "ore-sorting-sieve contact 独立阴影",
+        "group": "原子 · 矿镇工坊独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-mining-workshop-v2/shadows/ore-sorting-sieve-contact-4x.png"
+      },
+      {
+        "id": "mw-ground-meadow",
+        "label": "meadow 既有无缝地表",
+        "group": "原子 · 现有地表复用",
+        "slot": "ground-meadow",
+        "material": "已有实际地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-4x.png"
+      },
+      {
+        "id": "mw-ground-earth",
+        "label": "earth 既有无缝地表",
+        "group": "原子 · 现有地表复用",
+        "slot": "ground-earth",
+        "material": "已有实际地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/earth-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-mw-grove-off",
+        "label": "grove · off",
+        "group": "原子 · 矿镇工坊组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-ore-minecart",
+            "box": [
+              0.8,
+              0.8,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-ore-washing-trough",
+            "box": [
+              5.8,
+              0.8,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-wooden-crank-winch",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-ore-sorting-sieve",
+            "box": [
+              5.7,
+              3.5,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-mw-grove-on",
+        "label": "grove · on",
+        "group": "原子 · 矿镇工坊组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-meadow",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-ore-minecart-ca",
+            "box": [
+              1.1375000000000002,
+              3.1203125,
+              2.53125,
+              0.5484375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-ore-minecart-co",
+            "box": [
+              0.884375,
+              2.825,
+              2.3203125,
+              0.7171875000000001
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-ore-minecart",
+            "box": [
+              0.8,
+              0.8,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-ore-washing-trough-ca",
+            "box": [
+              6.0718749999999995,
+              3.2921875,
+              2.9,
+              0.634375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-ore-washing-trough-co",
+            "box": [
+              5.8453124999999995,
+              3.0203125,
+              2.265625,
+              0.6796875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-ore-washing-trough",
+            "box": [
+              5.8,
+              0.8,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-wooden-crank-winch-ca",
+            "box": [
+              1.48125,
+              5.9921875,
+              2.8093749999999997,
+              0.5890624999999999
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-wooden-crank-winch-co",
+            "box": [
+              1.1187500000000001,
+              5.675,
+              2.71875,
+              0.7703125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-wooden-crank-winch",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-ore-sorting-sieve-ca",
+            "box": [
+              5.875,
+              5.90625,
+              2.7125,
+              0.5249999999999999
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-ore-sorting-sieve-co",
+            "box": [
+              5.48125,
+              5.6,
+              3.2375,
+              0.7437499999999999
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-ore-sorting-sieve",
+            "box": [
+              5.7,
+              3.5,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-mw-trail-off",
+        "label": "trail · off",
+        "group": "原子 · 矿镇工坊组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-ore-sorting-sieve",
+            "box": [
+              0.8,
+              0.8,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-wooden-crank-winch",
+            "box": [
+              5.8,
+              0.8,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-ore-washing-trough",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-ore-minecart",
+            "box": [
+              5.7,
+              3.5,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-mw-trail-on",
+        "label": "trail · on",
+        "group": "原子 · 矿镇工坊组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-ground-earth",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-ore-sorting-sieve-ca",
+            "box": [
+              0.9750000000000001,
+              3.20625,
+              2.7125,
+              0.5249999999999999
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-ore-sorting-sieve-co",
+            "box": [
+              0.58125,
+              2.8999999999999995,
+              3.2375,
+              0.7437499999999999
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-ore-sorting-sieve",
+            "box": [
+              0.8,
+              0.8,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-wooden-crank-winch-ca",
+            "box": [
+              5.98125,
+              3.2921875,
+              2.8093749999999997,
+              0.5890624999999999
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-wooden-crank-winch-co",
+            "box": [
+              5.6187499999999995,
+              2.9749999999999996,
+              2.71875,
+              0.7703125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-wooden-crank-winch",
+            "box": [
+              5.8,
+              0.8,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-ore-washing-trough-ca",
+            "box": [
+              1.571875,
+              5.9921875,
+              2.9,
+              0.634375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-ore-washing-trough-co",
+            "box": [
+              1.3453125000000001,
+              5.7203125,
+              2.265625,
+              0.6796875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-ore-washing-trough",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-ore-minecart-ca",
+            "box": [
+              6.0375000000000005,
+              5.8203125,
+              2.53125,
+              0.5484375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "mw-sh-ore-minecart-co",
+            "box": [
+              5.784375,
+              5.525,
+              2.3203125,
+              0.7171875000000001
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-mw-ore-minecart",
+            "box": [
+              5.7,
+              3.5,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          }
+        ]
+      }
+    ]
+  }
+}

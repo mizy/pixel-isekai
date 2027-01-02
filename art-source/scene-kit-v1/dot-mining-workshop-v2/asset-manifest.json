@@ -1,0 +1,445 @@
+{
+  "scope": "4 new original mining workshop, standalone shadow layers; no formal map",
+  "items": [
+    {
+      "id": "dot-mw-ore-minecart",
+      "name": "载矿小车",
+      "slot": "cart",
+      "material": "木车、矿石、铁轮",
+      "source": "source/mining-workshop.png",
+      "sourceSha256": "d537a2b6bbfae328ee680e28a330321b85a925e7654457ec873ef24dea87de3c",
+      "sourceRect": [
+        0,
+        0,
+        761,
+        530
+      ],
+      "crop": [
+        160,
+        87,
+        636,
+        491
+      ],
+      "sourceSize": [
+        476,
+        404
+      ],
+      "logicalSize": [
+        54,
+        45
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "ore-minecart-raw.png",
+      "art1x": "ore-minecart-1x.png",
+      "art4x": "ore-minecart-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          254
+        ]
+      },
+      "lowSampling": "genuine-4x-area-box"
+    },
+    {
+      "id": "dot-mw-ore-washing-trough",
+      "name": "洗矿水槽",
+      "slot": "trough",
+      "material": "木槽、清水、浅砾石",
+      "source": "source/mining-workshop.png",
+      "sourceSha256": "d537a2b6bbfae328ee680e28a330321b85a925e7654457ec873ef24dea87de3c",
+      "sourceRect": [
+        761,
+        0,
+        1536,
+        530
+      ],
+      "crop": [
+        119,
+        57,
+        620,
+        510
+      ],
+      "sourceSize": [
+        501,
+        453
+      ],
+      "logicalSize": [
+        54,
+        48
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "ore-washing-trough-raw.png",
+      "art1x": "ore-washing-trough-1x.png",
+      "art4x": "ore-washing-trough-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          254
+        ]
+      },
+      "lowSampling": "genuine-4x-area-box"
+    },
+    {
+      "id": "dot-mw-wooden-crank-winch",
+      "name": "木架绞盘",
+      "slot": "winch",
+      "material": "木架、轴轮、麻绳",
+      "source": "source/mining-workshop.png",
+      "sourceSha256": "d537a2b6bbfae328ee680e28a330321b85a925e7654457ec873ef24dea87de3c",
+      "sourceRect": [
+        0,
+        530,
+        761,
+        1024
+      ],
+      "crop": [
+        151,
+        21,
+        689,
+        448
+      ],
+      "sourceSize": [
+        538,
+        427
+      ],
+      "logicalSize": [
+        54,
+        42
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "wooden-crank-winch-raw.png",
+      "art1x": "wooden-crank-winch-1x.png",
+      "art4x": "wooden-crank-winch-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          254
+        ]
+      },
+      "lowSampling": "genuine-4x-area-box"
+    },
+    {
+      "id": "dot-mw-ore-sorting-sieve",
+      "name": "矿石筛台",
+      "slot": "sieve",
+      "material": "木框、筛网、矿石",
+      "source": "source/mining-workshop.png",
+      "sourceSha256": "d537a2b6bbfae328ee680e28a330321b85a925e7654457ec873ef24dea87de3c",
+      "sourceRect": [
+        761,
+        530,
+        1536,
+        1024
+      ],
+      "crop": [
+        72,
+        45,
+        647,
+        435
+      ],
+      "sourceSize": [
+        575,
+        390
+      ],
+      "logicalSize": [
+        54,
+        36
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "ore-sorting-sieve-raw.png",
+      "art1x": "ore-sorting-sieve-1x.png",
+      "art4x": "ore-sorting-sieve-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          253
+        ]
+      },
+      "lowSampling": "genuine-4x-area-box"
+    }
+  ],
+  "shadow": {
+    "dot-mw-ore-minecart": {
+      "cast": {
+        "ref": "mw-sh-ore-minecart-ca",
+        "rect": [
+          8,
+          55,
+          60,
+          13
+        ],
+        "art4x": "shadows/ore-minecart-cast-4x.png",
+        "art1x": "shadows/ore-minecart-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          36.855986181582644,
+          61.490553816258235
+        ]
+      },
+      "contact": {
+        "ref": "mw-sh-ore-minecart-co",
+        "rect": [
+          2,
+          48,
+          55,
+          17
+        ],
+        "art4x": "shadows/ore-minecart-contact-4x.png",
+        "art1x": "shadows/ore-minecart-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          29.375,
+          56.335581721771675
+        ]
+      },
+      "projectedOffset": [
+        0.2,
+        0.15
+      ],
+      "groundDepth": 7,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "572866a0fd3f8e39d86114252fe12d86856f0edcccbdafdaf7df9c33b65abd19"
+    },
+    "dot-mw-ore-washing-trough": {
+      "cast": {
+        "ref": "mw-sh-ore-washing-trough-ca",
+        "rect": [
+          6,
+          55,
+          64,
+          14
+        ],
+        "art4x": "shadows/ore-washing-trough-cast-4x.png",
+        "art1x": "shadows/ore-washing-trough-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          37.629241209130164,
+          61.9116800329015
+        ]
+      },
+      "contact": {
+        "ref": "mw-sh-ore-washing-trough-co",
+        "rect": [
+          1,
+          49,
+          50,
+          15
+        ],
+        "art4x": "shadows/ore-washing-trough-contact-4x.png",
+        "art1x": "shadows/ore-washing-trough-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          23.950967601652533,
+          56.55729506414438
+        ]
+      },
+      "projectedOffset": [
+        0.22,
+        0.16
+      ],
+      "groundDepth": 6,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "7c9aaf02da5a7c32b10c16f9db4feaf410ee8233698ad04ce98c33f65ccfe080"
+    },
+    "dot-mw-wooden-crank-winch": {
+      "cast": {
+        "ref": "mw-sh-wooden-crank-winch-ca",
+        "rect": [
+          4,
+          55,
+          62,
+          13
+        ],
+        "art4x": "shadows/wooden-crank-winch-cast-4x.png",
+        "art1x": "shadows/wooden-crank-winch-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          33.99154914414899,
+          61.284126386048015
+        ]
+      },
+      "contact": {
+        "ref": "mw-sh-wooden-crank-winch-co",
+        "rect": [
+          -4,
+          48,
+          60,
+          17
+        ],
+        "art4x": "shadows/wooden-crank-winch-contact-4x.png",
+        "art1x": "shadows/wooden-crank-winch-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          25.75,
+          56.33596269807881
+        ]
+      },
+      "projectedOffset": [
+        0.22,
+        0.17
+      ],
+      "groundDepth": 7,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "cf036ec8695a2972e516c06e7ebfbd4c58b09e9ba5a268ea8ad5484866dbe639"
+    },
+    "dot-mw-ore-sorting-sieve": {
+      "cast": {
+        "ref": "mw-sh-ore-sorting-sieve-ca",
+        "rect": [
+          4,
+          55,
+          62,
+          12
+        ],
+        "art4x": "shadows/ore-sorting-sieve-cast-4x.png",
+        "art1x": "shadows/ore-sorting-sieve-cast-1x.png",
+        "peakAlpha": 83,
+        "centroid": [
+          35.59104398516163,
+          60.68465818759936
+        ]
+      },
+      "contact": {
+        "ref": "mw-sh-ore-sorting-sieve-co",
+        "rect": [
+          -5,
+          48,
+          74,
+          17
+        ],
+        "art4x": "shadows/ore-sorting-sieve-contact-4x.png",
+        "art1x": "shadows/ore-sorting-sieve-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.875,
+          56.337820147979514
+        ]
+      },
+      "projectedOffset": [
+        0.23,
+        0.16
+      ],
+      "groundDepth": 7,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "91754a1523d23d4562bc97997fde1c50639ff8840fe1d45d985a699e5798443d"
+    }
+  },
+  "layoutSpots": {
+    "grove": {
+      "ore-minecart": [
+        0.8,
+        0.8,
+        2.7,
+        2.7
+      ],
+      "ore-washing-trough": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "wooden-crank-winch": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "ore-sorting-sieve": [
+        5.7,
+        3.5,
+        2.8,
+        2.8
+      ]
+    },
+    "trail": {
+      "ore-sorting-sieve": [
+        0.8,
+        0.8,
+        2.8,
+        2.8
+      ],
+      "wooden-crank-winch": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "ore-washing-trough": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "ore-minecart": [
+        5.7,
+        3.5,
+        2.7,
+        2.7
+      ]
+    }
+  }
+}

@@ -13,6 +13,7 @@ import {auditSceneProp} from './atom-scene-prop.mjs';
 import {openingContract,evaluateOpening,openingCoverage} from './atom-scene-semantic.mjs';
 import {auditShadowAsset} from './atom-scene-shadow.mjs';
 import {roadsideStructureDetails,travelStructureDetails,evaluateStructureDetails,structureDetailStatus} from './atom-scene-structure-detail.mjs';
+import {densityColorAudit,densityColorCorruption} from './atom-scene-density-color.mjs';
 import {auditSourceReflow} from './atom-scene-source-reflow.mjs';
 import {stairContract,evaluateStair,stairReadabilityStatus} from './atom-scene-stair-readability.mjs';
 import {buildKit} from '../../../../tools/scenes/kit.mjs';
@@ -105,6 +106,16 @@ async function runBatch(name,root){
  }
  const gate=gateSceneRows(rows,prior);ok(gate.status==='CANDIDATE_COMPLETE',gate.errors.join('; '));const negatives=await replayNegatives(m,read,inputs,prior);
  const semantic=[];
+ if(name==='dot-mining-workshop-v2'){
+  const file='preview/density-color.json',history=existsSync(resolve(dir,file))?json(file):null;
+  for(const item of m.items){
+   const x=inputs.get(item.id).x,old=history?.rows?.find(r=>r.id===item.id),actual=densityColorAudit(x.low,x.high),patch=[...actual.patches].sort((a,b)=>b.count-a.count)[0];
+   const negativeCases=['wash','local-shift'].map(mode=>{const v=densityColorCorruption(x.low,mode,patch);return {mode,changed:v.changed,structuralScore:auditSceneProp({...x,low:v}).structuralScore,quality:densityColorAudit(v,x.high)};});
+   const fresh={id:item.id,sourceHashes:{low:sha(read(item.art1x)),high:sha(read(item.art4x))},actual,patch,negativeCases};
+   const status=old&&exact(fresh,old)&&item.lowSampling==='genuine-4x-area-box'&&actual.status==='OBSERVED'&&negativeCases.every(n=>n.structuralScore===100&&n.quality.status==='REVIEW')?'OBSERVED':'REVIEW';
+   semantic.push({id:item.id,kind:'declared-density-color',status,fresh});
+  }
+ }
  if(name==='dot-artisan-textiles-v2'){
   const file='preview/reflow-source.json';
   if(!existsSync(resolve(dir,file)))semantic.push({id:name,kind:'native-source-reflow',status:'PENDING',reason:'original-to-atlas mapping is required'});
@@ -218,7 +229,7 @@ async function runBatch(name,root){
 }
 async function main(opts){
  const start=performance.now(),repo=realpathSync(process.cwd()),base=resolve(repo,'.verify/scene-production');mkdirSync(base,{recursive:true});ok(realpathSync(base)===base,'unsafe output root');const out=resolve(base,opts.run);ok(!existsSync(out),'run exists; choose new label');mkdirSync(out);ok(realpathSync(out)===out,'unsafe output');
- const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-alpha-area.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-structure-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-stair-readability.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-source-reflow.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
+ const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-alpha-area.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-structure-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-stair-readability.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-source-reflow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-density-color.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
  try{
   const batches=[];for(const name of opts.batches)batches.push(await runBatch(name,resolve(repo,'art-source/scene-kit-v1')));
   ok(tools.every(([p,d])=>sha(safeRead(repo,p).bytes)===d),'checker source changed');
