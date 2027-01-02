@@ -1,0 +1,153 @@
+{
+  "actors": [
+    {
+      "id": "town_child",
+      "body": "child",
+      "originalSlots": {
+        "face": "mira",
+        "hair": "sunny-hair",
+        "coat": "sunny-coat",
+        "skirt": "sunny-skirt",
+        "shoes": "sunny-shoes"
+      },
+      "candidateSlots": {
+        "face": "dot-sunny-child-face",
+        "hair": "sunny-hair",
+        "coat": "sunny-coat",
+        "skirt": "sunny-skirt",
+        "shoes": "sunny-shoes"
+      },
+      "frames": 144,
+      "compared": 72,
+      "changed": 72,
+      "faceVisible": 72,
+      "hairVisible": 72,
+      "bodyStable": 72,
+      "hatPresent": 0,
+      "actionRows": [
+        {
+          "dir": "down",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "run",
+          "unique": 3
+        }
+      ]
+    }
+  ],
+  "frames": 144,
+  "castUnchanged": true
+}
