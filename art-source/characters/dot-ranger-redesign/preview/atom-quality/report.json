@@ -1,0 +1,1182 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-ranger-redesign-face",
+    "hair/dot-ranger-redesign-hair",
+    "coat/dot-ranger-redesign-coat",
+    "skirt/dot-ranger-redesign-skirt",
+    "socks/dot-ranger-redesign-socks",
+    "shoes/dot-ranger-redesign-shoes"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "98577e5c24eb399ba07195c1ebb4895eb8388efa",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-ranger-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-ranger-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-ranger-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-ranger-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-ranger-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-ranger-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-ranger-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 30599,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 48,
+            "contrast": 10.4
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 30996,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 9.03
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 31590,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 58,
+            "contrast": 7.56
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 31001,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 60,
+            "contrast": 6.94
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 30664,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 42,
+            "contrast": 6.08
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-ranger-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            672,
+            680,
+            706,
+            695,
+            667,
+            695,
+            706,
+            680
+          ],
+          [
+            532,
+            526,
+            557,
+            543,
+            532,
+            543,
+            557,
+            526
+          ]
+        ],
+        "differences": [
+          [
+            515,
+            467,
+            455,
+            364,
+            387,
+            364,
+            455,
+            467
+          ],
+          [
+            408,
+            436,
+            476,
+            521,
+            511,
+            521,
+            476,
+            436
+          ]
+        ],
+        "durationMs": 326.4637500000001,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-ranger-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 30940,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 12.08
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 34176,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 10.61
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 37832,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 4,
+            "fringe": 0,
+            "edge": 41,
+            "contrast": 9.73
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 45141,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 7,
+            "fringe": 0,
+            "edge": 43,
+            "contrast": 9.82
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 45433,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 22,
+            "contrast": 10.21
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-ranger-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            640,
+            701,
+            777,
+            933,
+            934,
+            933,
+            777,
+            701
+          ],
+          [
+            491,
+            533,
+            597,
+            715,
+            713,
+            715,
+            597,
+            533
+          ]
+        ],
+        "differences": [
+          [
+            640,
+            701,
+            777,
+            933,
+            934,
+            933,
+            777,
+            701
+          ],
+          [
+            491,
+            533,
+            597,
+            715,
+            713,
+            715,
+            597,
+            533
+          ]
+        ],
+        "durationMs": 179.86808400000018,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-ranger-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 20162,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 21,
+            "contrast": 19.54
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 9291,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 30,
+            "contrast": 16.02
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 2069,
+            "soft": 14,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 1,
+            "edge": 36,
+            "contrast": 25.29
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 8408,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 18,
+            "contrast": 16.55
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 2014,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 26.26
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 19876,
+            "soft": 104,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 17,
+            "contrast": 18.31
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 6077,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 6,
+            "contrast": 21.32
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 1319,
+            "soft": 13,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 22,
+            "contrast": 26.47
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 9379,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 21,
+            "contrast": 14.8
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 2395,
+            "soft": 16,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 1,
+            "edge": 34,
+            "contrast": 20.3
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 20620,
+            "soft": 107,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 19,
+            "contrast": 15.68
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 12648,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 12.62
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 2459,
+            "soft": 22,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 12.36
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 10489,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 22,
+            "contrast": 12.92
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 2243,
+            "soft": 19,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 41,
+            "contrast": 12.46
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 20589,
+            "soft": 143,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 12,
+            "contrast": 13.15
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 7340,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 16,
+            "contrast": 14.46
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 1465,
+            "soft": 8,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 21.07
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 9403,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 22,
+            "contrast": 13.42
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 1908,
+            "soft": 17,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 1,
+            "edge": 38,
+            "contrast": 20.25
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 21783,
+            "soft": 132,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 18,
+            "contrast": 11.67
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 8783,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 10,
+            "contrast": 15.96
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 1972,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 26.67
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 7834,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 15.2
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 1991,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 1,
+            "edge": 36,
+            "contrast": 27.02
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-ranger-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            578,
+            522,
+            421,
+            515,
+            582,
+            515,
+            421,
+            522
+          ],
+          [
+            516,
+            452,
+            393,
+            430,
+            509,
+            430,
+            393,
+            452
+          ]
+        ],
+        "differences": [
+          [
+            719,
+            686,
+            566,
+            597,
+            738,
+            597,
+            566,
+            686
+          ],
+          [
+            568,
+            529,
+            448,
+            472,
+            572,
+            472,
+            448,
+            529
+          ]
+        ],
+        "durationMs": 257.27258299999994,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-ranger-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 35551,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 63,
+            "contrast": 19.11
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 33684,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 59,
+            "contrast": 18.67
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 34814,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 66,
+            "contrast": 16.48
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 35696,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 59,
+            "contrast": 14.93
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 39939,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 68,
+            "contrast": 15.86
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-ranger-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            392,
+            389,
+            401,
+            431,
+            476,
+            431,
+            401,
+            389
+          ],
+          [
+            403,
+            470,
+            420,
+            438,
+            501,
+            438,
+            420,
+            470
+          ]
+        ],
+        "differences": [
+          [
+            390,
+            386,
+            403,
+            431,
+            476,
+            431,
+            403,
+            386
+          ],
+          [
+            421,
+            485,
+            420,
+            450,
+            519,
+            450,
+            420,
+            485
+          ]
+        ],
+        "durationMs": 193.9773750000004,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-ranger-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 20567,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 151,
+            "contrast": 7.64
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 22249,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 100,
+            "contrast": 7.27
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 18580,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 167,
+            "contrast": 6.81
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 8660,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 103,
+            "contrast": 7.87
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 18246,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 144,
+            "contrast": 6.85
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 9052,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 119,
+            "contrast": 8.08
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 24297,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 192,
+            "contrast": 8.32
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 11305,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 160,
+            "contrast": 8.41
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 24297,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 192,
+            "contrast": 8.32
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 11305,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 160,
+            "contrast": 8.4
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 14045,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 161,
+            "contrast": 6.1
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 8154,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 124,
+            "contrast": 7.01
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 15860,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 185,
+            "contrast": 6.98
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 9371,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 142,
+            "contrast": 7.64
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 17392,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 143,
+            "contrast": 6.95
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 18322,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 183,
+            "contrast": 7.36
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-ranger-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            340,
+            414,
+            484,
+            271,
+            343,
+            271,
+            484,
+            414
+          ],
+          [
+            346,
+            420,
+            512,
+            279,
+            336,
+            279,
+            512,
+            420
+          ]
+        ],
+        "differences": [
+          [
+            470,
+            566,
+            673,
+            402,
+            468,
+            402,
+            674,
+            566
+          ],
+          [
+            415,
+            528,
+            630,
+            344,
+            401,
+            344,
+            630,
+            528
+          ]
+        ],
+        "durationMs": 181.0307499999999,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-ranger-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 4857,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 96,
+            "contrast": 13.22
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 4965,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 41,
+            "contrast": 13.05
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 5917,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 32,
+            "contrast": 11.66
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 6034,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 74,
+            "contrast": 11.87
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 7627,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 66,
+            "contrast": 11.87
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 7627,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 66,
+            "contrast": 11.82
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 5206,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 91,
+            "contrast": 9.02
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 6459,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 11.11
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 6147,
+            "soft": 80,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 148,
+            "contrast": 9.5
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 6133,
+            "soft": 100,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 146,
+            "contrast": 9.89
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-ranger-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            122,
+            183,
+            212,
+            121,
+            151,
+            121,
+            212,
+            183
+          ],
+          [
+            122,
+            179,
+            211,
+            134,
+            152,
+            135,
+            211,
+            179
+          ]
+        ],
+        "differences": [
+          [
+            171,
+            211,
+            226,
+            154,
+            196,
+            154,
+            226,
+            211
+          ],
+          [
+            126,
+            192,
+            228,
+            143,
+            154,
+            143,
+            228,
+            192
+          ]
+        ],
+        "durationMs": 147.16104200000018,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 6
+    },
+    "assetCount": 6,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}
