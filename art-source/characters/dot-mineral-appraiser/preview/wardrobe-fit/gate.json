@@ -1,0 +1,244 @@
+{
+  "scope": [
+    "male",
+    "female"
+  ],
+  "candidate": true,
+  "formal": false,
+  "artFamily": "same original outfit, generic wardrobe interfaces, no extra original art",
+  "assets": [
+    {
+      "slot": "coat",
+      "id": "dot-mineral-appraiser-coat-wardrobe",
+      "score": 98.45,
+      "coverage": 100,
+      "eligible": true,
+      "hard": 0
+    },
+    {
+      "slot": "socks",
+      "id": "dot-mineral-appraiser-socks-wardrobe",
+      "score": 93,
+      "coverage": 100,
+      "eligible": true,
+      "hard": 0
+    }
+  ],
+  "initialActualFailuresOver1Percent": 42,
+  "finalActualFailuresOver1Percent": 0,
+  "supportedFrames": 1440,
+  "supportedComparisonFrames": 1080,
+  "baselineFrames": 360,
+  "worstNewDetachedPercent": 0.8604371020478396,
+  "studioCombinations": 128,
+  "experimental": {
+    "body": "sturdy",
+    "frames": 480,
+    "qualification": "PENDING; fitted renderer switches head source; standalone socks cause visible disconnection",
+    "rows": [
+      {
+        "host": "geln",
+        "body": "sturdy",
+        "variant": "baseline",
+        "samples": 120,
+        "matched": 120,
+        "headStable": 120,
+        "empty": 0,
+        "nonfinite": 0,
+        "changed": 0,
+        "newDetachedOver1Percent": 0,
+        "worstNewDetachedPercent": 0,
+        "worst": [
+          {
+            "host": "geln",
+            "body": "sturdy",
+            "variant": "baseline",
+            "dir": "down",
+            "action": "idle",
+            "phase": 0,
+            "detached": 0,
+            "baseDetached": 0,
+            "newDetachedPercent": 0,
+            "matches": {},
+            "changed": false,
+            "nonfinite": false,
+            "upperStable": true,
+            "empty": false
+          },
+          {
+            "host": "geln",
+            "body": "sturdy",
+            "variant": "baseline",
+            "dir": "down",
+            "action": "idle",
+            "phase": 0.5,
+            "detached": 0,
+            "baseDetached": 0,
+            "newDetachedPercent": 0,
+            "matches": {},
+            "changed": false,
+            "nonfinite": false,
+            "upperStable": true,
+            "empty": false
+          }
+        ]
+      },
+      {
+        "host": "geln",
+        "body": "sturdy",
+        "variant": "coat",
+        "samples": 120,
+        "matched": 120,
+        "headStable": 48,
+        "empty": 0,
+        "nonfinite": 0,
+        "changed": 120,
+        "newDetachedOver1Percent": 0,
+        "worstNewDetachedPercent": 0.03632401017071851,
+        "worst": [
+          {
+            "host": "geln",
+            "body": "sturdy",
+            "variant": "coat",
+            "dir": "se",
+            "action": "run",
+            "phase": 0.125,
+            "detached": 0.0003632401017071851,
+            "baseDetached": 0,
+            "newDetachedPercent": 0.03632401017071851,
+            "matches": {
+              "coat": true
+            },
+            "changed": true,
+            "nonfinite": false,
+            "upperStable": false,
+            "empty": false
+          },
+          {
+            "host": "geln",
+            "body": "sturdy",
+            "variant": "coat",
+            "dir": "sw",
+            "action": "run",
+            "phase": 0.125,
+            "detached": 0.0003632401017071851,
+            "baseDetached": 0,
+            "newDetachedPercent": 0.03632401017071851,
+            "matches": {
+              "coat": true
+            },
+            "changed": true,
+            "nonfinite": false,
+            "upperStable": false,
+            "empty": false
+          }
+        ]
+      },
+      {
+        "host": "geln",
+        "body": "sturdy",
+        "variant": "socks",
+        "samples": 120,
+        "matched": 120,
+        "headStable": 48,
+        "empty": 0,
+        "nonfinite": 0,
+        "changed": 120,
+        "newDetachedOver1Percent": 6,
+        "worstNewDetachedPercent": 32.900882200311365,
+        "worst": [
+          {
+            "host": "geln",
+            "body": "sturdy",
+            "variant": "socks",
+            "dir": "down",
+            "action": "idle",
+            "phase": 0.5,
+            "detached": 0.32900882200311365,
+            "baseDetached": 0,
+            "newDetachedPercent": 32.900882200311365,
+            "matches": {
+              "socks": true
+            },
+            "changed": true,
+            "nonfinite": false,
+            "upperStable": false,
+            "empty": false
+          },
+          {
+            "host": "geln",
+            "body": "sturdy",
+            "variant": "socks",
+            "dir": "down",
+            "action": "idle",
+            "phase": 0,
+            "detached": 0.32741169179921503,
+            "baseDetached": 0,
+            "newDetachedPercent": 32.741169179921506,
+            "matches": {
+              "socks": true
+            },
+            "changed": true,
+            "nonfinite": false,
+            "upperStable": false,
+            "empty": false
+          }
+        ]
+      },
+      {
+        "host": "geln",
+        "body": "sturdy",
+        "variant": "both",
+        "samples": 120,
+        "matched": 120,
+        "headStable": 48,
+        "empty": 0,
+        "nonfinite": 0,
+        "changed": 120,
+        "newDetachedOver1Percent": 0,
+        "worstNewDetachedPercent": 0.04670714619336991,
+        "worst": [
+          {
+            "host": "geln",
+            "body": "sturdy",
+            "variant": "both",
+            "dir": "ne",
+            "action": "idle",
+            "phase": 0.875,
+            "detached": 0.0004670714619336991,
+            "baseDetached": 0,
+            "newDetachedPercent": 0.04670714619336991,
+            "matches": {
+              "coat": true,
+              "socks": true
+            },
+            "changed": true,
+            "nonfinite": false,
+            "upperStable": false,
+            "empty": false
+          },
+          {
+            "host": "geln",
+            "body": "sturdy",
+            "variant": "both",
+            "dir": "nw",
+            "action": "idle",
+            "phase": 0.875,
+            "detached": 0.0004670714619336991,
+            "baseDetached": 0,
+            "newDetachedPercent": 0.04670714619336991,
+            "matches": {
+              "coat": true,
+              "socks": true
+            },
+            "changed": true,
+            "nonfinite": false,
+            "upperStable": false,
+            "empty": false
+          }
+        ]
+      }
+    ]
+  },
+  "pass": true
+}

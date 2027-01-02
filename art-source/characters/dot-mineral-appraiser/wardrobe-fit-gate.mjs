@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync}from'node:fs';
+const D='art-source/characters/dot-mineral-appraiser/preview/wardrobe-fit/',json=p=>JSON.parse(readFileSync(D+p));
+const q=json('quality.json'),current=json('native-mix.json'),initial=json('initial-native-mix.json');
+const assets=q.assets.map(a=>({slot:a.slot,id:a.id,score:a.candidateScore,coverage:a.coverage,eligible:a.candidateEligible,hard:a.hardFailures.length}));
+assert.deepEqual(assets.map(a=>a.slot),['coat','socks']);
+assert(assets.every(a=>a.score>=90&&a.coverage===100&&a.eligible&&!a.hard));
+const supported=current.summary.filter(r=>r.body==='male'||r.body==='female'),experimental=current.summary.filter(r=>r.body==='sturdy');
+assert.equal(supported.length,12);assert.equal(supported.reduce((n,r)=>n+r.samples,0),1440);
+assert(supported.every(r=>!r.empty&&!r.nonfinite&&r.headStable===r.samples&&r.matched===r.samples&&r.newDetachedOver1Percent===0));
+assert(current.pass&&current.experimentalPending);
+assert(experimental.some(r=>r.headStable!==r.samples||r.newDetachedOver1Percent));
+const initialBad=initial.summary.filter(r=>r.body!=='sturdy').reduce((n,r)=>n+r.newDetachedOver1Percent,0);
+assert(initialBad>0,'initial real failure counterexample absent');
+const studio=json('studio-report.json');assert.equal(studio.rows.length,128);assert(!studio.errors.length&&studio.rows.every(r=>r.ready));
+const result={scope:['male','female'],candidate:true,formal:false,artFamily:'same original outfit, generic wardrobe interfaces, no extra original art',assets,initialActualFailuresOver1Percent:initialBad,finalActualFailuresOver1Percent:0,supportedFrames:1440,supportedComparisonFrames:1080,baselineFrames:360,worstNewDetachedPercent:Math.max(...supported.map(r=>r.worstNewDetachedPercent)),studioCombinations:128,experimental:{body:'sturdy',frames:480,qualification:'PENDING; fitted renderer switches head source; standalone socks cause visible disconnection',rows:experimental},pass:true};
+writeFileSync(D+'gate.json',JSON.stringify(result,null,2)+'\n');console.log({...result,experimental:result.experimental.qualification});

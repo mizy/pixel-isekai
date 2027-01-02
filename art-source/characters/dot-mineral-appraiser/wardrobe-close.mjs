@@ -1,0 +1,10 @@
+import{createCanvas,loadImage}from'@napi-rs/canvas';import{readFileSync,writeFileSync}from'node:fs';import{load}from'../../../tools/workbench/frames.mjs';import{actionPose}from'../../../.agents/skills/pixel-benchmark/scripts/atom-motion-quality.mjs';
+const {loadAssembly,bindHero,bindResidentLibrary,withRecipe,assemblyBase}=await load('assets'),{sampleActorRig,drawSkin}=await load('animation'),image=p=>loadImage('public/assets/'+p),json=p=>JSON.parse(readFileSync('public/assets/'+p));
+const hero=await image('web/dawn-hero.webp'),lib=await loadAssembly(image,json);globalThis.document={createElement:()=>createCanvas(1,1)};const skins=bindResidentLibrary(bindHero(hero)),sheets={skins,assembly:lib,production:await image('actors/production.webp')};
+const D='art-source/characters/dot-mineral-appraiser/preview/wardrobe-fit/',board=createCanvas(960,800),g=board.getContext('2d');g.fillStyle='#24394c';g.fillRect(0,0,960,800);g.fillStyle='white';g.font='18px sans-serif';
+const results=[];
+for(const [i,[id,act,d,phase]]of [['aila','cast','down',.5],['bain','cast','down',.5],['geln','cast','down',.85]].entries()){
+ const cell=+Object.keys(lib.cells).find(k=>lib.cells[k].id===id),base=lib.cells[cell];await lib.prepare(base.slots);const n=lib.bases[assemblyBase(base.body)].views[d].frames[act].length;
+ for(let j=0;j<2;j++){const r={...base,slots:{...base.slots,...(j?{coat:'dot-mineral-appraiser-coat-wardrobe'}:{})}};await lib.prepare(r.slots);const c=createCanvas(320,450),ctx=c.getContext('2d'),l=sampleActorRig({...sheets,assembly:withRecipe(lib,cell,r)},cell,{dir:d,aimAngle:d==='down'?Math.PI/2:-Math.PI/4,...actionPose(act,phase,n)},{x:160,y:430},13).live;drawSkin(ctx,l);g.drawImage(c,i*320,j*400-45,320,450);g.fillStyle='white';g.fillText(id+' '+act+' '+(j?'wardrobe':'control'),i*320+6,j*400+18);results.push({host:id,variant:j,layers:l.layers.filter(z=>['body','head','skirt0'].includes(z.name)).map(({name,x,y,rotation,scaleX,scaleY,part})=>({name,x,y,rotation,scaleX,scaleY,part}))});}
+}
+writeFileSync(D+'worst-close.png',board.toBuffer('image/png'));writeFileSync(D+'worst-close.json',JSON.stringify(results,null,2)+'\n');

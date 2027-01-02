@@ -1,0 +1,885 @@
+{
+  "source": "same completed original upper sleeves and trousers, standard existing interface",
+  "derived": true,
+  "originalCounts": 0,
+  "entries": [
+    {
+      "slot": "coat",
+      "view": "down",
+      "bone": "body",
+      "sourceCrop": [
+        0,
+        0,
+        155,
+        209
+      ],
+      "sourcePixels": [
+        155,
+        209
+      ],
+      "uv": [
+        2,
+        2,
+        155,
+        209
+      ],
+      "interface": [
+        -106.48258064516129,
+        -1,
+        239.2,
+        302.7675675675676
+      ],
+      "reference": "dot-evelyn-coat",
+      "centralHemSource": 185,
+      "targetTorsoHeight": 268
+    },
+    {
+      "slot": "coat",
+      "view": "down",
+      "bone": "nearArm",
+      "sourceCrop": [
+        0,
+        0,
+        67,
+        109
+      ],
+      "sourcePixels": [
+        67,
+        109
+      ],
+      "uv": [
+        2,
+        215,
+        67,
+        109
+      ],
+      "interface": [
+        -51,
+        -36,
+        102,
+        107
+      ],
+      "reference": "dot-evelyn-coat"
+    },
+    {
+      "slot": "socks",
+      "view": "down",
+      "bone": "near",
+      "sourceCrop": [
+        0,
+        0,
+        78,
+        286
+      ],
+      "sourcePixels": [
+        78,
+        286
+      ],
+      "uv": [
+        2,
+        2,
+        78,
+        286
+      ],
+      "interface": [
+        -48,
+        -32,
+        94,
+        380
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "coat",
+      "view": "down",
+      "bone": "farArm",
+      "sourceCrop": [
+        0,
+        0,
+        71,
+        112
+      ],
+      "sourcePixels": [
+        71,
+        112
+      ],
+      "uv": [
+        2,
+        328,
+        71,
+        112
+      ],
+      "interface": [
+        -51,
+        -36,
+        102,
+        107
+      ],
+      "reference": "dot-evelyn-coat"
+    },
+    {
+      "slot": "socks",
+      "view": "down",
+      "bone": "far",
+      "sourceCrop": [
+        0,
+        0,
+        81,
+        281
+      ],
+      "sourcePixels": [
+        81,
+        281
+      ],
+      "uv": [
+        2,
+        292,
+        81,
+        281
+      ],
+      "interface": [
+        -47,
+        -32,
+        94,
+        380
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "coat",
+      "view": "se",
+      "bone": "body",
+      "sourceCrop": [
+        0,
+        0,
+        170,
+        216
+      ],
+      "sourcePixels": [
+        170,
+        216
+      ],
+      "uv": [
+        386,
+        2,
+        170,
+        216
+      ],
+      "interface": [
+        -83.51199999999999,
+        -1,
+        194.48,
+        321.6
+      ],
+      "reference": "dot-evelyn-coat",
+      "centralHemSource": 180,
+      "targetTorsoHeight": 268
+    },
+    {
+      "slot": "coat",
+      "view": "se",
+      "bone": "nearArm",
+      "sourceCrop": [
+        0,
+        0,
+        81,
+        110
+      ],
+      "sourcePixels": [
+        81,
+        110
+      ],
+      "uv": [
+        386,
+        222,
+        81,
+        110
+      ],
+      "interface": [
+        -43,
+        -33,
+        86,
+        101
+      ],
+      "reference": "dot-evelyn-coat"
+    },
+    {
+      "slot": "socks",
+      "view": "se",
+      "bone": "near",
+      "sourceCrop": [
+        0,
+        0,
+        72,
+        175
+      ],
+      "sourcePixels": [
+        72,
+        281
+      ],
+      "uv": [
+        386,
+        2,
+        72,
+        175
+      ],
+      "interface": [
+        -48,
+        -32,
+        101,
+        210
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "socks",
+      "view": "se",
+      "bone": "nearBoot",
+      "sourceCrop": [
+        0,
+        135,
+        72,
+        146
+      ],
+      "sourcePixels": [
+        72,
+        281
+      ],
+      "uv": [
+        386,
+        181,
+        72,
+        146
+      ],
+      "interface": [
+        -35,
+        -32,
+        101,
+        234
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "coat",
+      "view": "se",
+      "bone": "farArm",
+      "sourceCrop": [
+        0,
+        0,
+        64,
+        110
+      ],
+      "sourcePixels": [
+        64,
+        110
+      ],
+      "uv": [
+        386,
+        336,
+        64,
+        110
+      ],
+      "interface": [
+        -43,
+        -33,
+        86,
+        101
+      ],
+      "reference": "dot-evelyn-coat"
+    },
+    {
+      "slot": "socks",
+      "view": "se",
+      "bone": "far",
+      "sourceCrop": [
+        0,
+        0,
+        79,
+        168
+      ],
+      "sourcePixels": [
+        79,
+        270
+      ],
+      "uv": [
+        386,
+        331,
+        79,
+        168
+      ],
+      "interface": [
+        -48,
+        -32,
+        101,
+        210
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "socks",
+      "view": "se",
+      "bone": "farBoot",
+      "sourceCrop": [
+        0,
+        130,
+        79,
+        140
+      ],
+      "sourcePixels": [
+        79,
+        270
+      ],
+      "uv": [
+        386,
+        503,
+        79,
+        140
+      ],
+      "interface": [
+        -35,
+        -32,
+        101,
+        234
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "coat",
+      "view": "right",
+      "bone": "body",
+      "sourceCrop": [
+        0,
+        0,
+        140,
+        230
+      ],
+      "sourcePixels": [
+        140,
+        230
+      ],
+      "uv": [
+        770,
+        2,
+        140,
+        230
+      ],
+      "interface": [
+        -57.17028571428571,
+        -1,
+        153.92,
+        329.62566844919786
+      ],
+      "reference": "dot-evelyn-coat",
+      "centralHemSource": 187,
+      "targetTorsoHeight": 268
+    },
+    {
+      "slot": "coat",
+      "view": "right",
+      "bone": "nearArm",
+      "sourceCrop": [
+        0,
+        0,
+        82,
+        98
+      ],
+      "sourcePixels": [
+        82,
+        98
+      ],
+      "uv": [
+        770,
+        236,
+        82,
+        98
+      ],
+      "interface": [
+        -43,
+        -33,
+        86,
+        101
+      ],
+      "reference": "dot-evelyn-coat"
+    },
+    {
+      "slot": "socks",
+      "view": "right",
+      "bone": "near",
+      "sourceCrop": [
+        0,
+        0,
+        147,
+        176
+      ],
+      "sourcePixels": [
+        147,
+        284
+      ],
+      "uv": [
+        770,
+        2,
+        147,
+        176
+      ],
+      "interface": [
+        -52,
+        -32,
+        124,
+        211
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "socks",
+      "view": "right",
+      "bone": "nearBoot",
+      "sourceCrop": [
+        0,
+        136,
+        147,
+        148
+      ],
+      "sourcePixels": [
+        147,
+        284
+      ],
+      "uv": [
+        770,
+        182,
+        147,
+        148
+      ],
+      "interface": [
+        -39,
+        -33,
+        124,
+        235
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "coat",
+      "view": "right",
+      "bone": "farArm",
+      "sourceCrop": [
+        0,
+        0,
+        82,
+        98
+      ],
+      "sourcePixels": [
+        82,
+        98
+      ],
+      "uv": [
+        770,
+        338,
+        82,
+        98
+      ],
+      "interface": [
+        -43,
+        -33,
+        86,
+        101
+      ],
+      "reference": "dot-evelyn-coat"
+    },
+    {
+      "slot": "socks",
+      "view": "right",
+      "bone": "far",
+      "sourceCrop": [
+        0,
+        0,
+        147,
+        176
+      ],
+      "sourcePixels": [
+        147,
+        284
+      ],
+      "uv": [
+        770,
+        334,
+        147,
+        176
+      ],
+      "interface": [
+        -52,
+        -32,
+        124,
+        211
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "socks",
+      "view": "right",
+      "bone": "farBoot",
+      "sourceCrop": [
+        0,
+        136,
+        147,
+        148
+      ],
+      "sourcePixels": [
+        147,
+        284
+      ],
+      "uv": [
+        770,
+        514,
+        147,
+        148
+      ],
+      "interface": [
+        -39,
+        -33,
+        124,
+        235
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "coat",
+      "view": "ne",
+      "bone": "body",
+      "sourceCrop": [
+        0,
+        0,
+        166,
+        228
+      ],
+      "sourcePixels": [
+        166,
+        228
+      ],
+      "uv": [
+        1154,
+        2,
+        166,
+        228
+      ],
+      "interface": [
+        -105.44096385542169,
+        -1,
+        194.48,
+        372.5853658536585
+      ],
+      "reference": "dot-evelyn-coat",
+      "centralHemSource": 164,
+      "targetTorsoHeight": 268
+    },
+    {
+      "slot": "coat",
+      "view": "ne",
+      "bone": "nearArm",
+      "sourceCrop": [
+        0,
+        0,
+        78,
+        104
+      ],
+      "sourcePixels": [
+        78,
+        104
+      ],
+      "uv": [
+        1154,
+        234,
+        78,
+        104
+      ],
+      "interface": [
+        -43,
+        -33,
+        86,
+        101
+      ],
+      "reference": "dot-evelyn-coat"
+    },
+    {
+      "slot": "socks",
+      "view": "ne",
+      "bone": "near",
+      "sourceCrop": [
+        0,
+        0,
+        83,
+        178
+      ],
+      "sourcePixels": [
+        83,
+        287
+      ],
+      "uv": [
+        1154,
+        2,
+        83,
+        178
+      ],
+      "interface": [
+        -46,
+        -32,
+        104,
+        209
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "socks",
+      "view": "ne",
+      "bone": "nearBoot",
+      "sourceCrop": [
+        0,
+        138,
+        83,
+        149
+      ],
+      "sourcePixels": [
+        83,
+        287
+      ],
+      "uv": [
+        1154,
+        184,
+        83,
+        149
+      ],
+      "interface": [
+        -40,
+        -31,
+        104,
+        233
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "coat",
+      "view": "ne",
+      "bone": "farArm",
+      "sourceCrop": [
+        0,
+        0,
+        64,
+        104
+      ],
+      "sourcePixels": [
+        64,
+        104
+      ],
+      "uv": [
+        1154,
+        342,
+        64,
+        104
+      ],
+      "interface": [
+        -43,
+        -33,
+        86,
+        101
+      ],
+      "reference": "dot-evelyn-coat"
+    },
+    {
+      "slot": "socks",
+      "view": "ne",
+      "bone": "far",
+      "sourceCrop": [
+        0,
+        0,
+        73,
+        169
+      ],
+      "sourcePixels": [
+        73,
+        272
+      ],
+      "uv": [
+        1154,
+        337,
+        73,
+        169
+      ],
+      "interface": [
+        -46,
+        -32,
+        104,
+        209
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "socks",
+      "view": "ne",
+      "bone": "farBoot",
+      "sourceCrop": [
+        0,
+        131,
+        73,
+        141
+      ],
+      "sourcePixels": [
+        73,
+        272
+      ],
+      "uv": [
+        1154,
+        510,
+        73,
+        141
+      ],
+      "interface": [
+        -40,
+        -31,
+        104,
+        233
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "coat",
+      "view": "up",
+      "bone": "body",
+      "sourceCrop": [
+        0,
+        0,
+        127,
+        183
+      ],
+      "sourcePixels": [
+        127,
+        183
+      ],
+      "uv": [
+        1538,
+        2,
+        127,
+        183
+      ],
+      "interface": [
+        -118.65826771653542,
+        -1,
+        239.2,
+        268
+      ],
+      "reference": "dot-evelyn-coat",
+      "centralHemSource": 183,
+      "targetTorsoHeight": 268
+    },
+    {
+      "slot": "coat",
+      "view": "up",
+      "bone": "nearArm",
+      "sourceCrop": [
+        0,
+        0,
+        67,
+        110
+      ],
+      "sourcePixels": [
+        67,
+        110
+      ],
+      "uv": [
+        1538,
+        189,
+        67,
+        110
+      ],
+      "interface": [
+        -51,
+        -36,
+        102,
+        107
+      ],
+      "reference": "dot-evelyn-coat"
+    },
+    {
+      "slot": "socks",
+      "view": "up",
+      "bone": "near",
+      "sourceCrop": [
+        0,
+        0,
+        80,
+        284
+      ],
+      "sourcePixels": [
+        80,
+        284
+      ],
+      "uv": [
+        1538,
+        2,
+        80,
+        284
+      ],
+      "interface": [
+        -47,
+        -32,
+        94,
+        380
+      ],
+      "reference": "navy"
+    },
+    {
+      "slot": "coat",
+      "view": "up",
+      "bone": "farArm",
+      "sourceCrop": [
+        0,
+        0,
+        66,
+        109
+      ],
+      "sourcePixels": [
+        66,
+        109
+      ],
+      "uv": [
+        1538,
+        303,
+        66,
+        109
+      ],
+      "interface": [
+        -51,
+        -36,
+        102,
+        107
+      ],
+      "reference": "dot-evelyn-coat"
+    },
+    {
+      "slot": "socks",
+      "view": "up",
+      "bone": "far",
+      "sourceCrop": [
+        0,
+        0,
+        80,
+        277
+      ],
+      "sourcePixels": [
+        80,
+        277
+      ],
+      "uv": [
+        1538,
+        290,
+        80,
+        277
+      ],
+      "interface": [
+        -47,
+        -32,
+        94,
+        380
+      ],
+      "reference": "navy"
+    }
+  ]
+}

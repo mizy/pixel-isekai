@@ -20,3 +20,18 @@
 [原画 + 分区 + 静态重拼](preview/original-zone-reassembled.png) · [原生五向对照](preview/native-standing.png) · [可见原子](preview/visible-atlas.png) · [补全后六槽分件](preview/completed-parts.png) · [原生八向动作](preview/native-eight.png) · [实采原生步行](preview/native-walk.gif) · [自动质量报告](quality.json)。
 
 复现：`python semantic-refine.py`，仓库根 `pnpm character:split dot-mineral-appraiser --auto`，接着 `python complete.py`、`python preview-board.py`，`node calibrate.mjs`、`node pack.mjs`（各脚本从仓库根指定完整路径），`node .agents/skills/pixel-character-factory/scripts/pack-parts.mjs`，`node .agents/skills/pixel-character-factory/scripts/appearance.mjs`，`node native-standing.mjs`、`node native-check.mjs`、`node portrait-check.mjs`。不动正式 cast。
+
+## 通用换装派生 V3：把角色专属拟合和装备复用分开
+
+完整角色原画校准本来包含自己的脖颈、露肤前臂和特定裙靴挂点；把这些当成通用服装会覆盖宿主肤色或在不同体型处形成空隙。因此不牺牲原画还原，也不降低 Benchmark 分数门槛：用同一套完整补全原子制作两款**挂点派生**，不增加原创美术数量。
+
+- `coat/dot-mineral-appraiser-coat-wardrobe`：只引用原衣身和五向袖子，裸胸颈与手臂使用宿主骨架自身肤色；以原衣身中轴的真实下缘而非较低包袋的外框作为衣腰登记，通用衣身增加腰接缝余量；正背肩处用同原袖纹理扩展挂点覆盖。
+- `socks/dot-mineral-appraiser-socks-wardrobe`：同一补全袜裤纹理使用库中既有 navy 的标准腿、膝、踝接口，独立上下腿接缝。
+- 首次仅换通用挂框时，旧 Full Benchmark 虽达95.92/93，实际4体型测试仍抓到标准男/女3个正式宿主42个>1个百分点新增分离帧，极端46.83%。不能因此批准。原生特定动作对照发现包袋误使衣身腰端偏高、正面男性施法肩端脱开；采用真实中轴衣摆和袖连接返工。保留首轮、腰部返工中间失败、最终近景与原生全证据。
+- 最终 Full male/female：新上衣 **98.45（A=93.81）**、袜裤 **93.00（A=85.24）**，均100%覆盖、无硬错、候选可用。实际 Vera、Aila、Bain 三宿主每套120相位，基线/单换上衣/单换袜裤/同时换两件共1440帧（1080个替换帧、360基线），无空、非有限或头层变更；新增分离 >1百分点从42帧降至0，最差0.86个百分点。男女是几何适配范围，不宣称女性造型适合每个男性角色。
+- 壮硕 Geln 另480帧诊断：当前 fitted/native 切换会改变原头层路径且单袜裤有新增严重分离，保持 PENDING，不把这组算作合格。主会话正在维护共用体型与头部标定，不能借本次改角色公共引擎掩盖。
+- 真实角色工厂两档窗口，Vera、Bain 实际搜索部件并点击试装，四动作×八向共128组合，无页面错误；六槽原始角色配方在 Ruins Scholar 宿主上完整选中并明确卸旧帽，实际侧面可见。原正式角色 cast 与 V2 原画源、六槽原始绑定完全未变，原生五向站姿 IoU 重跑仍为99.78–99.87%，头部100%。
+
+[通用换装严格门禁](preview/wardrobe-fit/gate.json) · [完整原生记录](preview/wardrobe-fit/native-mix.json) · [首轮真实失败](preview/wardrobe-fit/initial-native-mix.json) · [最终画面](preview/wardrobe-fit/native-mix.png) · [工厂证据](preview/wardrobe-fit/studio-report.json)。原画精确配方的旧上衣和袜裤仍为用于原角色整套的专属试装件，未给通用资格；真正通用混搭选择 `-wardrobe` 变体。
+
+复现：仓库根运行 `node art-source/characters/dot-mineral-appraiser/pack-wardrobe-fit.mjs` → character factory 的 `pack-parts.mjs` → `pnpm benchmark atoms dot-mineral-appraiser-wardrobe-fit-v3 full --bodies=male,female --asset=coat/dot-mineral-appraiser-coat-wardrobe,socks/dot-mineral-appraiser-socks-wardrobe` → `wardrobe-motion.mjs`、`wardrobe-studio.mjs`、`wardrobe-fit-gate.mjs`。新批名另存，保留旧结果。
