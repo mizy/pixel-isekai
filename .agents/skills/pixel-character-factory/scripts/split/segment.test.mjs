@@ -1,3 +1,4 @@
+import { trimMatte } from './matte.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { palette, regions, segment, seam, classify } from './segment.mjs';
@@ -79,4 +80,40 @@ test('SAM chooses by prompt IoU, including background leakage', () => {
   const candidates = Uint8Array.of(1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0);
   assert.equal(bestMask(candidates, owners, 1).index, 1);
   assert.throws(() => bestMask(candidates.subarray(1), owners, 1), /size mismatch/);
+});
+
+test('浅色底残留只沿透明边清除，保留金饰、深描边和内部高光', () => {
+  const data = new Uint8ClampedArray(32);
+  const gray = [223, 218, 230, 255], gold = [240, 177, 83, 255], ink = [27, 19, 38, 255];
+  data.set([...gray, ...gray, ...ink, ...gray, ...gold, ...gray], 4);
+  assert.equal(trimMatte({ data, width: 8, height: 1 }), 3);
+  assert.deepEqual([...data.slice(12, 24)], [...ink, ...gray, ...gold]);
+  assert.equal(data[7] + data[11] + data[27], 0);
+});
+
+test('露娜五向的帽顶和发顶外轮廓不带浅灰背景', async () => {
+  for (const slot of ['hats', 'hair']) {
+    const base = 'art-source/actor-parts/' + slot + '/luna';
+    const image = await loadImage(base + '.png');
+    const g = createCanvas(image.width, image.height).getContext('2d');
+    g.drawImage(image, 0, 0);
+    const [piece] = JSON.parse(readFileSync(base + '.json'));
+    for (const [dir, {head}] of Object.entries(piece.views)) {
+      const [, , w, h] = head.uv;
+      const {data} = g.getImageData(...head.uv);
+      // Sample the exterior, excluding the pale lavender stripe inside the brim.
+      let columns = 0;
+      for (let x = 0; x < w; x++) {
+        for (let k = x * 4; k < data.length; k += 4 * w) {
+          if (!data[k + 3]) continue;
+          columns++;
+          const [r, green, b] = data.subarray(k, k + 3);
+          const min = Math.min(r, green, b);
+          assert(!(min > 150 && Math.max(r, green, b) - min < 16), slot + '/' + dir + '/' + x);
+          break;
+        }
+      }
+      assert(columns > w * .9 && h > 0);
+    }
+  }
 });

@@ -175,7 +175,7 @@ export function playRig(
 }
 
 function binding(name: string) {
-  if (['head', 'hair', 'hat'].includes(name)) return 'head';
+  if (['head', 'hair', 'hat', 'hairBack'].includes(name)) return 'head';
   if (name === 'body') return 'torso';
   if (name.startsWith('skirt')) return 'coat';
   const side = name.startsWith('near') ? 'near' : 'far';

@@ -135,7 +135,7 @@ export function assembleStory(
             layers);
       const pivot = turned.find((l) => l.name === 'head') ?? neck;
       for (const l of turned)
-        if (['head', 'hat', 'hair'].includes(l.name)) stamp(l, j, l.x - pivot.x, l.y - pivot.y);
+        if (['head', 'hat', 'hair', 'hairBack'].includes(l.name)) stamp(l, j, l.x - pivot.x, l.y - pivot.y);
     } else if (name === 'torso') {
       for (const l of layers) {
         if (l.name === 'neck' || l.name === 'body') stamp(l, head, l.x - center.x, l.y - neck.y - 1, j.angle);

@@ -27,9 +27,10 @@ try {
       await ready();
       const before = await p.evaluate(() => JSON.stringify({ ...localStorage }));
       assert(!/撤销|还原|重做|保存|删除|另存|导出|更新角色/.test(await p.locator('#viewer').innerText()));
-      if (id !== 'dress-wardrobe' && width <= 1040) {
-        assert(await p.locator('#space > aside').isVisible(), '窄屏角色树应常驻');
-        assert(await p.locator('#space > .actorRack').isVisible(), '窄屏部件树应常驻');
+      if (id !== 'dress-wardrobe' && width <= 1150) {
+        assert(await p.locator('#space > aside').isHidden());
+        assert(await p.locator('#space > .actorRack').isHidden());
+        assert.equal(await p.locator('main>.line .actorDrawer:visible').count(), 2);
       }
       assert.equal(await p.locator('.wardSlots [data-slot]').count(), 7);
       const key = await p.inputValue('#wardrobeSet');
@@ -45,7 +46,8 @@ try {
       assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       if (id === 'actor-mira' || id === 'actor-hero-four') {
         const parts = async () => {
-          if (width <= 1040) assert(await p.locator('#space > .actorRack').isVisible());
+          if (width <= 1150) await p.locator('main>.line .actorDrawer').last().click();
+          assert(await p.locator('#space > .actorRack').isVisible());
         };
         await parts();
         const slot = id === 'actor-mira' ? 'hat' : 'shoes';

@@ -69,7 +69,7 @@ export function costumeLayers(...args: Parameters<typeof baseCostumeLayers>) {
   if (!layers || !pivot) return layers;
   const { scale, head } = proportions;
   return layers.map(l => {
-    const factor = ['head', 'hat', 'hair'].includes(l.name) ? head : 1;
+    const factor = ['head', 'hat', 'hair', 'hairBack'].includes(l.name) ? head : 1;
     return {
       ...l,
       x: origin.x + scale * (l.x - origin.x + (factor - 1) * (l.x - pivot.x)),
@@ -123,6 +123,13 @@ function baseCostumeLayers(
     fittedLayers(production, recipe.body, slots, dir + '-' + requested.name, t, origin, size, sign, endpoint);
   if (match && match.sameHead) return match.layers;
   const fitted = match && match.layers;
+  // Project sleeve motion relative to the angle already painted into the limb.
+  const gait = !native && (action.name === 'walk' || action.name === 'run');
+  function angle(rotation: number, piece: Piece, limb?: Piece) {
+    const relative = rotation - sign * (piece.restAngle ?? 0);
+    const fit = gait && limb?.gait;
+    return fit ? relative * fit[0] + sign * fit[1] * Math.PI / 180 : relative;
+  }
   const result: SkinLayer[] = [];
   let cape: SkinLayer | undefined;
   const lookup = (slot: AssemblySlot, bone: string) => {
@@ -187,7 +194,7 @@ function baseCostumeLayers(
         id === 'head' && base === 'male' ? pack.source : texture ?? pack.source,
         x + shift * unit * sign,
         y + offset * unit,
-        rotation - sign * (p.restAngle ?? 0),
+        angle(rotation, p, coat),
         sx * factor,
         sy * factor,
         val(6),
@@ -200,7 +207,27 @@ function baseCostumeLayers(
         draw({ ...face!.native!, source: face!.source });
         draw({ ...hair!.native!, source: hair!.source }, 'hair');
       } else {
-        draw(face ?? raw, id, helm ? 0.84 : 1, helm ? 14 : 0);
+        const original = lib.originalCast?.[recipe.id]?.slots;
+        const bare = !slots.coat || slots.coat === 'none';
+        let portrait = face ?? raw;
+        if (face && original && (bare || original.face !== slots.face)) {
+          // Scale uniformly about the neck. The back view can contain only a sliver
+          // of the fitted head under the hair, so measure the complete front view.
+          const reference = lib.items[dir].face?.[original.face ?? '']?.head;
+          const target = bare || !reference ? raw.box : reference.box;
+          const front = fitted && production && dir !== 'down' ?
+            fittedLayers(production, recipe.body, slots, 'down-idle', 0, origin, size, sign)?.layers : fitted || undefined;
+          const head = !bare && anchor?.binding ? anchor : front?.find(l => l.name === 'head');
+          const height = head ? head.part.height * head.scaleY / sy : target[3];
+          const bottom = head ? (head.part.height - head.part.pivotY) * head.scaleY / sy : target[1] + target[3];
+          const [left, , width, sourceHeight] = face.box;
+          const factor = height / sourceHeight;
+          portrait = { ...face, box: [left * factor, bottom - height, width * factor, height] };
+        }
+        if (hair && !helm)
+          for (const lock of hair.under ?? [])
+            draw({ ...lock, source: hair.source }, 'hairBack', profile.hair);
+        draw(portrait, id, helm ? 0.84 : 1, helm ? 14 : 0);
         if (hair && !helm) draw(hair, 'hair', profile.hair);
       }
       if (hat) draw(hat, 'hat', helm ? 1 : profile.hair, helm ? -32 : 0);
@@ -276,7 +303,7 @@ function baseCostumeLayers(
       return { x: c * dx - s * dy, y: s * dx + c * dy };
     };
     const atKey = (k: readonly number[]) => offset(
-      sign * (k[3] * Math.PI / 180 - (sleeve.restAngle ?? 0)),
+      angle(sign * k[3] * Math.PI / 180, sleeve, sleeve),
       unit * sign * k[4] * width * sleeve.box[2] / sleeve.uv[2],
       unit * k[5] * height * sleeve.box[3] / sleeve.uv[3],
     );
@@ -292,7 +319,7 @@ function baseCostumeLayers(
   }
   if (fitted) {
     const head = fitted.find((l) => l.name === 'head')!;
-    const replacement = result.filter((l) => ['head', 'hair', 'hat'].includes(l.name));
+    const replacement = result.filter((l) => ['head', 'hair', 'hat', 'hairBack'].includes(l.name));
     return [
       ...fitted.filter((l) => !['head', 'hair', 'hat', 'back'].includes(l.name)),
       ...replacement.map((l) => ({ ...l, x: head.x, y: head.y, rotation: head.rotation })),
@@ -303,6 +330,7 @@ function baseCostumeLayers(
   const binding = native?.find((l) => l.binding)?.binding;
   if (!native || !binding) return result;
   const keepHead = face?.binding === binding && hair?.binding === binding && !helm;
+  const keepHair = hair?.binding === binding && !helm && native.some(l => l.name === 'hair');
   const keepCoat = lookup('coat', 'body')?.binding === binding;
   const keepLegs =
     lookup('socks', 'near')?.binding === binding &&
@@ -318,13 +346,14 @@ function baseCostumeLayers(
     const id = layer.name;
     if (id.endsWith('-blade')) continue;
     if (id === 'hair') {
-      if (keepHead) out.push(layer);
+      if (keepHair) out.push(layer);
       insert('hat');
     } else if (id === 'head' || id === 'nod') {
       if (keepHead) out.push(layer);
       else {
+        if (!keepHair) insert('hairBack');
         insert('head');
-        insert('hair');
+        if (!keepHair) insert('hair');
       }
       if (!native.some((l) => l.name === 'hair')) insert('hat');
     } else if (/^(near|far)(Boot|Shoe(-shaft)?)?$|^(sole|bent|pants)$/.test(id)) {

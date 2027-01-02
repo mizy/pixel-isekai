@@ -325,3 +325,172 @@ test('正式配方逐人指定脸发，八向走跑有脸，露娜卸帽保留�
     }
   }
 });
+
+test('露娜正面跑步时手肘靠近肩线，左右前臂轮流前摆且不横在腰间', () => {
+  const cell = residentLooks.find(r => r.actorId === 'luna').cell;
+  const swings = {near: [], far: []};
+  for (let i = 0; i < 48; i++) {
+    const frame = {...pose, sprint: true, stride: i / 48, time: i / 48};
+    const {live} = sampleActorRig(sheets, cell, frame, {x:0,y:0}, 6);
+    const layer = id => live.layers.find(l => l.name === id);
+    for (const side of ['near','far']) {
+      const shoulder = layer(side+'Arm'), elbow = layer(side+'Hand');
+      const dx = Math.abs(elbow.x - shoulder.x);
+      assert(dx < .2 * Math.hypot(dx, elbow.y - shoulder.y), side+' 肘外张 '+i);
+      const angle = elbow.rotation * 180 / Math.PI;
+      assert(Math.abs(angle) < 68, side+' 前臂横摆 '+i);
+      swings[side].push(Math.abs(angle));
+    }
+  }
+  for (const [side, other] of [['near','far'],['far','near']]) {
+    const peak = Math.max(...swings[side]);
+    assert(peak > 35 && swings[other][swings[side].indexOf(peak)] < 20, side+' 摆臂相位');
+  }
+});
+
+test('全员正面按裸头量比例、脸部中轴与眼位，帽发不遮瞳孔中心', async () => {
+  const { drawSkin } = await load('animation');
+  const { faceExpressions } = await load('assets');
+  const g = createCanvas(260, 540).getContext('2d');
+  const origin = { x: 130, y: 520 };
+  const hero = await image('web/dawn-hero.webp');
+  const actorSheets = { ...sheets, hero, skill: hero, skins: [...skins] };
+  const prior = globalThis.document;
+  try {
+    globalThis.document = {createElement: () => createCanvas(1, 1)};
+    actorSheets.skins[0] = bindHero(hero);
+  } finally {
+    if (prior === undefined) delete globalThis.document;
+    else globalThis.document = prior;
+  }
+  function inspect(rig, recipe) {
+    const h = rig.layers.find(l => l.name === 'head');
+    const { face, hair, hat } = recipe.slots;
+    const key = h.binding ? 'binding:' + h.binding :
+      face === hair && face === hat ? 'fitted:' + face : 'face:' + face;
+    const [, , left, right, line] = faceExpressions.parts[key];
+    const p = h.part;
+    const eyes = [left, right].map(x => h.x + (x*p.width/200 - p.pivotX)*h.scaleX);
+    const eyeY = h.y + (line*p.height/200 - p.pivotY)*h.scaleY;
+    function pixels(layers) {
+      g.clearRect(0, 0, 260, 540);
+      drawSkin(g, { ...rig, layers });
+      return g.getImageData(0, 0, 260, 540).data;
+    }
+    const head = pixels([h]);
+    const over = pixels(rig.layers.slice(rig.layers.indexOf(h)+1));
+    let l=260, r=-1, top=540, bottom=-1, exposed=0, center=0;
+    for (let k=3; k<head.length; k+=4) {
+      if (head[k]<128) continue;
+      const x=(k>>2)%260, y=Math.floor(k/1040);
+      l=Math.min(l,x); r=Math.max(r,x);
+      top=Math.min(top,y); bottom=Math.max(bottom,y);
+      if (over[k]<128) { exposed++; center+=x; }
+    }
+    const height=bottom-top+1, width=r-l+1;
+    const target = recipe.id === 'luna' ? 5.6 : recipe.body === 'child' ? 2.75 :
+      recipe.body === 'tall' ? 4 : 3.5;
+    assert(Math.abs((origin.y-top)/height-target)<.15, recipe.id+' 头身比');
+    assert(width/height>.8 && width/height<1.22, recipe.id+' 脸宽');
+    assert(Math.abs((l+r)/2-origin.x)<.05*width && Math.abs(center/exposed-origin.x)<.08*width,
+      recipe.id+' 脸部偏移');
+    assert(Math.abs(bottom-h.y)<.06*height, recipe.id+' 下巴偏移');
+    assert((eyeY-top)/height>.45 && (eyeY-top)/height<.72, recipe.id+' 眼线');
+    for (const cx of eyes) for (let x=Math.round(cx)-3; x<=Math.round(cx)+3; x++)
+      for (let y=Math.round(eyeY)-2; y<=Math.round(eyeY)+2; y++) {
+        const k=(y*260+x)*4+3;
+        assert(head[k]>=128 && over[k]<128, recipe.id+' 眼部遮挡');
+      }
+  }
+  for (const [cell, recipe] of Object.entries(assembly.cells)) {
+    const { live } = sampleActorRig(actorSheets, +cell, {...pose, moving:false, time:0}, origin, 14);
+    inspect(live, recipe);
+    if (recipe.id !== 'lily') continue;
+    const alter = fn => ({ ...live, layers: live.layers.map(l => l.name === 'head' ? fn(l) : l) });
+    assert.throws(() => inspect(alter(l=>({...l,x:l.x+18})), recipe), /脸部偏移/);
+    assert.throws(() => inspect(alter(l=>({...l,scaleX:l.scaleX*1.5})), recipe), /脸宽/);
+  }
+  const pairs = Object.keys(assembly.catalog.face).filter(id => id.startsWith('zip-'));
+  assert.equal(pairs.length, 5);
+  for (const face of pairs) {
+    const host = face === 'zip-portal-keeper-face' ? 'bain' : 'lily';
+    const cell = +Object.keys(assembly.cells).find(k => assembly.cells[k].id === host);
+    const recipe = assembly.cells[cell];
+    const slots = { ...recipe.slots, face, hair: face.replace(/-face$/, '-hair'), hat: 'none' };
+    const lib = withRecipe(assembly, cell, { ...recipe, slots });
+    const { live } = sampleActorRig({ ...actorSheets, assembly: lib }, cell, { ...pose, moving: false, time: 0 }, origin, 14);
+    inspect(live, { ...recipe, id: face, slots });
+  }
+});
+
+test('五种素体逐脸替换时锁定头高和下巴，不改变腰线或腿部挂点', () => {
+  for (const id of ['mira', 'roland', 'geln', 'rosa', 'town_child']) {
+    const cell = +Object.keys(assembly.cells).find(k => assembly.cells[k].id === id);
+    const recipe = assembly.cells[cell];
+    const sample = (lib, slots) => {
+      const next = withRecipe(lib, cell, { ...recipe, slots });
+      const { layers } = sampleActorRig({ ...sheets, assembly: next }, cell, pose, { x: 0, y: 0 }, 14).live;
+      const head = layers.find(l => l.name === 'head');
+      return {
+        lib: next,
+        height: head.part.height * head.scaleY,
+        chin: head.y + (head.part.height - head.part.pivotY) * head.scaleY,
+        waist: layers.filter(l => /^(body|torso|near|far|skirt\d*)$/.test(l.name))
+          .map(l => [l.name, l.x, l.y, l.scaleX, l.scaleY, l.rotation]),
+      };
+    };
+    for (const slots of [{}, recipe.slots]) {
+      const ref = sample(assembly, slots);
+      assert(ref.waist.length > 0);
+      let lib = ref.lib;
+      for (const face of Object.keys(assembly.catalog.face)) {
+        const actual = sample(lib, { ...slots, face });
+        lib = actual.lib;
+        assert(Math.abs(actual.height - ref.height) < 0.1, id + '/' + face + ' 头高');
+        assert(Math.abs(actual.chin - ref.chin) < 0.1, id + '/' + face + ' 下巴');
+        assert.deepEqual(actual.waist, ref.waist, id + '/' + face);
+      }
+    }
+  }
+});
+
+test('五套斜前脸发在跑动时露出双瞳与嘴角，银发盖住远侧耳朵', async () => {
+  // Landmark pixels measured on each SE face UV normalized to 200 × 220.
+  const points = {
+    'tavern-singer': [100, 171, 120, 123, 153, 176],
+    'tower-scribe': [74, 152, 119, 98, 129, 176],
+    'market-perfumer': [122, 178, 121, 142, 169, 174],
+    'forest-scout': [102, 170, 118, 120, 155, 175],
+    'portal-keeper': [105, 174, 112, 117, 158, 174],
+  };
+  const g = createCanvas(200, 220).getContext('2d');
+  for (const [id, [left, right, eyes, from, to, mouth]] of Object.entries(points)) {
+    const host = id === 'portal-keeper' ? 'bain' : 'lily';
+    const cell = +Object.keys(assembly.cells).find(k => assembly.cells[k].id === host);
+    const row = assembly.cells[cell];
+    const slots = { ...row.slots, face: 'zip-' + id + '-face', hair: 'zip-' + id + '-hair', hat: 'none' };
+    const lib = withRecipe(assembly, cell, { ...row, slots });
+    const frame = { ...pose, sprint: true, dir: 'right', aimAngle: Math.PI / 4 };
+    const { live } = sampleActorRig({ ...sheets, assembly: lib }, cell, frame, { x: 0, y: 0 }, 14);
+    const [head, hair] = ['head', 'hair'].map(name => live.layers.find(l => l.name === name));
+    const back = live.layers.find(l => l.name === 'hairBack');
+    assert(back && live.layers.indexOf(back) < live.layers.indexOf(head));
+    assert(live.layers.indexOf(head) < live.layers.indexOf(hair));
+    assert.deepEqual([back.x, back.y, back.rotation], [head.x, head.y, head.rotation]);
+    assert.equal(head.source, assembly.items.se.face[slots.face].head.source);
+    assert.deepEqual([hair.x, hair.y, hair.rotation], [head.x, head.y, head.rotation]);
+    const p = head.part, h = hair.part;
+    const x = hair.scaleX / head.scaleX, y = hair.scaleY / head.scaleY;
+    g.clearRect(0, 0, 200, 220);
+    g.drawImage(hair.source, h.x, h.y, h.width, h.height,
+      (p.pivotX - h.pivotX * x) * 200 / p.width, (p.pivotY - h.pivotY * y) * 220 / p.height,
+      h.width * x * 200 / p.width, h.height * y * 220 / p.height);
+    const alpha = (u, v) => g.getImageData(u, v, 1, 1).data[3];
+    for (const u of [left, right]) assert(alpha(u, eyes) < 128, id + ' 遮瞳');
+    for (let u = from; u <= to; u++) assert(alpha(u, mouth) < 128, id + ' 遮嘴');
+    if (id === 'tavern-singer')
+      for (let v = mouth - 4; v <= mouth + 24; v++)
+        for (let u = 145; u <= 158; u++) assert(alpha(u, v) < 128, '发丝穿过嘴角或下巴');
+    if (id === 'tower-scribe') assert(alpha(188, 128) >= 128, '远侧耳朵外露');
+  }
+});

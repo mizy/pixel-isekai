@@ -122,7 +122,9 @@ export async function importAtoms(dir, kit, builtin) {
             if (field in p) assert(Number.isFinite(p[field]), at);
           if (p.binding !== undefined) assert(p.binding === id && !single, at + ' 绑定不匹配');
           for (const sub of [...(p.under ?? []), ...(p.overlay ? [p.overlay] : [])]) {
-            assert(slot === 'coat' && rect(sub.box) && rect(sub.uv) && sub.uv.every(Number.isInteger), at);
+            const lock = slot === 'hair' && bone === 'head' && p.under?.length === 1 &&
+              sub === p.under[0] && sub.tag === 'hairBack';
+            assert((slot === 'coat' || lock) && rect(sub.box) && rect(sub.uv) && sub.uv.every(Number.isInteger), at);
             const [u,v,w,h] = sub.uv;
             assert(u >= 0 && v >= 0 && u + w <= image.width && v + h <= image.height, at);
             assert(sub.restAngle === undefined || Number.isFinite(sub.restAngle), at);
@@ -132,7 +134,10 @@ export async function importAtoms(dir, kit, builtin) {
             assert(slot === 'coat' && bone.endsWith('Hand') && upper && p.elbow.length === 2 &&
               p.elbow.every((v, i) => Number.isFinite(v) && v >= 0 && v <= upper.uv[i + 2]), at);
           }
+          if (p.gait) assert(slot === 'coat' && /Arm$|Hand$/.test(bone) && Array.isArray(p.gait) &&
+            p.gait.length === 2 && p.gait.every(Number.isFinite), at);
           target[bone] = {
+            gait: p.gait,
             elbow: p.elbow,
             restAngle: p.restAngle,
             aligned: p.aligned,

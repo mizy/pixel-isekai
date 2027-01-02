@@ -17,3 +17,9 @@ flowchart LR
 五向在 320 × 850 画布以 (160,834) 为足底基点，用 27 倍镜头拟合 F0 静止骨架。局部 box 为图层左上角减静止骨点后除以绘制倍率，宽高等比折算。restAngle 为已画入素材的静止角，运行时扣除。配方整体 1.10、颈点以上 0.56、髋距 0.60。正面裸头约 125 像素，排除星坠帽和卷发。
 
 在仓库根目录运行 node .agents/skills/pixel-character-factory/scripts/rebuild.mjs 和 pnpm parts:inventory。用 node art-source/characters/luna/review.mjs --motion 检查 .verify/luna-review/comparison.png、metrics.json 与 60 帧动作。IoU 只度量同源重拼轮廓，另查远臂遮挡、膝部接缝和换装。
+
+## 轮廓与跑姿
+
+浅灰底拆件完成后，在独立部件图集上调用 `.agents/skills/pixel-character-factory/scripts/split/matte.mjs` 的 `trimMatte(imageData)` 一次，检查暗底下的星坠、帽檐内侧浅紫饰带、发尾和指尖。只适用于浅色中性背景上的深描边。重复侵蚀会损伤饰带。分割准确度仍在清理前测量。
+
+上衣的 `gait` 二元组按方向记录走跑时相对静止角的倍率和偏转角度。袖口和手同用前臂参数，上臂转动后重算肘点。正面采样要求肘不外撑、左右轮流前摆且手不横过腰带。用 `node --test tests/integration/resident-looks.test.mjs tests/integration/actor-batching.test.mjs .agents/skills/pixel-character-factory/scripts/split/segment.test.mjs` 检查外轮廓、摆臂及批量绘制。

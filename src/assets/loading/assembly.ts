@@ -40,6 +40,7 @@ export type Piece = Readonly<{
   page?: string;
   under?: readonly (Piece & { tag: string })[];
   restAngle?: number;
+  gait?: readonly [number, number];
   elbow?: readonly number[];
   aligned?: boolean;
   overlay?: Piece;
@@ -69,6 +70,7 @@ export const bodyVariants = {
   female: { reference: 'F1', label: 'F1 · 蓝发素体', texture: 'actors/bodies/standard-blue.webp' },
 } as const;
 export type AssemblyLibrary = Readonly<{
+  originalCast?: Readonly<Record<string, ActorRecipe>>;
   bodyTextures?: Readonly<Record<string, HTMLImageElement>>;
   cast: Readonly<Record<string, ActorRecipe>>;
   cells: Readonly<Record<number, ActorRecipe>>;
@@ -124,7 +126,12 @@ export function withRecipe(library: AssemblyLibrary, cell: number, recipe: Actor
   const prev = library.cells[cell];
   if (!prev || prev.id !== recipe.id || prev.body !== recipe.body) throw Error('角色身份或体型不符');
   const row = { ...recipe, slots: { ...recipe.slots } };
-  return { ...library, cast: { ...library.cast, [recipe.id]: row }, cells: { ...library.cells, [cell]: row } };
+  return {
+    ...library,
+    originalCast: library.originalCast ?? library.cast,
+    cast: { ...library.cast, [recipe.id]: row },
+    cells: { ...library.cells, [cell]: row },
+  };
 }
 export async function loadAssembly(
   texture: (path: string) => Promise<HTMLImageElement | null | undefined>,

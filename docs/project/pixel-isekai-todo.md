@@ -26,7 +26,7 @@
 - [x] 游戏和 Studio 共用正式八向怪物包。人形生产只接受完整五向站姿，未登记的候选不参加正式重建。历史审片和临时报告不入库。
 
 - [ ] [露娜原画拆件实验](../../.agents/skills/pixel-character-factory/references/visible-split.md) · 核对斜向远袖、侧颈和背面衣身，确认拆件质量后再评估遮挡补全。
-- [ ] [角色工厂人工审片](actor-factory-assembly.md) · 五套标定搭配已接入。按[共用脸复核](actor-factory-assembly.md#共用脸复核)复核 23 名居民的独立脸发组合，重点检查格伦借用贝恩脸发和小洛借用米拉脸的辨识度。
+- [ ] [角色工厂人工审片](actor-factory-assembly.md) · 五套标定搭配已接入。按[共用脸复核](actor-factory-assembly.md#共用脸复核)复核 23 名居民的独立脸发组合，重点检查伊芙琳、贝恩的新脸发、三套库存搭配和小洛借用米拉脸的辨识度。用 ATM-002 和 resident-looks.test.mjs 检查闭眼、遮瞳及换脸后的头高与腰线。
 
 - [x] [角色工厂像素诊断](../../.agents/skills/pixel-character-factory/references/standing.md#ai-像素诊断) · Codex 工具，复用站姿与首帧渲染，格伦五向和局部错位反例验证。
 

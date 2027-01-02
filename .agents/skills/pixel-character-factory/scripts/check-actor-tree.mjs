@@ -78,19 +78,32 @@ try {
   assert.equal(await query.inputValue(), 'hair/bob');
   assert.equal(await pick('hair/bob').getAttribute('aria-pressed'), 'false');
   for (const [width, height] of [
+    [778, 790],
     [844, 390],
     [568, 320],
   ]) {
     await p.setViewportSize({ width, height });
-    assert(await p.locator('#space > aside').isVisible(), '窄屏角色树应常驻');
-    assert(await p.locator('#space > .actorRack').isVisible(), '窄屏部件树应常驻');
-    assert.equal(await p.locator('main>.line .actorDrawer:visible').count(), 0);
+    const buttons = p.locator('main>.line .actorDrawer:visible');
+    assert.equal(await buttons.count(), 2);
+    assert(await p.evaluate(() => {
+      const canvas = document.querySelector('#big').getBoundingClientRect();
+      const stage = document.querySelector('#stage').getBoundingClientRect();
+      return document.documentElement.scrollHeight <= innerHeight && canvas.height > 0 &&
+        canvas.height <= stage.height + 1 && canvas.width <= stage.width + 1 &&
+        document.querySelector('#controls').getBoundingClientRect().bottom <= innerHeight;
+    }), '预览与操作区应同屏完整可见');
+    await buttons.first().tap();
+    assert(await p.locator('#space > aside').isVisible());
+    assert(await p.locator('.actorRack').isHidden());
     await p.locator('#filter').fill('roland');
     await p.locator('[data-npc=roland]').tap();
     await ready('actor-roland');
+    assert(await p.locator('#space > aside').isHidden());
+    await buttons.last().tap();
     await query.fill('hair/bob');
     await p.screenshot({ path: out + 'trees-' + width + '.png' });
     await pick('hair/bob').tap();
+    assert(await p.locator('.actorRack').isHidden());
     assert.equal(await p.inputValue('#wardrobeSet'), 'custom');
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await p.screenshot({ path: out + 'preview-' + width + '.png' });

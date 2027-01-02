@@ -191,6 +191,22 @@ export function actorWorkspace() {
   bases.options[0].disabled = true;
   for (const row of bodyRows()) bases.add(new Option(row.name, row.run));
   byId('total').after(left, bases, right);
+  const menu = el('select', undefined, 'actorMenu');
+  menu.setAttribute('aria-label', '切换工厂');
+  menu.add(new Option('工厂', ''));
+  menu.add(new Option('工厂首页', '/'));
+  queueMicrotask(() => {
+    for (const link of document.querySelectorAll('header nav a'))
+      menu.add(new Option(link.textContent, link.href));
+  });
+  menu.onchange = () => {
+    if (menu.value) location.assign(menu.value);
+  };
+  byId('title').before(menu);
+  const compact = matchMedia('(max-width:1150px),(max-height:660px)');
+  compact.onchange = () => {
+    if (!compact.matches && drawer) toggle('');
+  };
   let pendingBase;
   function revealBase() {
     pendingBase = undefined;
@@ -221,7 +237,7 @@ export function actorWorkspace() {
     space.dataset.drawer = drawer;
     left.setAttribute('aria-expanded', String(drawer === 'cast'));
     right.setAttribute('aria-expanded', String(drawer === 'parts'));
-    if (drawer) (drawer === 'parts' ? search : filter).focus();
+    if (drawer) (drawer === 'parts' ? search : filter).focus({ preventScroll: true });
     if (drawer === 'parts')
       for (const pane of tree.querySelectorAll('details[open]:not(.bodyParts)')) {
         const k = pane.querySelector('summary').dataset.slot;
