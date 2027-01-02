@@ -83,8 +83,9 @@ export function carryShield(
       : sleeve;
   layers[arm] = shoulder;
   let { elbow, grip: farHand } = bendArm(layers, arm, hand, upper, lower);
+  if (action.action === 'guard') rig = guardSword(rig, layers, sign, side, guard);
   // Shorter arms need extra clearance as the returning blade crosses the front.
-  if (action.action === 'strike' && !side && !back && rig.tip) {
+  if (((action.action === 'strike' && !side && !back) || action.action === 'guard') && rig.tip) {
     const a = rig.nearHand,
       dx = rig.tip.x - a.x,
       dy = rig.tip.y - a.y;
@@ -108,7 +109,6 @@ export function carryShield(
       }
     }
   }
-  if (action.action === 'guard') rig = guardSword(rig, layers, sign, side, guard);
   const scale = size / 157;
   const part =
     diagonal === 'ne'

@@ -39,6 +39,10 @@ export type Piece = Readonly<{
   hideHair?: boolean;
   page?: string;
   under?: readonly (Piece & { tag: string })[];
+  restAngle?: number;
+  elbow?: readonly number[];
+  aligned?: boolean;
+  overlay?: Piece;
   shoulderX?: number;
   source?: HTMLImageElement;
 }>;

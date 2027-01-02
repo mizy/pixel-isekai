@@ -1,3 +1,4 @@
+import {roomObjects} from './decorations';
 import { drawActor,guildVisitors,paintRoomActor,roomActivity,type FramePose } from '../../animation';
 import { drawSpriteFrame, residentCell } from '../../assets';
 import { INTERIOR_ART_LAYOUTS, interiorTargetAt, interiorFocusBounds, interiorPlayerHead, interiorLabelPoint, paintInteriorArt, type InteriorArtActor } from '../../world';
@@ -62,7 +63,8 @@ export function paintInn(ctx:CanvasRenderingContext2D,s:Pick<Presentation,
   ctx.fillRect(0,0,s.viewW,s.viewH);
   ctx.translate(-camX,-camY);
   const player=arrival?{x:198,y:180}:s.player;
-  const actors:InteriorArtActor[]=id==='morningstar-guild'?guildVisitors(s.assets.actors,s.time,player):[];
+  const actors:InteriorArtActor[]=id==='morningstar-guild'?guildVisitors(s.assets.actors,s.time,player,s.assets.dot):[];
+  actors.push(...roomObjects(s.assets.dot,id));
   actors.push({x:player.x,y:player.y,paint:c=>arrival?
     drawActor(c,0,player.x,player.y,{...arrival,dir:'up',sheets:s.assets.actors},WORLD_ACTOR_SCALE):
     s.drawHeroSprite(c,0,0)});

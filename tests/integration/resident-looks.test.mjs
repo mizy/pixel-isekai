@@ -255,7 +255,7 @@ test('露娜沿用女性骨架，个体比例随动作和换装保留，错误�
   const cell = residentLooks.find(r => r.actorId === 'luna').cell;
   const recipe = assembly.cells[cell];
   assert.equal(recipe.body, 'female');
-  assert.deepEqual(recipe.proportions, { scale: 1.1, head: 0.66, stance: 0.6 });
+  assert.deepEqual(recipe.proportions, { scale: 1.1, head: 0.56, stance: 0.6 });
   for (const bad of [{ scale: 0 }, { head: NaN }, { stance: -1 }]) {
     assert.throws(() => withRecipe(assembly, cell, {
       ...recipe, proportions: { ...recipe.proportions, ...bad },
@@ -271,7 +271,7 @@ test('露娜沿用女性骨架，个体比例随动作和换装保留，错误�
       const base = sample(undefined, frame);
       assert.deepEqual(actual.map(l => l.name), base.map(l => l.name));
       for (const [i, l] of actual.entries()) {
-        const factor = ['head', 'hair', 'hat'].includes(l.name) ? 0.726 : 1.1;
+        const factor = ['head', 'hair', 'hat'].includes(l.name) ? recipe.proportions.scale * recipe.proportions.head : recipe.proportions.scale;
         assert(Math.abs(l.scaleY / base[i].scaleY - factor) < 1e-6);
         assert(Math.abs(l.y - 200 - (base[i].y - 200) * 1.1) < 1e-6);
       }
@@ -300,3 +300,28 @@ test(ref + ' 八向只换身体，头部继续取原男性图集，拒绝跨体�
   }
 });
 }
+
+test('正式配方逐人指定脸发，八向走跑有脸，露娜卸帽保留独立披肩和长袜', () => {
+  assert.deepEqual(data('actors/cast.json'), JSON.parse(readFileSync('art-source/characters/cast.json')));
+  const pairs = new Set();
+  for (const {cell} of residentLooks) {
+    const recipe = assembly.cells[cell];
+    const {face,hair} = recipe.slots;
+    assert(face && hair && face !== 'none' && hair !== 'none', recipe.id);
+    const pair = face + '/' + hair;
+    assert(!pairs.has(pair), recipe.id + ' ' + pair);
+    pairs.add(pair);
+    for (let i = 0; i < 8; i++) for (const sprint of [false,true]) {
+      const frame = {...pose, sprint, aimAngle:i * Math.PI / 4};
+      const sample = lib => sampleActorRig({...sheets,assembly:lib}, +cell, frame, {x:0,y:0}, 2).live.layers;
+      const layers = sample(assembly);
+      assert(layers.some(l=>l.name==='head' && l.alpha>0), recipe.id);
+      assert(layers.every(l=>Number.isFinite(l.x+l.y+l.scaleX+l.scaleY+l.rotation)),recipe.id);
+      if (recipe.id !== 'luna') continue;
+      const bare = sample(withRecipe(assembly,+cell,{...recipe,slots:{...recipe.slots,hat:'none'}}));
+      assert(layers.some(l=>l.name==='hat') && !bare.some(l=>l.name==='hat'));
+      assert(bare.some(l=>l.name==='cape') && bare.some(l=>l.name==='neck'));
+      assert(bare.some(l=>l.name==='near' && l.source===assembly.items.down.socks.luna.near.source));
+    }
+  }
+});

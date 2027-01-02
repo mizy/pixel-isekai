@@ -1,3 +1,4 @@
+import {appendDecorations} from './decorations';
 import {appendResident} from './chapterActors';
 import { wildKind,isInteriorId,type MonsterKind } from '../../data';
 import {
@@ -32,7 +33,7 @@ import type { TerrainChunkHandle, World } from '../../world';
 import { worldLighting, type LightQuery } from './lights';
 import type { SceneActorSnapshot, SceneSnapshot, SnapshotProjectile } from './snapshot';
 
-export type WorldAtlasAssets = Pick<Assets, 'actors' | 'sprites' | 'fireball' | 'icebolt'>;
+export type WorldAtlasAssets = Pick<Assets, 'actors' | 'sprites' | 'fireball' | 'icebolt' | 'dot'>;
 
 export interface WorldTerrainQuery {
   readonly lamps?: World['lamps'];
@@ -461,6 +462,7 @@ export function createWorldSceneBuilder(source: WorldSceneQuery, assets: WorldAt
     const lighting = worldLighting(snapshot, source, source.world.lamps);
     if (source.details) for (const detail of source.details(snapshot, generation, !!lighting, source.lightBlocked)) sprites.push(detail);
     const refraction = !source.lowDetail;
+    appendDecorations(sprites,assets.dot,snapshot,source.lowDetail);
     if (snapshot.sceneId === 'dungeon')
       return { ...scene, sceneId, refraction, lighting, background: sceneBackground('dungeon') };
     const { camera, viewport, actors } = snapshot;

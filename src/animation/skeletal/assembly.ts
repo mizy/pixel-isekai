@@ -124,6 +124,7 @@ function baseCostumeLayers(
   if (match && match.sameHead) return match.layers;
   const fitted = match && match.layers;
   const result: SkinLayer[] = [];
+  let cape: SkinLayer | undefined;
   const lookup = (slot: AssemblySlot, bone: string) => {
     const part = lib.items[dir][slot]?.[slots[slot] ?? 'none']?.[bone];
     return part && lib.ready(part) ? part : undefined;
@@ -186,7 +187,7 @@ function baseCostumeLayers(
         id === 'head' && base === 'male' ? pack.source : texture ?? pack.source,
         x + shift * unit * sign,
         y + offset * unit,
-        rotation,
+        rotation - sign * (p.restAngle ?? 0),
         sx * factor,
         sy * factor,
         val(6),
@@ -194,6 +195,7 @@ function baseCostumeLayers(
       result.push(endpoint === undefined ? part : { ...part, bone: id });
     }
     if (id === 'head') {
+      if (cape) result.push(cape);
       if (matched) {
         draw({ ...face!.native!, source: face!.source });
         draw({ ...hair!.native!, source: hair!.source }, 'hair');
@@ -218,7 +220,7 @@ function baseCostumeLayers(
         const segment = {
           ...skirt,
           uv: [u, v + (h * j) / 6, w, h / 6],
-          box: [(span - target) / 2 + dx, skirt.box[1] + (length * j) / 6, target, length / 6 + 1],
+          box: [(skirt.aligned ? skirt.box[0] : (span - target) / 2) + dx, skirt.box[1] + (length * j) / 6, target, length / 6 + 1],
         };
         draw(segment, 'skirt' + j);
       }
@@ -227,6 +229,10 @@ function baseCostumeLayers(
       if (coat.mode === 'over') draw(raw);
       if (coat.mode === 'coat') draw(crop(raw, coat.hideBelow ?? 24));
       draw(coat);
+      if (coat.overlay) {
+        draw({ ...coat.overlay, source: coat.source }, 'cape');
+        cape = result.pop();
+      }
     } else if (sock || shoe) {
       if (!shoe && sock) {
         // A detachable trouser hem leaves the lower leg to the base when boots are unequipped.
@@ -249,6 +255,21 @@ function baseCostumeLayers(
         draw(shoe, id + 'Shoe');
       }
     } else draw(raw);
+  }
+  // The illustrated sleeve and cuff share a pivot inside their opaque overlap.
+  // Rotate that point with the upper arm, including mirrored views.
+  for (const side of ['near', 'far']) {
+    const joint = lookup('coat', side + 'Hand')?.elbow;
+    if (!joint) continue;
+    const upper = result.find(l => l.name === side + 'Arm');
+    if (!upper) continue;
+    const dx = (joint[0] - upper.part.pivotX) * upper.scaleX;
+    const dy = (joint[1] - upper.part.pivotY) * upper.scaleY;
+    const c = Math.cos(upper.rotation), s = Math.sin(upper.rotation);
+    for (const [i,l] of result.entries()) {
+      if (l.name === side + 'Hand' || l.name === side + 'Sleeve-cuff')
+        result[i] = { ...l, x: upper.x + c*dx - s*dy, y: upper.y + s*dx + c*dy };
+    }
   }
   if (fitted) {
     const head = fitted.find((l) => l.name === 'head')!;

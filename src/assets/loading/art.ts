@@ -131,6 +131,7 @@ export function residentCell(actors: ActorSheets | null, npc: Readonly<{ id: str
   );
 }
 export interface Assets {
+  dot?: HTMLImageElement | null;
   actors: ActorSheets | null;
   paving: HTMLImageElement | null;
   guild: HTMLImageElement | null;
@@ -279,7 +280,7 @@ async function loadBundle(
     icons,
     portraits,
     roomArt, districtArt, atelier, tileset,
-    env,
+    env, dot,
     modernKeyart,
     modernPhone,
     modernCanvas,
@@ -313,6 +314,7 @@ async function loadBundle(
     loadFirst([`${base}ai/env/tileset.png`, `${base}tiles/tileset.png`]),
     // AI 环境清单：建筑/道具/标题全景；缺失时世界与标题回退程序化绘制
     loadEnvAssets(base, images),
+    loadOptional(base+"environments/dot.webp"),
     loadOptional(`${base}web/keyart.webp`),
     loadOptional(`${base}web/phone.webp`),
     loadOptional(`${base}web/canvas.webp`),
@@ -407,7 +409,7 @@ async function loadBundle(
     portraitsHd,
     modern,
     atelier, districtArt, roomArt, innArt:roomArt['moon-deer-tavern'], tileset,
-    env,
+    env, dot,
     icebolt: createFireballTexture(true),
     fireball: createFireballTexture(),
   };

@@ -26,12 +26,17 @@
     "id": "roland",
     "body": "male",
     "slots": {
-      "hair": "navy",
+      "hair": "dot-geln-hair",
       "coat": "roland",
       "skirt": "roland",
       "hat": "roland",
       "socks": "roland",
-      "shoes": "roland"
+      "shoes": "roland",
+      "face": "dot-geln-face"
+    },
+    "proportions": {
+      "scale": 0.89,
+      "head": 0.87
     }
   },
   "geln": {
@@ -48,7 +53,11 @@
   },
   "luna": {
     "id": "luna",
-    "proportions": { "scale": 1.1, "head": 0.66, "stance": 0.6 },
+    "proportions": {
+      "scale": 1.1,
+      "head": 0.56,
+      "stance": 0.6
+    },
     "body": "female",
     "slots": {
       "face": "luna",
@@ -56,7 +65,7 @@
       "coat": "luna",
       "skirt": "luna",
       "hat": "luna",
-      "socks": "navy",
+      "socks": "luna",
       "shoes": "luna"
     }
   },
@@ -82,17 +91,26 @@
       "hat": "guild",
       "socks": "navy",
       "shoes": "dot-rena-shoes"
+    },
+    "proportions": {
+      "scale": 0.98,
+      "head": 1.025
     }
   },
   "balo": {
     "id": "balo",
     "body": "sturdy",
     "slots": {
-      "hair": "umber",
+      "hair": "dot-balo-hair",
       "coat": "dot-balo-coat",
       "skirt": "dot-balo-skirt",
       "socks": "dot-balo-socks",
-      "shoes": "dot-balo-shoes"
+      "shoes": "dot-balo-shoes",
+      "face": "dot-balo-face"
+    },
+    "proportions": {
+      "scale": 0.94,
+      "head": 0.83
     }
   },
   "lily": {
@@ -100,11 +118,15 @@
     "body": "female",
     "slots": {
       "face": "dot-lily-face",
-      "hair": "mira",
+      "hair": "dot-lily-hair",
       "coat": "dot-lily-coat",
       "skirt": "dot-lily-skirt",
       "socks": "navy",
       "shoes": "dot-reuse-moon-boots"
+    },
+    "proportions": {
+      "scale": 0.98,
+      "head": 1.05
     }
   },
   "vera": {
@@ -117,40 +139,59 @@
       "skirt": "dot-vera-skirt",
       "socks": "navy",
       "shoes": "dot-reuse-trail-boots"
+    },
+    "proportions": {
+      "scale": 0.98,
+      "head": 1.025
     }
   },
   "ranger": {
     "id": "ranger",
     "body": "male",
     "slots": {
-      "hair": "navy",
+      "hair": "dot-ranger-hair",
       "coat": "dot-ranger-coat",
       "skirt": "dot-ranger-skirt",
       "socks": "dot-ranger-socks",
-      "shoes": "dot-ranger-shoes"
+      "shoes": "dot-ranger-shoes",
+      "face": "dot-ranger-face"
+    },
+    "proportions": {
+      "scale": 0.89,
+      "head": 0.75
     }
   },
   "tom": {
     "id": "tom",
     "body": "male",
     "slots": {
-      "hair": "umber",
+      "hair": "dot-tom-hair",
       "coat": "shirt-forest",
       "hat": "guild",
       "skirt": "dot-pip-skirt",
       "socks": "dot-pip-socks",
-      "shoes": "dot-pip-shoes"
+      "shoes": "dot-pip-shoes",
+      "face": "dot-tom-face"
+    },
+    "proportions": {
+      "scale": 0.89,
+      "head": 0.75
     }
   },
   "pip": {
     "id": "pip",
     "body": "sturdy",
     "slots": {
-      "hair": "wine",
+      "hair": "dot-pip-hair",
       "coat": "dot-pip-coat",
       "skirt": "dot-pip-skirt",
       "socks": "dot-pip-socks",
-      "shoes": "dot-pip-shoes"
+      "shoes": "dot-pip-shoes",
+      "face": "dot-pip-face"
+    },
+    "proportions": {
+      "scale": 0.94,
+      "head": 0.83
     }
   },
   "nico": {
@@ -158,34 +199,48 @@
     "body": "female",
     "slots": {
       "face": "dot-nico-face",
-      "hair": "bob",
+      "hair": "dot-nico-hair",
       "coat": "dot-reuse-trail-vest",
       "skirt": "dot-reuse-trail-skirt",
       "socks": "navy",
       "shoes": "dot-reuse-trail-boots"
+    },
+    "proportions": {
+      "scale": 0.98,
+      "head": 1.025
     }
   },
   "bain": {
     "id": "bain",
     "body": "male",
     "slots": {
-      "hair": "umber",
+      "hair": "zip-portal-keeper-hair",
       "coat": "roland",
       "skirt": "roland",
       "socks": "roland",
-      "shoes": "roland"
+      "shoes": "roland",
+      "face": "zip-portal-keeper-face"
+    },
+    "proportions": {
+      "scale": 0.89,
+      "head": 0.75
     }
   },
   "south_keeper": {
     "id": "south_keeper",
     "body": "male",
     "slots": {
-      "hair": "forest",
+      "hair": "dot-south_keeper-hair",
       "coat": "dot-south_keeper-coat",
       "hat": "guild",
       "skirt": "dot-south_keeper-skirt",
       "socks": "dot-balo-socks",
-      "shoes": "dot-balo-shoes"
+      "shoes": "dot-balo-shoes",
+      "face": "dot-south_keeper-face"
+    },
+    "proportions": {
+      "scale": 0.89,
+      "head": 0.75
     }
   },
   "river_netmender": {
@@ -193,33 +248,47 @@
     "body": "female",
     "slots": {
       "face": "dot-river_netmender-face",
-      "hair": "navy",
+      "hair": "dot-river_netmender-hair",
       "coat": "dot-rena-coat",
       "skirt": "dot-rena-skirt",
       "socks": "navy",
       "shoes": "dot-rena-shoes"
+    },
+    "proportions": {
+      "scale": 0.98,
+      "head": 1.025
     }
   },
   "portal_bookbinder": {
     "id": "portal_bookbinder",
     "body": "male",
     "slots": {
-      "hair": "navy",
+      "hair": "dot-portal_bookbinder-hair",
       "coat": "dot-portal_bookbinder-coat",
       "skirt": "dot-portal_bookbinder-skirt",
       "socks": "dot-pip-socks",
-      "shoes": "dot-pip-shoes"
+      "shoes": "dot-pip-shoes",
+      "face": "dot-portal_bookbinder-face"
+    },
+    "proportions": {
+      "scale": 0.89,
+      "head": 0.75
     }
   },
   "creek_bridgekeeper": {
     "id": "creek_bridgekeeper",
     "body": "sturdy",
     "slots": {
-      "hair": "umber",
+      "hair": "dot-creek_bridgekeeper-hair",
       "coat": "dot-creek_bridgekeeper-coat",
       "skirt": "dot-creek_bridgekeeper-skirt",
       "socks": "dot-farmer-socks",
-      "shoes": "dot-geln-shoes"
+      "shoes": "dot-geln-shoes",
+      "face": "dot-creek_bridgekeeper-face"
+    },
+    "proportions": {
+      "scale": 0.94,
+      "head": 0.83
     }
   },
   "lake_watcher": {
@@ -227,22 +296,31 @@
     "body": "female",
     "slots": {
       "face": "dot-tiya-face",
-      "hair": "violet",
+      "hair": "dot-tiya-hair",
       "coat": "dot-tiya-coat",
       "skirt": "dot-tiya-skirt",
       "socks": "navy",
       "shoes": "dot-rena-shoes"
+    },
+    "proportions": {
+      "scale": 0.98,
+      "head": 1.05
     }
   },
   "farmer": {
     "id": "farmer",
     "body": "male",
     "slots": {
-      "hair": "umber",
+      "hair": "dot-farmer-hair",
       "coat": "dot-farmer-coat",
       "skirt": "dot-farmer-skirt",
       "socks": "dot-farmer-socks",
-      "shoes": "dot-farmer-shoes"
+      "shoes": "dot-farmer-shoes",
+      "face": "dot-farmer-face"
+    },
+    "proportions": {
+      "scale": 0.89,
+      "head": 0.75
     }
   },
   "town_child": {
@@ -260,11 +338,16 @@
     "id": "forest_hunter",
     "body": "sturdy",
     "slots": {
-      "hair": "forest",
+      "hair": "dot-forest_hunter-hair",
       "coat": "dot-forest_hunter-coat",
       "skirt": "dot-forest_hunter-skirt",
       "socks": "dot-forest_hunter-socks",
-      "shoes": "dot-forest_hunter-shoes"
+      "shoes": "dot-forest_hunter-shoes",
+      "face": "dot-forest_hunter-face"
+    },
+    "proportions": {
+      "scale": 0.94,
+      "head": 0.83
     }
   },
   "ruins_scholar": {
@@ -272,12 +355,16 @@
     "body": "female",
     "slots": {
       "face": "zip-tavern-singer-face",
-      "hair": "navy",
+      "hair": "zip-tavern-singer-hair",
       "coat": "dot-evelyn-coat",
       "skirt": "dot-evelyn-skirt",
       "hat": "guild",
       "socks": "navy",
       "shoes": "dot-reuse-trail-boots"
+    },
+    "proportions": {
+      "scale": 0.98,
+      "head": 1.025
     }
   }
 }

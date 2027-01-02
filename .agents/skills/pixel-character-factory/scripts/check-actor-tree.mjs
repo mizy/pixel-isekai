@@ -40,7 +40,7 @@ try {
   await p.locator('#filter').fill('');
   for (const [tag, n] of [
     ['男', 68],
-    ['女', 92],
+    ['女', 93],
     ['通用', 38],
     ['儿童', 7],
   ]) {
@@ -51,7 +51,7 @@ try {
   }
   await filter.selectOption('全部');
   await p.waitForFunction(
-    () => document.querySelectorAll('.wardPicker button[data-part]:enabled').length === 198,
+    () => document.querySelectorAll('.wardPicker button[data-part]:enabled').length === 199,
   );
   await query.fill('栗色短发');
   await p.selectOption('#direction', 'down');
@@ -98,7 +98,7 @@ try {
   await p.goto(base + '/actor#resident-t0-fit');
   await ready('resident-t0-fit');
   assert.deepEqual(errors, []);
-  console.log('all 198 choices, gender filters, live change, switching, touch and candidate links OK');
+  console.log('all 199 choices, gender filters, live change, switching, touch and candidate links OK');
 } finally {
   await browser.close();
 }

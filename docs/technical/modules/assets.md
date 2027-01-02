@@ -128,3 +128,5 @@ flowchart LR
 `loadAssembly(texture, data)` 载入两套基础骨架、共享部件和正式 cast.json。调用 `withRecipe(lib, cell, recipe)` 得到独立预览，身份、体型或槽位无效时抛错。原数据及角色存档保持不变。正式配置由角色工厂脚本应用。
 
 [目录与数据流](../../decisions/021.md)。从 src/assets/index.ts 使用 loadAssembly、equippedSlots。资源库持有基础包和页缓存。prepare 按槽位预取，ready 合并同页请求，missing 报告无效引用和加载失败。更换装束只传稳定 ID，离开场景释放资源租约。美术源和编译脚本均不参与运行时加载。
+
+DOT 场景图集由 `node tools/scenes/publish-dot.mjs` 从场景源工程生成。通过 assets 的 dotFrames 读取帧与锚点，加载失败时 assets.dot 为空。角色衣装的 elbow 记录上臂图块内的肘点，restAngle 记录绘入素材的静止角，overlay 与主件共用纹理。

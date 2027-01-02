@@ -20,3 +20,4 @@ export { townRigs } from './atlases/greetings';
 export { royalSheet } from './atlases/draw';
 export { weaponTrack } from './loading/weapon-tracks';
 export {default as faceExpressions} from './atlases/face-expressions.json';
+export { default as dotFrames } from './atlases/dot.json';

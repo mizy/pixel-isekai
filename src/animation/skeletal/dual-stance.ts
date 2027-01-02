@@ -12,7 +12,8 @@ export function dualStance(layers:SkinLayer[],p:FramePose,feet:Point,phase:numbe
   if(blend<=0)return;
   const original=blend<1?layers.slice():undefined;
   const sign=p.dir==='left'?-1:1;
-  const unit=Math.abs(torso.scaleY);
+  const thighRoot=layers.find(l=>l.name==='near');
+  const unit=thighRoot ? Math.abs(feet.y-thighRoot.y)/165 : Math.abs(torso.scaleY);
   const load=Math.sin(Math.PI*Math.min(1,phase+1));
   const push=Math.max(0,1-Math.abs(phase)*1.8)**2;
   const breath=p.strike===undefined?Math.sin((p.time??0)*3.8):0;

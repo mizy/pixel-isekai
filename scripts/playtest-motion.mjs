@@ -69,7 +69,11 @@ try {
     });
     requireCells(4);
     p.castT = 0;
-    result.jump = sample((t) => (g.actions.leap({ total: 1, t: 1 - t })));
+    result.jump = sample((t) => {
+      // leap rejects a second takeoff while the previous sample is airborne.
+      g.actions.land();
+      g.actions.leap({ total: 1, t: 1 - t, attack: false });
+    });
     requireCells(4);
     g.actions.land();
     return result;
@@ -86,8 +90,8 @@ try {
     const n = g.npcs.find((x) => x.wander);
     const recipe=a.assembly.cast[n.id];
     if(!recipe)throw Error('缺少居民搭配 '+n.id);
-    const back=a.assembly.bases[['female','child'].includes(recipe.body)?'female':'male'];
-    const uv=back.views.up.layers.find(l=>l.id==='near').uv;
+    const rear=a.assembly.items.up.hair[recipe.slots.hair].head;
+    const uv=rear.uv;
     const p = g.player;
     p.x += 160;
     for (const other of g.npcs) if (other !== n) g.residents.capture.stage(other, 0, 0);
@@ -104,7 +108,7 @@ try {
     const sample = () => g.renderDepthEntities(ctx, n.x - 240, n.y - 210);
     const orig = ctx.drawImage;
     ctx.drawImage = function (...args) {
-      if(n.dir==='up' && args.length===9 && args[0]===back.source && args[1]===uv[0] && args[2]===uv[1]){
+      if(n.dir==='up' && args.length===9 && args[0]===rear.source && args[1]===uv[0] && args[2]===uv[1]){
         const m=this.getTransform();
         (n.moving?walk:idle).add([m.a,m.b,m.c,m.d,m.f].map(x=>x.toFixed(3)).join(','));
       }
@@ -134,39 +138,45 @@ try {
   assert(npcBack.movingUp >= 4 && npcBack.walk.length >= 4, 'NPC 背面行走帧不足');
   assert(npcBack.idle.length >= 1, 'NPC 朝上驻足未用背面立绘');
 
-  // 对话头像：真实绘制路径（主画布 drawImage 参数）必须命中 512 头肩半身像，含此前缺图的老皮（portrait 20）。
+  // 对话头像使用正式角色图层。512 头像仍保留为回退资源。
   const dialogueHd = await page.evaluate(async () => {
     const g = window.__pixelIsekai.game;
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-    const probe = async (id, hdId) => {
+    const probe = async (id) => {
       g.debugPlay();
       g.debugNewGame(0, true);
       g.debugTalk(id);
-      const hd = g.assets.portraitsHd[hdId];
-      const cast = g.assets.actors?.skins?.[2]?.sheet;
-      const orig = CanvasRenderingContext2D.prototype.drawImage;
-      let avatarSrc = null, castAvatar = false, sawHd = false;
-      CanvasRenderingContext2D.prototype.drawImage = function (...args) {
-        if (args.length === 9) {
-          const [img, , , , , dx, dy, dw, dh] = args;
-          // 对话框头像框固定 (16,182) 80×80。
-          if (dx === 16 && dy === 182 && dw === 80 && dh === 80) {
-            avatarSrc = img;
-            if (img === cast) castAvatar = true;
-            if (img === hd) sawHd = true;
-          }
-        }
-        return orig.apply(this, args);
+      const { production, assembly } = g.assets.actors;
+      const atlas = id === 'mira' ? production : assembly.bases.male.source;
+      const proto = CanvasRenderingContext2D.prototype;
+      const { rect, drawImage, restore } = proto;
+      let target, depth=0, matched=false;
+      const save=proto.save;
+      proto.rect = function (x,y,w,h) {
+        if(x===16 && y===182 && w===80 && h===80) {target=this;depth=1;}
+        return rect.apply(this,arguments);
+      };
+      proto.save = function () {
+        if(this===target) depth++;
+        return save.call(this);
+      };
+      proto.restore = function () {
+        if(this===target && --depth===0) target=undefined;
+        return restore.call(this);
+      };
+      proto.drawImage = function (img,...args) {
+        if(this===target && img===atlas) matched=true;
+        return drawImage.call(this,img,...args);
       };
       try {
-        for (let i = 0; i < 40 && !sawHd; i++) await sleep(30);
-        return { id, hdId, portrait: g.dialogue?.lines?.[0]?.portrait, sawHd, castAvatar, avatarMatched: avatarSrc === hd, hdSize: hd ? [hd.naturalWidth, hd.naturalHeight] : null };
+        for (let i = 0; i < 40 && !matched; i++) await sleep(30);
+        return { id, portrait: g.dialogue?.lines?.[0]?.portrait, matched };
       } finally {
-        CanvasRenderingContext2D.prototype.drawImage = orig;
+        Object.assign(proto,{rect,save,restore,drawImage});
       }
     };
-    const a = await probe('mira', 'mira');
-    const b = await probe('pip', 'pip');
+    const a = await probe('mira');
+    const b = await probe('pip');
     g.debugPlay();
     const ids = ['hero-civil','hero','mira','roland','geln','luna','rosa','aila','balo','lily','vera','ranger','tom','pip','nico','bain'];
     const portraitCount = ids.filter((id) => (g.assets.portraitsHd[id]?.naturalWidth ?? 0) === 512 && (g.assets.portraitsHd[id]?.naturalHeight ?? 0) === 512).length;
@@ -175,8 +185,8 @@ try {
   console.log('dialogueHd', dialogueHd);
   assert.equal(dialogueHd.portraitCount, 16, '16 张 HD 半身像未全部加载');
   assert(dialogueHd.scene12 && dialogueHd.scene13, '场景头像 scene-12/13 丢失');
-  assert(dialogueHd.a.portrait === 8 && dialogueHd.a.avatarMatched && dialogueHd.a.sawHd && !dialogueHd.a.castAvatar, '米拉对话未命中 HD 半身像');
-  assert(dialogueHd.b.portrait === 20 && dialogueHd.b.avatarMatched && dialogueHd.b.sawHd && !dialogueHd.b.castAvatar, '老皮对话未命中 HD 半身像');
+  assert(dialogueHd.a.portrait === 8 && dialogueHd.a.matched, '米拉对话未使用正式图层');
+  assert(dialogueHd.b.portrait === 20 && dialogueHd.b.matched, '老皮对话未使用正式图层');
 
   // Sample the actual assembled layers. No baked walking strips or vertical split.
   const walkSeams=await page.evaluate(()=>{
@@ -242,7 +252,16 @@ try {
       return origFill.apply(this, args);
     };
     try {
+      // District props cast their own shadows. Sample the same camera without the player.
+      p.x += 600;
       g.renderDepthEntities(ctx, camX, camY);
+      const sceneryRects = shadowRects;
+      p.x -= 600;
+      shadowRects = 0;
+      ellipseFills = 0;
+      ctx.clearRect(0,0,480,270);
+      g.renderDepthEntities(ctx, camX, camY);
+      shadowRects -= sceneryRects;
     } finally {
       CanvasRenderingContext2D.prototype.fillRect = origFillRect;
       CanvasRenderingContext2D.prototype.fill = origFill;

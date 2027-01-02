@@ -1,3 +1,4 @@
+import {dotFrames} from '../../assets';
 import type {ActorSheets} from '../../assets';
 import {drawActor} from './actors';
 import {paintChapter} from './chapter-one';
@@ -18,7 +19,7 @@ const groups=Object.freeze([
   [418,237,9,'right'],[448,213,12,'down'],[448,265,13,'up'],[520,294,8,'right'],[551,294,15,'left'],
 ] as const);
 type Point={x:number;y:number};
-export function guildVisitors(sheets:ActorSheets|null,time:number,player?:Point){
+export function guildVisitors(sheets:ActorSheets|null,time:number,player?:Point,guests?:HTMLImageElement|null){
   return groups.map(([x,y,cell,dir],i)=>({
     x,y,paint(ctx:CanvasRenderingContext2D){
       ctx.save();
@@ -26,7 +27,14 @@ export function guildVisitors(sheets:ActorSheets|null,time:number,player?:Point)
       // Keep feet planted. Only speakers occasionally play a slow idle gesture.
       const cycle=(time+i*3.71)%13;
       const gesture=dir!=='up'&&cycle<3?1-Math.cos(cycle*Math.PI*2/3):0;
-      drawActor(ctx,cell,x,y,{sheets,dir,time:i*.43+gesture*.28,phase:i*.43,stride:0,moving:false},.76+i%4*.028);
+      if (guests && x===299 && y===140) {
+        const dx=(player?.x??x)-x,dy=(player?.y??y)-y;
+        const angle=Math.hypot(dx,dy)<64?Math.atan2(Math.abs(dx),dy):0;
+        const key=(['norin-down','norin-se','norin-right','norin-ne','norin-up'] as const)[Math.round(angle*4/Math.PI)];
+        const [u,v,w,h]=dotFrames[key].frame;
+        ctx.translate(x,y);ctx.scale(dx<0?-1:1,1);
+        ctx.drawImage(guests,u,v,w,h,-12,-35.7,24,38.4);
+      }else drawActor(ctx,cell,x,y,{sheets,dir,time:i*.43+gesture*.28,phase:i*.43,stride:0,moving:false},.76+i%4*.028);
       ctx.restore();
     },
   }));

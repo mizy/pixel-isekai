@@ -1,29 +1,19 @@
 # 露娜五向分件
 
-[表情原稿](../../chapter-one/D.A4-expressions/luna/source/expression-original.png) · [斜向头部原稿](../../chapter-one/B03/source/luna-diagonal-head-source.png) · [新绘全身设定](standing/concept.png)
+[全身设定](standing/concept.png) · [表情原稿](../../chapter-one/D.A4-expressions/luna/source/expression-original.png)
 
 ```mermaid
 flowchart LR
-  A[全身设定] -->|独立生成| B[头部件五向图]
-  A -->|独立生成| C[衣装五向图]
-  B --> D[build.mjs]
-  C --> D
-  D --> E[六槽独立图集和挂点]
-  E --> F[正式配方]
-  G[库存 navy 袜] --> F
+  A[五向设定] --> B[可见区分件与遮挡补全]
+  B --> C[每向 17 层]
+  C --> D[七槽 PNG 图集和 JSON 挂点]
+  D --> E[pack-parts]
+  E --> F[正式游戏与角色工厂]
+  F --> G[review.mjs 五向回拼与走跑]
 ```
 
-从仓库根目录运行 `node art-source/characters/luna/build.mjs`。脚本只读取 [头部件](standing/heads.png) 和 [衣装件](standing/wardrobe.png)，按透明格定位。前发和侧发保留五官开口。短斗篷随躯干，袖子在肘部分段。原画只用于外观对照。
+当前制作源为 art-source/actor-parts 下 faces、hair、hats、coats、skirts、socks、shoes 的 luna.png 与 luna.json。按 uv 读取独立层。上衣包含颈、躯干、左右袖、袖口、手和披肩。袖口随前臂，披肩在手臂上方，斜向袜子按膝关节分段。原画只用于验收。
 
-随后运行 `node .agents/skills/pixel-character-factory/scripts/rebuild.mjs` 和 `pnpm parts:inventory`。正式动作使用女性骨架，五向加镜像。裸头回归用 `node --test tests/integration/resident-looks.test.mjs`，在同一倍率渲染正面 head 层，透明度至少 128 的首末行均计入。按角色整体和头部倍率折算后，与米拉相差超过 5% 触发失败。高挑体型另按 T0 标定。
+五向在 320 × 850 画布以 (160,834) 为足底基点，用 27 倍镜头拟合 F0 静止骨架。局部 box 为图层左上角减静止骨点后除以绘制倍率，宽高等比折算。restAngle 为已画入素材的静止角，运行时扣除。配方整体 1.10、颈点以上 0.56、髋距 0.60。正面裸头约 125 像素，排除星坠帽和卷发。
 
-## 比例与对照
-
-露娜复用标准女性骨骼和动作，配方在 [cast.json](../cast.json)。整体倍率 1.10，颈点以上额外乘 0.66，站距为初始髋距的 0.60。米拉和罗莎保持各自原有比例。
-
-运行 `node art-source/characters/luna/review.mjs --motion`。在 `.verify/luna-review/` 查看以下证据。
-
-- comparison.png 上排原画，下排正式图集。五向共用同一镜头倍率，按足底和站姿中心注册。
-- diff.png 橙色表示原画独有，青色表示拼装独有，灰蓝表示重合。原画按色差与亮度排除灰底和投影，拼装按 alpha ≥ 128。metrics.json 的 IoU 只反映轮廓，不能判断内部纹样是否一致。
-- lineup.png 采用同一游戏倍率，裸头从头层顶部量到下巴，排除帽子、发型。刻度为各自头高，底线为共同足底。
-- frames 目录为两轮走路、三轮跑步的 60 帧。按 25 fps 播放。
+在仓库根目录运行 node .agents/skills/pixel-character-factory/scripts/rebuild.mjs 和 pnpm parts:inventory。用 node art-source/characters/luna/review.mjs --motion 检查 .verify/luna-review/comparison.png、metrics.json 与 60 帧动作。IoU 只度量同源重拼轮廓，另查远臂遮挡、膝部接缝和换装。
