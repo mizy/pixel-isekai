@@ -91,7 +91,10 @@ function drawTouchHud(
   viewportWidth: number = W,
 ): void {
   // 左上：紧凑状态条
+  ctx.save();
+  if (ctx.canvas && ctx.canvas.height > ctx.canvas.width) ctx.scale(1.45, 1.45);
   drawTouchVitals(ctx, a, d, viewportWidth);
+  ctx.restore();
   const extra = Math.max(0, (viewportWidth - W) / 2);
   if (d.mapVisible ?? d.navigation) {
     ctx.save();

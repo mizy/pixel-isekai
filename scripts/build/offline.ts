@@ -20,13 +20,19 @@ function walkPublic(dir: string, root = dir): string[] {
 
 /** 构建后把真实产物清单注入 src/sw.js，离线打开游戏不靠网络。 */
 export function serviceWorkerPlugin(): Plugin {
+  const version = JSON.parse(readFileSync(join(projectRoot, "package.json"), "utf8")).version;
   return {
     name: "pixel-isekai-service-worker",
     apply: "build",
-    transformIndexHtml() {
+    transformIndexHtml(_, ctx) {
+      const tags: import("vite").HtmlTagDescriptor[] = [];
+      if (ctx.path === "/index.html") tags.push({
+        tag: "span", attrs: { id: "game-version" }, children: "v" + version, injectTo: "body",
+      });
       const sha = process.env.GITHUB_SHA;
-      if (!sha || !/^[0-9a-f]{40}$/.test(sha)) return;
-      return [{ tag: "meta", attrs: { name: "pixel-build", content: sha }, injectTo: "head" }];
+      if (sha && /^[0-9a-f]{40}$/.test(sha))
+        tags.push({ tag: "meta", attrs: { name: "pixel-build", content: sha }, injectTo: "head" });
+      return tags;
     },
     generateBundle(_options, bundle) {
       const emitted = gameFiles(bundle).filter(
@@ -50,7 +56,7 @@ export function serviceWorkerPlugin(): Plugin {
       let sw = readFileSync(resolve(projectRoot, "src/sw.js"), "utf8");
       const replacements: Record<string, string> = {
         __PRECACHE_MANIFEST__: JSON.stringify(precache, null, 2),
-        __BUILD_VERSION__: `${JSON.parse(readFileSync(join(projectRoot, "package.json"), "utf8")).version}-${Date.now().toString(36)}`,
+        __BUILD_VERSION__: `${version}-${Date.now().toString(36)}`,
       };
       for (const [token, value] of Object.entries(replacements)) {
         if (!sw.includes(token)) {

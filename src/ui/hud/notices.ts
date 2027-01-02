@@ -38,9 +38,11 @@ function lanes(f: HudNoticeFacts): Rect[] {
   const topEnd = f.portrait ? Math.floor(f.portrait.height * 0.4 - f.portrait.hudTop) : 94;
   const dungeon = f.scene === 'dungeon';
   const x = f.touch ? 160 : 186;
-  const y = dungeon ? 52 : f.touch ? 50 : 36;
+  // 竖屏状态条下缘为 50 × 1.45，给提示留出间距。
+  const tall = f.touch && f.portrait && !dungeon;
+  const y = tall ? 78 : dungeon ? 52 : f.touch ? 50 : 36;
   const right = dungeon ? 474 : f.touch ? 374 : 338;
-  const sideY = f.touch ? 48 : dungeon ? 70 : 118;
+  const sideY = tall ? 78 : f.touch ? 48 : dungeon ? 70 : 118;
   const areas = [
     { x, y, w: right - x, h: topEnd - y },
     { x: 6, y: sideY, w: f.touch ? 150 : 156, h: (f.touch ? 116 : 180) - sideY },

@@ -386,6 +386,14 @@ body.touch.portrait #actions:not(:empty) {
 }
 #actions button { flex: 1; font-size: 14px; padding: 5px; }
 
+body.touch.portrait .tbtn.h {
+  left: calc(var(--sa-l) + 30px);
+  bottom: calc(var(--sa-b) + 44px + clamp(92px, 22vmin, 128px));
+}
+body.touch.portrait #skill-tip {
+  bottom: calc(var(--sa-b) + 190px);
+  width: min(260px, 86vw);
+}
 body.touch.portrait #joystick { bottom: calc(var(--bottom) + 30px); }
 @media (max-width: 360px) {
   body.touch.portrait #joystick { left: 6px; width: 84px; height: 84px; }

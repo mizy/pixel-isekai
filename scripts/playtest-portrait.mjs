@@ -117,11 +117,24 @@ try {
   for (const [width, height] of [
     [390, 844],
     [320, 568],
+    [784, 360],
+    [360, 784],
     [844, 390],
     [412, 915],
   ]) {
+    const rotate = (page.viewportSize().width > page.viewportSize().height) !== (width > height);
+    if (rotate) {
+      const stick = await page.locator('#joystick').boundingBox();
+      await page.mouse.move(stick.x + stick.width * .8, stick.y + stick.height / 2);
+      await page.mouse.down();
+      assert(await page.locator('#joystick.active').count());
+    }
     await page.setViewportSize({ width, height });
     await page.waitForTimeout(850);
+    if (rotate) {
+      assert.equal(await page.locator('#joystick.active').count(), 0);
+      await page.mouse.up();
+    }
     if (width > height) continue;
     await page.waitForSelector('body[data-ready][data-renderer=webgpu]');
     const box = await page.locator('#game-canvas-webgpu').boundingBox();

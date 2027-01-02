@@ -414,6 +414,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       detach: teardownGpuHost,
       unlock: unlockAudio,
       resize() {
+        if (isTouchDevice && document.body.classList.contains('portrait') !== (innerHeight > innerWidth)) cancelInput();
         fullscreen.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
         fitCanvas();
       },

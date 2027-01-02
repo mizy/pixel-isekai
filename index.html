@@ -28,6 +28,8 @@
       #slow{margin-top:6px;font-size:13px;color:#bcf6ff}
       #retry{margin:14px auto 0;padding:10px 25px;color:#ffdf8b;background:#141c35;border:1px solid}
 
+      #game-version{display:none;position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:32;color:#d8e4fa;background:#080f21cc;padding:3px 6px;border-radius:4px;font:12px system-ui;pointer-events:none}
+      body[data-game-mode="title"] #game-version{display:block}
     </style>
   </head>
   <body>

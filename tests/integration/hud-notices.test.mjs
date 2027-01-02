@@ -79,7 +79,7 @@ test('竖屏地图与地牢按 HUD 偏移留出中心和触控区，长句可完
       hero: { x: 240, y: 460 }, toasts: [toast(text)] });
     assert.equal(content(items[0]), text);
     assert.ok(items[0].rows.length > 2);
-    safe(items, [rect(0, 0, 480, 44), rect(0, 356, 480, 624)]);
+    safe(items, [rect(0, 0, 480, scene === 'map' ? 73 : 44), rect(0, 356, 480, 624)]);
   }
 });
 
