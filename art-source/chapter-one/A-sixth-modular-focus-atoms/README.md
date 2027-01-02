@@ -9,7 +9,7 @@
 - 4个真正独立可编辑 MZ 静态拼装项目，分别使用冠体/杖杆两个实际源层，渲染与独立组合PNG的 alpha 完全相同，实质区域最大RGB通道差≤2。当前武器工厂星辉法杖版本能实际打开四项并显示4个不同渲染结果；初版检查视图裁底，独立审片脚点改为[128,230]（不是游戏握点[128,160]），不改原始真实骨骼/素材。静态纹理审片为1向，真实八方向游戏骨骼另有原生候选证据。Chrome 1440/390双宽质量、武器工厂、四密度预览均通过，0错误，质量/独立页无溢出。
 - 新图工具33.5秒，源输出到完整工厂候选278秒（含实际返工、4项目和两宽度额外验收）。当前并未建立与此前完全等范围的整线速度对照，不声称已提速。113项单测全通过。
 
-[交互预览](review.html) · [原生八向画面](preview/equipment-native-new-combos.png) · [真实静态逐件](preview/equipment-visual-quality.json) · [实际原生动作](preview/equipment-native-visual-motion.json) · [旧件全部回归](preview/prior-equipment-regression.json) · [生产计时](preview/production-receipt.json)。
+[交互预览](../../../tools/workbench/README.md#原子质量检测benchmark-v2) · [原生八向画面](preview/equipment-native-new-combos.png) · [真实静态逐件](preview/equipment-visual-quality.json) · [实际原生动作](preview/equipment-native-visual-motion.json) · [旧件全部回归](preview/prior-equipment-regression.json) · [生产计时](preview/production-receipt.json)。
 
 ## 复现
 在仓库根执行：

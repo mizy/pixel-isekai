@@ -11,4 +11,4 @@
 
 重建：先运行本目录 pack.py，再执行 A-equipment-benchmark-v2/check-visual.mjs A-fourth-modular-sword-atoms sword 和 check-native-motion.mjs A-fourth-modular-sword-atoms（在项目根目录）。原始输入、源视觉锚点、初次失败选择和原始透明裁片均保留。以上均候选资产诊断，未批准正式登记。
 
-[交互验收 HTML](review.html) 实际Chrome 844/390双宽验证：4组合画面唯一、四密度均真实加载、引导线可切换、无页面横溢出/JS错误。另见候选工厂全4版本真实运行记录。
+[工作台交互验收](../../../tools/workbench/README.md#原子质量检测benchmark-v2) 实际Chrome 844/390双宽验证：4组合画面唯一、四密度均真实加载、引导线可切换、无页面横溢出/JS错误。另见候选工厂全4版本真实运行记录。

@@ -13,6 +13,8 @@ import {structureDetails,structureDetailStatus} from '../../.agents/skills/pixel
 import {stairReadabilityStatus} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-stair-readability.mjs';
 import {existsSync,realpathSync,readFileSync,statSync} from 'node:fs';
 import {resolve,sep} from 'node:path';
+import sampleGroups from './quality-samples.json' with {type:'json'};
+const sampleFiles=new Set(Object.values(sampleGroups).flatMap(group=>group.images));
 const defs={
  equipment:{name:'装备原子',score:'装备结构候选分',scope:'实际高清装备像素、连接点、下部握点、兼容搭配；原生动作另经MZ复验，不是正式登记。',path:'chapter-one/A-sixth-modular-focus-atoms/preview/equipment-visual-quality.json',preview:'chapter-one/A-sixth-modular-focus-atoms/preview/equipment-native-new-combos.png',schema:'equipment-visual-structural-v1',rows:'rows',scoreKey:'structuralScore',summary:r=>'连接点 '+(r.socket?'正常':'异常')+' · 搭配 '+r.pairs+' · 失败 '+r.failedPairs},
  terrain:{name:'地表构件',score:'地表结构候选分',scope:'现有1×/4×实际像素尺寸、透明孔、精确接边；内侧梯度诊断，不是美术或正式地图验收。',path:'scene-kit-v1/dot-seamless-terrain-20270101/benchmark-v2-terrain.json',preview:'scene-kit-v1/dot-seamless-terrain-20270101/benchmark-v2-terrain-negative.png',schema:'terrain-structural-diagnostic-v1',rows:'rows',scoreKey:'structuralScore',summary:r=>'兼容边 '+r.compatibilityEdges+' · 异常 '+r.badEdges},
@@ -174,11 +176,18 @@ export function diagnosticRepository(root=resolve('art-source')){
  function contextPreview(){return contextReport()?safeRead(root,contextPreviewPath):null;}
  function defaultBowReport(){return entry('equipment')?bowControl(root):null;}
  function defaultBowPreview(){return defaultBowReport()?safeRead(root,bowPreviewPath):null;}
- return {list,detail,report,preview,contextReport,contextPreview,defaultBowReport,defaultBowPreview};
+ function sample(file){
+   return sampleFiles.has(file) && file.endsWith('.png') ? safeRead(root,file) : null;
+ }
+ return {sample,list,detail,report,preview,contextReport,contextPreview,defaultBowReport,defaultBowPreview};
 }
 export function diagnosticFiles(repository=diagnosticRepository()){
  return (path,res)=>{
   let data,type='application/json;charset=utf-8';if(path==='/quality-diagnostics')data=JSON.stringify({categories:repository.list()});
+  else if(path.startsWith('/quality-diagnostics/samples/')){
+   data=repository.sample(path.slice('/quality-diagnostics/samples/'.length));
+   type='image/png';
+  }
   else if(path==='/quality-diagnostics/equipment/bow-control-report'){const r=repository.defaultBowReport();if(r)data=JSON.stringify(r);}
   else if(path==='/quality-diagnostics/equipment/bow-control-preview'){data=repository.defaultBowPreview();type='image/png';}
   else if(path==='/quality-diagnostics/vfx/context-report'){const r=repository.contextReport();if(r)data=JSON.stringify(r);}

@@ -1,5 +1,8 @@
+import { expandResident } from './resident-order';
+import { resolvePose } from './actor-poses';
+import { actorBatches } from './actor-batch';
 import type { Container, Sprite, Texture } from 'pixi.js';
-import type { VisibleFrame } from '../extraction/frame';
+import { compareDepth, type VisibleFrame } from '../extraction/frame';
 import { applyColor } from '../lighting/colors';
 import { createTextureCache } from '../materials/textures';
 import { drawPatch } from '../terrain/patch';
@@ -12,6 +15,8 @@ export function SceneSpriteLayer(
   depthLayer: Container | null,
   overlayLayer: Container | null,
 ) {
+  let actors: ReturnType<typeof actorBatches> | undefined;
+  let expandedLayers=0;
   const ground = new Map<string, Sprite>();
   const depth = new Map<string, Sprite>();
   const overlay = new Map<string, Sprite>();
@@ -91,6 +96,8 @@ export function SceneSpriteLayer(
   }
 
   function clear(): void {
+    actors?.clear();
+    actors = undefined;
     for (const pool of pools) {
       for (const sprite of pool.values()) {
         sprite.parent?.removeChild(sprite);
@@ -101,12 +108,36 @@ export function SceneSpriteLayer(
   }
 
   function draw(pixi: PixiModule, frame: VisibleFrame): void {
+    expandedLayers=0;
     hideAll();
     textures.beginFrame(frame.ground, frame.sprites, frame.overlay);
     try {
       for (const patch of frame.ground) updateGroundPatch(pixi, patch);
       let index = 0;
-      for (const item of frame.sprites) updateWorldSprite(pixi, item).zIndex = index++;
+      if (!actors && depthLayer && frame.sprites.some(s => s.actorPart)) actors = actorBatches(pixi, depthLayer);
+      actors?.begin(frame.sprites);
+      while(index<frame.sprites.length) {
+        const item=frame.sprites[index];
+        if(item.resident && actors){
+          let end=index+1;
+          while(end<frame.sprites.length && frame.sprites[end].resident)end++;
+          if(!actors.run(frame.sprites,index,end)){
+            const expanded:WorldSprite[]=[];
+            for(let i=index;i<end;i++)expandResident(frame.sprites[i],part=>expanded.push(part));
+            expandedLayers+=expanded.length-(end-index);
+            expanded.sort(compareDepth);
+            for(let k=0;k<expanded.length;k++){
+              const part=expanded[k], z=index+k/expanded.length;
+              if(!actors.add(part,z))updateWorldSprite(pixi,resolvePose(part)).zIndex=z;
+            }
+          }
+          index=end;
+        }else{
+          if (!actors?.add(item, index)) updateWorldSprite(pixi, resolvePose(item)).zIndex = index;
+          index++;
+        }
+      }
+      actors?.end();
       depthLayer?.sortChildren();
       for (const item of frame.overlay) updateOverlaySprite(pixi, item);
       trim();
@@ -125,6 +156,8 @@ export function SceneSpriteLayer(
     updateOverlaySprite,
     resolveTexture: textures.resolveTexture,
     disposeTextures: textures.disposeTextures,
+    get expandedLayers(){return expandedLayers;},
+    get actorStats() { return actors?.stats; },
     get cachedBaseTextures() {
       return textures.cachedBaseTextures;
     },

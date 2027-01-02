@@ -268,3 +268,7 @@ if (offer) sim.step(before, offer.edits)
 ## [技能与衣裤共鸣](../../decisions/017.md)
 
 格伦熔炉沿用 submitTrade，在稳定帧重新查询 planWeave、提交库存与 workOnKit，保存失败撤回物品、装备和随机游标。前摇完成时按当前穿戴计算一次 resonanceStrike，同次伤害共用一次练习记录，卸装和切配装无需清掉额外状态。技能按 ID 保存冷却。死亡、换场和读档沿用施法实例销毁。
+
+## [生活模拟与智能 AI 工厂](../character-ai.md)
+
+会话创建 life 和 speech，按场景代次推进。residentLife 将生活回执映射为发言，npcActivity 让避险先于闲聊。室内按布局绑定在场角色。切场清空发言，重置游戏清理个人状态，销毁时释放监听。

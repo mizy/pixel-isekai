@@ -21,6 +21,16 @@ function serve() {
     try {
       const host = '127.0.0.1:' + server.address().port;
       if (req.headers.host !== host) return reply({ error: '本机访问' }, 403);
+      if(req.url==='/life-config'||req.url==='/line-config'){
+        const store=await import('./life-store.mjs');
+        const lifeStore=req.url==='/line-config'?store.lineStore:store.lifeStore;
+        if(req.method==='GET')return reply(await lifeStore());
+        if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')
+          return reply({error:'仅允许本机工作台保存'},403);
+        const config=await lifeStore(req);
+        files=studioFiles();
+        return reply(config);
+      }
       if(req.url==='/audio-mix'){
         if(req.method==='GET')return reply(readMix());
         if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')
@@ -30,6 +40,7 @@ function serve() {
         return reply(config);
       }
       if (req.method === 'GET') {
+        if(req.url==='/actor-inventory')return reply((await import('./actor-inventory.mjs')).actorInventory());
         if(req.url==='/screen-host'){
           screen??=import('./screen.mjs').then(m=>m.screenHost(server)).catch(error=>{screen=null;throw error});
           return reply(await screen);

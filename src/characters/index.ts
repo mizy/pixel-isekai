@@ -30,3 +30,4 @@ export { createResidents } from './npcs/residents';
 export { residentIntent, visible as residentVisible, type ResidentMemory, type ResidentProfile } from './npcs/intent';
 export { stoneRetreat } from './npcs/tactics';
 export { companionKit,type CompanionProfile } from './npcs/kit';
+export {createLife,lifeProfile,lifeVariant,scoreLife,type LifeFact} from './npcs/life';

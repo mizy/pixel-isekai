@@ -1,5 +1,6 @@
+export { createResidentPoses } from './skeletal/resident-poses';
 export {assembleStory,type StoryFrame} from './skeletal/story';
-export { paintActorPortrait } from './frames/actor-portrait';
+export { paintActorPortrait, drawExpressiveSkin } from './frames/actor-portrait';
 export {paintTalkingPortrait,facePose,type FaceAnchors,type Expression} from './frames/portrait';
 export {guildVisitors,roomActivity,paintRoomActor} from './frames/guild';
 export {paintChapter,paintChapterFrame} from './frames/chapter-one';

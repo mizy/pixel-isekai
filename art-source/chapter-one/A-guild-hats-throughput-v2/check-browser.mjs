@@ -10,8 +10,8 @@ try{for(const [width,height] of [[1440,900],[390,844]]){
   for(const end of ['', '/preview']){const r=await page.request.get(origin+'/quality-data/'+run+'/asset/'+slot+'/'+id+end);assert.equal(r.status(),200);}
  }
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:new URL('preview/quality-'+width+'.png',here).pathname});
- await page.goto(new URL('review.html',here).href);await page.waitForFunction(()=>document.querySelector('#native').complete&&document.querySelector('#native').naturalWidth>500);
- assert.equal(await page.locator('main > .cards > .card').count(),2);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:new URL('preview/review-'+width+'.png',here).pathname});
+ await page.goto(origin+'/quality#A-guild-hats-throughput-v2');await page.waitForFunction(()=>document.querySelector('#native').complete&&document.querySelector('#native').naturalWidth>500);
+ assert.equal(await page.locator('#sample-view .sample-cards > .card').count(),2);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:new URL('preview/review-'+width+'.png',here).pathname});
  assert.deepEqual(errors,[]);results.push({width,run,qualityRows:188,openedNewAssets:2,actualPreviewEndpoints:2,noOverflow:true,errors});await page.close();
 }}finally{await browser.close();}
 writeFileSync(new URL('preview/browser-review.json',here),JSON.stringify(results,null,2)+'\n');console.log(results);

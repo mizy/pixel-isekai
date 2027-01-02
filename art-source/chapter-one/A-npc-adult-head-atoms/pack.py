@@ -52,6 +52,9 @@ for ri,(who,names) in enumerate(people.items()):
             else:
                 w=hair_width[di];h=hair_height[di];x=centers[di]-w/2;top=hair_top[di]
                 box=[round(v/1.16,5) for v in [x,top,w,h]]
+                # Seat the two high hairlines on the front and side scalp bands.
+                if who in ('balo','pip') and di_name in ('down','se','right'):
+                    box[1]=round(box[1]+12,5)
                 mode='over'
             atom[slot]['views'][di_name]={'head':{'uv':None,'box':box,'mode':mode}}
         # Display measured face + hair in actual male profile size, with anchor at (250,415).

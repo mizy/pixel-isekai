@@ -23,6 +23,8 @@ export interface SnapshotViewport {
 }
 
 export interface SnapshotAnimation {
+  /** Optional presentation-only crossfade, keeping gameplay clocks unchanged. */
+  readonly transition?: Readonly<{moving:boolean; stride:number; weight:number}>;
   readonly customClip?: AnimState['customClip'];
   readonly moving: boolean;
   readonly animT: number;

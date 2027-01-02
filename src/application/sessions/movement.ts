@@ -1,3 +1,4 @@
+import {advanceIndoorLife} from './residentLife';
 import type { FighterPort } from './fighterPort';
 import { present } from './battleFeedback';
 import { sessionPort } from './ports';
@@ -8,7 +9,7 @@ import { equipmentSpeed } from './playerCreation';
 import { protectsStarterBridge } from './pages';
 
 export const movementPort = sessionPort(
-  ['physics','canUseProp','simTick','activeMonsters','useProp','interactInn','actions','areas','valley','valleyExitPrompt','exitValley','interactValleyStory','updateValleyGuard','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['life','speech','sceneGeneration','physics','canUseProp','simTick','activeMonsters','useProp','interactInn','actions','areas','valley','valleyExitPrompt','exitValley','interactValleyStory','updateValleyGuard','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
@@ -285,6 +286,7 @@ export function createMovement(
     const visit=session.areas.inn();
     if(!visit)return;
     if(visit.district)advanceDay(dt);
+    else if(session.life)advanceIndoorLife(session,visit.id,dt);
     visit.district?.advance(dt,session.player,session.hours);
     session.updateWorldAmbient(dt);
     session.input.takeClick();

@@ -31,14 +31,22 @@ export function wardrobeRows(rows, open, originals, recipe) {
     if (look.candidate) add(id, look.name, 'closet-' + id, { look: id }, '试装候选');
   return extra;
 }
-function thumbnail(entry) {
+export function thumbnail(entry) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 96;
   canvas.setAttribute('aria-hidden', 'true');
   const [, , width, height] = entry.uv;
   const scale = 88 / Math.max(width, height);
-  canvas.getContext('2d').drawImage(entry.texture, ...entry.uv,
-    (96 - width * scale) / 2, (96 - height * scale) / 2, width * scale, height * scale);
+  canvas
+    .getContext('2d')
+    .drawImage(
+      entry.texture,
+      ...entry.uv,
+      (96 - width * scale) / 2,
+      (96 - height * scale) / 2,
+      width * scale,
+      height * scale,
+    );
   return canvas;
 }
 
@@ -46,7 +54,8 @@ export function showParts(panel, lib, preset) {
   const rack = document.createElement('section');
   rack.className = 'wardLibrary';
   rack.setAttribute('aria-label', '试装部件');
-  panel.append(rack);
+  const live = location.pathname === '/actor' && !window.studioFiles;
+  if (!live) panel.append(rack);
 
   const slots = document.createElement('div');
   slots.className = 'wardSlots';
@@ -56,17 +65,22 @@ export function showParts(panel, lib, preset) {
   status.setAttribute('role', 'status');
   rack.append(slots, picker, status);
 
-  let custom = null;
+  let custom = null,
+    previous;
   let opened;
   let generation = 0;
   const selected = () => custom ?? lib.looks[preset.value].slots;
+  const originalLook = lib.preview.look;
   const customOption = new Option('自选搭配', 'custom');
-  const parts = slot => lib.entries.filter(entry => entry.slot === slot);
+  const parts = (slot) => lib.entries.filter((entry) => entry.slot === slot);
   const optional = new Set(['hat', 'socks']);
-  const title = (slot, id) => id === 'none' ? '无' : parts(slot).find(entry => entry.id === id)?.name ?? '体型默认';
-  const notify = () => rack.dispatchEvent(new Event('input', { bubbles: true }));
+  const title = (slot, id) =>
+    id === 'none' ? '无' : (parts(slot).find((entry) => entry.id === id)?.name ?? '体型默认');
+  const notify = () =>
+    (live ? preset.parentElement : rack).dispatchEvent(new Event('input', { bubbles: true }));
 
   function apply(slot, id) {
+    if (live) previous = { custom, preset: preset.value };
     custom = { ...selected() };
     if (id === undefined) delete custom[slot];
     else custom[slot] = id;
@@ -102,23 +116,26 @@ export function showParts(panel, lib, preset) {
     option('体型默认', undefined);
     const entries = parts(slot);
     status.textContent = '正在加载' + names[slot] + '…';
-    await Promise.all(entries.map(async entry => {
-      const item = option(entry.name, entry.id);
-      item.disabled = true;
-      try {
-        const ready = await lib.loadPart(entry);
-        if (request !== generation) return;
-        if (!ready || !entry.texture) throw Error('分件素材缺失');
-        item.prepend(thumbnail(entry));
-        item.disabled = false;
-      } catch {
-        if (request === generation) item.append(' · 素材不可用');
-      }
-    }));
+    await Promise.all(
+      entries.map(async (entry) => {
+        const item = option(entry.name, entry.id);
+        item.disabled = true;
+        try {
+          const ready = await lib.loadPart(entry);
+          if (request !== generation) return;
+          if (!ready || !entry.texture) throw Error('分件素材缺失');
+          item.prepend(thumbnail(entry));
+          item.disabled = false;
+        } catch {
+          if (request === generation) item.append(' · 素材不可用');
+        }
+      }),
+    );
     if (request === generation) status.textContent = '';
   }
 
   function refresh() {
+    if (live) return fitting.refresh?.();
     const current = selected();
     slots.replaceChildren();
     for (const [slot, label] of Object.entries(names)) {
@@ -135,10 +152,48 @@ export function showParts(panel, lib, preset) {
   }
 
   preset.addEventListener('input', () => {
+    previous = undefined;
     if (preset.value !== customOption.value) custom = null;
     if (!custom) customOption.remove();
     refresh();
   });
+  const fitting = {
+    lib,
+    apply,
+    slots: selected,
+    get canUndo() {
+      return !!previous;
+    },
+    undo() {
+      if (!previous) return;
+      custom = previous.custom;
+      preset.value = previous.preset;
+      previous = undefined;
+      if (!custom) customOption.remove();
+      refresh();
+      notify();
+    },
+    get name() {
+      return custom ? '自选搭配' : lib.looks[preset.value].name;
+    },
+    slotList() {
+      const current = selected();
+      return Object.entries(names).map(([slot, label]) => ({
+        slot,
+        label,
+        name: current[slot] === undefined ? '体型默认' : title(slot, current[slot]),
+      }));
+    },
+    restoreOriginal() {
+      if (!custom && preset.value === originalLook) return;
+      if (live) previous = { custom, preset: preset.value };
+      custom = null;
+      preset.value = originalLook;
+      customOption.remove();
+      refresh();
+      notify();
+    },
+  };
   refresh();
-  return { slots: selected, get name() { return custom ? '自选搭配' : lib.looks[preset.value].name; } };
+  return fitting;
 }

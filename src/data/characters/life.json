@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "profiles": [
+    {"key":"town","name":"随和镇民","seed":43,"sociability":72,"diligence":55,"caution":60,"courage":40,"curiosity":65,"kindness":80},
+    {"key":"quiet","name":"专注匠人","seed":79,"sociability":22,"diligence":90,"caution":75,"courage":55,"curiosity":40,"kindness":60},
+    {"key":"warm","name":"热心邻居","seed":19,"sociability":94,"diligence":47,"caution":52,"courage":65,"curiosity":80,"kindness":93},
+    {"key":"watch","name":"沉着卫士","seed":7,"sociability":35,"diligence":83,"caution":15,"courage":90,"curiosity":68,"kindness":75}
+  ],
+  "bindings": {
+    "mira":{"profile":"warm","shift":"day","voice":"warm"},
+    "geln":{"profile":"quiet","shift":"day","voice":"brief"},
+    "balo":{"profile":"warm","shift":"day","voice":"plain"},
+    "bain":{"profile":"watch","shift":"always","voice":"brief"},
+    "roland":{"profile":"watch","shift":"day","voice":"brief"},
+    "ranger":{"profile":"watch","shift":"day","voice":"plain"}
+  }
+}

@@ -73,5 +73,34 @@
       </article>
     </div>
   </main>
+  <template id="quality-panel">
+  <section class="heading"><div><p class="eyebrow">BENCHMARK V2 · 真实游戏原生检测</p><h1>原子质量检测</h1><p class="muted">查看六维评分、未通过的检查和必测样本。候选分仅供诊断。</p></div><label class="run">报告批次<select id="run" aria-label="报告批次"><option>读取中…</option></select></label></section>
+  <section id="summary" class="summary" aria-live="polite"><p>正在读取本机检测报告…</p></section>
+  <section class="notice" id="notice" hidden></section><details id="reference" class="reference" hidden><summary>独立标准参考 · 审批状态</summary><div id="reference-data"></div></details>
+  <details id="diagnostics" class="reference">
+    <summary>装配/地表/道具/阴影/特效 · 专项结构诊断 <span id="diagnostic-count" class="small"></span></summary>
+    <p class="muted small">各类资产按独立标准检查。结构候选分仅供诊断，正式入库需要单独审批。</p>
+    <div id="diagnostic-cards" class="diagnostic-cards"></div>
+    <div class="diagnostic-tools"><label>专项类别<select id="diagnostic-category" aria-label="专项类别"><option>读取中…</option></select></label><label>检索部件<input id="diagnostic-search" type="search" placeholder="资产 ID"></label></div>
+    <div id="diagnostic-detail" aria-live="polite"><p class="small">选择专项检查查看逐件分数。</p></div>
+  </details>
+  <details id="samples"><summary>查看原生样本</summary>
+    <label>样本组<select id="sample-set"></select></label>
+    <section id="sample-view"></section>
+  </details>
+  <div class="workspace">
+    <section class="list">
+      <div class="toolbar">
+        <label>检索原子<input id="search" type="search" placeholder="ID / 槽位"></label>
+        <label>槽位<select id="slot"><option value="">全部</option></select></label>
+        <label>状态<select id="status"><option value="">全部</option><option value="CANDIDATE_READY">候选达标</option><option value="CANDIDATE_FIX">候选待修</option><option>PASS</option><option>REVIEW</option><option>FAIL</option><option>PENDING</option></select></label>
+        <label>排序<select id="sort"><option value="risk">问题优先</option><option value="score">高分优先</option><option value="low">低分优先</option><option value="name">名称</option></select></label>
+      </div>
+      <div class="list-head"><b>检测资产</b><span id="count" aria-live="polite"></span></div>
+      <div id="rows" role="list" aria-label="检测资产"></div>
+    </section>
+    <section class="detail" id="detail" aria-live="polite"><p class="muted">选择一个原子查看六维评分及最差证据。</p></section>
+  </div>
+  </template>
   <script type="module" src="/studio.js"></script>
 </html>

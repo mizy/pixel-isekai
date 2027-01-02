@@ -1,5 +1,14 @@
 # Dot 生产清单 · 工厂原子资产供应商
 
+- [x] 壮硕男性 S1 与 M1 共用分件构建流程，保留原角色头部。见 [S1 构建](../../art-source/characters/references/profiles/standards/sturdy-male/build.mjs)。F1、T1 屈膝边缘与 M1、S1 四肢轮廓同步复核。
+- [x] 标准男性 M1 仅换身体，保留头部，复用 M0 骨点。见 [构建](../../art-source/characters/references/profiles/standards/standard-male/build.mjs) 和 tests/integration/resident-looks.test.mjs。
+- [x] F1 蓝发素体作为标准女性可选底模，复用米拉上臂和前臂手掌。见 [F1 构建](../../art-source/characters/references/profiles/standards/standard-blue/build.mjs) 和 tests/integration/resident-looks.test.mjs。
+- [x] 高挑女性 T1 手绘底模按 T0 四头身分段等比适配，保留 T0 默认。角色工厂整套切换覆盖标定、动作和换装，单件混搭仅作静态对照。构建见 [T1](../../art-source/characters/references/profiles/standards/tall-hand/build.mjs)，八向隔离回归见 tests/integration/resident-looks.test.mjs。
+- [ ] [多体型角色原子 Benchmark](dot-character-benchmark.md) · 已冻结[米拉正面 3.5 头身参考包与量化方案](dot-mira-atom-benchmark.md)，15 层复合逐像素一致。已分离[人脸与素体量测](dot-face-body-benchmark.md)，验证眼位、肩点和落地反例。已接入[一键脚本](dot-character-benchmark.md#8-自动执行与复测)，实跑 refs、quick 和四体型 768 组探测。[P0-D 三套比例已确认，M0 高度待审，P0-E 五向静态标定已导出](../../art-source/characters/references/profiles/standards/README.md)，20 向分件重拼与局部关节接触已验证。F0 已统一为米拉完整头层和原八层素体，正面逐层核对通过。[主角 M0](../../art-source/characters/references/profiles/standards/hero/README.md) 改为 840 px，现代装与公会装共用素体，已拆前后领，修正肩袖并通过五向颈肩检查与遮挡反例。按两张主角稿的中间比例统一脸发，已区分正背前臂和侧手，公会五向手套独立挂腕，已补侧面内衬与腕口回归，[独立生成及返修](../../.agents/skills/pixel-character-factory/references/reference-parts.md)和[分件诊断](../../.agents/skills/pixel-benchmark/references/atoms.md#五向与跨体型诊断)已写入技能，四体型五向双套静态适配 40/40，保留宿主脸试发帽 20/20。[M0/F0 动态候选](../../.agents/skills/pixel-character-factory/references/gait.md#m0-与-f0-动态候选)已接入工厂，覆盖两套素体、三套穿戴的待机、走路与跑步。已修复背面走跑的摆臂遮挡，背跑双侧峰值纳入卸件复测。已补回米拉侧面颈部，卸下发帽检查下颌和衣领连接。主角两套与米拉已替换正式资源，[T0、S0、C0 五向穿戴和八向动作](../../art-source/characters/references/profiles/standards/trio/README.md)已接入工厂候选。已按 V2 裸头标定同尺度重拼，`pnpm benchmark character-motion` 已覆盖八向动作、遮眼、后脑露肤、标线偏移和预览裁顶。待确认 T0 比例，复审儿童双马尾与脸侧发束。下一步复审骨点、背向遮挡、儿童裙裤适配与实景移动。边界体型及独立盲测待验收。
+- [x] 调整成年镇民身高。女性头部倍率从 1.30 降到 1.06，整体倍率为 0.97。普通和壮硕男性镇民整体倍率分别为 1.11 和 1.12。保留女性 2.5 头身的原检查标准，新版比例单列复核。
+- [x] [小洛儿童装束](../../art-source/characters/xiaoluo/README.md)采用双短马尾、黄蝴蝶结、蓝色星星背带裙和红搭扣鞋，保留原有五官和儿童头部倍率。儿童整体缩放从 0.83 调至 0.73，脚底对齐不变。
+- [x] 第五批合入复核。12 组原生样本已接入[工作台质量检测](../../tools/workbench/README.md#原子质量检测benchmark-v2)，旧记录中的独立审片页仅作历史说明。成人按体型绑定，儿童保留 1.0 倍头部。ATM-005 复核主角转向身高和儿童比例，ATM-007 仍有四名角色背面遮挡待处理。
+
 > **第二阶段交接更新**　`dot/assets-phase2-20270101` 已并入本地主线。继续生产请按[分类部件目录](../../art-source/actor-parts/README.md)和[动作源目录](../../art-source/animation/README.md)交付。不同槽位分开交批次，禁止向 actor-parts 根目录投放混合页、验收脚本或报告。以下批次路径和候选状态以交接时点为准。
 
 

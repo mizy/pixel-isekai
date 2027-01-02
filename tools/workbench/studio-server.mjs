@@ -1,13 +1,15 @@
+import { liveParts } from '../../.agents/skills/pixel-character-factory/scripts/live-parts.mjs';
 import {actorArtwork} from '../../.agents/skills/pixel-character-factory/scripts/artwork.mjs';
 import {residentPreviews} from '../../.agents/skills/pixel-character-factory/scripts/resident-previews.mjs';
 import {load} from './frames.mjs';
-const {assemblyFiles,dialogueFaces:faces,wardrobeAssets,maleWardrobeAssets,chapterPortrait}=await load('assets');
+const {bodyVariants,assemblyFiles,dialogueFaces:faces,wardrobeAssets,maleWardrobeAssets,chapterPortrait}=await load('assets');
 const {errandSource}=await load('quests');
 const {createWorldQuery}=await load('world');
 const residentNames=Object.fromEntries(createWorldQuery().npcSpawns.map(n=>[n.id,n.name]));
 const {source,name,looks}=JSON.parse(readFileSync('public/assets/'+wardrobeAssets.data));
 const wardrobe={source,name,looks};
 const hdFiles=new Set([
+  ...Object.values(bodyVariants).map(({texture})=>'/assets/'+texture),
   ...Object.values(assemblyFiles).map(file=>"/assets/"+file),
   ...Object.values(maleWardrobeAssets).map(file=>'/assets/'+file),
   ...Object.values(wardrobeAssets).map(file=>'/assets/'+file),
@@ -80,10 +82,12 @@ export function sourceFile(path) {
   if (existsSync(file) && realpathSync(file).startsWith(realpathSync(root) + sep)) return file;
 }
 export function studioFiles(directory) {
+  const serveParts = liveParts();
   let script, art, hdFiles=new Map(), candidateFiles = new Map();
   return async (path, res) => {
+    if (serveParts(path, res)) return true;
     let file, content;
-    if (path === '/' || ['/review','/cinema','/audio','/bgm','/sfx'].includes(path) || catalog.some((item) => path === '/' + item.id)) file = 'index.html';
+    if (path === '/' || ['/life','/review','/cinema','/audio','/bgm','/sfx'].includes(path) || catalog.some((item) => path === '/' + item.id)) file = 'index.html';
     else if(path==='/scene-v2'||path==='/layout-v2'){
       res.writeHead(302,{Location:path==='/scene-v2'?'/scene':'/map','Cache-Control':'no-store'});
       res.end();
@@ -120,6 +124,10 @@ export function studioFiles(directory) {
       }
       art=directory?undefined:actorArtwork();
       content=JSON.stringify({items:current,errors,artwork:art?.items,wardrobe});
+    } else if (/^\/actor-body\/[A-Z][0-9]+\/((down|se|right|ne|up)\.png|rig\.json)$/.test(path)) {
+      file=resolve('art-source/characters/references/profiles/standards/candidate',path.slice('/actor-body/'.length));
+      if(!existsSync(file)||realpathSync(file)!==file)return false;
+      content=readFileSync(file);
     } else if(path.startsWith('/actor-art/')){
       file=art?.files.get(path);
       if(!file||!existsSync(file)||realpathSync(file)!==file)return false;
@@ -145,7 +153,7 @@ export function studioFiles(directory) {
       content = readFileSync(file);
     }
     content ??= readFileSync(new URL('./live/' + file, import.meta.url));
-    if (path === '/studio.css') content=Buffer.concat([content,readFileSync(new URL('./live/wardrobe.css',import.meta.url)), readFileSync(new URL('./live/artwork.css',import.meta.url)), readFileSync(new URL('./live/scene-assets.css',import.meta.url)),readFileSync(new URL('./live/audio.css',import.meta.url))]);
+    if (path === '/studio.css') content=Buffer.concat([content,readFileSync(new URL('./live/life.css',import.meta.url)),readFileSync(new URL('./live/wardrobe.css',import.meta.url)), readFileSync(new URL('./live/artwork.css',import.meta.url)), readFileSync(new URL('./live/scene-assets.css',import.meta.url)),readFileSync(new URL('./live/audio.css',import.meta.url))]);
     res.writeHead(200, {
       'Content-Type': types[extname(file)],
       'Cache-Control': 'no-store',

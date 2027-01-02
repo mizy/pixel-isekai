@@ -38,3 +38,19 @@ test('quality routes are read-only, explicit, safe and serve no guessed asset de
  assert.equal(serve('/quality-data/../summary',res),false);
  assert(serve('/quality',res));assert.match(String(state.data),/原子质量检测/);
 });
+
+test('workbench embeds the quality panel and serves only listed PNG samples',async()=>{
+ const {default:groups}=await import('./quality-samples.json',{with:{type:'json'}});
+ const {diagnosticRepository}=await import('./quality-diagnostics.mjs');
+ const repo=diagnosticRepository();
+ for(const group of Object.values(groups)) {
+   assert.ok(group.images.length);
+   for(const file of group.images)assert.equal(repo.sample(file)?.subarray(1,4).toString(),'PNG',file);
+ }
+ assert.equal(repo.sample('../package.json'),null);
+ assert.equal(repo.sample('chapter-one/unknown.png'),null);
+ let html;
+ assert.ok(qualityFiles()('/quality',{writeHead(){},end(value){html=String(value)}}));
+ assert.match(html,/id="quality-panel"/);
+ assert.match(html,/src="\/studio.js"/);
+});

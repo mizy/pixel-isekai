@@ -1,15 +1,15 @@
+import { appendActor, WORLD_ACTOR_SCALE } from './actor-layers';
 import {appendDecorations} from './decorations';
 import {appendResident} from './chapterActors';
 import { wildKind,isInteriorId,type MonsterKind } from '../../data';
 import {
-  visitSkin, monsterMotion, CREATURE_FLASH, creatureLayers, creaturePose, kingAction, type CreaturePose,
-  sampleActorRig,
+  createResidentPoses, monsterMotion, CREATURE_FLASH, creatureLayers, creaturePose, kingAction, type CreaturePose,
   sampleMonsterFrame,
   sampleMonsterAtlas,
   type FramePose,
   type MonsterFrameResolver,
 } from '../../animation';
-export const WORLD_ACTOR_SCALE = 0.85;
+export { WORLD_ACTOR_SCALE };
 /**
  * Pure, read-only adapter from Game.sceneSnapshot() + World.visibleTerrainChunks()
  * + public asset atlases to the WebGPU renderer SceneInput.
@@ -80,85 +80,7 @@ function animStateOf(actor: SceneActorSnapshot): AnimState {
   };
 }
 
-function appendActor(
-  actor: SceneActorSnapshot,
-  actors: ActorSheets,
-  cell: number,
-  pose: FramePose,
-  layers: WorldSprite[],
-): boolean {
-  const rig = sampleActorRig(actors, cell, pose, actor, WORLD_ACTOR_SCALE);
-  if (!rig) return false;
-  const { root, body, frame, ring } = rig;
-  const { sheet, sx, sy } = frame;
-  const source = ring && pose.castFrame?.(ring.phase);
-  if (ring && source) {
-    layers.push({
-      id: actor.id + ':cast',
-      texture: { source },
-      x: root.x,
-      y: root.y,
-      width: ring.width,
-      height: ring.height,
-      anchorX: 0.5,
-      anchorY: 0.5,
-      sortY: actor.y - 0.001,
-      mirrorX: root.mirror,
-    });
-  }
-  if (rig.live) {
-    const skeleton = rig.live;
-    layers.push({
-      id: actor.id + ':shadow',
-      texture: { source: skeleton.sheet, frame: skeleton.shadow },
-      x: root.x,
-      y: root.y,
-      anchorX: 0.5,
-      anchorY: 0.5,
-      sortY: actor.y - 0.002,
-      width: (14 - 6 * frame.jump) * WORLD_ACTOR_SCALE,
-      height: 4 * WORLD_ACTOR_SCALE,
-    });
-    let order = 0;
-    visitSkin(skeleton, (bone, pass, dx, alpha) => {
-      const part = bone.part;
-      layers.push({
-        id: actor.id + ':' + pass + ':' + bone.name,
-        texture: {
-          source: bone.source ?? skeleton.sheet,
-          frame: { x: part.x, y: part.y, width: part.width, height: part.height },
-        },
-        x: bone.x + dx,
-        y: bone.y,
-        width: part.width * Math.abs(bone.scaleX),
-        height: part.height * bone.scaleY,
-        anchorX: part.pivotX / part.width,
-        anchorY: part.pivotY / part.height,
-        mirrorX: bone.scaleX < 0,
-        rotation: bone.rotation,
-        alpha,
-        additive: pass === 'flash'||pass==='edge',
-        sortY: actor.y - 0.0005 + order++ * 0.00001,
-      });
-    });
-    return true;
-  }
-  const size = 96;
-  layers.push({
-    id: actor.id,
-    texture: { source: sheet, frame: { x: sx, y: sy, width: size, height: size } },
-    x: body.x,
-    y: body.y,
-    width: body.size,
-    height: body.size,
-    anchorX: 0.5,
-    anchorY: 94 / 96,
-    sortY: actor.y,
-    rotation: body.rotation,
-    mirrorX: body.mirror,
-  });
-  return true;
-}
+
 
 function monsterFrameSize(image: HTMLImageElement): { width: number; height: number } {
   const width = image.naturalWidth || image.width;
@@ -306,6 +228,7 @@ function convertWorldScene(
   npcCells: ReadonlyMap<string, number>,
   ground: SceneInput['ground'],
   sprites: WorldSprite[],
+  residentPoses: ReturnType<typeof createResidentPoses>,
   monsterFrame?: MonsterFrameResolver,
 ): SceneInput | null {
   if (!(snapshot.viewport.width > 0) || !(snapshot.viewport.height > 0)) return null;
@@ -337,7 +260,7 @@ function convertWorldScene(
             customClip: actor.animation.customClip,
             flash: actor.animation.flashT > 0,
           },
-          sprites,
+          sprites, residentPoses,
         )
       )
         return null;
@@ -397,6 +320,7 @@ export function worldSceneId(scene: SceneSnapshot['sceneId'], generation: number
 
 /** One cache per run. Only immutable patches and content bindings span frames. */
 export function createWorldSceneBuilder(source: WorldSceneQuery, assets: WorldAtlasAssets) {
+  const residentPoses = createResidentPoses(WORLD_ACTOR_SCALE);
   let atlas: ActorSheets | undefined;
   let spawns: readonly NpcSpawn[] | undefined;
   let cells = new Map<string, number>();
@@ -455,7 +379,7 @@ export function createWorldSceneBuilder(source: WorldSceneQuery, assets: WorldAt
     }
     const sprites: WorldSprite[] = [];
     const scene = convertWorldScene(
-      snapshot, assets, source.heroCell(), source.heroPose(), cells, ground, sprites, source.monsterFrame,
+      snapshot, assets, source.heroCell(), source.heroPose(), cells, ground, sprites, residentPoses, source.monsterFrame,
     );
     if (!scene) return null;
     const sceneId = worldSceneId(snapshot.sceneId, next, source.run);

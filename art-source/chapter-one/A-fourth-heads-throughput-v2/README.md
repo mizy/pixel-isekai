@@ -4,7 +4,7 @@
 - 莉莉（杂货商）暖棕眼脸、栗棕短卷发。
 - 妮可（采药角色）绿眼脸、苔绿叶形短发。
 
-20 个真实五向透明原始裁片（下、东南、右、东北、上），角色运行时真实八向，左侧采用现有镜向规则。不新造完整角色、不改正式 cast 或运行时；当前只是备选配装。 [莉莉原图](source/lily.png) · [妮可原图](source/nico.png) · [实际源件记录](source-provenance.json) · [交互审片](review.html)。
+20 个真实五向透明原始裁片（下、东南、右、东北、上），角色运行时真实八向，左侧采用现有镜向规则。不新造完整角色、不改正式 cast 或运行时；当前只是备选配装。 [莉莉原图](source/lily.png) · [妮可原图](source/nico.png) · [实际源件记录](source-provenance.json) · [交互审片](../../../tools/workbench/README.md#原子质量检测benchmark-v2)。
 
 ## 检测到的真实质量问题和修复
 

@@ -1,0 +1,151 @@
+.life .life-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.85fr) minmax(270px, 1.2fr) minmax(250px, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding-bottom: 32px;
+}
+.life section {
+  padding: 18px;
+  background: #111c2d;
+  border: 1px solid #28374e;
+  border-radius: 14px;
+  min-width: 0;
+}
+.life :is(input, select, button) {
+  min-height: 44px;
+  accent-color: #87e6cb;
+}
+.life h2 {
+  font-size: 21px;
+  margin: 6px 0 16px;
+}
+.life #people {
+  max-height: 55vh;
+  overflow: auto;
+  margin-bottom: 12px;
+}
+.life #people div,
+.life label,
+.life #scores div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+}
+.life #people button {
+  flex: 1;
+  display: grid;
+  text-align: left;
+  background: none;
+  border: 1px solid transparent;
+}
+.life #people button[aria-current='true'],
+.life button[aria-pressed='true'] {
+  color: #89e9cf;
+  border: 1px solid #68d4b7;
+  background: #17363c;
+}
+.life #people input {
+  width: 22px;
+  flex: none;
+}
+.life :is(#search, #bind, #generate) {
+  width: 100%;
+  margin-top: 12px;
+}
+.life #search,
+.life label {
+  margin-bottom: 8px;
+}
+.life label :is(select, input) {
+  flex: 1;
+  min-width: 0;
+}
+.life output {
+  width: 52px;
+  text-align: right;
+  color: #ffd393;
+  font-variant-numeric: tabular-nums;
+}
+.life fieldset {
+  border: 0;
+  padding: 0;
+  margin: 18px 0 0;
+  min-width: 0;
+}
+.life hr {
+  border: 0;
+  border-bottom: 1px solid #2a394f;
+  margin: 16px 0;
+}
+.life #events {
+  max-height: 185px;
+  overflow: auto;
+  background: #0c1422;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #b9cde8;
+}
+.life #scores div {
+  font-size: 13px;
+  color: #bed0ea;
+  margin: 6px 0;
+}
+.life meter {
+  flex: 1;
+  min-width: 36px;
+}
+.life .save:enabled {
+  background: #85e3c3;
+  color: #102633;
+  font-weight: 700;
+}
+@media (max-width: 960px) {
+  .life .life-layout {
+    grid-template-columns: minmax(190px, 0.7fr) minmax(250px, 1fr);
+  }
+  .life section:last-child {
+    grid-column: 1/-1;
+  }
+  .life section {
+    padding: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .life .life-layout {
+    display: block;
+  }
+  .life section {
+    margin-bottom: 12px;
+  }
+}
+.life summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: #94d8ce;
+  padding: 10px 0;
+}
+.life summary:focus-visible {
+  outline: 2px solid #ffce85;
+}
+.life #choices label {
+  gap: 4px;
+  margin: 0;
+  cursor: pointer;
+}
+.life #choices input {
+  min-width: 17px;
+}
+.life #lineWeights{max-height:62vh;overflow:auto}
+.life #lineWeights>div{display:flex;gap:8px;margin-bottom:6px}
+.life #lineWeights button{flex:1;text-align:left;min-width:0;overflow-wrap:anywhere}
+.life #lineWeights input{width:68px}
+.life #lineText{display:block;width:100%;resize:vertical;padding:12px;background:#0c1422;color:#fff3d9;border:1px solid #34465e;border-radius:8px;font:14px/1.8 system-ui}
+.life #linePreview>div{background:#0c1422;border-radius:8px;padding:9px 12px;margin-top:6px;font-size:14px}
+.life #linePreview small{display:block;color:#86d8bf;font-size:12px}
+.life #lineAsset label{margin-top:12px}
+.life #shareLines{width:100%;margin-top:12px}
+@media(max-width:960px){.life #lifeReplay{grid-column:1/-1}}

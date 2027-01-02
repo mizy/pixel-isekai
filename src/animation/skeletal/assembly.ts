@@ -263,12 +263,31 @@ function baseCostumeLayers(
     if (!joint) continue;
     const upper = result.find(l => l.name === side + 'Arm');
     if (!upper) continue;
-    const dx = (joint[0] - upper.part.pivotX) * upper.scaleX;
-    const dy = (joint[1] - upper.part.pivotY) * upper.scaleY;
-    const c = Math.cos(upper.rotation), s = Math.sin(upper.rotation);
+    const sleeve = lookup('coat', side + 'Arm');
+    const key = frame.find(k => view.layers[k[0]].id === side + 'Arm');
+    if (!sleeve || !key) continue;
+    // Batch rendering interpolates world-space endpoints. Rotate the elbow
+    // at each key before interpolation so the CPU preview follows the same path.
+    const localX = joint[0] - upper.part.pivotX;
+    const localY = joint[1] - upper.part.pivotY;
+    const offset = (angle: number, sx: number, sy: number) => {
+      const c = Math.cos(angle), s = Math.sin(angle);
+      const dx = localX * sx, dy = localY * sy;
+      return { x: c * dx - s * dy, y: s * dx + c * dy };
+    };
+    const atKey = (k: readonly number[]) => offset(
+      sign * (k[3] * Math.PI / 180 - (sleeve.restAngle ?? 0)),
+      unit * sign * k[4] * width * sleeve.box[2] / sleeve.uv[2],
+      unit * k[5] * height * sleeve.box[3] / sleeve.uv[3],
+    );
+    const tween = !native && (action.name === 'idle' || action.name === 'walk');
+    const from = tween ? atKey(key) : offset(upper.rotation, upper.scaleX, upper.scaleY);
+    const to = tween ? atKey(next.find(k => k[0] === key[0]) ?? key) : from;
+    const x = upper.x + from.x + (to.x - from.x) * r;
+    const y = upper.y + from.y + (to.y - from.y) * r;
     for (const [i,l] of result.entries()) {
       if (l.name === side + 'Hand' || l.name === side + 'Sleeve-cuff')
-        result[i] = { ...l, x: upper.x + c*dx - s*dy, y: upper.y + s*dx + c*dy };
+        result[i] = { ...l, x, y };
     }
   }
   if (fitted) {

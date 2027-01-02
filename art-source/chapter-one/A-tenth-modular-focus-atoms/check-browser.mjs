@@ -16,7 +16,7 @@ try{for(const [width,height] of [[1440,900],[390,844]]){
  }
  assert.equal(new Set(actual.map(x=>x.hash)).size,4);
  await p.screenshot({path:new URL('preview/factory-'+width+'.png',dir).pathname});
- await p.goto(new URL('review.html',dir).href);await p.waitForFunction(()=>document.querySelector('#mix').complete&&document.querySelector('#mix').naturalWidth===512);
+ await p.goto(origin+'/quality#A-tenth-modular-focus-atoms');await p.waitForFunction(()=>document.querySelector('#mix').complete&&document.querySelector('#mix').naturalWidth===512);
  for(const d of [1,4,8,16]){await p.locator('[data-d="'+d+'"]').click();await p.waitForFunction(d=>{const m=document.querySelector('#mix');return m.complete&&m.naturalWidth===128*d;},d);}
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);await p.screenshot({path:new URL('preview/review-'+width+'.png',dir).pathname});
  results.push({width,oldActorRows:186,equipmentRows:32,newRows:4,nativeFactoryDistinctProjects:actual,reviewDensitySwitch:[1,4,8,16],qualityOrReviewNoOverflow:true,errors});await p.close();

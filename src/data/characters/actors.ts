@@ -176,6 +176,7 @@ export interface Toast {
 }
 
 export interface DialogueLine {
+  readonly actorId?:string;
   readonly lesson?: Readonly<{
     title: string;
     duration: number;

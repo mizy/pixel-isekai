@@ -17,7 +17,7 @@ import { SAVE_VERSION, validSlot, capturedCount, parseSaveJson, type SaveData } 
 import { createArrival, PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
-  ['chronicle','propHistory','rng','garden', 'interactables', 'areas','restoreInn','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots',
+  ['chronicle','propHistory','rng','life','speech','garden', 'interactables', 'areas','restoreInn','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots',
     'occupation', 'camera', 'world', 'saveImport', 'motion', 'player', 'inDungeon',
     'equipment', 'flags', 'hasAdventurerOutfit', 'levels', 'skills', 'ownedWeapons',
     'skillPoints', 'skillSlots', 'gear', 'worldClock', 'focus', 'inventory', 'quests',
@@ -77,6 +77,7 @@ export function createSaveSlots(
       flags: { ...session.flags },
       street:session.chronicle.snapshot(),
       worldProps: session.propHistory.snapshot(),
+      life: session.life?.snapshot(),
       garden: session.garden.snapshot(session.interactables.filter(it=>it.kind==='herb')),
       pages: session.pages.save(),
       pageCooldowns: session.pages.timers(),
@@ -114,6 +115,7 @@ export function createSaveSlots(
     session.activeSlot = null;
     session.rng.restoreGearRolls(data.gearRolls,data.playTime);
     session.chronicle.restore(data.street);
+    session.life?.restore(data.life);session.speech?.reset();
     session.garden.restore(data.garden);
     for (const it of session.interactables) {
       const timer=data.garden?.timers[it.id];

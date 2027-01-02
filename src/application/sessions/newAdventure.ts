@@ -14,7 +14,7 @@ import {
 import { spawnMonster } from '../../characters';
 
 export const newAdventurePort = sessionPort(
-  ['assets','chronicle','propHistory','garden', 'areas', 'pages', 'jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'drops', 'camera', 'world', 'saveImport',
+  ['assets','chronicle','propHistory','life','speech','garden', 'areas', 'pages', 'jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'drops', 'camera', 'world', 'saveImport',
     'conversation', 'entities', 'particles', 'lockTarget', 'pendingSkill', 'jBuffered',
     'player', 'residents', 'projectiles', 'rng', 'gear', 'resetRandom', 'forgeSel',
     'resetPlayer', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'comboHits', 'worldClock',
@@ -44,6 +44,7 @@ export function createNewAdventure(
     session.entities.resetRun();
     session.resetRandom();
     session.propHistory.restore(changes);
+    session.life?.restore();session.speech?.reset();
     session.garden.restore();
     session.pages.restore();
     session.gear.reset();

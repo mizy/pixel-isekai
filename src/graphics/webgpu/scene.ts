@@ -36,12 +36,31 @@ export interface WorldGroundPatch {
   readonly tint?: number;
 }
 
+export type PartPose = Readonly<{
+  x: number; y: number; width: number; height: number;
+  anchorX: number; anchorY: number; rotation: number; alpha: number;
+}>;
+
 /**
  * A depth-sorted world object (character, monster, prop or projectile).
  * (x, y) is the anchor location in world coordinates; the default anchor is
  * the feet (0.5, 1). Sorting uses sortY, then the stable id.
  */
+export type ResidentPart = Readonly<{
+  name: string;
+  parent: number;
+  texture: SceneTextureRef;
+  tween: Readonly<{from: PartPose; to: PartPose}>;
+}>;
+export type ResidentClip = Readonly<{parts: readonly ResidentPart[]; ratio: number}>;
 export interface WorldSprite {
+  /** Shadow plus an ordered, immutable layered pose. x/y are the feet. */
+  readonly resident?: ResidentClip & { readonly blend?: ResidentClip & { readonly weight: number } };
+  /** Immutable source rectangle, eligible for an ordered actor batch. */
+  readonly actorPart?: true;
+  /** Local poses relative to x/y. Signed width encodes horizontal mirroring. */
+  readonly tween?: Readonly<{ from: PartPose; to: PartPose }>;
+  readonly ratio?: number;
   /** Transient local stretch about the anchor. Never changes the base frame or depth. */
   readonly stretch?: Readonly<{width: number; height: number}>;
   readonly mirrorX?: boolean;
@@ -169,6 +188,7 @@ export interface RendererDiagnostics {
   readonly frameCount: number;
   readonly lastGroundPatches: number;
   readonly lastSprites: number;
+  readonly actorStats?: Readonly<{instances:number; residentCount:number; residentLayers:number; tableBytes:number; draws:number; pages:number; atlasBytes:number; cuts:number; uploadBytes:number}>;
   readonly lastOverlaySprites: number;
   readonly activeShockwaves: number;
   readonly shockwaveFrames: number;

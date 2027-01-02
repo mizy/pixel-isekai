@@ -65,6 +65,15 @@ for (const dir of dirs) {
   if (dir === 'down')
     frontStride({ parts: layers, clips: { 'down-walk': frames.walk, 'down-run': frames.run } });
   if (!male) settleMotion(dir, layers, frames);
+  // In the rear view the foreshortened forearm swings away behind the coat.
+  if (male && dir === 'up') for (const rows of [...frames.run, ...frames.walk]) {
+    const hands = rows.filter(row => layers[row[0]].id.endsWith('Hand'));
+    if (hands.length === 2 && hands[0][5] !== hands[1][5]) {
+      const away = hands[0][5] < hands[1][5] ? hands[0] : hands[1];
+      rows.splice(rows.indexOf(away), 1);
+      rows.unshift(away);
+    }
+  }
   views[dir] = { items, layers, frames, bones: rig.bones };
   console.log(dir, layers.length, Object.values(frames).flat().length, floor.error);
 }

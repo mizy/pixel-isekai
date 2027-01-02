@@ -106,3 +106,7 @@ normalizeSave 把旧 skills.rewrite 的 0–3 点返还到 skillPoints（上限 
 ## [技能与衣裤共鸣](../../decisions/017.md)
 
 沿用 v7。skills 的新等级键缺省为 0，限制 0–3。skillCooldowns 沿用每个技能的基础冷却上限，技能换槽不清空计时。equipment.kit 仍以 style 标识款式、slot 标识实例。旧四款保持原值，不保存共鸣布尔值或额外计时器。
+
+## [生活模拟与智能 AI 工厂](../character-ai.md)
+
+可选的 `life` 字段按角色 ID 保存需求、值勤进度、口粮和冷却。旧档缺失时走模板初始化。非法条目忽略。聊天对象、气泡、监听器不入档。

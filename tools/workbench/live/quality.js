@@ -1,8 +1,17 @@
+import { showSamples } from './quality-samples.js';
+export async function quality() {
 const $=id=>document.getElementById(id);
+    document.title = '原子质量检测 · Pixel Studio';
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/quality.css';
+    document.head.append(css);
+    document.querySelector('main').replaceChildren($('quality-panel').content.cloneNode(true));
+showSamples();
 const labels={T:'纹理',G:'几何配准',A:'装配',D:'方向',M:'动态',V:'游戏视效'};
 const slots={face:'脸',hair:'头发',hat:'帽子',coat:'上衣',skirt:'裙裤',socks:'袜腿',shoes:'鞋'};
 const statusLabels={PASS:'通过',REVIEW:'审查',FAIL:'失败',PENDING:'待定标'};
-let runs=[],report=null,current=null,token=0;
+let runs=[],report=null,current=null,token=0,runToken=0;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const score=a=>a.score??a.candidateScore??a.observedScore;
 const form=a=>a.score!==null&&a.score!==undefined?'正式分':a.candidateScore!==null&&a.candidateScore!==undefined?'完整候选分':'部分暂测分';
@@ -19,8 +28,8 @@ async function reference(run,serial){
  $('reference').hidden=true;$('reference-data').replaceChildren();
  if(!report.provenance?.referenceDigest)return;
  const r=await fetch('/quality-data/'+encodeURIComponent(run)+'/reference');
- if(!r.ok||serial!==token)return;
- const data=await r.json();if(serial!==token)return;
+ if(!r.ok||serial!==runToken)return;
+ const data=await r.json();if(serial!==runToken)return;
  const box=$('reference-data');box.append(el('p','参考指纹 '+data.digest,'small'),el('p','实际体型范围：'+data.bodyScope.join(' / ')+'；'+data.pose,'small'),el('p',data.approval.length?'已有明确审核记录':'未批准 · 不得用候选分入库','notice'));
  const img=el('img');img.alt='标准宿主原生八向稽核图';img.src='/quality-data/'+encodeURIComponent(run)+'/reference/preview';box.append(img);$('reference').hidden=false;
 }
@@ -101,11 +110,19 @@ async function select(a){
  catch(e){if(my===token)$('detail').replaceChildren(el('p',e.message,'notice'));}
 }
 async function loadRun(){
- const my=++token;current=null;report=null;$('rows').replaceChildren(el('p','读取中…','empty'));$('detail').replaceChildren(el('p','选择原子查看详细证据。','muted'));
- try{const q=await json('/quality-data/'+encodeURIComponent($('run').value)+'/summary');if(my!==token)return;report=q;summary(q);
- $('reference').hidden=true;if(q.provenance?.referenceReport)await reference($('run').value,my);
+ const my=++runToken;
+ ++token;
+ $('reference').hidden=true;
+ $('summary').replaceChildren();
+ $('slot').replaceChildren(new Option('全部',''));
+ notice('');
+ current=null;report=null;$('rows').replaceChildren(el('p','读取中…','empty'));$('detail').replaceChildren(el('p','选择原子查看详细证据。','muted'));
+ try{const q=await json('/quality-data/'+encodeURIComponent($('run').value)+'/summary');if(my!==runToken)return;report=q;summary(q);
+ if(q.provenance?.referenceReport)reference($('run').value,my).catch(e=>{
+   if(my===runToken)notice('标准参考读取失败 · '+e.message);
+ });
  $('slot').replaceChildren(new Option('全部',''),...[...new Set(q.assets.map(a=>a.slot))].sort().map(s=>new Option(slots[s]??s,s)));drawRows();const a=visibleRows()[0];if(a)select(a);}
- catch(e){if(my===token)notice(e.message);}
+ catch(e){if(my===runToken)notice(e.message);}
 }
 for(const id of ['search','slot','status','sort'])$(id).addEventListener(id==='search'?'input':'change',drawRows);
 $('run').onchange=loadRun;
@@ -134,3 +151,5 @@ function showSpecial(){
 async function loadSpecial(){const my=++specialToken;renderSpecialCards();specialData=null;$('diagnostic-detail').replaceChildren(el('p','正在读取真实专项回执…','small'));try{const c=await json('/quality-diagnostics/'+encodeURIComponent($('diagnostic-category').value)+'/summary');if(my!==specialToken)return;specialData=c;showSpecial();}catch(e){if(my===specialToken)$('diagnostic-detail').replaceChildren(el('p',e.message,'notice'));}}
 $('diagnostic-category').onchange=loadSpecial;$('diagnostic-search').oninput=showSpecial;
 try{const {categories}=await json('/quality-diagnostics');specialty=categories??[];$('diagnostic-count').textContent=specialty.length?'· '+specialty.length+' 类': '· 暂无回执';$('diagnostic-category').replaceChildren(...specialty.map(c=>new Option(c.name,c.id)));if(specialty.length){$('diagnostic-category').value=specialty[0].id;renderSpecialCards();await loadSpecial();}else $('diagnostic-detail').replaceChildren(el('p','没有可验证的专项回执。','small'));}catch(e){$('diagnostic-detail').replaceChildren(el('p','专项报告读取失败：'+e.message,'notice'));}
+
+}

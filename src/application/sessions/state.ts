@@ -7,12 +7,12 @@ import { createActiveArea } from './activeArea';
 import { createOccupation } from '../../world';
 import { createBattlePhysics, createBattleActions, createFlight, createCasting } from '../../combat';
 import { createCamera } from '../../graphics';
-import { createGarden, createResidents } from '../../characters';
+import { createLife, createGarden, createResidents } from '../../characters';
 import { createMenuFocus } from '../../ui';
 import { createSlotStore, formatPlayTime } from '../../saves';
 import { webSaveImport, type PickSaveFile, type webDevices } from '../../platform';
 import { createEquipment } from '../../equipment';
-import { createConversation } from '../../dialogue';
+import { createSpeech, createConversation } from '../../dialogue';
 import { createWorldClock } from '../../world';
 import { type Assets } from '../../assets';
 import { AudioEngine } from '../../audio';
@@ -171,6 +171,7 @@ export function initialState(
     },
     chronicle:createChronicle(worldClock),
     propHistory: createPropHistory(),
+    life:createLife(), speech:createSpeech(),
     garden: createGarden(),
     residents: createResidents(arena, Math.max(1, world.npcSpawns?.length ?? 0), preview),
     npcs: [] as readonly Readonly<Npc>[],

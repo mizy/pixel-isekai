@@ -158,6 +158,24 @@ flowchart LR
 
 ### 原子质量检测（Benchmark V2）
 
+质量检测复用工作台导航和主区。展开「查看原生样本」选择批次，或用 `/quality#A-guild-hats-throughput-v2` 直达。左侧筛选和六维数据来自所选本机报告，原生样本来自独立的固定资源清单，不影响评分。切换批次时丢弃上一批未完成的响应。
+
+```mermaid
+flowchart LR
+  A[工作台导航] --> B[质量检测]
+  B --> C[本机报告] --> D[资产筛选与逐件证据]
+  B --> E[样本清单] --> F[原图与组合密度]
+  E --> G[场景阴影与喷泉帧]
+```
+
+启动工作台后用 `node tools/workbench/check-quality-samples.mjs http://127.0.0.1:5219` 验证所有样本、窄屏及旧请求晚到场景。
+
 `pnpm benchmark atoms <批次> quick|batch|full` 后打开工作台导航中的「质量检测」或 `/quality`。页面只读取已存在的本机报告，按槽位、状态、候选/正式分和覆盖筛选，点击原子查看运行真实八向裁片、六维分、最差样本及缺测；不自行认定入库。候选标准未批准时只用于诊断。单个原子可用 `--asset=hair/dot-rosa-hair`，`--gate` 要求正式PASS。
 
 接口安全测试 `node --test tools/workbench/quality-server.test.mjs`；在独立 workbench 实例上浏览器检查 `node tools/workbench/check-quality.mjs http://127.0.0.1:5391 dot-v2-m4-final`。保留桌面/390px手机证据于 .verify/workbench/quality-ui。
+
+### 智能 AI 工厂
+
+在本地工作台打开 `/life`。选择游戏中的 NPC，组合共享人格、个体差异、工作时段、语气和行为。勾选多个角色可复制组合或按种子批量生成。60 秒生活回放支持时间、遮挡与外向度对照。点击「保存到游戏」才会写入 `src/data/characters/life.json`，重新加载本地游戏生效。已发布版本须重新构建。详见[智能 AI 架构](../../docs/technical/character-ai.md)。
+
+「智能 AI → 文案资产」位于 `/life#lines`。编辑共享库、角色专属库和事件权重，用「保存文案资产」写入 `src/data/dialogues/resident-lines.json`。与人格配置独立保存。预览、冲突处理和运行时规则见[智能 AI 架构](../../docs/technical/character-ai.md)。

@@ -1,4 +1,4 @@
-import { patternMap } from '../../data';
+import { readLifeSave, patternMap } from '../../data';
 import {readStreet} from '../snapshots/street';
 import {readOffhand,readPractice,isBrushTone,readLoadouts} from '../../data';
 import { STUDIO, ENDINGS, endingAvailable, type StudioKey } from '../../data';
@@ -62,6 +62,8 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     }
     if(changes.length)d.worldProps=changes;
   }
+  const life=readLifeSave(raw.life);
+  if(life)d.life=life;
   const garden = normalizeGarden(raw.garden);
   if (garden) d.garden = garden;
   d.prologueMode =

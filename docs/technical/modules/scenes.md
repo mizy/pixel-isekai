@@ -172,4 +172,13 @@ flowchart LR
 
 工厂从 scenes 公开入口取得 creditFilm、采样和绘制函数。工厂预览不持有游戏存档。会话负责恢复进度，五日演出结束后由公会对话结算预支，渲染不发放奖励。
 
+## 人形绘制
+
+overworld/actor-layers.ts 负责构造原子分件与投影，复用 animation 的 createResidentPoses 与 sampleActorRig。章节动作保留原始关节求解并可合批。场景只传递不可变源区域、深度与局部姿态，GPU 资源归 [graphics](graphics.md)。
+
+居民待机与行走各提交一条带 resident 的阴影。调用方可用 `animation.transition = { moving: false, stride: 0, weight: 0.37 }` 表达向待机过渡，权重限制为 0 到 1。只有层名、源和 UV 都一致才混合。默认快照沿用当前动作，不自动改动战斗时间或添加过渡。
+
+## [生活模拟与智能 AI 工厂](../character-ai.md)
+
+overworld/speech.ts 在世界、室内和地牢叠加层绘制在场发言。正式对白优先按 actorId 定位，兼容角色名称。对话期间暂隐重复提示，气泡跟随角色，按可见视口与相邻气泡调整位置。
 室外与地宫装饰由场景按视口筛选，室内陈设随室内角色排序。仅从 assets 读取 DOT 图集和帧，缺图不改变通行、任务与交互。

@@ -248,6 +248,7 @@ export function Game(
     session.updateProjectiles = dt => { if (current() && !notifying()) commands.updateProjectiles(dt); };
   }
   function resetScene() {
+    session.speech.clear();
     session.entities.revokeMonsterActions();
     decisions.cancel();
     resetDamageFeedback(true);
@@ -261,7 +262,7 @@ export function Game(
   session.dispose = () => {
     if (closed) return;
     closed = true;
-    releaseAll('Game cleanup failed', commands.dispose, commands.clearCollision, ()=>session.valley?.studio?.dispose());
+    releaseAll('Game cleanup failed', session.speech.dispose, commands.dispose, commands.clearCollision, ()=>session.valley?.studio?.dispose());
   };
   const update = session.update;
   session.update = (dt) => {

@@ -20,7 +20,7 @@ export function inventory({ id, name, body }, pack) {
     /^[a-z][a-z0-9_-]+$/.test(id) && (!pack.id || pack.id === id) && (!pack.body || pack.body === body),
     '角色身份不符',
   );
-  assert(['female', 'male', 'sturdy', 'child'].includes(body), '无效体型');
+  assert(['female', 'male', 'sturdy', 'child', 'tall'].includes(body), '无效体型');
   const slots = {};
   for (const [slot, bones] of Object.entries(groups)) {
     const views = {};

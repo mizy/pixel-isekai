@@ -1,4 +1,4 @@
-import { assemblyBase, equippedSlots, faceExpressions, type ActorSheets } from '../../assets';
+import { assemblyBase, equippedSlots, faceExpressions, type ActorRecipe, type ActorSheets } from '../../assets';
 import { drawSkin } from '../skeletal/layers';
 import { sampleActorRig } from './directions';
 import { facePose, type Expression } from './portrait';
@@ -152,17 +152,10 @@ export function paintActorPortrait(
   )?.live;
   const head = live?.layers.find((l) => l.name === 'head');
   if (!live || !head) return false;
-  const base = assemblyBase(recipe.body);
-  const { face, hair, hat } =
+  const slots =
     wardrobe && sheets.assembly
       ? { ...recipe.slots, ...equippedSlots(sheets.assembly, wardrobe) }
       : recipe.slots;
-  const key = head.binding
-    ? 'binding:' + head.binding
-    : face && face === hair && face === hat
-      ? 'fitted:' + face
-      : 'face:' + face;
-  const points = features[key] ?? features[base];
   const state = facePose(text, elapsed, clock, mood);
   const top = Math.min(
     ...live.layers
@@ -178,7 +171,28 @@ export function paintActorPortrait(
   c.rotate(state.tilt);
   c.scale(zoom, zoom);
   c.translate(-head.x, -head.y);
-  drawSkin(c, live, ({ part, source }) => {
+  drawExpressiveSkin(c, live, { ...recipe, slots }, state, mood);
+  c.restore();
+  return true;
+}
+
+// Front-facing layers only. Apply the face before hair and headwear in either view.
+export function drawExpressiveSkin(
+  c: CanvasRenderingContext2D,
+  live: Parameters<typeof drawSkin>[1],
+  recipe: ActorRecipe,
+  state: ReturnType<typeof facePose>,
+  mood: Expression,
+) {
+  const { face, hair, hat } = recipe.slots;
+  drawSkin(c, live, (head) => {
+    const { part, source } = head;
+    const key = head.binding
+      ? 'binding:' + head.binding
+      : face && face === hair && face === hat
+        ? 'fitted:' + face
+        : 'face:' + face;
+    const points = features[key] ?? features[assemblyBase(recipe.body)];
     c.save();
     c.translate(-part.pivotX, -part.pivotY);
     c.scale(part.width / 200, part.height / 200);
@@ -189,6 +203,4 @@ export function paintActorPortrait(
     });
     c.restore();
   });
-  c.restore();
-  return true;
 }

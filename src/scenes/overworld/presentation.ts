@@ -43,6 +43,7 @@ type Frame = Readonly<{
   heavy?: Readonly<{profile:import('../../data').HeavyProfile;power:number}>;
   attackAim?: number;
   swingContact: Readonly<{ elapsed: number; critical: boolean; angle?: number; freeze: number }> | null;
+  speech?: readonly Readonly<{actor:string;text:string;kind:'talk'|'shout'|'thought'}>[];
   npcs: readonly Readonly<Npc>[];
   readonly motionTime?: number;
   readonly exits?: SceneSnapshot['exits'];

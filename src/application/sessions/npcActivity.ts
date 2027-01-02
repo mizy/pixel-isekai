@@ -1,3 +1,4 @@
+import {advanceLife,ambientLine} from './residentLife';
 import { createResidentSense } from './residentSense';
 import { sessionPort } from './ports';
 import { createActivitySchedule, isGardener } from '../../characters';
@@ -6,7 +7,7 @@ import type { PlayState } from './state';
 import { protectsStarterBridge } from './pages';
 
 export const npcActivityPort = sessionPort(
-  ['entities','monsters','simTick','input','areas','mode','interact','sceneGeneration','garden', 'addToast', 'day','pages','capturedStrongholds','hours','quest','flags', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
+  ['entities','monsters','simTick','input','areas','mode','interact','sceneGeneration','life','speech','garden', 'addToast', 'day','pages','capturedStrongholds','hours','quest','flags', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
   [],
 );
 
@@ -83,15 +84,31 @@ export function createNpcActivity(
     }
     nextChat-=elapsed;
     sense.observe(elapsed);
+    advanceLife(session,sense,elapsed);
     for (const n of session.npcs) {
       const intent=sense.read(n)?.chosen;
       const emergency=intent && intent.action!=='routine' && intent.action!=='attend';
+      const activity=session.life?.action(n.id);
+      if(!emergency&&(activity==='rest'||activity==='eat'||activity==='chat')&&!n.customClip){
+        session.residents.advance(n,session.player,elapsed,session.hours,navigation,
+          {action:'wait',score:0,reason:'',target:session.life.partner(n.id)});
+        continue;
+      }
+      if(!emergency&&session.speech&&!n.customClip){
+        const distance=Math.hypot(n.x-session.player.x,n.y-session.player.y);
+        if(distance>38&&distance<260)ambientLine(session,n.id);
+      }
       if(isGardener(n.id) && plants.length && !emergency) {
         session.garden.step(n.id,n,session.player,session.hours,plants,session.world.circleBlocked,elapsed,
           target=>session.residents.gardenWalk(n,target,elapsed,navigation.move));
         if(nextChat<=0) {
           const other=session.npcs.find(o=>o.id!==n.id && isGardener(o.id));
-          const line=other && session.garden.exchange(n,other,session.world.circleBlocked);
+          let message:string|undefined;
+          const line=other && session.garden.exchange(n,other,session.world.circleBlocked,()=>{
+            message=session.speech?.pick(n.id,'witness',session.life?.profile(n.id))?.text;
+            return message;
+          });
+          if(message)session.speech?.say(n.id,message);
           if(line && Math.hypot(n.x-session.player.x,n.y-session.player.y)<150) session.addToast(line);
         }
         continue;

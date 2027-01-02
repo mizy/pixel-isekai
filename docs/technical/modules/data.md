@@ -200,3 +200,9 @@ garments 通过旧 KitStyle 查询独立衣裤 ID、槽位、配色和名称。�
 ## [技能与衣裤共鸣](../../decisions/017.md)
 
 公开 patterns、patternIds、weaves、isPattern、isWeave 和 patternMap。Pattern 是技能 ID，Weave 由技能 ID 与 coat 或 trousers 后缀组成。每行对应两件固定特性的独立款式。garments 给出部位与套装色系，调用方不能根据字符串尾字推断部位。技能和衣裤复用旧表的等级、槽位和词条协议。
+
+## [生活模拟与智能 AI 工厂](../character-ai.md)
+
+`lifeConfig` 是游戏静态配置。`readLifeConfig` 校验人格、行为、稳定 ID 和引用，`readLifeSave` 校验个体状态。编辑端和游戏使用相同的字段约束。
+
+`residentLines` 持有只读文案库与角色权重。`validLineCue(kind, cue)` 供工厂和数据校验共用，限制环境、记忆等事件的可用范围。`readLineCatalog` 校验版本、台词、事件、引用与专属归属。工作台用实际居民 ID 集合复核绑定。

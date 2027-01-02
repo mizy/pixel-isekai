@@ -189,6 +189,7 @@ export function presentationFor(game: PlayState): Presentation {
     landmarks,
     get respawnCanvas() { return game.respawnCanvas; },
     get prologue() { return game.prologue?.presentation ?? null; },
+    get speech(){return game.speech?.read(game.sceneGeneration())},
     get dialogue() { return game.dialogue; },
     get thought() { return game.thought && Object.freeze({ ...game.thought }); },
     get toasts() { return frozenCopies(game.toasts); },

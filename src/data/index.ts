@@ -43,3 +43,5 @@ export { VALLEY, VALLEY_HUNTS, VALLEY_BRIDGE_MARK, KNIGHT_MARK, VALLEY_GUARD_MAR
 export type { Gardener, GardenFact, GardenHistory, GardenSave } from './characters/garden';
 export { contactSurface, strikeFeedback, type BattleSound, type ContactMaterial } from './animations/battle';
 export { creatureId, isCreatureId, simulationCreature, type CreatureId } from './monsters/identity';
+export { lifeActivities, lifeTraits, lifeConfig, readLifeConfig, readLifeSave, type LifeBinding, type LifeProfile, type LifeState, type LifeSave, type LifeConfig } from './characters/life';
+export {validLineCue,lineKinds,lineCues,residentLines,readLineCatalog,type LineCue,type LineBank,type LineCatalog,type LineWeights} from './dialogues/resident-lines';

@@ -1,3 +1,4 @@
+import {paintSpeech} from './speech';
 import {roomObjects} from './decorations';
 import { drawActor,guildVisitors,paintRoomActor,roomActivity,type FramePose } from '../../animation';
 import { drawSpriteFrame, residentCell } from '../../assets';
@@ -8,7 +9,7 @@ import { WORLD_ACTOR_SCALE } from './scene';
 import type { Presentation } from './presentation';
 
 export function paintInn(ctx:CanvasRenderingContext2D,s:Pick<Presentation,
-  'district'|'assets'|'viewW'|'viewH'|'player'|'drawHeroSprite'|'npcs'|'time'|'mode'|'lowDetail'>,camX:number,camY:number,id:InteriorId,arrival?:FramePose){
+  'speech'|'dialogue'|'district'|'assets'|'viewW'|'viewH'|'player'|'drawHeroSprite'|'npcs'|'time'|'mode'|'lowDetail'>,camX:number,camY:number,id:InteriorId,arrival?:FramePose){
   const district=s.district;
   if(district){
     const img=s.assets.districtArt?.[district.id];
@@ -102,4 +103,7 @@ export function paintInn(ctx:CanvasRenderingContext2D,s:Pick<Presentation,
   else {const [lx,ly]=room.actors.luna;label('露娜 · 魔法教学',lx,ly-42);}
   label('▼ 回镇',room.door.at[0],room.door.at[1]+7);
   ctx.restore();
+  if(s.mode==='dialogue'||s.speech?.length)paintSpeech(ctx,s,camX,camY,Object.entries(room.actors).map(([id,[x,y]])=>({
+    id,x,y,name:s.npcs.find(n=>n.id===id)?.name,
+  })),s.speech);
 }

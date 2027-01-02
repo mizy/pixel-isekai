@@ -27,9 +27,16 @@ try {
       await ready();
       const before = await p.evaluate(() => JSON.stringify({ ...localStorage }));
       assert(!/撤销|还原|重做|保存|删除|另存|导出|更新角色/.test(await p.locator('#viewer').innerText()));
-      assert.equal(await p.locator('.wardSlots button').count(), 7);
+      if (id !== 'dress-wardrobe' && width <= 1040) {
+        assert(await p.locator('#space > aside').isVisible(), '窄屏角色树应常驻');
+        assert(await p.locator('#space > .actorRack').isVisible(), '窄屏部件树应常驻');
+      }
+      assert.equal(await p.locator('.wardSlots [data-slot]').count(), 7);
       const key = await p.inputValue('#wardrobeSet');
-      await p.selectOption('#wardrobeSet', key === 'mira' ? 'rosa' : id === 'dress-wardrobe' ? 'mira' : 'bain');
+      await p.selectOption(
+        '#wardrobeSet',
+        key === 'mira' ? 'luna' : id === 'dress-wardrobe' ? 'mira' : 'bain',
+      );
       await p.selectOption('#clip', 'run');
       await p.selectOption('#direction', 'down');
       await p.selectOption('#wardrobe', 'reference');
@@ -37,15 +44,25 @@ try {
       assert.equal(await p.innerText('#pause'), '继续');
       assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       if (id === 'actor-mira' || id === 'actor-hero-four') {
+        const parts = async () => {
+          if (width <= 1040) assert(await p.locator('#space > .actorRack').isVisible());
+        };
+        await parts();
         const slot = id === 'actor-mira' ? 'hat' : 'shoes';
         await p.click('.wardSlots [data-slot="' + slot + '"]');
-        await p.locator('.wardPicker').getByRole('button', {
-          name: id === 'actor-mira' ? '无' : '棕色短靴', exact: true,
-        }).click();
+        await p
+          .locator('.wardPicker')
+          .getByRole('button', {
+            name: id === 'actor-mira' ? '无' : '棕色短靴',
+            exact: true,
+          })
+          .click();
         assert.equal(await p.inputValue('#wardrobeSet'), 'custom');
         assert.equal(await p.inputValue('#direction'), 'down');
+        await parts();
         if (id === 'actor-mira') {
-          await p.click('.wardSlots [data-slot="hair"]');
+          if (!(await p.locator('.wardSlots [data-slot="hair"]').evaluate((n) => n.parentElement.open)))
+            await p.click('.wardSlots [data-slot="hair"]');
           await p.getByRole('button', { name: '栗色短发', exact: true }).click();
         } else {
           await p.click('.wardSlots [data-slot="coat"]');
@@ -54,7 +71,7 @@ try {
         await p.selectOption('#clip', 'speak');
         await p.click('#practice');
         await p.waitForSelector('#arena:visible');
-        if(id === 'actor-hero-four'){
+        if (id === 'actor-hero-four') {
           await p.keyboard.press('j');
           await p.waitForSelector('#stageCanvas[data-action="cut0"]');
         }

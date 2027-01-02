@@ -10,7 +10,7 @@
 
 ## 双密度与原生场景组合
 真实旧 1× 和 4× 静态纹理、草地/土路各自带影与无影四组合，共6组×48实际 native MZ 水层叠加（288帧）。每组48均不同，掩模外、alpha均0变化，关闭恢复旧底原像素。1×每帧395–397像素、4×5579–5649、实际场景1587–1599变化。发现真实低密度使用普通 source-over 会改变累计96个 alpha 样本（每帧2个），故孤立1×合成需使用 source-atop 保持原 alpha；4×与实际不透明场景 normal source-over 不变。该负例保留于证据报告，独立1×适配为候选合成约束，不宣称游戏引擎已经实现它。
-[真实原生采样](preview/native-quality.json) · [真实上下文](preview/context-quality.json) · [动画审片](review.html) · [独立工程](projects/fountain/project.json)
+[真实原生采样](preview/native-quality.json) · [真实上下文](preview/context-quality.json) · [动画审片](../../../tools/workbench/README.md#原子质量检测benchmark-v2) · [独立工程](projects/fountain/project.json)
 
 质量页在原40场景道具版本与原结构100分之外单列动态审阅：动态证据缺失或方向、静态源、双密度上下文不合格显示 PENDING，不提高结构分。Chrome 1440/390 真实工厂四种动作、静态回退、HTML实际48帧图集、相位切换、64px显示样式均通过，无错误。场景审片仅直接播放原生采样，不把 HTML 视作游戏正式接入。
 

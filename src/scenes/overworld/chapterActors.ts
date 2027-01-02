@@ -30,7 +30,7 @@ export function appendMotion(take:Take,id:string,px:number,py:number,layers:Worl
   for(const [order,[index,a,b,c,d,u,v,alpha]] of take.frame.entries()){
     const [x,y,width,height]=take.cuts[index];
     const flip=a*d-b*c<0;
-    layers.push({id:id+':motion:'+order,texture:{source:take.sources?.[index]??take.image,frame:{x,y,width,height}},
+    layers.push({id:id+':motion:'+order, actorPart:true,texture:{source:take.sources?.[index]??take.image,frame:{x,y,width,height}},
       x:px+u*scale,y:py+v*scale,width:width*Math.hypot(a,b)*scale,height:height*Math.hypot(c,d)*scale,
       anchorX:0,anchorY:0,rotation:Math.atan2(flip?-b:b,flip?-a:a),mirrorX:flip,alpha,
       sortY:py-.0005+order*.00001});

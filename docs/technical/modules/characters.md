@@ -171,3 +171,7 @@ createGarden() 每局创建一个实例。仅 isGardener(id) 通过的 vera、ni
 守卫只在自己看清单个威胁、受威胁者及安全路线时移动掩护，固定岗位保留原位。避让比较八个方向与他人的间距，沿途检查障碍。没有开放新交互入口。评分与候选保留在 residentIntent 结果中，现场位置由居民登记表提交。
 
 `residentIntent` 的可选环境 destination 为当前工作目标坐标。工作优先于路人，危险和警戒优先于工作。谨慎居民看到前往目的地方向有近处威胁时暂缓赶路。返回的 witnessed 仅代表亲眼确认，转述不能代替攻击视线。保持纯查询，不加载街区或读写历史。
+
+## [生活模拟与智能 AI 工厂](../character-ai.md)
+
+`createLife(config)` 按稳定角色 ID 持有需求、活动计时、交谈配对和冷却。`step` 接收只读人物位置、时间、遮挡与告警查询，返回行动回执。用 `profile`、`action`、`partner`、`explain` 查询，`snapshot` 与 `restore` 隔离局次。工厂与游戏共用 `lifeVariant`、`lifeProfile` 和该执行器。

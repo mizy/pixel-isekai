@@ -1,3 +1,4 @@
+import {paintSpeech} from '../overworld/speech';
 import {paintChapter} from '../../animation';
 import {chapterCast} from '../overworld/chapterPainting';
 import { drawDungeonLevel } from './level';
@@ -77,6 +78,8 @@ export function createDungeonPainting(
     chapterCast(ctx,session,camX,camY);
     session.renderLockOn(ctx, camX, camY);
     session.renderFloaters(ctx, camX, camY);
+    if(session.mode==='dialogue')paintSpeech(ctx,session,camX,camY,d.monsters.filter(m=>!m.dead)
+      .map(m=>({id:m.kind,name:m.name,x:m.x,y:m.y})));
     session.panelTransform();
     if (session.glitchT > 0) UI.drawGlitch(ctx, Math.min(1, session.glitchT) * 0.9, session.time);
 

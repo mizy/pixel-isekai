@@ -15,7 +15,7 @@
 质量工作台累积38独立道具40版本，历史2硬失败保留；36旧行逐字段精确相同、旧石拱通道专属证据仍保留。测试覆盖新增链式报告篡改/缺失回落，避免冒充已验证。实际一键四批 16构件/32阴影/16布局/1独立石拱通道重放两次5.869/5.856秒。真实源复制后至首次完整浏览器约36秒（不含生图、后续复演/测试；含一次源级返工；秒级计时，不同源和复杂度，非受控提速）。142项实测通过（130 Benchmark/专项、5场景集成、7质量服务与布局）。
 
 累积50件真实新增候选=22角色+12装备+16场景，非正式美术审批。
-[交互审片](review.html) · [原始图](source/town-garden.png) · [结构分](preview/prop-quality.json) · [真实原生场景](preview/native-scene-review.json) · [一键复验](preview/native-replay-all-16.json) · [浏览器](preview/browser-review.json) · [生产计时](preview/production-receipt.json)
+[交互审片](../../../tools/workbench/README.md#原子质量检测benchmark-v2) · [原始图](source/town-garden.png) · [结构分](preview/prop-quality.json) · [真实原生场景](preview/native-scene-review.json) · [一键复验](preview/native-replay-all-16.json) · [浏览器](preview/browser-review.json) · [生产计时](preview/production-receipt.json)
 
 复现：
 ```sh

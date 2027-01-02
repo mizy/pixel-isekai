@@ -1,13 +1,15 @@
 ---
 name: pixel-benchmark
-description: 为《像素尽头》创建、运行或审查游戏能力 Benchmark。用于仿真竞技场、实体与 ECS 性能、物理碰撞、统一游戏规则、装备与元素、NPC 智能、群战压力、回放确定性、版本对比和缺口分析。用户要测能力、追加理想场景、定位退化或评价 AI 时使用。
+description: 为《像素尽头》创建、运行或审查游戏能力 Benchmark。用于角色原子组件、五向拼装和跨体型试装，以及仿真竞技场、实体与 ECS 性能、物理碰撞、统一游戏规则、装备与元素、NPC 智能、群战压力、回放确定性、版本对比和缺口分析。用户要测能力、追加理想场景、定位退化或评价 AI 时使用。
 ---
 
 # 像素尽头 · 游戏能力基准
 
 从项目根目录调用本目录的脚本。先确认测试的是生产规则、无渲染对局、决策片段还是宿主性能。涉及正式手机操作时另做真实游戏验证。
 
-原子部件和表情质量用 [画面专项](references/atoms.md)，执行 `pnpm benchmark atoms <批次名>`。
+人形生成前和单件返修运行 `pnpm benchmark characters <新批次名> refs`，按[五向与跨体型诊断](references/atoms.md#五向与跨体型诊断)检查骨点、正背手型和换装。正式部件和表情另跑 `pnpm benchmark atoms <批次名>`。
+
+T0、S0、C0 试装后运行 `pnpm benchmark character-motion`，按[穿戴动作与遮挡](references/atoms.md#穿戴动作与遮挡)检查裸头标线、眼睛、后脑和预览边缘。
 
 场景组件使用 `pnpm benchmark scenes <新批名>`。完整参数、独立参考、装配与 WebGPU 压测见[场景组件 Benchmark](../pixel-art-factory/references/scene-benchmark.md)。
 

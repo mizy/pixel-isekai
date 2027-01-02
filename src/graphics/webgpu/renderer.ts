@@ -370,6 +370,7 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
         frameCount: this.frameCount,
         lastGroundPatches: this.lastGroundPatches,
         lastSprites: this.lastSprites,
+        actorStats: this.spriteLayer?.actorStats,
         lastOverlaySprites: this.lastOverlaySprites,
         activeShockwaves: this.shockwaves.activeCount,
         shockwaveFrames: this.shockwaves.frames,
@@ -450,7 +451,8 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
 
       self.frameCount++;
       self.lastGroundPatches = frame.ground.length;
-      self.lastSprites = frame.sprites.length;
+      const stats=spriteLayer.actorStats;
+      self.lastSprites = frame.sprites.length + spriteLayer.expandedLayers + (stats ? stats.residentLayers - stats.residentCount : 0);
       self.lastOverlaySprites = frame.overlay.length;
     } finally {
       frames.clear();

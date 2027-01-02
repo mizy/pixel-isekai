@@ -1,11 +1,13 @@
+import { navigation } from './navigation.js';
+import { actorWorkspace } from './actor-tree.js';
+import {bodyRows} from './wardrobe-bodies.js';
 import {actorPreview} from './wardrobe-sources.js';
 import {wardrobeRows} from './wardrobe-library.js';
 import {artwork} from './artwork.js';
 import {audioStudio} from './audio.js';
 import {mapLayouts,layoutPlayer} from './map-layouts.js';
 import {sceneAssets,sceneBranch,sceneLeaf,scenePlayer} from './scene-assets.js';
-import { weaponBranch } from './weapon-branches.js';
-import { weaponFormName as formName } from './weapon-branches.js';
+import { weaponBranch, weaponFormName as formName } from './weapon-branches.js';
 import { joinCandidates } from './projects.js';
 import { review } from './review.js';
 import { cinema } from './cinema.js';
@@ -27,28 +29,10 @@ if (offline) {
 }
 const factory = catalog.find((f) => f.id === id);
 const hash = location.hash.slice(1);
-const nav = document.querySelector('nav');
-const factories = offline
-  ? catalog.filter((f) => window.studioFiles['/history'].some((r) => r.id === f.id))
-  : catalog;
-function link(parent, href, text) {
-  const a = document.createElement('a');
-  a.href = offline ? '#' + href.slice(1) : href;
-  a.textContent = text;
-  parent.append(a);
-  return a;
-}
-for (const f of factories) link(nav, '/' + f.id, f.label).setAttribute('aria-current', String(id === f.id));
-const soundPage=['audio','bgm','sfx'].includes(id);
-if(!offline)link(nav,'/quality','质量检测');
-if(!offline)link(nav,'/audio','声音').setAttribute('aria-current',String(soundPage));
-if(!offline)link(nav,'/cinema','演出').setAttribute('aria-current',String(id==='cinema'));
-if(!offline)link(nav,'/review#opening','剧情验收').setAttribute('aria-current',String(id==='review'));
-nav.querySelector('[aria-current=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+const workspace=!offline&&id==='actor'?actorWorkspace():null;
+const { factories, link, soundPage } = navigation(id, offline, catalog);
 let rows = [], current, serial = 0, player, originals,
-  paused = false,
-  seconds = 0,
-  dirty = false;
+  paused = false, seconds = 0, dirty = false;
 function actions(parent, text, detail, fn, selected) {
   const button = document.createElement('button'),
     sub = document.createElement('small');
@@ -92,6 +76,10 @@ function branchForms(parent,branch,row){
 const match = (text) => text.toLowerCase().includes($('filter').value.trim().toLowerCase());
 function home() {
   $('grid').replaceChildren();
+  if(!offline&&match('智能 AI 工厂 NPC 人格 生活')){
+    const tile=link($('grid'),'/life','');tile.className='tile';
+    tile.innerHTML='<em>角色行为</em><strong>智能 AI 工厂　↗</strong><span>人格组合 · NPC 绑定 · 生活回放</span>';
+  }
   if(!offline&&match('声音工厂 BGM 场景配乐 音效 战斗 环境声')){
     const tile=link($('grid'),'/audio','');
     tile.className='tile';
@@ -122,17 +110,14 @@ function home() {
   }
 }
 function list() {
-  const library = $('library'),
-    runs = $('runs');
-  library.replaceChildren();
-  runs.replaceChildren();
+  const library = $('library'), runs = $('runs');
+  library.replaceChildren(); runs.replaceChildren();
   const active = current && keyOf(current);
-  const groups = new Map();
-  const visible=entries(factory,rows);
+  const groups = new Map(), visible=entries(factory,rows); workspace?.order(visible);
   if(id==='scene'||id==='map')visible.sort((a,b)=>Number(!!(b.sceneAsset||b.layoutSpace))-Number(!!(a.sceneAsset||a.layoutSpace)));
   for (const row of visible) {
     const key = keyOf(row),
-      group = category(factory, row),
+      group = workspace && row.category==='城镇居民' && !row.preview ? '城镇 NPC' : category(factory, row),
       name = assetTitle(factory, row);
     const records = rows.filter((r) => keyOf(r) === key);
     const moves=branchFor(row);
@@ -163,6 +148,7 @@ function list() {
     leaf.onclick = () => show(primary(row));
     groups.get(group).append(leaf);
   }
+  workspace?.decorate();
   if (!library.children.length) library.textContent = '没有匹配的资产';
   const selected = rows.filter((r) => (!r.builtin || r.preview) && keyOf(r) === active);
   $('versions').hidden = !selected.length;
@@ -226,7 +212,7 @@ function error(e) {
 }
 async function show(row) {
   const request = ++serial;
-  player?.dispose?.();
+  player?.dispose?.(); workspace?.mount(null);
   current = row;
   player = undefined;
   seconds = 0;
@@ -288,8 +274,9 @@ async function show(row) {
     const instance = row.layoutSpace ? await layoutPlayer(row,ui,panel,key=>show(rows.find(v=>v.run===key))) :
       row.sceneAsset ? await scenePlayer(row,ui,panel,()=>{if(serial===request)dirty=true}) : await (row.preview && !['effect','quest'].includes(row.preview.kind) ? visual : (row.builtin ? domainPlayers[id] : labs[id]) ?? visual)(d, ui, d.room ? d.motions : rows, outfit);
     if (serial !== request) return;
-    $('controls').replaceChildren(panel);if(d.preview?.kind==='wardrobe'){$('direction').value=d.preview.reference?'down':'';$('clip').value=d.preview.reference?'reception':d.preview.target?'idle':'run'}
+    $('controls').replaceChildren(panel);if(d.preview?.kind==='wardrobe'){$('direction').value=d.preview.reference?'down':'';$('clip').value=$('clip').querySelector('option[value="standard"]')?'standard':d.preview.reference?'reception':d.preview.target?'idle':'run'}
     $('hint').textContent = '';
+    workspace?.mount(instance.fitting);
     const facts=$('facts').textContent;
     const describe=()=>{
       $('mode').textContent = (row.registered?'已入库 · ':row.preview ? '待审 · ' : '')+(instance.source ?? '实时渲染');
@@ -375,9 +362,7 @@ $('big').onpointerdown = (e) => {
   const pick = $('direction');
   if (pick) {
     const keys = pick.dataset.views.split(',');
-    pick.value = pick.value
-      ? ''
-      : (keys[(Math.floor(y * 2) * Math.ceil(keys.length/2)) + Math.floor(x * Math.ceil(keys.length/2))] ?? '');
+    pick.value = pick.value ? '' : player.pickView?.(x) ?? (keys[(Math.floor(y * 2) * Math.ceil(keys.length/2)) + Math.floor(x * Math.ceil(keys.length/2))] ?? '');
   } else player.point?.(x * 540, y * 340);
   dirty = true;
 };
@@ -409,7 +394,7 @@ async function refresh(key) {
   rows.find(r=>r.releaseLayout)?.releaseLayout();
   const base = (factory ? [factory] : factories).flatMap(f=>official(f.id));
   const imports=offline ? {items:[],errors:[]} : await data('/submissions');
-  originals=imports.artwork;if(!offline&&id==='actor')base.unshift(...['female','male'].map(body=>({id:'actor',value:body+'-base',run:'actor-'+body+'-base',name:(body==='male'?'男':'女')+'性素体',category:'素体与换装',builtin:true,ok:true,variant:'标准素体',version:'换装对照',preview:{kind:'wardrobe',body,open:k=>refresh(k).catch(error)}})));
+  originals=imports.artwork;if(!offline&&id==='actor')base.unshift(...bodyRows(k=>refresh(k).catch(error)));
   $('status').textContent=imports.errors.join(' · ');
   const candidates=joinCandidates(base, imports.items.filter(r=>!factory || r.id===id));
   for (const room of base.filter(r=>r.room))
@@ -428,7 +413,6 @@ async function refresh(key) {
   }
   if(!offline&&id==='actor')for(const item of wardrobeRows(rows,k=>refresh(k).catch(error),originals,imports.wardrobe))item.category==='试装候选'?rows.splice(1,0,item):rows.push(item);
   if(!offline&&id==='dress')rows.push({id,value:'female-base',name:'角色服装库',run:'dress-wardrobe',category:'试穿组合',builtin:true,ok:true,variant:'分件库',version:'实时换装',preview:{kind:'wardrobe',originals:originals?.['female-base'],open:k=>location.assign('/actor#'+k)}});
-  const ok = rows.filter((r) => r.ok);
   if (!factory) return home();
   const items = entries(factory, rows);
   $('total').textContent =
@@ -438,17 +422,15 @@ async function refresh(key) {
         items.filter((r) => r.category === '试穿组合').length +
         ' 种组合'
       : items.length + (id === 'actor' ? ' 个角色' : ' 项资产');
+  if(workspace)await workspace.load();
   const row =
-    rows.find((r) => r.run === (key||'actor-female-base')) ??
+    rows.find((r) => r.run === (key||'actor-mira')) ??
     items.find((r) => r.run === key) ??
-    (key === 'practice' ? ok.find((r) => r.value === 'hero-sword') : undefined) ??
+    (key === 'practice' ? rows.find((r) => r.ok && r.value === 'hero-sword') : undefined) ??
     items.find((r) => r.value === 'hero-four' || (id === 'weapon' && r.value === 'iron_sword')) ??
     items[0];
   if (row) await show(key?row:primary(row));
-  else {
-    $('hint').textContent = '暂无可预览资产';
-    list();
-  }
+  else { $('hint').textContent = '暂无可预览资产'; list(); }
 }
 $('filter').oninput = () => (factory ? list() : home());
 $('refresh').onclick = async () => { (await import('./actors.js')).resetAssembly();return refresh(current?.run); };
@@ -470,6 +452,8 @@ async function init() {
     main.replaceChildren(frame);
     return;
   }
+  if(!offline&&id==='life')return (await import('./life.js')).lifeStudio();
+  if (!offline && id === 'quality') return (await import('./quality.js')).quality();
   if(!offline&&id==='review')return review();
   if(!offline&&soundPage)return audioStudio(id);
   if(!offline&&id==='cinema')return cinema().catch(e=>{ $('shot').textContent=e.message });

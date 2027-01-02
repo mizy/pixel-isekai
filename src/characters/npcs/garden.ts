@@ -1,5 +1,5 @@
 import { visible, bestAvailable } from './intent';
-import { PLACES, TILE, type GardenFact, type GardenHistory, type Gardener, type GardenSave,
+import { residentLines, PLACES, TILE, type GardenFact, type GardenHistory, type Gardener, type GardenSave,
   type Interactable, type Npc } from '../../data';
 
 type Point = Readonly<{ x: number; y: number }>;
@@ -80,14 +80,15 @@ export function createGarden() {
       }
     }
   }
-  function exchange(speaker:Readonly<Npc>, listener:Readonly<Npc>, solid:Solid) {
+  function exchange(speaker:Readonly<Npc>, listener:Readonly<Npc>, solid:Solid,select?:()=>string|undefined) {
     if(!isGardener(speaker.id)||!isGardener(listener.id)||speaker.id===listener.id||
        distance(speaker,listener)>32 || !visible(speaker,listener,solid)) return;
     const m=minds[listener.id];
     const fact=[...minds[speaker.id].facts].reverse().find(f=>f.source==='witness' && clock-f.at<24);
     if(!fact || m.facts.some(f=>f.plot===fact.plot && f.at>=fact.at && f.source!=='empty')) return;
     remember(m,{plot:fact.plot,source:speaker.id,at:clock});
-    return names[speaker.id]+'对'+names[listener.id]+'说：我看见旅人采了月光草，一起去看看吧。';
+    const text=select?select():residentLines.banks.find(b=>b.key==='memory')?.lines.witness?.[0];
+    return text?names[speaker.id]+'对'+names[listener.id]+'说：'+text:undefined;
   }
 
   function decide(id:Gardener,n:Readonly<Npc>,player:Point,hours:number,plants:readonly Plant[],solid:Solid) {

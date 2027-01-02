@@ -23,7 +23,7 @@ try{for(const [width,height] of [[1440,900],[390,844]]){
   await page.getByText(title,{exact:true}).click();await page.waitForFunction(slug=>document.body.innerText.includes('art-source/scene-kit-v1/dot-craft-furnishings-v2/'+slug+'-4x.png')&&document.body.innerText.includes('256 × 256 px'),slug);
  }
  await page.screenshot({path:new URL('scene-factory-'+width+'.png',evidence).pathname});
- await page.goto(new URL('review.html',dir).href);await page.waitForFunction(()=>document.querySelector('#scene').complete&&document.querySelector('#scene').naturalWidth===480);
+ await page.goto(origin+'/quality#dot-craft-furnishings-v2');await page.waitForFunction(()=>document.querySelector('#scene').complete&&document.querySelector('#scene').naturalWidth===480);
  assert.equal(await page.locator('.card img').count(),4);await page.locator('[data-layout=market]').click();await page.waitForFunction(()=>document.querySelector('#scene').src.endsWith('market-on.png'));
  await page.locator('#shadow').uncheck();await page.waitForFunction(()=>document.querySelector('#scene').src.endsWith('market-off.png')&&document.querySelector('#scene').complete);
  await page.locator('#shadow').check();await page.waitForFunction(()=>document.querySelector('#scene').src.endsWith('market-on.png')&&document.querySelector('#scene').complete);

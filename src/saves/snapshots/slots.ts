@@ -80,6 +80,7 @@ export interface SaveData {
   slot: number;
   playTime: number;
   worldProps?: readonly Readonly<{id:string} & ({gone:true}|{gone:false;x:number;y:number})>[];
+  life?: import('../../data').LifeSave;
   garden?: import('../../data').GardenSave;
   creditFrame?: number;
   arrival?: 'fall'|'bridge'|'after'|'escort'|'guild';

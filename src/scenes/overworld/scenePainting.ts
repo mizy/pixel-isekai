@@ -1,3 +1,4 @@
+import {paintSpeech} from './speech';
 import { paintSwordLesson } from './swordLesson';
 import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
 import { warningBounds } from './fieldWarning';
@@ -16,7 +17,7 @@ import type { Presentation } from '../overworld/presentation';
 export function createScenePainting(
   session: Pick<
     Presentation,
-    | 'drawHeroSprite' | 'npcs'
+    | 'drawHeroSprite' | 'npcs' | 'speech'
     | 'renderScale'
     | 'portrait'
     | 'hudTop' | 'hudWidth'
@@ -266,6 +267,12 @@ export function createScenePainting(
       session.renderLockOn(ctx, camX, camY);
       if (!valley) session.renderNight(ctx, camX, camY, true);
       session.renderFloaters(ctx, camX, camY);
+      const speech=session.speech;
+      if(session.mode==='dialogue'||speech?.length){
+        const actors=session.mode==='dialogue'?[...session.npcs,...session.monsters.filter(m=>!m.dead)
+          .map(m=>({id:m.kind,name:m.name,x:m.x,y:m.y}))]:session.npcs;
+        paintSpeech(ctx,session,camX,camY,actors,speech);
+      }
     }
     if (session.mode === 'panel') {
       session.panelTransform();
@@ -308,11 +315,11 @@ export function createScenePainting(
       banner: session.bannerT > 0 && session.mode === 'play' ? {
         title: session.bannerTitle, sub: session.bannerSub, alpha: Math.min(1, session.bannerT * 2),
       } : null,
-      thought: session.thought,
+      thought: session.mode==='dialogue'?null:session.thought,
       visibleText: hud.touch
         ? []
         : [hud.strongholdLine, hud.discoveryLine, hud.territoryLine],
-      toasts: session.thought ? [] : session.toasts.slice(0, 1),
+      toasts: session.mode==='dialogue'||session.thought ? [] : session.toasts.slice(0, 1),
     });
     session.panelTransform();
     if (session.mode === 'dialogue' && session.dialogue) {

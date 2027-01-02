@@ -256,11 +256,6 @@ export function createActorPainting(
       if(swing<0.32) for(let i=0;i<5;i++)
         ctx.fillRect(sx+12+(i-2)*swing*22,sy-7-swing*(25+i*6),2,2);
     }
-    const call = rain && n.wander ? '快去檐下！' :
-      n.id==='balo' ? (open?'新货到！来瞧瞧':'打烊了') :
-      n.id==='geln' ? (open?'叮！':'夜里也接急单') :
-      n.id==='rosa' ? (session.quest.totalKills ? '听说画师打退了魔物！':'今晚谁来讲故事？') : '';
-    if(call && !near && session.time%6<3) UI.drawText(ctx,call,sx,sy-57,9,'#ffe8af','center',700);
     let mark: string | null = null;
     if (n.id === 'mira' && (session.quest.stage === ST.WAKE || session.quest.stage === ST.REPORT)) mark = '!';
     if (n.id === 'aila' && session.quest.stage === ST.AILA) mark = '!';

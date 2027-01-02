@@ -13,3 +13,296 @@
   #viewer:has(.wardLibrary){position:relative;padding-right:278px;min-height:340px}
   .wardLibrary{position:absolute;right:0;top:0;bottom:0;width:258px;overflow:auto;border-top:0;border-left:1px solid #34435c;padding:0 6px 0 14px}
 }
+
+/* Actor workspace. The dress factory keeps its embedded picker. */
+.actorStudio:not(.playing) #space {
+  grid-template-columns: clamp(196px,17vw,264px) minmax(0,1fr) clamp(284px,23vw,356px);
+  gap:14px;
+}
+.actorStudio main,.actorStudio header {max-width:1840px;padding-inline:2vw}
+.actorStudio h1 {font-size:22px;margin-block:14px}
+.actorStudio #space > aside,.actorRack {
+  display:flex;flex-direction:column;gap:10px;min-width:0;
+  height:clamp(525px,calc(100dvh - 156px),950px);
+  background:#101a2b;border:1px solid #2e405a;border-top-color:#3b5070;border-radius:14px;padding:14px;
+}
+.actorStudio #space > article {
+  background:#152238;border:1px solid #354964;border-top-color:#4a668a;border-radius:14px;
+}
+.actorStudio #library,.actorRack .wardSlots {display:block;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#435777 transparent;max-height:none;flex:1;margin:0}
+.actorStudio #filter {width:100%;margin:0}
+.actorStudio #library button {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px 7px 14px}
+.actorStudio #library button[aria-current=true] {box-shadow:inset 3px 0 #82ecca}
+.actorStudio #library button[data-npc]:not([data-pending])::after {content:attr(data-npc);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46%;color:#92a9c2}
+.actorStudio #library summary,.actorRack summary {min-height:44px;line-height:44px;color:#d0def1;font-size:14px;font-weight:600;cursor:pointer}
+.actorStudio #library details[open]>summary,.actorRack details[open]>summary {color:#e2edff}
+.actorStudio #bar {gap:7px}
+.actorStudio #bar em {font-size:12px}
+.actorStudio #controls {gap:8px}
+.actorStudio #controls label {min-width:0;max-width:100%}
+.actorStudio #controls select {min-width:0;max-width:180px}
+.actorStudio #stage {max-width:min(100%,92vh)}
+.actorStudio #big {background:radial-gradient(ellipse at 50% 50%,#253b55,#101c31)}
+.actorStudio #viewer #transport {flex-wrap:nowrap}
+.actorStudio #seek {width:60px}
+.actorRack .rackHeading,.actorRack .rackFields,.actorRack .rackActions,.actorRack summary {display:flex;align-items:center;gap:7px}
+.actorRack .rackHeading {min-height:44px;justify-content:space-between}
+.actorRack .rackFields input {flex:1;width:0;font-size:14px}
+.actorRack select {font-size:14px;width:86px;padding:6px}
+.actorRack summary {list-style:none;border-top:1px solid #283851}
+.actorRack summary::-webkit-details-marker {display:none}
+.actorRack summary::before {content:'›';font-size:21px;color:#80cdbc;width:14px;text-align:center}
+.actorRack details[open]>summary::before {transform:rotate(90deg)}
+.actorRack summary span {flex:1;min-width:0;font-weight:400;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.actorRack summary small {font-weight:400;color:#8fa8c7;padding-right:4px}
+.actorRack .wardPicker {display:grid;grid-template-columns:1fr;gap:5px;margin:0 0 10px;min-width:0}
+.actorRack .rackActions button {padding:4px 7px;min-height:34px;font-size:12px;flex:auto}
+.actorRack .rackItem {display:flex;align-items:center;gap:9px;min-width:0;max-width:100%;text-align:left;padding:7px;border-radius:9px;color:#b5c6dc;background:#101a2c;overflow-wrap:anywhere}
+.actorRack button.rackItem {background:#19283e;color:#edf4ff;border-color:#2c3e56}
+.actorRack button.rackItem:is(:hover,:focus-visible){border-color:#8cebd2}
+.actorRack button.rackItem[aria-pressed=true]{background:#163c3d;border-color:#57c4a8;color:#abffe0;box-shadow:inset 3px 0 #57c4a8}
+.actorRack .rackItem canvas {flex:none;width:44px;height:44px;background:#0e1828;border-radius:7px}
+.actorRack .rackItem div {flex:1;min-width:0}
+.actorRack .rackItem strong {font-weight:550;font-size:14px;line-height:1.4;display:block}
+.actorRack .rackItem small {font-size:11px;display:block;line-height:1.35;color:#93aac4}
+.actorRack .rackTag {font-size:12px;color:#a9dacd;padding:2px 5px;background:#213749;border-radius:5px;white-space:nowrap}
+.actorRack>[role=status] {color:#9cb3cf;font-size:12px}
+.actorDrawer {display:none}
+@media (max-width:1040px) {
+  .actorStudio:not(.playing) #space {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr) clamp(200px,40dvh,330px);
+    align-items:stretch;gap:8px;min-height:0;height:calc(100dvh - 64px);
+  }
+  .actorStudio #space>aside,.actorStudio #space>.actorRack {
+    display:flex;height:auto;min-height:0;align-self:stretch;overflow:hidden;
+    background:#121d30;border:1px solid #2e405a;border-radius:14px;padding:10px;
+  }
+  .actorStudio:not(.playing) #space>aside {grid-column:1;grid-row:2}
+  .actorStudio:not(.playing) #space>.actorRack {grid-column:2;grid-row:2}
+  .actorStudio:not(.playing) #space>article {
+    grid-column:1/-1;grid-row:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;
+  }
+  .actorStudio #bar,.actorStudio #versions {flex:none}
+  .actorStudio #viewer {flex:1;min-height:0;overflow:auto;margin:0}
+  .actorStudio .actorDrawer {display:none}
+  .actorStudio #total {margin-right:auto}
+  .actorStudio #space>article {padding:10px}
+  .actorStudio #stage {max-width:min(100%,84vh);margin:6px auto}
+  .actorStudio #space .rackActions button{min-height:44px}
+}
+@media (max-width:1040px) and (orientation:landscape) {
+  .actorStudio:not(.playing) #space {
+    grid-template-rows:minmax(0,1fr) clamp(140px,39dvh,175px);
+  }
+}
+@media (max-height:510px) and (max-width:1040px) {
+  .actorStudio:not(.playing) header,.actorStudio #bar em,.actorStudio #close,.actorStudio #facts,.actorStudio #total,.actorStudio #tip,.actorStudio #versions,.actorStudio #refresh,.actorStudio #space>aside>#status,.actorStudio #space>.actorRack>[role=status],.actorStudio #space>.actorRack .rackHeading small {display:none}
+  .actorStudio main>.line {gap:6px;margin:0 0 4px}
+  .actorStudio h1 {margin:0 auto 0 0;font-size:18px}
+  .actorStudio:not(.playing) #space {height:calc(100dvh - 48px);gap:6px}
+  .actorStudio #space>aside,.actorStudio #space>.actorRack {
+    display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:40px minmax(0,1fr);
+    padding:8px;gap:4px;
+  }
+  .actorStudio #space>aside>.line,.actorStudio #space>.actorRack>.rackHeading {grid-column:1;grid-row:1;min-height:40px;gap:5px}
+  .actorStudio #space>aside>#filter,.actorStudio #space>.actorRack>.rackFields {grid-column:2;grid-row:1;display:flex;gap:4px;width:100%}
+  .actorStudio #space>aside>#library,.actorStudio #space>.actorRack>.wardSlots {grid-column:1/-1;grid-row:2}
+  .actorStudio #space>aside>#filter,.actorStudio #space>.actorRack .rackFields :is(input,select) {min-height:40px;padding-block:4px}
+  .actorStudio #library button {min-height:36px;padding-block:4px}
+  .actorStudio #space>article {padding:6px}
+  .actorStudio #bar {min-height:36px;flex-wrap:nowrap;overflow:auto;gap:5px}
+  .actorStudio #bar>* {flex:none}
+  .actorStudio #viewer {display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr);gap:4px;margin:0;overflow:hidden}
+  .actorStudio #viewer #stage {grid-column:1;grid-row:1/span 2;width:100%;max-width:100%;height:100%;margin:0;display:flex;align-items:center;justify-content:center}
+  .actorStudio #viewer #stage #big {width:auto;height:96%;max-width:100%;max-height:96%;aspect-ratio:1080/680}
+  .actorStudio #viewer #transport {grid-column:2;grid-row:1;gap:3px;min-width:0}
+  .actorStudio #viewer #controls {grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-content:start;overflow:auto;margin:0;scrollbar-width:thin}
+  .actorStudio #viewer #controls>label {min-width:0}
+  .actorStudio #viewer #controls select {max-width:100%}
+  .actorStudio #viewer #controls>.line {grid-column:1/-1;order:-1}
+  .actorStudio #count {display:none}
+  .actorStudio #viewer #transport :is(select,button) {font-size:13px;padding-inline:6px}
+  .actorStudio #bar #portrait {width:32px;height:32px}
+  .actorStudio #bar b {font-size:14px}
+  .actorStudio #bar button {font-size:13px;padding-inline:7px}
+}
+.actorStudio #groups {max-width:clamp(110px,16vw,255px)}
+
+.actorRack summary {position:sticky;top:0;background:#121d30;z-index:1}
+.actorRack .wardSlots:not(.searching) .wardPicker {max-height:clamp(216px,34vh,425px);overflow:auto;scrollbar-width:thin}
+.actorRack .wardSlots:not(.searching) .wardPicker:not(:empty) {grid-auto-rows:max-content}
+.actorRack .wardSlots:not(.searching) .rackItem {min-height:62px}
+
+.actorRack .rackHeading:has(button:not(.actorDrawer):not([hidden])) small {display:none}
+.actorRack .bodyParts {padding-bottom:10px}
+.actorRack .bodyParts :is(label,div) {display:flex;align-items:center;justify-content:space-between;gap:6px;margin:5px 0}
+.actorRack .bodyParts select {width:72%;min-height:42px}
+.actorRack .bodyParts button {flex:1;min-height:42px;padding:4px;font-size:13px}
+.actorRack .bodyParts small {color:#a9bdd5;line-height:1.6}
+.actorStudio .actorBases {
+  width:168px;min-height:44px;border-color:#3a4c68;background-color:#1a263c;
+  color:#c6d7ee;font-size:14px;font-weight:500;cursor:pointer;
+}
+.actorStudio .actorBases:is(:hover,:focus-visible) {border-color:#82ecca;color:#edf4ff}
+@media(max-width:700px){
+  .actorStudio .actorBases {width:132px;padding-inline:6px;font-size:13px}
+}
+@media (max-height:510px) and (max-width:1040px) {
+  .actorRack summary {position:static;min-height:32px;line-height:32px}
+  .actorRack .wardSlots:not(.searching) .wardPicker {max-height:none}
+  .actorRack .wardSlots:not(.searching) .rackItem {min-height:44px}
+  .actorRack .bodyParts {padding-bottom:4px}
+  .actorRack .bodyParts :is(label,div) {margin:3px 0}
+  .actorRack .bodyParts select,.actorRack .bodyParts button {min-height:34px}
+}
+
+/* P0 · 控件分区：演什么 / 怎么看 */
+.actorStudio #controls {display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.actorStudio .controlGroup {
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;
+  padding:6px 10px;border:1px solid #24344d;border-radius:10px;background:#0f1929;
+}
+.actorStudio .groupHead {display:flex;align-items:center;gap:6px;flex:none}
+.actorStudio .groupHead b {font-size:12px;font-weight:600;letter-spacing:.06em;color:#8fb3d9}
+.actorStudio .groupHint {font-size:11px;color:#7189a8;white-space:nowrap}
+.actorStudio .controlGroup label {display:flex;align-items:center;gap:6px;min-height:36px;font-size:13px;color:#a9bdd8}
+.actorStudio #controls .controlGroup select {max-width:150px;min-height:36px;padding:4px 8px;font-size:13px}
+.actorStudio .controlGroup .wardStep {min-height:36px;padding:4px 9px;font-size:13px}
+.actorStudio .controlGroup>.line {gap:6px}
+.actorStudio .wardLegend {font-size:12px;color:#9deacc}
+.actorStudio .wardLegend:empty {display:none}
+.actorStudio #tip {display:none}
+
+@media (max-height:510px) and (max-width:1040px) {
+  .actorStudio #viewer #transport {min-height:36px;gap:3px}
+  .actorStudio #viewer #transport :is(select,button) {min-height:36px;height:36px;padding-block:2px;font-size:12px}
+  .actorStudio #viewer #transport #seek {height:auto;min-height:24px}
+  .actorStudio #viewer #controls {display:flex;gap:4px;align-items:stretch;overflow:visible}
+  .actorStudio #viewer #controls .controlGroup {
+    flex:1 1 0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:2px 3px;padding:3px 4px;border-radius:8px;align-content:start;
+  }
+  .actorStudio #viewer #controls .controlGroup>.groupHead {grid-column:1/-1;min-height:12px}
+  .actorStudio #viewer #controls .controlGroup>.groupHead b {font-size:11px;line-height:12px}
+  .actorStudio #viewer #controls .groupHint {display:none}
+  .actorStudio #viewer #controls .controlGroup label {min-height:36px;gap:0;min-width:0}
+  .actorStudio #viewer #controls .controlGroup .ctlName {
+    position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
+  }
+  .actorStudio #viewer #controls .controlGroup select {max-width:100%;width:100%;min-height:36px;padding:2px 4px;font-size:12px}
+  .actorStudio #viewer #controls .controlGroup>.line {grid-column:auto;order:0;gap:3px;min-width:0}
+  .actorStudio #viewer #controls .controlGroup>.line button {flex:1 1 0;min-width:0;min-height:36px;padding:2px 2px;font-size:11px}
+  .actorStudio #viewer #controls .wardLegend {grid-column:1/-1;font-size:11px}
+}
+
+/* P0 微调：桌面两组等宽；横屏压缩顶栏与组内间距 */
+.actorStudio #controls .controlGroup {flex:1 1 100%}
+@media (max-height:510px) and (max-width:1040px) {
+  .actorStudio #bar {min-height:34px}
+  .actorStudio #bar button {min-height:34px;height:34px;padding-block:2px}
+  .actorStudio #viewer #controls {gap:3px}
+  .actorStudio #viewer #controls .controlGroup {flex:1 1 0;padding:2px 4px;gap:2px 3px}
+  .actorStudio #viewer #transport {min-height:34px}
+  .actorStudio #viewer #transport :is(select,button) {min-height:34px;height:34px}
+}
+
+/* P1 · 当前身份卡与当前搭配摘要 */
+.actorStudio .actorIdentity {
+  display:flex;align-items:center;gap:10px;min-width:0;padding:8px 10px;
+  border:1px solid #26374f;border-radius:10px;background:#0f1929;
+}
+.actorStudio .actorIdentity canvas {
+  flex:none;width:44px;height:44px;border-radius:8px;background:#1a2a42;image-rendering:pixelated;
+}
+.actorStudio .actorIdentity div {min-width:0}
+.actorStudio .actorIdentity strong {
+  display:block;font-size:14px;font-weight:600;color:#edf4ff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.actorStudio .actorIdentity small {
+  display:block;font-size:11px;color:#93aac4;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.actorStudio .rackSummary {display:flex;align-items:center;gap:6px;min-width:0}
+.actorStudio .summaryChips {display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:0}
+.actorStudio .summaryChip {
+  font-size:11px;line-height:1.4;color:#b9cae0;background:#16243a;border:1px solid #26374f;
+  border-radius:6px;padding:1px 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
+.actorStudio .summaryRestore {flex:none;min-height:30px;padding:3px 9px;font-size:12px;color:#cfe0f5}
+.actorStudio .summaryRestore:disabled {opacity:.5}
+@media (max-width:1040px) {
+  .actorStudio .summaryChips {display:none}
+  .actorStudio .rackSummary {justify-content:flex-end}
+  .actorStudio .summaryRestore {min-height:36px;padding:4px 10px}
+  .actorStudio .actorRack {gap:8px}
+}
+@media (max-height:510px) and (max-width:1040px) {
+  .actorStudio #space>.actorRack {grid-template-columns:auto minmax(0,1fr) auto}
+  .actorStudio #space>.actorRack>.rackSummary {grid-column:3;grid-row:1;padding:0;border:0;background:none}
+  .actorStudio #space>.actorRack>.rackSummary .summaryRestore {min-height:36px;padding:4px 8px;font-size:12px}
+  .actorStudio .actorIdentity {display:none}
+}
+
+/* P2 · 视觉系统：标题层级、控件三档、徽标配色、焦点环 */
+.actorStudio {
+  --ac-line:#263850;--ac-line-strong:#33496a;--ac-card:#101a2b;--ac-stage:#152238;
+  --ac-ink:#edf4ff;--ac-sub:#a9bdd8;--ac-mute:#7f97b5;--ac-cyan:#82ecca;--ac-gold:#ffcf86;
+}
+.actorStudio #space {gap:12px}
+.actorStudio #space > aside, .actorRack {background:var(--ac-card);border-color:var(--ac-line);border-radius:14px}
+.actorStudio #space > article {background:var(--ac-stage);border-color:var(--ac-line-strong);border-radius:14px}
+.actorStudio #space > aside > .line b, .actorStudio #space > .actorRack .rackHeading b {
+  font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--ac-ink);
+}
+.actorStudio #bar #name {font-size:16px;font-weight:600;letter-spacing:.01em;color:var(--ac-ink)}
+.actorStudio #bar #mode {font-size:12px;color:var(--ac-mute);font-weight:400}
+.actorStudio #bar #artwork {background:transparent;border-color:transparent;color:var(--ac-sub);padding-inline:8px}
+.actorStudio #bar #artwork:hover {color:var(--ac-ink);border-color:var(--ac-line-strong)}
+.actorStudio #bar #close {font-size:12px;color:var(--ac-mute)}
+.actorStudio #bar #close:hover {color:var(--ac-cyan)}
+.actorStudio #space :is(#bar,.bodyParts,.rackActions,.controlGroup) button:not(#practice):not(#pause):not(.wardStep) {
+  background:#18273d;border-color:#2b3e5a;color:#dbe7f8;
+}
+.actorStudio #space :is(#bar,.bodyParts,.rackActions,.controlGroup) button:not(#practice):not(#pause):not(.wardStep):hover:not(:disabled) {
+  border-color:#4f7b76;color:#f2f8ff;
+}
+.actorStudio #space #refresh, .actorStudio #space .rackActions button, .actorStudio .summaryRestore {
+  background:transparent;border-color:#263850;color:var(--ac-sub);
+}
+.actorStudio #space .rackActions button:hover, .actorStudio .summaryRestore:hover:not(:disabled) {
+  border-color:#4f7b76;color:var(--ac-ink);
+}
+.actorStudio :is(button,select,input,summary,a):focus-visible {outline:2px solid var(--ac-cyan);outline-offset:2px}
+.actorStudio #space>aside>#status, .actorStudio .actorRack>[role=status] {color:var(--ac-mute)}
+.actorStudio .actorRack summary {color:#cddcee}
+.actorStudio .actorRack summary small {font-variant-numeric:tabular-nums}
+.actorStudio .actorRack details[open]>summary, .actorStudio #library details[open]>summary {color:var(--ac-ink)}
+.actorStudio .rackTag {color:#9fd9cf;background:#1a3145;border-radius:4px}
+.actorStudio #library button[data-pending=true]::after {color:var(--ac-gold)}
+.actorStudio #library button[data-npc]::after {font-variant-numeric:tabular-nums}
+
+/* P3 · 窄屏打磨 */
+@media (max-width:1040px) {
+  .actorStudio .summaryRestore {min-height:38px}
+}
+@media (max-height:510px) and (max-width:1040px) {
+  .actorStudio #bar {min-height:36px}
+  .actorStudio #bar button {min-height:36px;height:36px}
+  .actorStudio #library button {min-height:40px}
+  .actorStudio #space>.actorRack .rackSummary .summaryRestore {min-height:38px}
+}
+
+/* P2 修正：角色目录条目保持轻量，不套普通按钮底色 */
+.actorStudio #space #library button {background:transparent;border-color:transparent;color:#c9d8ea}
+.actorStudio #space #library button:hover {background:#16253a;border-color:#2b3e5a;color:#f2f8ff}
+.actorStudio #space #library button[aria-current=true] {
+  background:#17383b;border-color:#4b9c88;color:#9df3d6;box-shadow:inset 3px 0 #82ecca;
+}
+
+/* P3 补充：窄屏顶栏收敛，状态由身份卡与目录徽标承担 */
+@media (max-width:1040px) and (orientation:portrait) {
+  .actorStudio #bar #mode {display:none}
+  .actorStudio #bar {gap:5px;min-height:40px}
+}

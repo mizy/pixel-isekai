@@ -72,7 +72,7 @@ export function qualityRepository(base=resolve('.verify/atoms')){
   return {runs,summary,asset,preview,reference};
 }
 
-const staticFiles=new Map([['/quality','quality.html'],['/quality.css','quality.css'],['/quality.js','quality.js']]);
+const staticFiles=new Map([['/quality','index.html'],['/quality.css','quality.css']]);
 export function qualityFiles(repository=qualityRepository(),special=diagnosticFiles()){
   return (path,res)=>{
     if(path.startsWith('/quality-diagnostics')&&special(path,res))return true;
@@ -80,7 +80,7 @@ export function qualityFiles(repository=qualityRepository(),special=diagnosticFi
     if(staticFiles.has(path)){
       const filename=staticFiles.get(path);
       content=readFileSync(new URL('./live/'+filename,import.meta.url));
-      type=filename.endsWith('.html')?'text/html;charset=utf-8':filename.endsWith('.css')?'text/css;charset=utf-8':'text/javascript;charset=utf-8';
+      type=filename.endsWith('.html')?'text/html;charset=utf-8':'text/css;charset=utf-8';
     } else if(path==='/quality-data')content=JSON.stringify({runs:repository.runs()});
     else if(path.startsWith('/quality-data/')){
       const ref=path.match(/^\/quality-data\/([a-zA-Z0-9_-]{1,100})\/reference(\/preview)?$/);

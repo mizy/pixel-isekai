@@ -1,5 +1,40 @@
 # 原子部件画面基准
 
+角色跨体型与参考包使用 `pnpm benchmark characters <新批次名> quick`。仅验参考和候选时用 refs，输出在 `.verify/atoms/<批次名>/characters/`，见[脚本方案](../../../../docs/project/dot-character-benchmark.md#8-自动执行与复测)。
+
+## 五向与跨体型诊断
+
+独立部件的[生成与返修](../../pixel-character-factory/references/reference-parts.md)归角色工厂。整人图只用于人工对照和量尺。禁止用原画像素制作候选或用本轮结果反推目标。先固定参考版本、方向、体型、骨架、显示尺度和允许变化的部位。
+
+```sh
+pnpm benchmark characters fitting-01 refs
+D=.verify/atoms/fitting-01/characters
+node -e 'const r=require("./"+process.argv[1]+"/cross.json"); console.log(r.stats); console.table(r.failures.map(({host,dir,look,issues})=>({host,dir,look,issues:issues.join(", ")})))' "$D"
+node --test .agents/skills/pixel-benchmark/scripts/character-{standards,cross}.test.mjs
+```
+
+- 核对 `tasks.json` 的确认范围和 `briefs.json` 的同槽输入。人脸与素体分别按[输入口径](../../../../art-source/characters/references/anatomy/README.md)传 `--face=目录` 或 `--body=目录`，使用候选自己的标注。米拉同版型替件用 `--layer=body=候选.png`，这里 body 是衣身。查看 replacement.png、difference.png、layer.json。通用 refs 不会自动选中未登记的候选。
+- `calibration.json` 看裸头、身高和骨点。看 `hero-fit.json` 的 fitting，按 dir 和 look 定位颈部连续性、袖山顶点、肩宽及左右高度。M0 两套共用头、发和骨点，脸宽与发量分开查。以同尺度原画评估造型，逐像素重拼只证明装配可复现。
+- `cross.json` 按 host、dir、look、mode 查 rows。direct 是原尺寸对照，adapted 是按宿主重绑，bindings 保存各件系数。headwear 保留宿主原脸单测换发和戴帽。检查 failures 和 cross-modern、cross-guild、cross-nativeHeads 三张图。分母按注册体型数 × 五向 × 实测搭配数计算。适配通过不代表原尺寸通用。
+- 量化目标、眼部颜色、衣装和骨架要与受测对象匹配。新增款式先独立标注并确认尺度，不能把主角瞳距、蓝眼识别、遮耳范围套给全库。REFERENCE_ONLY、PENDING 及缺少标注均保留待审范围。
+
+| 报告或审片异常 | 定位与复测 |
+|---|---|
+| face.size、face.landmarks | 卸发帽看颅顶、下巴、颊宽与瞳距。核对局部脸宽和宿主投影，换装时身份层不变 |
+| hair.scalp、hair.volume、hair.eye、hair.ear | 分别检查发顶覆盖、轮廓、眼睛和耳根。换宿主保留原脸，摘帽再看 |
+| neck、肩点 seam 或 shoulder、shoulder.asymmetry | 对照未穿戴时的肩点。查领口遮挡、袖山高度、袖窿重叠和素材预带倾角。用抬高单侧袖山和移开袖子做反例 |
+| 背面露掌、near.wrist、far.wrist | 从独立前臂、袖、手和手套查正背图，核对左右腕点。M0 专项用背面最大不透明行宽小于正面 85% 筛查误用，侧缘和拇指方向仍要目检。把手套移离袖口应失败 |
+| waist、coat.lining | 核对腰点。右侧面逐行检查衣缘之间的透明区。移开内衬应失败，裤腿和外摆不能随内衬移动 |
+| shoe、ground、clip | 看脚踝、鞋口、支撑线和画布边界。抬高一只靴子验证检出，正式包另测运动支撑相 |
+
+单变量返修后另开批次，同条件复跑，记录失败样本与前后图。静态通过后，正式包再用 characters quick、batch 或 full 和下方画面专项。两种口径分开报告。
+
+## 标准素体动态复测
+
+运行 `node .agents/skills/pixel-benchmark/scripts/standard-motion.mjs`。按[候选流程](../../pixel-character-factory/references/gait.md#m0-与-f0-动态候选)从源件重新烘焙并调用工厂播放器。报告按 id、dir、action 查 heights 和 flights。每个关键帧和半帧按 alpha ≥ 128 量测，脚底下穿超过 1 px、触边、最大连通区外超过 10 px 或轮廓检查失败均报错。该门槛用于当前候选的 166 × 225 采样，不推广到其他尺寸。背跑在 0、半周期分别卸下左右手，hands 记录 RGBA 绝对差之和超过 45 的像素数。后摆手至少 12 px，前摆手至多 6 px。F0 素体手层含前臂，前摆可见量上限为后摆的 40%。米拉左右侧面在待机、走路和跑步时隔离头、颈和衣身，逐帧检查 contacts。下颌与颈部、颈部与衣领各需至少 2 个重叠像素，不计发帽。动作检查与正式游戏画面分别报告。
+
+## 正式游戏画面
+
 在仓库根目录运行 `pnpm benchmark atoms <批次名>`，省略名称写入 latest。先通过角色工厂打包正式资源。比较两版请用不同批次名。只读取本地资源，不启动试玩，不更新竞技场矩阵。
 
 ```mermaid
@@ -53,6 +88,19 @@ V2 候选合同从固定标准宿主、源骨映射和 profile 构造必测 samp
 
 标准参考文件 `quality-reference.json/png` 由真实标准体型原生采样记录；`atom-reference-approvals.json` 仅在独立确认后登记精确指纹、体型/槽位/profile范围和审核证据。候选分不能替代正式审批。 --cache 仅用于指定目标的同输入复用，保留原测时间/版本，另记缓存耗时；严格gate不会因缓存而变为PASS。正式通过同时要求每完整维度≥80。
 
+## 穿戴动作与遮挡
+
+用 `pnpm benchmark character-motion` 复测 T0、S0、C0。失败退出码非零。查看 `.verify/trio/v2/motion.json` 中的 failures、registration 及 rows[].visibility。i 从 0 开始，偶数对应关键帧，奇数对应半帧，播放相位为 i / heights.length。visibility 保存各区域最差一次 bad / total 像素计数。先查出错的方向和帧，再按下表定位。
+
+| 检查 | 触发条件 | 返修位置 |
+|---|---|---|
+| head-ratio、landmark-drift | 裸头比例偏离目标超过 0.1，或正面颅顶、下巴、腰带、下摆、靴口、脚底任一偏差超过 2 个标定像素 | 先核对光头稿和 V2 标线，再查素体和穿戴偏移。头高排除发饰 |
+| iris-obscured | 发层 alpha ≥ 128 进入任一标定虹膜内区 | 卸发确认眼位，再调该方向 hairFit。斜面检查双眼，正侧面只检查可见眼 |
+| scalp-exposed | 应遮盖的头顶或后脑像素上发层 alpha < 128 | 按方向调整宽高和偏移。改完重查眼位，避免扩大头发后遮眼 |
+| preview-top | 同镜头半分辨率检测到角色进入顶部 8 个原始预览像素 | 调整镜头留白并复看视频。此项只针对三人预览 |
+| hands、contacts | 背跑峰值手部可见量异常或侧面头颈接触缺失 | 分别卸手、卸发帽，查前后层序、关节和衣领 |
+
+眼睛和头皮从烘焙图集取样，在头部坐标内比较头发相对变换。只检查头层 alpha ≥ 192 的区域。头皮抽查顶部 4%、侧面及后斜面后侧 20% 的上部、背面上方 58%。这些区域适用于当前三套有发角色。换脸、露额发型或新增体型时，应重新标注 standard-visibility.mjs 中的眼位和预期遮盖区，缺少标定不能计为通过。原画改版同步核准 v2/landmarks.json。运行 `node --test .agents/skills/pixel-benchmark/scripts/standard-motion.test.mjs` 验证历史反例。仍需人工检查嘴角、鼻尖、手型、衣料穿插和动作自然度。
 ### 可选场景微动（V2 独立证据）
 
 - 原始静态与动态候选分别保存；根、基座、接触影必须有明确固定区域。预乘透明源纹理局部形变，不把整件刚体移动算作植被柔性；独立动画帧/派生层不加原创新原子计数。
