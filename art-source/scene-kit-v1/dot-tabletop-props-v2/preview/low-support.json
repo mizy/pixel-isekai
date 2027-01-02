@@ -1,0 +1,1709 @@
+{
+  "scope": "True source 1x host and props/shadows, projected native layout at quarter scale 72px. Explicit game-scale minimum support area 2 pixels; independent 288px gate remains.",
+  "rows": [
+    {
+      "id": "dot-tp-scribe-kit",
+      "host": "desk",
+      "density": 1,
+      "minimumSupportPixels": 2,
+      "result": {
+        "id": "dot-tp-scribe-kit-desk",
+        "status": "OBSERVED",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": true,
+          "castOnSurface": true,
+          "contactOnSurface": true
+        },
+        "rows": {
+          "foot": {
+            "total": 6,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "cast": {
+            "total": 54,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "contact": {
+            "total": 57,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          }
+        }
+      },
+      "negative": {
+        "id": "dot-tp-scribe-kit-desk",
+        "status": "FAIL",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": false,
+          "castOnSurface": false,
+          "contactOnSurface": false
+        },
+        "rows": {
+          "foot": {
+            "total": 6,
+            "outside": 6,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "cast": {
+            "total": 54,
+            "outside": 54,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "contact": {
+            "total": 57,
+            "outside": 57,
+            "unbacked": 0,
+            "coverage": 0
+          }
+        }
+      },
+      "subpixel": [
+        {
+          "dx": -0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-scribe-kit-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 21,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 68,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 49,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": -0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-scribe-kit-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 16,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 55,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 59,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-scribe-kit-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 21,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 69,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 48,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-scribe-kit-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 16,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 56,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 56,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        }
+      ],
+      "changed": 102,
+      "changedOpaque": 0,
+      "changedOutsideSurface": 0,
+      "sourceHashes": {
+        "host": "43fcb876e037935bb3dd85a4ab72d1a45b1c1b096a5ba07b3d9f34358d7408b1",
+        "prop": "9bb637f357660b07eedc523a7f2c949909624e1f822e85c9fb4e0b27e128ec3b",
+        "cast": "90cef6b320ed7b77380726ff5dfc00d1bb9bf8b8bacb6d88acb3d0a6ea3f3209",
+        "contact": "e86fe219fb43d4c29c983aa4ebde93102b7ec666cb700675418a9baa50439235"
+      }
+    },
+    {
+      "id": "dot-tp-scribe-kit",
+      "host": "sideboard",
+      "density": 1,
+      "minimumSupportPixels": 2,
+      "result": {
+        "id": "dot-tp-scribe-kit-sideboard",
+        "status": "OBSERVED",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": true,
+          "castOnSurface": true,
+          "contactOnSurface": true
+        },
+        "rows": {
+          "foot": {
+            "total": 20,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "cast": {
+            "total": 69,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "contact": {
+            "total": 48,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          }
+        }
+      },
+      "negative": {
+        "id": "dot-tp-scribe-kit-sideboard",
+        "status": "FAIL",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": false,
+          "castOnSurface": false,
+          "contactOnSurface": false
+        },
+        "rows": {
+          "foot": {
+            "total": 20,
+            "outside": 20,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "cast": {
+            "total": 69,
+            "outside": 69,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "contact": {
+            "total": 48,
+            "outside": 48,
+            "unbacked": 0,
+            "coverage": 0
+          }
+        }
+      },
+      "subpixel": [
+        {
+          "dx": -0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-scribe-kit-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 17,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 56,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 57,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": -0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-scribe-kit-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 7,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 55,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 57,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-scribe-kit-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 19,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 57,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 56,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-scribe-kit-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 6,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 54,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 56,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        }
+      ],
+      "changed": 101,
+      "changedOpaque": 0,
+      "changedOutsideSurface": 0,
+      "sourceHashes": {
+        "host": "db5223ada35993263fe9768a27ad6c9c42245908fcc2dbeda679871df55ca0b2",
+        "prop": "9bb637f357660b07eedc523a7f2c949909624e1f822e85c9fb4e0b27e128ec3b",
+        "cast": "90cef6b320ed7b77380726ff5dfc00d1bb9bf8b8bacb6d88acb3d0a6ea3f3209",
+        "contact": "e86fe219fb43d4c29c983aa4ebde93102b7ec666cb700675418a9baa50439235"
+      }
+    },
+    {
+      "id": "dot-tp-potion-rack",
+      "host": "desk",
+      "density": 1,
+      "minimumSupportPixels": 2,
+      "result": {
+        "id": "dot-tp-potion-rack-desk",
+        "status": "OBSERVED",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": true,
+          "castOnSurface": true,
+          "contactOnSurface": true
+        },
+        "rows": {
+          "foot": {
+            "total": 4,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "cast": {
+            "total": 37,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "contact": {
+            "total": 57,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          }
+        }
+      },
+      "negative": {
+        "id": "dot-tp-potion-rack-desk",
+        "status": "FAIL",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": false,
+          "castOnSurface": false,
+          "contactOnSurface": false
+        },
+        "rows": {
+          "foot": {
+            "total": 4,
+            "outside": 4,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "cast": {
+            "total": 37,
+            "outside": 37,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "contact": {
+            "total": 57,
+            "outside": 57,
+            "unbacked": 0,
+            "coverage": 0
+          }
+        }
+      },
+      "subpixel": [
+        {
+          "dx": -0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-potion-rack-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 21,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 41,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 49,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": -0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-potion-rack-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 4,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 48,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 59,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-potion-rack-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 21,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 41,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 49,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-potion-rack-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 5,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 46,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 59,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        }
+      ],
+      "changed": 92,
+      "changedOpaque": 0,
+      "changedOutsideSurface": 0,
+      "sourceHashes": {
+        "host": "43fcb876e037935bb3dd85a4ab72d1a45b1c1b096a5ba07b3d9f34358d7408b1",
+        "prop": "0fc57394d8347ea5d57edc7e4949dd74512606198e03a7987d3e6b2bbf03a913",
+        "cast": "a10eb5bf1bb37332bcc24b68f3d10b67d00f84f68b8f9fcb6b98877e8d206c12",
+        "contact": "ded982f2ab4eb03fda8c715b3531ce87f20a8a8880db0dab6f2b892c8085cd95"
+      }
+    },
+    {
+      "id": "dot-tp-potion-rack",
+      "host": "sideboard",
+      "density": 1,
+      "minimumSupportPixels": 2,
+      "result": {
+        "id": "dot-tp-potion-rack-sideboard",
+        "status": "OBSERVED",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": true,
+          "castOnSurface": true,
+          "contactOnSurface": true
+        },
+        "rows": {
+          "foot": {
+            "total": 20,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "cast": {
+            "total": 41,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "contact": {
+            "total": 49,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          }
+        }
+      },
+      "negative": {
+        "id": "dot-tp-potion-rack-sideboard",
+        "status": "FAIL",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": false,
+          "castOnSurface": false,
+          "contactOnSurface": false
+        },
+        "rows": {
+          "foot": {
+            "total": 20,
+            "outside": 20,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "cast": {
+            "total": 41,
+            "outside": 41,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "contact": {
+            "total": 49,
+            "outside": 49,
+            "unbacked": 0,
+            "coverage": 0
+          }
+        }
+      },
+      "subpixel": [
+        {
+          "dx": -0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-potion-rack-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 10,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 54,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 57,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": -0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-potion-rack-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 3,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 38,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 58,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-potion-rack-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 11,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 55,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 58,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-potion-rack-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 3,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 38,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 57,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        }
+      ],
+      "changed": 92,
+      "changedOpaque": 0,
+      "changedOutsideSurface": 0,
+      "sourceHashes": {
+        "host": "db5223ada35993263fe9768a27ad6c9c42245908fcc2dbeda679871df55ca0b2",
+        "prop": "0fc57394d8347ea5d57edc7e4949dd74512606198e03a7987d3e6b2bbf03a913",
+        "cast": "a10eb5bf1bb37332bcc24b68f3d10b67d00f84f68b8f9fcb6b98877e8d206c12",
+        "contact": "ded982f2ab4eb03fda8c715b3531ce87f20a8a8880db0dab6f2b892c8085cd95"
+      }
+    },
+    {
+      "id": "dot-tp-bread-honey",
+      "host": "desk",
+      "density": 1,
+      "minimumSupportPixels": 2,
+      "result": {
+        "id": "dot-tp-bread-honey-desk",
+        "status": "OBSERVED",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": true,
+          "castOnSurface": true,
+          "contactOnSurface": true
+        },
+        "rows": {
+          "foot": {
+            "total": 2,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "cast": {
+            "total": 41,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "contact": {
+            "total": 49,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          }
+        }
+      },
+      "negative": {
+        "id": "dot-tp-bread-honey-desk",
+        "status": "FAIL",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": false,
+          "castOnSurface": false,
+          "contactOnSurface": false
+        },
+        "rows": {
+          "foot": {
+            "total": 2,
+            "outside": 2,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "cast": {
+            "total": 41,
+            "outside": 41,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "contact": {
+            "total": 49,
+            "outside": 49,
+            "unbacked": 0,
+            "coverage": 0
+          }
+        }
+      },
+      "subpixel": [
+        {
+          "dx": -0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-bread-honey-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 12,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 46,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 42,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": -0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-bread-honey-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 8,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 49,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 50,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-bread-honey-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 12,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 46,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 42,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-bread-honey-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 9,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 50,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 52,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        }
+      ],
+      "changed": 87,
+      "changedOpaque": 0,
+      "changedOutsideSurface": 0,
+      "sourceHashes": {
+        "host": "43fcb876e037935bb3dd85a4ab72d1a45b1c1b096a5ba07b3d9f34358d7408b1",
+        "prop": "cdfbc7d339d4ca70bcbcf34071ef969ac1195f8adc4efd1da00d0da1cf2932f1",
+        "cast": "51003c33fdb6ceda796164abf9a928e7ec23609e91b58534cf665de4064eddd4",
+        "contact": "1e4c53cfa914469677a88fbe64c8221e127a90d784673545d184006ba95b5cdf"
+      }
+    },
+    {
+      "id": "dot-tp-bread-honey",
+      "host": "sideboard",
+      "density": 1,
+      "minimumSupportPixels": 2,
+      "result": {
+        "id": "dot-tp-bread-honey-sideboard",
+        "status": "OBSERVED",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": true,
+          "castOnSurface": true,
+          "contactOnSurface": true
+        },
+        "rows": {
+          "foot": {
+            "total": 12,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "cast": {
+            "total": 45,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "contact": {
+            "total": 42,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          }
+        }
+      },
+      "negative": {
+        "id": "dot-tp-bread-honey-sideboard",
+        "status": "FAIL",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": false,
+          "castOnSurface": false,
+          "contactOnSurface": false
+        },
+        "rows": {
+          "foot": {
+            "total": 12,
+            "outside": 12,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "cast": {
+            "total": 45,
+            "outside": 45,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "contact": {
+            "total": 42,
+            "outside": 42,
+            "unbacked": 0,
+            "coverage": 0
+          }
+        }
+      },
+      "subpixel": [
+        {
+          "dx": -0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-bread-honey-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 10,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 50,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 49,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": -0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-bread-honey-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 2,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 41,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 49,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-bread-honey-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 9,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 50,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 50,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-bread-honey-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 2,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 43,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 49,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        }
+      ],
+      "changed": 85,
+      "changedOpaque": 0,
+      "changedOutsideSurface": 0,
+      "sourceHashes": {
+        "host": "db5223ada35993263fe9768a27ad6c9c42245908fcc2dbeda679871df55ca0b2",
+        "prop": "cdfbc7d339d4ca70bcbcf34071ef969ac1195f8adc4efd1da00d0da1cf2932f1",
+        "cast": "51003c33fdb6ceda796164abf9a928e7ec23609e91b58534cf665de4064eddd4",
+        "contact": "1e4c53cfa914469677a88fbe64c8221e127a90d784673545d184006ba95b5cdf"
+      }
+    },
+    {
+      "id": "dot-tp-tea-service",
+      "host": "desk",
+      "density": 1,
+      "minimumSupportPixels": 2,
+      "result": {
+        "id": "dot-tp-tea-service-desk",
+        "status": "OBSERVED",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": true,
+          "castOnSurface": true,
+          "contactOnSurface": true
+        },
+        "rows": {
+          "foot": {
+            "total": 8,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "cast": {
+            "total": 52,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "contact": {
+            "total": 51,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          }
+        }
+      },
+      "negative": {
+        "id": "dot-tp-tea-service-desk",
+        "status": "FAIL",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": false,
+          "castOnSurface": false,
+          "contactOnSurface": false
+        },
+        "rows": {
+          "foot": {
+            "total": 8,
+            "outside": 8,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "cast": {
+            "total": 52,
+            "outside": 52,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "contact": {
+            "total": 51,
+            "outside": 51,
+            "unbacked": 0,
+            "coverage": 0
+          }
+        }
+      },
+      "subpixel": [
+        {
+          "dx": -0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-tea-service-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 18,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 58,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 43,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": -0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-tea-service-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 9,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 54,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 52,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-tea-service-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 16,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 60,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 43,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-tea-service-desk",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 10,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 53,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 51,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        }
+      ],
+      "changed": 94,
+      "changedOpaque": 0,
+      "changedOutsideSurface": 0,
+      "sourceHashes": {
+        "host": "43fcb876e037935bb3dd85a4ab72d1a45b1c1b096a5ba07b3d9f34358d7408b1",
+        "prop": "221efea5e4c5adea8bff9588518bbfc8ac99e1f002ff55d5d0676eb727b885c0",
+        "cast": "6136b7d8d91a08358f62f12a4dc2fd077bbedaa850de887c0a2fc6724eb8539e",
+        "contact": "e61defb3ef5eb2d55b700b9be1ece3c92aa75ca47af7e6b4a16f9c0c8d9df6d9"
+      }
+    },
+    {
+      "id": "dot-tp-tea-service",
+      "host": "sideboard",
+      "density": 1,
+      "minimumSupportPixels": 2,
+      "result": {
+        "id": "dot-tp-tea-service-sideboard",
+        "status": "OBSERVED",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": true,
+          "castOnSurface": true,
+          "contactOnSurface": true
+        },
+        "rows": {
+          "foot": {
+            "total": 17,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "cast": {
+            "total": 60,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          },
+          "contact": {
+            "total": 44,
+            "outside": 0,
+            "unbacked": 0,
+            "coverage": 1
+          }
+        }
+      },
+      "negative": {
+        "id": "dot-tp-tea-service-sideboard",
+        "status": "FAIL",
+        "fields": {
+          "meaningfulFoot": true,
+          "footOnSurface": false,
+          "castOnSurface": false,
+          "contactOnSurface": false
+        },
+        "rows": {
+          "foot": {
+            "total": 17,
+            "outside": 17,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "cast": {
+            "total": 60,
+            "outside": 60,
+            "unbacked": 0,
+            "coverage": 0
+          },
+          "contact": {
+            "total": 44,
+            "outside": 44,
+            "unbacked": 0,
+            "coverage": 0
+          }
+        }
+      },
+      "subpixel": [
+        {
+          "dx": -0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-tea-service-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 14,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 59,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 51,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": -0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-tea-service-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 7,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 54,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 50,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": -0.25,
+          "result": {
+            "id": "dot-tp-tea-service-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 12,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 59,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 51,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        },
+        {
+          "dx": 0.25,
+          "dy": 0.25,
+          "result": {
+            "id": "dot-tp-tea-service-sideboard",
+            "status": "OBSERVED",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": true,
+              "castOnSurface": true,
+              "contactOnSurface": true
+            },
+            "rows": {
+              "foot": {
+                "total": 8,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "cast": {
+                "total": 51,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              },
+              "contact": {
+                "total": 51,
+                "outside": 0,
+                "unbacked": 0,
+                "coverage": 1
+              }
+            }
+          }
+        }
+      ],
+      "changed": 93,
+      "changedOpaque": 0,
+      "changedOutsideSurface": 0,
+      "sourceHashes": {
+        "host": "db5223ada35993263fe9768a27ad6c9c42245908fcc2dbeda679871df55ca0b2",
+        "prop": "221efea5e4c5adea8bff9588518bbfc8ac99e1f002ff55d5d0676eb727b885c0",
+        "cast": "6136b7d8d91a08358f62f12a4dc2fd077bbedaa850de887c0a2fc6724eb8539e",
+        "contact": "e61defb3ef5eb2d55b700b9be1ece3c92aa75ca47af7e6b4a16f9c0c8d9df6d9"
+      }
+    }
+  ]
+}

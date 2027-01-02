@@ -117,3 +117,12 @@ test('dungeon declared new spatial/luma evidence does not inflate old score or s
  writeFileSync(file,readFileSync('art-source/'+rel[10]));writeFileSync(join(f.root,rel[11]),'other background');assert.match(row().summary,/独立空间\/亮度：PENDING/);
  }finally{f.clean();}
 });
+test('tabletop scene extension retains prior 48 rows and verifies actual host source evidence without ground-map approval',()=>{
+ const f=fixture();try{
+ const rel=['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/preview/aggregate-quality.json','dot-tabletop-props-v2/preview/aggregate-quality.json','dot-tabletop-props-v2/tea-service-4x.png','dot-interior-atoms-20270101/writing-desk-4x.png','dot-interior-atoms-20270101/cream-sideboard-4x.png','dot-tabletop-props-v2/tea-service-1x.png','dot-interior-atoms-20270101/writing-desk-1x.png','dot-interior-atoms-20270101/cream-sideboard-1x.png','dot-tabletop-props-v2/shadows/tea-service-cast-1x.png','dot-tabletop-props-v2/shadows/tea-service-contact-1x.png'].map(x=>'scene-kit-v1/'+x);
+ for(const p of rel){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const r=diagnosticRepository(f.root),row=()=>r.detail('props').rows.find(x=>x.id==='dot-tp-tea-service');assert.equal(r.detail('props').total,52);assert.equal(r.detail('props').failed,2);assert.match(row().summary,/两种实际桌面顶面支撑：通过/);assert.equal(row().score,100);
+ writeFileSync(join(f.root,rel[8]),'wrong furniture');assert.match(row().summary,/顶面支撑：PENDING/);
+ const p=join(f.root,rel[6]),a=JSON.parse(readFileSync(p));a.rows.at(-1).surfaceSupport.hosts[0].negative.status='OBSERVED';writeFileSync(p,JSON.stringify(a));assert.equal(r.detail('props').total,48);
+ }finally{f.clean();}
+});

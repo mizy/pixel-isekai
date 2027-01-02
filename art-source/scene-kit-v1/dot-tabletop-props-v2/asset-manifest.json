@@ -1,0 +1,747 @@
+{
+  "scope": "4 original tabletop props, separate contact/cast shadows on declared furniture top support, no formal map",
+  "items": [
+    {
+      "id": "dot-tp-scribe-kit",
+      "name": "书卷墨水托盘",
+      "slot": "scribe",
+      "material": "皮革、黄铜、羽毛、木",
+      "source": "source/tabletop-props.png",
+      "sourceSha256": "23fb79c2ad12a3e247ec6e4f17a6cef215cd0e3c869f151556d07fe33917f2f7",
+      "sourceRect": [
+        0,
+        0,
+        656,
+        590
+      ],
+      "crop": [
+        36,
+        51,
+        627,
+        554
+      ],
+      "sourceSize": [
+        591,
+        503
+      ],
+      "logicalSize": [
+        54,
+        45
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "scribe-kit-raw.png",
+      "art1x": "scribe-kit-1x.png",
+      "art4x": "scribe-kit-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dot-tp-potion-rack",
+      "name": "三色药瓶托架",
+      "slot": "potion",
+      "material": "木、玻璃、软木",
+      "source": "source/tabletop-props.png",
+      "sourceSha256": "23fb79c2ad12a3e247ec6e4f17a6cef215cd0e3c869f151556d07fe33917f2f7",
+      "sourceRect": [
+        656,
+        0,
+        1312,
+        550
+      ],
+      "crop": [
+        32,
+        104,
+        614,
+        518
+      ],
+      "sourceSize": [
+        582,
+        414
+      ],
+      "logicalSize": [
+        54,
+        38
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "potion-rack-raw.png",
+      "art1x": "potion-rack-1x.png",
+      "art4x": "potion-rack-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dot-tp-bread-honey",
+      "name": "面包蜂蜜托盘",
+      "slot": "food",
+      "material": "面包、蜂蜜、木、布",
+      "source": "source/tabletop-props.png",
+      "sourceSha256": "23fb79c2ad12a3e247ec6e4f17a6cef215cd0e3c869f151556d07fe33917f2f7",
+      "sourceRect": [
+        0,
+        590,
+        656,
+        1199
+      ],
+      "crop": [
+        26,
+        71,
+        638,
+        540
+      ],
+      "sourceSize": [
+        612,
+        469
+      ],
+      "logicalSize": [
+        54,
+        41
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "bread-honey-raw.png",
+      "art1x": "bread-honey-1x.png",
+      "art4x": "bread-honey-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dot-tp-tea-service",
+      "name": "花纹瓷茶具",
+      "slot": "tea",
+      "material": "釉瓷、黄铜、茶",
+      "source": "source/tabletop-props.png",
+      "sourceSha256": "23fb79c2ad12a3e247ec6e4f17a6cef215cd0e3c869f151556d07fe33917f2f7",
+      "sourceRect": [
+        656,
+        550,
+        1312,
+        1199
+      ],
+      "crop": [
+        31,
+        26,
+        607,
+        586
+      ],
+      "sourceSize": [
+        576,
+        560
+      ],
+      "logicalSize": [
+        54,
+        52
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "tea-service-raw.png",
+      "art1x": "tea-service-1x.png",
+      "art4x": "tea-service-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    }
+  ],
+  "shadow": {
+    "dot-tp-scribe-kit": {
+      "cast": {
+        "ref": "tp-sh-scribe-kit-ca",
+        "rect": [
+          4,
+          55,
+          64,
+          12
+        ],
+        "art4x": "shadows/scribe-kit-cast-4x.png",
+        "art1x": "shadows/scribe-kit-cast-1x.png",
+        "peakAlpha": 83,
+        "centroid": [
+          35.66841301600674,
+          60.60035804549284
+        ]
+      },
+      "contact": {
+        "ref": "tp-sh-scribe-kit-co",
+        "rect": [
+          -7,
+          52,
+          77,
+          11
+        ],
+        "art4x": "shadows/scribe-kit-contact-4x.png",
+        "art1x": "shadows/scribe-kit-contact-1x.png",
+        "peakAlpha": 98,
+        "centroid": [
+          31.25,
+          57.1566115328995
+        ]
+      },
+      "projectedOffset": [
+        0.16,
+        0.13
+      ],
+      "groundDepth": 4,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "c56c5fa479a3923d87b9bf0a6187101f51067692eeabddcd163eb2009f602b8f"
+    },
+    "dot-tp-potion-rack": {
+      "cast": {
+        "ref": "tp-sh-potion-rack-ca",
+        "rect": [
+          3,
+          55,
+          60,
+          11
+        ],
+        "art4x": "shadows/potion-rack-cast-4x.png",
+        "art1x": "shadows/potion-rack-cast-1x.png",
+        "peakAlpha": 78,
+        "centroid": [
+          33.80824216807559,
+          59.9027846842367
+        ]
+      },
+      "contact": {
+        "ref": "tp-sh-potion-rack-co",
+        "rect": [
+          -7,
+          52,
+          78,
+          11
+        ],
+        "art4x": "shadows/potion-rack-contact-4x.png",
+        "art1x": "shadows/potion-rack-contact-1x.png",
+        "peakAlpha": 98,
+        "centroid": [
+          31.875,
+          57.15548295956207
+        ]
+      },
+      "projectedOffset": [
+        0.15,
+        0.12
+      ],
+      "groundDepth": 4,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "787cf31dbf6a15136e4f956ea55a9171a72a1b639d0fcf402e30a8b905a92932"
+    },
+    "dot-tp-bread-honey": {
+      "cast": {
+        "ref": "tp-sh-bread-honey-ca",
+        "rect": [
+          5,
+          55,
+          59,
+          11
+        ],
+        "art4x": "shadows/bread-honey-cast-4x.png",
+        "art1x": "shadows/bread-honey-cast-1x.png",
+        "peakAlpha": 79,
+        "centroid": [
+          35.4078221051311,
+          60.20254673190315
+        ]
+      },
+      "contact": {
+        "ref": "tp-sh-bread-honey-co",
+        "rect": [
+          -1,
+          52,
+          67,
+          11
+        ],
+        "art4x": "shadows/bread-honey-contact-4x.png",
+        "art1x": "shadows/bread-honey-contact-1x.png",
+        "peakAlpha": 98,
+        "centroid": [
+          32.62255308130502,
+          57.154531330916626
+        ]
+      },
+      "projectedOffset": [
+        0.15,
+        0.12
+      ],
+      "groundDepth": 4,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "a4f14c95eef2a616eb9ce3a74695e4a3826a46ec1205d386157c645b82e95dc2"
+    },
+    "dot-tp-tea-service": {
+      "cast": {
+        "ref": "tp-sh-tea-service-ca",
+        "rect": [
+          5,
+          55,
+          62,
+          12
+        ],
+        "art4x": "shadows/tea-service-cast-4x.png",
+        "art1x": "shadows/tea-service-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          36.48876953125,
+          60.68389214409722
+        ]
+      },
+      "contact": {
+        "ref": "tp-sh-tea-service-co",
+        "rect": [
+          -3,
+          52,
+          69,
+          11
+        ],
+        "art4x": "shadows/tea-service-contact-4x.png",
+        "art1x": "shadows/tea-service-contact-1x.png",
+        "peakAlpha": 98,
+        "centroid": [
+          31.5,
+          57.15659035901573
+        ]
+      },
+      "projectedOffset": [
+        0.15,
+        0.12
+      ],
+      "groundDepth": 4,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "1af0d7b57e86ff54ec16e2fd99d2255ec9d697ea4b950199c221afc412efc09f"
+    }
+  },
+  "support": {
+    "dot-tp-scribe-kit-desk": {
+      "host": "tp-host-desk",
+      "supportPolygon": [
+        [
+          26,
+          83
+        ],
+        [
+          226,
+          83
+        ],
+        [
+          230,
+          134
+        ],
+        [
+          25,
+          134
+        ]
+      ],
+      "hostSource": "writing-desk-4x.png",
+      "anchorInHost": [
+        128,
+        121
+      ],
+      "objectBox": [
+        2.0833333333333335,
+        1.1927083333333333,
+        1.8333333333333333,
+        1.8333333333333333
+      ],
+      "hostBox": [
+        0.3333333333333333,
+        0.3333333333333333,
+        5.333333333333333,
+        5.333333333333333
+      ]
+    },
+    "dot-tp-potion-rack-desk": {
+      "host": "tp-host-desk",
+      "supportPolygon": [
+        [
+          26,
+          83
+        ],
+        [
+          226,
+          83
+        ],
+        [
+          230,
+          134
+        ],
+        [
+          25,
+          134
+        ]
+      ],
+      "hostSource": "writing-desk-4x.png",
+      "anchorInHost": [
+        128,
+        121
+      ],
+      "objectBox": [
+        2.0833333333333335,
+        1.1927083333333333,
+        1.8333333333333333,
+        1.8333333333333333
+      ],
+      "hostBox": [
+        0.3333333333333333,
+        0.3333333333333333,
+        5.333333333333333,
+        5.333333333333333
+      ]
+    },
+    "dot-tp-bread-honey-desk": {
+      "host": "tp-host-desk",
+      "supportPolygon": [
+        [
+          26,
+          83
+        ],
+        [
+          226,
+          83
+        ],
+        [
+          230,
+          134
+        ],
+        [
+          25,
+          134
+        ]
+      ],
+      "hostSource": "writing-desk-4x.png",
+      "anchorInHost": [
+        128,
+        121
+      ],
+      "objectBox": [
+        2.0833333333333335,
+        1.1927083333333333,
+        1.8333333333333333,
+        1.8333333333333333
+      ],
+      "hostBox": [
+        0.3333333333333333,
+        0.3333333333333333,
+        5.333333333333333,
+        5.333333333333333
+      ]
+    },
+    "dot-tp-tea-service-desk": {
+      "host": "tp-host-desk",
+      "supportPolygon": [
+        [
+          26,
+          83
+        ],
+        [
+          226,
+          83
+        ],
+        [
+          230,
+          134
+        ],
+        [
+          25,
+          134
+        ]
+      ],
+      "hostSource": "writing-desk-4x.png",
+      "anchorInHost": [
+        128,
+        121
+      ],
+      "objectBox": [
+        2.0833333333333335,
+        1.1927083333333333,
+        1.8333333333333333,
+        1.8333333333333333
+      ],
+      "hostBox": [
+        0.3333333333333333,
+        0.3333333333333333,
+        5.333333333333333,
+        5.333333333333333
+      ]
+    },
+    "dot-tp-scribe-kit-sideboard": {
+      "host": "tp-host-sideboard",
+      "supportPolygon": [
+        [
+          25,
+          45
+        ],
+        [
+          229,
+          45
+        ],
+        [
+          233,
+          88
+        ],
+        [
+          23,
+          88
+        ]
+      ],
+      "hostSource": "cream-sideboard-4x.png",
+      "anchorInHost": [
+        128,
+        76
+      ],
+      "objectBox": [
+        2.0833333333333335,
+        0.2552083333333333,
+        1.8333333333333333,
+        1.8333333333333333
+      ],
+      "hostBox": [
+        0.3333333333333333,
+        0.3333333333333333,
+        5.333333333333333,
+        5.333333333333333
+      ]
+    },
+    "dot-tp-potion-rack-sideboard": {
+      "host": "tp-host-sideboard",
+      "supportPolygon": [
+        [
+          25,
+          45
+        ],
+        [
+          229,
+          45
+        ],
+        [
+          233,
+          88
+        ],
+        [
+          23,
+          88
+        ]
+      ],
+      "hostSource": "cream-sideboard-4x.png",
+      "anchorInHost": [
+        128,
+        76
+      ],
+      "objectBox": [
+        2.0833333333333335,
+        0.2552083333333333,
+        1.8333333333333333,
+        1.8333333333333333
+      ],
+      "hostBox": [
+        0.3333333333333333,
+        0.3333333333333333,
+        5.333333333333333,
+        5.333333333333333
+      ]
+    },
+    "dot-tp-bread-honey-sideboard": {
+      "host": "tp-host-sideboard",
+      "supportPolygon": [
+        [
+          25,
+          45
+        ],
+        [
+          229,
+          45
+        ],
+        [
+          233,
+          88
+        ],
+        [
+          23,
+          88
+        ]
+      ],
+      "hostSource": "cream-sideboard-4x.png",
+      "anchorInHost": [
+        128,
+        76
+      ],
+      "objectBox": [
+        2.0833333333333335,
+        0.2552083333333333,
+        1.8333333333333333,
+        1.8333333333333333
+      ],
+      "hostBox": [
+        0.3333333333333333,
+        0.3333333333333333,
+        5.333333333333333,
+        5.333333333333333
+      ]
+    },
+    "dot-tp-tea-service-sideboard": {
+      "host": "tp-host-sideboard",
+      "supportPolygon": [
+        [
+          25,
+          45
+        ],
+        [
+          229,
+          45
+        ],
+        [
+          233,
+          88
+        ],
+        [
+          23,
+          88
+        ]
+      ],
+      "hostSource": "cream-sideboard-4x.png",
+      "anchorInHost": [
+        128,
+        76
+      ],
+      "objectBox": [
+        2.0833333333333335,
+        0.2552083333333333,
+        1.8333333333333333,
+        1.8333333333333333
+      ],
+      "hostBox": [
+        0.3333333333333333,
+        0.3333333333333333,
+        5.333333333333333,
+        5.333333333333333
+      ]
+    }
+  },
+  "hosts": {
+    "desk": {
+      "ref": "tp-host-desk",
+      "file": "writing-desk-4x.png",
+      "surface": [
+        [
+          26,
+          83
+        ],
+        [
+          226,
+          83
+        ],
+        [
+          230,
+          134
+        ],
+        [
+          25,
+          134
+        ]
+      ],
+      "anchor": [
+        128,
+        121
+      ]
+    },
+    "sideboard": {
+      "ref": "tp-host-sideboard",
+      "file": "cream-sideboard-4x.png",
+      "surface": [
+        [
+          25,
+          45
+        ],
+        [
+          229,
+          45
+        ],
+        [
+          233,
+          88
+        ],
+        [
+          23,
+          88
+        ]
+      ],
+      "anchor": [
+        128,
+        76
+      ]
+    }
+  }
+}
