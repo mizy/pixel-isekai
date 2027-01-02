@@ -1,0 +1,441 @@
+{
+  "scope": "4 new original dungeon fixtures, standalone shadow layers; no formal map",
+  "items": [
+    {
+      "id": "dot-df-ritual-brazier",
+      "name": "狮纹祭祀火盆",
+      "slot": "brazier",
+      "material": "青铜、铸铁、雕花石座",
+      "source": "source/dungeon-fixtures.png",
+      "sourceSha256": "e9b37152001e55bac14362c3589502b944e2170f912e8f16725c2ec3a5b71a78",
+      "sourceRect": [
+        0,
+        0,
+        630,
+        623
+      ],
+      "crop": [
+        109,
+        67,
+        541,
+        580
+      ],
+      "sourceSize": [
+        432,
+        513
+      ],
+      "logicalSize": [
+        45,
+        54
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "ritual-brazier-raw.png",
+      "art1x": "ritual-brazier-1x.png",
+      "art4x": "ritual-brazier-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dot-df-jade-chest",
+      "name": "翡翠锁纹宝箱",
+      "slot": "chest",
+      "material": "橡木、银铁、翡翠扣",
+      "source": "source/dungeon-fixtures.png",
+      "sourceSha256": "e9b37152001e55bac14362c3589502b944e2170f912e8f16725c2ec3a5b71a78",
+      "sourceRect": [
+        630,
+        0,
+        1261,
+        623
+      ],
+      "crop": [
+        90,
+        136,
+        525,
+        540
+      ],
+      "sourceSize": [
+        435,
+        404
+      ],
+      "logicalSize": [
+        50,
+        46
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "jade-chest-raw.png",
+      "art1x": "jade-chest-1x.png",
+      "art4x": "jade-chest-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dot-df-rune-pillar",
+      "name": "古石符文柱",
+      "slot": "pillar",
+      "material": "古石、青绿镶嵌",
+      "source": "source/dungeon-fixtures.png",
+      "sourceSha256": "e9b37152001e55bac14362c3589502b944e2170f912e8f16725c2ec3a5b71a78",
+      "sourceRect": [
+        0,
+        623,
+        630,
+        1247
+      ],
+      "crop": [
+        143,
+        39,
+        495,
+        570
+      ],
+      "sourceSize": [
+        352,
+        531
+      ],
+      "logicalSize": [
+        35,
+        54
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "rune-pillar-raw.png",
+      "art1x": "rune-pillar-1x.png",
+      "art4x": "rune-pillar-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dot-df-floor-lever",
+      "name": "石座机关拉杆",
+      "slot": "lever",
+      "material": "青铜、古石",
+      "source": "source/dungeon-fixtures.png",
+      "sourceSha256": "e9b37152001e55bac14362c3589502b944e2170f912e8f16725c2ec3a5b71a78",
+      "sourceRect": [
+        630,
+        623,
+        1261,
+        1247
+      ],
+      "crop": [
+        67,
+        73,
+        537,
+        576
+      ],
+      "sourceSize": [
+        470,
+        503
+      ],
+      "logicalSize": [
+        46,
+        50
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "floor-lever-raw.png",
+      "art1x": "floor-lever-1x.png",
+      "art4x": "floor-lever-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      }
+    }
+  ],
+  "shadow": {
+    "dot-df-ritual-brazier": {
+      "cast": {
+        "ref": "df-sh-ritual-brazier-ca",
+        "rect": [
+          10,
+          55,
+          57,
+          17
+        ],
+        "art4x": "shadows/ritual-brazier-cast-4x.png",
+        "art1x": "shadows/ritual-brazier-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          39.390919209720806,
+          63.00739727298024
+        ]
+      },
+      "contact": {
+        "ref": "df-sh-ritual-brazier-co",
+        "rect": [
+          1,
+          46,
+          60,
+          20
+        ],
+        "art4x": "shadows/ritual-brazier-contact-4x.png",
+        "art1x": "shadows/ritual-brazier-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.0,
+          56.04994050973762
+        ]
+      },
+      "projectedOffset": [
+        0.32,
+        0.2
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "9ec78e91cd1a043925847bf5a898068081794cf05c45a0586d880310fe402322"
+    },
+    "dot-df-jade-chest": {
+      "cast": {
+        "ref": "df-sh-jade-chest-ca",
+        "rect": [
+          7,
+          55,
+          61,
+          15
+        ],
+        "art4x": "shadows/jade-chest-cast-4x.png",
+        "art1x": "shadows/jade-chest-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          38.014102564102565,
+          62.242162554426706
+        ]
+      },
+      "contact": {
+        "ref": "df-sh-jade-chest-co",
+        "rect": [
+          -3,
+          46,
+          62,
+          20
+        ],
+        "art4x": "shadows/jade-chest-contact-4x.png",
+        "art1x": "shadows/jade-chest-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          28.25,
+          56.05394378966455
+        ]
+      },
+      "projectedOffset": [
+        0.29,
+        0.19
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "4c49e8a2c4faeeee0ddbfe88094f2e4cb0ee7431a01b4200f16077ac4ec6194e"
+    },
+    "dot-df-rune-pillar": {
+      "cast": {
+        "ref": "df-sh-rune-pillar-ca",
+        "rect": [
+          14,
+          55,
+          48,
+          18
+        ],
+        "art4x": "shadows/rune-pillar-cast-4x.png",
+        "art1x": "shadows/rune-pillar-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          39.32010997643362,
+          63.049994388957465
+        ]
+      },
+      "contact": {
+        "ref": "df-sh-rune-pillar-co",
+        "rect": [
+          6,
+          46,
+          51,
+          20
+        ],
+        "art4x": "shadows/rune-pillar-contact-4x.png",
+        "art1x": "shadows/rune-pillar-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.375,
+          56.053524034208195
+        ]
+      },
+      "projectedOffset": [
+        0.35,
+        0.22
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "c9d11e2312d70c3a0592fbc7fadfacc629cba71b868d1c2cd432616796790754"
+    },
+    "dot-df-floor-lever": {
+      "cast": {
+        "ref": "df-sh-floor-lever-ca",
+        "rect": [
+          10,
+          55,
+          56,
+          16
+        ],
+        "art4x": "shadows/floor-lever-cast-4x.png",
+        "art1x": "shadows/floor-lever-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          39.8986259113853,
+          62.09806505888951
+        ]
+      },
+      "contact": {
+        "ref": "df-sh-floor-lever-co",
+        "rect": [
+          1,
+          46,
+          55,
+          20
+        ],
+        "art4x": "shadows/floor-lever-contact-4x.png",
+        "art1x": "shadows/floor-lever-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          28.125,
+          56.05144528561597
+        ]
+      },
+      "projectedOffset": [
+        0.31,
+        0.2
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "37c6d125e9be0a72623b608644ab9af514b5c86d95747fa49970e0e9c4e4e615"
+    }
+  },
+  "layoutSpots": {
+    "vault": {
+      "ritual-brazier": [
+        0.8,
+        0.8,
+        2.7,
+        2.7
+      ],
+      "jade-chest": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "rune-pillar": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "floor-lever": [
+        5.7,
+        3.5,
+        2.8,
+        2.8
+      ]
+    },
+    "entry": {
+      "floor-lever": [
+        0.8,
+        0.8,
+        2.8,
+        2.8
+      ],
+      "rune-pillar": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "jade-chest": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "ritual-brazier": [
+        5.7,
+        3.5,
+        2.7,
+        2.7
+      ]
+    }
+  }
+}

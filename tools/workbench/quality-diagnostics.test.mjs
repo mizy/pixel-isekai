@@ -90,3 +90,12 @@ test('four real wall projection candidates extend forty preserved rows, with no 
  const last=join(f.root,rel.at(-1)),data=JSON.parse(readFileSync(last));data.rows.at(-1).wallProjection.samples[0].fields.lightOffset=false;writeFileSync(last,JSON.stringify(data));assert.equal(r.detail('props').total,40);
  }finally{f.clean()}
 });
+test('dungeon material supplemental diagnostics preserve 44 prior rows and fail closed on wrong source or missing sample',()=>{
+ const f=fixture();try{
+ const paths=['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/preview/aggregate-quality.json',...['jade-chest','rune-pillar'].flatMap(s=>[1,4].map(d=>'dot-dungeon-fixtures-v2/'+s+'-'+d+'x.png'))].map(x=>'scene-kit-v1/'+x);
+ for(const p of paths){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const r=diagnosticRepository(f.root),row=()=>r.detail('props').rows.find(x=>x.id==='dot-df-jade-chest');assert.equal(r.detail('props').total,48);assert.equal(r.detail('props').failed,2);assert.equal(row().score,100);assert.match(row().summary,/独立材质可辨（不计分）/);
+ const p=join(f.root,paths[5]),a=JSON.parse(readFileSync(p));a.materialEvidence['dot-df-jade-chest'].samples[0].coverage=0;writeFileSync(p,JSON.stringify(a));assert.match(row().summary,/PENDING/);assert.equal(row().score,100);
+ writeFileSync(p,readFileSync('art-source/'+paths[5]));writeFileSync(join(f.root,paths[6]),'wrong source');assert.match(row().summary,/PENDING/);
+ }finally{f.clean();}
+});

@@ -1,0 +1,334 @@
+{
+  "schema": "scene-material-accent-v1",
+  "scope": "Two explicitly authored jade/teal accents, independent semantic feature of static artwork; not a universal palette requirement or score multiplier.",
+  "rows": [
+    {
+      "id": "dot-df-jade-chest",
+      "contract": {
+        "roi": [
+          20,
+          36,
+          10,
+          9
+        ],
+        "context": [
+          16,
+          32,
+          19,
+          17
+        ],
+        "minCoverage": 0.2,
+        "maxContext": 0.08,
+        "minContrast": 0.18,
+        "minOpacity": 0.9,
+        "signature": "jade-cyan-green-dominance-v1"
+      },
+      "sourceHashes": {
+        "low": "3e5e77f73fd1863af07b3f96be6897263895c9f36901f97fa41e73c24ca0b446",
+        "high": "4c49e8a2c4faeeee0ddbfe88094f2e4cb0ee7431a01b4200f16077ac4ec6194e"
+      },
+      "status": "OBSERVED",
+      "samples": [
+        {
+          "density": 1,
+          "status": "OBSERVED",
+          "fields": {
+            "accentPresent": true,
+            "notSpilling": true,
+            "localContrast": true,
+            "opaqueSupport": true
+          },
+          "coverage": 0.4222222222222222,
+          "contextCoverage": 0,
+          "contrast": 0.4222222222222222,
+          "opacity": 1,
+          "inTotal": 90,
+          "inOpaque": 90,
+          "inMatched": 38,
+          "outTotal": 233,
+          "outOpaque": 233,
+          "outMatched": 0
+        },
+        {
+          "density": 4,
+          "status": "OBSERVED",
+          "fields": {
+            "accentPresent": true,
+            "notSpilling": true,
+            "localContrast": true,
+            "opaqueSupport": true
+          },
+          "coverage": 0.4236111111111111,
+          "contextCoverage": 0.0002682403433476395,
+          "contrast": 0.42334287076776345,
+          "opacity": 1,
+          "inTotal": 1440,
+          "inOpaque": 1440,
+          "inMatched": 610,
+          "outTotal": 3728,
+          "outOpaque": 3728,
+          "outMatched": 1
+        }
+      ],
+      "negatives": [
+        {
+          "mode": "flat",
+          "samples": [
+            {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "accentPresent": false,
+                "notSpilling": true,
+                "localContrast": false,
+                "opaqueSupport": true
+              },
+              "coverage": 0,
+              "contextCoverage": 0,
+              "contrast": 0,
+              "opacity": 1,
+              "inTotal": 90,
+              "inOpaque": 90,
+              "inMatched": 0,
+              "outTotal": 233,
+              "outOpaque": 233,
+              "outMatched": 0
+            },
+            {
+              "density": 4,
+              "status": "FAIL",
+              "fields": {
+                "accentPresent": false,
+                "notSpilling": true,
+                "localContrast": false,
+                "opaqueSupport": true
+              },
+              "coverage": 0,
+              "contextCoverage": 0.0002682403433476395,
+              "contrast": -0.0002682403433476395,
+              "opacity": 1,
+              "inTotal": 1440,
+              "inOpaque": 1440,
+              "inMatched": 0,
+              "outTotal": 3728,
+              "outOpaque": 3728,
+              "outMatched": 1
+            }
+          ],
+          "structuralScore": 100
+        },
+        {
+          "mode": "spill",
+          "samples": [
+            {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "accentPresent": true,
+                "notSpilling": false,
+                "localContrast": false,
+                "opaqueSupport": true
+              },
+              "coverage": 0.4222222222222222,
+              "contextCoverage": 1,
+              "contrast": -0.5777777777777777,
+              "opacity": 1,
+              "inTotal": 90,
+              "inOpaque": 90,
+              "inMatched": 38,
+              "outTotal": 233,
+              "outOpaque": 233,
+              "outMatched": 233
+            },
+            {
+              "density": 4,
+              "status": "FAIL",
+              "fields": {
+                "accentPresent": true,
+                "notSpilling": false,
+                "localContrast": false,
+                "opaqueSupport": true
+              },
+              "coverage": 0.4236111111111111,
+              "contextCoverage": 1,
+              "contrast": -0.5763888888888888,
+              "opacity": 1,
+              "inTotal": 1440,
+              "inOpaque": 1440,
+              "inMatched": 610,
+              "outTotal": 3728,
+              "outOpaque": 3728,
+              "outMatched": 3728
+            }
+          ],
+          "structuralScore": 100
+        }
+      ],
+      "structuralScore": 100
+    },
+    {
+      "id": "dot-df-rune-pillar",
+      "contract": {
+        "roi": [
+          29,
+          18,
+          6,
+          23
+        ],
+        "context": [
+          24,
+          14,
+          16,
+          30
+        ],
+        "minCoverage": 0.2,
+        "maxContext": 0.08,
+        "minContrast": 0.18,
+        "minOpacity": 0.9,
+        "signature": "jade-cyan-green-dominance-v1"
+      },
+      "sourceHashes": {
+        "low": "786c6465334bc0e99139e7d4c13a8ca2286f1f2cb5a5155ed87410fc2e863dc4",
+        "high": "c9d11e2312d70c3a0592fbc7fadfacc629cba71b868d1c2cd432616796790754"
+      },
+      "status": "OBSERVED",
+      "samples": [
+        {
+          "density": 1,
+          "status": "OBSERVED",
+          "fields": {
+            "accentPresent": true,
+            "notSpilling": true,
+            "localContrast": true,
+            "opaqueSupport": true
+          },
+          "coverage": 0.35507246376811596,
+          "contextCoverage": 0.023391812865497075,
+          "contrast": 0.3316806509026189,
+          "opacity": 1,
+          "inTotal": 138,
+          "inOpaque": 138,
+          "inMatched": 49,
+          "outTotal": 342,
+          "outOpaque": 342,
+          "outMatched": 8
+        },
+        {
+          "density": 4,
+          "status": "OBSERVED",
+          "fields": {
+            "accentPresent": true,
+            "notSpilling": true,
+            "localContrast": true,
+            "opaqueSupport": true
+          },
+          "coverage": 0.30978260869565216,
+          "contextCoverage": 0.022478070175438597,
+          "contrast": 0.28730453852021354,
+          "opacity": 1,
+          "inTotal": 2208,
+          "inOpaque": 2208,
+          "inMatched": 684,
+          "outTotal": 5472,
+          "outOpaque": 5472,
+          "outMatched": 123
+        }
+      ],
+      "negatives": [
+        {
+          "mode": "flat",
+          "samples": [
+            {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "accentPresent": false,
+                "notSpilling": true,
+                "localContrast": false,
+                "opaqueSupport": true
+              },
+              "coverage": 0,
+              "contextCoverage": 0.023391812865497075,
+              "contrast": -0.023391812865497075,
+              "opacity": 1,
+              "inTotal": 138,
+              "inOpaque": 138,
+              "inMatched": 0,
+              "outTotal": 342,
+              "outOpaque": 342,
+              "outMatched": 8
+            },
+            {
+              "density": 4,
+              "status": "FAIL",
+              "fields": {
+                "accentPresent": false,
+                "notSpilling": true,
+                "localContrast": false,
+                "opaqueSupport": true
+              },
+              "coverage": 0,
+              "contextCoverage": 0.022478070175438597,
+              "contrast": -0.022478070175438597,
+              "opacity": 1,
+              "inTotal": 2208,
+              "inOpaque": 2208,
+              "inMatched": 0,
+              "outTotal": 5472,
+              "outOpaque": 5472,
+              "outMatched": 123
+            }
+          ],
+          "structuralScore": 100
+        },
+        {
+          "mode": "spill",
+          "samples": [
+            {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "accentPresent": true,
+                "notSpilling": false,
+                "localContrast": false,
+                "opaqueSupport": true
+              },
+              "coverage": 0.35507246376811596,
+              "contextCoverage": 1,
+              "contrast": -0.644927536231884,
+              "opacity": 1,
+              "inTotal": 138,
+              "inOpaque": 138,
+              "inMatched": 49,
+              "outTotal": 342,
+              "outOpaque": 342,
+              "outMatched": 342
+            },
+            {
+              "density": 4,
+              "status": "FAIL",
+              "fields": {
+                "accentPresent": true,
+                "notSpilling": false,
+                "localContrast": false,
+                "opaqueSupport": true
+              },
+              "coverage": 0.30978260869565216,
+              "contextCoverage": 1,
+              "contrast": -0.6902173913043479,
+              "opacity": 1,
+              "inTotal": 2208,
+              "inOpaque": 2208,
+              "inMatched": 684,
+              "outTotal": 5472,
+              "outOpaque": 5472,
+              "outMatched": 5472
+            }
+          ],
+          "structuralScore": 100
+        }
+      ],
+      "structuralScore": 100
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync,statSync} f
 import {resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
+import {auditMaterialAccent,materialAccentStatus,dungeonAccents,alterMaterialAccent} from './atom-scene-material-accent.mjs';
 import {auditSceneProp} from './atom-scene-prop.mjs';
 import {openingContract,evaluateOpening,openingCoverage} from './atom-scene-semantic.mjs';
 import {auditShadowAsset} from './atom-scene-shadow.mjs';
@@ -107,6 +108,20 @@ async function runBatch(name,root){
    semantic.push({id:item.id,status,oldFactsExact:exact(previous,result),fresh:result});
   }
  }
+ if(name==='dot-dungeon-fixtures-v2'||Object.keys(dungeonAccents).some(id=>inputs.has(id))){
+   const report=existsSync(resolve(dir,'preview/accent-quality.json'))?json('preview/accent-quality.json'):null;
+   for(const [id,contract] of Object.entries(dungeonAccents)){
+    const item=m.items.find(x=>x.id===id),x=inputs.get(id)?.x,old=report?.rows?.find(r=>r.id===id);
+    if(!item||!x||!old){semantic.push({id,status:'PENDING',reason:'declared material feature or evidence missing'});continue;}
+    const samples=[auditMaterialAccent(x.low,1,contract),auditMaterialAccent(x.high,4,contract)],negatives=['flat','spill'].map(mode=>{
+      const low=alterMaterialAccent(x.low,1,contract,mode),high=alterMaterialAccent(x.high,4,contract,mode);
+      return {mode,samples:[auditMaterialAccent(low,1,contract),auditMaterialAccent(high,4,contract)],structuralScore:auditSceneProp({...x,low,high}).structuralScore};
+    });
+    const result={id,contract,sourceHashes:{low:sha(read(item.art1x)),high:sha(read(item.art4x))},status:'OBSERVED',samples,negatives,structuralScore:auditSceneProp(x).structuralScore};
+    const status=materialAccentStatus(result)==='OBSERVED'&&negatives.every(n=>n.structuralScore===100&&n.samples.every(s=>s.status==='FAIL'))&&exact(result,old)?'OBSERVED':'REVIEW';
+    semantic.push({id,status,oldFactsExact:exact(result,old),fresh:result});
+   }
+ }
  const semanticStatus=semantic.length?semantic.every(x=>x.status==='OBSERVED')?'OBSERVED':semantic.some(x=>x.status==='REVIEW')?'REVIEW':'PENDING':'NOT_APPLICABLE';
  const staticMs=performance.now()-start;
  // Source references of actual native kit, including reused real terrain, are frozen.
@@ -123,7 +138,7 @@ async function runBatch(name,root){
  }
  const rendered=[];
  for(const l of layouts){
-  const a=piece(l.off),b=piece(l.on),id=l.off.endsWith('atelier-off')?'atelier':l.off.endsWith('market-off')?'market':null;
+  const a=piece(l.off),b=piece(l.on),id=l.off.endsWith('atelier-off')?'atelier':l.off.endsWith('market-off')?'market':l.off.endsWith('vault-off')?'vault':l.off.endsWith('entry-off')?'entry':null;
   ok(id,'existing candidate layout not declared');
   const low=await pix(a),high=await pix(b),oldLow=await decoded(read('preview/'+id+'-off.png')),oldHigh=await decoded(read('preview/'+id+'-on.png'));
   ok(exact(low.data,oldLow.data)&&exact(high.data,oldHigh.data),'actual native rendered image historical mismatch');
@@ -136,7 +151,7 @@ async function runBatch(name,root){
    if(!same){changed++;if(bv[0]+bv[1]+bv[2]<av[0]+av[1]+av[2])darkened++;}
   }
   const row={name:id,dimensions:a.pixels,unchangedOpaqueObjectPixels:opaque,changedOpaqueObjectPixels:changedOpaque,changed,darkened,allPlacementsIdentical:true,independentShadowLayers:m.items.length*2};
-  ok(changed>1000&&darkened/changed>.99&&changedOpaque===0&&exact(row,nativePrior.layouts.find(x=>x.name===id)),'actual native shadow or historical layout mismatch');
+  ok(changed>1000&&darkened/changed>.99&&opaque>300&&changedOpaque===0&&exact(row,nativePrior.layouts.find(x=>x.name===id)),'actual native shadow or historical layout mismatch');
   rendered.push(row);
  }
  const nativeMs=performance.now()-nativeStart;ok([...hashes].every(([p,d])=>sha(readFileSync(p))===d),'source or historic evidence changed during run');
@@ -144,7 +159,7 @@ async function runBatch(name,root){
 }
 async function main(opts){
  const start=performance.now(),repo=realpathSync(process.cwd()),base=resolve(repo,'.verify/scene-production');mkdirSync(base,{recursive:true});ok(realpathSync(base)===base,'unsafe output root');const out=resolve(base,opts.run);ok(!existsSync(out),'run exists; choose new label');mkdirSync(out);ok(realpathSync(out)===out,'unsafe output');
- const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
+ const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
  try{
   const batches=[];for(const name of opts.batches)batches.push(await runBatch(name,resolve(repo,'art-source/scene-kit-v1')));
   ok(tools.every(([p,d])=>sha(safeRead(repo,p).bytes)===d),'checker source changed');
