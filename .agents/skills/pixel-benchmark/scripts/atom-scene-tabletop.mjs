@@ -11,5 +11,5 @@ export function auditTabletopSupport({id,host,polygon,foot,cast,contact,minimum=
 }
 export function tabletopSupportStatus(r){
  if(!r||r.status!=='OBSERVED'||!Array.isArray(r.hosts)||r.hosts.map(h=>h.name).join(',')!=='desk,sideboard')return 'PENDING';
- return r.hosts.every(h=>h.status==='OBSERVED'&&['meaningfulFoot','footOnSurface','castOnSurface','contactOnSurface'].every(k=>h.fields?.[k]===true)&&['foot','cast','contact'].every(k=>h.rows?.[k]?.total>=15&&h.rows[k].outside===0&&h.rows[k].unbacked===0)&&h.changed>20&&h.opaqueObjects>20&&h.changedOpaque===0&&h.negative?.status==='FAIL')?'OBSERVED':'PENDING';
+ return r.hosts.every(h=>h.status==='OBSERVED'&&['meaningfulFoot','footOnSurface','castOnSurface','contactOnSurface'].every(k=>h.fields?.[k]===true)&&['foot','cast','contact'].every(k=>h.rows?.[k]?.total>=15&&h.rows[k].outside===0&&h.rows[k].unbacked===0)&&h.changed>20&&h.opaqueObjects>20&&h.changedOpaque===0&&h.changedOutsideSurface===0&&h.negative?.status==='FAIL')?'OBSERVED':'PENDING';
 }

@@ -6,6 +6,7 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync,statSync} f
 import {resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
+import {auditThinAlpha,mutateThin,auditSourceAlpha,measuredThinAlpha} from './atom-scene-alpha-area.mjs';
 import {auditDetailSet,materialDetailStatus,dungeonMaterialDetails,perturbMaterialDetail} from './atom-scene-material-detail.mjs';
 import {auditMaterialAccent,materialAccentStatus,dungeonAccents,alterMaterialAccent} from './atom-scene-material-accent.mjs';
 import {auditSceneProp} from './atom-scene-prop.mjs';
@@ -134,6 +135,20 @@ async function runBatch(name,root){
     semantic.push({id,kind:'material-detail-v2',status,oldFactsExact:exact(result,old),fresh:result});
    }
  }
+ if(name==='dot-wild-ecology-v2'||inputs.has('dot-we-cattail-reeds')){
+  const file='preview/thin-coverage.json',old=existsSync(resolve(dir,file))?json(file):null,a=m.items.find(i=>i.id==='dot-we-cattail-reeds'),x=a?inputs.get(a.id)?.x:null;
+  if(!old||!a||!x||!existsSync(resolve(dir,'preview/cattail-reeds-original-low.png')))semantic.push({id:'dot-we-cattail-reeds',kind:'thin-alpha-area',status:'PENDING',reason:'declared thin coverage proof missing'});
+  else{
+   const historic=await decoded(read('preview/cattail-reeds-original-low.png')),sourceRows=[];
+   for(const item of m.items){
+    const bytes=read(item.source),atlas=await decoded(bytes),rawBytes=read(item.raw),raw=await decoded(rawBytes),[x0,y0,x1,y1]=item.sourceRect,w=x1-x0,h=y1-y0,c=createCanvas(w,h),g=c.getContext('2d');g.drawImage(atlas.canvas,x0,y0,w,h,0,0,w,h);
+    sourceRows.push({id:item.id,rawSha256:sha(rawBytes),sourceSha256:sha(bytes),...auditSourceAlpha({width:w,height:h,data:g.getImageData(0,0,w,h).data},raw,item.crop)});
+   }
+   const actual=auditThinAlpha(x.low,x.high),cases=[{mode:'first-lanczos',im:historic},...['erase','inflate'].map(mode=>({mode,im:mutateThin(x.low,x.high,mode)}))],negatives=cases.map(n=>({mode:n.mode,measurement:auditThinAlpha(n.im,x.high),structural:auditSceneProp({...x,low:n.im})}));
+   const result={schema:'scene-alpha-area-v1',scope:old.scope,id:a.id,status:'OBSERVED',sourceHashes:{low:sha(read(a.art1x)),high:sha(read(a.art4x)),originalLow:sha(read('preview/cattail-reeds-original-low.png')),atlas:sha(read(a.source))},actual,negatives,sourceRows};
+   const status=measuredThinAlpha(result)==='OBSERVED'&&sourceRows.every(r=>r.status==='OBSERVED')&&exact(result,old)?'OBSERVED':'REVIEW';semantic.push({id:a.id,kind:'thin-alpha-area',status,oldFactsExact:exact(result,old),fresh:result});
+  }
+ }
  const semanticStatus=semantic.length?semantic.every(x=>x.status==='OBSERVED')?'OBSERVED':semantic.some(x=>x.status==='REVIEW')?'REVIEW':'PENDING':'NOT_APPLICABLE';
  const staticMs=performance.now()-start;
  // Source references of actual native kit, including reused real terrain, are frozen.
@@ -150,7 +165,7 @@ async function runBatch(name,root){
  }
  const rendered=[];
  for(const l of layouts){
-  const a=piece(l.off),b=piece(l.on),id=l.off.endsWith('atelier-off')?'atelier':l.off.endsWith('market-off')?'market':l.off.endsWith('vault-off')?'vault':l.off.endsWith('entry-off')?'entry':null;
+  const a=piece(l.off),b=piece(l.on),id=l.off.endsWith('atelier-off')?'atelier':l.off.endsWith('market-off')?'market':l.off.endsWith('vault-off')?'vault':l.off.endsWith('entry-off')?'entry':l.off.endsWith('grove-off')?'grove':l.off.endsWith('trail-off')?'trail':null;
   ok(id,'existing candidate layout not declared');
   const low=await pix(a),high=await pix(b),oldLow=await decoded(read('preview/'+id+'-off.png')),oldHigh=await decoded(read('preview/'+id+'-on.png'));
   ok(exact(low.data,oldLow.data)&&exact(high.data,oldHigh.data),'actual native rendered image historical mismatch');
@@ -171,7 +186,7 @@ async function runBatch(name,root){
 }
 async function main(opts){
  const start=performance.now(),repo=realpathSync(process.cwd()),base=resolve(repo,'.verify/scene-production');mkdirSync(base,{recursive:true});ok(realpathSync(base)===base,'unsafe output root');const out=resolve(base,opts.run);ok(!existsSync(out),'run exists; choose new label');mkdirSync(out);ok(realpathSync(out)===out,'unsafe output');
- const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-detail.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
+ const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-alpha-area.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
  try{
   const batches=[];for(const name of opts.batches)batches.push(await runBatch(name,resolve(repo,'art-source/scene-kit-v1')));
   ok(tools.every(([p,d])=>sha(safeRead(repo,p).bytes)===d),'checker source changed');

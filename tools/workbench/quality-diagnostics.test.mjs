@@ -126,3 +126,21 @@ test('tabletop scene extension retains prior 48 rows and verifies actual host so
  const p=join(f.root,rel[6]),a=JSON.parse(readFileSync(p));a.rows.at(-1).surfaceSupport.hosts[0].negative.status='OBSERVED';writeFileSync(p,JSON.stringify(a));assert.equal(r.detail('props').total,48);
  }finally{f.clean();}
 });
+test('tabletop duplicate subpixel phases and mutated high-density outside-surface changes cannot retain green evidence',()=>{
+ const f=fixture();try{
+ const rel=['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/preview/aggregate-quality.json','dot-tabletop-props-v2/preview/aggregate-quality.json','dot-tabletop-props-v2/tea-service-4x.png','dot-interior-atoms-20270101/writing-desk-4x.png','dot-interior-atoms-20270101/cream-sideboard-4x.png','dot-tabletop-props-v2/tea-service-1x.png','dot-interior-atoms-20270101/writing-desk-1x.png','dot-interior-atoms-20270101/cream-sideboard-1x.png','dot-tabletop-props-v2/shadows/tea-service-cast-1x.png','dot-tabletop-props-v2/shadows/tea-service-contact-1x.png'].map(x=>'scene-kit-v1/'+x);
+ for(const p of rel){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const repo=diagnosticRepository(f.root),p=join(f.root,rel[6]),base=JSON.parse(readFileSync(p)),row=()=>repo.detail('props').rows.find(x=>x.id==='dot-tp-tea-service');assert.match(row().summary,/顶面支撑：通过/);
+ const dup=structuredClone(base);for(const x of dup.rows.at(-1).lowSupport)x.subpixel=Array(4).fill(x.subpixel[0]);writeFileSync(p,JSON.stringify(dup));assert.match(row().summary,/顶面支撑：PENDING/);
+ const spill=structuredClone(base);spill.rows.at(-1).surfaceSupport.hosts[0].changedOutsideSurface=1;writeFileSync(p,JSON.stringify(spill));assert.equal(repo.detail('props').total,48);
+ }finally{f.clean();}
+});
+test('thin foliage extension preserves 52 rows and requires exact source provenance for independent coverage',()=>{
+ const f=fixture();try{
+ const names=['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/preview/aggregate-quality.json','dot-tabletop-props-v2/preview/aggregate-quality.json','dot-wild-ecology-v2/preview/aggregate-quality.json',...['cattail-reeds-1x.png','cattail-reeds-4x.png','preview/cattail-reeds-original-low.png','source/wild-ecology.png'].map(f=>'dot-wild-ecology-v2/'+f)].map(x=>'scene-kit-v1/'+x);
+ for(const p of names){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const repo=diagnosticRepository(f.root),r=()=>repo.detail('props').rows.find(x=>x.id==='dot-we-cattail-reeds');assert.equal(repo.detail('props').total,56);assert.equal(repo.detail('props').failed,2);assert.equal(r().score,100);assert.match(r().summary,/细叶alpha覆盖 100.0%/);
+ const p=join(f.root,names[7]),v=JSON.parse(readFileSync(p));v.thinEvidence.actual.partialMAE=1;writeFileSync(p,JSON.stringify(v));assert.match(r().summary,/细叶alpha覆盖：PENDING/);assert.equal(r().score,100);
+ writeFileSync(p,readFileSync('art-source/'+names[7]));writeFileSync(join(f.root,names[8]),'wrong leaf source');assert.match(r().summary,/细叶alpha覆盖：PENDING/);
+ }finally{f.clean();}
+});

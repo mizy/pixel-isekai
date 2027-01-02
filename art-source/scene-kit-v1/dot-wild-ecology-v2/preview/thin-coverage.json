@@ -1,0 +1,289 @@
+{
+  "schema": "scene-alpha-area-v1",
+  "scope": "Own original transparency pack retention for four props and independently declared area-conserving thin-cattail sampling, not a universal raster style score",
+  "id": "dot-we-cattail-reeds",
+  "status": "OBSERVED",
+  "sourceHashes": {
+    "low": "f8cb38cefc3a8e117e426df78fa8565bd66cb78dc3a60cb141eb45774dc805f0",
+    "high": "189d0fee51d5b3dff8592bb6eb85fdaf2bfdde6b5e96c90a2415364cceb4107d",
+    "originalLow": "671dba5384ad7b8f13bcfd1b3a3c9e95cc83417b72c909d32eb96ab4248788e6",
+    "atlas": "5717964ddfe1d08587264d8f0453da351e4bb205f9e0fd2e81d7d33a01e0edcf"
+  },
+  "actual": {
+    "support": 1203,
+    "partial": 418,
+    "mae": 0.001060461591120237,
+    "partialMAE": 0.0013005441411014173,
+    "thinRetained": 1,
+    "massRatio": 1.0016194514212342,
+    "falseOpaque": 0,
+    "falseClear": 0,
+    "fields": {
+      "meaningfulThin": true,
+      "coverageError": true,
+      "thinSupport": true,
+      "mass": true
+    },
+    "status": "OBSERVED"
+  },
+  "negatives": [
+    {
+      "mode": "first-lanczos",
+      "measurement": {
+        "support": 1203,
+        "partial": 418,
+        "mae": 0.030198401056183054,
+        "partialMAE": 0.03929308565531479,
+        "thinRetained": 0.9760765550239234,
+        "massRatio": 1.0063893262336001,
+        "falseOpaque": 22,
+        "falseClear": 27,
+        "fields": {
+          "meaningfulThin": true,
+          "coverageError": false,
+          "thinSupport": false,
+          "mass": true
+        },
+        "status": "FAIL"
+      },
+      "structural": {
+        "id": "dot-we-cattail-reeds",
+        "mount": "ground",
+        "structuralScore": 80,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 93.8,
+        "anchorDelta": [
+          -0.5,
+          -0.25
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.31103515625,
+          "opaque": 0.1904296875,
+          "edge": 0,
+          "bbox": [
+            10,
+            6,
+            54,
+            57
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.238525390625,
+          "opaque": 0.19635009765625,
+          "edge": 0,
+          "bbox": [
+            9,
+            4.25,
+            54,
+            57.75
+          ]
+        },
+        "sourceSize": [
+          512,
+          606
+        ]
+      }
+    },
+    {
+      "mode": "erase",
+      "measurement": {
+        "support": 1203,
+        "partial": 418,
+        "mae": 0.09692211464802,
+        "partialMAE": 0.27718946430246744,
+        "thinRetained": 0,
+        "massRatio": 0.8553465789435544,
+        "falseOpaque": 0,
+        "falseClear": 0,
+        "fields": {
+          "meaningfulThin": true,
+          "coverageError": false,
+          "thinSupport": false,
+          "mass": false
+        },
+        "status": "FAIL"
+      },
+      "structural": {
+        "id": "dot-we-cattail-reeds",
+        "mount": "ground",
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": true,
+          "sourceNative": true
+        },
+        "alphaIoU": 99.62,
+        "anchorDelta": [
+          -0.5,
+          -0.25
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.202880859375,
+          "opaque": 0.191650390625,
+          "edge": 0,
+          "bbox": [
+            10,
+            6,
+            54,
+            57
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.238525390625,
+          "opaque": 0.19635009765625,
+          "edge": 0,
+          "bbox": [
+            9,
+            4.25,
+            54,
+            57.75
+          ]
+        },
+        "sourceSize": [
+          512,
+          606
+        ]
+      }
+    },
+    {
+      "mode": "inflate",
+      "measurement": {
+        "support": 1203,
+        "partial": 418,
+        "mae": 0.251759693902498,
+        "partialMAE": 0.7228105356975323,
+        "thinRetained": 1,
+        "massRatio": 1.3811179918185768,
+        "falseOpaque": 418,
+        "falseClear": 0,
+        "fields": {
+          "meaningfulThin": true,
+          "coverageError": false,
+          "thinSupport": true,
+          "mass": false
+        },
+        "status": "FAIL"
+      },
+      "structural": {
+        "id": "dot-we-cattail-reeds",
+        "mount": "ground",
+        "structuralScore": 80,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 65,
+        "anchorDelta": [
+          -0.5,
+          -0.25
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.304931640625,
+          "opaque": 0.293701171875,
+          "edge": 0,
+          "bbox": [
+            9,
+            4,
+            54,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.238525390625,
+          "opaque": 0.19635009765625,
+          "edge": 0,
+          "bbox": [
+            9,
+            4.25,
+            54,
+            57.75
+          ]
+        },
+        "sourceSize": [
+          512,
+          606
+        ]
+      }
+    }
+  ],
+  "sourceRows": [
+    {
+      "id": "dot-we-redcap-cluster",
+      "rawSha256": "cafcb7b63271eacaf9cf48febc88d8f4404776f14b7734c6cbd1cff6d4c842bc",
+      "sourceSha256": "5717964ddfe1d08587264d8f0453da351e4bb205f9e0fd2e81d7d33a01e0edcf",
+      "originalOpaque": 139262,
+      "removed": 0,
+      "added": 0,
+      "retention": 1,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "dot-we-moonbell-flowers",
+      "rawSha256": "8d488aaa8b867ce3fba8e843816c52a385f034ad87141c1eb0c7f4b1f1733ee5",
+      "sourceSha256": "5717964ddfe1d08587264d8f0453da351e4bb205f9e0fd2e81d7d33a01e0edcf",
+      "originalOpaque": 105540,
+      "removed": 0,
+      "added": 0,
+      "retention": 1,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "dot-we-cattail-reeds",
+      "rawSha256": "6faf6812e01fc5c1aff90070c1ede6c41478c3c5676622c3efe636a3625d1f06",
+      "sourceSha256": "5717964ddfe1d08587264d8f0453da351e4bb205f9e0fd2e81d7d33a01e0edcf",
+      "originalOpaque": 103161,
+      "removed": 34,
+      "added": 0,
+      "retention": 0.9996704180843535,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "dot-we-moss-fallen-log",
+      "rawSha256": "516eed7569488d48fe965d01ca2dfd5ecf9fa3cc4565aed53a29631914918277",
+      "sourceSha256": "5717964ddfe1d08587264d8f0453da351e4bb205f9e0fd2e81d7d33a01e0edcf",
+      "originalOpaque": 128272,
+      "removed": 0,
+      "added": 0,
+      "retention": 1,
+      "status": "OBSERVED"
+    }
+  ]
+}
