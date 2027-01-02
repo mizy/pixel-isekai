@@ -1,0 +1,627 @@
+{
+  "monster": "cave_bat",
+  "rigExact": true,
+  "atlasHash": "d9d2544b6dd8418e6e153c40abc3feedad43f702efedf5c9fc820f3936a460f1",
+  "sourceHash": "4e7cdb9096525a634956bdaa1547a08a1f3197bf7a6baebe2faa2bce91259386",
+  "frames": 1400,
+  "bodyOnly": true,
+  "parts": [
+    {
+      "id": "shadow",
+      "old": {
+        "left": 48,
+        "top": 71,
+        "right": 111,
+        "bottom": 88,
+        "n": 948
+      },
+      "next": {
+        "left": 48,
+        "top": 71,
+        "right": 111,
+        "bottom": 88,
+        "n": 948
+      },
+      "maxShift": 0,
+      "coverage": 1,
+      "geometryScore": 100,
+      "pass": true
+    },
+    {
+      "id": "wing",
+      "old": {
+        "left": 76,
+        "top": 52,
+        "right": 123,
+        "bottom": 99,
+        "n": 1470
+      },
+      "next": {
+        "left": 76,
+        "top": 52,
+        "right": 123,
+        "bottom": 99,
+        "n": 1149
+      },
+      "maxShift": 0,
+      "coverage": 0.7816326530612245,
+      "geometryScore": 95.63,
+      "pass": true
+    },
+    {
+      "id": "sail",
+      "old": {
+        "left": 72,
+        "top": 64,
+        "right": 127,
+        "bottom": 119,
+        "n": 1690
+      },
+      "next": {
+        "left": 72,
+        "top": 64,
+        "right": 127,
+        "bottom": 119,
+        "n": 1683
+      },
+      "maxShift": 0,
+      "coverage": 0.9958579881656805,
+      "geometryScore": 99.92,
+      "pass": true
+    },
+    {
+      "id": "fur",
+      "old": {
+        "left": 60,
+        "top": 60,
+        "right": 99,
+        "bottom": 107,
+        "n": 1472
+      },
+      "next": {
+        "left": 60,
+        "top": 60,
+        "right": 99,
+        "bottom": 107,
+        "n": 1323
+      },
+      "maxShift": 0,
+      "coverage": 0.8987771739130435,
+      "geometryScore": 97.98,
+      "pass": true
+    },
+    {
+      "id": "ear",
+      "old": {
+        "left": 68,
+        "top": 44,
+        "right": 95,
+        "bottom": 83,
+        "n": 790
+      },
+      "next": {
+        "left": 68,
+        "top": 44,
+        "right": 95,
+        "bottom": 83,
+        "n": 698
+      },
+      "maxShift": 0,
+      "coverage": 0.8835443037974684,
+      "geometryScore": 97.67,
+      "pass": true
+    },
+    {
+      "id": "face",
+      "old": {
+        "left": 56,
+        "top": 60,
+        "right": 103,
+        "bottom": 103,
+        "n": 1660
+      },
+      "next": {
+        "left": 56,
+        "top": 60,
+        "right": 103,
+        "bottom": 103,
+        "n": 1483
+      },
+      "maxShift": 0,
+      "coverage": 0.8933734939759036,
+      "geometryScore": 97.87,
+      "pass": true
+    },
+    {
+      "id": "profile",
+      "old": {
+        "left": 56,
+        "top": 60,
+        "right": 107,
+        "bottom": 103,
+        "n": 1733
+      },
+      "next": {
+        "left": 56,
+        "top": 60,
+        "right": 107,
+        "bottom": 103,
+        "n": 1481
+      },
+      "maxShift": 0,
+      "coverage": 0.8545874206578188,
+      "geometryScore": 97.09,
+      "pass": true
+    },
+    {
+      "id": "back",
+      "old": {
+        "left": 56,
+        "top": 60,
+        "right": 103,
+        "bottom": 103,
+        "n": 1660
+      },
+      "next": {
+        "left": 56,
+        "top": 60,
+        "right": 103,
+        "bottom": 103,
+        "n": 1448
+      },
+      "maxShift": 0,
+      "coverage": 0.8722891566265061,
+      "geometryScore": 97.45,
+      "pass": true
+    },
+    {
+      "id": "headSE",
+      "old": {
+        "left": 56,
+        "top": 58,
+        "right": 103,
+        "bottom": 102,
+        "n": 1672
+      },
+      "next": {
+        "left": 56,
+        "top": 58,
+        "right": 103,
+        "bottom": 102,
+        "n": 1536
+      },
+      "maxShift": 0,
+      "coverage": 0.9186602870813397,
+      "geometryScore": 98.37,
+      "pass": true
+    },
+    {
+      "id": "headNE",
+      "old": {
+        "left": 57,
+        "top": 58,
+        "right": 103,
+        "bottom": 102,
+        "n": 1603
+      },
+      "next": {
+        "left": 57,
+        "top": 58,
+        "right": 103,
+        "bottom": 102,
+        "n": 1416
+      },
+      "maxShift": 0,
+      "coverage": 0.8833437305053026,
+      "geometryScore": 97.67,
+      "pass": true
+    }
+  ],
+  "minIoU": 0.834983498349835,
+  "minRatio": 0.9042834479111581,
+  "maxRatio": 0.9830508474576272,
+  "empty": 0,
+  "border": 0,
+  "nonfinite": 0,
+  "negative": {
+    "removed": "wing",
+    "changedPixels": 1718,
+    "lostPixels": 1718,
+    "detected": true
+  },
+  "groups": [
+    {
+      "dir": "down",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.8496993987975952,
+      "minRatio": 0.9121552604698672
+    },
+    {
+      "dir": "down",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8496993987975952,
+      "minRatio": 0.9121552604698672
+    },
+    {
+      "dir": "down",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.834983498349835,
+      "minRatio": 0.9083094555873925
+    },
+    {
+      "dir": "down",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.8524173027989822,
+      "minRatio": 0.9275286757038582
+    },
+    {
+      "dir": "down",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8598858329008822,
+      "minRatio": 0.9271488469601677
+    },
+    {
+      "dir": "down",
+      "clip": "hover_turn",
+      "frames": 60,
+      "minIoU": 0.8465712876171683,
+      "minRatio": 0.9077471967380224
+    },
+    {
+      "dir": "down",
+      "clip": "death",
+      "frames": 32,
+      "minIoU": 0.8638211382113821,
+      "minRatio": 0.9253024723829564
+    },
+    {
+      "dir": "se",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.8615145228215768,
+      "minRatio": 0.9264626945786366
+    },
+    {
+      "dir": "se",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8615145228215768,
+      "minRatio": 0.9264626945786366
+    },
+    {
+      "dir": "se",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.8637820512820513,
+      "minRatio": 0.9369171695008228
+    },
+    {
+      "dir": "se",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.8675847457627118,
+      "minRatio": 0.9375345494748479
+    },
+    {
+      "dir": "se",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8675847457627118,
+      "minRatio": 0.9369517543859649
+    },
+    {
+      "dir": "se",
+      "clip": "hover_turn",
+      "frames": 60,
+      "minIoU": 0.8612987012987013,
+      "minRatio": 0.925067385444744
+    },
+    {
+      "dir": "se",
+      "clip": "death",
+      "frames": 32,
+      "minIoU": 0.8675847457627118,
+      "minRatio": 0.9363233665559247
+    },
+    {
+      "dir": "right",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.8465712876171683,
+      "minRatio": 0.9165813715455476
+    },
+    {
+      "dir": "right",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8465712876171683,
+      "minRatio": 0.9165813715455476
+    },
+    {
+      "dir": "right",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.838840874428063,
+      "minRatio": 0.9042834479111581
+    },
+    {
+      "dir": "right",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.8601716304896517,
+      "minRatio": 0.9266770670826833
+    },
+    {
+      "dir": "right",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8626956082786471,
+      "minRatio": 0.9281183932346723
+    },
+    {
+      "dir": "right",
+      "clip": "hover_turn",
+      "frames": 60,
+      "minIoU": 0.8510956175298805,
+      "minRatio": 0.9111791730474732
+    },
+    {
+      "dir": "right",
+      "clip": "death",
+      "frames": 32,
+      "minIoU": 0.8626956082786471,
+      "minRatio": 0.9325313807531381
+    },
+    {
+      "dir": "ne",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.8676227247655819,
+      "minRatio": 0.9359634076615209
+    },
+    {
+      "dir": "ne",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8676227247655819,
+      "minRatio": 0.9359634076615209
+    },
+    {
+      "dir": "ne",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.8520578420467185,
+      "minRatio": 0.9269988412514485
+    },
+    {
+      "dir": "ne",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.8692737430167597,
+      "minRatio": 0.9388920616790406
+    },
+    {
+      "dir": "ne",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8685368536853685,
+      "minRatio": 0.9388920616790406
+    },
+    {
+      "dir": "ne",
+      "clip": "hover_turn",
+      "frames": 60,
+      "minIoU": 0.8652482269503546,
+      "minRatio": 0.9345579793340988
+    },
+    {
+      "dir": "ne",
+      "clip": "death",
+      "frames": 32,
+      "minIoU": 0.8753447324875896,
+      "minRatio": 0.9306666666666666
+    },
+    {
+      "dir": "up",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.8491983967935872,
+      "minRatio": 0.9116445352400409
+    },
+    {
+      "dir": "up",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8491983967935872,
+      "minRatio": 0.9116445352400409
+    },
+    {
+      "dir": "up",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.834983498349835,
+      "minRatio": 0.9077363896848137
+    },
+    {
+      "dir": "up",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.8534351145038168,
+      "minRatio": 0.9280500521376434
+    },
+    {
+      "dir": "up",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8593668915412558,
+      "minRatio": 0.9271488469601677
+    },
+    {
+      "dir": "up",
+      "clip": "hover_turn",
+      "frames": 60,
+      "minIoU": 0.8465526179367548,
+      "minRatio": 0.9154279856483855
+    },
+    {
+      "dir": "up",
+      "clip": "death",
+      "frames": 32,
+      "minIoU": 0.8644931227712684,
+      "minRatio": 0.9253024723829564
+    },
+    {
+      "dir": "nw",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.8676227247655819,
+      "minRatio": 0.9359634076615209
+    },
+    {
+      "dir": "nw",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8676227247655819,
+      "minRatio": 0.9359634076615209
+    },
+    {
+      "dir": "nw",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.8520578420467185,
+      "minRatio": 0.9269988412514485
+    },
+    {
+      "dir": "nw",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.8692737430167597,
+      "minRatio": 0.9388920616790406
+    },
+    {
+      "dir": "nw",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8685368536853685,
+      "minRatio": 0.9388920616790406
+    },
+    {
+      "dir": "nw",
+      "clip": "hover_turn",
+      "frames": 60,
+      "minIoU": 0.8652482269503546,
+      "minRatio": 0.9345579793340988
+    },
+    {
+      "dir": "nw",
+      "clip": "death",
+      "frames": 32,
+      "minIoU": 0.8753447324875896,
+      "minRatio": 0.9306666666666666
+    },
+    {
+      "dir": "left",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.8465712876171683,
+      "minRatio": 0.9165813715455476
+    },
+    {
+      "dir": "left",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8465712876171683,
+      "minRatio": 0.9165813715455476
+    },
+    {
+      "dir": "left",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.838840874428063,
+      "minRatio": 0.9042834479111581
+    },
+    {
+      "dir": "left",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.8601716304896517,
+      "minRatio": 0.9266770670826833
+    },
+    {
+      "dir": "left",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8626956082786471,
+      "minRatio": 0.9281183932346723
+    },
+    {
+      "dir": "left",
+      "clip": "hover_turn",
+      "frames": 60,
+      "minIoU": 0.8510956175298805,
+      "minRatio": 0.9111791730474732
+    },
+    {
+      "dir": "left",
+      "clip": "death",
+      "frames": 32,
+      "minIoU": 0.8626956082786471,
+      "minRatio": 0.9330543933054394
+    },
+    {
+      "dir": "sw",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.8615145228215768,
+      "minRatio": 0.9264626945786366
+    },
+    {
+      "dir": "sw",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8615145228215768,
+      "minRatio": 0.9264626945786366
+    },
+    {
+      "dir": "sw",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.8637820512820513,
+      "minRatio": 0.9369171695008228
+    },
+    {
+      "dir": "sw",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.8675847457627118,
+      "minRatio": 0.9375345494748479
+    },
+    {
+      "dir": "sw",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8675847457627118,
+      "minRatio": 0.9369517543859649
+    },
+    {
+      "dir": "sw",
+      "clip": "hover_turn",
+      "frames": 60,
+      "minIoU": 0.8612987012987013,
+      "minRatio": 0.925067385444744
+    },
+    {
+      "dir": "sw",
+      "clip": "death",
+      "frames": 32,
+      "minIoU": 0.8675847457627118,
+      "minRatio": 0.9363233665559247
+    }
+  ],
+  "pass": true
+}

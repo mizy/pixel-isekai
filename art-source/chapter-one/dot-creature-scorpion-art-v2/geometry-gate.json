@@ -1,0 +1,571 @@
+{
+  "monster": "cave_scorpion",
+  "rigExact": true,
+  "atlasHash": "f93061fd706e933d44ae0f3c9a05554e10e2580b8594a26f7805cad995466b62",
+  "sourceHash": "a6daec722dda8f80bc25feb05602f8c872b396a10a1f5dd13ccc33b4628dbc85",
+  "frames": 952,
+  "bodyOnly": true,
+  "parts": [
+    {
+      "id": "shadow",
+      "old": {
+        "left": 48,
+        "top": 71,
+        "right": 111,
+        "bottom": 88,
+        "n": 948
+      },
+      "next": {
+        "left": 48,
+        "top": 71,
+        "right": 111,
+        "bottom": 88,
+        "n": 948
+      },
+      "maxShift": 0,
+      "coverage": 1,
+      "geometryScore": 100,
+      "pass": true
+    },
+    {
+      "id": "shell",
+      "old": {
+        "left": 56,
+        "top": 60,
+        "right": 103,
+        "bottom": 99,
+        "n": 1634
+      },
+      "next": {
+        "left": 56,
+        "top": 60,
+        "right": 103,
+        "bottom": 99,
+        "n": 1451
+      },
+      "maxShift": 0,
+      "coverage": 0.8880048959608323,
+      "geometryScore": 97.76,
+      "pass": true
+    },
+    {
+      "id": "face",
+      "old": {
+        "left": 56,
+        "top": 60,
+        "right": 103,
+        "bottom": 103,
+        "n": 1682
+      },
+      "next": {
+        "left": 56,
+        "top": 60,
+        "right": 103,
+        "bottom": 103,
+        "n": 1428
+      },
+      "maxShift": 0,
+      "coverage": 0.8489892984542212,
+      "geometryScore": 96.98,
+      "pass": true
+    },
+    {
+      "id": "profile",
+      "old": {
+        "left": 56,
+        "top": 60,
+        "right": 111,
+        "bottom": 99,
+        "n": 1685
+      },
+      "next": {
+        "left": 56,
+        "top": 60,
+        "right": 111,
+        "bottom": 99,
+        "n": 1516
+      },
+      "maxShift": 0,
+      "coverage": 0.8997032640949555,
+      "geometryScore": 97.99,
+      "pass": true
+    },
+    {
+      "id": "leg",
+      "old": {
+        "left": 76,
+        "top": 72,
+        "right": 111,
+        "bottom": 99,
+        "n": 440
+      },
+      "next": {
+        "left": 76,
+        "top": 72,
+        "right": 111,
+        "bottom": 99,
+        "n": 428
+      },
+      "maxShift": 0,
+      "coverage": 0.9727272727272728,
+      "geometryScore": 99.45,
+      "pass": true
+    },
+    {
+      "id": "claw",
+      "old": {
+        "left": 76,
+        "top": 60,
+        "right": 119,
+        "bottom": 95,
+        "n": 1064
+      },
+      "next": {
+        "left": 76,
+        "top": 60,
+        "right": 119,
+        "bottom": 95,
+        "n": 1126
+      },
+      "maxShift": 0,
+      "coverage": 1.0582706766917294,
+      "geometryScore": 98.83,
+      "pass": true
+    },
+    {
+      "id": "tail",
+      "old": {
+        "left": 67,
+        "top": 67,
+        "right": 140,
+        "bottom": 92,
+        "n": 1766
+      },
+      "next": {
+        "left": 67,
+        "top": 67,
+        "right": 140,
+        "bottom": 92,
+        "n": 1685
+      },
+      "maxShift": 0,
+      "coverage": 0.9541336353340883,
+      "geometryScore": 99.08,
+      "pass": true
+    },
+    {
+      "id": "needle",
+      "old": {
+        "left": 72,
+        "top": 64,
+        "right": 139,
+        "bottom": 95,
+        "n": 1284
+      },
+      "next": {
+        "left": 72,
+        "top": 64,
+        "right": 139,
+        "bottom": 95,
+        "n": 1135
+      },
+      "maxShift": 0,
+      "coverage": 0.8839563862928349,
+      "geometryScore": 97.68,
+      "pass": true
+    },
+    {
+      "id": "headSE",
+      "old": {
+        "left": 54,
+        "top": 59,
+        "right": 105,
+        "bottom": 103,
+        "n": 1817
+      },
+      "next": {
+        "left": 54,
+        "top": 59,
+        "right": 105,
+        "bottom": 103,
+        "n": 1625
+      },
+      "maxShift": 0,
+      "coverage": 0.8943313153549808,
+      "geometryScore": 97.89,
+      "pass": true
+    },
+    {
+      "id": "headNE",
+      "old": {
+        "left": 55,
+        "top": 60,
+        "right": 105,
+        "bottom": 101,
+        "n": 1775
+      },
+      "next": {
+        "left": 55,
+        "top": 60,
+        "right": 105,
+        "bottom": 101,
+        "n": 1640
+      },
+      "maxShift": 0,
+      "coverage": 0.923943661971831,
+      "geometryScore": 98.48,
+      "pass": true
+    }
+  ],
+  "minIoU": 0.8822418136020151,
+  "minRatio": 0.934596577017115,
+  "maxRatio": 0.9898283534647171,
+  "empty": 0,
+  "border": 0,
+  "nonfinite": 0,
+  "negative": {
+    "removed": "tail",
+    "changedPixels": 911,
+    "lostPixels": 911,
+    "detected": true
+  },
+  "groups": [
+    {
+      "dir": "down",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.9025974025974026,
+      "minRatio": 0.9561752988047809
+    },
+    {
+      "dir": "down",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8952328159645233,
+      "minRatio": 0.9455388180764774
+    },
+    {
+      "dir": "down",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.9024532710280374,
+      "minRatio": 0.9519625073227885
+    },
+    {
+      "dir": "down",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.9028230184581976,
+      "minRatio": 0.9501449275362319
+    },
+    {
+      "dir": "down",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8995656894679696,
+      "minRatio": 0.9646464646464646
+    },
+    {
+      "dir": "down",
+      "clip": "death",
+      "frames": 36,
+      "minIoU": 0.9017094017094017,
+      "minRatio": 0.9608062709966405
+    },
+    {
+      "dir": "se",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.8997333333333334,
+      "minRatio": 0.9672767609539656
+    },
+    {
+      "dir": "se",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8932874354561101,
+      "minRatio": 0.9571830985915493
+    },
+    {
+      "dir": "se",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.8945634266886326,
+      "minRatio": 0.9513574660633484
+    },
+    {
+      "dir": "se",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.8963172804532578,
+      "minRatio": 0.9517045454545454
+    },
+    {
+      "dir": "se",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8973384030418251,
+      "minRatio": 0.9615819209039548
+    },
+    {
+      "dir": "se",
+      "clip": "death",
+      "frames": 36,
+      "minIoU": 0.8963675213675214,
+      "minRatio": 0.9621087314662273
+    },
+    {
+      "dir": "right",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.8822418136020151,
+      "minRatio": 0.9510443864229765
+    },
+    {
+      "dir": "right",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8847352024922118,
+      "minRatio": 0.9555273189326556
+    },
+    {
+      "dir": "right",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.886107634543179,
+      "minRatio": 0.949550794747754
+    },
+    {
+      "dir": "right",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.894070619586942,
+      "minRatio": 0.9555698647778493
+    },
+    {
+      "dir": "right",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8928128872366791,
+      "minRatio": 0.9595894804361771
+    },
+    {
+      "dir": "right",
+      "clip": "death",
+      "frames": 36,
+      "minIoU": 0.8860103626943006,
+      "minRatio": 0.9541469993256911
+    },
+    {
+      "dir": "ne",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.9139270771069934,
+      "minRatio": 0.9542124542124543
+    },
+    {
+      "dir": "ne",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.9036442248301421,
+      "minRatio": 0.9432534678436317
+    },
+    {
+      "dir": "ne",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.9090382387022016,
+      "minRatio": 0.9576427255985267
+    },
+    {
+      "dir": "ne",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.912759643916914,
+      "minRatio": 0.9532307692307692
+    },
+    {
+      "dir": "ne",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.9155609167671894,
+      "minRatio": 0.9564417177914111
+    },
+    {
+      "dir": "ne",
+      "clip": "death",
+      "frames": 36,
+      "minIoU": 0.9044347282948157,
+      "minRatio": 0.9525569932224276
+    },
+    {
+      "dir": "up",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.9109243697478991,
+      "minRatio": 0.9489262913522926
+    },
+    {
+      "dir": "up",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8906810035842294,
+      "minRatio": 0.934596577017115
+    },
+    {
+      "dir": "up",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.9085648148148148,
+      "minRatio": 0.9463741620962828
+    },
+    {
+      "dir": "up",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.9065573770491804,
+      "minRatio": 0.9489262913522926
+    },
+    {
+      "dir": "up",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.9107344632768362,
+      "minRatio": 0.9420989143546441
+    },
+    {
+      "dir": "up",
+      "clip": "death",
+      "frames": 36,
+      "minIoU": 0.8902925531914894,
+      "minRatio": 0.9489262913522926
+    },
+    {
+      "dir": "nw",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.9139270771069934,
+      "minRatio": 0.9542124542124543
+    },
+    {
+      "dir": "nw",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.9036442248301421,
+      "minRatio": 0.9432534678436317
+    },
+    {
+      "dir": "nw",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.9090382387022016,
+      "minRatio": 0.9576427255985267
+    },
+    {
+      "dir": "nw",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.912759643916914,
+      "minRatio": 0.9532307692307692
+    },
+    {
+      "dir": "nw",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.9155609167671894,
+      "minRatio": 0.9564417177914111
+    },
+    {
+      "dir": "nw",
+      "clip": "death",
+      "frames": 36,
+      "minIoU": 0.9044347282948157,
+      "minRatio": 0.9525569932224276
+    },
+    {
+      "dir": "left",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.8822418136020151,
+      "minRatio": 0.9510443864229765
+    },
+    {
+      "dir": "left",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8847352024922118,
+      "minRatio": 0.9555273189326556
+    },
+    {
+      "dir": "left",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.886107634543179,
+      "minRatio": 0.949550794747754
+    },
+    {
+      "dir": "left",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.894070619586942,
+      "minRatio": 0.9555698647778493
+    },
+    {
+      "dir": "left",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8928128872366791,
+      "minRatio": 0.9595894804361771
+    },
+    {
+      "dir": "left",
+      "clip": "death",
+      "frames": 36,
+      "minIoU": 0.8860103626943006,
+      "minRatio": 0.9541469993256911
+    },
+    {
+      "dir": "sw",
+      "clip": "idle",
+      "frames": 16,
+      "minIoU": 0.8997333333333334,
+      "minRatio": 0.9672767609539656
+    },
+    {
+      "dir": "sw",
+      "clip": "walk",
+      "frames": 16,
+      "minIoU": 0.8932874354561101,
+      "minRatio": 0.9571830985915493
+    },
+    {
+      "dir": "sw",
+      "clip": "windup",
+      "frames": 17,
+      "minIoU": 0.8945634266886326,
+      "minRatio": 0.9513574660633484
+    },
+    {
+      "dir": "sw",
+      "clip": "attack",
+      "frames": 17,
+      "minIoU": 0.8963172804532578,
+      "minRatio": 0.9517045454545454
+    },
+    {
+      "dir": "sw",
+      "clip": "hurt",
+      "frames": 17,
+      "minIoU": 0.8973384030418251,
+      "minRatio": 0.9615819209039548
+    },
+    {
+      "dir": "sw",
+      "clip": "death",
+      "frames": 36,
+      "minIoU": 0.8963675213675214,
+      "minRatio": 0.9621087314662273
+    }
+  ],
+  "pass": true
+}
