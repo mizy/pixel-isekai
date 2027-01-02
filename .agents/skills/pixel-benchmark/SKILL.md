@@ -9,6 +9,8 @@ description: 为《像素尽头》创建、运行或审查游戏能力 Benchmark
 
 原子部件和表情质量用 [画面专项](references/atoms.md)，执行 `pnpm benchmark atoms <批次名>`。
 
+场景组件使用 `pnpm benchmark scenes <新批名>`。完整参数、独立参考、装配与 WebGPU 压测见[场景组件 Benchmark](../pixel-art-factory/references/scene-benchmark.md)。
+
 ## 选择范围
 
 ```sh

@@ -1,6 +1,9 @@
 import {rulesDigest} from '../../../../scripts/simulation/evidence.mjs';
 import { runSuite } from './runner.mjs';
-if (process.argv[2] === "atoms") {
+if (process.argv[2] === "scenes") {
+  const {runScenes}=await import("./scenes.mjs");
+  await runScenes(process.argv.slice(3));
+} else if (process.argv[2] === "atoms") {
   const { benchmarkAtoms } = await import("./atoms.mjs");
   const [name, ...options] = process.argv.slice(3);
   let profile='quick',targets=[],gate=false,cache=false,bodyScope=['male','female'];

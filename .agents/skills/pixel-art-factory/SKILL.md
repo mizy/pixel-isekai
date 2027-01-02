@@ -26,6 +26,10 @@ description: 为《像素尽头》制作和验收高清 2D 实时骨骼动画、
 | 武器与附件 | [握点、转台、Blender](references/weapon.md) | [equipment](templates/equipment.json) |
 | 场景纹理与地块 | [环境](references/environment.md) | [environment](templates/environment.json) |
 
+## 场景组件制作与验收
+
+制作场景原子、组合物件、预制体或场景动效时，先读[场景组件 Benchmark P0–P1](references/scene-benchmark.md)。冻结独立标准原画与逻辑挂点，保留可替换的独立部件和阴影，再用 Scene Kit 重新装配。制作与返修后运行 `pnpm benchmark scenes <新批名> --batch=<批次>`，提交验收前加 `--p1 --gate`。对照经确认原画时提供 `--standard=<标准文件> --lpips`。检查双密度、错误换件、错层负例、差异热图、游戏空间、天气、动效和千件同屏证据。缺证据保持 PENDING，禁止将历史图复现、局部得分或不同设计间的比较当作整体验收。
+
 ## 生产一批
 
 复制模板到工作配方，路径相对项目根目录。每次使用新批名。以下示例只生产信使，省略条目 ID 会选中整份配方。

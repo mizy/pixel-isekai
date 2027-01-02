@@ -1,5 +1,7 @@
 # 场景工厂目标架构
 
+制作或替换组件时执行[场景组件 Benchmark P0–P1](../../.agents/skills/pixel-art-factory/references/scene-benchmark.md)，区分原画还原、历史回放与实际游戏渲染。
+
 AI 负责配方、批量生产、布局和返修。人通过场景工厂看单体，通过地图工厂看组合，决定哪些版本可以进入资源库。正式游戏只读已登记资源，候选不覆盖地图、存档或运行时图集。
 
 ```mermaid

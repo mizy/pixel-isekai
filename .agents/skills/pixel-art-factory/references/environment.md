@@ -1,5 +1,7 @@
 # 场景与纹理
 
+静态物件和场景装配开始前按[场景组件 Benchmark](scene-benchmark.md)建标准，组合与返修后分别执行 P0 和 P1。
+
 [配方样例](../templates/environment.json)
 
 - `texture` 原样接收 PNG 或 WebP。w、h 是单格原图像素，cols、rows 默认 1，最多四行。anchor 以单格左上为原点，density 为每单位逻辑像素所用纹理像素。origin 记录来源。参考 batch.json 中的醉月鹿吧台。源图不做强制色阶截断或透明度二值化。相同类别采用统一正交俯视方向，主光左上，暖色受光与冷色遮蔽，暗部保留材质差异。使用同一项目实景作为比较基准。
