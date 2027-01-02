@@ -23,7 +23,7 @@ const { drawSkin } = await load('animation');
 const out = '.verify/luna-review/';
 mkdirSync(out, { recursive: true });
 const art = await loadImage('art-source/characters/luna/standing/concept.png');
-const w = 320,
+const w = 440,
   h = 850,
   ctx = (width = w, height = h) => createCanvas(width, height).getContext('2d');
 const cell = (id) => residentLooks.find((x) => x.actorId === id).cell;
@@ -66,8 +66,8 @@ for (const [i, dir] of ['down', 'se', 'right', 'ne', 'up'].entries()) {
   const g = ctx(),
     ref = ctx();
   const mid = [228, 571, 895, 1216, 1546][i];
-  ref.drawImage(art, 160 - mid, 0);
-  const rig = sample('luna', i, 160, 834, 27);
+  ref.drawImage(art, mid - 160, 0, 320, h, w / 2 - 160, 0, 320, h);
+  const rig = sample('luna', i, w / 2, 834, 27);
   drawSkin(g, rig);
   const a = ref.getImageData(0, 0, w, h).data,
     b = g.getImageData(0, 0, w, h).data,
@@ -77,7 +77,7 @@ for (const [i, dir] of ['down', 'se', 'right', 'ne', 'up'].entries()) {
   for (let k = 0; k < a.length; k += 4) {
     const y = Math.floor(k / (4 * w));
     const original =
-      y < 834 &&
+      a[k + 3] >= 128 && y < 834 &&
       (Math.max(a[k], a[k + 1], a[k + 2]) - Math.min(a[k], a[k + 1], a[k + 2]) > 26 ||
         Math.max(a[k], a[k + 1], a[k + 2]) < 132);
     const actual = b[k + 3] >= 128;
@@ -106,15 +106,15 @@ save(diff, 'diff');
 console.log(metrics);
 const ids = ['mira', 'luna', 'rosa'],
   names = ['米拉', '露娜', '罗莎'];
-const lineup = ctx(990, 525);
+const lineup = ctx(990, 590);
 panel(lineup);
 for (const [i, id] of ids.entries()) {
   const x = 165 + 330 * i,
-    r = sample(id, 0, x, 451, 12);
-  const face = ctx(990, 525);
+    r = sample(id, 0, x, 520, 14);
+  const face = ctx(990, 590);
   drawSkin(face, { ...r, layers: r.layers.filter((l) => l.name === 'head') });
-  const data = face.getImageData(0, 0, 990, 525).data;
-  let top = 525,
+  const data = face.getImageData(0, 0, 990, 590).data;
+  let top = 590,
     end = 0;
   for (let k = 3; k < data.length; k += 4)
     if (data[k] >= 128) {
@@ -123,16 +123,16 @@ for (const [i, id] of ids.entries()) {
       end = Math.max(end, y);
     }
   const height = end - top + 1,
-    ratio = (451 - top) / height;
-  metrics[id] = { height, crownToFloor: 451 - top, ratio: +ratio.toFixed(2) };
+    ratio = (520 - top) / height;
+  metrics[id] = { height, crownToFloor: 520 - top, ratio: +ratio.toFixed(2) };
   drawSkin(lineup, r);
   lineup.fillStyle = '#79d8ca';
-  for (let j = top; j < 451; j += height) {
+  for (let j = top; j < 520; j += height) {
     lineup.fillRect(x - 125, j, 16, 2);
-    lineup.fillRect(x - 125, j, 1, Math.min(height, 451 - j));
+    lineup.fillRect(x - 125, j, 1, Math.min(height, 520 - j));
   }
-  lineup.fillRect(0, 451, 990, 1);
-  label(lineup, names[i] + '   ' + ratio.toFixed(2) + ' 头身', x - 87, 496, 22);
+  lineup.fillRect(0, 520, 990, 1);
+  label(lineup, names[i] + '   ' + ratio.toFixed(2) + ' 头身', x - 87, 566, 22);
 }
 save(lineup, 'lineup');
 writeFileSync(out + 'metrics.json', JSON.stringify(metrics, null, 2) + '\n');

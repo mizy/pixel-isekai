@@ -250,13 +250,12 @@ test('标准女性 F1 仅替换指定角色，保留共享图集并拒绝跨体�
     assert(rig.live.layers.some(l => l.source === texture && l.name === 'head'));
   }
 });
-
 test('露娜沿用女性骨架，个体比例随动作和换装保留，错误比例被拒绝', () => {
   const cell = residentLooks.find(r => r.actorId === 'luna').cell;
   const recipe = assembly.cells[cell];
   assert.equal(recipe.body, 'female');
-  assert.deepEqual(recipe.proportions, { scale: 1.1, head: 0.56, stance: 0.6 });
-  for (const bad of [{ scale: 0 }, { head: NaN }, { stance: -1 }]) {
+  assert.deepEqual(recipe.proportions, { scale: 0.98, head: 0.94, stance: 0.6, bodyWidth: 1.08 });
+  for (const bad of [{ scale: 0 }, { head: NaN }, { stance: -1 }, { bodyWidth: 0 }]) {
     assert.throws(() => withRecipe(assembly, cell, {
       ...recipe, proportions: { ...recipe.proportions, ...bad },
     }), /无效角色比例/);
@@ -271,9 +270,11 @@ test('露娜沿用女性骨架，个体比例随动作和换装保留，错误�
       const base = sample(undefined, frame);
       assert.deepEqual(actual.map(l => l.name), base.map(l => l.name));
       for (const [i, l] of actual.entries()) {
-        const factor = ['head', 'hair', 'hat'].includes(l.name) ? recipe.proportions.scale * recipe.proportions.head : recipe.proportions.scale;
+        const onHead = ['head', 'hair', 'hat', 'hairBack'].includes(l.name);
+        const factor = recipe.proportions.scale * (onHead ? recipe.proportions.head : 1);
+        assert(Math.abs(l.scaleX / base[i].scaleX - factor * (onHead ? 1 : recipe.proportions.bodyWidth)) < 1e-6);
         assert(Math.abs(l.scaleY / base[i].scaleY - factor) < 1e-6);
-        assert(Math.abs(l.y - 200 - (base[i].y - 200) * 1.1) < 1e-6);
+        assert(Math.abs(l.y - 200 - (base[i].y - 200) * recipe.proportions.scale) < 1e-6);
       }
       if (!frame.moving) {
         const span = layers => layers.find(l => l.name === 'near').x - layers.find(l => l.name === 'far').x;
@@ -318,6 +319,10 @@ test('正式配方逐人指定脸发，八向走跑有脸，露娜卸帽保留�
       assert(layers.some(l=>l.name==='head' && l.alpha>0), recipe.id);
       assert(layers.every(l=>Number.isFinite(l.x+l.y+l.scaleX+l.scaleY+l.rotation)),recipe.id);
       if (recipe.id !== 'luna') continue;
+      if ([0, 1, 3, 4].includes(i)) {
+        const tail = layers.findIndex(l => l.name === 'hairBack');
+        assert(tail >= 0 && tail < layers.findIndex(l => l.name === 'nearArm'), '侧发应在近臂后');
+      }
       const bare = sample(withRecipe(assembly,+cell,{...recipe,slots:{...recipe.slots,hat:'none'}}));
       assert(layers.some(l=>l.name==='hat') && !bare.some(l=>l.name==='hat'));
       assert(bare.some(l=>l.name==='cape') && bare.some(l=>l.name==='neck'));
@@ -325,7 +330,6 @@ test('正式配方逐人指定脸发，八向走跑有脸，露娜卸帽保留�
     }
   }
 });
-
 test('露娜正面跑步时手肘靠近肩线，左右前臂轮流前摆且不横在腰间', () => {
   const cell = residentLooks.find(r => r.actorId === 'luna').cell;
   const swings = {near: [], far: []};
@@ -388,9 +392,10 @@ test('全员正面按裸头量比例、脸部中轴与眼位，帽发不遮瞳�
       if (over[k]<128) { exposed++; center+=x; }
     }
     const height=bottom-top+1, width=r-l+1;
-    const target = recipe.id === 'luna' ? 5.6 : recipe.body === 'child' ? 2.75 :
+    const target = recipe.id === 'luna' ? 3.75 : recipe.body === 'child' ? 2.75 :
       recipe.body === 'tall' ? 4 : 3.5;
     assert(Math.abs((origin.y-top)/height-target)<.15, recipe.id+' 头身比');
+    if (recipe.body !== 'child') assert((origin.y-top)/height >= 3 && (origin.y-top)/height <= 4, recipe.id);
     assert(width/height>.8 && width/height<1.22, recipe.id+' 脸宽');
     assert(Math.abs((l+r)/2-origin.x)<.05*width && Math.abs(center/exposed-origin.x)<.08*width,
       recipe.id+' 脸部偏移');
@@ -454,9 +459,8 @@ test('五种素体逐脸替换时锁定头高和下巴，不改变腰线或腿�
   }
 });
 
-test('五套斜前脸发在跑动时露出双瞳与嘴角，银发盖住远侧耳朵', async () => {
-  // Landmark pixels measured on each SE face UV normalized to 200 × 220.
-  const points = {
+test('五套斜前脸发在跑动时露出双瞳与嘴角，银发盖住远侧耳朵', () => {
+  const points = { // SE face UV normalized to 200 × 220.
     'tavern-singer': [100, 171, 120, 123, 153, 176],
     'tower-scribe': [74, 152, 119, 98, 129, 176],
     'market-perfumer': [122, 178, 121, 142, 169, 174],

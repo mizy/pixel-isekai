@@ -71,7 +71,7 @@ function compose(dir, host, selected) {
   return canvas;
 }
 
-export async function anatomy(id, byId, names) {
+export async function anatomy(id, byId, names, prepare) {
   const choice = bodyVariants[id];
   const cache = new Map();
   function load(key) {
@@ -98,7 +98,7 @@ export async function anatomy(id, byId, names) {
   panel.open = true;
   panel.className = 'bodyParts';
   const heading = document.createElement('summary');
-  heading.textContent = choice ? '素体底模 · 整套与分件' : '素体底模 · 五向静态';
+  heading.textContent = choice ? '素体底模 · 整套与分件' : '素体底模 · 五向与动态';
   panel.append(heading);
   const variant = document.createElement('select');
   variant.add(new Option(byId[id].reference + ' · 原版', id));
@@ -119,13 +119,11 @@ export async function anatomy(id, byId, names) {
   const result = { panel, frames: original, changed: false };
   let generation = 0,
     current = original,
-    active = null,
-    texture = null;
+    active = null;
   function show(frames) {
     result.frames = frames;
     result.changed = frames !== original;
-    result.variant = result.changed ? active : null;
-    result.texture = result.variant ? texture : null;
+    result.selection = result.changed ? active : null;
     compare.textContent = result.changed ? '查看原型' : '查看替换';
     compare.disabled = current === original;
     result.refresh?.();
@@ -137,19 +135,15 @@ export async function anatomy(id, byId, names) {
       el.value !== baseId || (key === 'head' && choice?.retainHead && baseId !== id));
     status.textContent = '正在加载部件…';
     try {
-      const ref = baseId === id ? null : baseId;
-      const [base, page] = await Promise.all([
-        load(baseId),
-        ref ? texture ?? image('/assets/' + choice.texture) : null,
-      ]);
+      const next = Object.fromEntries(Object.entries(controls).filter(([,el])=>el.value!==id).map(([key,el])=>[key,el.value]));
+      const [base] = await Promise.all([load(baseId),prepare(next)]);
       const selected = Object.fromEntries(
         await Promise.all(changes.map(async ([key, el]) => [key, await load(el.value)])),
       );
       if (request !== generation) return;
       current = changes.length || base !== host ? views.map((dir) => compose(dir, base, selected)) : original;
-      active = ref;
-      if (page) texture = page;
-      status.textContent = '保留骨点 · 动作和换装使用整套底模';
+      active = next;
+      status.textContent = '已同步动态分件 · 选择基础装查看裸露部位';
       show(current);
     } catch {
       if (request === generation) {

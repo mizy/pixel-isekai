@@ -22,7 +22,7 @@ function palms(left: number, right: number, y: number) {
 export const ACTOR_ATLAS = Object.freeze({
   cell: 96, foot: 94, chest: Object.freeze({ x: 48, y: 59 }),
   columns: 4, walkColumns: 8, castCells: 16, fallbackCell: 12,
-  heroWidth: 45, npcWidth: 42, zoomFactor: 0.85,
+  heroWidth: 45, npcWidth: 42, worldScale: 0.85, zoomFactor: 0.85,
   strikeStart: Object.freeze([0, 4, 12]),
   // dawn-skill 第三行，逐格标注掌心。魔法从两掌之间释放。
   castPalms: Object.freeze([palms(37,59,61),palms(34,63,54),palms(30,66,36),palms(34,64,54)]),

@@ -83,7 +83,11 @@ const expectedSamples = hosts.flatMap((body) => directions.map((d) => body + '/'
 for (const pair of pairs)
   assert.deepEqual(pair.records.map((m) => m.host + '/' + m.direction).sort(), expectedSamples, pair.key);
 const records = pairs.flatMap((p) => p.records);
+const proportions = report.rows.filter(r => r.id === 'CAST-001');
+assert.deepEqual(proportions.map(r => r.target).sort(), Object.values(cast)
+  .filter(r => !['child', 'quadruped'].includes(r.body)).map(r => r.id).sort(), '成年角色评分缺失');
 const summary = {
+  proportions: proportions.map(({ target, metrics }) => ({ target, ...metrics })),
   batch,
   revision: report.revision,
   profile: report.profile,

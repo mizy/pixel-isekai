@@ -1,8 +1,25 @@
-import { actorProduction, assemblySlots, type ActorRecipe } from '../../assets';
+import { actorProduction, type ActorRecipe } from '../../assets';
 import type { SkinLayer } from './humanoid';
 import type { Point } from './pose';
 
-export const standards: Readonly<Record<string, Record<string, number[][][]>>> = actorProduction.standards;
+export type Body = ActorRecipe['body'];
+type Template = {
+  bones: string[];
+  motions: Record<string, number[][][]>;
+  skins: { tiles: (number[] | null)[] }[];
+  slots: ActorRecipe['slots'];
+};
+export const locomotion: Readonly<Record<Body, Template>> = actorProduction.locomotion;
+
+export function bindFrame(body: Body, rows: readonly (readonly number[])[], look = 0) {
+  const { tiles } = locomotion[body].skins[look];
+  const result: number[][] = [];
+  for (const [bone, x, y, r, sx, sy, alpha] of rows) {
+    const tile = tiles[bone];
+    if (tile) result.push([tile[0], x, y, r, sx, sy, tile[1], tile[2], alpha]);
+  }
+  return result;
+}
 
 // Keep the interval's paint order while interpolating matching part identities.
 export function sampleInterval(
@@ -21,41 +38,34 @@ export function sampleInterval(
   });
 }
 
-const fits: Readonly<Record<string, ActorRecipe['slots']>> = actorProduction.fits;
 export function fittedLayers(
   source: HTMLImageElement,
   body: ActorRecipe['body'],
-  slots: ActorRecipe['slots'],
+  look: number,
   key: string,
   t: number,
   origin: Point,
   size: number,
   sign: number,
   endpoint?: 0 | 1,
-): {layers: SkinLayer[]; sameHead: boolean} | undefined {
-  const binding = slots.coat;
-  if (!binding) return;
-  const id = body + '/' + binding;
-  const frames = standards[id]?.[key];
+): { layers: SkinLayer[]; expected: ActorRecipe['slots'] } | undefined {
+  const { motions, slots: expected } = locomotion[body];
+  const frames = motions[key];
   if (!frames) return;
-  const expected = fits[id] ?? {
-    face: binding, hair: binding, hat: binding, coat: binding, skirt: binding, shoes: binding,
-  };
-  let sameHead = true;
-  for (const slot of assemblySlots) {
-    if ((slots[slot] ?? 'none') === (expected[slot] ?? 'none')) continue;
-    if (slot === 'face' || slot === 'hair' || slot === 'hat') sameHead = false;
-    else return;
-  }
   const unit = size / 1130;
-  const layers = sampleInterval(frames, t * frames.length, endpoint).map(
+  const layers = bindFrame(body, sampleInterval(frames, t * frames.length, endpoint), look).map(
     ([i, u, v, r, sx, sy, pivotX, pivotY, alpha]) => {
       const { id, variants } = actorProduction.parts[i];
       const [x, y, width, height] = variants[0];
       return {
         name: id,
         bone: id,
-        binding: id === 'head' && !fits[body + '/' + binding] ? binding : undefined,
+        binding:
+          body === 'male'
+            ? expected.face
+            : id === 'head' && expected.face === expected.coat
+              ? expected.face
+              : undefined,
         source,
         part: { x, y, width, height, pivotX, pivotY, u, v },
         x: origin.x + sign * (u - 576) * unit,
@@ -67,5 +77,5 @@ export function fittedLayers(
       };
     },
   );
-  return {layers, sameHead};
+  return { layers, expected };
 }

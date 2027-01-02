@@ -1,5 +1,5 @@
 import {weaponPose,readOffhand} from '../../data';
-import {costumeLayers,dressRig} from '../skeletal/assembly';
+import {costumeLayers,dressRig,usesBodyMotion} from '../skeletal/assembly';
 import { boxingGuard } from '../skeletal/boxing';
 import { airborneGrip, jumpingSword } from '../skeletal/jump-strike';
 import { accentHeavy } from '../skeletal/heavy';
@@ -11,7 +11,7 @@ import { pairedSwords } from '../skeletal/paired-swords';
 import { productionPose } from '../skeletal/production';
 import { articulateHumanoid } from '../skeletal/humanoid';
 import { playRig, requestedMotion } from '../skeletal/playback';
-import { drawSkin } from '../skeletal/layers';
+import { sampleExpression, drawActorSkin } from './actor-expression';
 import { ACTOR_ATLAS as atlas, canEquipShield, weaponBase, WEAPON_BY_ID } from '../../data';
 import { bodyProfile,type ActorSheets } from '../../assets';
 import { carryShield } from '../skeletal/shield';
@@ -131,10 +131,14 @@ export function sampleActorRig(
   }
   const action = sampleAction(pose).action;
   const skin = sheets.skins?.[id];
-  const hd = sheets.production && id<2;
+
   const holding=weaponPose(pose.weapon).grip;
   const shield = !!readOffhand(pose.weapon,pose.offhand).offhand && !pose.customClip;
   const tracked='motion' in frame && frame.motion && pose.customClip?.id===frame.motion.clip.id && pose.customClip.id!=='greet';
+  const recipe=tracked?undefined:sheets.assembly?.cells[id===1?0:id];
+  // Only legacy sheets and held weapon constraints need the standalone rig during a cycle.
+  const shared = recipe && usesBodyMotion(pose);
+  const hd = sheets.production && id<2 && (!shared || pose.weapon);
   const original = (hd && sheets.skins?.[id] ? productionPose(sheets.production!, sheets.skins[id]!, id, pose, origin, frame.w * scale) : undefined) ?? (
     (shield || pose.starStaff) && skin ? articulateHumanoid(skin, pose, origin, frame.w * scale) :
     'motion' in frame && frame.motion
@@ -142,15 +146,14 @@ export function sampleActorRig(
       : skin && !('custom' in frame) && (oblique(pose) || (pose.starStaff && action==='cast') || ((pose.weapon || pose.kick!==undefined) && (action === 'walk' || action === 'idle')) || !sheets.clips?.find(id, action))
         ? articulateHumanoid(skin, pose, origin, frame.w * scale)
         : undefined);
-  const recipe=tracked?undefined:sheets.assembly?.cells[id===1?0:id];
-  const anchors=id<2?original?.layers:undefined;
+  const anchors=!shared && id<2?original?.layers:undefined;
   if(recipe&&!pose.wardrobe&&pose.clothing){
     const coat=pose.clothing.coat;
     const legs=pose.clothing?.trousers;
     pose={...pose,wardrobe:[coat&&coat+'-coat',legs&&legs+'-trousers']};
   }
   const assembled=recipe&&sheets.assembly&&skin
-    ? costumeLayers(sheets.assembly,recipe,pose,origin,frame.w*scale,anchors,undefined,sheets.production):undefined;
+    ? costumeLayers(sheets.assembly,recipe,pose,origin,frame.w*scale,anchors,undefined,sheets.production,id===1?1:0):undefined;
   const rig=assembled&&skin?(original??articulateHumanoid(skin,pose,origin,frame.w*scale)):undefined;
   const base=assembled&&rig?dressRig(rig,assembled):original;
   const grip=airborneGrip(pose);
@@ -173,6 +176,7 @@ export function sampleActorRig(
     frame,
     ...placement,
     live,
+    expression: pose.expression ? sampleExpression(sheets,id,pose) : undefined,
     attachment(name: 'cast' | 'nearHand' | 'farHand') {
       if (live)
         return {
@@ -209,7 +213,7 @@ export function drawActorFrames(
   if (ring) drawCastRing(c, ring.phase);
   c.restore();
   if (rig.live) {
-    drawSkin(c, rig.live);
+    drawActorSkin(c, rig);
     return true;
   }
   c.save();

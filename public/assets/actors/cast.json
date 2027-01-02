@@ -54,9 +54,10 @@
   "luna": {
     "id": "luna",
     "proportions": {
-      "scale": 1.1,
-      "head": 0.56,
-      "stance": 0.6
+      "scale": 0.98,
+      "head": 0.94,
+      "stance": 0.6,
+      "bodyWidth": 1.08
     },
     "body": "female",
     "slots": {
@@ -92,10 +93,7 @@
       "socks": "navy",
       "shoes": "dot-rena-shoes"
     },
-    "proportions": {
-      "scale": 0.98,
-      "head": 1.025
-    }
+    "fit": "female-town"
   },
   "balo": {
     "id": "balo",
@@ -108,10 +106,7 @@
       "shoes": "dot-balo-shoes",
       "face": "dot-balo-face"
     },
-    "proportions": {
-      "scale": 0.94,
-      "head": 0.83
-    }
+    "fit": "sturdy-town"
   },
   "lily": {
     "id": "lily",
@@ -140,10 +135,7 @@
       "socks": "navy",
       "shoes": "dot-reuse-trail-boots"
     },
-    "proportions": {
-      "scale": 0.98,
-      "head": 1.025
-    }
+    "fit": "female-town"
   },
   "ranger": {
     "id": "ranger",
@@ -156,10 +148,7 @@
       "shoes": "dot-ranger-shoes",
       "face": "dot-ranger-face"
     },
-    "proportions": {
-      "scale": 0.89,
-      "head": 0.75
-    }
+    "fit": "male-town"
   },
   "tom": {
     "id": "tom",
@@ -173,10 +162,7 @@
       "shoes": "dot-pip-shoes",
       "face": "dot-tom-face"
     },
-    "proportions": {
-      "scale": 0.89,
-      "head": 0.75
-    }
+    "fit": "male-town"
   },
   "pip": {
     "id": "pip",
@@ -189,10 +175,7 @@
       "shoes": "dot-pip-shoes",
       "face": "dot-pip-face"
     },
-    "proportions": {
-      "scale": 0.94,
-      "head": 0.83
-    }
+    "fit": "sturdy-town"
   },
   "nico": {
     "id": "nico",
@@ -205,10 +188,7 @@
       "socks": "navy",
       "shoes": "dot-reuse-trail-boots"
     },
-    "proportions": {
-      "scale": 0.98,
-      "head": 1.025
-    }
+    "fit": "female-town"
   },
   "bain": {
     "id": "bain",
@@ -221,10 +201,7 @@
       "shoes": "roland",
       "face": "zip-portal-keeper-face"
     },
-    "proportions": {
-      "scale": 0.89,
-      "head": 0.75
-    }
+    "fit": "male-town"
   },
   "south_keeper": {
     "id": "south_keeper",
@@ -238,10 +215,7 @@
       "shoes": "dot-balo-shoes",
       "face": "dot-south_keeper-face"
     },
-    "proportions": {
-      "scale": 0.89,
-      "head": 0.75
-    }
+    "fit": "male-town"
   },
   "river_netmender": {
     "id": "river_netmender",
@@ -254,10 +228,7 @@
       "socks": "navy",
       "shoes": "dot-rena-shoes"
     },
-    "proportions": {
-      "scale": 0.98,
-      "head": 1.025
-    }
+    "fit": "female-town"
   },
   "portal_bookbinder": {
     "id": "portal_bookbinder",
@@ -270,10 +241,7 @@
       "shoes": "dot-pip-shoes",
       "face": "dot-portal_bookbinder-face"
     },
-    "proportions": {
-      "scale": 0.89,
-      "head": 0.75
-    }
+    "fit": "male-town"
   },
   "creek_bridgekeeper": {
     "id": "creek_bridgekeeper",
@@ -286,10 +254,7 @@
       "shoes": "dot-geln-shoes",
       "face": "dot-creek_bridgekeeper-face"
     },
-    "proportions": {
-      "scale": 0.94,
-      "head": 0.83
-    }
+    "fit": "sturdy-town"
   },
   "lake_watcher": {
     "id": "lake_watcher",
@@ -302,10 +267,7 @@
       "socks": "navy",
       "shoes": "dot-rena-shoes"
     },
-    "proportions": {
-      "scale": 0.98,
-      "head": 1.025
-    }
+    "fit": "female-town"
   },
   "farmer": {
     "id": "farmer",
@@ -318,10 +280,7 @@
       "shoes": "dot-farmer-shoes",
       "face": "dot-farmer-face"
     },
-    "proportions": {
-      "scale": 0.89,
-      "head": 0.75
-    }
+    "fit": "male-town"
   },
   "town_child": {
     "id": "town_child",
@@ -345,10 +304,7 @@
       "shoes": "dot-forest_hunter-shoes",
       "face": "dot-forest_hunter-face"
     },
-    "proportions": {
-      "scale": 0.94,
-      "head": 0.83
-    }
+    "fit": "sturdy-town"
   },
   "ruins_scholar": {
     "id": "ruins_scholar",
@@ -362,9 +318,6 @@
       "socks": "navy",
       "shoes": "dot-reuse-trail-boots"
     },
-    "proportions": {
-      "scale": 0.98,
-      "head": 1.025
-    }
+    "fit": "female-town"
   }
 }

@@ -3,7 +3,7 @@ import {appendDecorations} from './decorations';
 import {appendResident} from './chapterActors';
 import { wildKind,isInteriorId,type MonsterKind } from '../../data';
 import {
-  createResidentPoses, monsterMotion, CREATURE_FLASH, creatureLayers, creaturePose, kingAction, type CreaturePose,
+  type speakerPose, createResidentPoses, monsterMotion, CREATURE_FLASH, creatureLayers, creaturePose, kingAction, type CreaturePose,
   sampleMonsterFrame,
   sampleMonsterAtlas,
   type FramePose,
@@ -49,6 +49,7 @@ export interface WorldTerrainQuery {
 
 export interface WorldSceneQuery extends LightQuery {
   readonly mode: string;
+  readonly speaking?: ReturnType<typeof speakerPose>;
   readonly world: WorldTerrainQuery;
   readonly dungeon: {
     readonly data: Readonly<{ staticCanvas: HTMLCanvasElement; width: number; height: number }>;
@@ -230,6 +231,7 @@ function convertWorldScene(
   sprites: WorldSprite[],
   residentPoses: ReturnType<typeof createResidentPoses>,
   monsterFrame?: MonsterFrameResolver,
+  speaking?:ReturnType<typeof speakerPose>,
 ): SceneInput | null {
   if (!(snapshot.viewport.width > 0) || !(snapshot.viewport.height > 0)) return null;
   const actors = assets.actors;
@@ -242,8 +244,9 @@ function convertWorldScene(
       if (!appendActor(actor, actors, heroCell, heroPose, sprites)) return null;
       continue;
     } else if (actor.kind === 'npc') {
-      if(appendResident(actors,actor,npcIdOf(actor),snapshot.time,snapshot.actors[0],sprites,.5*WORLD_ACTOR_SCALE))continue;
       const cell = npcCells.get(npcIdOf(actor));
+      const expression=speaking && speaking.cell===cell?speaking.expression:undefined;
+      if(appendResident(actors,actor,npcIdOf(actor),snapshot.time,snapshot.actors[0],sprites,.5*WORLD_ACTOR_SCALE,expression))continue;
       if (
         cell === undefined ||
         !appendActor(
@@ -251,7 +254,7 @@ function convertWorldScene(
           actors,
           cell,
           {
-            dir: actor.facing,
+            expression,dir: actor.facing,
             time: snapshot.time,
             phase: actor.animation.phase,
             stride: actor.animation.animT,
@@ -380,6 +383,7 @@ export function createWorldSceneBuilder(source: WorldSceneQuery, assets: WorldAt
     const sprites: WorldSprite[] = [];
     const scene = convertWorldScene(
       snapshot, assets, source.heroCell(), source.heroPose(), cells, ground, sprites, residentPoses, source.monsterFrame,
+      source.speaking,
     );
     if (!scene) return null;
     const sceneId = worldSceneId(snapshot.sceneId, next, source.run);

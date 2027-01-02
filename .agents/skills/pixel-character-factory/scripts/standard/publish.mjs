@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import assert from 'node:assert/strict';
+
 import { outfits } from './outfits.mjs';
 import { registry } from '../../../../../art-source/characters/references/profiles/standards/registry.mjs';
 import { read } from './layers.mjs';
@@ -20,26 +20,32 @@ function nameOf(key) {
 export async function publishStandards(parts, pack) {
   const shared = new Map();
   const pending = [];
-  const fits = {};
-  const cast = read('art-source/characters/cast.json');
+  const fits = {
+    male: { face: 'dawn', hair: 'dawn', coat: 'dawn', socks: 'dawn', shoes: 'dawn' },
+    female: { face: 'mira', hair: 'mira', coat: 'mira', skirt: 'mira', shoes: 'mira', hat: 'mira' },
+  };
+
   const profiles = read('art-source/actor-parts/bodies/profiles.json');
   const specs = registry();
   const outfitsToBake = Object.entries(outfits).map(([ref, o]) => {
-    const spec = specs.find(s => s.reference === ref);
-    const slots = {face:spec.face, hair:o.hair[1], coat:o.coat[1], skirt:o.skirt[1],
-      ...(o.pants && {socks:o.pants[1]}), shoes:o.boots[1]};
-    const host = cast[spec.comparison];
-    assert.equal(host.body, spec.id);
-    assert.deepEqual(host.slots, slots, '标定穿戴与正式配方不一致 '+ref);
-    fits[spec.id+'/'+slots.coat] = slots;
-    return [ref,'fit',slots.coat];
+    const spec = specs.find((s) => s.reference === ref);
+    const slots = {
+      face: spec.face,
+      hair: o.hair[1],
+      coat: o.coat[1],
+      skirt: o.skirt[1],
+      ...(o.pants && { socks: o.pants[1] }),
+      shoes: o.boots[1],
+    };
+    fits[spec.id] = slots;
+    return [ref, 'fit', slots.coat];
   });
   function tile(img) {
     const key = img.width + 'x' + img.height + ':' + createHash('sha256').update(img.data()).digest('hex');
     if (!shared.has(key)) {
       const uv = [];
       shared.set(key, uv);
-      pending.push({img,uv});
+      pending.push({ img, uv });
     }
     return shared.get(key);
   }
@@ -52,14 +58,14 @@ export async function publishStandards(parts, pack) {
   ]) {
     const set = await compile(ref, look, binding, tile);
     // The standards share a floor and ruler. Undo the generic NPC size factor once.
-    const scale = look === 'fit' ? 0.8 * profiles.female.size / profiles[set.body].size : 0.8;
+    const scale = look === 'fit' ? (0.8 * profiles.female.size) / profiles[set.body].size : 0.8;
     const ids = new Map();
     for (const [key, { variants }] of Object.entries(set.parts)) {
       const raw = key.slice(key.indexOf('-') + 1);
       const id = look === 'fit' ? raw : raw === 'body' && ref === 'M0' ? 'torso' : nameOf(raw);
       ids.set(key, parts.push({ id, slot: '', variants }) - 1);
     }
-    tracks[ref === 'M0' ? binding : set.body + '/' + binding] = Object.fromEntries(
+    tracks[binding === 'civil' ? binding : set.body] = Object.fromEntries(
       Object.entries(set.clips).map(([key, frames]) => [
         key,
         frames.map((frame) =>
@@ -79,9 +85,9 @@ export async function publishStandards(parts, pack) {
     );
   }
   // Pack tall tiles first to keep all five standards on one bounded atlas.
-  pending.sort((a,b) => b.img.height-a.img.height);
-  for (const {img,uv} of pending) uv.push(...pack(img));
-  return {tracks,fits};
+  pending.sort((a, b) => b.img.height - a.img.height);
+  for (const { img, uv } of pending) uv.push(...pack(img));
+  return { tracks, fits };
 }
 
 // Rigid combat and story tracks address stable joint indices. Attach the same

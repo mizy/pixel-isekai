@@ -3,6 +3,7 @@ import { ACTOR_ATLAS as atlas, ACTION_SAMPLING as sampling, type Dir } from '../
 import type { CastFrameResolver } from '../attachments/cast';
 
 export interface FramePose {
+  expression?: Readonly<{mood: import('../frames/portrait').Expression; text: string; elapsed: number; clock: number}>;
   // Baked or skeletal override. The caller owns the local playback clock.
   readonly customClip?: MotionTime;
   offhand?: import('../../data').Offhand;
@@ -86,6 +87,10 @@ export function oblique(p: Readonly<FramePose>) {
   if (p.customClip || p.aimAngle === undefined || !Number.isFinite(p.aimAngle)) return;
   const sector = sectorOf(p.aimAngle);
   return sector === 1 || sector === 3 ? 'se' : sector === 5 || sector === 7 ? 'ne' : undefined;
+}
+
+export function actorView(p:FramePose) {
+  return oblique(p.customClip?{...p,customClip:undefined}:p) ?? (p.dir==='left'?'right':p.dir);
 }
 
 export function sampleAction(p: Readonly<FramePose>) {

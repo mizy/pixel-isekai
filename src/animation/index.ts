@@ -1,6 +1,8 @@
+export { dialogueFace, speakerPose } from './frames/dialogue-face';
 export { createResidentPoses } from './skeletal/resident-poses';
 export {assembleStory,type StoryFrame} from './skeletal/story';
-export { paintActorPortrait, drawExpressiveSkin } from './frames/actor-portrait';
+export { paintActorPortrait } from './frames/actor-portrait';
+export { drawExpressiveSkin, drawActorSkin, portraitEyes, actorFaceSurface } from './frames/actor-expression';
 export {paintTalkingPortrait,facePose,type FaceAnchors,type Expression} from './frames/portrait';
 export {guildVisitors,roomActivity,paintRoomActor} from './frames/guild';
 export {paintChapter,paintChapterFrame} from './frames/chapter-one';

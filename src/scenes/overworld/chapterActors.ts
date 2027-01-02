@@ -1,4 +1,4 @@
-import {assembleStory,type StoryFrame} from '../../animation';
+import {type FramePose,assembleStory,type StoryFrame} from '../../animation';
 import type { ActorSheets } from '../../assets';
 import type { WorldSprite } from '../../graphics';
 import type { SceneActorSnapshot } from './snapshot';
@@ -16,13 +16,13 @@ export function chapterActivity(id:string,moving:boolean,dir:string,dx:number,dy
   return {view,action};
 }
 export function appendResident(sheets:ActorSheets,actor:SceneActorSnapshot,id:string,time:number,
-  hero:SceneActorSnapshot,layers:WorldSprite[],scale:number){
+  hero:SceneActorSnapshot,layers:WorldSprite[],scale:number,expression?:FramePose['expression']){
   const anim=actor.animation;
   if(!sheets.chapter||anim.customClip||anim.flashT>0)return false;
   const {view,action}=chapterActivity(id,anim.moving,actor.facing,hero.x-actor.x,hero.y-actor.y);
   if(!action)return false;
   const take=sheets.chapter.motion(id,view,action,time+anim.phase);
-  return appendMotion(assembleStory(sheets,take),actor.id,actor.x,actor.y,layers,scale);
+  return appendMotion(assembleStory(sheets,take,expression),actor.id,actor.x,actor.y,layers,scale);
 }
 type Take=StoryFrame|undefined;
 export function appendMotion(take:Take,id:string,px:number,py:number,layers:WorldSprite[],scale:number){
@@ -30,7 +30,8 @@ export function appendMotion(take:Take,id:string,px:number,py:number,layers:Worl
   for(const [order,[index,a,b,c,d,u,v,alpha]] of take.frame.entries()){
     const [x,y,width,height]=take.cuts[index];
     const flip=a*d-b*c<0;
-    layers.push({id:id+':motion:'+order, actorPart:true,texture:{source:take.sources?.[index]??take.image,frame:{x,y,width,height}},
+    const face=take.faces?.[index];
+    layers.push({id:id+':motion:'+order, actorPart:face?undefined:true,texture:face?{source:face}:{source:take.sources?.[index]??take.image,frame:{x,y,width,height}},
       x:px+u*scale,y:py+v*scale,width:width*Math.hypot(a,b)*scale,height:height*Math.hypot(c,d)*scale,
       anchorX:0,anchorY:0,rotation:Math.atan2(flip?-b:b,flip?-a:a),mirrorX:flip,alpha,
       sortY:py-.0005+order*.00001});

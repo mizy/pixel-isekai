@@ -1,8 +1,8 @@
 import { paintFerryman } from '../components/ferryman';
 import { paintCat } from '../components/cat';
-import { paintActorPortrait, paintTalkingPortrait, paintChapter, drawActor } from '../../animation';
+import { dialogueFace, paintActorPortrait, paintTalkingPortrait, paintChapter, drawActor } from '../../animation';
 import type { Assets } from '../../assets';
-import { residentLook, CAST_CELL, drawHdPortrait, drawPortrait, portraitHdImage } from '../../assets';
+import { drawHdPortrait, drawPortrait, portraitHdImage } from '../../assets';
 import type { DialogueState } from '../../data';
 import { COLOR } from '../../data';
 import { drawInnerBox, drawPanel, drawText, textWidth, wrapText } from '../components/paint';
@@ -36,55 +36,9 @@ export function drawDialogue(
   glow.addColorStop(1, 'rgba(26,28,51,0.05)');
   ctx.fillStyle = glow;
   ctx.fillRect(ax, ay, 80, 80);
-  const speakers: Readonly<Record<string, string>> = {
-    '守驿人·诺伊': 'south_keeper',
-    '补网人·芮娜': 'river_netmender',
-    '修桥人·榆川': 'creek_bridgekeeper',
-    '装帧师·佑岚': 'portal_bookbinder',
-    '农夫·赫克': 'farmer',
-    '镇中儿童·小洛': 'town_child',
-    '猎人·洛奎': 'forest_hunter',
-    '遗迹调查员·伊芙琳': 'ruins_scholar',
-    摆渡人: 'ferryman',
-    '晒网人·缇雅': 'lake_watcher',
-    '旅人·梵恩': 'traveler_forest',
-    梵恩: 'traveler_forest',
-    迷路旅人: 'traveler_forest',
-    受助旅人: 'traveler_forest',
-    '接待员·米拉': 'mira',
-    '卫兵·罗兰': 'roland',
-    '铁匠·格伦': 'geln',
-    '学徒法师·露娜': 'luna',
-    '觉醒者·艾拉': 'aila',
-    米拉: 'mira',
-    罗兰: 'roland',
-    格伦: 'geln',
-    露娜: 'luna',
-    艾拉: 'aila',
-  };
-  const identity =
-    speakers[line.speaker] ??
-    (!['我', '主角', '你'].includes(line.speaker)
-      ? undefined
-      : line.portrait === 0
-        ? 'hero'
-        : line.portrait === 16
-          ? 'hero-civil'
-          : undefined);
-  const expression = /[！!]/.test(line.text) ? 'surprise' : /[？?…]/.test(line.text) ? 'think' : 'speak';
-  const cell = CAST_CELL[line.portrait];
-  const actor = identity
-    ? identity === 'hero' || identity === 'hero-civil'
-      ? cell === 1
-        ? 1
-        : 0
-      : residentLook(identity)?.cell
-    : cell !== undefined && cell >= 2
-      ? cell
-      : undefined;
+  const {identity,actor,cell,expression} = dialogueFace(line);
   const assembled =
     actor !== undefined &&
-    line.speaker !== '窗台上的小满' &&
     paintActorPortrait(
       ctx,
       a.actors,

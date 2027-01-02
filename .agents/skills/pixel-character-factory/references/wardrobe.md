@@ -8,6 +8,8 @@
 
 新脸沿用对应素体的五官位置。偏离时在 `art-source/actor-parts/expressions/parts.json` 增加 `face:部件ID`，精调头层使用 `binding:绑定ID`，面发帽配套的专用裁片用 `fitted:部件ID`。正面头图局部坐标归一化为 200 × 200，数组依次为嘴心 x、y，左眼 x、右眼 x、眼高 y、眼半宽、眼半高、嘴半宽、眼睑肤色、面颊肤色。动作参数归属 `art-source/animation/expressions/`。执行 `node .agents/skills/pixel-character-factory/scripts/appearance.mjs` 和 `node --test tests/integration/atomic-portrait.test.mjs`。
 
+每张脸同时在 `art-source/actor-parts/expressions/views.json` 标定斜前 se 和右侧 right。按运行时头层完整 UV 归一化到 100 × 100，裁片透明边距保留。数组依次是嘴心 x、y、嘴半宽，近眼中心 x、y、半宽、半高。斜前再加远眼中心 x、y、半宽。看不到嘴时前三项写零。左向自动镜像，斜后和背面保留原图。需要单独校准正面裁片时同表加 down。使用 `node --test tests/integration/actor-preview.test.mjs` 复核，最后在工厂切换方向看眼睑、嘴角、刘海与侧脸轮廓。
+
 ## 批量入库
 
 人形正式资产唯一入口是共享部件与搭配。已登记角色只改搭配。设计稿、独立件、补绘和临时验收分别保留在原稿目录与 .verify，禁止发布每人一套图集。更多见[参考图快速生产](reference-parts.md)。
@@ -69,3 +71,9 @@ flowchart LR
 4. 用 `STUDIO_PORT` 指定本地 Studio 端口。执行 `check-cast.mjs` 对照游戏模块和工作台的八向采样，再执行 `check-closet-ui.mjs` 核对双宽、试玩、刷新和无写入。临时证据在 `.verify/cast/`。单帧匹配不能替代实景遮挡和完整动作审片。
 
 正式运行时体型调整只改 `art-source/actor-parts/bodies/profiles.json`。衣装映射见[部件原稿](../../../../art-source/actor-parts/README.md)。男女基础包不存动作表，重建顺序见[独立轨道](../../../../art-source/animation/README.md)。
+
+### 同体型复用动作
+
+新增同体型人物只登记体型、部件和必要的个人比例。禁止按角色或上衣 ID 选择待机、走路、跑步轨道。先用匿名素体试装，替换上衣和鞋，检查背面摆臂、斜向肩腰、侧向肘点与脚底。领口挂点与腰部枢轴的差异由 retarget.ts 处理。独特剧情动作仍单独登记。
+
+新增体型时在标准注册表声明对照样本并提供五向骨点与外观绑定。运行 `node tools/art/hero-four/publish.mjs` 生成体型数据。同一体型的多套皮肤必须保持共用骨点变换和层序一致。运行 `pnpm benchmark characters body-check quick` 检查 characters/locomotion.json，并运行 `node --test tests/integration/actor-anatomy.test.mjs` 验证换装和无标定图集投影。

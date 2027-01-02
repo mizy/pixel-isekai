@@ -67,7 +67,7 @@ try {
   const swap = async (part, id) => {
     await page.selectOption('[data-anatomy="' + part + '"]', id);
     await page.waitForFunction(() =>
-      document.querySelector('.bodyParts small').textContent.includes('保留骨点'),
+      document.querySelector('.bodyParts small').textContent.includes('已同步动态分件'),
     );
     await page.waitForTimeout(70);
   };
@@ -93,6 +93,19 @@ try {
   await page.getByText('全部还原', { exact: true }).click();
   await page.waitForTimeout(70);
   assert((await pixels()) === base);
+  await select('clip','run');
+  await select('direction','down');
+  await page.click('#pause');
+  const run = await pixels();
+  await swap('arms','F1');
+  assert((await pixels()) !== run, 'F1 运行图集未替换');
+  await swap('arms','male');
+  assert.equal(await page.inputValue('#clip'),'run');
+  assert((await pixels()) !== run,'动态分件未生效');
+  await page.getByText('全部还原', {exact:true}).click();
+  await page.waitForTimeout(120);
+  assert.equal((await pixels()) === run,true,'还原后未回到同一帧');
+  await page.click('#pause');
   await page.fill('#filter', '');
   await page.click('[data-npc=mira]');
   await ready('mira');
@@ -115,6 +128,14 @@ try {
   const back = await pixels();
   await select('wardrobeMood', 'surprise');
   assert((await pixels()) === back);
+  for(const dir of ['se','sw','left','right','ne','nw']){
+    await select('direction',dir);
+    await select('wardrobeMood','neutral');
+    const neutral=await pixels();
+    await select('wardrobeMood','think');
+    assert.equal((await pixels())===neutral,dir==='ne'||dir==='nw','表情方向 '+dir);
+  }
+  await select('wardrobeMood','surprise');
   await select('direction', 'down');
   await page.screenshot({ path: out + 'expression.png' });
   await select('wardrobe', 'portrait');

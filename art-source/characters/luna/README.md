@@ -14,7 +14,7 @@ flowchart LR
 
 当前制作源为 art-source/actor-parts 下 faces、hair、hats、coats、skirts、socks、shoes 的 luna.png 与 luna.json。按 uv 读取独立层。上衣包含颈、躯干、左右袖、袖口、手和披肩。袖口随前臂，披肩在手臂上方，斜向袜子按膝关节分段。原画只用于验收。
 
-五向在 320 × 850 画布以 (160,834) 为足底基点，用 27 倍镜头拟合 F0 静止骨架。局部 box 为图层左上角减静止骨点后除以绘制倍率，宽高等比折算。restAngle 为已画入素材的静止角，运行时扣除。配方整体 1.10、颈点以上 0.56、髋距 0.60。正面裸头约 125 像素，排除星坠帽和卷发。
+五向在 320 × 850 画布以 (160,834) 为足底基点，用 27 倍镜头拟合 F0 静止骨架。局部 box 为图层左上角减静止骨点后除以绘制倍率，宽高等比折算。restAngle 为已画入素材的静止角，运行时扣除。正式配方整体 0.98、颈点以上 0.94、髋距 0.60、身体横向系数 1.08。头、帽子及前后发保留原宽。CAST-001 在 14 倍正面静止帧量得身高 361 px，裸头高 97 px，约 3.72 头身。露娜允许 3.5 至 4 头身。五向原画仅作造型对照，轮廓 IoU 会受比例调整影响。
 
 在仓库根目录运行 node .agents/skills/pixel-character-factory/scripts/rebuild.mjs 和 pnpm parts:inventory。用 node art-source/characters/luna/review.mjs --motion 检查 .verify/luna-review/comparison.png、metrics.json 与 60 帧动作。IoU 只度量同源重拼轮廓，另查远臂遮挡、膝部接缝和换装。
 

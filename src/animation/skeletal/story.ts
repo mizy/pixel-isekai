@@ -1,19 +1,22 @@
 import { residentLook, type ActorSheets, type ChapterArt } from '../../assets';
+import { actorFaceSurface } from '../frames/actor-expression';
+import type { FramePose } from '../transitions/action';
 import { sampleActorRig } from '../frames/directions';
 import type { SkinLayer } from './humanoid';
 
 type Raw = NonNullable<ReturnType<ChapterArt['motion']>>;
 export type StoryFrame = Pick<Raw, 'cuts' | 'frame' | 'image'> & {
+  faces?: Readonly<Record<number,HTMLCanvasElement>>;
   sources?: Readonly<Record<number, HTMLImageElement>>;
 };
 const dirs = Object.freeze(['right', 'se', 'down', 'sw', 'left', 'nw', 'up', 'ne']);
 type Joint = { x: number; y: number; angle: number; alpha: number };
 
-function standing(sheets: ActorSheets, cell: number, view: string) {
+function standing(sheets: ActorSheets, cell: number, view: string, expression?: FramePose['expression']) {
   const index = dirs.indexOf(view);
   const dir = index === 2 ? 'down' : index === 6 ? 'up' : index >= 3 && index <= 5 ? 'left' : 'right';
-  const pose = { dir, aimAngle: (index * Math.PI) / 4, moving: false, phase: 0, stride: 0, time: 0 } as const;
-  return sampleActorRig(sheets, cell, pose, { x: 0, y: 0 }, 2.35)?.live?.layers;
+  const pose = { expression,dir, aimAngle: (index * Math.PI) / 4, moving: false, phase: 0, stride: 0, time: 0 } as const;
+  return sampleActorRig(sheets, cell, pose, { x: 0, y: 0 }, 2.35);
 }
 
 // Project pivots and prop transforms use foot-relative pixels. Resolve every visible
@@ -21,13 +24,16 @@ function standing(sheets: ActorSheets, cell: number, view: string) {
 export function assembleStory(
   sheets: ActorSheets | undefined,
   take: Raw | undefined,
+  expression?: FramePose['expression'],
 ): StoryFrame | undefined {
   if (!take?.joints || !take.actor) return take;
   if (!sheets?.assembly) return;
   const { view, joints } = take;
   const cell = residentLook(take.actor === 'traveler_forest' ? 'ranger' : take.actor)?.cell;
   if (cell === undefined) return;
-  const layers = standing(sheets, cell, view) ?? [];
+  const sample=standing(sheets,cell,view,expression);
+  const layers = sample?.live?.layers ?? [];
+  let faces: Record<number,HTMLCanvasElement> | undefined;
   if (!layers.length) return;
   const anchors = new Map<string, Joint>();
   for (const [i, a, b, c, d, u, v, alpha] of take.frame) {
@@ -128,14 +134,18 @@ export function assembleStory(
     const name = bone[0],
       j = anchors.get(name)!;
     if (name.startsWith('head')) {
-      const turned =
-        name === 'head'
-          ? layers
-          : (standing(sheets, cell, dirs[(dirs.indexOf(view) + (name === 'headTurn1' ? 1 : 2)) % 8]) ??
-            layers);
+      const active = name==='head'?sample:standing(sheets,cell,dirs[(dirs.indexOf(view)+(name==='headTurn1'?1:2))%8],expression);
+      const turned=active?.live?.layers??layers;
       const pivot = turned.find((l) => l.name === 'head') ?? neck;
-      for (const l of turned)
-        if (['head', 'hat', 'hair', 'hairBack'].includes(l.name)) stamp(l, j, l.x - pivot.x, l.y - pivot.y);
+      for(const l of turned){
+        if(!['head','hat','hair','hairBack'].includes(l.name))continue;
+        const index=cuts.length;
+        stamp(l,j,l.x-pivot.x,l.y-pivot.y);
+        if(active?.expression && l.name==='head' && cuts.length>index){
+          const canvas=actorFaceSurface(active,l);
+          if(canvas)(faces??={})[index]=canvas;
+        }
+      }
     } else if (name === 'torso') {
       for (const l of layers) {
         if (l.name === 'neck' || l.name === 'body') stamp(l, head, l.x - center.x, l.y - neck.y - 1, j.angle);
@@ -157,5 +167,5 @@ export function assembleStory(
       } else leg(side, part, j);
     }
   }
-  return { image: take.image, frame, cuts, sources };
+  return { image: take.image, frame, cuts, sources, faces };
 }

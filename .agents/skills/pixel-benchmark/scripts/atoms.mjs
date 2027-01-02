@@ -1,3 +1,4 @@
+import { measureProportion } from './actor-proportion.mjs';
 import { textureAudit } from './atom-textures.mjs';
 import { bodyBench } from './atom-body.mjs';
 import { mkdirSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
@@ -25,9 +26,9 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
   if (!/^[a-z0-9_-]+$/i.test(name)) throw Error('仅接受批次名');
   const out = '.verify/atoms/' + name + '/';
   mkdirSync(out, { recursive: true });
-  const { loadAssembly, bindHero, bindResidentLibrary, withRecipe, assemblyBase, faceExpressions } =
+  const { loadAssembly, bindHero, bindResidentLibrary, withRecipe, assemblyBase, faceExpressions, actorProduction } =
     await load('assets');
-  const { sampleActorRig, paintActorPortrait, drawSkin, facePose } = await load('animation');
+  const { sampleActorRig, paintActorPortrait, portraitEyes, drawSkin, facePose } = await load('animation');
   const image = (p) => loadImage('public/assets/' + p),
     json = (p) => JSON.parse(readFileSync('public/assets/' + p));
   const hero = await image('web/dawn-hero.webp'),
@@ -108,14 +109,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
     check('ATM-001', actor.id, changed > 3 && !rest && delta(think, surprise) > 100, { changed, rest });
     const rig = sampleActorRig(sheets, cell, { ...idle, time: clock }, { x: 0, y: 0 }, 1).live;
     const h = rig.layers.find((l) => l.name === 'head');
-    const { face, hair, hat } = actor.slots;
-    const key = h.binding
-      ? 'binding:' + h.binding
-      : face && face === hair && face === hat
-        ? 'fitted:' + face
-        : 'face:' + face;
-    const anchors = faceExpressions.parts[key] ?? faceExpressions.parts[assemblyBase(actor.body)];
-    const [, , l, r, ey, rx, ry] = anchors;
+    const anchors = portraitEyes(actor,h,sheets.production);
     const top = Math.min(
       ...rig.layers
         .filter((l) => ['head', 'hat', 'hair'].includes(l.name))
@@ -123,7 +117,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
     );
     const z = (400 * 0.655) / (h.y - top),
       a = h.part;
-    const eyes = [l, r].map((cx) => {
+    const eyes = anchors.map(([cx,ey,rx,ry]) => {
       const u = ((cx * a.width) / 200 - a.pivotX) * h.scaleX * z,
         v = ((ey * a.height) / 200 - a.pivotY) * h.scaleY * z;
       const x = 200 + u * Math.cos(h.rotation) - v * Math.sin(h.rotation);
@@ -143,7 +137,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
     check(
       'ATM-002',
       actor.id,
-      eyes.every((e) => e.pass),
+      eyes.length === 2 && eyes.every((e) => e.pass),
       { eyes },
     );
     g.fillStyle = '#eff7ff';
@@ -342,7 +336,8 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
       if(typeof inspectMotion==='function'){
         for(const [k,cell] of hosts.entries())for(let i=0;i<8;i++)for(const action of Object.keys(motionProfiles[profile])){
           const body=bodyScope[k],d=report.directions[i];
-          const n=lib.bases[assemblyBase(body)].views[nativeDirs[i]].frames[action]?.length;
+          const n=actorProduction.locomotion[body].motions[nativeDirs[i]+'-'+action]?.length ??
+            lib.bases[assemblyBase(body)].views[nativeDirs[i]].frames[action]?.length;
           const tag=body+'/'+d+'/'+action;
           if(!n){motionPending.push({sample:tag,reason:'native action absent'});continue;}
           const phases=phaseList(action,profile,n),pieces=lib.items[nativeDirs[i]][slot][id];
@@ -380,12 +375,14 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
   bodyCtx.font = '15px sans-serif';
   for (const [j, [cell, recipe]] of (fullCast?Object.entries(lib.cells):[]).entries()) {
     const samples = [];
+    const score = measureProportion(recipe, (origin, size) => sampleActorRig(sheets, +cell, idle, origin, size).live, drawSkin);
+    if (score) check('CAST-001', recipe.id, score.pass, score);
     const audit = anatomy.actor(+cell, recipe);
     bodyCtx.fillText(recipe.id, 10, j * 128 + 70);
-    const views = lib.bases[assemblyBase(recipe.body)].views;
+    const {motions} = actorProduction.locomotion[recipe.body];
     const phases = new Set([0.25, 0.75]);
-    for (const view of Object.values(views)) {
-      const count = view.frames.run.length;
+    for (const dir of new Set(nativeDirs)) {
+      const count = motions[dir+'-run'].length;
       for (let f = 0; f < count; f++) phases.add(f / count);
     }
     for (const stride of phases)
@@ -401,12 +398,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
           );
       }
     audit.finish();
-    check(
-      'ATM-004',
-      recipe.id,
-      samples.every((s) => s.pass),
-      { samples },
-    );
+    check('ATM-004', recipe.id, samples.every((s) => s.pass), { samples });
   }
   anatomy.finish();
   writeFileSync(out + 'cast.png', bodyBoard.toBuffer('image/png'));
@@ -439,7 +431,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
     rows.push(
       '## ' + item.target,
       '',
-      '头身比 ' +
+      '空素体头身比 ' +
         front?.ratio +
         '，带发帽 ' +
         front?.visualRatio +

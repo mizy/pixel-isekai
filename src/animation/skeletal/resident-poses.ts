@@ -1,3 +1,4 @@
+import { locomotion } from './standard';
 import { assemblyBase, bodyProfile, type ActorSheets, type ActorRecipe, type HeroSkin } from '../../assets';
 import { ACTOR_ATLAS } from '../../data';
 import { oblique, orientedPose, sampleAction, type FramePose } from '../transitions/action';
@@ -40,14 +41,14 @@ export function createResidentPoses(scale: number) {
   const cache = new WeakMap<ActorRecipe, WeakMap<object, Clips>>();
   return (sheets: ActorSheets, cell: number, input: FramePose) => {
     const lib = sheets.assembly, recipe = lib?.cells[cell], skin = sheets.skins?.[cell];
-    if (!lib || !recipe || !skin || cell < 2 || input.customClip || input.flash || input.weapon ||
+    if (!lib || !recipe || !skin || cell < 2 || input.expression || input.customClip || input.flash || input.weapon ||
       input.wardrobe || input.sprint || input.jump !== undefined || input.defense || input.kick !== undefined ||
       input.dash || input.hurt || input.starStaff || sheets.rigs?.find(cell)?.resident) return;
     const pose = orientedPose(input), action = sampleAction(pose);
     if ((action.action !== 'walk' && action.action !== 'idle') ||
       sheets.clips?.find(cell, action.action) || sheets.clips?.find(cell, 'custom:idle')) return;
     const dir = oblique(pose) ?? (pose.dir === 'left' ? 'right' : pose.dir);
-    const frames = lib.bases[assemblyBase(recipe.body)].views[dir].frames[action.action];
+    const frames = locomotion[recipe.body].motions[dir+'-'+action.action];
     if (!frames?.length) return;
     const at = action.action === 'walk' ? action.phase * frames.length : ((action.time * 25) / frames.length % 1) * frames.length;
     if (!(at >= 0)) return;

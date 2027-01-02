@@ -24,6 +24,25 @@
 
 每个资源库先按 URL 去重，同时最多读取 16 张不同的图。未拿到名额的角色、装备与场景贴图按申请顺序等待，此时不创建 `Image`，也不启动单图的 15 秒计时。开始读取后仍可能受浏览器排队和网络延迟影响。成功、失败和中断都会把名额交给下一张图。最后一份租约在排队中或刚拿到名额时释放，该图不再发起请求。不同资源库各自排队。[图片缓存回归](../../../tests/integration/image-cache.test.mjs)覆盖 350 张图、共享租约、重试与离场取消。
 
+### 体型与底模
+
+```mermaid
+flowchart LR
+  A[正式配方] --> B[体型与共享适配或个人比例]
+  C[切换体型] --> D[previewBody 中性配方]
+  D --> E[骨架与底模四组]
+  B --> E
+  E --> F[七槽与动作]
+```
+
+通过 assets 公开入口调用 `previewBody(lib, cell, 'male', slots)`，格号只承载渲染资源。正式角色通过 withRecipe 绑定，禁止更改身份和体型。fit 可引用同体型的 female-town、male-town、sturdy-town，显式 proportions 优先。loadAssembly 为正式配方准备底模纹理并校验五向父骨和图层。临时替换先加载，再创建独立配方。
+
+```ts
+const anatomy = { arms: 'F1', legs: 'tall' } as const
+await lib.prepareAnatomy('female', anatomy)
+const next = withRecipe(lib, cell, { ...lib.cells[cell], anatomy })
+```
+
 ### 角色七槽引用
 
 ```mermaid

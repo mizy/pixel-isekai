@@ -121,3 +121,20 @@ test('分段前臂以肘点连接上臂，腕点与手掌分开检测',()=>{
   assert(!check(103).includes('open-wrist'));
   assert(check(122).includes('open-wrist'));
 });
+
+test('CAST-001 按正式裸头评分，成人含边界、露娜收紧，帽发和儿童不影响成人门禁', async () => {
+  const { scoreProportion, measureProportion } = await import('./actor-proportion.mjs');
+  const adult = { id: 'mira', body: 'female' };
+  for (const body of ['male', 'female', 'tall', 'sturdy']) {
+    for (const h of [300, 350, 400]) assert.equal(scoreProportion({ body }, h, 100).score, 100);
+    for (const h of [299.999, 400.001, NaN]) assert.equal(scoreProportion({ body }, h, 100).score, 0);
+  }
+  const luna = { ...adult, id: 'luna' };
+  assert.equal(scoreProportion(luna, 349, 100).pass, false);
+  assert.equal(scoreProportion(luna, 350, 100).pass, true);
+  assert.equal(scoreProportion(luna, 363, 64).pass, false);
+  assert.equal(scoreProportion({ body: 'child' }, 275, 100), null);
+  assert.equal(measureProportion(adult, () => null, drawSkin).pass, false);
+  const sample = () => ({ layers: [layer('head', 160, 382, 40, 40), layer('hat', 160, 315, 40, 40)] });
+  assert.equal(measureProportion(adult, sample, drawSkin).ratio, 3.5);
+});

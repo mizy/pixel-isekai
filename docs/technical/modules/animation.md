@@ -6,7 +6,13 @@
 
 `paintChapterFrame(ctx, take, x, y, scale)` 按正式图集和逐帧变换绘制游戏或 Studio 选中的帧，缺帧返回 false，纹理由调用方持有。
 
-`drawExpressiveSkin(ctx, live, recipe, state, mood)` 只用于正面骨骼。调用方传入同一帧的配方和 `facePose` 结果，绘制顺序与 `paintActorPortrait` 共用。其他朝向沿用 `drawSkin`。
+通过 sampleActorRig 采样，使用 drawActorSkin 绘制全身。可选的 FramePose.expression 由调用方传入台词、已播放秒数、时钟和情绪。dialogueFace 解析身份，speakerPose 将同一时钟交给对话双方的绘制入口。只有当前说话人接收表情。无表情时沿用原有姿势缓存。正面、斜前与侧面共用局部眼口标定，转头用头层实际朝向，斜后与背面保留原图。WebGPU 提交独立的动态头层纹理，避免写入静态图集。
+
+```ts
+const expression = { mood: 'think', text: '你来了？', elapsed: 0.2, clock: 1.5 } as const
+const sample = sampleActorRig(sheets, cell, { ...pose, expression }, feet, ACTOR_ATLAS.worldScale)
+if (sample) drawActorSkin(ctx, sample)
+```
 
 | 契约 | 约束 |
 | --- | --- |
@@ -178,6 +184,23 @@ FramePose.wardrobe 按高清分件下标替换局部图像，heldArt 指定武�
 
 基础动作端点附带最近可见父骨的层号，同骨装饰引用主体，隐藏关节已计入端点。渲染缓存由图形模块独立管理。配方或帧表替换后重新解析，调用方不得原地修改缓存键。
 
-五套标定角色沿用 `sampleActorRig`。主角使用现代与公会绑定。米拉、罗莎、格伦、小洛按体型和穿戴匹配正式轨道。只换头部时保留身体轨道，换其他穿戴时使用逐槽采样。居民姿态缓存区分图集来源。剧情按骨点投影，颈层随躯干、袖子随上臂、前臂随肘点。缺省脸由基础体型头层提供。
+```mermaid
+flowchart LR
+  B[体型 + 方向 + 动作相位] --> T[体型骨点及帧内遮挡顺序]
+  T --> P[按素体静止挂点投影]
+  T --> F[按骨点绑定标定图块]
+  W[服装与底模] --> P
+  W --> F
+  P --> C[按槽合成]
+  F --> C
+  C --> S[应用个人比例]
+  S --> G[游戏和工厂]
+  S --> Q[标杆与匿名试装验收]
+  A[个人剧情与战斗轨道] --> C
+```
 
-居民可在 `ActorRecipe` 上声明 `proportions: { scale: 1.1, head: 0.66, stance: 0.6 }`。整体缩放以足底为原点，头、发、帽围绕颈点再乘头部倍率。可选站距倍率作用于静止髋点水平偏移，沿用原动作位移。未配置时三个倍率都为 1。参数必须为有限正数，换装时保留宿主参数。配方与分件由 assets 持有，动画和角色工厂使用同一采样入口。
+例如 `sampleActorRig(sheets, cell, { ...pose, moving: true, sprint: true, stride: 0.25 }, origin, scale)` 只按配方体型读取 `actorProduction.locomotion[body]`。待机、走路、跑步每向分别有 40、20、14 帧。角色身份、上衣和鞋均不参与选轨。现代与公会外观共享男性骨点，发布时校验共同关节变换及相对层序。图块和局部枢轴由皮肤绑定持有。替换件从静止姿势接收位移、角度与缩放，绕腰旋转领口和肩点，整腿依据髋踝距离伸缩。这样允许不同裁片共用动作，仍需检查袖口等局部接缝。特殊剧情、持械约束和战斗继续由原有入口求解。
+
+单件试穿直接使用部件图集。组合穿戴时，主角和居民共用 composeLayers，按头、躯干、双臂、裙装和双腿保留命中的标定层，鞋袜共用裁剪边界。跨体型底模沿用目标的关节与层序，按肩髋投影判断左右，躯干与骨盆按髋点对齐。居民姿态缓存区分图集来源。剧情按骨点投影，颈层随躯干、袖子随上臂、前臂随肘点。缺省脸由基础体型头层提供。
+
+居民可引用共享 fit 适配值，也可在 `ActorRecipe` 上声明个人参数 `proportions: { scale: 0.98, head: 0.94, stance: 0.6, bodyWidth: 1.08 }`。bodyWidth 仅调整非头部图层的宽度与横向偏移。整体缩放以足底为原点，头、发、帽围绕颈点再乘头部倍率。可选站距倍率作用于静止髋点水平偏移，沿用原动作位移。未配置时各倍率都为 1。参数必须为有限正数，换装时保留宿主参数。配方与分件由 assets 持有，动画和角色工厂使用同一采样入口。

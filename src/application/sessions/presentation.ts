@@ -1,3 +1,4 @@
+import { speakerPose } from '../../animation';
 import { KNIGHT_MARK, studioProgress } from '../../data';
 import { createWorldDetails, type Presentation, type WorldSceneQuery } from '../../scenes';
 import { ACTIVE_SKILL_BY_ID, SPELL_EFFECTS } from '../../data';
@@ -292,6 +293,7 @@ export function worldSceneFor(game: PlayState, run = 0): WorldSceneQuery {
       get visibleTerrainChunks() { return game.valley?.data.surface.visibleTerrainChunks ?? game.world.visibleTerrainChunks; },
       get npcSpawns() { return game.valley ? empty : game.world.npcSpawns; },
     }),
+    get speaking() { return game.mode==='dialogue' ? speakerPose(game.dialogue, game.uiTime) : undefined; },
     get mode() { return game.prologue?.arrival?'play':game.mode; },
     get dungeon() { return dungeon(); },
     get lowDetail() { return game.lowDetail; },

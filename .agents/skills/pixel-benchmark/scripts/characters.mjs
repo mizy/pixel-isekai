@@ -1,3 +1,4 @@
+import {auditLocomotion} from './locomotion.mjs';
 import { cross } from '../../../../art-source/characters/references/profiles/standards/hero/cross.mjs';
 import { verifyHero } from '../../../../art-source/characters/references/profiles/standards/hero/verify.mjs';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -122,6 +123,11 @@ function markdown(result) {
       '[换装图](replacement.png) · [变化像素](difference.png) · [原始量测](layer.json)',
     );
   if (audit) {
+    lines.push('## 成年角色比例评分', '', '正式配方正面静止，颅顶至足底除以裸头高。超出范围直接失败。', '',
+      '| 角色 | 身高 px | 裸头 px | 头身比 | 允许范围 | 比例分 |', '|---|---:|---:|---:|---:|---:|');
+    for (const r of audit.proportions)
+      lines.push('| ' + [r.target, r.height, r.headHeight, r.ratio?.toFixed(3) ?? '缺失', r.min + '–' + r.max, r.score].join(' | ') + ' |');
+    lines.push('');
     lines.push(
       '',
       '## 运行时体型探测',
@@ -200,6 +206,7 @@ export async function runCharacters(args) {
     log.push(run('profiles/measure.mjs', out));
     const { rows } = read(join(out, 'snapshot.json'));
     const types = registry();
+    save('locomotion.json',auditLocomotion(read('src/assets/atlases/production.json'),read('art-source/characters/cast.json'),types));
     const csv = targets(types);
     const tasks = plan(csv, rows, types);
     const calibration = await verify(types, undefined, rows);

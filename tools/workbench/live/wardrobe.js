@@ -15,7 +15,7 @@ const dialogueLine = '欢迎来到公会，今天想接哪一份委托？';
 export async function wardrobePlayer(ui, directions, preview) {
   const lib = await wardrobeSources(preview);
   const factory = location.pathname === '/actor' && !window.studioFiles;
-  const standard = factory && preview.body ? await standardView(preview.body) : null;
+  const standard = factory && preview.body ? await standardView(preview.body, lib.prepareParts) : null;
   const expressions = { speak: '说话', think: '思考', surprise: '惊讶' };
   const body = factory && ui.select('体型', bodyNames, 'wardrobeBody');
   if (body) body.value = preview.body ?? lib.body;
@@ -83,7 +83,7 @@ export async function wardrobePlayer(ui, directions, preview) {
           ctx,
           emotion,
           t,
-          outfit.value === 'all' ? 'base' : lib.preview.actor,
+          outfit.value === 'all' || standard ? 'base' : lib.preview.actor,
           10,
           44,
           252,
@@ -182,8 +182,6 @@ export async function wardrobePlayer(ui, directions, preview) {
           if (body.value !== preview.body) preview.open('actor-' + body.value + '-base');
           return;
         }
-        if (e.target === mood && !direction.value && mood.value !== 'neutral' && outfit.value === 'look')
-          direction.value = 'down';
         if (
           clip.value === 'standard' &&
           !inPortrait &&
@@ -237,9 +235,8 @@ export async function wardrobePlayer(ui, directions, preview) {
   if (standard) {
     fitting.anatomy = standard.parts.panel;
     standard.parts.refresh = () => {
-      lib.setBodyVariant(standard.parts.variant, standard.parts.texture);
-      clip.value = 'standard';
-      clip.dispatchEvent(new Event('input', { bubbles: true }));
+      lib.setParts(standard.parts.selection);
+      direction.dispatchEvent(new Event('input', { bubbles: true }));
     };
   }
   const legend = document.createElement('small');

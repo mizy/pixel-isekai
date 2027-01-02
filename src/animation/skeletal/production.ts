@@ -1,4 +1,4 @@
-import { sampleInterval, standards } from './standard';
+import { sampleInterval, locomotion, bindFrame } from './standard';
 import { groundAngle, usesSingleSword } from './one-hand';
 import { guildMotions, lessonMotion, arrivalMotion, actorProduction, type HumanoidSkin } from '../../assets';
 import { oblique, sampleAction, type FramePose } from '../transitions/action';
@@ -32,7 +32,7 @@ function select(pose: FramePose) {
         cut: true,
         t: Math.min(1, Math.max(0, pose.customClip.seconds / 6.8)),
       };
-    t = (pose.customClip.seconds * 25) / (clips[dir + '-' + action]?.length || 1);
+    t = (pose.customClip.seconds * 25) / (locomotion.male.motions[dir + '-' + action]?.length ?? clips[dir + '-' + action]?.length ?? 1);
   } else if (pose.kick !== undefined) {
     action = 'kick';
     t = pose.kick;
@@ -93,16 +93,16 @@ export function productionPose(
   if (!pick || !Number.isFinite(pick.t)) return;
   const table = actorProduction.parts;
   const cycle = /-(idle|walk|run)$/.test(pick.key);
-  const outfit = cell === 1 && cycle ? standards.adventurer[pick.key] : undefined;
+  const motion = locomotion.male.motions[pick.key];
   const clip =
-    pick.cut && !pose.customClip && pose.swordMotion ? pose.swordMotion.frames : (outfit ?? clips[pick.key]);
+    pick.cut && !pose.customClip && pose.swordMotion ? pose.swordMotion.frames : (motion ?? clips[pick.key]);
   if (!clip) return;
   const at = pick.t * (clip.length - (pick.cut ? 1 : 0));
   const index = Math.min(clip.length - 1, Math.max(0, Math.floor(at)));
   const frame = pick.cut
     ? clip[index].map((_, i) => sampleBone(clip, at, i))
     : cycle
-      ? sampleInterval(clip, at)
+      ? bindFrame('male',sampleInterval(clip, at),cell)
       : clip[index];
   // Extend the rig's short hop through the flight interval only. Both the
   // feet and the grip move together, leaving the world shadow at ground level.

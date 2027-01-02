@@ -26,7 +26,10 @@
 - [x] 游戏和 Studio 共用正式八向怪物包。人形生产只接受完整五向站姿，未登记的候选不参加正式重建。历史审片和临时报告不入库。
 
 - [ ] [露娜原画拆件实验](../../.agents/skills/pixel-character-factory/references/visible-split.md) · 核对斜向远袖、侧颈和背面衣身，确认拆件质量后再评估遮挡补全。
-- [ ] [角色工厂人工审片](actor-factory-assembly.md) · 五套标定搭配已接入。按[共用脸复核](actor-factory-assembly.md#共用脸复核)复核 23 名居民的独立脸发组合，重点检查伊芙琳、贝恩的新脸发、三套库存搭配和小洛借用米拉脸的辨识度。用 ATM-002 和 resident-looks.test.mjs 检查闭眼、遮瞳及换脸后的头高与腰线。
+- [x] [体型共享基础动作](../technical/modules/animation.md#居民基础动作) · 五套体型共用待机、走路、跑步的骨点及层序，换装与匿名角色复用由 actor-anatomy.test.mjs 和角色 Benchmark 检查。
+- [x] [角色工厂 P1-01 与 P1-02](actor-factory-assembly.md#人脸表情) · 共享可见五官方向标定与对白时钟。工厂和游戏按同尺度逐像素对照，见 tests/integration/actor-preview.test.mjs。
+- [x] [角色工厂 P0](actor-factory-assembly.md) · 中性体型预览、五向挂点校验、四组动态底模、按槽合成和比例适配。回归见 tests/integration/actor-anatomy.test.mjs。
+- [ ] [角色工厂人工审片](actor-factory-assembly.md) · 五套标定搭配已接入。按[共用脸复核](actor-factory-assembly.md#共用脸复核)复核 23 名居民的独立脸发组合，重点检查伊芙琳、贝恩的新脸发、三套库存搭配和小洛借用米拉脸的辨识度。按 CAST-001 检查成人 3–4 头身和露娜 3.5–4 头身，用 ATM-002 和 resident-looks.test.mjs 检查闭眼、遮瞳及换脸后的头高与腰线。
 
 - [x] [角色工厂像素诊断](../../.agents/skills/pixel-character-factory/references/standing.md#ai-像素诊断) · Codex 工具，复用站姿与首帧渲染，格伦五向和局部错位反例验证。
 

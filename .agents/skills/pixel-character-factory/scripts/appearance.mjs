@@ -37,6 +37,16 @@ for (const [id, v] of Object.entries(parts))
       v.slice(8).every((color) => /^#[0-9a-f]{6}$/i.test(color)),
     id,
   );
+const views = read('art-source/actor-parts/expressions/views.json');
+for (const key of Object.keys(parts).filter(k=>k.startsWith('face:'))) assert(views[key], key);
+for (const [key, row] of Object.entries(views)) {
+  assert(row.se && row.right, key);
+  for (const [dir, points] of Object.entries(row)) {
+    assert(['down','se','right'].includes(dir) && points.length === (dir==='right'?7:10),key+'/'+dir);
+    assert(points.every((v,i)=>Number.isFinite(v)&&v<100&&(v>0 || (i<3 && !points[2]))),key);
+    assert(points[0]+points[2]<100 && points[3]+points[5]<100 && (dir==='right'||points[7]+points[9]<100),key);
+  }
+}
 const motion = {};
 for (const file of readdirSync('art-source/animation/expressions').sort()) {
   if (!file.endsWith('.json')) continue;
@@ -45,7 +55,7 @@ for (const file of readdirSync('art-source/animation/expressions').sort()) {
   motion[file.slice(0, -5)] = row;
 }
 writeFileSync('src/assets/atlases/weapon-art.json', JSON.stringify({ palettes, bows, shield }));
-writeFileSync('src/assets/atlases/face-expressions.json', JSON.stringify({ anchors, motion, parts }));
+writeFileSync('src/assets/atlases/face-expressions.json', JSON.stringify({ anchors, motion, parts, views }));
 const profiles = read('art-source/actor-parts/bodies/profiles.json');
 for (const [id, { base, ...numbers }] of Object.entries(profiles))
   assert(

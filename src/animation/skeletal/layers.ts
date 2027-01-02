@@ -13,7 +13,12 @@ export function visitSkin(
   if (rig.flash) for (const layer of rig.layers) paint(layer, 'flash', 0, 0.65);
 }
 
-export function drawSkin(c: CanvasRenderingContext2D, rig: LiveRig, afterHead?: (layer: SkinLayer) => void) {
+export function drawSkin(
+  c: CanvasRenderingContext2D,
+  rig: LiveRig,
+  afterHead?: (layer: SkinLayer) => void,
+  face?: HTMLCanvasElement,
+) {
   c.save();
   c.imageSmoothingEnabled = false;
   visitSkin(rig, (layer, pass, dx, alpha) => {
@@ -24,10 +29,11 @@ export function drawSkin(c: CanvasRenderingContext2D, rig: LiveRig, afterHead?: 
     c.scale(scaleX, scaleY);
     c.globalAlpha *= alpha;
     if (pass === 'flash' || pass === 'edge') c.globalCompositeOperation = 'lighter';
+    const surface = pass === 'body' && layer.name === 'head' ? face : undefined;
     c.drawImage(
-      layer.source ?? rig.sheet,
-      part.x,
-      part.y,
+      surface ?? layer.source ?? rig.sheet,
+      surface ? 0 : part.x,
+      surface ? 0 : part.y,
       part.width,
       part.height,
       -part.pivotX,

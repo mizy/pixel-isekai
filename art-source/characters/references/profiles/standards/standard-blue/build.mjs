@@ -1,6 +1,16 @@
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { soften, joinEdges, roundKnees } from '../seams.mjs';
+// Preserve the motion atlas joint caps while applying the F1 skin palette.
+function tintArm(c, x, y, w, h) {
+  const tint = c.getImageData(x, y, w, h);
+  for (let k = 0; k < tint.data.length; k += 4)
+    if (tint.data[k] > 175) {
+      tint.data[k + 1] += 8;
+      tint.data[k + 2] -= 2;
+    }
+  c.putImageData(tint, x, y);
+}
 const file = (p) => new URL(p, import.meta.url),
   read = (p) => JSON.parse(readFileSync(file(p)));
 const out = '../candidate/F1/',
@@ -135,13 +145,7 @@ for (const [i, dir] of ['down', 'se', 'right', 'ne', 'up'].entries()) {
     if (/Arm|Hand/.test(name)) {
       const onLeft = layer.origin[0] + w / 2 < 303;
       if (name.endsWith('Arm')) soften(c, (x, y) => Math.min(1, (0.6 - y) * 4) * (onLeft ? x : 1 - x), 0.92);
-      const tint = c.getImageData(0, 0, w, h);
-      for (let k = 0; k < tint.data.length; k += 4)
-        if (tint.data[k] > 175) {
-          tint.data[k + 1] += 8;
-          tint.data[k + 2] -= 2;
-        }
-      c.putImageData(tint, 0, 0);
+      tintArm(c, 0, 0, w, h);
     }
     if (name === 'head') {
       const offset = [0, -4, -5, 0, 0][i];
@@ -181,7 +185,10 @@ for (const [i, dir] of ['down', 'se', 'right', 'ne', 'up'].entries()) {
     id,
     uv: [x, y, w, h],
   } of motion.views[dir].layers) {
-    if (/Arm|Hand/.test(id)) continue;
+    if (/Arm|Hand/.test(id)) {
+      tintArm(r, x, y, w, h);
+      continue;
+    }
     const key = id === 'skirt' ? 'pelvis' : id.replace(/Boot$/, '');
     const src = parts[key];
     if (!src) throw Error(id);

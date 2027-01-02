@@ -123,7 +123,7 @@ export async function importAtoms(dir, kit, builtin) {
           if (p.binding !== undefined) assert(p.binding === id && !single, at + ' 绑定不匹配');
           for (const sub of [...(p.under ?? []), ...(p.overlay ? [p.overlay] : [])]) {
             const lock = slot === 'hair' && bone === 'head' && p.under?.length === 1 &&
-              sub === p.under[0] && sub.tag === 'hairBack';
+              sub === p.under[0] && ['hairBack', 'hairTail'].includes(sub.tag);
             assert((slot === 'coat' || lock) && rect(sub.box) && rect(sub.uv) && sub.uv.every(Number.isInteger), at);
             const [u,v,w,h] = sub.uv;
             assert(u >= 0 && v >= 0 && u + w <= image.width && v + h <= image.height, at);

@@ -18,10 +18,11 @@ if (input) {
   const output = json(source);
   for (const recipe of rows) {
     const cell = Object.keys(lib.cells).find((k) => lib.cells[k].id === recipe.id);
+    await lib.prepareAnatomy(recipe.body, recipe.anatomy ?? {});
     const next = withRecipe(lib, cell, recipe);
     await next.prepare(recipe.slots);
     if(next.missing.some(k=>k.startsWith('page/')))throw Error(next.missing.join(', '));
-    output[recipe.id] = next.cast[recipe.id];
+    output[recipe.id] = recipe;
   }
   if (flag === '--apply') {
     const temp = target + '.' + process.pid;

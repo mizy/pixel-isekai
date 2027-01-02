@@ -27,9 +27,9 @@ export function bodyRows(open) {
 }
 
 // The five source angles share a 600 × 1024 canvas and floor.
-export async function standardView(id) {
+export async function standardView(id, prepare) {
   const { reference, ratio } = byId[id];
-  const parts = await anatomy(id, byId, names);
+  const parts = await anatomy(id, byId, names, prepare);
   function thumbnail(ctx, size) {
     const { height, head } = byId[id];
     const side = head * 1.45;

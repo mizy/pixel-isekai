@@ -1,9 +1,10 @@
-import { sampleActorRig, visitSkin, type FramePose, type createResidentPoses } from '../../animation';
+import { ACTOR_ATLAS } from '../../data';
+import { actorFaceSurface, sampleActorRig, visitSkin, type FramePose, type createResidentPoses } from '../../animation';
 import type { ActorSheets } from '../../assets';
 import type { WorldSprite } from '../../graphics';
 import type { SceneActorSnapshot } from './snapshot';
 
-export const WORLD_ACTOR_SCALE = 0.85;
+export const WORLD_ACTOR_SCALE = ACTOR_ATLAS.worldScale;
 export function appendActor(
   actor: SceneActorSnapshot,
   actors: ActorSheets,
@@ -62,9 +63,10 @@ export function appendActor(
     let order = 0;
     visitSkin(skeleton, (bone, pass, dx, alpha) => {
       const part = bone.part;
+      const face = pass === 'body' && rig.expression ? actorFaceSurface(rig,bone) : undefined;
       layers.push({
-        id: actor.id + ':' + pass + ':' + bone.name, actorPart: true,
-        texture: {
+        id: actor.id + ':' + pass + ':' + bone.name, actorPart: face ? undefined : true,
+        texture: face ? {source:face} : {
           source: bone.source ?? skeleton.sheet,
           frame: { x: part.x, y: part.y, width: part.width, height: part.height },
         },

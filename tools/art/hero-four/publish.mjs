@@ -1,3 +1,4 @@
+import { compileLocomotion } from '../../../.agents/skills/pixel-character-factory/scripts/standard/locomotion.mjs';
 import {
   bindActions,
   publishStandards,
@@ -43,12 +44,12 @@ for (const dir of directions) {
     });
   }
 }
-const { tracks: { civil, ...standards }, fits } = await publishStandards(parts, atlas.pack);
-const bindings = bindActions(parts, anchors, [civil, standards.adventurer]);
-Object.assign(clips, civil);
+const { tracks, fits } = await publishStandards(parts, atlas.pack);
+const bindings = bindActions(parts, anchors, [tracks.civil, tracks.male]);
+const locomotion = compileLocomotion(parts, tracks, fits);
 writeFileSync(
   'src/assets/atlases/production.json',
-  JSON.stringify({ parts, clips, swordBody, standards, bindings, fits }),
+  JSON.stringify({ parts, clips, swordBody, locomotion, bindings }),
 );
 writeFileSync(
   (process.env.ACTOR_OUTPUT || 'public/assets/actors') + '/production.webp',

@@ -1,16 +1,14 @@
-import { withBodyVariant, bindResidentLibrary, assemblyBase, withRecipe, residentLooks } from '../../../src/assets/index.ts';
-import { createWorldQuery } from '../../../src/world/index.ts';
 import {
-  sampleActorRig,
-  drawSkin,
-  drawExpressiveSkin,
-  facePose,
-  paintActorPortrait,
-} from '../../../src/animation/index.ts';
+  previewBody,
+  bindResidentLibrary,
+  assemblyBase,
+  withRecipe,
+  residentLooks,
+} from '../../../src/assets/index.ts';
+import { createWorldQuery } from '../../../src/world/index.ts';
+import { sampleActorRig, drawActorSkin, paintActorPortrait } from '../../../src/animation/index.ts';
 import { ACTOR_ATLAS } from '../../../src/data/index.ts';
 import { heroSheets, resident, sharedAssembly } from './actors.js';
-
-
 
 const dirs = ['down', 'se', 'right', 'ne', 'up', 'nw', 'left', 'sw'];
 const names = {
@@ -20,37 +18,30 @@ const names = {
 const cells = new Map([['hero-four', 0], ...residentLooks.map((v) => [v.actorId, v.cell])]);
 
 export function actorPreview(row, open) {
-  if (
-    row.id !== 'actor' ||
-    !row.builtin ||
-    row.preview ||
-    (!cells.has(row.value) && row.category !== '城镇居民')
-  )
+  if (row.id !== 'actor' || !row.builtin || row.preview || (!cells.has(row.value) && row.category !== '城镇居民'))
     return row;
   return { ...row, preview: { kind: 'wardrobe', actor: row.value, open } };
 }
 export async function wardrobeSources(preview) {
-  const assembly = await sharedAssembly();
+  let assembly = await sharedAssembly();
   const requested = preview.actor ?? preview.target ?? preview.look;
   if (preview.actor && !cells.has(requested)) throw Error('缺少角色绑定 ' + requested);
-  const hosts = new Map();
-  for (const row of residentLooks) {
-    const body = assembly.cast[row.actorId]?.body;
-    if (body && !hosts.has(body)) hosts.set(body, row.actorId);
-  }
-  const id = cells.has(requested) ? requested : (hosts.get(preview.body) ?? 'mira');
-  const cell = cells.get(id),
-    recipe = assembly.cast[id];
+  const index = residentLooks[0].cell;
+  const id = cells.has(requested) ? requested : preview.body ? 'preview-' + preview.body : 'mira';
+  const cell = preview.body ? index : cells.get(id);
+  if (preview.body) assembly = previewBody(assembly, cell, preview.body, {});
+  const recipe = assembly.cells[cell];
   if (!recipe) throw Error('缺少角色配方 ' + id);
   const { body } = recipe;
-  const sheets = cell === 0 ? await heroSheets() : await resident(cell);
+  const sheets = cell === 0 || preview.body ? await heroSheets() : await resident(cell);
+  if (preview.body) sheets.skins = bindResidentLibrary(sheets.skins[0]);
   sheets.assembly = assembly;
   const base = assemblyBase(body),
     pack = assembly.bases[base];
   const actors = Object.values(assembly.cast).map((row) => ({ ...row, name: names[row.id] ?? row.id }));
   const looks = { base: { name: '基础装', slots: {} }, ...(base === 'female' ? pack.looks : {}) };
   for (const a of actors)
-    if (a.body === body && (a.id === id || Object.keys(a.slots).length))
+    if (a.body === body && a.id !== 'preview-' + body && (a.id === id || Object.keys(a.slots).length))
       looks[a.id] = { name: a.name, slots: a.slots };
   preview = {
     ...preview,
@@ -78,14 +69,16 @@ export async function wardrobeSources(preview) {
       });
     }
   }
-  let variantTexture = null;
-  const variants = new WeakMap();
-  let selectedVariant = null;
+  let parts = null,
+    variants = new WeakMap();
   function variant(source, index) {
-    if (!selectedVariant || !variantTexture || source.assembly.cells[index].body !== body) return source;
-    if (!variants.has(source)) variants.set(source, {
-      ...source, assembly: withBodyVariant(source.assembly, index, selectedVariant, variantTexture),
-    });
+    const row = source.assembly.cells[index];
+    if (!parts || row.body !== body) return source;
+    if (!variants.has(source))
+      variants.set(source, {
+        ...source,
+        assembly: withRecipe(source.assembly, index, { ...row, anatomy: parts }),
+      });
     return variants.get(source);
   }
   const configured = new WeakMap();
@@ -109,9 +102,11 @@ export async function wardrobeSources(preview) {
     if (!swaps.has(slots)) swaps.set(slots, new Map());
     const cache = swaps.get(slots);
     if (!cache.has(target)) {
-      const host = hosts.get(target);
-      const index = cells.get(host);
-      const source = { skins, production:sheets.production, assembly: withRecipe(assembly, index, { ...assembly.cast[host], slots }) };
+      const source = {
+        skins,
+        production: sheets.production,
+        assembly: previewBody(assembly, index, target, slots),
+      };
       cache.set(target, { source, cell: index });
     }
     return cache.get(target);
@@ -168,20 +163,31 @@ export async function wardrobeSources(preview) {
       ].includes(action)
     )
       pose.customClip = { id: action, seconds: (t * pack.views.down.frames[action].length) / 25 };
+    if (mood && mood !== 'neutral') {
+      const [text, elapsed, clock, emotion] = expression(mood, t);
+      pose.expression = { text, elapsed, clock, mood: emotion };
+    }
+    // Use the world pose at its native scale. Only the camera magnifies the preview.
     const zoom =
-      (scale * 1130) / ((index ? ACTOR_ATLAS.npcWidth : ACTOR_ATLAS.heroWidth) * ACTOR_ATLAS.zoomFactor);
-    const rig = sampleActorRig(skin === 'original' ? source : variant(source, index), index, pose, { x: 0, y: 0 }, zoom);
+      (scale * 1130) / ((index ? ACTOR_ATLAS.npcWidth : ACTOR_ATLAS.heroWidth) * ACTOR_ATLAS.worldScale);
+    const rig = sampleActorRig(
+      skin === 'original' ? source : variant(source, index),
+      index,
+      pose,
+      { x: 0, y: 0 },
+      ACTOR_ATLAS.worldScale,
+    );
     if (!rig?.live) throw Error('角色动作缺失 ' + id + '/' + dir + '/' + action);
     const live = rig.live;
-    if (dir === 'down' && mood && mood !== 'neutral') {
-      const args = expression(mood, t);
-      drawExpressiveSkin(ctx, live, source.assembly.cells[index], facePose(...args), args[3]);
-    } else drawSkin(ctx, live);
+    ctx.save();
+    ctx.scale(zoom, zoom);
+    drawActorSkin(ctx, rig);
+    ctx.restore();
     if (points)
       for (const l of live.layers) {
         ctx.fillStyle = '#4affe0';
         ctx.beginPath();
-        ctx.arc(l.x, l.y, 2, 0, Math.PI * 2);
+        ctx.arc(l.x * zoom, l.y * zoom, 2, 0, Math.PI * 2);
         ctx.fill();
       }
   }
@@ -191,5 +197,21 @@ export async function wardrobeSources(preview) {
     if (!paintActorPortrait(ctx, variant(source, index), index, emotion, text, elapsed, clock, x, y, size))
       throw Error('缺少表情绑定 ' + id);
   }
-  return { setBodyVariant(ref, texture) { selectedVariant = ref; variantTexture = texture; }, portrait, draw, body, entries, looks, preview, pack, recipe, loadPart, configure };
+  return {
+    prepareParts: (parts) => assembly.prepareAnatomy(body, parts),
+    setParts(next) {
+      parts = next;
+      variants = new WeakMap();
+    },
+    portrait,
+    draw,
+    body,
+    entries,
+    looks,
+    preview,
+    pack,
+    recipe,
+    loadPart,
+    configure,
+  };
 }

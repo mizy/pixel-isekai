@@ -9,7 +9,7 @@ import { drawDiscoveryName, fieldWarning } from './fieldWarning';
 import { wolfWarning } from './wolfWarning';
 import { townWeather } from '../../data';
 import {
-  createCastFrames,
+  speakerPose, createCastFrames,
   drawActor,
   frameAttachment,
   sampleActorRig,
@@ -31,6 +31,7 @@ import type { Presentation } from '../overworld/presentation';
 export function createActorPainting(
   session: Pick<
     Presentation,
+    | 'mode' | 'dialogue' | 'uiTime'
     | 'areaId'
     | 'viewW'
     | 'viewH'
@@ -91,14 +92,16 @@ export function createActorPainting(
       : [...session.world.scenery(ctx, camX, camY, sun, actors, session.viewW, session.viewH, session.time)];
     if (!overlay) session.renderStrongholdAnchors(ctx, camX, camY);
     // 角色的脚下椭圆影子由 playFrames / drawEntitySprite 各自绘制，避免重复叠一层带日照偏移的影子。
+    const speaking=session.mode==='dialogue'?speakerPose(session.dialogue,session.uiTime):undefined;
     for (const n of npcs) {
       list.push({
         y: n.y,
         draw: () => {
           const {view,action:motion}=chapterActivity(n.id,n.moving,n.dir,session.player.x-n.x,session.player.y-n.y);
           const cell=residentCell(session.assets.actors,n);
+          const expression=speaking && speaking.cell===cell?speaking.expression:undefined;
           if (!overlay && (!motion||n.customClip||n.flashT>0||!paintChapter(ctx,session.assets.actors,n.id,view,motion,
-            session.time+n.phase,n.x-camX,n.y-camY,.5*WORLD_ACTOR_SCALE)))
+            session.time+n.phase,n.x-camX,n.y-camY,.5*WORLD_ACTOR_SCALE,undefined,expression)))
             drawActor(
               ctx,
               cell,
@@ -106,7 +109,7 @@ export function createActorPainting(
               n.y - camY,
               {
                 sheets: session.assets.actors,
-                dir: n.dir,
+                expression,dir: n.dir,
                 time: session.time,
                 phase: n.phase,
                 stride: n.animT,
@@ -310,7 +313,8 @@ export function createActorPainting(
   function heroPose() {
     const j=session.jump;
     const airStart=j?.travelTime?1-j.travelTime/j.total:0;
-    return {airStart,...battlePose(session.player, {
+    const speaking=session.mode==='dialogue'?speakerPose(session.dialogue,session.uiTime):undefined;
+    return {expression:speaking && speaking.cell<2?speaking.expression:undefined,airStart,...battlePose(session.player, {
       starStaff:session.starStaff,
       clothing:clothingLook(session.equipment?.kit),
       wardrobe:clothingCuts(session.equipment?.kit),

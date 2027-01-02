@@ -136,4 +136,4 @@ node .agents/skills/pixel-character-factory/scripts/check-anatomy-swap.mjs "$W/o
 - **现有五套互换**。直接在右树操作，切到动作或换装使用完整体型。切回素体标定图可再看当前混搭。
 - **新独立款式**。需要开发接入。为款式记录唯一 ID、来源标定、适用组别、显示名、适用性别与年龄、五向图集和 rig 路径。扩展静态资源白名单、部件盘点与 [底模选择器](../../../../tools/workbench/live/wardrobe-anatomy.js)，只在对应组列出，复用现有拼装。新增第二宿主试配、原型还原和切人隔离测试。不要把原型名称直接替换成新款。
 - **新增整套素体**。核对 types、candidate/index.json、[体型列表](../../../../tools/workbench/live/wardrobe-bodies.js) 和动态宿主是否齐全，未知体型不可默认为女性。重建后运行 pnpm parts:inventory。启动本地工厂后运行 `STUDIO_PORT=5219 node .agents/skills/pixel-character-factory/scripts/check-body-preview.mjs`，另补新款专属断言，旧测试只覆盖原有样本。
-- **正式动态**。静态混搭不写入游戏。获授权接入正式资源后走[角色验证](../SKILL.md#自动化-benchmark)，检查八向走跑、背面摆臂、侧面颈缝和装备遮挡。分开报告同骨架、跨宿主及动作结果。
+- **正式动态**。工厂混搭同步动态预览，不自动写入游戏。正式配方在七槽 slots 外增加 anatomy，可选 head、torso、arms、legs。值使用体型 ID 或本体型适用的 F1、M1、S1、T1。M1 和 S1 保留原头。运行图集按目标骨架重定位，五向原稿和八向动作分别验收。用 cast.mjs 校验完整配方，先单件试穿，再在暂停的动作帧替换和还原。获授权接入正式资源后走[角色验证](../SKILL.md#自动化-benchmark)，检查八向走跑、背面摆臂、侧面颈缝和装备遮挡。分开报告同骨架、跨宿主及动作结果。
