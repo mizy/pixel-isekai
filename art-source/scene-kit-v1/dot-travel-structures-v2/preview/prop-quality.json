@@ -1,0 +1,799 @@
+{
+  "schema": "scene-prop-structural-v1",
+  "scope": "Four original travel structure assets; actual scene prop alpha, anchors, density consistency and separately measured physical contact-shadow structure; candidate only.",
+  "count": 4,
+  "observed": 4,
+  "rows": [
+    {
+      "id": "dot-ts-stone-stairs",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.51,
+      "anchorDelta": [
+        0.13,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.375732421875,
+        "opaque": 0.350341796875,
+        "edge": 0,
+        "bbox": [
+          5,
+          24,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.359405517578125,
+        "opaque": 0.3534393310546875,
+        "edge": 0,
+        "bbox": [
+          5.25,
+          24.25,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        552,
+        356
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-ts-stone-stairs",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 358,
+              "mass": 18495,
+              "centroid": [
+                35.07139767504731,
+                60.176561232765614
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 579,
+              "mass": 25911,
+              "centroid": [
+                31.779803944270775,
+                57.19005441704295
+              ]
+            },
+            "support": {
+              "count": 54,
+              "covered": 54,
+              "coverage": 1
+            },
+            "delta": [
+              3.2915937307765333,
+              2.986506815722663
+            ],
+            "direction": 4.4392874694005515,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-ts-stone-stairs",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 6177,
+              "mass": 18503.4375,
+              "centroid": [
+                35.068517251861984,
+                60.176571498539126
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 9028,
+              "mass": 25894.4375,
+              "centroid": [
+                31.78773041266102,
+                57.18674467972127
+              ]
+            },
+            "support": {
+              "count": 214,
+              "covered": 214,
+              "coverage": 1
+            },
+            "delta": [
+              3.280786839200964,
+              2.9898268188178534
+            ],
+            "direction": 4.433993439786088,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-ts-iron-garden-gate",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.75,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.37548828125,
+        "opaque": 0.292724609375,
+        "edge": 0,
+        "bbox": [
+          5,
+          16,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.322601318359375,
+        "opaque": 0.2858734130859375,
+        "edge": 0,
+        "bbox": [
+          5.25,
+          16,
+          58.75,
+          58
+        ]
+      },
+      "sourceSize": [
+        537,
+        420
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-ts-iron-garden-gate",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 83,
+              "visible": 378,
+              "mass": 15772,
+              "centroid": [
+                36.04850367740299,
+                61.029292416941416
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 513,
+              "mass": 22351,
+              "centroid": [
+                31.903785065545165,
+                57.32166346024786
+              ]
+            },
+            "support": {
+              "count": 47,
+              "covered": 47,
+              "coverage": 1
+            },
+            "delta": [
+              4.144718611857826,
+              3.7076289566935543
+            ],
+            "direction": 5.552448213956379,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-ts-iron-garden-gate",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 6247,
+              "mass": 15779.5,
+              "centroid": [
+                36.02854276909915,
+                61.032246150068126
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 8021,
+              "mass": 22334.625,
+              "centroid": [
+                31.896049155739128,
+                57.32113044767933
+              ]
+            },
+            "support": {
+              "count": 185,
+              "covered": 185,
+              "coverage": 1
+            },
+            "delta": [
+              4.132493613360019,
+              3.7111157023887955
+            ],
+            "direction": 5.546269336143962,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-ts-wayfarer-shelter",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.93,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.391845703125,
+        "opaque": 0.3427734375,
+        "edge": 0,
+        "bbox": [
+          5,
+          9,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.357757568359375,
+        "opaque": 0.342681884765625,
+        "edge": 0,
+        "bbox": [
+          5,
+          9,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        572,
+        524
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-ts-wayfarer-shelter",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 465,
+              "mass": 20134,
+              "centroid": [
+                38.67919936425946,
+                62.46071322141651
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 503,
+              "mass": 21863,
+              "centroid": [
+                31.783858573846224,
+                57.15636006037598
+              ]
+            },
+            "support": {
+              "count": 43,
+              "covered": 43,
+              "coverage": 1
+            },
+            "delta": [
+              6.895340790413236,
+              5.304353161040531
+            ],
+            "direction": 8.626486321473466,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-ts-wayfarer-shelter",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 7463,
+              "mass": 20146,
+              "centroid": [
+                38.682195752258515,
+                62.461556419388465
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 7882,
+              "mass": 21843.875,
+              "centroid": [
+                31.77954418000469,
+                57.1522623618749
+              ]
+            },
+            "support": {
+              "count": 172,
+              "covered": 172,
+              "coverage": 1
+            },
+            "delta": [
+              6.9026515722538235,
+              5.3092940575135685
+            ],
+            "direction": 8.635149566289947,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-ts-mill-waterwheel",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        -0.5,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.54443359375,
+        "opaque": 0.506591796875,
+        "edge": 0,
+        "bbox": [
+          6,
+          4,
+          57,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.5165252685546875,
+        "opaque": 0.501800537109375,
+        "edge": 0,
+        "bbox": [
+          6.25,
+          4,
+          56.75,
+          58
+        ]
+      },
+      "sourceSize": [
+        535,
+        566
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-ts-mill-waterwheel",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 512,
+              "mass": 27592,
+              "centroid": [
+                38.07375326181502,
+                62.05827776167005
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 553,
+              "mass": 24596,
+              "centroid": [
+                31.432793950235812,
+                57.19060009757684
+              ]
+            },
+            "support": {
+              "count": 51,
+              "covered": 51,
+              "coverage": 1
+            },
+            "delta": [
+              6.640959311579209,
+              4.867677664093208
+            ],
+            "direction": 8.137835247712205,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-ts-mill-waterwheel",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 8254,
+              "mass": 27593.875,
+              "centroid": [
+                38.07608402679943,
+                62.060792476591274
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 8565,
+              "mass": 24568.3125,
+              "centroid": [
+                31.415484694461615,
+                57.18639704853559
+              ]
+            },
+            "support": {
+              "count": 203,
+              "covered": 203,
+              "coverage": 1
+            },
+            "delta": [
+              6.660599332337814,
+              4.874395428055685
+            ],
+            "direction": 8.156473016025537,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "name": "actual raw atlas control",
+      "result": {
+        "id": "dot-ts-stone-stairs",
+        "mount": "ground",
+        "structuralScore": 75,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": true,
+          "sourceNative": true
+        },
+        "alphaIoU": 99.46,
+        "anchorDelta": [
+          0.63,
+          -1.25
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.417236328125,
+          "opaque": 0.4091796875,
+          "edge": 0,
+          "bbox": [
+            5,
+            18,
+            60,
+            57
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4190521240234375,
+          "opaque": 0.413299560546875,
+          "edge": 0,
+          "bbox": [
+            5,
+            18.25,
+            60.25,
+            56.75
+          ]
+        },
+        "sourceSize": [
+          552,
+          356
+        ]
+      }
+    },
+    {
+      "name": "actual white background retained",
+      "result": {
+        "id": "dot-ts-stone-stairs",
+        "mount": "ground",
+        "structuralScore": 30,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": false,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 35.03,
+        "anchorDelta": [
+          0,
+          6
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.375732421875,
+          "opaque": 0.350341796875,
+          "edge": 0,
+          "bbox": [
+            5,
+            24,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 1,
+          "opaque": 1,
+          "edge": 4032,
+          "bbox": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "sourceSize": [
+          552,
+          356
+        ]
+      }
+    },
+    {
+      "name": "actual high-density asset shifted 4 logical pixels",
+      "result": {
+        "id": "dot-ts-stone-stairs",
+        "mount": "ground",
+        "structuralScore": 55,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 79.27,
+        "anchorDelta": [
+          4.13,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.375732421875,
+          "opaque": 0.350341796875,
+          "edge": 0,
+          "bbox": [
+            5,
+            24,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.359405517578125,
+          "opaque": 0.3534393310546875,
+          "edge": 0,
+          "bbox": [
+            9.25,
+            24.25,
+            63,
+            58
+          ]
+        },
+        "sourceSize": [
+          552,
+          356
+        ]
+      }
+    },
+    {
+      "name": "insufficient native source resolution",
+      "result": {
+        "id": "dot-ts-stone-stairs",
+        "mount": "ground",
+        "structuralScore": 90,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": true,
+          "sourceNative": false
+        },
+        "alphaIoU": 100,
+        "anchorDelta": [
+          0,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.3642578125,
+          "opaque": 0.357421875,
+          "edge": 0,
+          "bbox": [
+            6,
+            24,
+            58,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.3642578125,
+          "opaque": 0.357421875,
+          "edge": 0,
+          "bbox": [
+            6,
+            24,
+            58,
+            58
+          ]
+        },
+        "sourceSize": [
+          32,
+          32
+        ]
+      }
+    }
+  ],
+  "measuredMs": 151.516166
+}

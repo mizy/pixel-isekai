@@ -1,0 +1,308 @@
+{
+  "schema": "scene-shelter-pilot-v1",
+  "sourcePreserved": true,
+  "nativeStaticExact": true,
+  "scope": "true pixels and candidate local route, not formal physics, navigation or runtime",
+  "batch": "2ec221a0ebb03aca",
+  "sourceActor": {
+    "scope": "read-only existing native actor renderer, historical branch actor preview not new character reference approval",
+    "actor": "hero-four",
+    "cell": 0,
+    "sourceCastSha256": "ff1b3e3d0c33850755298df0b28bde7d8b5ed220b617b10a7e59796cc5a3caaf",
+    "sourceHeroSha256": "8fbb67b2d9fc1a3bb0c869b01cecabe4dbde7e1eb1579cb940dcdb5431d620be",
+    "sourceCrop": [
+      69,
+      206,
+      256,
+      600
+    ],
+    "nativeActorSha256": "f8670ae231dca839a8b556d335bf6a9788f64b41c641a16cf479eeee16b91f76",
+    "size": [
+      187,
+      394
+    ]
+  },
+  "variants": [
+    {
+      "density": 1,
+      "sourceStaticExact": true,
+      "poses": [
+        {
+          "phase": "front",
+          "point": [
+            -2,
+            10
+          ],
+          "solidOverlap": 8,
+          "wrongChanged": 28,
+          "unrelated": 0,
+          "hash": "e4c94c3cd54e6f408c45fc44fd154d8169b3a6715458c198c8324e370876199f"
+        },
+        {
+          "phase": "inside",
+          "point": [
+            -2,
+            -4
+          ],
+          "solidOverlap": 5,
+          "wrongChanged": 52,
+          "unrelated": 0,
+          "hash": "e063633b00835c0b9df8eda0d0f53f777e37d75d10096975672354c6ef0e5e2b"
+        },
+        {
+          "phase": "behind",
+          "point": [
+            -2,
+            -24
+          ],
+          "solidOverlap": 144,
+          "wrongChanged": 212,
+          "unrelated": 0,
+          "hash": "8f3ab67f84b395a6d773c06b953c829ad60ae1c6085bef1cb9163cd3cb3226a2"
+        }
+      ],
+      "sequence": [
+        {
+          "point": [
+            -8,
+            10
+          ],
+          "phase": "front",
+          "sha256": "7a73e370da13b29ab18e1a0c482a1e6ee88e19fb534467a7d3c1254404a8f72a"
+        },
+        {
+          "point": [
+            -8,
+            5
+          ],
+          "phase": "front",
+          "sha256": "ec7b6dd474df79999e50426a789aef079bb098240eb6d7322b38658f8b2187ab"
+        },
+        {
+          "point": [
+            -8,
+            0
+          ],
+          "phase": "front",
+          "sha256": "c692301bfb15566f675f00b46606f6d18994cad0a8639d42ec655357d58d02e0"
+        },
+        {
+          "point": [
+            -8,
+            -4
+          ],
+          "phase": "inside",
+          "sha256": "431083a83815875e92152be95c803913bcdce69109f5f2d83d8034c5eea4cf34"
+        },
+        {
+          "point": [
+            -4,
+            -4
+          ],
+          "phase": "inside",
+          "sha256": "5ada8920ab062fa49d9a7e9f509e43fcf6a73969aa00321b01adff81b5259f5c"
+        },
+        {
+          "point": [
+            -2,
+            -4
+          ],
+          "phase": "inside",
+          "sha256": "e063633b00835c0b9df8eda0d0f53f777e37d75d10096975672354c6ef0e5e2b"
+        }
+      ]
+    },
+    {
+      "density": 4,
+      "sourceStaticExact": true,
+      "poses": [
+        {
+          "phase": "front",
+          "point": [
+            -2,
+            10
+          ],
+          "solidOverlap": 109,
+          "wrongChanged": 257,
+          "unrelated": 0,
+          "hash": "cf916a64617d710a8e022425c6f4281d92d0204a22cd63e6d8d472fa07b076da"
+        },
+        {
+          "phase": "inside",
+          "point": [
+            -2,
+            -4
+          ],
+          "solidOverlap": 149,
+          "wrongChanged": 403,
+          "unrelated": 0,
+          "hash": "61d77eabbe5a8efd306881ce650dcdb6f7232f543d8bf166435524fc9af5693d"
+        },
+        {
+          "phase": "behind",
+          "point": [
+            -2,
+            -24
+          ],
+          "solidOverlap": 2395,
+          "wrongChanged": 2938,
+          "unrelated": 0,
+          "hash": "81c5f3cd2e612d6ee0809c77da5c717533bac369598deb4c82cfc981e878e91a"
+        }
+      ],
+      "sequence": [
+        {
+          "point": [
+            -8,
+            10
+          ],
+          "phase": "front",
+          "sha256": "7a3ea463b0c265d6ea87ee2f5e91f3c1c2332f8d0d38e0e6cb1db0ef9139b99f"
+        },
+        {
+          "point": [
+            -8,
+            5
+          ],
+          "phase": "front",
+          "sha256": "bbb1c5c81526daa5732afac4194a2856ed12027ae5c4970a0618a0e595925758"
+        },
+        {
+          "point": [
+            -8,
+            0
+          ],
+          "phase": "front",
+          "sha256": "e00b5e59669a61ddd99df1aea48ec027b34ffeea66296821c7299e4396f118fe"
+        },
+        {
+          "point": [
+            -8,
+            -4
+          ],
+          "phase": "inside",
+          "sha256": "2cfbc77f38a77c02edb782ed737118511d5ce8d8ba3dc50906dff847baac9d53"
+        },
+        {
+          "point": [
+            -4,
+            -4
+          ],
+          "phase": "inside",
+          "sha256": "8db05f0339cd34195a5877e01e572e0cf27ff6838985ae451a554d8368b91fdf"
+        },
+        {
+          "point": [
+            -2,
+            -4
+          ],
+          "phase": "inside",
+          "sha256": "61d77eabbe5a8efd306881ce650dcdb6f7232f543d8bf166435524fc9af5693d"
+        }
+      ]
+    }
+  ],
+  "path": {
+    "status": "OBSERVED",
+    "count": 81,
+    "inside": 49,
+    "collision": 0,
+    "undeclared": 0,
+    "minClearance": 1.5,
+    "step": 0.25,
+    "continuousCollisionClear": true
+  },
+  "negativePaths": [
+    {
+      "name": "post",
+      "status": "REVIEW",
+      "count": 61,
+      "inside": 29,
+      "collision": 34,
+      "undeclared": 29,
+      "minClearance": -1.5,
+      "step": 0.25,
+      "continuousCollisionClear": false
+    },
+    {
+      "name": "bench",
+      "status": "REVIEW",
+      "count": 93,
+      "inside": 61,
+      "collision": 26,
+      "undeclared": 24,
+      "minClearance": -1.5,
+      "step": 0.25,
+      "continuousCollisionClear": false
+    },
+    {
+      "name": "undeclared",
+      "status": "REVIEW",
+      "count": 61,
+      "inside": 29,
+      "collision": 0,
+      "undeclared": 29,
+      "minClearance": 1.5,
+      "step": 0.25,
+      "continuousCollisionClear": true
+    }
+  ],
+  "assemblyAnchor": [
+    96,
+    174
+  ],
+  "sortPoint": [
+    96,
+    168
+  ],
+  "worldInstances": [
+    {
+      "id": "shelter",
+      "origin": [
+        80,
+        82
+      ],
+      "facing": "front-right",
+      "assemblyId": "pilot-shelter",
+      "state": "static"
+    }
+  ],
+  "nativeContext": {
+    "staticExact": true,
+    "context": [
+      {
+        "phase": "front",
+        "point": [
+          -2,
+          10
+        ],
+        "validChanged": 1810,
+        "wrongChanged": 136,
+        "outside": 0,
+        "hash": "51f18bb1fca7db1b5484657b4987ac52e923229e99a07dad59ca596989864f63"
+      },
+      {
+        "phase": "inside",
+        "point": [
+          -2,
+          -4
+        ],
+        "validChanged": 1701,
+        "wrongChanged": 201,
+        "outside": 0,
+        "hash": "2e84b95819351cee012204e3e481ca91e0fa9ef71c452aa0632e8f201ec32c33"
+      },
+      {
+        "phase": "behind",
+        "point": [
+          -2,
+          -24
+        ],
+        "validChanged": 347,
+        "wrongChanged": 1627,
+        "outside": 0,
+        "hash": "8162fbe3a84f39e6dac2c6d6b80edad34f5deaa42071bfd570db87b91826173c"
+      }
+    ]
+  }
+}

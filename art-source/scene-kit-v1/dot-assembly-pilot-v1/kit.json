@@ -1,0 +1,1480 @@
+{
+  "schema": 1,
+  "seed": 20270102,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "pilot-cart-back",
+        "label": "body-back",
+        "group": "场景部件协议 · L1",
+        "slot": "cart-body",
+        "material": "oak-iron",
+        "source": "art-source/scene-kit-v1/dot-assembly-pilot-v1/parts/body-back-4x.png",
+        "assembly": {
+          "id": "pilot-cart-back",
+          "art": "body-back",
+          "material": "oak-iron",
+          "family": "cart-body",
+          "support": "chassis",
+          "facing": "front-right",
+          "logicalSize": [
+            46,
+            34
+          ],
+          "plug": [
+            23,
+            34
+          ],
+          "anchor": [
+            23,
+            34
+          ],
+          "footprint": [
+            42,
+            20
+          ]
+        }
+      },
+      {
+        "id": "pilot-cart-front",
+        "label": "body-front",
+        "group": "场景部件协议 · L1",
+        "slot": "cart-front",
+        "material": "oak-iron",
+        "source": "art-source/scene-kit-v1/dot-assembly-pilot-v1/parts/body-front-4x.png",
+        "assembly": {
+          "id": "pilot-cart-front",
+          "art": "body-front",
+          "material": "oak-iron",
+          "family": "cart-front",
+          "support": "chassis",
+          "facing": "front-right",
+          "logicalSize": [
+            46,
+            34
+          ],
+          "plug": [
+            23,
+            34
+          ],
+          "anchor": [
+            23,
+            34
+          ],
+          "footprint": [
+            42,
+            20
+          ]
+        }
+      },
+      {
+        "id": "pilot-cart-wheel",
+        "label": "wheel",
+        "group": "场景部件协议 · L1",
+        "slot": "wheel",
+        "material": "oak-iron",
+        "source": "art-source/scene-kit-v1/dot-assembly-pilot-v1/parts/wheel-4x.png",
+        "assembly": {
+          "id": "pilot-cart-wheel",
+          "art": "wheel",
+          "material": "oak-iron",
+          "family": "wheel",
+          "support": "axle",
+          "facing": "front-right",
+          "logicalSize": [
+            18,
+            18
+          ],
+          "plug": [
+            9,
+            9
+          ],
+          "anchor": [
+            9,
+            9
+          ],
+          "footprint": [
+            6,
+            6
+          ]
+        }
+      },
+      {
+        "id": "pilot-cart-ore",
+        "label": "ore",
+        "group": "场景部件协议 · L1",
+        "slot": "cargo",
+        "material": "copper-malachite",
+        "source": "art-source/scene-kit-v1/dot-assembly-pilot-v1/parts/ore-4x.png",
+        "assembly": {
+          "id": "pilot-cart-ore",
+          "art": "ore",
+          "material": "copper-malachite",
+          "family": "cargo",
+          "support": "bed",
+          "facing": "front-right",
+          "logicalSize": [
+            36,
+            25
+          ],
+          "plug": [
+            18,
+            25
+          ],
+          "anchor": [
+            18,
+            25
+          ],
+          "footprint": [
+            30,
+            14
+          ]
+        }
+      },
+      {
+        "id": "pilot-cart-wood",
+        "label": "wood",
+        "group": "场景部件协议 · L1",
+        "slot": "cargo",
+        "material": "log",
+        "source": "art-source/scene-kit-v1/dot-assembly-pilot-v1/parts/wood-4x.png",
+        "assembly": {
+          "id": "pilot-cart-wood",
+          "art": "wood",
+          "material": "log",
+          "family": "cargo",
+          "support": "bed",
+          "facing": "front-right",
+          "logicalSize": [
+            36,
+            25
+          ],
+          "plug": [
+            18,
+            25
+          ],
+          "anchor": [
+            18,
+            25
+          ],
+          "footprint": [
+            30,
+            14
+          ]
+        }
+      },
+      {
+        "id": "pilot-cart-crystal",
+        "label": "crystal",
+        "group": "场景部件协议 · L1",
+        "slot": "cargo",
+        "material": "amethyst",
+        "source": "art-source/scene-kit-v1/dot-assembly-pilot-v1/parts/crystal-4x.png",
+        "assembly": {
+          "id": "pilot-cart-crystal",
+          "art": "crystal",
+          "material": "amethyst",
+          "family": "cargo",
+          "support": "bed",
+          "facing": "front-right",
+          "logicalSize": [
+            36,
+            25
+          ],
+          "plug": [
+            18,
+            25
+          ],
+          "anchor": [
+            18,
+            25
+          ],
+          "footprint": [
+            30,
+            14
+          ]
+        }
+      },
+      {
+        "id": "pilot-cart-shadow-cast",
+        "label": "shadow-cast",
+        "group": "场景部件协议 · L1",
+        "slot": "shadow-cast",
+        "material": "occlusion",
+        "source": "art-source/scene-kit-v1/dot-assembly-pilot-v1/parts/shadow-cast-4x.png",
+        "assembly": {
+          "id": "pilot-cart-shadow-cast",
+          "art": "shadow-cast",
+          "material": "occlusion",
+          "family": "shadow-cast",
+          "support": "ground",
+          "facing": "front-right",
+          "logicalSize": [
+            80,
+            80
+          ],
+          "plug": [
+            40,
+            66
+          ],
+          "anchor": [
+            40,
+            66
+          ],
+          "footprint": [
+            42,
+            20
+          ]
+        }
+      },
+      {
+        "id": "pilot-cart-shadow-contact",
+        "label": "shadow-contact",
+        "group": "场景部件协议 · L1",
+        "slot": "shadow-contact",
+        "material": "occlusion",
+        "source": "art-source/scene-kit-v1/dot-assembly-pilot-v1/parts/shadow-contact-4x.png",
+        "assembly": {
+          "id": "pilot-cart-shadow-contact",
+          "art": "shadow-contact",
+          "material": "occlusion",
+          "family": "shadow-contact",
+          "support": "ground",
+          "facing": "front-right",
+          "logicalSize": [
+            80,
+            80
+          ],
+          "plug": [
+            40,
+            66
+          ],
+          "anchor": [
+            40,
+            66
+          ],
+          "footprint": [
+            42,
+            20
+          ]
+        }
+      },
+      {
+        "id": "pilot-meadow-ground",
+        "label": "已有真实草地材质",
+        "group": "场景部件协议 · L0",
+        "slot": "ground",
+        "material": "meadow",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "pilot-cart-ore-object",
+        "label": "矿车 ore",
+        "group": "场景部件协议 · L2",
+        "slot": "cart",
+        "w": 4,
+        "h": 4,
+        "assembly": {
+          "logicalSize": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            58
+          ],
+          "sortPoint": [
+            32,
+            55
+          ],
+          "footprint": [
+            -21,
+            -10,
+            42,
+            20
+          ],
+          "collision": [
+            [
+              -20,
+              -9,
+              40,
+              18
+            ]
+          ],
+          "walkable": [],
+          "surfaces": [
+            {
+              "id": "bed",
+              "support": "bed",
+              "rect": [
+                -15,
+                -7,
+                30,
+                14
+              ]
+            }
+          ],
+          "interactionPoints": [
+            {
+              "id": "load",
+              "point": [
+                0,
+                14
+              ]
+            }
+          ],
+          "facing": "front-right",
+          "shadows": {
+            "anchor": [
+              40,
+              66
+            ],
+            "logicalSize": [
+              80,
+              80
+            ],
+            "cast": "pilot-cart-shadow-cast",
+            "contact": "pilot-cart-shadow-contact",
+            "policy": "fixed-chassis-candidate"
+          }
+        },
+        "parts": [
+          {
+            "ref": "pilot-cart-back",
+            "box": [
+              0.5625,
+              1,
+              2.875,
+              2.125
+            ],
+            "swap": false,
+            "phase": "behind",
+            "mount": {
+              "id": "body-back",
+              "family": "cart-body",
+              "support": "chassis",
+              "facing": "front-right",
+              "point": [
+                32,
+                50
+              ],
+              "maxSize": [
+                46,
+                34
+              ],
+              "maxFootprint": [
+                42,
+                20
+              ],
+              "acceptedIds": [
+                "pilot-cart-back"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-cart-ore",
+            "box": [
+              0.875,
+              0.5,
+              2.25,
+              1.5625
+            ],
+            "swap": true,
+            "phase": "behind",
+            "mount": {
+              "id": "cargo",
+              "family": "cargo",
+              "support": "bed",
+              "facing": "front-right",
+              "point": [
+                32,
+                33
+              ],
+              "maxSize": [
+                36,
+                25
+              ],
+              "maxFootprint": [
+                30,
+                14
+              ],
+              "acceptedIds": [
+                "pilot-cart-ore",
+                "pilot-cart-wood",
+                "pilot-cart-crystal"
+              ],
+              "optional": true,
+              "surface": "bed"
+            }
+          },
+          {
+            "ref": "pilot-cart-front",
+            "box": [
+              0.5625,
+              1,
+              2.875,
+              2.125
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "body-front",
+              "family": "cart-front",
+              "support": "chassis",
+              "facing": "front-right",
+              "point": [
+                32,
+                50
+              ],
+              "maxSize": [
+                46,
+                34
+              ],
+              "maxFootprint": [
+                42,
+                20
+              ],
+              "acceptedIds": [
+                "pilot-cart-front"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-cart-wheel",
+            "box": [
+              0.625,
+              2.5,
+              1.125,
+              1.125
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "wheel-left",
+              "family": "wheel",
+              "support": "axle",
+              "facing": "front-right",
+              "point": [
+                19,
+                49
+              ],
+              "maxSize": [
+                18,
+                18
+              ],
+              "maxFootprint": [
+                6,
+                6
+              ],
+              "acceptedIds": [
+                "pilot-cart-wheel"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-cart-wheel",
+            "box": [
+              2.1875,
+              2.5,
+              1.125,
+              1.125
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "wheel-right",
+              "family": "wheel",
+              "support": "axle",
+              "facing": "front-right",
+              "point": [
+                44,
+                49
+              ],
+              "maxSize": [
+                18,
+                18
+              ],
+              "maxFootprint": [
+                6,
+                6
+              ],
+              "acceptedIds": [
+                "pilot-cart-wheel"
+              ],
+              "optional": false
+            }
+          }
+        ]
+      },
+      {
+        "id": "pilot-cart-wood-object",
+        "label": "矿车 wood",
+        "group": "场景部件协议 · L2",
+        "slot": "cart",
+        "w": 4,
+        "h": 4,
+        "assembly": {
+          "logicalSize": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            58
+          ],
+          "sortPoint": [
+            32,
+            55
+          ],
+          "footprint": [
+            -21,
+            -10,
+            42,
+            20
+          ],
+          "collision": [
+            [
+              -20,
+              -9,
+              40,
+              18
+            ]
+          ],
+          "walkable": [],
+          "surfaces": [
+            {
+              "id": "bed",
+              "support": "bed",
+              "rect": [
+                -15,
+                -7,
+                30,
+                14
+              ]
+            }
+          ],
+          "interactionPoints": [
+            {
+              "id": "load",
+              "point": [
+                0,
+                14
+              ]
+            }
+          ],
+          "facing": "front-right",
+          "shadows": {
+            "anchor": [
+              40,
+              66
+            ],
+            "logicalSize": [
+              80,
+              80
+            ],
+            "cast": "pilot-cart-shadow-cast",
+            "contact": "pilot-cart-shadow-contact",
+            "policy": "fixed-chassis-candidate"
+          }
+        },
+        "parts": [
+          {
+            "ref": "pilot-cart-back",
+            "box": [
+              0.5625,
+              1,
+              2.875,
+              2.125
+            ],
+            "swap": false,
+            "phase": "behind",
+            "mount": {
+              "id": "body-back",
+              "family": "cart-body",
+              "support": "chassis",
+              "facing": "front-right",
+              "point": [
+                32,
+                50
+              ],
+              "maxSize": [
+                46,
+                34
+              ],
+              "maxFootprint": [
+                42,
+                20
+              ],
+              "acceptedIds": [
+                "pilot-cart-back"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-cart-wood",
+            "box": [
+              0.875,
+              0.5,
+              2.25,
+              1.5625
+            ],
+            "swap": true,
+            "phase": "behind",
+            "mount": {
+              "id": "cargo",
+              "family": "cargo",
+              "support": "bed",
+              "facing": "front-right",
+              "point": [
+                32,
+                33
+              ],
+              "maxSize": [
+                36,
+                25
+              ],
+              "maxFootprint": [
+                30,
+                14
+              ],
+              "acceptedIds": [
+                "pilot-cart-ore",
+                "pilot-cart-wood",
+                "pilot-cart-crystal"
+              ],
+              "optional": true,
+              "surface": "bed"
+            }
+          },
+          {
+            "ref": "pilot-cart-front",
+            "box": [
+              0.5625,
+              1,
+              2.875,
+              2.125
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "body-front",
+              "family": "cart-front",
+              "support": "chassis",
+              "facing": "front-right",
+              "point": [
+                32,
+                50
+              ],
+              "maxSize": [
+                46,
+                34
+              ],
+              "maxFootprint": [
+                42,
+                20
+              ],
+              "acceptedIds": [
+                "pilot-cart-front"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-cart-wheel",
+            "box": [
+              0.625,
+              2.5,
+              1.125,
+              1.125
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "wheel-left",
+              "family": "wheel",
+              "support": "axle",
+              "facing": "front-right",
+              "point": [
+                19,
+                49
+              ],
+              "maxSize": [
+                18,
+                18
+              ],
+              "maxFootprint": [
+                6,
+                6
+              ],
+              "acceptedIds": [
+                "pilot-cart-wheel"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-cart-wheel",
+            "box": [
+              2.1875,
+              2.5,
+              1.125,
+              1.125
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "wheel-right",
+              "family": "wheel",
+              "support": "axle",
+              "facing": "front-right",
+              "point": [
+                44,
+                49
+              ],
+              "maxSize": [
+                18,
+                18
+              ],
+              "maxFootprint": [
+                6,
+                6
+              ],
+              "acceptedIds": [
+                "pilot-cart-wheel"
+              ],
+              "optional": false
+            }
+          }
+        ]
+      },
+      {
+        "id": "pilot-cart-crystal-object",
+        "label": "矿车 crystal",
+        "group": "场景部件协议 · L2",
+        "slot": "cart",
+        "w": 4,
+        "h": 4,
+        "assembly": {
+          "logicalSize": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            58
+          ],
+          "sortPoint": [
+            32,
+            55
+          ],
+          "footprint": [
+            -21,
+            -10,
+            42,
+            20
+          ],
+          "collision": [
+            [
+              -20,
+              -9,
+              40,
+              18
+            ]
+          ],
+          "walkable": [],
+          "surfaces": [
+            {
+              "id": "bed",
+              "support": "bed",
+              "rect": [
+                -15,
+                -7,
+                30,
+                14
+              ]
+            }
+          ],
+          "interactionPoints": [
+            {
+              "id": "load",
+              "point": [
+                0,
+                14
+              ]
+            }
+          ],
+          "facing": "front-right",
+          "shadows": {
+            "anchor": [
+              40,
+              66
+            ],
+            "logicalSize": [
+              80,
+              80
+            ],
+            "cast": "pilot-cart-shadow-cast",
+            "contact": "pilot-cart-shadow-contact",
+            "policy": "fixed-chassis-candidate"
+          }
+        },
+        "parts": [
+          {
+            "ref": "pilot-cart-back",
+            "box": [
+              0.5625,
+              1,
+              2.875,
+              2.125
+            ],
+            "swap": false,
+            "phase": "behind",
+            "mount": {
+              "id": "body-back",
+              "family": "cart-body",
+              "support": "chassis",
+              "facing": "front-right",
+              "point": [
+                32,
+                50
+              ],
+              "maxSize": [
+                46,
+                34
+              ],
+              "maxFootprint": [
+                42,
+                20
+              ],
+              "acceptedIds": [
+                "pilot-cart-back"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-cart-crystal",
+            "box": [
+              0.875,
+              0.5,
+              2.25,
+              1.5625
+            ],
+            "swap": true,
+            "phase": "behind",
+            "mount": {
+              "id": "cargo",
+              "family": "cargo",
+              "support": "bed",
+              "facing": "front-right",
+              "point": [
+                32,
+                33
+              ],
+              "maxSize": [
+                36,
+                25
+              ],
+              "maxFootprint": [
+                30,
+                14
+              ],
+              "acceptedIds": [
+                "pilot-cart-ore",
+                "pilot-cart-wood",
+                "pilot-cart-crystal"
+              ],
+              "optional": true,
+              "surface": "bed"
+            }
+          },
+          {
+            "ref": "pilot-cart-front",
+            "box": [
+              0.5625,
+              1,
+              2.875,
+              2.125
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "body-front",
+              "family": "cart-front",
+              "support": "chassis",
+              "facing": "front-right",
+              "point": [
+                32,
+                50
+              ],
+              "maxSize": [
+                46,
+                34
+              ],
+              "maxFootprint": [
+                42,
+                20
+              ],
+              "acceptedIds": [
+                "pilot-cart-front"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-cart-wheel",
+            "box": [
+              0.625,
+              2.5,
+              1.125,
+              1.125
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "wheel-left",
+              "family": "wheel",
+              "support": "axle",
+              "facing": "front-right",
+              "point": [
+                19,
+                49
+              ],
+              "maxSize": [
+                18,
+                18
+              ],
+              "maxFootprint": [
+                6,
+                6
+              ],
+              "acceptedIds": [
+                "pilot-cart-wheel"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-cart-wheel",
+            "box": [
+              2.1875,
+              2.5,
+              1.125,
+              1.125
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "wheel-right",
+              "family": "wheel",
+              "support": "axle",
+              "facing": "front-right",
+              "point": [
+                44,
+                49
+              ],
+              "maxSize": [
+                18,
+                18
+              ],
+              "maxFootprint": [
+                6,
+                6
+              ],
+              "acceptedIds": [
+                "pilot-cart-wheel"
+              ],
+              "optional": false
+            }
+          }
+        ]
+      },
+      {
+        "id": "pilot-cart-empty-object",
+        "label": "矿车 empty",
+        "group": "场景部件协议 · L2",
+        "slot": "cart",
+        "w": 4,
+        "h": 4,
+        "assembly": {
+          "logicalSize": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            58
+          ],
+          "sortPoint": [
+            32,
+            55
+          ],
+          "footprint": [
+            -21,
+            -10,
+            42,
+            20
+          ],
+          "collision": [
+            [
+              -20,
+              -9,
+              40,
+              18
+            ]
+          ],
+          "walkable": [],
+          "surfaces": [
+            {
+              "id": "bed",
+              "support": "bed",
+              "rect": [
+                -15,
+                -7,
+                30,
+                14
+              ]
+            }
+          ],
+          "interactionPoints": [
+            {
+              "id": "load",
+              "point": [
+                0,
+                14
+              ]
+            }
+          ],
+          "facing": "front-right",
+          "shadows": {
+            "anchor": [
+              40,
+              66
+            ],
+            "logicalSize": [
+              80,
+              80
+            ],
+            "cast": "pilot-cart-shadow-cast",
+            "contact": "pilot-cart-shadow-contact",
+            "policy": "fixed-chassis-candidate"
+          }
+        },
+        "parts": [
+          {
+            "ref": "pilot-cart-back",
+            "box": [
+              0.5625,
+              1,
+              2.875,
+              2.125
+            ],
+            "swap": false,
+            "phase": "behind",
+            "mount": {
+              "id": "body-back",
+              "family": "cart-body",
+              "support": "chassis",
+              "facing": "front-right",
+              "point": [
+                32,
+                50
+              ],
+              "maxSize": [
+                46,
+                34
+              ],
+              "maxFootprint": [
+                42,
+                20
+              ],
+              "acceptedIds": [
+                "pilot-cart-back"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-cart-front",
+            "box": [
+              0.5625,
+              1,
+              2.875,
+              2.125
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "body-front",
+              "family": "cart-front",
+              "support": "chassis",
+              "facing": "front-right",
+              "point": [
+                32,
+                50
+              ],
+              "maxSize": [
+                46,
+                34
+              ],
+              "maxFootprint": [
+                42,
+                20
+              ],
+              "acceptedIds": [
+                "pilot-cart-front"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-cart-wheel",
+            "box": [
+              0.625,
+              2.5,
+              1.125,
+              1.125
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "wheel-left",
+              "family": "wheel",
+              "support": "axle",
+              "facing": "front-right",
+              "point": [
+                19,
+                49
+              ],
+              "maxSize": [
+                18,
+                18
+              ],
+              "maxFootprint": [
+                6,
+                6
+              ],
+              "acceptedIds": [
+                "pilot-cart-wheel"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-cart-wheel",
+            "box": [
+              2.1875,
+              2.5,
+              1.125,
+              1.125
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "wheel-right",
+              "family": "wheel",
+              "support": "axle",
+              "facing": "front-right",
+              "point": [
+                44,
+                49
+              ],
+              "maxSize": [
+                18,
+                18
+              ],
+              "maxFootprint": [
+                6,
+                6
+              ],
+              "acceptedIds": [
+                "pilot-cart-wheel"
+              ],
+              "optional": false
+            }
+          }
+        ]
+      }
+    ],
+    "prefabs": [
+      {
+        "assembly": {
+          "logicalSize": [
+            160,
+            112
+          ],
+          "anchor": [
+            80,
+            112
+          ],
+          "sortPoint": [
+            80,
+            112
+          ],
+          "instances": [
+            {
+              "id": "one",
+              "origin": [
+                44,
+                66
+              ],
+              "facing": "front-right",
+              "assemblyId": "pilot-cart",
+              "state": "ore"
+            },
+            {
+              "id": "two",
+              "origin": [
+                116,
+                96
+              ],
+              "facing": "front-right",
+              "assemblyId": "pilot-cart",
+              "state": "empty"
+            }
+          ],
+          "worldBounds": [
+            0,
+            0,
+            160,
+            112
+          ]
+        },
+        "id": "pilot-cart-yard",
+        "use": "yard",
+        "w": 10,
+        "h": 7,
+        "label": "矿车多状态样板",
+        "parts": [
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              0,
+              0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              2.5,
+              0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              5,
+              0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              7.5,
+              0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-meadow-ground",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-cart-shadow-cast",
+            "box": [
+              0.25,
+              0,
+              5,
+              5
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-cart-shadow-contact",
+            "box": [
+              0.25,
+              0,
+              5,
+              5
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-cart-ore-object",
+            "box": [
+              0.75,
+              0.5,
+              4,
+              4
+            ],
+            "swap": true
+          },
+          {
+            "ref": "pilot-cart-shadow-cast",
+            "box": [
+              4.75,
+              1.875,
+              5,
+              5
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-cart-shadow-contact",
+            "box": [
+              4.75,
+              1.875,
+              5,
+              5
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-cart-empty-object",
+            "box": [
+              5.25,
+              2.375,
+              4,
+              4
+            ],
+            "swap": true
+          }
+        ]
+      }
+    ]
+  }
+}

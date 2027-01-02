@@ -1,0 +1,134 @@
+{
+  "source": "source/cart-modular-original.png",
+  "sourceSha256": "114582064feaff6d265f9dd1c620ab0487acc61c810a43a0babdf5734e8ab91a",
+  "rows": [
+    {
+      "id": "body",
+      "originalBounds": [
+        26,
+        99,
+        543,
+        473
+      ],
+      "corePixels": 146857,
+      "logicalSize": [
+        46,
+        34
+      ],
+      "art4x": "parts/body-4x.png",
+      "art1x": "parts/body-1x.png",
+      "raw": "parts/body-raw.png"
+    },
+    {
+      "id": "wheel",
+      "originalBounds": [
+        652,
+        208,
+        890,
+        455
+      ],
+      "corePixels": 44164,
+      "logicalSize": [
+        18,
+        18
+      ],
+      "art4x": "parts/wheel-4x.png",
+      "art1x": "parts/wheel-1x.png",
+      "raw": "parts/wheel-raw.png"
+    },
+    {
+      "id": "ore",
+      "originalBounds": [
+        1031,
+        191,
+        1499,
+        447
+      ],
+      "corePixels": 84135,
+      "logicalSize": [
+        36,
+        25
+      ],
+      "art4x": "parts/ore-4x.png",
+      "art1x": "parts/ore-1x.png",
+      "raw": "parts/ore-raw.png"
+    },
+    {
+      "id": "wood",
+      "originalBounds": [
+        62,
+        636,
+        485,
+        905
+      ],
+      "corePixels": 76964,
+      "logicalSize": [
+        36,
+        25
+      ],
+      "art4x": "parts/wood-4x.png",
+      "art1x": "parts/wood-1x.png",
+      "raw": "parts/wood-raw.png"
+    },
+    {
+      "id": "crystal",
+      "originalBounds": [
+        559,
+        638,
+        961,
+        903
+      ],
+      "corePixels": 61040,
+      "logicalSize": [
+        36,
+        25
+      ],
+      "art4x": "parts/crystal-4x.png",
+      "art1x": "parts/crystal-1x.png",
+      "raw": "parts/crystal-raw.png"
+    },
+    {
+      "id": "rim",
+      "originalBounds": [
+        1051,
+        725,
+        1487,
+        847
+      ],
+      "corePixels": 24954,
+      "logicalSize": [
+        44,
+        13
+      ],
+      "art4x": "parts/rim-4x.png",
+      "art1x": "parts/rim-1x.png",
+      "raw": "parts/rim-raw.png"
+    }
+  ],
+  "bodySplit": {
+    "rule": "front lip and right board occlude cargo; exact disjoint sources, dual density",
+    "frontPolygon": [
+      [
+        0,
+        11
+      ],
+      [
+        36,
+        16
+      ],
+      [
+        46,
+        6
+      ],
+      [
+        46,
+        34
+      ],
+      [
+        0,
+        34
+      ]
+    ]
+  },
+  "scope": "six independent newly authored source parts, body split exact; no counted new L2 object"
+}

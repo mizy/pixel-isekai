@@ -1,0 +1,9 @@
+import{readFileSync,writeFileSync}from'node:fs';import{createHash}from'node:crypto';import{createCanvas,loadImage}from'@napi-rs/canvas';import assert from'node:assert/strict';import{buildKit}from'../../../tools/scenes/kit.mjs';import{spawnSync}from'node:child_process';
+const root=new URL('./',import.meta.url),r=JSON.parse(readFileSync(new URL('build-receipt.json',root))),native=new URL('../../../.verify/scene-v2/assets/'+r.batch+'/',root),kit=JSON.parse(readFileSync(new URL('kit.json',root))).kit,sha=b=>createHash('sha256').update(b).digest('hex'),f=new URL('preview/tabletop-support.json',root),evidence=sha(readFileSync(f)),runs=[];
+async function pixels(b){const i=await loadImage(b),c=createCanvas(i.width,i.height),g=c.getContext('2d');g.drawImage(i,0,0);return g.getImageData(0,0,i.width,i.height).data;}
+for(let n=0;n<2;n++){
+ const t=performance.now(),images=new Map(),nativeRows=await buildKit(kit,images,[]),built=performance.now(),keys=[...kit.sources.map(s=>s.id),...kit.modules.map(m=>m.id)];
+ for(const id of keys){const p=nativeRows.find(x=>x.key===id);assert(p);const a=await pixels(images.get(p.id)),b=await pixels(readFileSync(new URL(p.id+'.png',native)));assert.deepEqual(a,b,id);}
+ const comparison=performance.now(),check=spawnSync(process.execPath,[new URL('check-native-tabletop.mjs',root).pathname],{encoding:'utf8'});assert.equal(check.status,0,check.stderr);assert.equal(sha(readFileSync(f)),evidence);runs.push({nativeMs:built-t,pixelCompareMs:comparison-built,supportGateMs:performance.now()-comparison,totalMs:performance.now()-t,sourceAndModules:keys.length,nativeExact:true,realSupportEvidenceUnchanged:true});
+}
+writeFileSync(new URL('preview/replay-native.json',root),JSON.stringify({scope:'Identical frozen source and existing furniture, actual fresh Scene Kit twice, native output pixel comparison plus actual tabletop support gate',runs},null,2)+'\n');console.log(runs);

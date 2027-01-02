@@ -1,0 +1,7 @@
+import{readFileSync,writeFileSync}from'node:fs';import{createHash}from'node:crypto';
+const root=new URL('./',import.meta.url),m=JSON.parse(readFileSync(new URL('manifest.json',root))),studio=[],hash=x=>createHash('sha256').update(x).digest('hex');
+for(const a of m.variants){const key='trough-'+a.density+'x',dir=new URL('projects/'+key+'/',root),water=Array.from({length:48},(_,i)=>'water-'+String(i).padStart(2,'0')),layers=['base',...water],bones={root:[null,...a.anchor]},parts=layers.map(id=>({id,pivot:a.anchor,license:'Original Pixel Isekai source texture, optional independent reflectance',texture:'textures/'+id+'.png',hash:hash(readFileSync(new URL('textures/'+id+'.png',dir))),width:a.size,height:a.size,bone:'root'}));
+const clip=dynamic=>({duration:2000,loop:true,events:[],tracks:{},sequences:[{parts:water,keys:dynamic?water.map((id,i)=>[Math.round(i*2000/48),id]):[[0,null]]}]});
+const p={schemaVersion:3,rig:{size:[a.size,a.size],bones,layers,attach:Object.fromEntries(layers.map(id=>[id,'root']))},revision:1,template:'custom',width:a.size,height:a.size,fps:24,timebase:1000,parts,clips:{static:clip(false),dynamic:clip(true)},bones,chains:[],order:['root']};
+writeFileSync(new URL('project.json',dir),JSON.stringify(p,null,2)+'\n');if(a.density===4)studio.push({factory:'scene',target:'dot-mw-ore-washing-trough',name:'洗矿水槽 · 流动表面纹理',version:'ambient-trough-v2',kind:'project',views:{down:'projects/'+key},feet:{down:a.anchor}});}
+writeFileSync(new URL('studio.json',root),JSON.stringify(studio,null,2)+'\n');

@@ -1,0 +1,799 @@
+{
+  "schema": "scene-prop-structural-v1",
+  "scope": "Four original dungeon fixture assets; actual scene prop alpha, anchors, density consistency and separately measured physical contact-shadow structure; candidate only.",
+  "count": 4,
+  "observed": 4,
+  "rows": [
+    {
+      "id": "dot-df-ritual-brazier",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.94,
+      "anchorDelta": [
+        -0.5,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.451416015625,
+        "opaque": 0.4267578125,
+        "edge": 0,
+        "bbox": [
+          9,
+          4,
+          54,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.432220458984375,
+        "opaque": 0.4254608154296875,
+        "edge": 0,
+        "bbox": [
+          9,
+          4,
+          54,
+          58
+        ]
+      },
+      "sourceSize": [
+        432,
+        513
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-df-ritual-brazier",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 501,
+              "mass": 29344,
+              "centroid": [
+                39.915348964013084,
+                63.132463195201744
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 489,
+              "mass": 21503,
+              "centroid": [
+                31.145165790819885,
+                56.99397758452309
+              ]
+            },
+            "support": {
+              "count": 41,
+              "covered": 41,
+              "coverage": 1
+            },
+            "delta": [
+              8.7701831731932,
+              6.138485610678657
+            ],
+            "direction": 10.542020795539988,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-df-ritual-brazier",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 8183,
+              "mass": 29348.1875,
+              "centroid": [
+                39.922978367488625,
+                63.134814809687995
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 7858,
+              "mass": 21506.4375,
+              "centroid": [
+                31.15171656451702,
+                56.98717208219632
+              ]
+            },
+            "support": {
+              "count": 165,
+              "covered": 165,
+              "coverage": 1
+            },
+            "delta": [
+              8.771261802971605,
+              6.147642727491679
+            ],
+            "direction": 10.549258561365292,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-df-jade-chest",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.94,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.427734375,
+        "opaque": 0.405517578125,
+        "edge": 0,
+        "bbox": [
+          7,
+          12,
+          57,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.41107177734375,
+        "opaque": 0.4060211181640625,
+        "edge": 0,
+        "bbox": [
+          7,
+          12,
+          57,
+          58
+        ]
+      },
+      "sourceSize": [
+        435,
+        404
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-df-jade-chest",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 475,
+              "mass": 26602,
+              "centroid": [
+                38.368318171566045,
+                62.41853995940155
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 509,
+              "mass": 22266,
+              "centroid": [
+                28.344291745261835,
+                56.99047875684901
+              ]
+            },
+            "support": {
+              "count": 43,
+              "covered": 43,
+              "coverage": 1
+            },
+            "delta": [
+              10.02402642630421,
+              5.428061202552541
+            ],
+            "direction": 10.92627594585337,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-df-jade-chest",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 7686,
+              "mass": 26594.375,
+              "centroid": [
+                38.3598158680172,
+                62.41861178350685
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 8131,
+              "mass": 22263.4375,
+              "centroid": [
+                28.34552763078478,
+                56.98694362954957
+              ]
+            },
+            "support": {
+              "count": 171,
+              "covered": 171,
+              "coverage": 1
+            },
+            "delta": [
+              10.014288237232421,
+              5.4316681539572755
+            ],
+            "direction": 10.921940506121928,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-df-rune-pillar",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        -0.5,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.32421875,
+        "opaque": 0.30859375,
+        "edge": 0,
+        "bbox": [
+          14,
+          4,
+          49,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.3123931884765625,
+        "opaque": 0.307891845703125,
+        "edge": 0,
+        "bbox": [
+          14,
+          4,
+          49,
+          58
+        ]
+      },
+      "sourceSize": [
+        352,
+        531
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-df-rune-pillar",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 402,
+              "mass": 23364,
+              "centroid": [
+                39.94217599726074,
+                63.21631569936655
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 414,
+              "mass": 18230,
+              "centroid": [
+                31.486725178277563,
+                56.99429511793747
+              ]
+            },
+            "support": {
+              "count": 35,
+              "covered": 35,
+              "coverage": 1
+            },
+            "delta": [
+              8.455450818983177,
+              6.222020581429078
+            ],
+            "direction": 10.378539557903117,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-df-rune-pillar",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 6635,
+              "mass": 23365.375,
+              "centroid": [
+                39.93954128170423,
+                63.21510795889216
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 6672,
+              "mass": 18246.0625,
+              "centroid": [
+                31.485309758612303,
+                56.98653262518968
+              ]
+            },
+            "support": {
+              "count": 140,
+              "covered": 140,
+              "coverage": 1
+            },
+            "delta": [
+              8.454231523091927,
+              6.22857533370248
+            ],
+            "direction": 10.382312295291662,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-df-floor-lever",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.82,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.287841796875,
+        "opaque": 0.269287109375,
+        "edge": 0,
+        "bbox": [
+          9,
+          8,
+          55,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.2741241455078125,
+        "opaque": 0.269012451171875,
+        "edge": 0,
+        "bbox": [
+          9,
+          8,
+          55,
+          58
+        ]
+      },
+      "sourceSize": [
+        470,
+        503
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-df-floor-lever",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 388,
+              "mass": 18522,
+              "centroid": [
+                39.424198250728864,
+                61.91350826044704
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 445,
+              "mass": 19512,
+              "centroid": [
+                28.27270397703977,
+                56.9919536695367
+              ]
+            },
+            "support": {
+              "count": 37,
+              "covered": 37,
+              "coverage": 1
+            },
+            "delta": [
+              11.151494273689092,
+              4.92155459091034
+            ],
+            "direction": 11.365361846500996,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-df-floor-lever",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 6318,
+              "mass": 18527.75,
+              "centroid": [
+                39.433346601719045,
+                61.9140495338074
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 7149,
+              "mass": 19522.6875,
+              "centroid": [
+                28.261402999074793,
+                56.98510186865922
+              ]
+            },
+            "support": {
+              "count": 150,
+              "covered": 150,
+              "coverage": 1
+            },
+            "delta": [
+              11.171943602644252,
+              4.928947665148179
+            ],
+            "direction": 11.385049398603295,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "name": "actual raw atlas control",
+      "result": {
+        "id": "dot-df-ritual-brazier",
+        "mount": "ground",
+        "structuralScore": 75,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": true,
+          "sourceNative": true
+        },
+        "alphaIoU": 99.53,
+        "anchorDelta": [
+          1,
+          1.75
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.417236328125,
+          "opaque": 0.412353515625,
+          "edge": 0,
+          "bbox": [
+            11,
+            7,
+            55,
+            60
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.41650390625,
+          "opaque": 0.40936279296875,
+          "edge": 0,
+          "bbox": [
+            11,
+            6.75,
+            55,
+            59.75
+          ]
+        },
+        "sourceSize": [
+          432,
+          513
+        ]
+      }
+    },
+    {
+      "name": "actual white background retained",
+      "result": {
+        "id": "dot-df-ritual-brazier",
+        "mount": "ground",
+        "structuralScore": 30,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": false,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 42.68,
+        "anchorDelta": [
+          0,
+          6
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.451416015625,
+          "opaque": 0.4267578125,
+          "edge": 0,
+          "bbox": [
+            9,
+            4,
+            54,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 1,
+          "opaque": 1,
+          "edge": 4032,
+          "bbox": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "sourceSize": [
+          432,
+          513
+        ]
+      }
+    },
+    {
+      "name": "actual high-density asset shifted 4 logical pixels",
+      "result": {
+        "id": "dot-df-ritual-brazier",
+        "mount": "ground",
+        "structuralScore": 55,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 75.45,
+        "anchorDelta": [
+          3.5,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.451416015625,
+          "opaque": 0.4267578125,
+          "edge": 0,
+          "bbox": [
+            9,
+            4,
+            54,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.432220458984375,
+          "opaque": 0.4254608154296875,
+          "edge": 0,
+          "bbox": [
+            13,
+            4,
+            58,
+            58
+          ]
+        },
+        "sourceSize": [
+          432,
+          513
+        ]
+      }
+    },
+    {
+      "name": "insufficient native source resolution",
+      "result": {
+        "id": "dot-df-ritual-brazier",
+        "mount": "ground",
+        "structuralScore": 90,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": true,
+          "sourceNative": false
+        },
+        "alphaIoU": 100,
+        "anchorDelta": [
+          0,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.435546875,
+          "opaque": 0.42578125,
+          "edge": 0,
+          "bbox": [
+            10,
+            4,
+            54,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.435546875,
+          "opaque": 0.42578125,
+          "edge": 0,
+          "bbox": [
+            10,
+            4,
+            54,
+            58
+          ]
+        },
+        "sourceSize": [
+          32,
+          32
+        ]
+      }
+    }
+  ],
+  "measuredMs": 139.55320799999998
+}

@@ -1,0 +1,728 @@
+[
+  {
+    "id": "pilot-cart",
+    "state": "ore",
+    "facing": "front-right",
+    "logicalSize": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "sortPoint": [
+      32,
+      55
+    ],
+    "footprint": [
+      -21,
+      -10,
+      42,
+      20
+    ],
+    "collision": [
+      [
+        -20,
+        -9,
+        40,
+        18
+      ]
+    ],
+    "walkable": [],
+    "surfaces": [
+      {
+        "id": "bed",
+        "support": "bed",
+        "rect": [
+          -15,
+          -7,
+          30,
+          14
+        ]
+      }
+    ],
+    "interactionPoints": [
+      {
+        "id": "load",
+        "point": [
+          0,
+          14
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "ref": "pilot-cart-back",
+        "mount": "body-back",
+        "box": [
+          9,
+          16,
+          46,
+          34
+        ],
+        "plug": [
+          23,
+          34
+        ],
+        "point": [
+          32,
+          50
+        ],
+        "id": "body-back",
+        "z": 0,
+        "swap": false,
+        "phase": "behind"
+      },
+      {
+        "ref": "pilot-cart-ore",
+        "mount": "cargo",
+        "box": [
+          14,
+          8,
+          36,
+          25
+        ],
+        "plug": [
+          18,
+          25
+        ],
+        "point": [
+          32,
+          33
+        ],
+        "id": "cargo",
+        "z": 1,
+        "swap": true,
+        "phase": "behind"
+      },
+      {
+        "ref": "pilot-cart-front",
+        "mount": "body-front",
+        "box": [
+          9,
+          16,
+          46,
+          34
+        ],
+        "plug": [
+          23,
+          34
+        ],
+        "point": [
+          32,
+          50
+        ],
+        "id": "body-front",
+        "z": 2,
+        "swap": false,
+        "phase": "front"
+      },
+      {
+        "ref": "pilot-cart-wheel",
+        "mount": "wheel-left",
+        "box": [
+          10,
+          40,
+          18,
+          18
+        ],
+        "plug": [
+          9,
+          9
+        ],
+        "point": [
+          19,
+          49
+        ],
+        "id": "wheel-left",
+        "z": 3,
+        "swap": false,
+        "phase": "front"
+      },
+      {
+        "ref": "pilot-cart-wheel",
+        "mount": "wheel-right",
+        "box": [
+          35,
+          40,
+          18,
+          18
+        ],
+        "plug": [
+          9,
+          9
+        ],
+        "point": [
+          44,
+          49
+        ],
+        "id": "wheel-right",
+        "z": 4,
+        "swap": false,
+        "phase": "front"
+      }
+    ],
+    "occlusion": [
+      {
+        "id": "body-back",
+        "phase": "behind"
+      },
+      {
+        "id": "cargo",
+        "phase": "behind"
+      },
+      {
+        "id": "body-front",
+        "phase": "front"
+      },
+      {
+        "id": "wheel-left",
+        "phase": "front"
+      },
+      {
+        "id": "wheel-right",
+        "phase": "front"
+      }
+    ]
+  },
+  {
+    "id": "pilot-cart",
+    "state": "wood",
+    "facing": "front-right",
+    "logicalSize": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "sortPoint": [
+      32,
+      55
+    ],
+    "footprint": [
+      -21,
+      -10,
+      42,
+      20
+    ],
+    "collision": [
+      [
+        -20,
+        -9,
+        40,
+        18
+      ]
+    ],
+    "walkable": [],
+    "surfaces": [
+      {
+        "id": "bed",
+        "support": "bed",
+        "rect": [
+          -15,
+          -7,
+          30,
+          14
+        ]
+      }
+    ],
+    "interactionPoints": [
+      {
+        "id": "load",
+        "point": [
+          0,
+          14
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "ref": "pilot-cart-back",
+        "mount": "body-back",
+        "box": [
+          9,
+          16,
+          46,
+          34
+        ],
+        "plug": [
+          23,
+          34
+        ],
+        "point": [
+          32,
+          50
+        ],
+        "id": "body-back",
+        "z": 0,
+        "swap": false,
+        "phase": "behind"
+      },
+      {
+        "ref": "pilot-cart-wood",
+        "mount": "cargo",
+        "box": [
+          14,
+          8,
+          36,
+          25
+        ],
+        "plug": [
+          18,
+          25
+        ],
+        "point": [
+          32,
+          33
+        ],
+        "id": "cargo",
+        "z": 1,
+        "swap": true,
+        "phase": "behind"
+      },
+      {
+        "ref": "pilot-cart-front",
+        "mount": "body-front",
+        "box": [
+          9,
+          16,
+          46,
+          34
+        ],
+        "plug": [
+          23,
+          34
+        ],
+        "point": [
+          32,
+          50
+        ],
+        "id": "body-front",
+        "z": 2,
+        "swap": false,
+        "phase": "front"
+      },
+      {
+        "ref": "pilot-cart-wheel",
+        "mount": "wheel-left",
+        "box": [
+          10,
+          40,
+          18,
+          18
+        ],
+        "plug": [
+          9,
+          9
+        ],
+        "point": [
+          19,
+          49
+        ],
+        "id": "wheel-left",
+        "z": 3,
+        "swap": false,
+        "phase": "front"
+      },
+      {
+        "ref": "pilot-cart-wheel",
+        "mount": "wheel-right",
+        "box": [
+          35,
+          40,
+          18,
+          18
+        ],
+        "plug": [
+          9,
+          9
+        ],
+        "point": [
+          44,
+          49
+        ],
+        "id": "wheel-right",
+        "z": 4,
+        "swap": false,
+        "phase": "front"
+      }
+    ],
+    "occlusion": [
+      {
+        "id": "body-back",
+        "phase": "behind"
+      },
+      {
+        "id": "cargo",
+        "phase": "behind"
+      },
+      {
+        "id": "body-front",
+        "phase": "front"
+      },
+      {
+        "id": "wheel-left",
+        "phase": "front"
+      },
+      {
+        "id": "wheel-right",
+        "phase": "front"
+      }
+    ]
+  },
+  {
+    "id": "pilot-cart",
+    "state": "crystal",
+    "facing": "front-right",
+    "logicalSize": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "sortPoint": [
+      32,
+      55
+    ],
+    "footprint": [
+      -21,
+      -10,
+      42,
+      20
+    ],
+    "collision": [
+      [
+        -20,
+        -9,
+        40,
+        18
+      ]
+    ],
+    "walkable": [],
+    "surfaces": [
+      {
+        "id": "bed",
+        "support": "bed",
+        "rect": [
+          -15,
+          -7,
+          30,
+          14
+        ]
+      }
+    ],
+    "interactionPoints": [
+      {
+        "id": "load",
+        "point": [
+          0,
+          14
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "ref": "pilot-cart-back",
+        "mount": "body-back",
+        "box": [
+          9,
+          16,
+          46,
+          34
+        ],
+        "plug": [
+          23,
+          34
+        ],
+        "point": [
+          32,
+          50
+        ],
+        "id": "body-back",
+        "z": 0,
+        "swap": false,
+        "phase": "behind"
+      },
+      {
+        "ref": "pilot-cart-crystal",
+        "mount": "cargo",
+        "box": [
+          14,
+          8,
+          36,
+          25
+        ],
+        "plug": [
+          18,
+          25
+        ],
+        "point": [
+          32,
+          33
+        ],
+        "id": "cargo",
+        "z": 1,
+        "swap": true,
+        "phase": "behind"
+      },
+      {
+        "ref": "pilot-cart-front",
+        "mount": "body-front",
+        "box": [
+          9,
+          16,
+          46,
+          34
+        ],
+        "plug": [
+          23,
+          34
+        ],
+        "point": [
+          32,
+          50
+        ],
+        "id": "body-front",
+        "z": 2,
+        "swap": false,
+        "phase": "front"
+      },
+      {
+        "ref": "pilot-cart-wheel",
+        "mount": "wheel-left",
+        "box": [
+          10,
+          40,
+          18,
+          18
+        ],
+        "plug": [
+          9,
+          9
+        ],
+        "point": [
+          19,
+          49
+        ],
+        "id": "wheel-left",
+        "z": 3,
+        "swap": false,
+        "phase": "front"
+      },
+      {
+        "ref": "pilot-cart-wheel",
+        "mount": "wheel-right",
+        "box": [
+          35,
+          40,
+          18,
+          18
+        ],
+        "plug": [
+          9,
+          9
+        ],
+        "point": [
+          44,
+          49
+        ],
+        "id": "wheel-right",
+        "z": 4,
+        "swap": false,
+        "phase": "front"
+      }
+    ],
+    "occlusion": [
+      {
+        "id": "body-back",
+        "phase": "behind"
+      },
+      {
+        "id": "cargo",
+        "phase": "behind"
+      },
+      {
+        "id": "body-front",
+        "phase": "front"
+      },
+      {
+        "id": "wheel-left",
+        "phase": "front"
+      },
+      {
+        "id": "wheel-right",
+        "phase": "front"
+      }
+    ]
+  },
+  {
+    "id": "pilot-cart",
+    "state": "empty",
+    "facing": "front-right",
+    "logicalSize": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "sortPoint": [
+      32,
+      55
+    ],
+    "footprint": [
+      -21,
+      -10,
+      42,
+      20
+    ],
+    "collision": [
+      [
+        -20,
+        -9,
+        40,
+        18
+      ]
+    ],
+    "walkable": [],
+    "surfaces": [
+      {
+        "id": "bed",
+        "support": "bed",
+        "rect": [
+          -15,
+          -7,
+          30,
+          14
+        ]
+      }
+    ],
+    "interactionPoints": [
+      {
+        "id": "load",
+        "point": [
+          0,
+          14
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "ref": "pilot-cart-back",
+        "mount": "body-back",
+        "box": [
+          9,
+          16,
+          46,
+          34
+        ],
+        "plug": [
+          23,
+          34
+        ],
+        "point": [
+          32,
+          50
+        ],
+        "id": "body-back",
+        "z": 0,
+        "swap": false,
+        "phase": "behind"
+      },
+      {
+        "ref": "pilot-cart-front",
+        "mount": "body-front",
+        "box": [
+          9,
+          16,
+          46,
+          34
+        ],
+        "plug": [
+          23,
+          34
+        ],
+        "point": [
+          32,
+          50
+        ],
+        "id": "body-front",
+        "z": 2,
+        "swap": false,
+        "phase": "front"
+      },
+      {
+        "ref": "pilot-cart-wheel",
+        "mount": "wheel-left",
+        "box": [
+          10,
+          40,
+          18,
+          18
+        ],
+        "plug": [
+          9,
+          9
+        ],
+        "point": [
+          19,
+          49
+        ],
+        "id": "wheel-left",
+        "z": 3,
+        "swap": false,
+        "phase": "front"
+      },
+      {
+        "ref": "pilot-cart-wheel",
+        "mount": "wheel-right",
+        "box": [
+          35,
+          40,
+          18,
+          18
+        ],
+        "plug": [
+          9,
+          9
+        ],
+        "point": [
+          44,
+          49
+        ],
+        "id": "wheel-right",
+        "z": 4,
+        "swap": false,
+        "phase": "front"
+      }
+    ],
+    "occlusion": [
+      {
+        "id": "body-back",
+        "phase": "behind"
+      },
+      {
+        "id": "cargo",
+        "phase": "behind"
+      },
+      {
+        "id": "body-front",
+        "phase": "front"
+      },
+      {
+        "id": "wheel-left",
+        "phase": "front"
+      },
+      {
+        "id": "wheel-right",
+        "phase": "front"
+      }
+    ]
+  }
+]

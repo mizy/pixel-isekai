@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';
+import{readFileSync,writeFileSync}from'node:fs';
+import{createHash}from'node:crypto';
+const root=new URL('./',import.meta.url),read=f=>readFileSync(new URL(f,root)),hash=b=>createHash('sha256').update(b).digest('hex'),bytes=read('../dot-travel-structures-v2/preview/aggregate-quality.json'),prior=JSON.parse(bytes),source=JSON.parse(read('preview/prop-quality.json')),native=JSON.parse(read('preview/native-scene-review.json')),reflow=JSON.parse(read('preview/reflow-source.json'));
+assert.equal(prior.count,64);assert.equal(prior.distinctOriginals,62);assert.equal(prior.rows.filter(r=>r.status==='FAIL').length,2);assert.equal(source.observed,4);assert.equal(native.atoms.length,4);
+assert.equal(reflow.sourceSha256,hash(read('source/artisan-textiles-original.png')));assert.equal(reflow.atlasSha256,hash(read('source/artisan-textiles.png')));assert.equal(reflow.old.status,'FAIL');assert.equal(reflow.new.status,'OBSERVED');assert.deepEqual(reflow.rows.map(r=>r.exactCorePixels),reflow.new.cellCorePixels);
+for(const r of source.rows){assert(native.atoms.some(a=>a.id===r.id&&a.nativePixelsExact));assert(!prior.rows.some(a=>a.id===r.id));}
+const result={...prior,scope:'66 independent scene props plus 2 repair versions; 64 prior measured rows exact, four new artisan textiles and pixel-exact source reflow.',count:68,distinctOriginals:66,observed:prior.observed+4,originalObserved:prior.originalObserved+4,rows:[...prior.rows,...source.rows.map(r=>({...r,replaces:null,sourceBatch:'dot-artisan-textiles-v2'}))],priorRowsSha256:hash(bytes),newNativeBatch:native.batch,addedRows:4,newMeasuredMs:source.measuredMs,artisanReflow:reflow};
+writeFileSync(new URL('preview/aggregate-quality.json',root),JSON.stringify(result,null,2)+'\n');console.log({count:result.count,distinct:result.distinctOriginals,failed:result.rows.filter(x=>x.status==='FAIL').length});

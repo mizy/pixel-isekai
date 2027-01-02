@@ -1,0 +1,2687 @@
+{
+  "schema": "scene-material-detail-v2",
+  "scope": "Two author-declared teal marks: robust spatial distribution and display-code luma, not a general aesthetic or gameplay visibility score",
+  "rows": [
+    {
+      "id": "dot-df-jade-chest",
+      "contract": {
+        "roi": [
+          20,
+          36,
+          10,
+          9
+        ],
+        "context": [
+          16,
+          32,
+          19,
+          17
+        ],
+        "minCoverage": 0.2,
+        "maxContext": 0.08,
+        "minContrast": 0.18,
+        "minOpacity": 0.9,
+        "signature": "jade-cyan-green-dominance-v1",
+        "detail": {
+          "minSpan": 0.4,
+          "minTop": 0.2,
+          "minBottom": 0.2,
+          "minLumaQ25": 45,
+          "medianY": [
+            0.3,
+            0.71
+          ]
+        }
+      },
+      "status": "OBSERVED",
+      "samples": [
+        {
+          "density": 1,
+          "status": "OBSERVED",
+          "fields": {
+            "presence": true,
+            "verticalSpan": true,
+            "center": true,
+            "bothHalves": true,
+            "brightness": true
+          },
+          "presence": {
+            "density": 1,
+            "status": "OBSERVED",
+            "fields": {
+              "accentPresent": true,
+              "notSpilling": true,
+              "localContrast": true,
+              "opaqueSupport": true
+            },
+            "coverage": 0.4222222222222222,
+            "contextCoverage": 0,
+            "contrast": 0.4222222222222222,
+            "opacity": 1,
+            "inTotal": 90,
+            "inOpaque": 90,
+            "inMatched": 38,
+            "outTotal": 233,
+            "outOpaque": 233,
+            "outMatched": 0
+          },
+          "matched": 38,
+          "vertical": {
+            "q10": 0.24444444444444446,
+            "q50": 0.5,
+            "q90": 0.755555555555556,
+            "extent": 0.8888888888888888,
+            "upper": 0.3684210526315789,
+            "lower": 0.631578947368421
+          },
+          "span": 0.5111111111111115,
+          "displayLuma": {
+            "q25": 100.0452,
+            "median": 108.72789999999999
+          },
+          "horizontalMedian": 0.45
+        },
+        {
+          "density": 4,
+          "status": "OBSERVED",
+          "fields": {
+            "presence": true,
+            "verticalSpan": true,
+            "center": true,
+            "bothHalves": true,
+            "brightness": true
+          },
+          "presence": {
+            "density": 4,
+            "status": "OBSERVED",
+            "fields": {
+              "accentPresent": true,
+              "notSpilling": true,
+              "localContrast": true,
+              "opaqueSupport": true
+            },
+            "coverage": 0.4236111111111111,
+            "contextCoverage": 0.0002682403433476395,
+            "contrast": 0.42334287076776345,
+            "opacity": 1,
+            "inTotal": 1440,
+            "inOpaque": 1440,
+            "inMatched": 610,
+            "outTotal": 3728,
+            "outOpaque": 3728,
+            "outMatched": 1
+          },
+          "matched": 610,
+          "vertical": {
+            "q10": 0.20833333333333334,
+            "q50": 0.5138888888888888,
+            "q90": 0.7916666666666666,
+            "extent": 0.8611111111111112,
+            "upper": 0.460655737704918,
+            "lower": 0.5393442622950819
+          },
+          "span": 0.5833333333333333,
+          "displayLuma": {
+            "q25": 87.62679999999999,
+            "median": 109.54739999999998
+          },
+          "horizontalMedian": 0.4625
+        }
+      ],
+      "positives": [
+        {
+          "mode": "cool",
+          "samples": [
+            {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.5111111111111111,
+                "contextCoverage": 0.017167381974248927,
+                "contrast": 0.49394372913686213,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 46,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 4
+              },
+              "matched": 46,
+              "vertical": {
+                "q10": 0.16666666666666666,
+                "q50": 0.5,
+                "q90": 0.8333333333333334,
+                "extent": 1,
+                "upper": 0.41304347826086957,
+                "lower": 0.5869565217391305
+              },
+              "span": 0.6666666666666667,
+              "displayLuma": {
+                "q25": 90.56855,
+                "median": 108.4583
+              },
+              "horizontalMedian": 0.5
+            },
+            {
+              "density": 4,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 4,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.47708333333333336,
+                "contextCoverage": 0.060085836909871244,
+                "contrast": 0.4169974964234621,
+                "opacity": 1,
+                "inTotal": 1440,
+                "inOpaque": 1440,
+                "inMatched": 687,
+                "outTotal": 3728,
+                "outOpaque": 3728,
+                "outMatched": 224
+              },
+              "matched": 687,
+              "vertical": {
+                "q10": 0.20833333333333334,
+                "q50": 0.5138888888888888,
+                "q90": 0.7916666666666666,
+                "extent": 0.9444444444444445,
+                "upper": 0.48326055312954874,
+                "lower": 0.5167394468704513
+              },
+              "span": 0.5833333333333333,
+              "displayLuma": {
+                "q25": 82.8665,
+                "median": 108.7082
+              },
+              "horizontalMedian": 0.4875
+            }
+          ]
+        },
+        {
+          "mode": "warm",
+          "samples": [
+            {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.34444444444444444,
+                "contextCoverage": 0,
+                "contrast": 0.34444444444444444,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 31,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 31,
+              "vertical": {
+                "q10": 0.2777777777777778,
+                "q50": 0.6111111111111112,
+                "q90": 0.7222222222222222,
+                "extent": 0.7777777777777779,
+                "upper": 0.25806451612903225,
+                "lower": 0.7419354838709677
+              },
+              "span": 0.4444444444444444,
+              "displayLuma": {
+                "q25": 103.886,
+                "median": 108.45359999999998
+              },
+              "horizontalMedian": 0.45
+            },
+            {
+              "density": 4,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 4,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.33611111111111114,
+                "contextCoverage": 0,
+                "contrast": 0.33611111111111114,
+                "opacity": 1,
+                "inTotal": 1440,
+                "inOpaque": 1440,
+                "inMatched": 484,
+                "outTotal": 3728,
+                "outOpaque": 3728,
+                "outMatched": 0
+              },
+              "matched": 484,
+              "vertical": {
+                "q10": 0.2361111111111111,
+                "q50": 0.5416666666666666,
+                "q90": 0.7916666666666666,
+                "extent": 0.8611111111111112,
+                "upper": 0.42355371900826444,
+                "lower": 0.5764462809917356
+              },
+              "span": 0.5555555555555556,
+              "displayLuma": {
+                "q25": 86.37644999999999,
+                "median": 106.21209999999999
+              },
+              "horizontalMedian": 0.4625
+            }
+          ]
+        },
+        {
+          "mode": "dim",
+          "samples": [
+            {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4111111111111111,
+                "contextCoverage": 0,
+                "contrast": 0.4111111111111111,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 37,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 37,
+              "vertical": {
+                "q10": 0.2777777777777778,
+                "q50": 0.5,
+                "q90": 0.7666666666666665,
+                "extent": 0.8888888888888888,
+                "upper": 0.35135135135135137,
+                "lower": 0.6486486486486487
+              },
+              "span": 0.4888888888888887,
+              "displayLuma": {
+                "q25": 72.249,
+                "median": 78.74640000000001
+              },
+              "horizontalMedian": 0.45
+            },
+            {
+              "density": 4,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 4,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.41458333333333336,
+                "contextCoverage": 0,
+                "contrast": 0.41458333333333336,
+                "opacity": 1,
+                "inTotal": 1440,
+                "inOpaque": 1440,
+                "inMatched": 597,
+                "outTotal": 3728,
+                "outOpaque": 3728,
+                "outMatched": 0
+              },
+              "matched": 597,
+              "vertical": {
+                "q10": 0.20833333333333334,
+                "q50": 0.5416666666666666,
+                "q90": 0.7916666666666666,
+                "extent": 0.8611111111111112,
+                "upper": 0.45226130653266333,
+                "lower": 0.5477386934673367
+              },
+              "span": 0.5833333333333333,
+              "displayLuma": {
+                "q25": 63.663799999999995,
+                "median": 79.245
+              },
+              "horizontalMedian": 0.4625
+            }
+          ]
+        }
+      ],
+      "negatives": [
+        {
+          "mode": "stripe",
+          "samples": [
+            {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": false,
+                "center": false,
+                "bothHalves": false,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4222222222222222,
+                "contextCoverage": 0,
+                "contrast": 0.4222222222222222,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 38,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 38,
+              "vertical": {
+                "q10": 0.05555555555555555,
+                "q50": 0.16666666666666666,
+                "q90": 0.3888888888888889,
+                "extent": 0.4444444444444445,
+                "upper": 1,
+                "lower": 0
+              },
+              "span": 0.33333333333333337,
+              "displayLuma": {
+                "q25": 100.0452,
+                "median": 108.72789999999999
+              },
+              "horizontalMedian": 0.45
+            },
+            {
+              "density": 4,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": false,
+                "center": false,
+                "bothHalves": false,
+                "brightness": true
+              },
+              "presence": {
+                "density": 4,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4236111111111111,
+                "contextCoverage": 0.0002682403433476395,
+                "contrast": 0.42334287076776345,
+                "opacity": 1,
+                "inTotal": 1440,
+                "inOpaque": 1440,
+                "inMatched": 610,
+                "outTotal": 3728,
+                "outOpaque": 3728,
+                "outMatched": 1
+              },
+              "matched": 610,
+              "vertical": {
+                "q10": 0.041666666666666664,
+                "q50": 0.20833333333333334,
+                "q90": 0.375,
+                "extent": 0.4444444444444445,
+                "upper": 1,
+                "lower": 0
+              },
+              "span": 0.3333333333333333,
+              "displayLuma": {
+                "q25": 87.62679999999999,
+                "median": 109.54739999999998
+              },
+              "horizontalMedian": 0.4875
+            }
+          ]
+        },
+        {
+          "mode": "near-black",
+          "samples": [
+            {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": false
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4222222222222222,
+                "contextCoverage": 0,
+                "contrast": 0.4222222222222222,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 38,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 38,
+              "vertical": {
+                "q10": 0.24444444444444446,
+                "q50": 0.5,
+                "q90": 0.755555555555556,
+                "extent": 0.8888888888888888,
+                "upper": 0.3684210526315789,
+                "lower": 0.631578947368421
+              },
+              "span": 0.5111111111111115,
+              "displayLuma": {
+                "q25": 6.5089999999999995,
+                "median": 6.5089999999999995
+              },
+              "horizontalMedian": 0.45
+            },
+            {
+              "density": 4,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": false
+              },
+              "presence": {
+                "density": 4,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4236111111111111,
+                "contextCoverage": 0.0002682403433476395,
+                "contrast": 0.42334287076776345,
+                "opacity": 1,
+                "inTotal": 1440,
+                "inOpaque": 1440,
+                "inMatched": 610,
+                "outTotal": 3728,
+                "outOpaque": 3728,
+                "outMatched": 1
+              },
+              "matched": 610,
+              "vertical": {
+                "q10": 0.20833333333333334,
+                "q50": 0.5138888888888888,
+                "q90": 0.7916666666666666,
+                "extent": 0.8611111111111112,
+                "upper": 0.460655737704918,
+                "lower": 0.5393442622950819
+              },
+              "span": 0.5833333333333333,
+              "displayLuma": {
+                "q25": 6.5089999999999995,
+                "median": 6.5089999999999995
+              },
+              "horizontalMedian": 0.4625
+            }
+          ]
+        }
+      ],
+      "sourceHashes": {
+        "low": "3e5e77f73fd1863af07b3f96be6897263895c9f36901f97fa41e73c24ca0b446",
+        "high": "4c49e8a2c4faeeee0ddbfe88094f2e4cb0ee7431a01b4200f16077ac4ec6194e"
+      },
+      "oldPresenceSame": true,
+      "negativeStructuralScore": 100
+    },
+    {
+      "id": "dot-df-rune-pillar",
+      "contract": {
+        "roi": [
+          29,
+          18,
+          6,
+          23
+        ],
+        "context": [
+          24,
+          14,
+          16,
+          30
+        ],
+        "minCoverage": 0.2,
+        "maxContext": 0.08,
+        "minContrast": 0.18,
+        "minOpacity": 0.9,
+        "signature": "jade-cyan-green-dominance-v1",
+        "detail": {
+          "minSpan": 0.55,
+          "minTop": 0.2,
+          "minBottom": 0.2,
+          "minLumaQ25": 45,
+          "medianY": [
+            0.25,
+            0.7
+          ]
+        }
+      },
+      "status": "OBSERVED",
+      "samples": [
+        {
+          "density": 1,
+          "status": "OBSERVED",
+          "fields": {
+            "presence": true,
+            "verticalSpan": true,
+            "center": true,
+            "bothHalves": true,
+            "brightness": true
+          },
+          "presence": {
+            "density": 1,
+            "status": "OBSERVED",
+            "fields": {
+              "accentPresent": true,
+              "notSpilling": true,
+              "localContrast": true,
+              "opaqueSupport": true
+            },
+            "coverage": 0.35507246376811596,
+            "contextCoverage": 0.023391812865497075,
+            "contrast": 0.3316806509026189,
+            "opacity": 1,
+            "inTotal": 138,
+            "inOpaque": 138,
+            "inMatched": 49,
+            "outTotal": 342,
+            "outOpaque": 342,
+            "outMatched": 8
+          },
+          "matched": 49,
+          "vertical": {
+            "q10": 0.10869565217391304,
+            "q50": 0.45652173913043476,
+            "q90": 0.8130434782608698,
+            "extent": 0.9130434782608696,
+            "upper": 0.5510204081632653,
+            "lower": 0.4489795918367347
+          },
+          "span": 0.7043478260869567,
+          "displayLuma": {
+            "q25": 106.33959999999999,
+            "median": 110.54299999999999
+          },
+          "horizontalMedian": 0.5833333333333334
+        },
+        {
+          "density": 4,
+          "status": "OBSERVED",
+          "fields": {
+            "presence": true,
+            "verticalSpan": true,
+            "center": true,
+            "bothHalves": true,
+            "brightness": true
+          },
+          "presence": {
+            "density": 4,
+            "status": "OBSERVED",
+            "fields": {
+              "accentPresent": true,
+              "notSpilling": true,
+              "localContrast": true,
+              "opaqueSupport": true
+            },
+            "coverage": 0.30978260869565216,
+            "contextCoverage": 0.022478070175438597,
+            "contrast": 0.28730453852021354,
+            "opacity": 1,
+            "inTotal": 2208,
+            "inOpaque": 2208,
+            "inMatched": 684,
+            "outTotal": 5472,
+            "outOpaque": 5472,
+            "outMatched": 123
+          },
+          "matched": 684,
+          "vertical": {
+            "q10": 0.125,
+            "q50": 0.45108695652173914,
+            "q90": 0.8315217391304348,
+            "extent": 0.9782608695652174,
+            "upper": 0.5628654970760234,
+            "lower": 0.4371345029239766
+          },
+          "span": 0.7065217391304348,
+          "displayLuma": {
+            "q25": 98.16019999999999,
+            "median": 121.0522
+          },
+          "horizontalMedian": 0.5208333333333334
+        }
+      ],
+      "positives": [
+        {
+          "mode": "cool",
+          "samples": [
+            {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4782608695652174,
+                "contextCoverage": 0.038011695906432746,
+                "contrast": 0.4402491736587847,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 66,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 13
+              },
+              "matched": 66,
+              "vertical": {
+                "q10": 0.13043478260869565,
+                "q50": 0.45652173913043476,
+                "q90": 0.8478260869565217,
+                "extent": 0.9565217391304348,
+                "upper": 0.5151515151515151,
+                "lower": 0.48484848484848486
+              },
+              "span": 0.717391304347826,
+              "displayLuma": {
+                "q25": 106.28599999999999,
+                "median": 110.6796
+              },
+              "horizontalMedian": 0.4166666666666667
+            },
+            {
+              "density": 4,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 4,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.3759057971014493,
+                "contextCoverage": 0.03673245614035088,
+                "contrast": 0.3391733409610984,
+                "opacity": 1,
+                "inTotal": 2208,
+                "inOpaque": 2208,
+                "inMatched": 830,
+                "outTotal": 5472,
+                "outOpaque": 5472,
+                "outMatched": 201
+              },
+              "matched": 830,
+              "vertical": {
+                "q10": 0.1358695652173913,
+                "q50": 0.46195652173913043,
+                "q90": 0.8315217391304348,
+                "extent": 0.9782608695652174,
+                "upper": 0.5518072289156627,
+                "lower": 0.44819277108433736
+              },
+              "span": 0.6956521739130435,
+              "displayLuma": {
+                "q25": 90.0478,
+                "median": 118.8503
+              },
+              "horizontalMedian": 0.5208333333333334
+            }
+          ]
+        },
+        {
+          "mode": "warm",
+          "samples": [
+            {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.26811594202898553,
+                "contextCoverage": 0.008771929824561403,
+                "contrast": 0.25934401220442416,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 37,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 3
+              },
+              "matched": 37,
+              "vertical": {
+                "q10": 0.10869565217391304,
+                "q50": 0.45652173913043476,
+                "q90": 0.7521739130434781,
+                "extent": 0.8695652173913043,
+                "upper": 0.5675675675675675,
+                "lower": 0.43243243243243246
+              },
+              "span": 0.643478260869565,
+              "displayLuma": {
+                "q25": 104.95899999999999,
+                "median": 108.1716
+              },
+              "horizontalMedian": 0.4166666666666667
+            },
+            {
+              "density": 4,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 4,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.25679347826086957,
+                "contextCoverage": 0.01882309941520468,
+                "contrast": 0.23797037884566488,
+                "opacity": 1,
+                "inTotal": 2208,
+                "inOpaque": 2208,
+                "inMatched": 567,
+                "outTotal": 5472,
+                "outOpaque": 5472,
+                "outMatched": 103
+              },
+              "matched": 567,
+              "vertical": {
+                "q10": 0.125,
+                "q50": 0.45108695652173914,
+                "q90": 0.8206521739130435,
+                "extent": 0.9782608695652174,
+                "upper": 0.5696649029982364,
+                "lower": 0.43033509700176364
+              },
+              "span": 0.6956521739130435,
+              "displayLuma": {
+                "q25": 101.0779,
+                "median": 119.3356
+              },
+              "horizontalMedian": 0.4791666666666667
+            }
+          ]
+        },
+        {
+          "mode": "dim",
+          "samples": [
+            {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.34782608695652173,
+                "contextCoverage": 0.02046783625730994,
+                "contrast": 0.32735825069921176,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 48,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 7
+              },
+              "matched": 48,
+              "vertical": {
+                "q10": 0.10869565217391304,
+                "q50": 0.45652173913043476,
+                "q90": 0.8173913043478263,
+                "extent": 0.9130434782608696,
+                "upper": 0.5625,
+                "lower": 0.4375
+              },
+              "span": 0.7086956521739132,
+              "displayLuma": {
+                "q25": 76.72945,
+                "median": 79.6054
+              },
+              "horizontalMedian": 0.5833333333333334
+            },
+            {
+              "density": 4,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 4,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.2971014492753623,
+                "contextCoverage": 0.02101608187134503,
+                "contrast": 0.2760853674040173,
+                "opacity": 1,
+                "inTotal": 2208,
+                "inOpaque": 2208,
+                "inMatched": 656,
+                "outTotal": 5472,
+                "outOpaque": 5472,
+                "outMatched": 115
+              },
+              "matched": 656,
+              "vertical": {
+                "q10": 0.13043478260869565,
+                "q50": 0.45108695652173914,
+                "q90": 0.8260869565217391,
+                "extent": 0.9782608695652174,
+                "upper": 0.5685975609756098,
+                "lower": 0.43140243902439024
+              },
+              "span": 0.6956521739130435,
+              "displayLuma": {
+                "q25": 72.723,
+                "median": 87.61779999999999
+              },
+              "horizontalMedian": 0.5
+            }
+          ]
+        }
+      ],
+      "negatives": [
+        {
+          "mode": "stripe",
+          "samples": [
+            {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": false,
+                "center": false,
+                "bothHalves": false,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.35507246376811596,
+                "contextCoverage": 0.023391812865497075,
+                "contrast": 0.3316806509026189,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 49,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 8
+              },
+              "matched": 49,
+              "vertical": {
+                "q10": 0.021739130434782608,
+                "q50": 0.1956521739130435,
+                "q90": 0.32608695652173914,
+                "extent": 0.3913043478260869,
+                "upper": 1,
+                "lower": 0
+              },
+              "span": 0.30434782608695654,
+              "displayLuma": {
+                "q25": 106.33959999999999,
+                "median": 110.54299999999999
+              },
+              "horizontalMedian": 0.4166666666666667
+            },
+            {
+              "density": 4,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": false,
+                "center": false,
+                "bothHalves": false,
+                "brightness": true
+              },
+              "presence": {
+                "density": 4,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.30978260869565216,
+                "contextCoverage": 0.022478070175438597,
+                "contrast": 0.28730453852021354,
+                "opacity": 1,
+                "inTotal": 2208,
+                "inOpaque": 2208,
+                "inMatched": 684,
+                "outTotal": 5472,
+                "outOpaque": 5472,
+                "outMatched": 123
+              },
+              "matched": 684,
+              "vertical": {
+                "q10": 0.02717391304347826,
+                "q50": 0.15760869565217392,
+                "q90": 0.27717391304347827,
+                "extent": 0.3152173913043478,
+                "upper": 1,
+                "lower": 0
+              },
+              "span": 0.25,
+              "displayLuma": {
+                "q25": 98.16019999999999,
+                "median": 121.0522
+              },
+              "horizontalMedian": 0.4791666666666667
+            }
+          ]
+        },
+        {
+          "mode": "near-black",
+          "samples": [
+            {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": false
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.35507246376811596,
+                "contextCoverage": 0.023391812865497075,
+                "contrast": 0.3316806509026189,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 49,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 8
+              },
+              "matched": 49,
+              "vertical": {
+                "q10": 0.10869565217391304,
+                "q50": 0.45652173913043476,
+                "q90": 0.8130434782608698,
+                "extent": 0.9130434782608696,
+                "upper": 0.5510204081632653,
+                "lower": 0.4489795918367347
+              },
+              "span": 0.7043478260869567,
+              "displayLuma": {
+                "q25": 6.5089999999999995,
+                "median": 6.5089999999999995
+              },
+              "horizontalMedian": 0.5833333333333334
+            },
+            {
+              "density": 4,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": false
+              },
+              "presence": {
+                "density": 4,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.30978260869565216,
+                "contextCoverage": 0.022478070175438597,
+                "contrast": 0.28730453852021354,
+                "opacity": 1,
+                "inTotal": 2208,
+                "inOpaque": 2208,
+                "inMatched": 684,
+                "outTotal": 5472,
+                "outOpaque": 5472,
+                "outMatched": 123
+              },
+              "matched": 684,
+              "vertical": {
+                "q10": 0.125,
+                "q50": 0.45108695652173914,
+                "q90": 0.8315217391304348,
+                "extent": 0.9782608695652174,
+                "upper": 0.5628654970760234,
+                "lower": 0.4371345029239766
+              },
+              "span": 0.7065217391304348,
+              "displayLuma": {
+                "q25": 6.5089999999999995,
+                "median": 6.5089999999999995
+              },
+              "horizontalMedian": 0.5208333333333334
+            }
+          ]
+        }
+      ],
+      "sourceHashes": {
+        "low": "786c6465334bc0e99139e7d4c13a8ca2286f1f2cb5a5155ed87410fc2e863dc4",
+        "high": "c9d11e2312d70c3a0592fbc7fadfacc629cba71b868d1c2cd432616796790754"
+      },
+      "oldPresenceSame": true,
+      "negativeStructuralScore": 100
+    }
+  ],
+  "context": {
+    "actualBackgrounds": [
+      "goblin-dark-floor",
+      "tower-bright-floor"
+    ],
+    "rows": [
+      {
+        "id": "dot-df-jade-chest",
+        "background": "goblin-dark-floor",
+        "backgroundSha": "b8441d6fda5ec30840e40420c6c1e8163bafa93245896a8957db95bf6038dc69",
+        "source1xSha": "3e5e77f73fd1863af07b3f96be6897263895c9f36901f97fa41e73c24ca0b446",
+        "scope": "actual previously captured game background, one logical pixel per original atom pixel, 1x candidate overlay, not a live map",
+        "variants": [
+          {
+            "mode": "original",
+            "placement": [
+              105,
+              105
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4222222222222222,
+                "contextCoverage": 0,
+                "contrast": 0.4222222222222222,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 38,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 38,
+              "vertical": {
+                "q10": 0.24444444444444446,
+                "q50": 0.5,
+                "q90": 0.755555555555556,
+                "extent": 0.8888888888888888,
+                "upper": 0.3684210526315789,
+                "lower": 0.631578947368421
+              },
+              "span": 0.5111111111111115,
+              "displayLuma": {
+                "q25": 100.0452,
+                "median": 108.72789999999999
+              },
+              "horizontalMedian": 0.45
+            },
+            "outside": 0,
+            "opaque": 1418,
+            "opaqueChanged": 0,
+            "renderedSha": "be044e0768666542e99b80fdc9180970e607a736a93a24c4bb58a9b181114b9b"
+          },
+          {
+            "mode": "cool",
+            "placement": [
+              105,
+              105
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.5111111111111111,
+                "contextCoverage": 0.017167381974248927,
+                "contrast": 0.49394372913686213,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 46,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 4
+              },
+              "matched": 46,
+              "vertical": {
+                "q10": 0.16666666666666666,
+                "q50": 0.5,
+                "q90": 0.8333333333333334,
+                "extent": 1,
+                "upper": 0.41304347826086957,
+                "lower": 0.5869565217391305
+              },
+              "span": 0.6666666666666667,
+              "displayLuma": {
+                "q25": 90.56855,
+                "median": 108.4583
+              },
+              "horizontalMedian": 0.5
+            },
+            "outside": 0,
+            "opaque": 1418,
+            "opaqueChanged": 0,
+            "renderedSha": "9c184cdb6fdeedc46d00022853c62676aea5c48ca8a6ecb925014903f9642172"
+          },
+          {
+            "mode": "warm",
+            "placement": [
+              105,
+              105
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.34444444444444444,
+                "contextCoverage": 0,
+                "contrast": 0.34444444444444444,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 31,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 31,
+              "vertical": {
+                "q10": 0.2777777777777778,
+                "q50": 0.6111111111111112,
+                "q90": 0.7222222222222222,
+                "extent": 0.7777777777777779,
+                "upper": 0.25806451612903225,
+                "lower": 0.7419354838709677
+              },
+              "span": 0.4444444444444444,
+              "displayLuma": {
+                "q25": 103.886,
+                "median": 108.45359999999998
+              },
+              "horizontalMedian": 0.45
+            },
+            "outside": 0,
+            "opaque": 1418,
+            "opaqueChanged": 0,
+            "renderedSha": "30be838172a6338834919c075466eafa5f4e40bd32d2064903f0cd12426f9fd4"
+          },
+          {
+            "mode": "dim",
+            "placement": [
+              105,
+              105
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4111111111111111,
+                "contextCoverage": 0,
+                "contrast": 0.4111111111111111,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 37,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 37,
+              "vertical": {
+                "q10": 0.2777777777777778,
+                "q50": 0.5,
+                "q90": 0.7666666666666665,
+                "extent": 0.8888888888888888,
+                "upper": 0.35135135135135137,
+                "lower": 0.6486486486486487
+              },
+              "span": 0.4888888888888887,
+              "displayLuma": {
+                "q25": 72.249,
+                "median": 78.74640000000001
+              },
+              "horizontalMedian": 0.45
+            },
+            "outside": 0,
+            "opaque": 1418,
+            "opaqueChanged": 0,
+            "renderedSha": "fdbe19bdce6c7180aa64a5271416910092732c25072ef87e754ede92d54ce29d"
+          },
+          {
+            "mode": "stripe",
+            "placement": [
+              105,
+              105
+            ],
+            "status": "FAIL",
+            "details": {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": false,
+                "center": false,
+                "bothHalves": false,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4222222222222222,
+                "contextCoverage": 0,
+                "contrast": 0.4222222222222222,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 38,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 38,
+              "vertical": {
+                "q10": 0.05555555555555555,
+                "q50": 0.16666666666666666,
+                "q90": 0.3888888888888889,
+                "extent": 0.4444444444444445,
+                "upper": 1,
+                "lower": 0
+              },
+              "span": 0.33333333333333337,
+              "displayLuma": {
+                "q25": 100.0452,
+                "median": 108.72789999999999
+              },
+              "horizontalMedian": 0.45
+            },
+            "outside": 0,
+            "opaque": 1418,
+            "opaqueChanged": 0,
+            "renderedSha": "eaa13fcd3b403daf44e1e7e25763a3a714c82dbcad16a0280e9e2b08d1bb74f1"
+          },
+          {
+            "mode": "near-black",
+            "placement": [
+              105,
+              105
+            ],
+            "status": "FAIL",
+            "details": {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": false
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4222222222222222,
+                "contextCoverage": 0,
+                "contrast": 0.4222222222222222,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 38,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 38,
+              "vertical": {
+                "q10": 0.24444444444444446,
+                "q50": 0.5,
+                "q90": 0.755555555555556,
+                "extent": 0.8888888888888888,
+                "upper": 0.3684210526315789,
+                "lower": 0.631578947368421
+              },
+              "span": 0.5111111111111115,
+              "displayLuma": {
+                "q25": 6.5089999999999995,
+                "median": 6.5089999999999995
+              },
+              "horizontalMedian": 0.45
+            },
+            "outside": 0,
+            "opaque": 1418,
+            "opaqueChanged": 0,
+            "renderedSha": "c33879ffa83ba59370fce3f234dae7e8fd1bb2d9eb2d39710cd16a7e7dcf92c8"
+          }
+        ]
+      },
+      {
+        "id": "dot-df-jade-chest",
+        "background": "tower-bright-floor",
+        "backgroundSha": "ab9eae1063f79a6c10b950c2a420f5a6cff454fc2348145c1170d89ddd68523d",
+        "source1xSha": "3e5e77f73fd1863af07b3f96be6897263895c9f36901f97fa41e73c24ca0b446",
+        "scope": "actual previously captured game background, one logical pixel per original atom pixel, 1x candidate overlay, not a live map",
+        "variants": [
+          {
+            "mode": "original",
+            "placement": [
+              62,
+              78
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4222222222222222,
+                "contextCoverage": 0,
+                "contrast": 0.4222222222222222,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 38,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 38,
+              "vertical": {
+                "q10": 0.24444444444444446,
+                "q50": 0.5,
+                "q90": 0.755555555555556,
+                "extent": 0.8888888888888888,
+                "upper": 0.3684210526315789,
+                "lower": 0.631578947368421
+              },
+              "span": 0.5111111111111115,
+              "displayLuma": {
+                "q25": 100.0452,
+                "median": 108.72789999999999
+              },
+              "horizontalMedian": 0.45
+            },
+            "outside": 0,
+            "opaque": 1418,
+            "opaqueChanged": 0,
+            "renderedSha": "6d9038ffaf790782bf59fe25de3b06456b57c7d07b2d3fa3d0ab1eac536be34d"
+          },
+          {
+            "mode": "cool",
+            "placement": [
+              62,
+              78
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.5111111111111111,
+                "contextCoverage": 0.017167381974248927,
+                "contrast": 0.49394372913686213,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 46,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 4
+              },
+              "matched": 46,
+              "vertical": {
+                "q10": 0.16666666666666666,
+                "q50": 0.5,
+                "q90": 0.8333333333333334,
+                "extent": 1,
+                "upper": 0.41304347826086957,
+                "lower": 0.5869565217391305
+              },
+              "span": 0.6666666666666667,
+              "displayLuma": {
+                "q25": 90.56855,
+                "median": 108.4583
+              },
+              "horizontalMedian": 0.5
+            },
+            "outside": 0,
+            "opaque": 1418,
+            "opaqueChanged": 0,
+            "renderedSha": "2b13c5f0885a67d1d5fe4656c55b34f43af7f264c3fcece375c9202028540320"
+          },
+          {
+            "mode": "warm",
+            "placement": [
+              62,
+              78
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.34444444444444444,
+                "contextCoverage": 0,
+                "contrast": 0.34444444444444444,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 31,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 31,
+              "vertical": {
+                "q10": 0.2777777777777778,
+                "q50": 0.6111111111111112,
+                "q90": 0.7222222222222222,
+                "extent": 0.7777777777777779,
+                "upper": 0.25806451612903225,
+                "lower": 0.7419354838709677
+              },
+              "span": 0.4444444444444444,
+              "displayLuma": {
+                "q25": 103.886,
+                "median": 108.45359999999998
+              },
+              "horizontalMedian": 0.45
+            },
+            "outside": 0,
+            "opaque": 1418,
+            "opaqueChanged": 0,
+            "renderedSha": "47077462b4876972c101243bcb611a067460a7fa54fb654216c9b8ef7f861166"
+          },
+          {
+            "mode": "dim",
+            "placement": [
+              62,
+              78
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4111111111111111,
+                "contextCoverage": 0,
+                "contrast": 0.4111111111111111,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 37,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 37,
+              "vertical": {
+                "q10": 0.2777777777777778,
+                "q50": 0.5,
+                "q90": 0.7666666666666665,
+                "extent": 0.8888888888888888,
+                "upper": 0.35135135135135137,
+                "lower": 0.6486486486486487
+              },
+              "span": 0.4888888888888887,
+              "displayLuma": {
+                "q25": 72.249,
+                "median": 78.74640000000001
+              },
+              "horizontalMedian": 0.45
+            },
+            "outside": 0,
+            "opaque": 1418,
+            "opaqueChanged": 0,
+            "renderedSha": "86b7abc71f5e1058195b9bcbd20997bba681fea7f56cb9e49f99fbc93ebc9f24"
+          },
+          {
+            "mode": "stripe",
+            "placement": [
+              62,
+              78
+            ],
+            "status": "FAIL",
+            "details": {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": false,
+                "center": false,
+                "bothHalves": false,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4222222222222222,
+                "contextCoverage": 0,
+                "contrast": 0.4222222222222222,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 38,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 38,
+              "vertical": {
+                "q10": 0.05555555555555555,
+                "q50": 0.16666666666666666,
+                "q90": 0.3888888888888889,
+                "extent": 0.4444444444444445,
+                "upper": 1,
+                "lower": 0
+              },
+              "span": 0.33333333333333337,
+              "displayLuma": {
+                "q25": 100.0452,
+                "median": 108.72789999999999
+              },
+              "horizontalMedian": 0.45
+            },
+            "outside": 0,
+            "opaque": 1418,
+            "opaqueChanged": 0,
+            "renderedSha": "d0b3d9f9fbb0c7d3b8b29849a2e65a5de16732d729cb3ba2c1cfacff9c5c8b5b"
+          },
+          {
+            "mode": "near-black",
+            "placement": [
+              62,
+              78
+            ],
+            "status": "FAIL",
+            "details": {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": false
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4222222222222222,
+                "contextCoverage": 0,
+                "contrast": 0.4222222222222222,
+                "opacity": 1,
+                "inTotal": 90,
+                "inOpaque": 90,
+                "inMatched": 38,
+                "outTotal": 233,
+                "outOpaque": 233,
+                "outMatched": 0
+              },
+              "matched": 38,
+              "vertical": {
+                "q10": 0.24444444444444446,
+                "q50": 0.5,
+                "q90": 0.755555555555556,
+                "extent": 0.8888888888888888,
+                "upper": 0.3684210526315789,
+                "lower": 0.631578947368421
+              },
+              "span": 0.5111111111111115,
+              "displayLuma": {
+                "q25": 6.5089999999999995,
+                "median": 6.5089999999999995
+              },
+              "horizontalMedian": 0.45
+            },
+            "outside": 0,
+            "opaque": 1418,
+            "opaqueChanged": 0,
+            "renderedSha": "c98add87b3b6f1eb7396c29522f1664d55e56db8cea9e6cfc46c19aab9154731"
+          }
+        ]
+      },
+      {
+        "id": "dot-df-rune-pillar",
+        "background": "goblin-dark-floor",
+        "backgroundSha": "b8441d6fda5ec30840e40420c6c1e8163bafa93245896a8957db95bf6038dc69",
+        "source1xSha": "786c6465334bc0e99139e7d4c13a8ca2286f1f2cb5a5155ed87410fc2e863dc4",
+        "scope": "actual previously captured game background, one logical pixel per original atom pixel, 1x candidate overlay, not a live map",
+        "variants": [
+          {
+            "mode": "original",
+            "placement": [
+              105,
+              105
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.35507246376811596,
+                "contextCoverage": 0.023391812865497075,
+                "contrast": 0.3316806509026189,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 49,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 8
+              },
+              "matched": 49,
+              "vertical": {
+                "q10": 0.10869565217391304,
+                "q50": 0.45652173913043476,
+                "q90": 0.8130434782608698,
+                "extent": 0.9130434782608696,
+                "upper": 0.5510204081632653,
+                "lower": 0.4489795918367347
+              },
+              "span": 0.7043478260869567,
+              "displayLuma": {
+                "q25": 106.33959999999999,
+                "median": 110.54299999999999
+              },
+              "horizontalMedian": 0.5833333333333334
+            },
+            "outside": 0,
+            "opaque": 1023,
+            "opaqueChanged": 0,
+            "renderedSha": "caeb1a2460875f5aab0a4d31328861273154ff770df45eced6f816df0d5ee523"
+          },
+          {
+            "mode": "cool",
+            "placement": [
+              105,
+              105
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4782608695652174,
+                "contextCoverage": 0.038011695906432746,
+                "contrast": 0.4402491736587847,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 66,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 13
+              },
+              "matched": 66,
+              "vertical": {
+                "q10": 0.13043478260869565,
+                "q50": 0.45652173913043476,
+                "q90": 0.8478260869565217,
+                "extent": 0.9565217391304348,
+                "upper": 0.5151515151515151,
+                "lower": 0.48484848484848486
+              },
+              "span": 0.717391304347826,
+              "displayLuma": {
+                "q25": 106.28599999999999,
+                "median": 110.6796
+              },
+              "horizontalMedian": 0.4166666666666667
+            },
+            "outside": 0,
+            "opaque": 1023,
+            "opaqueChanged": 0,
+            "renderedSha": "0593471eb629f36b0cea688b1e36f832a2c6096a04389b975288ce9d23e685cf"
+          },
+          {
+            "mode": "warm",
+            "placement": [
+              105,
+              105
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.26811594202898553,
+                "contextCoverage": 0.008771929824561403,
+                "contrast": 0.25934401220442416,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 37,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 3
+              },
+              "matched": 37,
+              "vertical": {
+                "q10": 0.10869565217391304,
+                "q50": 0.45652173913043476,
+                "q90": 0.7521739130434781,
+                "extent": 0.8695652173913043,
+                "upper": 0.5675675675675675,
+                "lower": 0.43243243243243246
+              },
+              "span": 0.643478260869565,
+              "displayLuma": {
+                "q25": 104.95899999999999,
+                "median": 108.1716
+              },
+              "horizontalMedian": 0.4166666666666667
+            },
+            "outside": 0,
+            "opaque": 1023,
+            "opaqueChanged": 0,
+            "renderedSha": "41926fcf84468dd2895d584d68c3b7938820e7dee70ef9b7a00b5f25a11d5b55"
+          },
+          {
+            "mode": "dim",
+            "placement": [
+              105,
+              105
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.34782608695652173,
+                "contextCoverage": 0.017543859649122806,
+                "contrast": 0.3302822273073989,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 48,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 6
+              },
+              "matched": 48,
+              "vertical": {
+                "q10": 0.10869565217391304,
+                "q50": 0.45652173913043476,
+                "q90": 0.8173913043478263,
+                "extent": 0.9130434782608696,
+                "upper": 0.5625,
+                "lower": 0.4375
+              },
+              "span": 0.7086956521739132,
+              "displayLuma": {
+                "q25": 76.72945,
+                "median": 79.6054
+              },
+              "horizontalMedian": 0.5833333333333334
+            },
+            "outside": 0,
+            "opaque": 1023,
+            "opaqueChanged": 0,
+            "renderedSha": "4381a7f8870aa9efd5d7dfd82c35ef4d4297e7a46e0d8917f35b178b5d83df43"
+          },
+          {
+            "mode": "stripe",
+            "placement": [
+              105,
+              105
+            ],
+            "status": "FAIL",
+            "details": {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": false,
+                "center": false,
+                "bothHalves": false,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.35507246376811596,
+                "contextCoverage": 0.023391812865497075,
+                "contrast": 0.3316806509026189,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 49,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 8
+              },
+              "matched": 49,
+              "vertical": {
+                "q10": 0.021739130434782608,
+                "q50": 0.1956521739130435,
+                "q90": 0.32608695652173914,
+                "extent": 0.3913043478260869,
+                "upper": 1,
+                "lower": 0
+              },
+              "span": 0.30434782608695654,
+              "displayLuma": {
+                "q25": 106.33959999999999,
+                "median": 110.54299999999999
+              },
+              "horizontalMedian": 0.4166666666666667
+            },
+            "outside": 0,
+            "opaque": 1023,
+            "opaqueChanged": 0,
+            "renderedSha": "ef87f3dbc953a1e75680ab107e9d5abe782d07ae3bc2ae548010e4871f9428f5"
+          },
+          {
+            "mode": "near-black",
+            "placement": [
+              105,
+              105
+            ],
+            "status": "FAIL",
+            "details": {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": false
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.35507246376811596,
+                "contextCoverage": 0.023391812865497075,
+                "contrast": 0.3316806509026189,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 49,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 8
+              },
+              "matched": 49,
+              "vertical": {
+                "q10": 0.10869565217391304,
+                "q50": 0.45652173913043476,
+                "q90": 0.8130434782608698,
+                "extent": 0.9130434782608696,
+                "upper": 0.5510204081632653,
+                "lower": 0.4489795918367347
+              },
+              "span": 0.7043478260869567,
+              "displayLuma": {
+                "q25": 6.5089999999999995,
+                "median": 6.5089999999999995
+              },
+              "horizontalMedian": 0.5833333333333334
+            },
+            "outside": 0,
+            "opaque": 1023,
+            "opaqueChanged": 0,
+            "renderedSha": "f4b2b98887252854b4d257bc6acca51f96169c0beaf74be123e8672a13f2415e"
+          }
+        ]
+      },
+      {
+        "id": "dot-df-rune-pillar",
+        "background": "tower-bright-floor",
+        "backgroundSha": "ab9eae1063f79a6c10b950c2a420f5a6cff454fc2348145c1170d89ddd68523d",
+        "source1xSha": "786c6465334bc0e99139e7d4c13a8ca2286f1f2cb5a5155ed87410fc2e863dc4",
+        "scope": "actual previously captured game background, one logical pixel per original atom pixel, 1x candidate overlay, not a live map",
+        "variants": [
+          {
+            "mode": "original",
+            "placement": [
+              62,
+              78
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.35507246376811596,
+                "contextCoverage": 0.023391812865497075,
+                "contrast": 0.3316806509026189,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 49,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 8
+              },
+              "matched": 49,
+              "vertical": {
+                "q10": 0.10869565217391304,
+                "q50": 0.45652173913043476,
+                "q90": 0.8130434782608698,
+                "extent": 0.9130434782608696,
+                "upper": 0.5510204081632653,
+                "lower": 0.4489795918367347
+              },
+              "span": 0.7043478260869567,
+              "displayLuma": {
+                "q25": 106.33959999999999,
+                "median": 110.54299999999999
+              },
+              "horizontalMedian": 0.5833333333333334
+            },
+            "outside": 0,
+            "opaque": 1023,
+            "opaqueChanged": 0,
+            "renderedSha": "cc6351db7ec6d565c0fe27a0327922042f1ccf944d4a174040fbaf793b1c29b4"
+          },
+          {
+            "mode": "cool",
+            "placement": [
+              62,
+              78
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.4782608695652174,
+                "contextCoverage": 0.038011695906432746,
+                "contrast": 0.4402491736587847,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 66,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 13
+              },
+              "matched": 66,
+              "vertical": {
+                "q10": 0.13043478260869565,
+                "q50": 0.45652173913043476,
+                "q90": 0.8478260869565217,
+                "extent": 0.9565217391304348,
+                "upper": 0.5151515151515151,
+                "lower": 0.48484848484848486
+              },
+              "span": 0.717391304347826,
+              "displayLuma": {
+                "q25": 106.28599999999999,
+                "median": 110.6796
+              },
+              "horizontalMedian": 0.4166666666666667
+            },
+            "outside": 0,
+            "opaque": 1023,
+            "opaqueChanged": 0,
+            "renderedSha": "93ebfe45af1dbb3c4a051a67ce636cb8ac8d6e3b46e726ed2f1898ed34a80457"
+          },
+          {
+            "mode": "warm",
+            "placement": [
+              62,
+              78
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.26811594202898553,
+                "contextCoverage": 0.008771929824561403,
+                "contrast": 0.25934401220442416,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 37,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 3
+              },
+              "matched": 37,
+              "vertical": {
+                "q10": 0.10869565217391304,
+                "q50": 0.45652173913043476,
+                "q90": 0.7521739130434781,
+                "extent": 0.8695652173913043,
+                "upper": 0.5675675675675675,
+                "lower": 0.43243243243243246
+              },
+              "span": 0.643478260869565,
+              "displayLuma": {
+                "q25": 104.95899999999999,
+                "median": 108.1716
+              },
+              "horizontalMedian": 0.4166666666666667
+            },
+            "outside": 0,
+            "opaque": 1023,
+            "opaqueChanged": 0,
+            "renderedSha": "e85d62660237cc8f881cdcc18f5ce1bb9b67b8f1fb8421e498735ec1781fea50"
+          },
+          {
+            "mode": "dim",
+            "placement": [
+              62,
+              78
+            ],
+            "status": "OBSERVED",
+            "details": {
+              "density": 1,
+              "status": "OBSERVED",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.34782608695652173,
+                "contextCoverage": 0.017543859649122806,
+                "contrast": 0.3302822273073989,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 48,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 6
+              },
+              "matched": 48,
+              "vertical": {
+                "q10": 0.10869565217391304,
+                "q50": 0.45652173913043476,
+                "q90": 0.8173913043478263,
+                "extent": 0.9130434782608696,
+                "upper": 0.5625,
+                "lower": 0.4375
+              },
+              "span": 0.7086956521739132,
+              "displayLuma": {
+                "q25": 76.72945,
+                "median": 79.6054
+              },
+              "horizontalMedian": 0.5833333333333334
+            },
+            "outside": 0,
+            "opaque": 1023,
+            "opaqueChanged": 0,
+            "renderedSha": "e43a9645e4a2bb1391823e3649414b5fb33e80d4a77f11ccf37a7b7e8df941b5"
+          },
+          {
+            "mode": "stripe",
+            "placement": [
+              62,
+              78
+            ],
+            "status": "FAIL",
+            "details": {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": false,
+                "center": false,
+                "bothHalves": false,
+                "brightness": true
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.35507246376811596,
+                "contextCoverage": 0.023391812865497075,
+                "contrast": 0.3316806509026189,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 49,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 8
+              },
+              "matched": 49,
+              "vertical": {
+                "q10": 0.021739130434782608,
+                "q50": 0.1956521739130435,
+                "q90": 0.32608695652173914,
+                "extent": 0.3913043478260869,
+                "upper": 1,
+                "lower": 0
+              },
+              "span": 0.30434782608695654,
+              "displayLuma": {
+                "q25": 106.33959999999999,
+                "median": 110.54299999999999
+              },
+              "horizontalMedian": 0.4166666666666667
+            },
+            "outside": 0,
+            "opaque": 1023,
+            "opaqueChanged": 0,
+            "renderedSha": "4ab9f00100d57c1f101b1ab1fc4d29d81b5bf3fb8a0ba41b4649f74671adad7f"
+          },
+          {
+            "mode": "near-black",
+            "placement": [
+              62,
+              78
+            ],
+            "status": "FAIL",
+            "details": {
+              "density": 1,
+              "status": "FAIL",
+              "fields": {
+                "presence": true,
+                "verticalSpan": true,
+                "center": true,
+                "bothHalves": true,
+                "brightness": false
+              },
+              "presence": {
+                "density": 1,
+                "status": "OBSERVED",
+                "fields": {
+                  "accentPresent": true,
+                  "notSpilling": true,
+                  "localContrast": true,
+                  "opaqueSupport": true
+                },
+                "coverage": 0.35507246376811596,
+                "contextCoverage": 0.023391812865497075,
+                "contrast": 0.3316806509026189,
+                "opacity": 1,
+                "inTotal": 138,
+                "inOpaque": 138,
+                "inMatched": 49,
+                "outTotal": 342,
+                "outOpaque": 342,
+                "outMatched": 8
+              },
+              "matched": 49,
+              "vertical": {
+                "q10": 0.10869565217391304,
+                "q50": 0.45652173913043476,
+                "q90": 0.8130434782608698,
+                "extent": 0.9130434782608696,
+                "upper": 0.5510204081632653,
+                "lower": 0.4489795918367347
+              },
+              "span": 0.7043478260869567,
+              "displayLuma": {
+                "q25": 6.5089999999999995,
+                "median": 6.5089999999999995
+              },
+              "horizontalMedian": 0.5833333333333334
+            },
+            "outside": 0,
+            "opaque": 1023,
+            "opaqueChanged": 0,
+            "renderedSha": "40cf52e9c224cb46b9bdd08539fd728467094fb6709c7e8cf734a7556d5b055f"
+          }
+        ]
+      }
+    ],
+    "actualOneXOverlays": 24
+  }
+}

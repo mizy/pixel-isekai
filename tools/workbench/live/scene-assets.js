@@ -135,6 +135,9 @@ export async function scenePlayer(row, ui, panel, invalidate) {
     v.material,
     v.slot,
     v.anchor ? '锚点 ' + v.anchor.join(', ') : null,
+    v.logicalAnchor ? '逻辑锚点 ' + v.logicalAnchor.join(', ') : null,
+    v.sortPoint ? '排序点 ' + v.sortPoint.join(', ') : null,
+    v.assembly?.footprint ? '占地 ' + v.assembly.footprint.join(', ') : null,
     v.mask !== undefined ? '连接掩码 ' + v.mask : null,
     v.light ? v.light + '光' : null,
     v.coverage ? '有效像素 ' + v.coverage + '%' : null,
@@ -171,8 +174,22 @@ function inspectKit(v, data, base, controls, apply) {
     hidden = new Set(),
     sources = new Map();
   let pass = 0;
-  const candidates = (component) =>
-    data.pieces.filter((a) => a.slot === component.slot && a.level === component.level);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const candidate = (component, a, node, depth) => {
+    if (a?.slot !== component?.slot || a?.level !== component?.level) return false;
+    if (!component.assembly && !a.assembly) return true;
+    if (!component.assembly || !a.assembly) return false;
+    if (component.level !== 'atom') return same(component.assembly, a.assembly);
+    const p = component.assembly, q = a.assembly;
+    const definition = (data.plan.kit.modules ?? []).find((m) => m.id === node.key);
+    const mount = definition?.parts?.[depth]?.mount;
+    if (!mount || !mount.acceptedIds?.includes(q.id)) return false;
+    return p.family === q.family && p.support === q.support && p.facing === q.facing
+      && mount.family === q.family && mount.support === q.support && mount.facing === q.facing
+      && same(p.logicalSize, q.logicalSize) && same(p.plug, q.plug) && same(p.footprint, q.footprint)
+      && q.logicalSize.every((v,i)=>v<=mount.maxSize[i]) && q.footprint.every((v,i)=>v<=mount.maxFootprint[i]);
+  };
+  const candidates = (component, node, depth) => data.pieces.filter((a) => candidate(component, a, node, depth));
   const reroll = el('button', '重新组合'),
     reset = el('button', '复原');
   const download = el('a', '下载生产配方');
@@ -200,10 +217,12 @@ function inspectKit(v, data, base, controls, apply) {
     [c.width, c.height] = node.pixels;
     const context = c.getContext('2d');
     const layers = await Promise.all(
-      node.layers.map(async ({ depth, ref, box }) => {
+      node.layers.map(async ({ depth, ref, box, swap }) => {
         const path = node.key + '/' + depth;
         if (hidden.has(path)) return;
-        const img = await compose(byKey.get(changes[path] ?? ref));
+        const selected = byKey.get(changes[path] ?? ref);
+        if (Object.hasOwn(changes,path) && (!swap || !candidate(byKey.get(ref),selected,node,depth))) throw Error('不兼容的替换 ' + path);
+        const img = await compose(selected);
         return [img, ...box];
       }),
     );
@@ -242,10 +261,10 @@ function inspectKit(v, data, base, controls, apply) {
       thumb.height = 34;
       thumb.style.objectFit = 'contain';
       row.append(thumb);
-      if (swap && candidates(source).length > 1) {
+      if (swap && candidates(source,node,depth).length > 1) {
         const select = el('select', '', row);
         select.setAttribute('aria-label', '替换' + source.label);
-        for (const a of candidates(source)) select.add(new Option(a.label, a.key));
+        for (const a of candidates(source,node,depth)) select.add(new Option(a.label, a.key));
         select.value = changes[path] ?? ref;
         select.onchange = () => {
           changes[path] = select.value;

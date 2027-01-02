@@ -1,0 +1,147 @@
+{
+  "scope": "Native 4-component overlap fallback; original pixels never scaled or repainted, only ownership of alpha edge assigned by nearest core.",
+  "sourceSha256": "18ed638d343a6b45aaa2d73f696242242768814e67749724fbd7dbbf88ad4d55",
+  "atlasSha256": "df2e86a56035a09d264da856ed7602f07a2e6e803fbc75a37adecb5b276ab63f",
+  "old": {
+    "schema": "source-atlas-grid-v1",
+    "actualSourceSize": [
+      1312,
+      1199
+    ],
+    "equalGridEdgeCore": [
+      0,
+      38
+    ],
+    "status": "FAIL",
+    "reason": "no central transparent core gutter",
+    "axes": [
+      {
+        "cut": 676,
+        "gutter": [
+          619,
+          735
+        ],
+        "width": 116
+      },
+      null
+    ]
+  },
+  "new": {
+    "schema": "source-atlas-grid-v1",
+    "actualSourceSize": [
+      1118,
+      1274
+    ],
+    "equalGridEdgeCore": [
+      0,
+      0
+    ],
+    "status": "OBSERVED",
+    "cuts": [
+      574,
+      630
+    ],
+    "axes": [
+      {
+        "cut": 574,
+        "gutter": [
+          541,
+          608
+        ],
+        "width": 67
+      },
+      {
+        "cut": 630,
+        "gutter": [
+          607,
+          655
+        ],
+        "width": 48
+      }
+    ],
+    "edgeCorePixels": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cellCorePixels": [
+      143636,
+      177080,
+      191909,
+      77607
+    ]
+  },
+  "rows": [
+    {
+      "originalBoundingBox": [
+        94,
+        102,
+        621,
+        534
+      ],
+      "reflowBoundingBox": [
+        16,
+        102,
+        543,
+        534
+      ],
+      "exactCorePixels": 143636
+    },
+    {
+      "originalBoundingBox": [
+        733,
+        11,
+        1197,
+        591
+      ],
+      "reflowBoundingBox": [
+        606,
+        28,
+        1070,
+        608
+      ],
+      "exactCorePixels": 177080
+    },
+    {
+      "originalBoundingBox": [
+        76,
+        644,
+        583,
+        1152
+      ],
+      "reflowBoundingBox": [
+        26,
+        701,
+        533,
+        1209
+      ],
+      "exactCorePixels": 191909
+    },
+    {
+      "originalBoundingBox": [
+        837,
+        578,
+        1074,
+        1183
+      ],
+      "reflowBoundingBox": [
+        720,
+        653,
+        957,
+        1258
+      ],
+      "exactCorePixels": 77607
+    }
+  ],
+  "negativeCases": [
+    {
+      "mode": "bridge",
+      "status": "FAIL"
+    },
+    {
+      "mode": "erase",
+      "status": "FAIL"
+    }
+  ]
+}

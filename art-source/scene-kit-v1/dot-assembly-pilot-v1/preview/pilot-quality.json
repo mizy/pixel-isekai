@@ -1,0 +1,435 @@
+{
+  "schema": "scene-assembly-pilot-v1",
+  "scope": "one new modular cart recipe, no runtime registration / formal map collision",
+  "batch": "0f6da296c8fb7d8b",
+  "variants": [
+    {
+      "id": "pilot-cart-ore-object",
+      "state": "ore",
+      "anchor": [
+        96,
+        174
+      ],
+      "sortPoint": [
+        96,
+        165
+      ],
+      "hash": "2ab6019084f4dc28c6f9cdbf3116d1b3cb75214f9988506ac48a060b4521c5b9",
+      "layers": [
+        {
+          "ref": "pilot-cart-back",
+          "box": [
+            27,
+            48,
+            138,
+            102
+          ],
+          "swap": false,
+          "depth": 0,
+          "mount": "body-back",
+          "phase": "behind"
+        },
+        {
+          "ref": "pilot-cart-ore",
+          "box": [
+            42,
+            24,
+            108,
+            75
+          ],
+          "swap": true,
+          "depth": 1,
+          "mount": "cargo",
+          "phase": "behind"
+        },
+        {
+          "ref": "pilot-cart-front",
+          "box": [
+            27,
+            48,
+            138,
+            102
+          ],
+          "swap": false,
+          "depth": 2,
+          "mount": "body-front",
+          "phase": "front"
+        },
+        {
+          "ref": "pilot-cart-wheel",
+          "box": [
+            30,
+            120,
+            54,
+            54
+          ],
+          "swap": false,
+          "depth": 3,
+          "mount": "wheel-left",
+          "phase": "front"
+        },
+        {
+          "ref": "pilot-cart-wheel",
+          "box": [
+            105,
+            120,
+            54,
+            54
+          ],
+          "swap": false,
+          "depth": 4,
+          "mount": "wheel-right",
+          "phase": "front"
+        }
+      ]
+    },
+    {
+      "id": "pilot-cart-wood-object",
+      "state": "wood",
+      "anchor": [
+        96,
+        174
+      ],
+      "sortPoint": [
+        96,
+        165
+      ],
+      "hash": "8f8863572be327eb9e5c3fc3960908e5c7c9d96e0531a94be4eb4e70ca2061f0",
+      "layers": [
+        {
+          "ref": "pilot-cart-back",
+          "box": [
+            27,
+            48,
+            138,
+            102
+          ],
+          "swap": false,
+          "depth": 0,
+          "mount": "body-back",
+          "phase": "behind"
+        },
+        {
+          "ref": "pilot-cart-wood",
+          "box": [
+            42,
+            24,
+            108,
+            75
+          ],
+          "swap": true,
+          "depth": 1,
+          "mount": "cargo",
+          "phase": "behind"
+        },
+        {
+          "ref": "pilot-cart-front",
+          "box": [
+            27,
+            48,
+            138,
+            102
+          ],
+          "swap": false,
+          "depth": 2,
+          "mount": "body-front",
+          "phase": "front"
+        },
+        {
+          "ref": "pilot-cart-wheel",
+          "box": [
+            30,
+            120,
+            54,
+            54
+          ],
+          "swap": false,
+          "depth": 3,
+          "mount": "wheel-left",
+          "phase": "front"
+        },
+        {
+          "ref": "pilot-cart-wheel",
+          "box": [
+            105,
+            120,
+            54,
+            54
+          ],
+          "swap": false,
+          "depth": 4,
+          "mount": "wheel-right",
+          "phase": "front"
+        }
+      ]
+    },
+    {
+      "id": "pilot-cart-crystal-object",
+      "state": "crystal",
+      "anchor": [
+        96,
+        174
+      ],
+      "sortPoint": [
+        96,
+        165
+      ],
+      "hash": "6cf5e403813d27f1db69119f138e9352fb56c0b42df3eaac404478bf117308be",
+      "layers": [
+        {
+          "ref": "pilot-cart-back",
+          "box": [
+            27,
+            48,
+            138,
+            102
+          ],
+          "swap": false,
+          "depth": 0,
+          "mount": "body-back",
+          "phase": "behind"
+        },
+        {
+          "ref": "pilot-cart-crystal",
+          "box": [
+            42,
+            24,
+            108,
+            75
+          ],
+          "swap": true,
+          "depth": 1,
+          "mount": "cargo",
+          "phase": "behind"
+        },
+        {
+          "ref": "pilot-cart-front",
+          "box": [
+            27,
+            48,
+            138,
+            102
+          ],
+          "swap": false,
+          "depth": 2,
+          "mount": "body-front",
+          "phase": "front"
+        },
+        {
+          "ref": "pilot-cart-wheel",
+          "box": [
+            30,
+            120,
+            54,
+            54
+          ],
+          "swap": false,
+          "depth": 3,
+          "mount": "wheel-left",
+          "phase": "front"
+        },
+        {
+          "ref": "pilot-cart-wheel",
+          "box": [
+            105,
+            120,
+            54,
+            54
+          ],
+          "swap": false,
+          "depth": 4,
+          "mount": "wheel-right",
+          "phase": "front"
+        }
+      ]
+    },
+    {
+      "id": "pilot-cart-empty-object",
+      "state": "empty",
+      "anchor": [
+        96,
+        174
+      ],
+      "sortPoint": [
+        96,
+        165
+      ],
+      "hash": "b5da35189ccc13e83c22d43b62513309acb991b28b929969a96bdd83e22e98f4",
+      "layers": [
+        {
+          "ref": "pilot-cart-back",
+          "box": [
+            27,
+            48,
+            138,
+            102
+          ],
+          "swap": false,
+          "depth": 0,
+          "mount": "body-back",
+          "phase": "behind"
+        },
+        {
+          "ref": "pilot-cart-front",
+          "box": [
+            27,
+            48,
+            138,
+            102
+          ],
+          "swap": false,
+          "depth": 1,
+          "mount": "body-front",
+          "phase": "front"
+        },
+        {
+          "ref": "pilot-cart-wheel",
+          "box": [
+            30,
+            120,
+            54,
+            54
+          ],
+          "swap": false,
+          "depth": 2,
+          "mount": "wheel-left",
+          "phase": "front"
+        },
+        {
+          "ref": "pilot-cart-wheel",
+          "box": [
+            105,
+            120,
+            54,
+            54
+          ],
+          "swap": false,
+          "depth": 3,
+          "mount": "wheel-right",
+          "phase": "front"
+        }
+      ]
+    }
+  ],
+  "densityResults": [
+    {
+      "density": 1,
+      "bodySplitExact": true,
+      "opaqueFrontWheelPixels": 932,
+      "cases": [
+        {
+          "state": "ore",
+          "changed": 448,
+          "visible": 402,
+          "occluded": 41,
+          "frontChanged": 0,
+          "outside": 0,
+          "wrongFront": 61,
+          "hash": "19819af0774f0f2d4ed634002a8f7ddfdb24be3194b3913a6f2749a523ffc3d2"
+        },
+        {
+          "state": "wood",
+          "changed": 446,
+          "visible": 404,
+          "occluded": 36,
+          "frontChanged": 0,
+          "outside": 0,
+          "wrongFront": 54,
+          "hash": "4fa890b2e94e0d2225a374336ed36162fe1e04a3768dca82f59db52b8d6d3994"
+        },
+        {
+          "state": "crystal",
+          "changed": 394,
+          "visible": 348,
+          "occluded": 36,
+          "frontChanged": 0,
+          "outside": 0,
+          "wrongFront": 53,
+          "hash": "0a012b4e8fe5aceef3cbfe26f9e42f23d9a66b7a6977f8641a3fcd50d75c9464"
+        }
+      ]
+    },
+    {
+      "density": 4,
+      "bodySplitExact": true,
+      "opaqueFrontWheelPixels": 15523,
+      "cases": [
+        {
+          "state": "ore",
+          "changed": 6605,
+          "visible": 6290,
+          "occluded": 778,
+          "frontChanged": 0,
+          "outside": 0,
+          "wrongFront": 939,
+          "hash": "ef59aca0ba48c21f45c273cebe6d6dbfc26b2877fa67c2fabcb0acbf4051fcea"
+        },
+        {
+          "state": "wood",
+          "changed": 6629,
+          "visible": 6350,
+          "occluded": 663,
+          "frontChanged": 0,
+          "outside": 0,
+          "wrongFront": 810,
+          "hash": "e4604e24e63d0fd5f5fde2fbd4014c2aca536cf3697d5afcb7b3aa206a4fad6a"
+        },
+        {
+          "state": "crystal",
+          "changed": 5775,
+          "visible": 5404,
+          "occluded": 701,
+          "frontChanged": 0,
+          "outside": 0,
+          "wrongFront": 840,
+          "hash": "1ca525490e9217166c28c979b38b9bf56f9bcfad6c5cef2f4cff4784f141ca75"
+        }
+      ]
+    }
+  ],
+  "footprints": [
+    {
+      "id": "one",
+      "rect": [
+        23,
+        56,
+        42,
+        20
+      ]
+    },
+    {
+      "id": "two",
+      "rect": [
+        95,
+        86,
+        42,
+        20
+      ]
+    }
+  ],
+  "actualSwaps": {
+    "cargoPixelExact": true,
+    "prefabReplacement": true
+  },
+  "shadow": {
+    "shadowChanged": 7958,
+    "shadowDarkened": 7953,
+    "opaqueChanged": 0
+  },
+  "negative": [
+    "wrong wheel substituted for cargo",
+    "empty mandatory wheel",
+    "forbidden override of intact wheel",
+    "wrong support",
+    "wrong facing",
+    "too large",
+    "oversize footprint",
+    "wrong physical support surface",
+    "footprints overlap",
+    "instance orientation mismatch",
+    "non-uniform anchor scale",
+    "actual Scene Kit same-slot but different footprint",
+    "actual Scene Kit mount shifted"
+  ],
+  "legacyAnchorUnchanged": true
+}

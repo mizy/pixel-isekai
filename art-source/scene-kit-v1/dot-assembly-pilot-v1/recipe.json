@@ -1,0 +1,760 @@
+{
+  "schema": "scene-assembly-v1",
+  "materials": [
+    {
+      "id": "oak-iron",
+      "atlasFamily": "pilot-cart-atlas",
+      "license": "Original Pixel Isekai, candidate only"
+    },
+    {
+      "id": "copper-malachite",
+      "atlasFamily": "pilot-cart-atlas",
+      "license": "Original Pixel Isekai, candidate only"
+    },
+    {
+      "id": "log",
+      "atlasFamily": "pilot-cart-atlas",
+      "license": "Original Pixel Isekai, candidate only"
+    },
+    {
+      "id": "amethyst",
+      "atlasFamily": "pilot-cart-atlas",
+      "license": "Original Pixel Isekai, candidate only"
+    }
+  ],
+  "parts": [
+    {
+      "id": "pilot-cart-back",
+      "art": "body-back",
+      "material": "oak-iron",
+      "family": "cart-body",
+      "support": "chassis",
+      "facing": "front-right",
+      "logicalSize": [
+        46,
+        34
+      ],
+      "plug": [
+        23,
+        34
+      ],
+      "anchor": [
+        23,
+        34
+      ],
+      "footprint": [
+        42,
+        20
+      ]
+    },
+    {
+      "id": "pilot-cart-front",
+      "art": "body-front",
+      "material": "oak-iron",
+      "family": "cart-front",
+      "support": "chassis",
+      "facing": "front-right",
+      "logicalSize": [
+        46,
+        34
+      ],
+      "plug": [
+        23,
+        34
+      ],
+      "anchor": [
+        23,
+        34
+      ],
+      "footprint": [
+        42,
+        20
+      ]
+    },
+    {
+      "id": "pilot-cart-wheel",
+      "art": "wheel",
+      "material": "oak-iron",
+      "family": "wheel",
+      "support": "axle",
+      "facing": "front-right",
+      "logicalSize": [
+        18,
+        18
+      ],
+      "plug": [
+        9,
+        9
+      ],
+      "anchor": [
+        9,
+        9
+      ],
+      "footprint": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "pilot-cart-ore",
+      "art": "ore",
+      "material": "copper-malachite",
+      "family": "cargo",
+      "support": "bed",
+      "facing": "front-right",
+      "logicalSize": [
+        36,
+        25
+      ],
+      "plug": [
+        18,
+        25
+      ],
+      "anchor": [
+        18,
+        25
+      ],
+      "footprint": [
+        30,
+        14
+      ]
+    },
+    {
+      "id": "pilot-cart-wood",
+      "art": "wood",
+      "material": "log",
+      "family": "cargo",
+      "support": "bed",
+      "facing": "front-right",
+      "logicalSize": [
+        36,
+        25
+      ],
+      "plug": [
+        18,
+        25
+      ],
+      "anchor": [
+        18,
+        25
+      ],
+      "footprint": [
+        30,
+        14
+      ]
+    },
+    {
+      "id": "pilot-cart-crystal",
+      "art": "crystal",
+      "material": "amethyst",
+      "family": "cargo",
+      "support": "bed",
+      "facing": "front-right",
+      "logicalSize": [
+        36,
+        25
+      ],
+      "plug": [
+        18,
+        25
+      ],
+      "anchor": [
+        18,
+        25
+      ],
+      "footprint": [
+        30,
+        14
+      ]
+    }
+  ],
+  "recipe": {
+    "id": "pilot-cart",
+    "logicalSize": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "sortPoint": [
+      32,
+      55
+    ],
+    "footprint": [
+      -21,
+      -10,
+      42,
+      20
+    ],
+    "collision": [
+      [
+        -20,
+        -9,
+        40,
+        18
+      ]
+    ],
+    "walkable": [],
+    "surfaces": [
+      {
+        "id": "bed",
+        "support": "bed",
+        "rect": [
+          -15,
+          -7,
+          30,
+          14
+        ]
+      }
+    ],
+    "interactionPoints": [
+      {
+        "id": "load",
+        "point": [
+          0,
+          14
+        ]
+      }
+    ],
+    "facing": "front-right",
+    "shadows": {
+      "anchor": [
+        40,
+        66
+      ],
+      "logicalSize": [
+        80,
+        80
+      ],
+      "cast": "pilot-cart-shadow-cast",
+      "contact": "pilot-cart-shadow-contact",
+      "policy": "fixed-chassis-candidate"
+    },
+    "mounts": [
+      {
+        "id": "body-back",
+        "family": "cart-body",
+        "support": "chassis",
+        "facing": "front-right",
+        "point": [
+          32,
+          50
+        ],
+        "maxSize": [
+          46,
+          34
+        ],
+        "maxFootprint": [
+          42,
+          20
+        ],
+        "acceptedIds": [
+          "pilot-cart-back"
+        ],
+        "optional": false
+      },
+      {
+        "id": "cargo",
+        "family": "cargo",
+        "support": "bed",
+        "facing": "front-right",
+        "point": [
+          32,
+          33
+        ],
+        "maxSize": [
+          36,
+          25
+        ],
+        "maxFootprint": [
+          30,
+          14
+        ],
+        "acceptedIds": [
+          "pilot-cart-ore",
+          "pilot-cart-wood",
+          "pilot-cart-crystal"
+        ],
+        "optional": true,
+        "surface": "bed"
+      },
+      {
+        "id": "body-front",
+        "family": "cart-front",
+        "support": "chassis",
+        "facing": "front-right",
+        "point": [
+          32,
+          50
+        ],
+        "maxSize": [
+          46,
+          34
+        ],
+        "maxFootprint": [
+          42,
+          20
+        ],
+        "acceptedIds": [
+          "pilot-cart-front"
+        ],
+        "optional": false
+      },
+      {
+        "id": "wheel-left",
+        "family": "wheel",
+        "support": "axle",
+        "facing": "front-right",
+        "point": [
+          19,
+          49
+        ],
+        "maxSize": [
+          18,
+          18
+        ],
+        "maxFootprint": [
+          6,
+          6
+        ],
+        "acceptedIds": [
+          "pilot-cart-wheel"
+        ],
+        "optional": false
+      },
+      {
+        "id": "wheel-right",
+        "family": "wheel",
+        "support": "axle",
+        "facing": "front-right",
+        "point": [
+          44,
+          49
+        ],
+        "maxSize": [
+          18,
+          18
+        ],
+        "maxFootprint": [
+          6,
+          6
+        ],
+        "acceptedIds": [
+          "pilot-cart-wheel"
+        ],
+        "optional": false
+      }
+    ],
+    "layers": [
+      {
+        "id": "body-back",
+        "mount": "body-back",
+        "z": 0,
+        "swap": false
+      },
+      {
+        "id": "cargo",
+        "mount": "cargo",
+        "z": 1,
+        "swap": true
+      },
+      {
+        "id": "body-front",
+        "mount": "body-front",
+        "z": 2,
+        "swap": false
+      },
+      {
+        "id": "wheel-left",
+        "mount": "wheel-left",
+        "z": 3,
+        "swap": false
+      },
+      {
+        "id": "wheel-right",
+        "mount": "wheel-right",
+        "z": 4,
+        "swap": false
+      }
+    ],
+    "occlusion": [
+      {
+        "id": "body-back",
+        "phase": "behind"
+      },
+      {
+        "id": "cargo",
+        "phase": "behind"
+      },
+      {
+        "id": "body-front",
+        "phase": "front"
+      },
+      {
+        "id": "wheel-left",
+        "phase": "front"
+      },
+      {
+        "id": "wheel-right",
+        "phase": "front"
+      }
+    ],
+    "variants": [
+      {
+        "id": "ore",
+        "assignments": {
+          "body-back": "pilot-cart-back",
+          "cargo": "pilot-cart-ore",
+          "body-front": "pilot-cart-front",
+          "wheel-left": "pilot-cart-wheel",
+          "wheel-right": "pilot-cart-wheel"
+        }
+      },
+      {
+        "id": "wood",
+        "assignments": {
+          "body-back": "pilot-cart-back",
+          "cargo": "pilot-cart-wood",
+          "body-front": "pilot-cart-front",
+          "wheel-left": "pilot-cart-wheel",
+          "wheel-right": "pilot-cart-wheel"
+        }
+      },
+      {
+        "id": "crystal",
+        "assignments": {
+          "body-back": "pilot-cart-back",
+          "cargo": "pilot-cart-crystal",
+          "body-front": "pilot-cart-front",
+          "wheel-left": "pilot-cart-wheel",
+          "wheel-right": "pilot-cart-wheel"
+        }
+      },
+      {
+        "id": "empty",
+        "assignments": {
+          "body-back": "pilot-cart-back",
+          "cargo": null,
+          "body-front": "pilot-cart-front",
+          "wheel-left": "pilot-cart-wheel",
+          "wheel-right": "pilot-cart-wheel"
+        }
+      }
+    ]
+  },
+  "prefab": {
+    "assembly": {
+      "logicalSize": [
+        160,
+        112
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "sortPoint": [
+        80,
+        112
+      ],
+      "instances": [
+        {
+          "id": "one",
+          "origin": [
+            44,
+            66
+          ],
+          "facing": "front-right",
+          "assemblyId": "pilot-cart",
+          "state": "ore"
+        },
+        {
+          "id": "two",
+          "origin": [
+            116,
+            96
+          ],
+          "facing": "front-right",
+          "assemblyId": "pilot-cart",
+          "state": "empty"
+        }
+      ],
+      "worldBounds": [
+        0,
+        0,
+        160,
+        112
+      ]
+    },
+    "id": "pilot-cart-yard",
+    "use": "yard",
+    "w": 10,
+    "h": 7,
+    "label": "矿车多状态样板",
+    "parts": [
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          0,
+          0,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          2.5,
+          0,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          5,
+          0,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          7.5,
+          0,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          0,
+          1.75,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          2.5,
+          1.75,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          5,
+          1.75,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          7.5,
+          1.75,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          0,
+          3.5,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          2.5,
+          3.5,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          5,
+          3.5,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          7.5,
+          3.5,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          0,
+          5.25,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          2.5,
+          5.25,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          5,
+          5.25,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-meadow-ground",
+        "box": [
+          7.5,
+          5.25,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-cart-shadow-cast",
+        "box": [
+          0.25,
+          0,
+          5,
+          5
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-cart-shadow-contact",
+        "box": [
+          0.25,
+          0,
+          5,
+          5
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-cart-ore-object",
+        "box": [
+          0.75,
+          0.5,
+          4,
+          4
+        ],
+        "swap": true
+      },
+      {
+        "ref": "pilot-cart-shadow-cast",
+        "box": [
+          4.75,
+          1.875,
+          5,
+          5
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-cart-shadow-contact",
+        "box": [
+          4.75,
+          1.875,
+          5,
+          5
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-cart-empty-object",
+        "box": [
+          5.25,
+          2.375,
+          4,
+          4
+        ],
+        "swap": true
+      }
+    ],
+    "instances": [
+      {
+        "id": "one",
+        "origin": [
+          44,
+          66
+        ],
+        "facing": "front-right",
+        "object": "pilot-cart",
+        "state": "ore"
+      },
+      {
+        "id": "two",
+        "origin": [
+          116,
+          96
+        ],
+        "facing": "front-right",
+        "object": "pilot-cart",
+        "state": "empty"
+      }
+    ],
+    "footprint": [
+      {
+        "id": "one",
+        "rect": [
+          23,
+          56,
+          42,
+          20
+        ]
+      },
+      {
+        "id": "two",
+        "rect": [
+          95,
+          86,
+          42,
+          20
+        ]
+      }
+    ]
+  }
+}

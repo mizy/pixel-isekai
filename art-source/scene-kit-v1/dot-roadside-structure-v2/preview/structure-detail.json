@@ -1,0 +1,2282 @@
+{
+  "schema": "scene-structure-detail-v1",
+  "scope": "Declared visual apertures and continuous supports in the actual candidate art; no navigation/collision guarantee.",
+  "rows": [
+    {
+      "id": "dot-rs-split-rail-fence",
+      "contract": [
+        {
+          "name": "rail-slit",
+          "roi": [
+            19,
+            42,
+            26,
+            2
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "rail",
+          "roi": [
+            20,
+            37,
+            23,
+            2
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "left-post",
+          "roi": [
+            9,
+            32,
+            4,
+            4
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "right-post",
+          "roi": [
+            52,
+            32,
+            3,
+            4
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        }
+      ],
+      "sourceHashes": {
+        "low": "1c8b9dba2c858a83e76bf78bea09fa08209f53a5164a73fb9b15ca6da1e5b449",
+        "high": "48b27528558486a1704de735d413b84e3111ad9ad7b47afdc53fa5dae97305f9"
+      },
+      "samples": [
+        {
+          "density": 1,
+          "regions": [
+            {
+              "name": "rail-slit",
+              "roi": [
+                19,
+                42,
+                26,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 52,
+              "good": 52,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "rail",
+              "roi": [
+                20,
+                37,
+                23,
+                2
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 46,
+              "good": 46,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "left-post",
+              "roi": [
+                9,
+                32,
+                4,
+                4
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 16,
+              "good": 16,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "right-post",
+              "roi": [
+                52,
+                32,
+                3,
+                4
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 12,
+              "good": 12,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        },
+        {
+          "density": 4,
+          "regions": [
+            {
+              "name": "rail-slit",
+              "roi": [
+                19,
+                42,
+                26,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 832,
+              "good": 832,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "rail",
+              "roi": [
+                20,
+                37,
+                23,
+                2
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 736,
+              "good": 731,
+              "coverage": 0.9932065217391305,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "left-post",
+              "roi": [
+                9,
+                32,
+                4,
+                4
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 256,
+              "good": 256,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "right-post",
+              "roi": [
+                52,
+                32,
+                3,
+                4
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 192,
+              "good": 192,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        }
+      ],
+      "negatives": [
+        {
+          "mode": "fill-gap",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "rail-slit",
+                  "roi": [
+                    19,
+                    42,
+                    26,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 52,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "rail",
+                  "roi": [
+                    20,
+                    37,
+                    23,
+                    2
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 46,
+                  "good": 46,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "left-post",
+                  "roi": [
+                    9,
+                    32,
+                    4,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 16,
+                  "good": 16,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "right-post",
+                  "roi": [
+                    52,
+                    32,
+                    3,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 12,
+                  "good": 12,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "rail-slit",
+                  "roi": [
+                    19,
+                    42,
+                    26,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 832,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "rail",
+                  "roi": [
+                    20,
+                    37,
+                    23,
+                    2
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 736,
+                  "good": 731,
+                  "coverage": 0.9932065217391305,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "left-post",
+                  "roi": [
+                    9,
+                    32,
+                    4,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 256,
+                  "good": 256,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "right-post",
+                  "roi": [
+                    52,
+                    32,
+                    3,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 192,
+                  "good": 192,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        },
+        {
+          "mode": "erase-support",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "rail-slit",
+                  "roi": [
+                    19,
+                    42,
+                    26,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 52,
+                  "good": 52,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "rail",
+                  "roi": [
+                    20,
+                    37,
+                    23,
+                    2
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 46,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "left-post",
+                  "roi": [
+                    9,
+                    32,
+                    4,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 16,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "right-post",
+                  "roi": [
+                    52,
+                    32,
+                    3,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 12,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "rail-slit",
+                  "roi": [
+                    19,
+                    42,
+                    26,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 832,
+                  "good": 832,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "rail",
+                  "roi": [
+                    20,
+                    37,
+                    23,
+                    2
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 736,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "left-post",
+                  "roi": [
+                    9,
+                    32,
+                    4,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 256,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "right-post",
+                  "roi": [
+                    52,
+                    32,
+                    3,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 192,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        }
+      ],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "dot-rs-plank-footbridge",
+      "contract": [
+        {
+          "name": "rail-hole-a",
+          "roi": [
+            37,
+            20,
+            3,
+            2
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "rail-hole-b",
+          "roi": [
+            29,
+            22,
+            3,
+            2
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "rail-hole-c",
+          "roi": [
+            22,
+            25,
+            2,
+            2
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "rail-hole-d",
+          "roi": [
+            13,
+            31,
+            2,
+            1
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "deck-core",
+          "roi": [
+            24,
+            32,
+            16,
+            6
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "deck-lower",
+          "roi": [
+            16,
+            38,
+            12,
+            5
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        }
+      ],
+      "sourceHashes": {
+        "low": "8a15fd794ac9c21425b4bd29259a296244824594d3c44ecfe2748e7aaeae8790",
+        "high": "a18e5eb7604857c292d9a0ad958e50cd1535c75df7a210dd074aa76807e062be"
+      },
+      "samples": [
+        {
+          "density": 1,
+          "regions": [
+            {
+              "name": "rail-hole-a",
+              "roi": [
+                37,
+                20,
+                3,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 6,
+              "good": 6,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "rail-hole-b",
+              "roi": [
+                29,
+                22,
+                3,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 6,
+              "good": 6,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "rail-hole-c",
+              "roi": [
+                22,
+                25,
+                2,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 4,
+              "good": 4,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "rail-hole-d",
+              "roi": [
+                13,
+                31,
+                2,
+                1
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 2,
+              "good": 2,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "deck-core",
+              "roi": [
+                24,
+                32,
+                16,
+                6
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 96,
+              "good": 96,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "deck-lower",
+              "roi": [
+                16,
+                38,
+                12,
+                5
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 60,
+              "good": 60,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        },
+        {
+          "density": 4,
+          "regions": [
+            {
+              "name": "rail-hole-a",
+              "roi": [
+                37,
+                20,
+                3,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 96,
+              "good": 94,
+              "coverage": 0.9791666666666666,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "rail-hole-b",
+              "roi": [
+                29,
+                22,
+                3,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 96,
+              "good": 96,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "rail-hole-c",
+              "roi": [
+                22,
+                25,
+                2,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 64,
+              "good": 64,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "rail-hole-d",
+              "roi": [
+                13,
+                31,
+                2,
+                1
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 32,
+              "good": 32,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "deck-core",
+              "roi": [
+                24,
+                32,
+                16,
+                6
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 1536,
+              "good": 1536,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "deck-lower",
+              "roi": [
+                16,
+                38,
+                12,
+                5
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 960,
+              "good": 960,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        }
+      ],
+      "negatives": [
+        {
+          "mode": "fill-gap",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "rail-hole-a",
+                  "roi": [
+                    37,
+                    20,
+                    3,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 6,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "rail-hole-b",
+                  "roi": [
+                    29,
+                    22,
+                    3,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 6,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "rail-hole-c",
+                  "roi": [
+                    22,
+                    25,
+                    2,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 4,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "rail-hole-d",
+                  "roi": [
+                    13,
+                    31,
+                    2,
+                    1
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 2,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "deck-core",
+                  "roi": [
+                    24,
+                    32,
+                    16,
+                    6
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 96,
+                  "good": 96,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "deck-lower",
+                  "roi": [
+                    16,
+                    38,
+                    12,
+                    5
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 60,
+                  "good": 60,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "rail-hole-a",
+                  "roi": [
+                    37,
+                    20,
+                    3,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 96,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "rail-hole-b",
+                  "roi": [
+                    29,
+                    22,
+                    3,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 96,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "rail-hole-c",
+                  "roi": [
+                    22,
+                    25,
+                    2,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 64,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "rail-hole-d",
+                  "roi": [
+                    13,
+                    31,
+                    2,
+                    1
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 32,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "deck-core",
+                  "roi": [
+                    24,
+                    32,
+                    16,
+                    6
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 1536,
+                  "good": 1536,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "deck-lower",
+                  "roi": [
+                    16,
+                    38,
+                    12,
+                    5
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 960,
+                  "good": 960,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        },
+        {
+          "mode": "erase-support",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "rail-hole-a",
+                  "roi": [
+                    37,
+                    20,
+                    3,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 6,
+                  "good": 6,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "rail-hole-b",
+                  "roi": [
+                    29,
+                    22,
+                    3,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 6,
+                  "good": 6,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "rail-hole-c",
+                  "roi": [
+                    22,
+                    25,
+                    2,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 4,
+                  "good": 4,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "rail-hole-d",
+                  "roi": [
+                    13,
+                    31,
+                    2,
+                    1
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 2,
+                  "good": 2,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "deck-core",
+                  "roi": [
+                    24,
+                    32,
+                    16,
+                    6
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 96,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "deck-lower",
+                  "roi": [
+                    16,
+                    38,
+                    12,
+                    5
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 60,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "rail-hole-a",
+                  "roi": [
+                    37,
+                    20,
+                    3,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 96,
+                  "good": 94,
+                  "coverage": 0.9791666666666666,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "rail-hole-b",
+                  "roi": [
+                    29,
+                    22,
+                    3,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 96,
+                  "good": 96,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "rail-hole-c",
+                  "roi": [
+                    22,
+                    25,
+                    2,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 64,
+                  "good": 64,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "rail-hole-d",
+                  "roi": [
+                    13,
+                    31,
+                    2,
+                    1
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 32,
+                  "good": 32,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "deck-core",
+                  "roi": [
+                    24,
+                    32,
+                    16,
+                    6
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 1536,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "deck-lower",
+                  "roi": [
+                    16,
+                    38,
+                    12,
+                    5
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 960,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        }
+      ],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "dot-rs-bell-shrine",
+      "contract": [
+        {
+          "name": "bell-left",
+          "roi": [
+            23,
+            30,
+            3,
+            6
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "bell-right",
+          "roi": [
+            36,
+            30,
+            2,
+            6
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "bell-body",
+          "roi": [
+            29,
+            31,
+            3,
+            3
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "altar",
+          "roi": [
+            28,
+            44,
+            7,
+            4
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        }
+      ],
+      "sourceHashes": {
+        "low": "014a4d6bf92417498ae410fa4f06cf7a433f9f72c18973beecb61226a7a5f66d",
+        "high": "fd5a6ce9c67df7aa7ec026a18c64145723773e97bbfe54936c15bb1a349eb9ac"
+      },
+      "samples": [
+        {
+          "density": 1,
+          "regions": [
+            {
+              "name": "bell-left",
+              "roi": [
+                23,
+                30,
+                3,
+                6
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 18,
+              "good": 18,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "bell-right",
+              "roi": [
+                36,
+                30,
+                2,
+                6
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 12,
+              "good": 12,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "bell-body",
+              "roi": [
+                29,
+                31,
+                3,
+                3
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 9,
+              "good": 9,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "altar",
+              "roi": [
+                28,
+                44,
+                7,
+                4
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 28,
+              "good": 28,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        },
+        {
+          "density": 4,
+          "regions": [
+            {
+              "name": "bell-left",
+              "roi": [
+                23,
+                30,
+                3,
+                6
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 288,
+              "good": 288,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "bell-right",
+              "roi": [
+                36,
+                30,
+                2,
+                6
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 192,
+              "good": 192,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "bell-body",
+              "roi": [
+                29,
+                31,
+                3,
+                3
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 144,
+              "good": 144,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "altar",
+              "roi": [
+                28,
+                44,
+                7,
+                4
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 448,
+              "good": 448,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        }
+      ],
+      "negatives": [
+        {
+          "mode": "fill-gap",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "bell-left",
+                  "roi": [
+                    23,
+                    30,
+                    3,
+                    6
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 18,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "bell-right",
+                  "roi": [
+                    36,
+                    30,
+                    2,
+                    6
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 12,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "bell-body",
+                  "roi": [
+                    29,
+                    31,
+                    3,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 9,
+                  "good": 9,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "altar",
+                  "roi": [
+                    28,
+                    44,
+                    7,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 28,
+                  "good": 28,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "bell-left",
+                  "roi": [
+                    23,
+                    30,
+                    3,
+                    6
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 288,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "bell-right",
+                  "roi": [
+                    36,
+                    30,
+                    2,
+                    6
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 192,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "bell-body",
+                  "roi": [
+                    29,
+                    31,
+                    3,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 144,
+                  "good": 144,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "altar",
+                  "roi": [
+                    28,
+                    44,
+                    7,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 448,
+                  "good": 448,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        },
+        {
+          "mode": "erase-support",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "bell-left",
+                  "roi": [
+                    23,
+                    30,
+                    3,
+                    6
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 18,
+                  "good": 18,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "bell-right",
+                  "roi": [
+                    36,
+                    30,
+                    2,
+                    6
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 12,
+                  "good": 12,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "bell-body",
+                  "roi": [
+                    29,
+                    31,
+                    3,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 9,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "altar",
+                  "roi": [
+                    28,
+                    44,
+                    7,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 28,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "bell-left",
+                  "roi": [
+                    23,
+                    30,
+                    3,
+                    6
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 288,
+                  "good": 288,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "bell-right",
+                  "roi": [
+                    36,
+                    30,
+                    2,
+                    6
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 192,
+                  "good": 192,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "bell-body",
+                  "roi": [
+                    29,
+                    31,
+                    3,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 144,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "altar",
+                  "roi": [
+                    28,
+                    44,
+                    7,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 448,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        }
+      ],
+      "status": "OBSERVED"
+    }
+  ],
+  "contexts": [
+    {
+      "id": "dot-rs-split-rail-fence",
+      "background": "meadow",
+      "backgroundSha": "6e4142f6af468f61b708fcda2de8c622a572d12cfb7a2be35e9abeeaedbecf4b",
+      "source1xSha": "1c8b9dba2c858a83e76bf78bea09fa08209f53a5164a73fb9b15ca6da1e5b449",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "rail-slit",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "rail",
+              "kind": "solid",
+              "meanBackgroundDelta": 74.1304347826087
+            },
+            {
+              "name": "left-post",
+              "kind": "solid",
+              "meanBackgroundDelta": 71.875
+            },
+            {
+              "name": "right-post",
+              "kind": "solid",
+              "meanBackgroundDelta": 71.75
+            }
+          ],
+          "renderedSha": "c244355476efef0494648523ad346b35382c0bea914e2a12320e8964cf57e84f"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "rail-slit",
+              "kind": "clear",
+              "meanBackgroundDelta": 114.51923076923077
+            },
+            {
+              "name": "rail",
+              "kind": "solid",
+              "meanBackgroundDelta": 74.1304347826087
+            },
+            {
+              "name": "left-post",
+              "kind": "solid",
+              "meanBackgroundDelta": 71.875
+            },
+            {
+              "name": "right-post",
+              "kind": "solid",
+              "meanBackgroundDelta": 71.75
+            }
+          ],
+          "renderedSha": "21baa88dc67ee5b9d2644e7871e32c3153bfbc897e2c17bce32b4dd22d891cd0"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "rail-slit",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "rail",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "left-post",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "right-post",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "cff3933046097b2b0965a2e21ef7f33a0f032b309a06c681e1ee535becda7d9b"
+        }
+      ]
+    },
+    {
+      "id": "dot-rs-split-rail-fence",
+      "background": "deepwater",
+      "backgroundSha": "9fe574bd1f7d4e1cedd274522e91685a613cf5047f789cb1638b25f8834e144c",
+      "source1xSha": "1c8b9dba2c858a83e76bf78bea09fa08209f53a5164a73fb9b15ca6da1e5b449",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "rail-slit",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "rail",
+              "kind": "solid",
+              "meanBackgroundDelta": 155.7826086956522
+            },
+            {
+              "name": "left-post",
+              "kind": "solid",
+              "meanBackgroundDelta": 130.0625
+            },
+            {
+              "name": "right-post",
+              "kind": "solid",
+              "meanBackgroundDelta": 122
+            }
+          ],
+          "renderedSha": "ad1c01382457273066ce10655b0856df2973e54f943df9a2996b90976fced470"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "rail-slit",
+              "kind": "clear",
+              "meanBackgroundDelta": 105.17307692307692
+            },
+            {
+              "name": "rail",
+              "kind": "solid",
+              "meanBackgroundDelta": 155.7826086956522
+            },
+            {
+              "name": "left-post",
+              "kind": "solid",
+              "meanBackgroundDelta": 130.0625
+            },
+            {
+              "name": "right-post",
+              "kind": "solid",
+              "meanBackgroundDelta": 122
+            }
+          ],
+          "renderedSha": "d94ad62fd14c5878ed771a667800e65284cc93437143b229e8f1b452a7b38c6d"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "rail-slit",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "rail",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "left-post",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "right-post",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "09fa71c3385f7bfa07306acb7f1932c3a4a90f9bb29df7161cb3941bde40f3ad"
+        }
+      ]
+    },
+    {
+      "id": "dot-rs-plank-footbridge",
+      "background": "meadow",
+      "backgroundSha": "6e4142f6af468f61b708fcda2de8c622a572d12cfb7a2be35e9abeeaedbecf4b",
+      "source1xSha": "8a15fd794ac9c21425b4bd29259a296244824594d3c44ecfe2748e7aaeae8790",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "rail-hole-a",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.6666666666666666
+            },
+            {
+              "name": "rail-hole-b",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.3333333333333333
+            },
+            {
+              "name": "rail-hole-c",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "rail-hole-d",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "deck-core",
+              "kind": "solid",
+              "meanBackgroundDelta": 98.66666666666667
+            },
+            {
+              "name": "deck-lower",
+              "kind": "solid",
+              "meanBackgroundDelta": 78.5
+            }
+          ],
+          "renderedSha": "66675041dec0ad6581b80c27060702eb6ab57bbae22b6a8f9fe4a3d8b813b0fe"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "rail-hole-a",
+              "kind": "clear",
+              "meanBackgroundDelta": 123.5
+            },
+            {
+              "name": "rail-hole-b",
+              "kind": "clear",
+              "meanBackgroundDelta": 144.33333333333334
+            },
+            {
+              "name": "rail-hole-c",
+              "kind": "clear",
+              "meanBackgroundDelta": 92
+            },
+            {
+              "name": "rail-hole-d",
+              "kind": "clear",
+              "meanBackgroundDelta": 106.5
+            },
+            {
+              "name": "deck-core",
+              "kind": "solid",
+              "meanBackgroundDelta": 98.66666666666667
+            },
+            {
+              "name": "deck-lower",
+              "kind": "solid",
+              "meanBackgroundDelta": 78.5
+            }
+          ],
+          "renderedSha": "2c827f50ba24e461213875bde5f3fd84add29fd0d909721a1928d71a6ed94a65"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "rail-hole-a",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.6666666666666666
+            },
+            {
+              "name": "rail-hole-b",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.3333333333333333
+            },
+            {
+              "name": "rail-hole-c",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "rail-hole-d",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "deck-core",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "deck-lower",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "76ac6328e35255772b164daa21cf81cac34e3cbc93c084b728f1276124e970a5"
+        }
+      ]
+    },
+    {
+      "id": "dot-rs-plank-footbridge",
+      "background": "deepwater",
+      "backgroundSha": "9fe574bd1f7d4e1cedd274522e91685a613cf5047f789cb1638b25f8834e144c",
+      "source1xSha": "8a15fd794ac9c21425b4bd29259a296244824594d3c44ecfe2748e7aaeae8790",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "rail-hole-a",
+              "kind": "clear",
+              "meanBackgroundDelta": 1.3333333333333333
+            },
+            {
+              "name": "rail-hole-b",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.16666666666666666
+            },
+            {
+              "name": "rail-hole-c",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.25
+            },
+            {
+              "name": "rail-hole-d",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "deck-core",
+              "kind": "solid",
+              "meanBackgroundDelta": 175.02083333333334
+            },
+            {
+              "name": "deck-lower",
+              "kind": "solid",
+              "meanBackgroundDelta": 165.46666666666667
+            }
+          ],
+          "renderedSha": "5eeecaecc46668a18332f266a9a3e92c6d0ae0824aac35e584c2322097e80d26"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "rail-hole-a",
+              "kind": "clear",
+              "meanBackgroundDelta": 134.66666666666666
+            },
+            {
+              "name": "rail-hole-b",
+              "kind": "clear",
+              "meanBackgroundDelta": 122
+            },
+            {
+              "name": "rail-hole-c",
+              "kind": "clear",
+              "meanBackgroundDelta": 120.25
+            },
+            {
+              "name": "rail-hole-d",
+              "kind": "clear",
+              "meanBackgroundDelta": 98.5
+            },
+            {
+              "name": "deck-core",
+              "kind": "solid",
+              "meanBackgroundDelta": 175.02083333333334
+            },
+            {
+              "name": "deck-lower",
+              "kind": "solid",
+              "meanBackgroundDelta": 165.46666666666667
+            }
+          ],
+          "renderedSha": "94360bed82c805357de36c2289750b08b3e10235ba957462c8b35f614144dcf9"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "rail-hole-a",
+              "kind": "clear",
+              "meanBackgroundDelta": 1.3333333333333333
+            },
+            {
+              "name": "rail-hole-b",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.16666666666666666
+            },
+            {
+              "name": "rail-hole-c",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.25
+            },
+            {
+              "name": "rail-hole-d",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "deck-core",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "deck-lower",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "66e6088373f67ada19528421cbd44c88b3ad3aaa2f49fd0bc4f95034a0974596"
+        }
+      ]
+    },
+    {
+      "id": "dot-rs-bell-shrine",
+      "background": "meadow",
+      "backgroundSha": "6e4142f6af468f61b708fcda2de8c622a572d12cfb7a2be35e9abeeaedbecf4b",
+      "source1xSha": "014a4d6bf92417498ae410fa4f06cf7a433f9f72c18973beecb61226a7a5f66d",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "bell-left",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "bell-right",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "bell-body",
+              "kind": "solid",
+              "meanBackgroundDelta": 72.55555555555556
+            },
+            {
+              "name": "altar",
+              "kind": "solid",
+              "meanBackgroundDelta": 83.5
+            }
+          ],
+          "renderedSha": "c18ff281d673a19fc3f53c973366721ee60f966df0e92bd675b23eb0b89ea617"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "bell-left",
+              "kind": "clear",
+              "meanBackgroundDelta": 111.38888888888889
+            },
+            {
+              "name": "bell-right",
+              "kind": "clear",
+              "meanBackgroundDelta": 112.25
+            },
+            {
+              "name": "bell-body",
+              "kind": "solid",
+              "meanBackgroundDelta": 72.55555555555556
+            },
+            {
+              "name": "altar",
+              "kind": "solid",
+              "meanBackgroundDelta": 83.5
+            }
+          ],
+          "renderedSha": "97bfe00b1df4bc8c3d4cb7efb947d9d3bd53921c58e06e02860f8cca7d140c31"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "bell-left",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "bell-right",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "bell-body",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "altar",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "3f4efbfc29c5efd9f1d7a066ebc9f202dca2b6b31ce9092a0d66b47f4f716d1d"
+        }
+      ]
+    },
+    {
+      "id": "dot-rs-bell-shrine",
+      "background": "deepwater",
+      "backgroundSha": "9fe574bd1f7d4e1cedd274522e91685a613cf5047f789cb1638b25f8834e144c",
+      "source1xSha": "014a4d6bf92417498ae410fa4f06cf7a433f9f72c18973beecb61226a7a5f66d",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "bell-left",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "bell-right",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "bell-body",
+              "kind": "solid",
+              "meanBackgroundDelta": 132.77777777777777
+            },
+            {
+              "name": "altar",
+              "kind": "solid",
+              "meanBackgroundDelta": 118.53571428571429
+            }
+          ],
+          "renderedSha": "cb79a4c64a1e0644be45607602dd42fd881dd58e731e75e42c81569dad51cf68"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "bell-left",
+              "kind": "clear",
+              "meanBackgroundDelta": 106.94444444444444
+            },
+            {
+              "name": "bell-right",
+              "kind": "clear",
+              "meanBackgroundDelta": 114.25
+            },
+            {
+              "name": "bell-body",
+              "kind": "solid",
+              "meanBackgroundDelta": 132.77777777777777
+            },
+            {
+              "name": "altar",
+              "kind": "solid",
+              "meanBackgroundDelta": 118.53571428571429
+            }
+          ],
+          "renderedSha": "10f42bf4c8b093b582cb4ada72bb24143af248eef9da9a289d614cd34b281b77"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "bell-left",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "bell-right",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "bell-body",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "altar",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "09ae2293b57eb329aa8af9e379bb8a6f38d045b4a025dac7ae8b0edbc0b46299"
+        }
+      ]
+    }
+  ]
+}

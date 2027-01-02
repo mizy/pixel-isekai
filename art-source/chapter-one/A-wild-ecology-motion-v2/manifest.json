@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "fps": 24,
+  "frames": 48,
+  "durationMs": 2000,
+  "sourceScope": "existing original plant art; no new original atoms or physics simulation",
+  "shadowPolicy": "existing contact/cast shadows fixed, no dynamic shadow simulation",
+  "plants": [
+    {
+      "plant": "moonbell-flowers",
+      "density": 1,
+      "size": 64,
+      "rootY": 46,
+      "anchor": [
+        32,
+        58
+      ],
+      "source": "scene-kit-v1/dot-wild-ecology-v2/moonbell-flowers-1x.png",
+      "sourceSha256": "2fa3c8a81ff1d14f0bb5cfa025fb859db6237a7579d1d2fa07e7947c8a59a159",
+      "amplitudeLogical": 2.5,
+      "phase": 0.8
+    },
+    {
+      "plant": "moonbell-flowers",
+      "density": 4,
+      "size": 256,
+      "rootY": 184,
+      "anchor": [
+        128,
+        232
+      ],
+      "source": "scene-kit-v1/dot-wild-ecology-v2/moonbell-flowers-4x.png",
+      "sourceSha256": "c28a22b5e691221094303426866cf4cd65d8208dbe95baf403d63f953df7fe91",
+      "amplitudeLogical": 2.5,
+      "phase": 0.8
+    },
+    {
+      "plant": "cattail-reeds",
+      "density": 1,
+      "size": 64,
+      "rootY": 46,
+      "anchor": [
+        32,
+        58
+      ],
+      "source": "scene-kit-v1/dot-wild-ecology-v2/cattail-reeds-1x.png",
+      "sourceSha256": "f8cb38cefc3a8e117e426df78fa8565bd66cb78dc3a60cb141eb45774dc805f0",
+      "amplitudeLogical": 3.75,
+      "phase": 0
+    },
+    {
+      "plant": "cattail-reeds",
+      "density": 4,
+      "size": 256,
+      "rootY": 184,
+      "anchor": [
+        128,
+        232
+      ],
+      "source": "scene-kit-v1/dot-wild-ecology-v2/cattail-reeds-4x.png",
+      "sourceSha256": "189d0fee51d5b3dff8592bb6eb85fdaf2bfdde6b5e96c90a2415364cceb4107d",
+      "amplitudeLogical": 3.75,
+      "phase": 0
+    }
+  ]
+}

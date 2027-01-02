@@ -1,0 +1,227 @@
+{
+  "scope": "Optional original eight flame poses with smooth premultiplied interpolation and charcoal-texture-local ember light, fixed static brazier preserved; not a fire simulation, not map or runtime registration",
+  "source": "source/brazier-4x.png",
+  "sourceSha256": "9ec78e91cd1a043925847bf5a898068081794cf05c45a0586d880310fe402322",
+  "flameAtlas": "source/flame-atlas.png",
+  "flameAtlasSha256": "aeb9b14b2253ec0571572276f975091e00e09c02204148e689d202878289d8e9",
+  "size": [
+    320,
+    320
+  ],
+  "staticOffset": [
+    32,
+    48
+  ],
+  "fixedAnchor": [
+    160,
+    280
+  ],
+  "flameBase": [
+    160,
+    133
+  ],
+  "fps": 24,
+  "framesPerLoop": 48,
+  "duration": 2000,
+  "keyPoses": [
+    {
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        443,
+        443
+      ],
+      "bbox": [
+        82,
+        52,
+        363,
+        404
+      ],
+      "nativeSize": [
+        281,
+        352
+      ],
+      "placedSize": [
+        86,
+        108
+      ],
+      "sourceSha256": "7a82fb9d08bbc9d4fc3b617c85b10e4954ba97f66c85382589464c00df625249"
+    },
+    {
+      "index": 1,
+      "rect": [
+        443,
+        0,
+        887,
+        443
+      ],
+      "bbox": [
+        83,
+        36,
+        361,
+        404
+      ],
+      "nativeSize": [
+        278,
+        368
+      ],
+      "placedSize": [
+        86,
+        114
+      ],
+      "sourceSha256": "a6327cf21d71e0aad4da3b20d73ce604f4f187fe31915f567ef10b3098eb38e8"
+    },
+    {
+      "index": 2,
+      "rect": [
+        887,
+        0,
+        1330,
+        443
+      ],
+      "bbox": [
+        84,
+        16,
+        360,
+        404
+      ],
+      "nativeSize": [
+        276,
+        388
+      ],
+      "placedSize": [
+        86,
+        121
+      ],
+      "sourceSha256": "be6ab0fe44fa865c0ce415bf5939fddb220a7cbfaeb2e377df6499ebae28509e"
+    },
+    {
+      "index": 3,
+      "rect": [
+        1330,
+        0,
+        1774,
+        443
+      ],
+      "bbox": [
+        83,
+        64,
+        363,
+        404
+      ],
+      "nativeSize": [
+        280,
+        340
+      ],
+      "placedSize": [
+        86,
+        104
+      ],
+      "sourceSha256": "354c41e369012a87b1f47ac3293f3404897297ea0efcc209373cc87538d95b32"
+    },
+    {
+      "index": 4,
+      "rect": [
+        0,
+        443,
+        443,
+        887
+      ],
+      "bbox": [
+        82,
+        57,
+        363,
+        406
+      ],
+      "nativeSize": [
+        281,
+        349
+      ],
+      "placedSize": [
+        86,
+        107
+      ],
+      "sourceSha256": "96f6ea3c8befbb178ab560d3231ab320da6f52ffbf07b5e58eeb603a3482deba"
+    },
+    {
+      "index": 5,
+      "rect": [
+        443,
+        443,
+        887,
+        887
+      ],
+      "bbox": [
+        83,
+        36,
+        366,
+        406
+      ],
+      "nativeSize": [
+        283,
+        370
+      ],
+      "placedSize": [
+        86,
+        112
+      ],
+      "sourceSha256": "9441db2633fdd7a29041ad9e312a176fcede94560f6ed378773ed00a0290ba91"
+    },
+    {
+      "index": 6,
+      "rect": [
+        887,
+        443,
+        1330,
+        887
+      ],
+      "bbox": [
+        83,
+        24,
+        360,
+        406
+      ],
+      "nativeSize": [
+        277,
+        382
+      ],
+      "placedSize": [
+        86,
+        119
+      ],
+      "sourceSha256": "0fc4d319bdd7f03e43ece4e373fbba368088f5b32c8261941d5051419027afe0"
+    },
+    {
+      "index": 7,
+      "rect": [
+        1330,
+        443,
+        1774,
+        887
+      ],
+      "bbox": [
+        81,
+        61,
+        366,
+        406
+      ],
+      "nativeSize": [
+        285,
+        345
+      ],
+      "placedSize": [
+        86,
+        104
+      ],
+      "sourceSha256": "3e89d481becd4761f9f2a2ad6b8c6b54263a6f0099b78fdd45efa1618a9e1385"
+    }
+  ],
+  "coalMaskPixels": 1432,
+  "flameBoundingRegion": [
+    110,
+    6,
+    210,
+    134
+  ]
+}

@@ -1,0 +1,799 @@
+{
+  "schema": "scene-prop-structural-v1",
+  "scope": "Four original mining workshop assets; actual scene prop alpha, anchors, density consistency and separately measured physical contact-shadow structure; candidate only.",
+  "count": 4,
+  "observed": 4,
+  "rows": [
+    {
+      "id": "dot-mw-ore-minecart",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        -0.12,
+        -0.25
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.435546875,
+        "opaque": 0.41455078125,
+        "edge": 0,
+        "bbox": [
+          5,
+          13,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.4215240478515625,
+        "opaque": 0.413787841796875,
+        "edge": 0,
+        "bbox": [
+          5,
+          13.25,
+          58.75,
+          57.75
+        ]
+      },
+      "sourceSize": [
+        476,
+        404
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-mw-ore-minecart",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 408,
+              "mass": 21363,
+              "centroid": [
+                36.05362074614988,
+                61.54133314609371
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 405,
+              "mass": 18140,
+              "centroid": [
+                29.494983461962512,
+                57.186604189636164
+              ]
+            },
+            "support": {
+              "count": 37,
+              "covered": 37,
+              "coverage": 1
+            },
+            "delta": [
+              6.55863728418737,
+              4.354728956457549
+            ],
+            "direction": 7.716915274332361,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-mw-ore-minecart",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 6660,
+              "mass": 21369.375,
+              "centroid": [
+                36.05452019537305,
+                61.54278245737182
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 6345,
+              "mass": 18125.25,
+              "centroid": [
+                29.499134494696627,
+                57.18308540571854
+              ]
+            },
+            "support": {
+              "count": 150,
+              "covered": 150,
+              "coverage": 1
+            },
+            "delta": [
+              6.555385700676425,
+              4.359697051653278
+            ],
+            "direction": 7.718129031384657,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-mw-ore-washing-trough",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.42431640625,
+        "opaque": 0.396484375,
+        "edge": 0,
+        "bbox": [
+          5,
+          10,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.4068145751953125,
+        "opaque": 0.3974151611328125,
+        "edge": 0,
+        "bbox": [
+          5,
+          10.25,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        501,
+        453
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-mw-ore-washing-trough",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 432,
+              "mass": 21907,
+              "centroid": [
+                37.47315926416214,
+                62.028735107499884
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 294,
+              "mass": 12812,
+              "centroid": [
+                24.359038401498594,
+                57.319544177333746
+              ]
+            },
+            "support": {
+              "count": 26,
+              "covered": 26,
+              "coverage": 1
+            },
+            "delta": [
+              13.114120862663547,
+              4.709190930166137
+            ],
+            "direction": 12.602984631912031,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-mw-ore-washing-trough",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 6937,
+              "mass": 21918.75,
+              "centroid": [
+                37.47331337325349,
+                62.02897633304819
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 4629,
+              "mass": 12817.0625,
+              "centroid": [
+                24.349788246136743,
+                57.321469062236375
+              ]
+            },
+            "support": {
+              "count": 105,
+              "covered": 105,
+              "coverage": 1
+            },
+            "delta": [
+              13.123525127116746,
+              4.707507270811817
+            ],
+            "direction": 12.608443924132311,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-mw-wooden-crank-winch",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.3515625,
+        "opaque": 0.323974609375,
+        "edge": 0,
+        "bbox": [
+          5,
+          16,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.33282470703125,
+        "opaque": 0.3222808837890625,
+        "edge": 0,
+        "bbox": [
+          5,
+          16,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        538,
+        427
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-mw-wooden-crank-winch",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 397,
+              "mass": 18924,
+              "centroid": [
+                32.38253012048193,
+                61.477753117734096
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 453,
+              "mass": 20236,
+              "centroid": [
+                25.894346708835737,
+                57.187833563945446
+              ]
+            },
+            "support": {
+              "count": 42,
+              "covered": 42,
+              "coverage": 1
+            },
+            "delta": [
+              6.488183411646194,
+              4.28991955378865
+            ],
+            "direction": 7.6212696951858145,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-mw-wooden-crank-winch",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 6407,
+              "mass": 18925.3125,
+              "centroid": [
+                32.3815776654943,
+                61.47637382143624
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 7060,
+              "mass": 20216.6875,
+              "centroid": [
+                25.88368558461914,
+                57.185495351921524
+              ]
+            },
+            "support": {
+              "count": 167,
+              "covered": 167,
+              "coverage": 1
+            },
+            "delta": [
+              6.4978920808751575,
+              4.290878469514716
+            ],
+            "direction": 7.628812816846399,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-mw-ore-sorting-sieve",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        0.13,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.391845703125,
+        "opaque": 0.362060546875,
+        "edge": 0,
+        "bbox": [
+          5,
+          22,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.3727264404296875,
+        "opaque": 0.3631744384765625,
+        "edge": 0,
+        "bbox": [
+          5.25,
+          22,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        575,
+        390
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-mw-ore-sorting-sieve",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 83,
+              "visible": 417,
+              "mass": 19709,
+              "centroid": [
+                36.464686183976866,
+                61.00190268405297
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 562,
+              "mass": 25021,
+              "centroid": [
+                31.99470444826346,
+                57.191818872147394
+              ]
+            },
+            "support": {
+              "count": 52,
+              "covered": 52,
+              "coverage": 1
+            },
+            "delta": [
+              4.469981735713407,
+              3.810083811905578
+            ],
+            "direction": 5.854890497390488,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-mw-ore-sorting-sieve",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 83,
+              "visible": 6636,
+              "mass": 19732,
+              "centroid": [
+                36.4655089131867,
+                60.99524249949321
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 8701,
+              "mass": 24992.6875,
+              "centroid": [
+                31.995297687073467,
+                57.18890994365852
+              ]
+            },
+            "support": {
+              "count": 206,
+              "covered": 206,
+              "coverage": 1
+            },
+            "delta": [
+              4.470211226113236,
+              3.806332555834686
+            ],
+            "direction": 5.852400233002729,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "name": "actual raw atlas control",
+      "result": {
+        "id": "dot-mw-ore-minecart",
+        "mount": "ground",
+        "structuralScore": 75,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": true,
+          "sourceNative": true
+        },
+        "alphaIoU": 99.63,
+        "anchorDelta": [
+          1.38,
+          1
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.33837890625,
+          "opaque": 0.33154296875,
+          "edge": 0,
+          "bbox": [
+            14,
+            11,
+            53,
+            59
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.33843994140625,
+          "opaque": 0.3326416015625,
+          "edge": 0,
+          "bbox": [
+            13.5,
+            10.75,
+            53.25,
+            59
+          ]
+        },
+        "sourceSize": [
+          476,
+          404
+        ]
+      }
+    },
+    {
+      "name": "actual white background retained",
+      "result": {
+        "id": "dot-mw-ore-minecart",
+        "mount": "ground",
+        "structuralScore": 30,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": false,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 41.46,
+        "anchorDelta": [
+          0,
+          6
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.435546875,
+          "opaque": 0.41455078125,
+          "edge": 0,
+          "bbox": [
+            5,
+            13,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 1,
+          "opaque": 1,
+          "edge": 4032,
+          "bbox": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "sourceSize": [
+          476,
+          404
+        ]
+      }
+    },
+    {
+      "name": "actual high-density asset shifted 4 logical pixels",
+      "result": {
+        "id": "dot-mw-ore-minecart",
+        "mount": "ground",
+        "structuralScore": 55,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 78.55,
+        "anchorDelta": [
+          3.88,
+          -0.25
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.435546875,
+          "opaque": 0.41455078125,
+          "edge": 0,
+          "bbox": [
+            5,
+            13,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4215240478515625,
+          "opaque": 0.413787841796875,
+          "edge": 0,
+          "bbox": [
+            9,
+            13.25,
+            62.75,
+            57.75
+          ]
+        },
+        "sourceSize": [
+          476,
+          404
+        ]
+      }
+    },
+    {
+      "name": "insufficient native source resolution",
+      "result": {
+        "id": "dot-mw-ore-minecart",
+        "mount": "ground",
+        "structuralScore": 90,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": true,
+          "sourceNative": false
+        },
+        "alphaIoU": 100,
+        "anchorDelta": [
+          0,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4267578125,
+          "opaque": 0.4140625,
+          "edge": 0,
+          "bbox": [
+            6,
+            14,
+            58,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4267578125,
+          "opaque": 0.4140625,
+          "edge": 0,
+          "bbox": [
+            6,
+            14,
+            58,
+            58
+          ]
+        },
+        "sourceSize": [
+          32,
+          32
+        ]
+      }
+    }
+  ],
+  "measuredMs": 185.057875
+}

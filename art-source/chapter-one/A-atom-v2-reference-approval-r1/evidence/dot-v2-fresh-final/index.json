@@ -1,0 +1,66 @@
+{
+  "run": "dot-v2-fresh-final",
+  "originalReportSha256": "bf41c84f5390bfa57d17966a6bd85730775842ca9704019d0c80fbad49b9a141",
+  "reference": {
+    "digest": "99e6d512ad9692ca989d15c9ef7d4a2fbd284b01cdc637146273bfcde63d3eed",
+    "profile": "batch",
+    "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+    "bodyScope": [
+      "male",
+      "female",
+      "sturdy"
+    ],
+    "hosts": [
+      3,
+      2,
+      4
+    ],
+    "slots": [
+      "face",
+      "hair",
+      "hat",
+      "coat",
+      "skirt",
+      "socks",
+      "shoes"
+    ],
+    "pose": "真实 standard bare body · run .25 · eight directions",
+    "approval": [],
+    "referenceSource": "frozen native base textures, motions, standard landmark/region definitions and scoring rules",
+    "exclusions": "child not in this baseline; no original illustration library"
+  },
+  "receipts": [
+    {
+      "id": "dot-creek_bridgekeeper-face",
+      "slot": "face",
+      "file": "face--dot-creek_bridgekeeper-face.json.gz",
+      "sha256": "9c6cc3d9f739fa99773a4ecaa7966ea244f1047ab0b660cc4509c39927841910",
+      "candidateScore": 96.86,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-south_keeper-face",
+      "slot": "face",
+      "file": "face--dot-south_keeper-face.json.gz",
+      "sha256": "d17cbe0c5b4dbf795b2caffc963e419abd8ab19ba9dc7c0186ee6fb8ab6ba67a",
+      "candidateScore": 96.67,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-creek_bridgekeeper-hair",
+      "slot": "hair",
+      "file": "hair--dot-creek_bridgekeeper-hair.json.gz",
+      "sha256": "1436f3283c60e3187a7138204aac2dfa63f2a6ebd9a1216b64b46a10fe65e6ba",
+      "candidateScore": 97.86,
+      "candidateEligible": true
+    },
+    {
+      "id": "dot-south_keeper-hair",
+      "slot": "hair",
+      "file": "hair--dot-south_keeper-hair.json.gz",
+      "sha256": "6199c44082ab17bd58c98e1d5ac4e1e7b3eb22bb1c9df648ee08cf917d8febed",
+      "candidateScore": 97.91,
+      "candidateEligible": true
+    }
+  ]
+}

@@ -1,0 +1,601 @@
+{
+  "schema": "scene-tabletop-support-v1",
+  "scope": "Two independently authored existing furniture surface polygons, actual native 16 composition variants; no formal map or floor shadow",
+  "batch": "62bcdeacd3c3cf35",
+  "nativeAtoms": [
+    {
+      "id": "dot-tp-scribe-kit",
+      "nativePixelsExact": true
+    },
+    {
+      "id": "dot-tp-potion-rack",
+      "nativePixelsExact": true
+    },
+    {
+      "id": "dot-tp-bread-honey",
+      "nativePixelsExact": true
+    },
+    {
+      "id": "dot-tp-tea-service",
+      "nativePixelsExact": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "dot-tp-scribe-kit",
+      "supportPlane": "tabletop",
+      "propSourceSha256": "c56c5fa479a3923d87b9bf0a6187101f51067692eeabddcd163eb2009f602b8f",
+      "hosts": [
+        {
+          "name": "desk",
+          "id": "dot-tp-scribe-kit-desk",
+          "status": "OBSERVED",
+          "fields": {
+            "meaningfulFoot": true,
+            "footOnSurface": true,
+            "castOnSurface": true,
+            "contactOnSurface": true
+          },
+          "rows": {
+            "foot": {
+              "total": 232,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "cast": {
+              "total": 855,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "contact": {
+              "total": 775,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            }
+          },
+          "negative": {
+            "id": "dot-tp-scribe-kit-desk",
+            "status": "FAIL",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": false,
+              "castOnSurface": false,
+              "contactOnSurface": false
+            },
+            "rows": {
+              "foot": {
+                "total": 232,
+                "outside": 232,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "cast": {
+                "total": 855,
+                "outside": 855,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "contact": {
+                "total": 775,
+                "outside": 775,
+                "unbacked": 0,
+                "coverage": 0
+              }
+            }
+          },
+          "changed": 1387,
+          "darkened": 1387,
+          "opaqueObjects": 3074,
+          "changedOpaque": 0,
+          "changedOutsideSurface": 0,
+          "nativeLayerOrder": true,
+          "hostSourceSha256": "42542b226f6d8f68db504478dbc694f8d679a00e7f3930ad42fdc595b977bad7"
+        },
+        {
+          "name": "sideboard",
+          "id": "dot-tp-scribe-kit-sideboard",
+          "status": "OBSERVED",
+          "fields": {
+            "meaningfulFoot": true,
+            "footOnSurface": true,
+            "castOnSurface": true,
+            "contactOnSurface": true
+          },
+          "rows": {
+            "foot": {
+              "total": 232,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "cast": {
+              "total": 855,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "contact": {
+              "total": 775,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            }
+          },
+          "negative": {
+            "id": "dot-tp-scribe-kit-sideboard",
+            "status": "FAIL",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": false,
+              "castOnSurface": false,
+              "contactOnSurface": false
+            },
+            "rows": {
+              "foot": {
+                "total": 232,
+                "outside": 232,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "cast": {
+                "total": 855,
+                "outside": 855,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "contact": {
+                "total": 775,
+                "outside": 775,
+                "unbacked": 0,
+                "coverage": 0
+              }
+            }
+          },
+          "changed": 1354,
+          "darkened": 1354,
+          "opaqueObjects": 3074,
+          "changedOpaque": 0,
+          "changedOutsideSurface": 0,
+          "nativeLayerOrder": true,
+          "hostSourceSha256": "06b1fd4367b6812ad5db2992f225d1f5849cb99e2c44b9280748e7b8fe479a04"
+        }
+      ],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "dot-tp-potion-rack",
+      "supportPlane": "tabletop",
+      "propSourceSha256": "787cf31dbf6a15136e4f956ea55a9171a72a1b639d0fcf402e30a8b905a92932",
+      "hosts": [
+        {
+          "name": "desk",
+          "id": "dot-tp-potion-rack-desk",
+          "status": "OBSERVED",
+          "fields": {
+            "meaningfulFoot": true,
+            "footOnSurface": true,
+            "castOnSurface": true,
+            "contactOnSurface": true
+          },
+          "rows": {
+            "foot": {
+              "total": 104,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "cast": {
+              "total": 642,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "contact": {
+              "total": 789,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            }
+          },
+          "negative": {
+            "id": "dot-tp-potion-rack-desk",
+            "status": "FAIL",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": false,
+              "castOnSurface": false,
+              "contactOnSurface": false
+            },
+            "rows": {
+              "foot": {
+                "total": 104,
+                "outside": 104,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "cast": {
+                "total": 642,
+                "outside": 642,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "contact": {
+                "total": 789,
+                "outside": 789,
+                "unbacked": 0,
+                "coverage": 0
+              }
+            }
+          },
+          "changed": 1270,
+          "darkened": 1270,
+          "opaqueObjects": 2313,
+          "changedOpaque": 0,
+          "changedOutsideSurface": 0,
+          "nativeLayerOrder": true,
+          "hostSourceSha256": "42542b226f6d8f68db504478dbc694f8d679a00e7f3930ad42fdc595b977bad7"
+        },
+        {
+          "name": "sideboard",
+          "id": "dot-tp-potion-rack-sideboard",
+          "status": "OBSERVED",
+          "fields": {
+            "meaningfulFoot": true,
+            "footOnSurface": true,
+            "castOnSurface": true,
+            "contactOnSurface": true
+          },
+          "rows": {
+            "foot": {
+              "total": 104,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "cast": {
+              "total": 642,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "contact": {
+              "total": 789,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            }
+          },
+          "negative": {
+            "id": "dot-tp-potion-rack-sideboard",
+            "status": "FAIL",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": false,
+              "castOnSurface": false,
+              "contactOnSurface": false
+            },
+            "rows": {
+              "foot": {
+                "total": 104,
+                "outside": 104,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "cast": {
+                "total": 642,
+                "outside": 642,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "contact": {
+                "total": 789,
+                "outside": 789,
+                "unbacked": 0,
+                "coverage": 0
+              }
+            }
+          },
+          "changed": 1270,
+          "darkened": 1270,
+          "opaqueObjects": 2313,
+          "changedOpaque": 0,
+          "changedOutsideSurface": 0,
+          "nativeLayerOrder": true,
+          "hostSourceSha256": "06b1fd4367b6812ad5db2992f225d1f5849cb99e2c44b9280748e7b8fe479a04"
+        }
+      ],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "dot-tp-bread-honey",
+      "supportPlane": "tabletop",
+      "propSourceSha256": "a4f14c95eef2a616eb9ce3a74695e4a3826a46ec1205d386157c645b82e95dc2",
+      "hosts": [
+        {
+          "name": "desk",
+          "id": "dot-tp-bread-honey-desk",
+          "status": "OBSERVED",
+          "fields": {
+            "meaningfulFoot": true,
+            "footOnSurface": true,
+            "castOnSurface": true,
+            "contactOnSurface": true
+          },
+          "rows": {
+            "foot": {
+              "total": 105,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "cast": {
+              "total": 667,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "contact": {
+              "total": 674,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            }
+          },
+          "negative": {
+            "id": "dot-tp-bread-honey-desk",
+            "status": "FAIL",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": false,
+              "castOnSurface": false,
+              "contactOnSurface": false
+            },
+            "rows": {
+              "foot": {
+                "total": 105,
+                "outside": 105,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "cast": {
+                "total": 667,
+                "outside": 667,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "contact": {
+                "total": 674,
+                "outside": 674,
+                "unbacked": 0,
+                "coverage": 0
+              }
+            }
+          },
+          "changed": 1181,
+          "darkened": 1181,
+          "opaqueObjects": 2505,
+          "changedOpaque": 0,
+          "changedOutsideSurface": 0,
+          "nativeLayerOrder": true,
+          "hostSourceSha256": "42542b226f6d8f68db504478dbc694f8d679a00e7f3930ad42fdc595b977bad7"
+        },
+        {
+          "name": "sideboard",
+          "id": "dot-tp-bread-honey-sideboard",
+          "status": "OBSERVED",
+          "fields": {
+            "meaningfulFoot": true,
+            "footOnSurface": true,
+            "castOnSurface": true,
+            "contactOnSurface": true
+          },
+          "rows": {
+            "foot": {
+              "total": 105,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "cast": {
+              "total": 667,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "contact": {
+              "total": 674,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            }
+          },
+          "negative": {
+            "id": "dot-tp-bread-honey-sideboard",
+            "status": "FAIL",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": false,
+              "castOnSurface": false,
+              "contactOnSurface": false
+            },
+            "rows": {
+              "foot": {
+                "total": 105,
+                "outside": 105,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "cast": {
+                "total": 667,
+                "outside": 667,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "contact": {
+                "total": 674,
+                "outside": 674,
+                "unbacked": 0,
+                "coverage": 0
+              }
+            }
+          },
+          "changed": 1177,
+          "darkened": 1177,
+          "opaqueObjects": 2505,
+          "changedOpaque": 0,
+          "changedOutsideSurface": 0,
+          "nativeLayerOrder": true,
+          "hostSourceSha256": "06b1fd4367b6812ad5db2992f225d1f5849cb99e2c44b9280748e7b8fe479a04"
+        }
+      ],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "dot-tp-tea-service",
+      "supportPlane": "tabletop",
+      "propSourceSha256": "1af0d7b57e86ff54ec16e2fd99d2255ec9d697ea4b950199c221afc412efc09f",
+      "hosts": [
+        {
+          "name": "desk",
+          "id": "dot-tp-tea-service-desk",
+          "status": "OBSERVED",
+          "fields": {
+            "meaningfulFoot": true,
+            "footOnSurface": true,
+            "castOnSurface": true,
+            "contactOnSurface": true
+          },
+          "rows": {
+            "foot": {
+              "total": 158,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "cast": {
+              "total": 815,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "contact": {
+              "total": 693,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            }
+          },
+          "negative": {
+            "id": "dot-tp-tea-service-desk",
+            "status": "FAIL",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": false,
+              "castOnSurface": false,
+              "contactOnSurface": false
+            },
+            "rows": {
+              "foot": {
+                "total": 158,
+                "outside": 158,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "cast": {
+                "total": 815,
+                "outside": 815,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "contact": {
+                "total": 693,
+                "outside": 693,
+                "unbacked": 0,
+                "coverage": 0
+              }
+            }
+          },
+          "changed": 1323,
+          "darkened": 1323,
+          "opaqueObjects": 3090,
+          "changedOpaque": 0,
+          "changedOutsideSurface": 0,
+          "nativeLayerOrder": true,
+          "hostSourceSha256": "42542b226f6d8f68db504478dbc694f8d679a00e7f3930ad42fdc595b977bad7"
+        },
+        {
+          "name": "sideboard",
+          "id": "dot-tp-tea-service-sideboard",
+          "status": "OBSERVED",
+          "fields": {
+            "meaningfulFoot": true,
+            "footOnSurface": true,
+            "castOnSurface": true,
+            "contactOnSurface": true
+          },
+          "rows": {
+            "foot": {
+              "total": 158,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "cast": {
+              "total": 814,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            },
+            "contact": {
+              "total": 693,
+              "outside": 0,
+              "unbacked": 0,
+              "coverage": 1
+            }
+          },
+          "negative": {
+            "id": "dot-tp-tea-service-sideboard",
+            "status": "FAIL",
+            "fields": {
+              "meaningfulFoot": true,
+              "footOnSurface": false,
+              "castOnSurface": false,
+              "contactOnSurface": false
+            },
+            "rows": {
+              "foot": {
+                "total": 158,
+                "outside": 158,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "cast": {
+                "total": 815,
+                "outside": 815,
+                "unbacked": 0,
+                "coverage": 0
+              },
+              "contact": {
+                "total": 693,
+                "outside": 693,
+                "unbacked": 0,
+                "coverage": 0
+              }
+            }
+          },
+          "changed": 1323,
+          "darkened": 1323,
+          "opaqueObjects": 3090,
+          "changedOpaque": 0,
+          "changedOutsideSurface": 0,
+          "nativeLayerOrder": true,
+          "hostSourceSha256": "06b1fd4367b6812ad5db2992f225d1f5849cb99e2c44b9280748e7b8fe479a04"
+        }
+      ],
+      "status": "OBSERVED"
+    }
+  ]
+}

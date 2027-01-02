@@ -1,0 +1,445 @@
+{
+  "scope": "4 new original wild ecology, standalone shadow layers; no formal map",
+  "items": [
+    {
+      "id": "dot-we-redcap-cluster",
+      "name": "胭脂菌簇",
+      "slot": "mushroom",
+      "material": "红伞菌、苔藓、树根",
+      "source": "source/wild-ecology.png",
+      "sourceSha256": "5717964ddfe1d08587264d8f0453da351e4bb205f9e0fd2e81d7d33a01e0edcf",
+      "sourceRect": [
+        0,
+        0,
+        637,
+        570
+      ],
+      "crop": [
+        70,
+        82,
+        546,
+        542
+      ],
+      "sourceSize": [
+        476,
+        460
+      ],
+      "logicalSize": [
+        50,
+        48
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "redcap-cluster-raw.png",
+      "art1x": "redcap-cluster-1x.png",
+      "art4x": "redcap-cluster-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      },
+      "lowSampling": "direct-original-lanczos"
+    },
+    {
+      "id": "dot-we-moonbell-flowers",
+      "name": "蓝月铃花",
+      "slot": "flower",
+      "material": "蓝铃花、青绿叶、细根",
+      "source": "source/wild-ecology.png",
+      "sourceSha256": "5717964ddfe1d08587264d8f0453da351e4bb205f9e0fd2e81d7d33a01e0edcf",
+      "sourceRect": [
+        637,
+        0,
+        1275,
+        570
+      ],
+      "crop": [
+        61,
+        46,
+        554,
+        545
+      ],
+      "sourceSize": [
+        493,
+        499
+      ],
+      "logicalSize": [
+        53,
+        54
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "moonbell-flowers-raw.png",
+      "art1x": "moonbell-flowers-1x.png",
+      "art4x": "moonbell-flowers-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      },
+      "lowSampling": "direct-original-lanczos"
+    },
+    {
+      "id": "dot-we-cattail-reeds",
+      "name": "河岸香蒲",
+      "slot": "reed",
+      "material": "绿叶、香蒲籽穗、细根",
+      "source": "source/wild-ecology.png",
+      "sourceSha256": "5717964ddfe1d08587264d8f0453da351e4bb205f9e0fd2e81d7d33a01e0edcf",
+      "sourceRect": [
+        0,
+        570,
+        620,
+        1234
+      ],
+      "crop": [
+        53,
+        25,
+        565,
+        631
+      ],
+      "sourceSize": [
+        512,
+        606
+      ],
+      "logicalSize": [
+        45,
+        54
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "cattail-reeds-raw.png",
+      "art1x": "cattail-reeds-1x.png",
+      "art4x": "cattail-reeds-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      },
+      "lowSampling": "genuine-4x-area-box"
+    },
+    {
+      "id": "dot-we-moss-fallen-log",
+      "name": "苔藓倒木",
+      "slot": "log",
+      "material": "木纹、苔藓、蕨叶与木耳",
+      "source": "source/wild-ecology.png",
+      "sourceSha256": "5717964ddfe1d08587264d8f0453da351e4bb205f9e0fd2e81d7d33a01e0edcf",
+      "sourceRect": [
+        620,
+        570,
+        1275,
+        1234
+      ],
+      "crop": [
+        22,
+        105,
+        603,
+        565
+      ],
+      "sourceSize": [
+        581,
+        460
+      ],
+      "logicalSize": [
+        54,
+        42
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "moss-fallen-log-raw.png",
+      "art1x": "moss-fallen-log-1x.png",
+      "art4x": "moss-fallen-log-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      },
+      "lowSampling": "direct-original-lanczos"
+    }
+  ],
+  "shadow": {
+    "dot-we-redcap-cluster": {
+      "cast": {
+        "ref": "we-sh-redcap-cluster-ca",
+        "rect": [
+          7,
+          55,
+          56,
+          15
+        ],
+        "art4x": "shadows/redcap-cluster-cast-4x.png",
+        "art1x": "shadows/redcap-cluster-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          35.59250050740816,
+          61.75045666734321
+        ]
+      },
+      "contact": {
+        "ref": "we-sh-redcap-cluster-co",
+        "rect": [
+          -4,
+          48,
+          72,
+          17
+        ],
+        "art4x": "shadows/redcap-cluster-contact-4x.png",
+        "art1x": "shadows/redcap-cluster-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.75,
+          56.337418203450326
+        ]
+      },
+      "projectedOffset": [
+        0.22,
+        0.18
+      ],
+      "groundDepth": 7,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "8947cdcf97de3727bcd95bee7c88252b265931097a2cc5ee4ded88b6e6d0349e"
+    },
+    "dot-we-moonbell-flowers": {
+      "cast": {
+        "ref": "we-sh-moonbell-flowers-ca",
+        "rect": [
+          9,
+          55,
+          57,
+          16
+        ],
+        "art4x": "shadows/moonbell-flowers-cast-4x.png",
+        "art1x": "shadows/moonbell-flowers-cast-1x.png",
+        "peakAlpha": 82,
+        "centroid": [
+          38.33226485269649,
+          62.597337770382694
+        ]
+      },
+      "contact": {
+        "ref": "we-sh-moonbell-flowers-co",
+        "rect": [
+          7,
+          49,
+          60,
+          15
+        ],
+        "art4x": "shadows/moonbell-flowers-contact-4x.png",
+        "art1x": "shadows/moonbell-flowers-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          36.625,
+          56.543952875267756
+        ]
+      },
+      "projectedOffset": [
+        0.24,
+        0.18
+      ],
+      "groundDepth": 6,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "c28a22b5e691221094303426866cf4cd65d8208dbe95baf403d63f953df7fe91"
+    },
+    "dot-we-cattail-reeds": {
+      "cast": {
+        "ref": "we-sh-cattail-reeds-ca",
+        "rect": [
+          13,
+          55,
+          51,
+          15
+        ],
+        "art4x": "shadows/cattail-reeds-cast-4x.png",
+        "art1x": "shadows/cattail-reeds-cast-1x.png",
+        "peakAlpha": 82,
+        "centroid": [
+          37.85488320225379,
+          62.475231834722386
+        ]
+      },
+      "contact": {
+        "ref": "we-sh-cattail-reeds-co",
+        "rect": [
+          10,
+          49,
+          41,
+          15
+        ],
+        "art4x": "shadows/cattail-reeds-contact-4x.png",
+        "art1x": "shadows/cattail-reeds-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          30.375,
+          56.54000240615977
+        ]
+      },
+      "projectedOffset": [
+        0.24,
+        0.18
+      ],
+      "groundDepth": 6,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "189d0fee51d5b3dff8592bb6eb85fdaf2bfdde6b5e96c90a2415364cceb4107d"
+    },
+    "dot-we-moss-fallen-log": {
+      "cast": {
+        "ref": "we-sh-moss-fallen-log-ca",
+        "rect": [
+          4,
+          55,
+          63,
+          13
+        ],
+        "art4x": "shadows/moss-fallen-log-cast-4x.png",
+        "art1x": "shadows/moss-fallen-log-cast-1x.png",
+        "peakAlpha": 80,
+        "centroid": [
+          36.22658601179728,
+          60.98064885036716
+        ]
+      },
+      "contact": {
+        "ref": "we-sh-moss-fallen-log-co",
+        "rect": [
+          -3,
+          46,
+          52,
+          20
+        ],
+        "art4x": "shadows/moss-fallen-log-contact-4x.png",
+        "art1x": "shadows/moss-fallen-log-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          22.75,
+          56.05653021442495
+        ]
+      },
+      "projectedOffset": [
+        0.2,
+        0.16
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "4fc5e7cc81225625ef4ee3bb3e4d8dd29eeea4a0b8c26465901e92405772fae3"
+    }
+  },
+  "layoutSpots": {
+    "grove": {
+      "redcap-cluster": [
+        0.8,
+        0.8,
+        2.7,
+        2.7
+      ],
+      "moonbell-flowers": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "cattail-reeds": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "moss-fallen-log": [
+        5.7,
+        3.5,
+        2.8,
+        2.8
+      ]
+    },
+    "trail": {
+      "moss-fallen-log": [
+        0.8,
+        0.8,
+        2.8,
+        2.8
+      ],
+      "cattail-reeds": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "moonbell-flowers": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "redcap-cluster": [
+        5.7,
+        3.5,
+        2.7,
+        2.7
+      ]
+    }
+  }
+}

@@ -1,0 +1,763 @@
+{
+  "schema": 1,
+  "seed": 20270102,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-tp-scribe-kit",
+        "label": "书卷墨水托盘",
+        "group": "原子 · 桌面小物",
+        "slot": "scribe",
+        "material": "皮革、黄铜、羽毛、木",
+        "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/scribe-kit-4x.png"
+      },
+      {
+        "id": "tp-sh-scribe-kit-ca",
+        "label": "scribe-kit cast 独立阴影",
+        "group": "原子 · 桌面独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/shadows/scribe-kit-cast-4x.png"
+      },
+      {
+        "id": "tp-sh-scribe-kit-co",
+        "label": "scribe-kit contact 独立阴影",
+        "group": "原子 · 桌面独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/shadows/scribe-kit-contact-4x.png"
+      },
+      {
+        "id": "dot-tp-potion-rack",
+        "label": "三色药瓶托架",
+        "group": "原子 · 桌面小物",
+        "slot": "potion",
+        "material": "木、玻璃、软木",
+        "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/potion-rack-4x.png"
+      },
+      {
+        "id": "tp-sh-potion-rack-ca",
+        "label": "potion-rack cast 独立阴影",
+        "group": "原子 · 桌面独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/shadows/potion-rack-cast-4x.png"
+      },
+      {
+        "id": "tp-sh-potion-rack-co",
+        "label": "potion-rack contact 独立阴影",
+        "group": "原子 · 桌面独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/shadows/potion-rack-contact-4x.png"
+      },
+      {
+        "id": "dot-tp-bread-honey",
+        "label": "面包蜂蜜托盘",
+        "group": "原子 · 桌面小物",
+        "slot": "food",
+        "material": "面包、蜂蜜、木、布",
+        "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/bread-honey-4x.png"
+      },
+      {
+        "id": "tp-sh-bread-honey-ca",
+        "label": "bread-honey cast 独立阴影",
+        "group": "原子 · 桌面独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/shadows/bread-honey-cast-4x.png"
+      },
+      {
+        "id": "tp-sh-bread-honey-co",
+        "label": "bread-honey contact 独立阴影",
+        "group": "原子 · 桌面独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/shadows/bread-honey-contact-4x.png"
+      },
+      {
+        "id": "dot-tp-tea-service",
+        "label": "花纹瓷茶具",
+        "group": "原子 · 桌面小物",
+        "slot": "tea",
+        "material": "釉瓷、黄铜、茶",
+        "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/tea-service-4x.png"
+      },
+      {
+        "id": "tp-sh-tea-service-ca",
+        "label": "tea-service cast 独立阴影",
+        "group": "原子 · 桌面独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/shadows/tea-service-cast-4x.png"
+      },
+      {
+        "id": "tp-sh-tea-service-co",
+        "label": "tea-service contact 独立阴影",
+        "group": "原子 · 桌面独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-tabletop-props-v2/shadows/tea-service-contact-4x.png"
+      },
+      {
+        "id": "tp-host-desk",
+        "label": "tp-host-desk",
+        "group": "原子 · 既有桌面支撑",
+        "slot": "table-support",
+        "material": "既有独立家具",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/writing-desk-4x.png"
+      },
+      {
+        "id": "tp-host-sideboard",
+        "label": "tp-host-sideboard",
+        "group": "原子 · 既有桌面支撑",
+        "slot": "table-support",
+        "material": "既有独立家具",
+        "source": "art-source/scene-kit-v1/dot-interior-atoms-20270101/cream-sideboard-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-tp-scribe-kit-desk-off",
+        "label": "书卷墨水托盘 · desk · off",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-desk",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-scribe-kit",
+            "box": [
+              2.0833333333333335,
+              1.1927083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-scribe-kit-desk-on",
+        "label": "书卷墨水托盘 · desk · on",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-desk",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-scribe-kit-ca",
+            "box": [
+              2.197916666666667,
+              2.7682291666666665,
+              1.8333333333333333,
+              0.34375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-scribe-kit-co",
+            "box": [
+              1.8828125000000002,
+              2.6822916666666665,
+              2.2057291666666665,
+              0.31510416666666663
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-scribe-kit",
+            "box": [
+              2.0833333333333335,
+              1.1927083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-potion-rack-desk-off",
+        "label": "三色药瓶托架 · desk · off",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-desk",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-potion-rack",
+            "box": [
+              2.0833333333333335,
+              1.1927083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-potion-rack-desk-on",
+        "label": "三色药瓶托架 · desk · on",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-desk",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-potion-rack-ca",
+            "box": [
+              2.1692708333333335,
+              2.7682291666666665,
+              1.71875,
+              0.31510416666666663
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-potion-rack-co",
+            "box": [
+              1.8828125000000002,
+              2.6822916666666665,
+              2.234375,
+              0.31510416666666663
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-potion-rack",
+            "box": [
+              2.0833333333333335,
+              1.1927083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-bread-honey-desk-off",
+        "label": "面包蜂蜜托盘 · desk · off",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-desk",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-bread-honey",
+            "box": [
+              2.0833333333333335,
+              1.1927083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-bread-honey-desk-on",
+        "label": "面包蜂蜜托盘 · desk · on",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-desk",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-bread-honey-ca",
+            "box": [
+              2.2265625,
+              2.7682291666666665,
+              1.6901041666666665,
+              0.31510416666666663
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-bread-honey-co",
+            "box": [
+              2.0546875,
+              2.6822916666666665,
+              1.9192708333333333,
+              0.31510416666666663
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-bread-honey",
+            "box": [
+              2.0833333333333335,
+              1.1927083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-tea-service-desk-off",
+        "label": "花纹瓷茶具 · desk · off",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-desk",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-tea-service",
+            "box": [
+              2.0833333333333335,
+              1.1927083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-tea-service-desk-on",
+        "label": "花纹瓷茶具 · desk · on",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-desk",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-tea-service-ca",
+            "box": [
+              2.2265625,
+              2.7682291666666665,
+              1.7760416666666665,
+              0.34375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-tea-service-co",
+            "box": [
+              1.9973958333333335,
+              2.6822916666666665,
+              1.9765625,
+              0.31510416666666663
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-tea-service",
+            "box": [
+              2.0833333333333335,
+              1.1927083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-scribe-kit-sideboard-off",
+        "label": "书卷墨水托盘 · sideboard · off",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-sideboard",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-scribe-kit",
+            "box": [
+              2.0833333333333335,
+              0.2552083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-scribe-kit-sideboard-on",
+        "label": "书卷墨水托盘 · sideboard · on",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-sideboard",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-scribe-kit-ca",
+            "box": [
+              2.197916666666667,
+              1.8307291666666665,
+              1.8333333333333333,
+              0.34375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-scribe-kit-co",
+            "box": [
+              1.8828125000000002,
+              1.7447916666666665,
+              2.2057291666666665,
+              0.31510416666666663
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-scribe-kit",
+            "box": [
+              2.0833333333333335,
+              0.2552083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-potion-rack-sideboard-off",
+        "label": "三色药瓶托架 · sideboard · off",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-sideboard",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-potion-rack",
+            "box": [
+              2.0833333333333335,
+              0.2552083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-potion-rack-sideboard-on",
+        "label": "三色药瓶托架 · sideboard · on",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-sideboard",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-potion-rack-ca",
+            "box": [
+              2.1692708333333335,
+              1.8307291666666665,
+              1.71875,
+              0.31510416666666663
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-potion-rack-co",
+            "box": [
+              1.8828125000000002,
+              1.7447916666666665,
+              2.234375,
+              0.31510416666666663
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-potion-rack",
+            "box": [
+              2.0833333333333335,
+              0.2552083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-bread-honey-sideboard-off",
+        "label": "面包蜂蜜托盘 · sideboard · off",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-sideboard",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-bread-honey",
+            "box": [
+              2.0833333333333335,
+              0.2552083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-bread-honey-sideboard-on",
+        "label": "面包蜂蜜托盘 · sideboard · on",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-sideboard",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-bread-honey-ca",
+            "box": [
+              2.2265625,
+              1.8307291666666665,
+              1.6901041666666665,
+              0.31510416666666663
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-bread-honey-co",
+            "box": [
+              2.0546875,
+              1.7447916666666665,
+              1.9192708333333333,
+              0.31510416666666663
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-bread-honey",
+            "box": [
+              2.0833333333333335,
+              0.2552083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-tea-service-sideboard-off",
+        "label": "花纹瓷茶具 · sideboard · off",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-sideboard",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-tea-service",
+            "box": [
+              2.0833333333333335,
+              0.2552083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tp-tea-service-sideboard-on",
+        "label": "花纹瓷茶具 · sideboard · on",
+        "group": "原子 · 桌面组合验证",
+        "slot": "tabletop",
+        "w": 6,
+        "h": 6,
+        "parts": [
+          {
+            "ref": "tp-host-sideboard",
+            "box": [
+              0.3333333333333333,
+              0.3333333333333333,
+              5.333333333333333,
+              5.333333333333333
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-tea-service-ca",
+            "box": [
+              2.2265625,
+              1.8307291666666665,
+              1.7760416666666665,
+              0.34375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tp-sh-tea-service-co",
+            "box": [
+              1.9973958333333335,
+              1.7447916666666665,
+              1.9765625,
+              0.31510416666666663
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tp-tea-service",
+            "box": [
+              2.0833333333333335,
+              0.2552083333333333,
+              1.8333333333333333,
+              1.8333333333333333
+            ],
+            "swap": false
+          }
+        ]
+      }
+    ]
+  }
+}

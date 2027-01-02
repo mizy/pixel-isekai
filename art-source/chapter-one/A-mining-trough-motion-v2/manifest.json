@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "fps": 24,
+  "durationMs": 2000,
+  "frames": 48,
+  "polygon4x": [
+    [
+      49,
+      119
+    ],
+    [
+      147,
+      76
+    ],
+    [
+      181,
+      85
+    ],
+    [
+      91,
+      139
+    ],
+    [
+      51,
+      151
+    ],
+    [
+      43,
+      143
+    ]
+  ],
+  "sourceScope": "deterministic local authored water reflectance texture only, fixed gravel and timber art; no fluid simulation; no new original",
+  "variants": [
+    {
+      "density": 4,
+      "size": 256,
+      "anchor": [
+        128,
+        232
+      ],
+      "source": "scene-kit-v1/dot-mining-workshop-v2/ore-washing-trough-4x.png",
+      "sourceSha256": "7c9aaf02da5a7c32b10c16f9db4feaf410ee8233698ad04ce98c33f65ccfe080",
+      "mask": "source/water-mask-4x.png",
+      "maskSha256": "d7f193d8738260299008a8c967449f12a111b3529d3dc7d3905191b814bfb667",
+      "support": 3473
+    },
+    {
+      "density": 1,
+      "size": 64,
+      "anchor": [
+        32,
+        58
+      ],
+      "source": "scene-kit-v1/dot-mining-workshop-v2/ore-washing-trough-1x.png",
+      "sourceSha256": "f0b2989726945f21f7065fd3e15f6e918cac1bf6ae7195c6fe26a789b7039700",
+      "mask": "source/water-mask-1x.png",
+      "maskSha256": "1256f355895431f4e36d32c7d57311baa704598861911985cc1ea783efcf5b34",
+      "support": 220
+    }
+  ]
+}

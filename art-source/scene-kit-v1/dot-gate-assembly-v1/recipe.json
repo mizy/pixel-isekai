@@ -1,0 +1,880 @@
+{
+  "schema": "scene-assembly-v1",
+  "parts": [
+    {
+      "id": "pilot-gate-left",
+      "art": "left",
+      "material": "wrought-iron-sandstone",
+      "family": "gate-left",
+      "support": "hinge",
+      "facing": "front",
+      "logicalSize": [
+        64,
+        64
+      ],
+      "plug": [
+        17.25,
+        55.5
+      ],
+      "anchor": [
+        17.25,
+        55.5
+      ],
+      "footprint": [
+        15,
+        7
+      ]
+    },
+    {
+      "id": "pilot-gate-right",
+      "art": "right",
+      "material": "wrought-iron-sandstone",
+      "family": "gate-right",
+      "support": "hinge",
+      "facing": "front",
+      "logicalSize": [
+        64,
+        64
+      ],
+      "plug": [
+        46.75,
+        55.5
+      ],
+      "anchor": [
+        46.75,
+        55.5
+      ],
+      "footprint": [
+        15,
+        7
+      ]
+    },
+    {
+      "id": "pilot-gate-frame",
+      "art": "frame",
+      "material": "wrought-iron-sandstone",
+      "family": "gate-frame",
+      "support": "ground",
+      "facing": "front",
+      "logicalSize": [
+        64,
+        64
+      ],
+      "plug": [
+        32,
+        58
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "footprint": [
+        54,
+        17
+      ]
+    },
+    {
+      "id": "pilot-gate-left-closed",
+      "art": "left-closed",
+      "material": "wrought-iron-sandstone",
+      "family": "gate-left",
+      "support": "hinge",
+      "facing": "front",
+      "logicalSize": [
+        64,
+        64
+      ],
+      "plug": [
+        17.25,
+        55.5
+      ],
+      "anchor": [
+        17.25,
+        55.5
+      ],
+      "footprint": [
+        15,
+        7
+      ]
+    },
+    {
+      "id": "pilot-gate-right-closed",
+      "art": "right-closed",
+      "material": "wrought-iron-sandstone",
+      "family": "gate-right",
+      "support": "hinge",
+      "facing": "front",
+      "logicalSize": [
+        64,
+        64
+      ],
+      "plug": [
+        46.75,
+        55.5
+      ],
+      "anchor": [
+        46.75,
+        55.5
+      ],
+      "footprint": [
+        15,
+        7
+      ]
+    }
+  ],
+  "recipe": {
+    "id": "pilot-gate",
+    "logicalSize": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "sortPoint": [
+      32,
+      56
+    ],
+    "facing": "front",
+    "footprint": [
+      -27,
+      -10,
+      54,
+      12
+    ],
+    "collision": [
+      [
+        -27,
+        -4,
+        12,
+        6
+      ],
+      [
+        15,
+        -4,
+        12,
+        6
+      ],
+      [
+        -15,
+        -8,
+        11.75,
+        6
+      ],
+      [
+        3.25,
+        -8,
+        11.75,
+        6
+      ]
+    ],
+    "walkable": [
+      [
+        -3.25,
+        -10,
+        6.5,
+        12
+      ]
+    ],
+    "surfaces": [],
+    "interactionPoints": [
+      {
+        "id": "operate",
+        "point": [
+          0,
+          6
+        ]
+      }
+    ],
+    "mounts": [
+      {
+        "id": "left",
+        "family": "gate-left",
+        "support": "hinge",
+        "facing": "front",
+        "point": [
+          17.25,
+          55.5
+        ],
+        "maxSize": [
+          64,
+          64
+        ],
+        "maxFootprint": [
+          15,
+          7
+        ],
+        "acceptedIds": [
+          "pilot-gate-left",
+          "pilot-gate-left-closed"
+        ],
+        "optional": false
+      },
+      {
+        "id": "right",
+        "family": "gate-right",
+        "support": "hinge",
+        "facing": "front",
+        "point": [
+          46.75,
+          55.5
+        ],
+        "maxSize": [
+          64,
+          64
+        ],
+        "maxFootprint": [
+          15,
+          7
+        ],
+        "acceptedIds": [
+          "pilot-gate-right",
+          "pilot-gate-right-closed"
+        ],
+        "optional": false
+      },
+      {
+        "id": "frame",
+        "family": "gate-frame",
+        "support": "ground",
+        "facing": "front",
+        "point": [
+          32,
+          58
+        ],
+        "maxSize": [
+          64,
+          64
+        ],
+        "maxFootprint": [
+          54,
+          17
+        ],
+        "acceptedIds": [
+          "pilot-gate-frame"
+        ],
+        "optional": false
+      }
+    ],
+    "layers": [
+      {
+        "id": "left",
+        "mount": "left",
+        "z": 0,
+        "swap": false
+      },
+      {
+        "id": "right",
+        "mount": "right",
+        "z": 1,
+        "swap": false
+      },
+      {
+        "id": "frame",
+        "mount": "frame",
+        "z": 2,
+        "swap": false
+      }
+    ],
+    "occlusion": [
+      {
+        "id": "left",
+        "phase": "split"
+      },
+      {
+        "id": "right",
+        "phase": "split"
+      },
+      {
+        "id": "frame",
+        "phase": "split"
+      }
+    ],
+    "variants": [
+      {
+        "id": "open",
+        "assignments": {
+          "left": "pilot-gate-left",
+          "right": "pilot-gate-right",
+          "frame": "pilot-gate-frame"
+        },
+        "collision": [
+          [
+            -27,
+            -4,
+            12,
+            6
+          ],
+          [
+            15,
+            -4,
+            12,
+            6
+          ],
+          [
+            -15,
+            -8,
+            11.75,
+            6
+          ],
+          [
+            3.25,
+            -8,
+            11.75,
+            6
+          ]
+        ],
+        "walkable": [
+          [
+            -3.25,
+            -10,
+            6.5,
+            12
+          ]
+        ]
+      },
+      {
+        "id": "closed",
+        "assignments": {
+          "left": "pilot-gate-left-closed",
+          "right": "pilot-gate-right-closed",
+          "frame": "pilot-gate-frame"
+        },
+        "collision": [
+          [
+            -27,
+            -4,
+            12,
+            6
+          ],
+          [
+            15,
+            -4,
+            12,
+            6
+          ],
+          [
+            -15,
+            -4,
+            30,
+            4
+          ]
+        ],
+        "walkable": []
+      }
+    ]
+  },
+  "prefabs": [
+    {
+      "id": "pilot-gate-open-yard",
+      "label": "庭门场景 · 开启",
+      "use": "yard",
+      "w": 10,
+      "h": 7,
+      "assembly": {
+        "logicalSize": [
+          160,
+          112
+        ],
+        "anchor": [
+          80,
+          112
+        ],
+        "sortPoint": [
+          80,
+          112
+        ],
+        "worldBounds": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "instances": [
+          {
+            "id": "gate",
+            "origin": [
+              80,
+              82
+            ],
+            "facing": "front",
+            "assemblyId": "pilot-gate",
+            "state": "open"
+          }
+        ]
+      },
+      "parts": [
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            0,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            2.5,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            5,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            7.5,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            0,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            2.5,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            5,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            7.5,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            0,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            2.5,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            5,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            7.5,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            0,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            2.5,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            5,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            7.5,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-open-cast",
+          "box": [
+            3.1875,
+            4.9375,
+            4.0625,
+            0.8125
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-open-contact",
+          "box": [
+            2.5625,
+            4.5625,
+            4.875,
+            0.9375
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-open-object",
+          "box": [
+            3,
+            1.5,
+            4,
+            4
+          ],
+          "swap": false
+        }
+      ]
+    },
+    {
+      "id": "pilot-gate-closed-yard",
+      "label": "庭门场景 · 关闭",
+      "use": "yard",
+      "w": 10,
+      "h": 7,
+      "assembly": {
+        "logicalSize": [
+          160,
+          112
+        ],
+        "anchor": [
+          80,
+          112
+        ],
+        "sortPoint": [
+          80,
+          112
+        ],
+        "worldBounds": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "instances": [
+          {
+            "id": "gate",
+            "origin": [
+              80,
+              82
+            ],
+            "facing": "front",
+            "assemblyId": "pilot-gate",
+            "state": "closed"
+          }
+        ]
+      },
+      "parts": [
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            0,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            2.5,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            5,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            7.5,
+            0,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            0,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            2.5,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            5,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            7.5,
+            1.75,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            0,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            2.5,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            5,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            7.5,
+            3.5,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            0,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            2.5,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            5,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-ground",
+          "box": [
+            7.5,
+            5.25,
+            2.5,
+            1.75
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-closed-cast",
+          "box": [
+            3.1875,
+            4.9375,
+            4.0625,
+            0.8125
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-closed-contact",
+          "box": [
+            2.5625,
+            4.5625,
+            4.875,
+            0.9375
+          ],
+          "swap": false
+        },
+        {
+          "ref": "pilot-gate-closed-object",
+          "box": [
+            3,
+            1.5,
+            4,
+            4
+          ],
+          "swap": false
+        }
+      ]
+    }
+  ],
+  "worldProof": {
+    "open": [
+      {
+        "id": "gate",
+        "rect": [
+          53,
+          72,
+          54,
+          12
+        ]
+      }
+    ],
+    "closed": [
+      {
+        "id": "gate",
+        "rect": [
+          53,
+          72,
+          54,
+          12
+        ]
+      }
+    ]
+  },
+  "viewPolicy": {
+    "projection": "authored front local ground; collision candidate, not runtime",
+    "walkRadius": 1.5,
+    "entryPath": [
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        -15
+      ]
+    ],
+    "hinges": [
+      [
+        17.25,
+        55.5
+      ],
+      [
+        46.75,
+        55.5
+      ]
+    ]
+  }
+}

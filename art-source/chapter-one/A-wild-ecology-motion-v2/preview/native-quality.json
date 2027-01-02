@@ -1,0 +1,4821 @@
+{
+  "schema": "scene-plant-native-candidate-v1",
+  "scope": "2 original source textures, independent dual density native MZ, fixed ground shadows not dynamic physics",
+  "batch": "f659d9d02abca33b",
+  "rows": [
+    {
+      "key": "moonbell-flowers-1x",
+      "projectSha256": "452a03401ba180ff30af294cf91691931adda7a4cd65a9941af04a61bbc69d29",
+      "atlasSha256": "ae88d68ea0b992d30b09629e6970535b1c2f5fc590ce017875bc531b658e0535",
+      "sourceSha256": "2fa3c8a81ff1d14f0bb5cfa025fb859db6237a7579d1d2fa07e7947c8a59a159",
+      "staticExact": true,
+      "actual": {
+        "unique": 48,
+        "maxRootChanged": 0,
+        "maxBorder": 0,
+        "minChanged": 1188,
+        "topSpanLogical": 3.1294037818104172,
+        "lowerSpanLogical": 0.23141256531408771,
+        "maxMassDelta": 0.008327842507031002,
+        "loopDelta": 23282,
+        "adjacentMedian": 33575,
+        "adjacentMax": 64523,
+        "metrics": [
+          {
+            "tick": 0,
+            "hash": "0b8fa375d1d1cbe71e806847c95cc1f35fef81cdd955ffffcde57b554ba0d385",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1251,
+            "topCentroid": 32.296564286162926,
+            "lowerCentroid": 32.47955603750717,
+            "massDelta": 0.00756287665729205,
+            "adjacentDelta": 23282
+          },
+          {
+            "tick": 42,
+            "hash": "9c1df01b7c9def7c20da9eb1fc128adb70fc31b57f34709c00f2db0f0cf04d1c",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1227,
+            "topCentroid": 32.40416347734431,
+            "lowerCentroid": 32.491178658731,
+            "massDelta": 0.00675291281639212,
+            "adjacentDelta": 26995
+          },
+          {
+            "tick": 83,
+            "hash": "7cac4c11beee8d52325fbee323047e5ca3a20087dd6b36fca18c40adae121b19",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1242,
+            "topCentroid": 32.50262317661053,
+            "lowerCentroid": 32.50517413569622,
+            "massDelta": 0.005602249899558043,
+            "adjacentDelta": 24990
+          },
+          {
+            "tick": 125,
+            "hash": "8050a35acfedc70fa1c9e6a0129f25f029fdb45953d2d1bcf0eb152d3a52adc4",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1352,
+            "topCentroid": 32.59353559042938,
+            "lowerCentroid": 32.519589621589475,
+            "massDelta": 0.003946966653274431,
+            "adjacentDelta": 21663
+          },
+          {
+            "tick": 167,
+            "hash": "2bf13999be95b1288c991e8e5cde540915ec0b166ca4785f0aa180751bc57dee",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1421,
+            "topCentroid": 32.6830116069766,
+            "lowerCentroid": 32.53320947021977,
+            "massDelta": 0.0019991964644435756,
+            "adjacentDelta": 24373
+          },
+          {
+            "tick": 208,
+            "hash": "427bf63b98d96aa9a44d2fe78740ed45e2f296c8263c6c5d8a0f1b180bd975cd",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1484,
+            "topCentroid": 32.76853635645129,
+            "lowerCentroid": 32.5479533467053,
+            "massDelta": 0.000048212133386904554,
+            "adjacentDelta": 21977
+          },
+          {
+            "tick": 250,
+            "hash": "87af5645b1e47c95f4a2abd52c978c30a31e3981d40b24cfb74eb27fe57e63f0",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1522,
+            "topCentroid": 32.843117993049844,
+            "lowerCentroid": 32.5619648824996,
+            "massDelta": 0.0021727601446364098,
+            "adjacentDelta": 21490
+          },
+          {
+            "tick": 292,
+            "hash": "83f5ccb0eecaab0a5a444ca54f46c0ceea00214adcb987617860f545afb3477a",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1555,
+            "topCentroid": 32.908484596780106,
+            "lowerCentroid": 32.575182466264955,
+            "massDelta": 0.004040176777822424,
+            "adjacentDelta": 27207
+          },
+          {
+            "tick": 333,
+            "hash": "4b30ca342666dee1b00ce8cbdb7f8a4821a31033c5e66728c52213c376f82ec8",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1586,
+            "topCentroid": 32.96334645860678,
+            "lowerCentroid": 32.58793644732935,
+            "massDelta": 0.005859381277621534,
+            "adjacentDelta": 24715
+          },
+          {
+            "tick": 375,
+            "hash": "55fc490c6cd2923deddce3da5c38b7adb605f1ac24b3b4cf719f33859b4d71b6",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1599,
+            "topCentroid": 33.00200895558514,
+            "lowerCentroid": 32.59921514556928,
+            "massDelta": 0.007135395741261652,
+            "adjacentDelta": 19714
+          },
+          {
+            "tick": 417,
+            "hash": "c9bcafc1da9adbe2d49358f0aa0db79578c6a2310fbf9e64786e2309a4782fac",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1608,
+            "topCentroid": 33.025735382833425,
+            "lowerCentroid": 32.60782358743729,
+            "massDelta": 0.007993571715548375,
+            "adjacentDelta": 17646
+          },
+          {
+            "tick": 458,
+            "hash": "d2fbf7983f26f777490ed52d21ff521f373a386aeccbb047743de84e3e6976c7",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1617,
+            "topCentroid": 33.03086650207744,
+            "lowerCentroid": 32.61338849989391,
+            "massDelta": 0.008327842507031002,
+            "adjacentDelta": 14097
+          },
+          {
+            "tick": 500,
+            "hash": "c091778aa1af208cc87ffa1fef62a2cc5ad7d14dff39d4860c22a4d21aeff73e",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1624,
+            "topCentroid": 33.01251775354469,
+            "lowerCentroid": 32.61838670656395,
+            "massDelta": 0.008154278826838057,
+            "adjacentDelta": 10200
+          },
+          {
+            "tick": 542,
+            "hash": "92ef9a4801fae52b2c5430ea67c52786cb9847995fc04c6768df9f29ea3ee5a0",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1623,
+            "topCentroid": 32.969747716922484,
+            "lowerCentroid": 32.619667328330166,
+            "massDelta": 0.007443953394937752,
+            "adjacentDelta": 11868
+          },
+          {
+            "tick": 583,
+            "hash": "c35466435f0dbfab2aa5eb8ed3988b201b01a3b4b9fd9db5bc4684bacee52f3c",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1619,
+            "topCentroid": 32.89590552892452,
+            "lowerCentroid": 32.61844187009567,
+            "massDelta": 0.006251506629168402,
+            "adjacentDelta": 16947
+          },
+          {
+            "tick": 625,
+            "hash": "eb8309038f5da819e21a3f44f946cb9b9954a329e8be7b7852619604e1750e31",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1614,
+            "topCentroid": 32.791540492744495,
+            "lowerCentroid": 32.613806802489854,
+            "massDelta": 0.004705504218561751,
+            "adjacentDelta": 23621
+          },
+          {
+            "tick": 667,
+            "hash": "1f8f1432b49831333940a7c6191dd3ec05769fc0a36f1698a58f9fc1529db989",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1596,
+            "topCentroid": 32.65847160722106,
+            "lowerCentroid": 32.60644345506901,
+            "massDelta": 0.002918441141020578,
+            "adjacentDelta": 33575
+          },
+          {
+            "tick": 708,
+            "hash": "c0510aa14096492cca5068c4f717f89f35610509a84859b28b42757b27740f00",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1568,
+            "topCentroid": 32.50035461860158,
+            "lowerCentroid": 32.594661819573325,
+            "massDelta": 0.0008742466854159137,
+            "adjacentDelta": 46233
+          },
+          {
+            "tick": 750,
+            "hash": "7843224bb077503645be986fa9a4fbdf8e73a23063225ec7f9a3b4a23f05ecd0",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1550,
+            "topCentroid": 32.32239308674755,
+            "lowerCentroid": 32.58469079618918,
+            "massDelta": 0.0011410204901567411,
+            "adjacentDelta": 42743
+          },
+          {
+            "tick": 792,
+            "hash": "82dd72774874e57a682f32b14d2feb65fd70f4221d789727e36691c0b96d7197",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1498,
+            "topCentroid": 32.11523345774526,
+            "lowerCentroid": 32.571303987152625,
+            "massDelta": 0.00305664925672966,
+            "adjacentDelta": 45941
+          },
+          {
+            "tick": 833,
+            "hash": "5ed8ef42c02c55a591c7f26edd6a32b7c9157f469890862efaedcac2a7ae038f",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1400,
+            "topCentroid": 31.887661942439788,
+            "lowerCentroid": 32.554511997957796,
+            "massDelta": 0.004763358778625992,
+            "adjacentDelta": 50163
+          },
+          {
+            "tick": 875,
+            "hash": "656414e69dc7f347176a521ea910d474ff0cbbee5175ac0c0fdfa6a274fb79ab",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1311,
+            "topCentroid": 31.65516897368749,
+            "lowerCentroid": 32.53872089684,
+            "massDelta": 0.006007231820008063,
+            "adjacentDelta": 59814
+          },
+          {
+            "tick": 917,
+            "hash": "aa43ac8ef232170057688473248a24caba67c82302acc1aabfa1fbbf9374ff5c",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1188,
+            "topCentroid": 31.408714367945542,
+            "lowerCentroid": 32.52063434661448,
+            "massDelta": 0.007010044194455611,
+            "adjacentDelta": 63360
+          },
+          {
+            "tick": 958,
+            "hash": "babf353bd1bae73b331cb4f4cf888a928d4055bc02f4dae881d1a79487f05ef2",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1201,
+            "topCentroid": 31.159173541285323,
+            "lowerCentroid": 32.503530562763196,
+            "massDelta": 0.007402169546002368,
+            "adjacentDelta": 59392
+          },
+          {
+            "tick": 1000,
+            "hash": "7a4d4a172e9f22a8d6946794f3e27b3b45a2cdcd7236e4012097025408b889b5",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1300,
+            "topCentroid": 30.92394047843285,
+            "lowerCentroid": 32.48587558608078,
+            "massDelta": 0.00758537565287265,
+            "adjacentDelta": 64523
+          },
+          {
+            "tick": 1042,
+            "hash": "e0607b4c98e103572f2be181af400c95e311e2aeb26e6fb7173fe003fa8e4ac6",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1408,
+            "topCentroid": 30.69019671843027,
+            "lowerCentroid": 32.470745161393175,
+            "massDelta": 0.007122539172358389,
+            "adjacentDelta": 57762
+          },
+          {
+            "tick": 1083,
+            "hash": "8ccecb91eeba6594b6a4bf5b83cb4a46e39f03c04b1b9c0a51a1da74cf9fa4f4",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1478,
+            "topCentroid": 30.472223266538844,
+            "lowerCentroid": 32.4545242016896,
+            "massDelta": 0.0062000803535556814,
+            "adjacentDelta": 50416
+          },
+          {
+            "tick": 1125,
+            "hash": "3dce9c029f2b44e21a43e2ad41119e1cd5d39c8b431455eaf519b2afe2675d2b",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1513,
+            "topCentroid": 30.291741651669668,
+            "lowerCentroid": 32.4398555343106,
+            "massDelta": 0.004888710325431922,
+            "adjacentDelta": 49013
+          },
+          {
+            "tick": 1167,
+            "hash": "9c372874f2085a0ec4e3a09cba748a410bb15ef9f6cc250f1aa2f1b0f8a76b99",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1543,
+            "topCentroid": 30.139126211173934,
+            "lowerCentroid": 32.426208097518504,
+            "massDelta": 0.003291281639212551,
+            "adjacentDelta": 45657
+          },
+          {
+            "tick": 1208,
+            "hash": "69965b3ccc8d063000b57fd3b522aac0ada60e8094d1933424da1dd0705c51fd",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1561,
+            "topCentroid": 30.024155248310496,
+            "lowerCentroid": 32.41415256576293,
+            "massDelta": 0.001536359983929314,
+            "adjacentDelta": 32889
+          },
+          {
+            "tick": 1250,
+            "hash": "675f9b0b934c9256308251cec10bb18355c36944fdea63d192997f5e68fe7bc2",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1571,
+            "topCentroid": 29.94302704303198,
+            "lowerCentroid": 32.406155152286956,
+            "massDelta": 0.0004210526315788776,
+            "adjacentDelta": 25303
+          },
+          {
+            "tick": 1292,
+            "hash": "1954425fac34dc7c2631f4896c96db617f9d174c57caf54670d8ade3dd0e0ab6",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1581,
+            "topCentroid": 29.90146272026702,
+            "lowerCentroid": 32.39927862939585,
+            "massDelta": 0.002381679389312996,
+            "adjacentDelta": 18115
+          },
+          {
+            "tick": 1333,
+            "hash": "8fa396d677ddd6a9ebbcdc26b5395159ef42a61d3c8b3458fb4459d4d38ec2e7",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1600,
+            "topCentroid": 29.901955518664096,
+            "lowerCentroid": 32.39379667345553,
+            "massDelta": 0.004104459622338297,
+            "adjacentDelta": 17657
+          },
+          {
+            "tick": 1375,
+            "hash": "6365b4f8e3106a79c2120ed0d1b27569c5ed07ecd8f5f4027281ca7c3a91fedf",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1601,
+            "topCentroid": 29.944434318764504,
+            "lowerCentroid": 32.38931435360007,
+            "massDelta": 0.0056086781840096744,
+            "adjacentDelta": 21257
+          },
+          {
+            "tick": 1417,
+            "hash": "eb3b207c805aa4b0df9c0aac4ab83ecf6377f0c631431717fe4d7fa0bb053ec4",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1602,
+            "topCentroid": 30.023933175957872,
+            "lowerCentroid": 32.38825476301608,
+            "massDelta": 0.0066532744073926064,
+            "adjacentDelta": 24882
+          },
+          {
+            "tick": 1458,
+            "hash": "31fb79445dae57251f9b03cf2ea4c5061424eafd971dfdc102b2114a10efe323",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1593,
+            "topCentroid": 30.13779613127581,
+            "lowerCentroid": 32.38897848321521,
+            "massDelta": 0.007170751305745293,
+            "adjacentDelta": 31764
+          },
+          {
+            "tick": 1500,
+            "hash": "c7bb664ad574b1809f92aaf1a5f021626a7077ead1aa3a93d1ebff0ba862c6b4",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1584,
+            "topCentroid": 30.278116858052687,
+            "lowerCentroid": 32.38934700245153,
+            "massDelta": 0.007228605865809534,
+            "adjacentDelta": 39450
+          },
+          {
+            "tick": 1542,
+            "hash": "b9bf24187435b3aeacc699aa8fec559ac13c76508b995e4cda6e6cedf0cff020",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1575,
+            "topCentroid": 30.44225155017251,
+            "lowerCentroid": 32.39312782625311,
+            "massDelta": 0.006813981518682288,
+            "adjacentDelta": 44631
+          },
+          {
+            "tick": 1583,
+            "hash": "5e7a109f0b01fbf5baa3a4213e1e6f1512a5f270e1154748e3f0494baca3de59",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1559,
+            "topCentroid": 30.622472534777195,
+            "lowerCentroid": 32.39685034353131,
+            "massDelta": 0.005721173161912452,
+            "adjacentDelta": 54489
+          },
+          {
+            "tick": 1625,
+            "hash": "a8c45d9e591220e658f71b5524edc4e3693fd2fdda6dfd67f2070a011c2ae2ae",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1540,
+            "topCentroid": 30.81511515151515,
+            "lowerCentroid": 32.40204586736916,
+            "massDelta": 0.004342306147047115,
+            "adjacentDelta": 43652
+          },
+          {
+            "tick": 1667,
+            "hash": "9f197ecec062dd816b5ddb1efc86d97ce505364d9f616419cdf1829db547559a",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1496,
+            "topCentroid": 31.021369602805446,
+            "lowerCentroid": 32.40781867641433,
+            "massDelta": 0.00248131779831251,
+            "adjacentDelta": 45050
+          },
+          {
+            "tick": 1708,
+            "hash": "3b71d7042d8cc119e79cf40d0b9638ef22320aafaeb0394a85679f2084125367",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1441,
+            "topCentroid": 31.214165096302096,
+            "lowerCentroid": 32.413860544217684,
+            "massDelta": 0.0005464041783849183,
+            "adjacentDelta": 46326
+          },
+          {
+            "tick": 1750,
+            "hash": "a44d00680cdee4c15ce31a168b6923ae6448a0a16e7a8655ddd8d83e927dee5d",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1411,
+            "topCentroid": 31.401417287960435,
+            "lowerCentroid": 32.42033346802493,
+            "massDelta": 0.0014945761349939302,
+            "adjacentDelta": 45488
+          },
+          {
+            "tick": 1792,
+            "hash": "72098d1dd847525fcc9ec62d2d8cabe8b01b1c9d0eb7405dfa27c1273421eafe",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1379,
+            "topCentroid": 31.587878038221287,
+            "lowerCentroid": 32.42877348959386,
+            "massDelta": 0.0034198473282442965,
+            "adjacentDelta": 44319
+          },
+          {
+            "tick": 1833,
+            "hash": "daf6b1dbc7fb48ef0ff1e95c16786f69734d42c14a43aefb9e6121e885cce6af",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1361,
+            "topCentroid": 31.75560446118841,
+            "lowerCentroid": 32.43640579463507,
+            "massDelta": 0.005100843712334324,
+            "adjacentDelta": 45223
+          },
+          {
+            "tick": 1875,
+            "hash": "02b4a57ff672581944f2e039577724d9f1d0321a9ab7d8fadfc620fc1269ed9a",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1325,
+            "topCentroid": 31.907891778460616,
+            "lowerCentroid": 32.4458957803708,
+            "massDelta": 0.006543993571715534,
+            "adjacentDelta": 39352
+          },
+          {
+            "tick": 1917,
+            "hash": "f98d4c33b3b4ef60e0f8b77b71ae994774e7ab663b2446c09e371b62bee3f7ef",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1321,
+            "topCentroid": 32.04741255060221,
+            "lowerCentroid": 32.45613493996405,
+            "massDelta": 0.007405383688228184,
+            "adjacentDelta": 34526
+          },
+          {
+            "tick": 1958,
+            "hash": "d384a955b355f215404a4c144d5f6c22cf1514cb2595efcffb97028b210496b9",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1283,
+            "topCentroid": 32.17671731759387,
+            "lowerCentroid": 32.46790298055145,
+            "massDelta": 0.007778224186420268,
+            "adjacentDelta": 29934
+          }
+        ]
+      },
+      "negative": {
+        "frozenUnique": 1,
+        "rigidRootChanged": 418,
+        "scrambledAdjacentMax": 323111
+      }
+    },
+    {
+      "key": "moonbell-flowers-4x",
+      "projectSha256": "08a7c78c3ef9d2815c4c3589b2c7984a6722d707d1128f4f606c5aac611d4805",
+      "atlasSha256": "69623dd3d465aa58f58a8ac5751f152c46e08033864a4b98de7564340827e53e",
+      "sourceSha256": "c28a22b5e691221094303426866cf4cd65d8208dbe95baf403d63f953df7fe91",
+      "staticExact": true,
+      "actual": {
+        "unique": 48,
+        "maxRootChanged": 0,
+        "maxBorder": 0,
+        "minChanged": 16347,
+        "topSpanLogical": 3.1293046928247783,
+        "lowerSpanLogical": 0.21707911517049894,
+        "maxMassDelta": 0.008226752716655072,
+        "loopDelta": 580548,
+        "adjacentMedian": 741833,
+        "adjacentMax": 1382116,
+        "metrics": [
+          {
+            "tick": 0,
+            "hash": "148ad010cf287f485fd123b341e0f751c55d0cb10e48e5a7c583f39e152ddc72",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17424,
+            "topCentroid": 130.7623366129799,
+            "lowerCentroid": 131.91643370180412,
+            "massDelta": 0.007352637581996113,
+            "adjacentDelta": 580548
+          },
+          {
+            "tick": 42,
+            "hash": "11a39f7b568bb344eeefee553d41b010c42da0457a99142a525e5e466a9c7938",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 16886,
+            "topCentroid": 131.1948378004457,
+            "lowerCentroid": 131.96384303070275,
+            "massDelta": 0.00658083822807598,
+            "adjacentDelta": 535051
+          },
+          {
+            "tick": 83,
+            "hash": "0fb43298592766eeb810490cee765afbd5d4f8d9626a2d8e8e5bca52e2b31028",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 16597,
+            "topCentroid": 131.5970140971926,
+            "lowerCentroid": 132.01486248753696,
+            "massDelta": 0.005356271403484492,
+            "adjacentDelta": 538238
+          },
+          {
+            "tick": 125,
+            "hash": "42e163073e53f709bc3aa8f839acf4c98fec71caef5dfbae3245e120958c2b7a",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18257,
+            "topCentroid": 131.97619217386915,
+            "lowerCentroid": 132.069061039696,
+            "massDelta": 0.003740366858468458,
+            "adjacentDelta": 512188
+          },
+          {
+            "tick": 167,
+            "hash": "e7fabf4ab79f903c7a338640e835ac6ce021446e179770e7b9be0a7ff3f336d2",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 19429,
+            "topCentroid": 132.33773755656108,
+            "lowerCentroid": 132.1229468819244,
+            "massDelta": 0.0018459136426612899,
+            "adjacentDelta": 535773
+          },
+          {
+            "tick": 208,
+            "hash": "10a72865e3771b3ec3f083975696dca66bd182abc910b35645cb53d63a18b016",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 20156,
+            "topCentroid": 132.67520852351,
+            "lowerCentroid": 132.1782964877195,
+            "massDelta": 0.00019697801882401222,
+            "adjacentDelta": 542367
+          },
+          {
+            "tick": 250,
+            "hash": "173c9445a852dc85c360fa283915929958b00c5fea7cf801d000a499474838ef",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 20704,
+            "topCentroid": 132.99226613272725,
+            "lowerCentroid": 132.2327950867661,
+            "massDelta": 0.0022666570795975005,
+            "adjacentDelta": 567843
+          },
+          {
+            "tick": 292,
+            "hash": "f762531398df7be36bd30f873afc49b94cf09f45dde1648349527abfb2295797",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21140,
+            "topCentroid": 133.2792330519507,
+            "lowerCentroid": 132.28282711465366,
+            "massDelta": 0.0042166991841525725,
+            "adjacentDelta": 563527
+          },
+          {
+            "tick": 333,
+            "hash": "fa8ba5815a9579aa54a4fdd375fdcedb1c0e571bb6773997c6d24057436033cb",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21418,
+            "topCentroid": 133.51404469831758,
+            "lowerCentroid": 132.3291960334636,
+            "massDelta": 0.005879532030176771,
+            "adjacentDelta": 543979
+          },
+          {
+            "tick": 375,
+            "hash": "a14fcb32de89fe3cc2b2499bacad57324dc5efda57d2b4bf4c24e503234b54b6",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21699,
+            "topCentroid": 133.69567461032946,
+            "lowerCentroid": 132.36960930045666,
+            "massDelta": 0.0071417623409850695,
+            "adjacentDelta": 496589
+          },
+          {
+            "tick": 417,
+            "hash": "65f9333b9cc62ea42a07e2beb774c7856e525fae5dc74135635b0c939c3551f8",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21893,
+            "topCentroid": 133.8058588759072,
+            "lowerCentroid": 132.4034254075828,
+            "massDelta": 0.007963108313137068,
+            "adjacentDelta": 415071
+          },
+          {
+            "tick": 458,
+            "hash": "2ad56becef625b5ef2d96c7dad10d99396d2797212f68d0e5a942180f0853d03",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 22021,
+            "topCentroid": 133.82800424212937,
+            "lowerCentroid": 132.42887069708055,
+            "massDelta": 0.008226752716655072,
+            "adjacentDelta": 298007
+          },
+          {
+            "tick": 500,
+            "hash": "96fc32dc0e07fe7c6cc07d98b76da22e83cf0cd486301be3190d1586ece0b9f3",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 22072,
+            "topCentroid": 133.75392190754158,
+            "lowerCentroid": 132.44459331417633,
+            "massDelta": 0.007973984400065914,
+            "adjacentDelta": 186440
+          },
+          {
+            "tick": 542,
+            "hash": "7ca88bda845ff54c6d4f576f039e60554215745034d9ed39b7989beb841a311a",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 22071,
+            "topCentroid": 133.57626339186865,
+            "lowerCentroid": 132.44906614531916,
+            "massDelta": 0.007209435770765049,
+            "adjacentDelta": 211216
+          },
+          {
+            "tick": 583,
+            "hash": "a8b807771962b82e7d9b7f198e587a3e130079f78eb3125d16ec05f5271cdcf7",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21953,
+            "topCentroid": 133.28038768059974,
+            "lowerCentroid": 132.4442545926072,
+            "massDelta": 0.005946802641922266,
+            "adjacentDelta": 338035
+          },
+          {
+            "tick": 625,
+            "hash": "e38c553c523b2212ea2270b31668ddebfe83ccfe60c148968cc37013a7f39b34",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21819,
+            "topCentroid": 132.87377643240953,
+            "lowerCentroid": 132.42809416261406,
+            "massDelta": 0.0043820559872758125,
+            "adjacentDelta": 523971
+          },
+          {
+            "tick": 667,
+            "hash": "173ab57927e82a16ae76d1d98e4e7605200b035c3a9ed40a97aeddb8c0664ed3",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21616,
+            "topCentroid": 132.34634419245168,
+            "lowerCentroid": 132.40138093228785,
+            "massDelta": 0.002550643793852947,
+            "adjacentDelta": 675137
+          },
+          {
+            "tick": 708,
+            "hash": "8ba2e45ffc84765c0403e18d74c94d50e152e9256bf800c0058286dfc6651b74",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21266,
+            "topCentroid": 131.71307202238506,
+            "lowerCentroid": 132.36516333852526,
+            "massDelta": 0.0005844889679218479,
+            "adjacentDelta": 921540
+          },
+          {
+            "tick": 750,
+            "hash": "5d4b35a38a904de0e992e5a2cafaef9153f640fcf4ae8480d7d8cea404e9f19a",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 20890,
+            "topCentroid": 130.9763291298337,
+            "lowerCentroid": 132.31925482730486,
+            "massDelta": 0.0013292995135367747,
+            "adjacentDelta": 1040711
+          },
+          {
+            "tick": 792,
+            "hash": "7d526fd2d920c962cd5d6532d50329798421fda0677c9718920146a4aa93c413",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 20465,
+            "topCentroid": 130.14685593606833,
+            "lowerCentroid": 132.2654379676921,
+            "massDelta": 0.003146008848703752,
+            "adjacentDelta": 1185006
+          },
+          {
+            "tick": 833,
+            "hash": "51a88743c6841c3214a01f34b97223c92167a9bb33fb33c415287146f4955d8e",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 19657,
+            "topCentroid": 129.2406025482477,
+            "lowerCentroid": 132.20552189162842,
+            "massDelta": 0.004730493587036144,
+            "adjacentDelta": 1235063
+          },
+          {
+            "tick": 875,
+            "hash": "c9600e52207a95addcb9073bf4960d1697b2795f78d624987c4adf08dbbc44a6",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18227,
+            "topCentroid": 128.28484067794437,
+            "lowerCentroid": 132.14237133775825,
+            "massDelta": 0.0059846675371564295,
+            "adjacentDelta": 1346902
+          },
+          {
+            "tick": 917,
+            "hash": "ac32076106dded0c1f64389eec05329fc0c3e34451af2122b21d9f08a07847f9",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 16510,
+            "topCentroid": 127.2977012936053,
+            "lowerCentroid": 132.0751956350805,
+            "massDelta": 0.006831592454493163,
+            "adjacentDelta": 1345688
+          },
+          {
+            "tick": 958,
+            "hash": "cdd5a0022122d2358b104daa1ff8cb63023e2a378ebb8d805b053d2c193fc89f",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 16347,
+            "topCentroid": 126.30827939461867,
+            "lowerCentroid": 132.00824709554587,
+            "massDelta": 0.007258780979979784,
+            "adjacentDelta": 1382116
+          },
+          {
+            "tick": 1000,
+            "hash": "2026c24ffc70fe543f703d9c15af4a7290df544042dbc4a2bd5e5ebebed7306e",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17848,
+            "topCentroid": 125.34214756320928,
+            "lowerCentroid": 131.94225412845105,
+            "massDelta": 0.007238640078259473,
+            "adjacentDelta": 1324543
+          },
+          {
+            "tick": 1042,
+            "hash": "a2a777f45e49b42122f19da1584f3053ccc7685f286d09735f773887543abebe",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 19305,
+            "topCentroid": 124.42727829732344,
+            "lowerCentroid": 131.88053848011023,
+            "massDelta": 0.006752640119749742,
+            "adjacentDelta": 1286113
+          },
+          {
+            "tick": 1083,
+            "hash": "e8cd2212a292a6fac7338c7fc950feb81d4cc96df3e40abbe60dbd8d75f05cb5",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 20282,
+            "topCentroid": 123.58468629875021,
+            "lowerCentroid": 131.8206404422841,
+            "massDelta": 0.0058138726905686555,
+            "adjacentDelta": 1205342
+          },
+          {
+            "tick": 1125,
+            "hash": "90e1474ec22cecb935dde90d3615a7bc7aa9a4d9efa15b60710d3f66581a82fa",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 20927,
+            "topCentroid": 122.84884712069115,
+            "lowerCentroid": 131.7673425771881,
+            "massDelta": 0.004538752202659313,
+            "adjacentDelta": 1087224
+          },
+          {
+            "tick": 1167,
+            "hash": "f4a649c29f1db3a4014a02bddd71f0767c2c4a849b546d56a10ea28c8a7e7791",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21327,
+            "topCentroid": 122.24085234937432,
+            "lowerCentroid": 131.71894475604694,
+            "massDelta": 0.0029560801454817653,
+            "adjacentDelta": 945263
+          },
+          {
+            "tick": 1208,
+            "hash": "87c774ca6e5512bdc45005e64faa70a7353e92159b177347d148349bf6192583",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21649,
+            "topCentroid": 121.77371012358455,
+            "lowerCentroid": 131.67761933482402,
+            "massDelta": 0.001189521655598269,
+            "adjacentDelta": 741833
+          },
+          {
+            "tick": 1250,
+            "hash": "02a62976cc68ca4cadc0b46f60db2cdffd483601d8b58dfc61143e5fd0916c61",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21828,
+            "topCentroid": 121.45937013935307,
+            "lowerCentroid": 131.64463876017086,
+            "massDelta": 0.0006920413831079664,
+            "adjacentDelta": 512476
+          },
+          {
+            "tick": 1292,
+            "hash": "8f1c0b1e45798ff032be02f8380e8056ff2c381b6e816e9ad7f8a9e100dec242",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21935,
+            "topCentroid": 121.31078547083025,
+            "lowerCentroid": 131.61847930105563,
+            "massDelta": 0.002506132401051353,
+            "adjacentDelta": 343525
+          },
+          {
+            "tick": 1333,
+            "hash": "42771f40c5c1a46bb85a38975e7bad458ca27494a77ed09f459b66da0038fa0e",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21991,
+            "topCentroid": 121.3218104892479,
+            "lowerCentroid": 131.59946089798217,
+            "massDelta": 0.00417400047250549,
+            "adjacentDelta": 316651
+          },
+          {
+            "tick": 1375,
+            "hash": "9518ee58c7c13c32418398c6bbf16134333494dce28522d3a1fde2777610a688",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21992,
+            "topCentroid": 121.49475132602187,
+            "lowerCentroid": 131.58770854721342,
+            "massDelta": 0.005542776153414142,
+            "adjacentDelta": 426166
+          },
+          {
+            "tick": 1417,
+            "hash": "b0446caab2cd43a097d6f0baec929958292e2546008b489a10f8ac73e5c22386",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21926,
+            "topCentroid": 121.81176680102249,
+            "lowerCentroid": 131.58092729249896,
+            "massDelta": 0.006538743743480735,
+            "adjacentDelta": 580554
+          },
+          {
+            "tick": 1458,
+            "hash": "0f90b78ebdce710b180ed688db36f9af3b9a333d9abc396ac108e90c38116205",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21774,
+            "topCentroid": 122.25892391628184,
+            "lowerCentroid": 131.58074968463717,
+            "massDelta": 0.007039446560246132,
+            "adjacentDelta": 775702
+          },
+          {
+            "tick": 1500,
+            "hash": "6cf7c097a53f87cbffb06898a8e28381d8a91f2fa96c0fa87f2e1e14c1930ecf",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21612,
+            "topCentroid": 122.82116540237378,
+            "lowerCentroid": 131.58645768965258,
+            "massDelta": 0.00702675779216233,
+            "adjacentDelta": 891682
+          },
+          {
+            "tick": 1542,
+            "hash": "4f08a34d8dcd78aef8cc97f667181fbd5a5f9a592ade6133ffeda3ca79774849",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21374,
+            "topCentroid": 123.46873340007554,
+            "lowerCentroid": 131.5953832794854,
+            "massDelta": 0.006487787262128508,
+            "adjacentDelta": 991869
+          },
+          {
+            "tick": 1583,
+            "hash": "e07b1949440036ef3b41ff1444c5c9de905ac43b13c49f3216d2e9cad04d9643",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 21048,
+            "topCentroid": 124.1770318309498,
+            "lowerCentroid": 131.60972005194859,
+            "massDelta": 0.005429382876729116,
+            "adjacentDelta": 1043451
+          },
+          {
+            "tick": 1625,
+            "hash": "36763bcd38fba4aabb055c08b98be858f3b6a9057ad5818f24460d55179a463c",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 20761,
+            "topCentroid": 124.94171781293291,
+            "lowerCentroid": 131.62664036433347,
+            "massDelta": 0.003969570320045079,
+            "adjacentDelta": 1075196
+          },
+          {
+            "tick": 1667,
+            "hash": "32abb501553823aa1e4f1666008a5f283d1a06493c99c3e873308d6fa6765ef8",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 20426,
+            "topCentroid": 125.70649161915813,
+            "lowerCentroid": 131.64682027053266,
+            "massDelta": 0.0021826695194240298,
+            "adjacentDelta": 1025416
+          },
+          {
+            "tick": 1708,
+            "hash": "06818549cbc8a5eb7768a593e7c6be2a4dfcdfce9ade04ba27d2d232a4f852f4",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 19848,
+            "topCentroid": 126.4859350417018,
+            "lowerCentroid": 131.669097001702,
+            "massDelta": 0.00022175132794011176,
+            "adjacentDelta": 1007811
+          },
+          {
+            "tick": 1750,
+            "hash": "85242486e04efe1d397ff1ff2d94a746bb5a14b01ed8b96f4852db137a217841",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 19494,
+            "topCentroid": 127.23399619990614,
+            "lowerCentroid": 131.69556500701952,
+            "massDelta": 0.0017444034979912093,
+            "adjacentDelta": 960448
+          },
+          {
+            "tick": 1792,
+            "hash": "d8369af64e249665a3342fa1bb0a2bdf2e2dcbbffd19d6838d342e5b4c4f374d",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 19001,
+            "topCentroid": 127.94567641874659,
+            "lowerCentroid": 131.7244484973857,
+            "massDelta": 0.003652149708933794,
+            "adjacentDelta": 883526
+          },
+          {
+            "tick": 1833,
+            "hash": "5931aba4e23d1fb9a01a9edd75af2c2739509aaf147ad5b8a4de098ba77eff60",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18743,
+            "topCentroid": 128.61460473336345,
+            "lowerCentroid": 131.75594286147347,
+            "massDelta": 0.005262213392450921,
+            "adjacentDelta": 826757
+          },
+          {
+            "tick": 1875,
+            "hash": "306ec7a0e2622acc6f6e704cb00e68af7f0b9375d656e470d3979d59a4ef0c0f",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18407,
+            "topCentroid": 129.22493362480063,
+            "lowerCentroid": 131.7908568237966,
+            "massDelta": 0.006545591650065519,
+            "adjacentDelta": 749098
+          },
+          {
+            "tick": 1917,
+            "hash": "91fb331c6582a5ffbbbf12f9c85026d50853626aa55cb561b7386aa07fd229fb",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18469,
+            "topCentroid": 129.78717882420602,
+            "lowerCentroid": 131.83038556625044,
+            "massDelta": 0.007306112099022322,
+            "adjacentDelta": 708077
+          },
+          {
+            "tick": 1958,
+            "hash": "242e270faabf6435d7e589e61f1d687a8d1dba187124ba86a90e5e30467bde41",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18097,
+            "topCentroid": 130.29717848912642,
+            "lowerCentroid": 131.8715494023076,
+            "massDelta": 0.007585063587847829,
+            "adjacentDelta": 618443
+          }
+        ]
+      },
+      "negative": {
+        "frozenUnique": 1,
+        "rigidRootChanged": 5133,
+        "scrambledAdjacentMax": 6051191
+      }
+    },
+    {
+      "key": "cattail-reeds-1x",
+      "projectSha256": "86a5c73f0bd25bb7b1b3ee1123d952f50e473fc7f92562065e5c325ddbb543b8",
+      "atlasSha256": "b8387c60ae8534bd5dc52962e6e7199827ed5464b7b574a9ce612c2298d95c7e",
+      "sourceSha256": "f8cb38cefc3a8e117e426df78fa8565bd66cb78dc3a60cb141eb45774dc805f0",
+      "staticExact": true,
+      "actual": {
+        "unique": 48,
+        "maxRootChanged": 0,
+        "maxBorder": 0,
+        "minChanged": 978,
+        "topSpanLogical": 4.7528070663242055,
+        "lowerSpanLogical": 0.3564610168138742,
+        "maxMassDelta": 0.010499411501090794,
+        "loopDelta": 26896,
+        "adjacentMedian": 34002,
+        "adjacentMax": 63148,
+        "metrics": [
+          {
+            "tick": 0,
+            "hash": "ddc5cf13448b5e08691de74780e2fabe5f7966db81dd27d56199e1b91886f025",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1160,
+            "topCentroid": 29.89582456878418,
+            "lowerCentroid": 29.601907092958033,
+            "massDelta": 0.006938869983600826,
+            "adjacentDelta": 26896
+          },
+          {
+            "tick": 42,
+            "hash": "c9e829e74fb13b3705316069b7eaec3d030e5fa40f3212af7432f1e20b274b20",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1153,
+            "topCentroid": 30.100322768400446,
+            "lowerCentroid": 29.610425589774966,
+            "massDelta": 0.0084507458423414,
+            "adjacentDelta": 30694
+          },
+          {
+            "tick": 83,
+            "hash": "a510b94732b23a8ff0ba69621a9096ef0b6a60d52baeea16ae2f984a584caea7",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1154,
+            "topCentroid": 30.290380836033357,
+            "lowerCentroid": 29.62064805532428,
+            "massDelta": 0.009179598047858062,
+            "adjacentDelta": 30635
+          },
+          {
+            "tick": 125,
+            "hash": "3427d0ea1379411926a4688e599bf5f90a4a68dc0a9d496b09c94dab832c10ff",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1144,
+            "topCentroid": 30.45927957189638,
+            "lowerCentroid": 29.633815259679583,
+            "massDelta": 0.009361811099237172,
+            "adjacentDelta": 28482
+          },
+          {
+            "tick": 167,
+            "hash": "c4ac5b8059f6f4dac0e5cb3aa7ad2a48ee069e1aae3e1e9bab85c76d7e4cd80b",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1135,
+            "topCentroid": 30.62640816000426,
+            "lowerCentroid": 29.6496254904292,
+            "massDelta": 0.008859494038678362,
+            "adjacentDelta": 28817
+          },
+          {
+            "tick": 208,
+            "hash": "76ce5378660d11d335188d5ff517f59349b6be2eae84941d78801eee714cd1c5",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1112,
+            "topCentroid": 30.789844476937393,
+            "lowerCentroid": 29.66640076037883,
+            "massDelta": 0.007648023480860244,
+            "adjacentDelta": 26104
+          },
+          {
+            "tick": 250,
+            "hash": "c92dd63ac110e60286b336c9eefcea5b091a2f706bf93093a9409bfc38661d3d",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1101,
+            "topCentroid": 30.961707536677082,
+            "lowerCentroid": 29.68618104091742,
+            "massDelta": 0.0059834826331263136,
+            "adjacentDelta": 28763
+          },
+          {
+            "tick": 292,
+            "hash": "d4c40b05f5983ebeca50b4b3e0de164065727e6bdd0679dcbac73a150343be2b",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1059,
+            "topCentroid": 31.1358788676761,
+            "lowerCentroid": 29.708734572087344,
+            "massDelta": 0.0037526039229976993,
+            "adjacentDelta": 35121
+          },
+          {
+            "tick": 333,
+            "hash": "b71cb9a5ecf3cb51f549c7e223097779b6467ee2dfe8f9ca5831386286411423",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1039,
+            "topCentroid": 31.318698846847788,
+            "lowerCentroid": 29.734014435295315,
+            "massDelta": 0.0012459432972682372,
+            "adjacentDelta": 38000
+          },
+          {
+            "tick": 375,
+            "hash": "836a4336afc1b3686d1e31722407fb638091ee7c50bbd6d0622aee2b8d73f254",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1134,
+            "topCentroid": 31.49904015772543,
+            "lowerCentroid": 29.761108100785695,
+            "massDelta": 0.001354286192682963,
+            "adjacentDelta": 36390
+          },
+          {
+            "tick": 417,
+            "hash": "252d1e8657a2562fcaae69b907158936e525ae133b42ac563367c0dc5d75cc8a",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1195,
+            "topCentroid": 31.69431864965006,
+            "lowerCentroid": 29.788862559241707,
+            "massDelta": 0.003860946818412314,
+            "adjacentDelta": 35029
+          },
+          {
+            "tick": 458,
+            "hash": "883bccf3207e9a8ca94dbc03e52bc1313bb9d46f637241aa29e8efccc1185412",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1234,
+            "topCentroid": 31.87563536052719,
+            "lowerCentroid": 29.816049549854466,
+            "massDelta": 0.006136147622119781,
+            "adjacentDelta": 39665
+          },
+          {
+            "tick": 500,
+            "hash": "e98081f4145d9d7528c64443d8670ff500ddffb85fbc94a81250c01ecd118548",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1258,
+            "topCentroid": 32.05534971068927,
+            "lowerCentroid": 29.842072314434123,
+            "massDelta": 0.007953353458846957,
+            "adjacentDelta": 35495
+          },
+          {
+            "tick": 542,
+            "hash": "c9c194803e62845e871e490aac080968b0d3269287ce7e6efef6dee139764941",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1273,
+            "topCentroid": 32.22023027976972,
+            "lowerCentroid": 29.862801834272467,
+            "massDelta": 0.009105727891893567,
+            "adjacentDelta": 33341
+          },
+          {
+            "tick": 583,
+            "hash": "6e370da020d3895fb3a579e9dd9bf1f2254523b6350ec2569b2455c7215e8388",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1286,
+            "topCentroid": 32.36485159731138,
+            "lowerCentroid": 29.887927970619597,
+            "massDelta": 0.009563722858873636,
+            "adjacentDelta": 30745
+          },
+          {
+            "tick": 625,
+            "hash": "e0be1d51c50897f3d066926ed492b1d650369d71bb4701e5a93f4e9a483685ed",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1299,
+            "topCentroid": 32.47550830631582,
+            "lowerCentroid": 29.905528471799038,
+            "massDelta": 0.009539099473552026,
+            "adjacentDelta": 25063
+          },
+          {
+            "tick": 667,
+            "hash": "466bede569d95a5dd71b9aebc6053a0093621eb140dd234394b3c9acacf0f8d7",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1306,
+            "topCentroid": 32.548041091751436,
+            "lowerCentroid": 29.917928394810826,
+            "massDelta": 0.008514766644177385,
+            "adjacentDelta": 21355
+          },
+          {
+            "tick": 708,
+            "hash": "6ea364d5346639aac0b8465f1bf78eba5e304a41e5f52cb5daaf2631ba31fdcf",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1305,
+            "topCentroid": 32.57209971963325,
+            "lowerCentroid": 29.929383653341016,
+            "massDelta": 0.006958568691858069,
+            "adjacentDelta": 13706
+          },
+          {
+            "tick": 750,
+            "hash": "da4c25adf19d573660472878c629b87e2d26b34465e3268f5d09e3a0a53d2f40",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1306,
+            "topCentroid": 32.54731444816733,
+            "lowerCentroid": 29.934546317806454,
+            "massDelta": 0.004909903033108565,
+            "adjacentDelta": 13798
+          },
+          {
+            "tick": 792,
+            "hash": "17ccce88e2007402426ea1ea05b02844bc5ac3c1a8f4ba6d6250443f8796eb36",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1303,
+            "topCentroid": 32.47231586474614,
+            "lowerCentroid": 29.933760901286096,
+            "massDelta": 0.0025509827193082035,
+            "adjacentDelta": 15555
+          },
+          {
+            "tick": 833,
+            "hash": "0301156be7e3b810a644507fe9ffceed946428361065af047b353574500a513c",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1296,
+            "topCentroid": 32.33553697749196,
+            "lowerCentroid": 29.925219045031582,
+            "massDelta": 0.00004924677064299665,
+            "adjacentDelta": 20043
+          },
+          {
+            "tick": 875,
+            "hash": "d7558631f5ff996cb12e8d5e14de6ea42ae160f782c568efae252d601786518f",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1284,
+            "topCentroid": 32.14857720416732,
+            "lowerCentroid": 29.913935749112344,
+            "massDelta": 0.0026199281982084432,
+            "adjacentDelta": 31791
+          },
+          {
+            "tick": 917,
+            "hash": "2ea723b86207c5fcec94fc5b0d99da5f846e4e41438127635e7bc8eab78ed011",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1264,
+            "topCentroid": 31.90308093994778,
+            "lowerCentroid": 29.897304737951192,
+            "massDelta": 0.0049443757725586845,
+            "adjacentDelta": 47328
+          },
+          {
+            "tick": 958,
+            "hash": "99baf53d97c03b8a30dbca5a8e295d9e8d346d01845447e0a0df6bcf3b07dda3",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1245,
+            "topCentroid": 31.612682721632137,
+            "lowerCentroid": 29.8790413054564,
+            "massDelta": 0.006924095952407949,
+            "adjacentDelta": 37015
+          },
+          {
+            "tick": 1000,
+            "hash": "f7f8f42934cc471309203db6ebcaa37daa231a314de20f2b1b3364dd8f4309df",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1209,
+            "topCentroid": 31.289723581536833,
+            "lowerCentroid": 29.855464699182292,
+            "massDelta": 0.008593561477206135,
+            "adjacentDelta": 49087
+          },
+          {
+            "tick": 1042,
+            "hash": "e8672f5a0fc7c8457c82f99b06f72a91f324ad1bf87547974da98aef77e6201c",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1171,
+            "topCentroid": 30.9366695014351,
+            "lowerCentroid": 29.831086250573815,
+            "massDelta": 0.00978533332676712,
+            "adjacentDelta": 52644
+          },
+          {
+            "tick": 1083,
+            "hash": "cb7a64783a31e4b9134c35013e65584b31a5cb9701043c1da0ba820a0e4cccf3",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1122,
+            "topCentroid": 30.559776089564174,
+            "lowerCentroid": 29.802617712051674,
+            "massDelta": 0.010346746512097438,
+            "adjacentDelta": 61763
+          },
+          {
+            "tick": 1125,
+            "hash": "7a35b55bde0acf2b73f1061c3a22c78494e3b62f4554b87b29aa821407a427b8",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1047,
+            "topCentroid": 30.17350865939705,
+            "lowerCentroid": 29.77527230709103,
+            "massDelta": 0.010440315376319176,
+            "adjacentDelta": 58563
+          },
+          {
+            "tick": 1167,
+            "hash": "9df9cd66862c81ba6189f971694cc103bffac1d8feee493c9d5479016a2b02ec",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 978,
+            "topCentroid": 29.779864983856765,
+            "lowerCentroid": 29.748679540089334,
+            "massDelta": 0.009484928025844663,
+            "adjacentDelta": 58744
+          },
+          {
+            "tick": 1208,
+            "hash": "0699bd81f906f2a905789bf116b0d726264321e22c7df8dd4b996f804821b8ae",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1037,
+            "topCentroid": 29.407582180276734,
+            "lowerCentroid": 29.72297951077085,
+            "massDelta": 0.008652657601977753,
+            "adjacentDelta": 63148
+          },
+          {
+            "tick": 1250,
+            "hash": "d850265ea8942a1fa1979d9f396e8533e3ccd3175c1a17c3a93d1ff6d345e1e4",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1132,
+            "topCentroid": 29.050095571838163,
+            "lowerCentroid": 29.699759060675987,
+            "massDelta": 0.006933945306536571,
+            "adjacentDelta": 59761
+          },
+          {
+            "tick": 1292,
+            "hash": "269b506c8dd93f098dd64d8a1b33dce96c7b30f57026a5d74b0139f9587050eb",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1194,
+            "topCentroid": 28.72863259157461,
+            "lowerCentroid": 29.674703698051783,
+            "massDelta": 0.004929601741365808,
+            "adjacentDelta": 52647
+          },
+          {
+            "tick": 1333,
+            "hash": "13993f7f0f6ba313ae8a3bbb727538a7b093454a68ad7c875c2dd296afb9ddcf",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1221,
+            "topCentroid": 28.44380827314511,
+            "lowerCentroid": 29.65505320951671,
+            "massDelta": 0.0025509827193082035,
+            "adjacentDelta": 46130
+          },
+          {
+            "tick": 1375,
+            "hash": "241100f2b3c6a08958437d8eb736d401f459deef9ca469c4d1593cdf67a84ca0",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1253,
+            "topCentroid": 28.210164011368672,
+            "lowerCentroid": 29.63563226177975,
+            "massDelta": 0.00008864418715737177,
+            "adjacentDelta": 39279
+          },
+          {
+            "tick": 1417,
+            "hash": "ac986636725e667c9174f13a675fcc2734a487ea1cb9d1057a6b8ae553c8b4b2",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1263,
+            "topCentroid": 28.02317760877438,
+            "lowerCentroid": 29.6198520574843,
+            "massDelta": 0.002501735948665207,
+            "adjacentDelta": 30506
+          },
+          {
+            "tick": 1458,
+            "hash": "5202c4e44979d4cd6e15776b2714492fc3ceeeecde0de03083dff2ae2bf751f3",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1273,
+            "topCentroid": 27.89296620390567,
+            "lowerCentroid": 29.609255499153978,
+            "massDelta": 0.005033019959716167,
+            "adjacentDelta": 22950
+          },
+          {
+            "tick": 1500,
+            "hash": "dcc819213fd622e13ea4f34ea5b05c60658cce1c25eb364203be027b112032e8",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1280,
+            "topCentroid": 27.82711268502713,
+            "lowerCentroid": 29.597431819719834,
+            "massDelta": 0.0070028907854366995,
+            "adjacentDelta": 17945
+          },
+          {
+            "tick": 1542,
+            "hash": "9fc0e9a3b4ab6308f1eff24ba4fa37a0b212efbc7b5689f29839c71583027122",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1287,
+            "topCentroid": 27.819292653309045,
+            "lowerCentroid": 29.591865737294444,
+            "massDelta": 0.008751151143263858,
+            "adjacentDelta": 14249
+          },
+          {
+            "tick": 1583,
+            "hash": "b6a2d94378d34d6a487d1491168bdbd34bce2a58c012f121ea6458a00adcb077",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1287,
+            "topCentroid": 27.85945524116403,
+            "lowerCentroid": 29.584327461630878,
+            "massDelta": 0.009864128159795982,
+            "adjacentDelta": 14850
+          },
+          {
+            "tick": 1625,
+            "hash": "d7020c4d4207a3629a7aeda209adc7cfbea6f075270409d97d4552ee9f06022c",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1283,
+            "topCentroid": 27.957676202893463,
+            "lowerCentroid": 29.581577566803745,
+            "massDelta": 0.010499411501090794,
+            "adjacentDelta": 19943
+          },
+          {
+            "tick": 1667,
+            "hash": "6b308180971f03db814f673c8fb88fe992922726d81004b95930e275e56bc80e",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1281,
+            "topCentroid": 28.110576923076923,
+            "lowerCentroid": 29.578571307631094,
+            "massDelta": 0.010179307491911205,
+            "adjacentDelta": 29155
+          },
+          {
+            "tick": 1708,
+            "hash": "4cd77fbf6ad76102798dffa55e2f391a0a5aba0d3959dbf3724e775590606ac2",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1272,
+            "topCentroid": 28.28564263322884,
+            "lowerCentroid": 29.57808530099258,
+            "massDelta": 0.009130351277214954,
+            "adjacentDelta": 34141
+          },
+          {
+            "tick": 1750,
+            "hash": "61848ab8546e4b78fa37bc09d6fba2ba5f81e947841796ffe38fe1c49084fdaa",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1267,
+            "topCentroid": 28.497654113455603,
+            "lowerCentroid": 29.58063860077283,
+            "massDelta": 0.008056771677197316,
+            "adjacentDelta": 34002
+          },
+          {
+            "tick": 1792,
+            "hash": "3b912858a18f9b1253549d394a47662a7e4546d1325b0ce12028b5fcf1c74bbc",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1254,
+            "topCentroid": 28.732898693553686,
+            "lowerCentroid": 29.58208676774872,
+            "massDelta": 0.00548609024963187,
+            "adjacentDelta": 35076
+          },
+          {
+            "tick": 1833,
+            "hash": "d66e48da973ae3c892a0d3721e5550d1ef72083eadd85d92fabee398b13aa2dc",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1235,
+            "topCentroid": 28.968975872951237,
+            "lowerCentroid": 29.584142284977258,
+            "massDelta": 0.0029745049468381524,
+            "adjacentDelta": 39228
+          },
+          {
+            "tick": 1875,
+            "hash": "a0cbed7dcbcced3c3c35c68f207595b2158becdc690c86ecaa1014058ad08a7c",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1219,
+            "topCentroid": 29.218143102696324,
+            "lowerCentroid": 29.585205181751814,
+            "massDelta": 0.00024130917615083902,
+            "adjacentDelta": 40060
+          },
+          {
+            "tick": 1917,
+            "hash": "1e7b60973b8c465247e7ad8160fd3df2e2013a5bfec3a7bcc7aa1ad3eb7bac1f",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1192,
+            "topCentroid": 29.459635045942797,
+            "lowerCentroid": 29.589429513098434,
+            "massDelta": 0.0025657567505010803,
+            "adjacentDelta": 38537
+          },
+          {
+            "tick": 1958,
+            "hash": "c2c2d771d8419fdcb2c0d637c85da6094f4992c6f9d3905446f53f15a79d77e1",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 1178,
+            "topCentroid": 29.68332463465553,
+            "lowerCentroid": 29.595900887121445,
+            "massDelta": 0.004904978356044309,
+            "adjacentDelta": 27157
+          }
+        ]
+      },
+      "negative": {
+        "frozenUnique": 1,
+        "rigidRootChanged": 324,
+        "scrambledAdjacentMax": 307896
+      }
+    },
+    {
+      "key": "cattail-reeds-4x",
+      "projectSha256": "920c256fbd38ce604a3151e54b8cd9c4a4d3484dea25de413345bcf759839de3",
+      "atlasSha256": "d1d3f879be4c189f0c2aae0e3c3b9ef9e63d08086d931125efb2c555b75e098b",
+      "sourceSha256": "189d0fee51d5b3dff8592bb6eb85fdaf2bfdde6b5e96c90a2415364cceb4107d",
+      "staticExact": true,
+      "actual": {
+        "unique": 48,
+        "maxRootChanged": 0,
+        "maxBorder": 0,
+        "minChanged": 14110,
+        "topSpanLogical": 4.728765047815752,
+        "lowerSpanLogical": 0.3349197450411232,
+        "maxMassDelta": 0.01024203600157958,
+        "loopDelta": 960719,
+        "adjacentMedian": 1043044,
+        "adjacentMax": 1782600,
+        "metrics": [
+          {
+            "tick": 0,
+            "hash": "a270fe2f41d3caba2df682353680c5001f33865f4990013949d17e0527439b42",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 16264,
+            "topCentroid": 121.24835541000618,
+            "lowerCentroid": 119.71189541506989,
+            "massDelta": 0.006882283176788406,
+            "adjacentDelta": 960719
+          },
+          {
+            "tick": 42,
+            "hash": "f5e8b4c2b20a09a0a6eae5444f333e1d544b35ebb5ca9c96475a243dcf788f12",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 15974,
+            "topCentroid": 122.02066077182135,
+            "lowerCentroid": 119.74368079696985,
+            "massDelta": 0.008289322256651466,
+            "adjacentDelta": 917841
+          },
+          {
+            "tick": 83,
+            "hash": "efbe79e7ff861c781bac9a79482d80a8ed8f53a6b16cd715a0517efcb4215fc3",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 15922,
+            "topCentroid": 122.75055569738745,
+            "lowerCentroid": 119.78471065033379,
+            "massDelta": 0.00906960619861752,
+            "adjacentDelta": 897149
+          },
+          {
+            "tick": 125,
+            "hash": "1b362ec6bf7672ab79dcd76e8aba4f87321f01c66a75ca9841d106729bb33524",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 15851,
+            "topCentroid": 123.43399380752139,
+            "lowerCentroid": 119.83161039365179,
+            "massDelta": 0.009224676456542902,
+            "adjacentDelta": 928216
+          },
+          {
+            "tick": 167,
+            "hash": "bc62eae877b6da1ab7112fa89d9a56244b6f3a8bb9be6c8e957f0030a9a9cb4f",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 15790,
+            "topCentroid": 124.11063186044767,
+            "lowerCentroid": 119.8910494297603,
+            "massDelta": 0.008622276289572572,
+            "adjacentDelta": 919314
+          },
+          {
+            "tick": 208,
+            "hash": "1e7a2c8cf427664c4621b91835af8c80f0d5af8e84a7e3e91b806d973ca58385",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 15440,
+            "topCentroid": 124.77761308580754,
+            "lowerCentroid": 119.96040613661354,
+            "massDelta": 0.0073958956016464406,
+            "adjacentDelta": 963307
+          },
+          {
+            "tick": 250,
+            "hash": "a212fa4230bde48d28e13c7d618ad1ec91a6092c5cc7e1e52439023c1b21aa15",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 15198,
+            "topCentroid": 125.46100775167524,
+            "lowerCentroid": 120.03759929646982,
+            "massDelta": 0.005670392155109671,
+            "adjacentDelta": 1039190
+          },
+          {
+            "tick": 292,
+            "hash": "c0fdc21483cf11b66f0b552d2342072c867e5925cc140c89113a1caa9c58c901",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 14839,
+            "topCentroid": 126.16265482431905,
+            "lowerCentroid": 120.12622244674651,
+            "massDelta": 0.003478753062483464,
+            "adjacentDelta": 1043044
+          },
+          {
+            "tick": 333,
+            "hash": "dc0f094cd57b8bcc4e48046c99a41465b5b5c5f938e92a2f9944ca383270438f",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 14580,
+            "topCentroid": 126.89811721605594,
+            "lowerCentroid": 120.22050715393505,
+            "massDelta": 0.0010275331404872023,
+            "adjacentDelta": 1139172
+          },
+          {
+            "tick": 375,
+            "hash": "92909298cf3db09df06ca0e15e9c330d53006dedae9e320201c3f64ef28cb300",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 15898,
+            "topCentroid": 127.64854569085287,
+            "lowerCentroid": 120.31981025637313,
+            "massDelta": 0.0015127828143925992,
+            "adjacentDelta": 1200547
+          },
+          {
+            "tick": 417,
+            "hash": "d349ad5ba09909cd8354dab0dd3d2150aeb45c95699267cfdd50df9f8617f062",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 16877,
+            "topCentroid": 128.42223404220283,
+            "lowerCentroid": 120.42204361377158,
+            "massDelta": 0.003957836920964519,
+            "adjacentDelta": 1230209
+          },
+          {
+            "tick": 458,
+            "hash": "1b037d52fd83e1357cb70217960e7284869a8377e92e2777c53f9dff5906d840",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17430,
+            "topCentroid": 129.17989117020633,
+            "lowerCentroid": 120.52486360850706,
+            "massDelta": 0.006143618488937408,
+            "adjacentDelta": 1257551
+          },
+          {
+            "tick": 500,
+            "hash": "75be76003e02ccedda41dec6122f7460ff49969f45cc2ed18f9a42f656d10817",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17782,
+            "topCentroid": 129.9063892823265,
+            "lowerCentroid": 120.62378543712897,
+            "massDelta": 0.007833976787554597,
+            "adjacentDelta": 1257160
+          },
+          {
+            "tick": 542,
+            "hash": "57cd17d49eb86b6eabc07170d12f34198faea187506bd7d108315b5639086586",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18043,
+            "topCentroid": 130.574145549877,
+            "lowerCentroid": 120.71810192667793,
+            "massDelta": 0.008964787336401603,
+            "adjacentDelta": 1211542
+          },
+          {
+            "tick": 583,
+            "hash": "7dcfb2e6be228b5ccc0c729ff4e3b93faf2cf98e1502507328b38b4da2649ac5",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18273,
+            "topCentroid": 131.15290523821423,
+            "lowerCentroid": 120.7989542507979,
+            "massDelta": 0.009396702706885529,
+            "adjacentDelta": 1135545
+          },
+          {
+            "tick": 625,
+            "hash": "ac5b8dcb56f2879de9dc6ae76b1c69eea83c357ccfcdc88002fd0ec8561659a3",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18404,
+            "topCentroid": 131.59701826589892,
+            "lowerCentroid": 120.86847212156114,
+            "massDelta": 0.009203096102557318,
+            "adjacentDelta": 957769
+          },
+          {
+            "tick": 667,
+            "hash": "df2cec2159142ec560bbe191feeb612840652c2ba2549a7223007986d1bdd590",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18494,
+            "topCentroid": 131.88882940037186,
+            "lowerCentroid": 120.9224176988148,
+            "massDelta": 0.008201459386852905,
+            "adjacentDelta": 756153
+          },
+          {
+            "tick": 708,
+            "hash": "2f1dc6e5566ab8c4f9b9efe2050f2b7154f8a041fae29b9c1b28569f675e798b",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18518,
+            "topCentroid": 131.98918457102357,
+            "lowerCentroid": 120.9580268685169,
+            "massDelta": 0.006651681679913368,
+            "adjacentDelta": 488114
+          },
+          {
+            "tick": 750,
+            "hash": "fdf0f986f8a396dbf2a90ec9948ad963af76b40223243c86bc205b128b21e2c2",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18528,
+            "topCentroid": 131.88581775134844,
+            "lowerCentroid": 120.97544308385326,
+            "massDelta": 0.004619428916009527,
+            "adjacentDelta": 376708
+          },
+          {
+            "tick": 792,
+            "hash": "d82473ba49ccf6bbb37958de0dd34ad2c1e7cec07cc75c784256f56903ed115a",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18456,
+            "topCentroid": 131.5688674290333,
+            "lowerCentroid": 120.97149017828093,
+            "massDelta": 0.002309097876462385,
+            "adjacentDelta": 524747
+          },
+          {
+            "tick": 833,
+            "hash": "0aabd11f04d91d3e7583c0ced03138688935af2737c0dea9410896bcc18a8a71",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18329,
+            "topCentroid": 131.0291262455953,
+            "lowerCentroid": 120.95065908490092,
+            "massDelta": 0.0001883656612173823,
+            "adjacentDelta": 754338
+          },
+          {
+            "tick": 875,
+            "hash": "90ed8182b82a31d39ec7a026a337fe387a8752235bf593d3e4ab519941837e54",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18163,
+            "topCentroid": 130.2710168633084,
+            "lowerCentroid": 120.9070745836726,
+            "massDelta": 0.0026694897880223944,
+            "adjacentDelta": 1019451
+          },
+          {
+            "tick": 917,
+            "hash": "af1c50772ed2001a49922473f820d3bd002c3c0ca18be6a5fc6b948e73ee3fbb",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17860,
+            "topCentroid": 129.31105040674342,
+            "lowerCentroid": 120.84898443709777,
+            "massDelta": 0.004957623892041463,
+            "adjacentDelta": 1273055
+          },
+          {
+            "tick": 958,
+            "hash": "c881c89e54cbf296598253cc4ef5723a28bfae9360b3059e0c4b70440550689f",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17506,
+            "topCentroid": 128.1546290354906,
+            "lowerCentroid": 120.77692236630548,
+            "massDelta": 0.006926368757073309,
+            "adjacentDelta": 1427858
+          },
+          {
+            "tick": 1000,
+            "hash": "a953850d4b6ea7f54a33b4c5770266d4da4a55b4c88a4dfff981239ade5346a5",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17032,
+            "topCentroid": 126.85781396381059,
+            "lowerCentroid": 120.68895264946653,
+            "massDelta": 0.00848046253480983,
+            "adjacentDelta": 1581483
+          },
+          {
+            "tick": 1042,
+            "hash": "4b12d5298d72730c5d0726b105f7d7b8f1f8dedf6ac21aa38f21a3f3b148b8fa",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 16491,
+            "topCentroid": 125.43346184864684,
+            "lowerCentroid": 120.59378214676832,
+            "massDelta": 0.009465759839639487,
+            "adjacentDelta": 1701910
+          },
+          {
+            "tick": 1083,
+            "hash": "7fc1f94c9546d271089749f84a3780f0f127f24128cb2df39aca26ee5cc1e476",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 15606,
+            "topCentroid": 123.93322081162398,
+            "lowerCentroid": 120.49239297282767,
+            "massDelta": 0.009951009513544884,
+            "adjacentDelta": 1749317
+          },
+          {
+            "tick": 1125,
+            "hash": "258c4ec28b527761ddff39e7970edfe4849b9ff0a7cb69bb7f4e5dbf00355416",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 14620,
+            "topCentroid": 122.38713729753012,
+            "lowerCentroid": 120.38732640600115,
+            "massDelta": 0.009904149316319,
+            "adjacentDelta": 1769852
+          },
+          {
+            "tick": 1167,
+            "hash": "620160b3bc3ee20d76a1b5587708ce34de733e1b0f7a4195624faaa79ca81ed4",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 14110,
+            "topCentroid": 120.84357057073987,
+            "lowerCentroid": 120.28417055044977,
+            "massDelta": 0.009226217910399015,
+            "adjacentDelta": 1782600
+          },
+          {
+            "tick": 1208,
+            "hash": "1c87573cc200428da7a1028af80ec05488dae9453a25dac2720aa38a5377d652",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 14607,
+            "topCentroid": 119.35012427845193,
+            "lowerCentroid": 120.18318214044355,
+            "massDelta": 0.008054712979750578,
+            "adjacentDelta": 1719317
+          },
+          {
+            "tick": 1250,
+            "hash": "6698c4d274fb25c159990809f16d1545a60818908570f93dba303fc3c0257611",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 16014,
+            "topCentroid": 117.94428531626302,
+            "lowerCentroid": 120.08912501411469,
+            "massDelta": 0.006443277118566515,
+            "adjacentDelta": 1671019
+          },
+          {
+            "tick": 1292,
+            "hash": "13996f0547042c5592ab95bcd5673917c9e0b533b4117ad724189a03eaf01e7b",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 16869,
+            "topCentroid": 116.66212214932517,
+            "lowerCentroid": 120.0006905533952,
+            "massDelta": 0.004410099482348939,
+            "adjacentDelta": 1556309
+          },
+          {
+            "tick": 1333,
+            "hash": "51e5f8d8535e08a2d2e87f56f7f490e1c5f61fb3db483eb0745a1f14b9b5e9b8",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17342,
+            "topCentroid": 115.54257502569719,
+            "lowerCentroid": 119.92262484919596,
+            "massDelta": 0.0021040845135988917,
+            "adjacentDelta": 1405388
+          },
+          {
+            "tick": 1375,
+            "hash": "560b398c6bec1ea81e509cb8597e39d7dfc51f22dcda01ce4c5f21fcb5b829f7",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17666,
+            "topCentroid": 114.60375493082671,
+            "lowerCentroid": 119.8538900568878,
+            "massDelta": 0.00036779089006944155,
+            "adjacentDelta": 1252647
+          },
+          {
+            "tick": 1417,
+            "hash": "811f351d409473ca0681b701a21af6225b5c6d120ec971fe9fb045be11389f83",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17879,
+            "topCentroid": 113.88109802001003,
+            "lowerCentroid": 119.79485451374855,
+            "massDelta": 0.0027998967842497446,
+            "adjacentDelta": 1025026
+          },
+          {
+            "tick": 1458,
+            "hash": "8dddcd796b29669ed0bc4bc1882091ee2fc8ca756a3f7a3826e583c41416a187",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18076,
+            "topCentroid": 113.38036019175203,
+            "lowerCentroid": 119.74828671574362,
+            "massDelta": 0.005123176036188504,
+            "adjacentDelta": 749563
+          },
+          {
+            "tick": 1500,
+            "hash": "5b99587d24f3446aaea495a4d0d0e85679519d9a7336c9ffc90418dd43677ff3",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18184,
+            "topCentroid": 113.11174786500962,
+            "lowerCentroid": 119.71067999082517,
+            "massDelta": 0.007148646403125403,
+            "adjacentDelta": 492143
+          },
+          {
+            "tick": 1542,
+            "hash": "e7f41058e3f50c285276d47eab47ba3023fe35a0023ec100eaf84630e6a308f1",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18248,
+            "topCentroid": 113.07412437976056,
+            "lowerCentroid": 119.68115681491561,
+            "massDelta": 0.008778579710582823,
+            "adjacentDelta": 398061
+          },
+          {
+            "tick": 1583,
+            "hash": "2b94af5d77dcc9c427ed4607af149c638f82c2cb92f57f3dbd3c1c01fe2dbd3b",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18263,
+            "topCentroid": 113.25035192325657,
+            "lowerCentroid": 119.66181065587661,
+            "massDelta": 0.009820294226546178,
+            "adjacentDelta": 456902
+          },
+          {
+            "tick": 1625,
+            "hash": "cc1ee6bd6a5f9ec4e8014283519a69c395f785d2138f986a640757d7d6507101",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18265,
+            "topCentroid": 113.63984064256616,
+            "lowerCentroid": 119.64701279962956,
+            "massDelta": 0.01024203600157958,
+            "adjacentDelta": 671432
+          },
+          {
+            "tick": 1667,
+            "hash": "20e4a6dd24fa4336b94d8ee10b5fd34127f54bc6c4896c9a3a23bf5873933b10",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18190,
+            "topCentroid": 114.21205098307782,
+            "lowerCentroid": 119.63939043341512,
+            "massDelta": 0.009885035288503152,
+            "adjacentDelta": 877176
+          },
+          {
+            "tick": 1708,
+            "hash": "2adaf7830b41c5d2fb2e47e1ff216da7e3663546d4d0b5079aa08c3ed7070310",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 18035,
+            "topCentroid": 114.92639624468015,
+            "lowerCentroid": 119.63576410368877,
+            "massDelta": 0.008918543720718208,
+            "adjacentDelta": 996030
+          },
+          {
+            "tick": 1750,
+            "hash": "c9bd30228d4c20c8845e31840b460edc2ec97b31caaca260f9ade62070a4a5f8",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17878,
+            "topCentroid": 115.76545458644969,
+            "lowerCentroid": 119.63677465632831,
+            "massDelta": 0.0073379369366564084,
+            "adjacentDelta": 1070684
+          },
+          {
+            "tick": 1792,
+            "hash": "0afdcfd21385ba8ee27ada651b2edce02833e3de480dd0cdb042f70e6f866cfc",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17617,
+            "topCentroid": 116.67344407544799,
+            "lowerCentroid": 119.63986801250277,
+            "massDelta": 0.005187608807374122,
+            "adjacentDelta": 1117140
+          },
+          {
+            "tick": 1833,
+            "hash": "690d10eae4a3992690da63148a90177e75a29144f9dd596bff713a37769b6853",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17307,
+            "topCentroid": 117.63412457582876,
+            "lowerCentroid": 119.64653313395654,
+            "massDelta": 0.0026170803569143253,
+            "adjacentDelta": 1113216
+          },
+          {
+            "tick": 1875,
+            "hash": "df968663e4f9667a92b5eff56ab4864b830e7fe2f13112460fd36e5a95c03e81",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 17041,
+            "topCentroid": 118.59709649619094,
+            "lowerCentroid": 119.6566198418483,
+            "massDelta": 0.000025588134011544916,
+            "adjacentDelta": 1093295
+          },
+          {
+            "tick": 1917,
+            "hash": "29db1952fc7d25e0bee9ff8131616c211ac9ddde9c2272e5a82e2298f51fde61",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 16754,
+            "topCentroid": 119.51977649443226,
+            "lowerCentroid": 119.66940940961706,
+            "massDelta": 0.002597349747556099,
+            "adjacentDelta": 994763
+          },
+          {
+            "tick": 1958,
+            "hash": "cfc1b6d79261db4c30900903fe7f718045bb84cef0334b4237e29c5ffb8da02b",
+            "rootChanged": 0,
+            "border": 0,
+            "changed": 16343,
+            "topCentroid": 120.408619415092,
+            "lowerCentroid": 119.6882359349467,
+            "massDelta": 0.004962556544381047,
+            "adjacentDelta": 1000480
+          }
+        ]
+      },
+      "negative": {
+        "frozenUnique": 1,
+        "rigidRootChanged": 4509,
+        "scrambledAdjacentMax": 5611412
+      }
+    }
+  ],
+  "densityChecks": [
+    {
+      "plant": "moonbell-flowers",
+      "staticResult": {
+        "mae": 0.007963711607689945,
+        "supportMAE": 0.01775809943266645,
+        "thin": 242,
+        "missing": 0,
+        "rootMissing": 2
+      },
+      "samples": [
+        {
+          "tick": 0,
+          "mae": 0.012969073127297788,
+          "supportMAE": 0.027261358507597314,
+          "thin": 232,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 42,
+          "mae": 0.013268145392922807,
+          "supportMAE": 0.0279536735025431,
+          "thin": 236,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 83,
+          "mae": 0.014013851390165456,
+          "supportMAE": 0.02967341076558002,
+          "thin": 237,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 125,
+          "mae": 0.014612654143688734,
+          "supportMAE": 0.030921126392106972,
+          "thin": 244,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 167,
+          "mae": 0.014967615464154413,
+          "supportMAE": 0.03169882997446756,
+          "thin": 251,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 208,
+          "mae": 0.01515855976179533,
+          "supportMAE": 0.032091317938643525,
+          "thin": 259,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 250,
+          "mae": 0.01528266457950369,
+          "supportMAE": 0.03248510640916749,
+          "thin": 259,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 292,
+          "mae": 0.015250830556832129,
+          "supportMAE": 0.03222747066204144,
+          "thin": 265,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 333,
+          "mae": 0.015179383520986543,
+          "supportMAE": 0.03167746082121676,
+          "thin": 265,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 375,
+          "mae": 0.015288947610294135,
+          "supportMAE": 0.03200093867334159,
+          "thin": 270,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 417,
+          "mae": 0.015277697993259804,
+          "supportMAE": 0.031991517610178793,
+          "thin": 264,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 458,
+          "mae": 0.015313541187959571,
+          "supportMAE": 0.03210661764705878,
+          "thin": 261,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 500,
+          "mae": 0.015319465188419142,
+          "supportMAE": 0.03203698250263803,
+          "thin": 257,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 542,
+          "mae": 0.015248137829350514,
+          "supportMAE": 0.03200768730520989,
+          "thin": 261,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 583,
+          "mae": 0.01493763643152575,
+          "supportMAE": 0.031222963729803592,
+          "thin": 257,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 625,
+          "mae": 0.01422729492187503,
+          "supportMAE": 0.029783796757874476,
+          "thin": 257,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 667,
+          "mae": 0.013089707318474284,
+          "supportMAE": 0.027460336449974185,
+          "thin": 263,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 708,
+          "mae": 0.012537159639246332,
+          "supportMAE": 0.026453807025322625,
+          "thin": 265,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 750,
+          "mae": 0.01612554811963847,
+          "supportMAE": 0.03377568652223987,
+          "thin": 254,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 792,
+          "mae": 0.01819954666436881,
+          "supportMAE": 0.038498231571109355,
+          "thin": 259,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 833,
+          "mae": 0.015850351371017157,
+          "supportMAE": 0.03363470625441823,
+          "thin": 253,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 875,
+          "mae": 0.01204086004518995,
+          "supportMAE": 0.025985517781256934,
+          "thin": 248,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 917,
+          "mae": 0.012372304878982849,
+          "supportMAE": 0.026247814412389103,
+          "thin": 245,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 958,
+          "mae": 0.01381087957643998,
+          "supportMAE": 0.029469068440590933,
+          "thin": 255,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1000,
+          "mae": 0.014460724475337021,
+          "supportMAE": 0.031024055111243926,
+          "thin": 247,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1042,
+          "mae": 0.015400366689644604,
+          "supportMAE": 0.032981433667614565,
+          "thin": 244,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1083,
+          "mae": 0.015557203105851722,
+          "supportMAE": 0.03281569625305581,
+          "thin": 254,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1125,
+          "mae": 0.014816822725183833,
+          "supportMAE": 0.03158008295148326,
+          "thin": 253,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1167,
+          "mae": 0.014312744140625031,
+          "supportMAE": 0.030467202663893807,
+          "thin": 252,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1208,
+          "mae": 0.014585068646599267,
+          "supportMAE": 0.030823052531182966,
+          "thin": 254,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1250,
+          "mae": 0.01503481397441793,
+          "supportMAE": 0.031607544730003594,
+          "thin": 242,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1292,
+          "mae": 0.015376191980698554,
+          "supportMAE": 0.03242341072620722,
+          "thin": 249,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1333,
+          "mae": 0.015551458620557623,
+          "supportMAE": 0.032501667963971935,
+          "thin": 250,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1375,
+          "mae": 0.015402580710018415,
+          "supportMAE": 0.032452272000393585,
+          "thin": 254,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1417,
+          "mae": 0.015263217103247542,
+          "supportMAE": 0.031657571833764823,
+          "thin": 250,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1458,
+          "mae": 0.01585011201746325,
+          "supportMAE": 0.033085462343328195,
+          "thin": 258,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1500,
+          "mae": 0.016168272729013493,
+          "supportMAE": 0.034190868171167774,
+          "thin": 245,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1542,
+          "mae": 0.015238743202359097,
+          "supportMAE": 0.031750273869748734,
+          "thin": 248,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1583,
+          "mae": 0.01569142061121325,
+          "supportMAE": 0.032877340548234255,
+          "thin": 263,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1625,
+          "mae": 0.01784021714154409,
+          "supportMAE": 0.03761655226707994,
+          "thin": 260,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1667,
+          "mae": 0.0178816253063725,
+          "supportMAE": 0.0374948905651963,
+          "thin": 247,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1708,
+          "mae": 0.015697045419730403,
+          "supportMAE": 0.03258479488426004,
+          "thin": 245,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1750,
+          "mae": 0.013873530369178908,
+          "supportMAE": 0.029292540359992503,
+          "thin": 253,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1792,
+          "mae": 0.013817880667892184,
+          "supportMAE": 0.02922440983993341,
+          "thin": 256,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1833,
+          "mae": 0.014035692401960797,
+          "supportMAE": 0.030169425184522453,
+          "thin": 251,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1875,
+          "mae": 0.013807468788296567,
+          "supportMAE": 0.02952860467735266,
+          "thin": 245,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1917,
+          "mae": 0.01340798770680151,
+          "supportMAE": 0.028475693791893728,
+          "thin": 243,
+          "missing": 0,
+          "rootMissing": 2
+        },
+        {
+          "tick": 1958,
+          "mae": 0.013135064816942411,
+          "supportMAE": 0.027889157575075842,
+          "thin": 242,
+          "missing": 0,
+          "rootMissing": 2
+        }
+      ],
+      "negative": {
+        "tick": 375,
+        "erased": 270,
+        "mae": 0.026930506089154278,
+        "supportMAE": 0.06184062799087055,
+        "thin": 270,
+        "missing": 270,
+        "rootMissing": 2
+      }
+    },
+    {
+      "plant": "cattail-reeds",
+      "staticResult": {
+        "mae": 0.00042790431602328133,
+        "supportMAE": 0.0010678131187328282,
+        "thin": 329,
+        "missing": 0,
+        "rootMissing": 0
+      },
+      "samples": [
+        {
+          "tick": 0,
+          "mae": 0.01791663076363345,
+          "supportMAE": 0.0513717905729065,
+          "thin": 338,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 42,
+          "mae": 0.01646758434819228,
+          "supportMAE": 0.047627140880682914,
+          "thin": 343,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 83,
+          "mae": 0.015194283279718045,
+          "supportMAE": 0.044317326930772095,
+          "thin": 336,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 125,
+          "mae": 0.014114738913143287,
+          "supportMAE": 0.04090738680340535,
+          "thin": 330,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 167,
+          "mae": 0.012915338254442315,
+          "supportMAE": 0.03696608701283963,
+          "thin": 323,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 208,
+          "mae": 0.01119821585860901,
+          "supportMAE": 0.03118963400846318,
+          "thin": 316,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 250,
+          "mae": 0.009623448988970494,
+          "supportMAE": 0.026124484953425297,
+          "thin": 319,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 292,
+          "mae": 0.010109755572150627,
+          "supportMAE": 0.02695736901317881,
+          "thin": 315,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 333,
+          "mae": 0.012223187614889578,
+          "supportMAE": 0.03421813527989729,
+          "thin": 330,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 375,
+          "mae": 0.0140481387867646,
+          "supportMAE": 0.03992387915618203,
+          "thin": 331,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 417,
+          "mae": 0.01529690611596193,
+          "supportMAE": 0.04370242447261373,
+          "thin": 340,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 458,
+          "mae": 0.01539001464843743,
+          "supportMAE": 0.043968942493064204,
+          "thin": 338,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 500,
+          "mae": 0.01534878599877443,
+          "supportMAE": 0.04349030579457981,
+          "thin": 344,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 542,
+          "mae": 0.015472053079044052,
+          "supportMAE": 0.04327995031212146,
+          "thin": 342,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 583,
+          "mae": 0.015620871151194775,
+          "supportMAE": 0.04341843137254886,
+          "thin": 338,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 625,
+          "mae": 0.015979542451746247,
+          "supportMAE": 0.04446255610677992,
+          "thin": 327,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 667,
+          "mae": 0.016490981158088135,
+          "supportMAE": 0.04599587411701335,
+          "thin": 325,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 708,
+          "mae": 0.016851866479013357,
+          "supportMAE": 0.047094995256166734,
+          "thin": 323,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 750,
+          "mae": 0.017047059302236423,
+          "supportMAE": 0.04726300568849884,
+          "thin": 325,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 792,
+          "mae": 0.016791908413756045,
+          "supportMAE": 0.047034393173800926,
+          "thin": 335,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 833,
+          "mae": 0.015559177772671472,
+          "supportMAE": 0.044170903417909746,
+          "thin": 341,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 875,
+          "mae": 0.013953594132965617,
+          "supportMAE": 0.039909434982427536,
+          "thin": 334,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 917,
+          "mae": 0.01571032954197296,
+          "supportMAE": 0.04438204258976301,
+          "thin": 334,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 958,
+          "mae": 0.016337914560355316,
+          "supportMAE": 0.045193711690895505,
+          "thin": 311,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1000,
+          "mae": 0.014625998104319783,
+          "supportMAE": 0.04293821286684588,
+          "thin": 319,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1042,
+          "mae": 0.01620692832797172,
+          "supportMAE": 0.04657443926057731,
+          "thin": 338,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1083,
+          "mae": 0.013932112151501128,
+          "supportMAE": 0.0398700820197358,
+          "thin": 323,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1125,
+          "mae": 0.009961476045496229,
+          "supportMAE": 0.027765100292990605,
+          "thin": 316,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1167,
+          "mae": 0.010070561427695947,
+          "supportMAE": 0.02810497369679549,
+          "thin": 340,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1208,
+          "mae": 0.012747850605085655,
+          "supportMAE": 0.03622609537642186,
+          "thin": 322,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1250,
+          "mae": 0.014094513537836908,
+          "supportMAE": 0.04037648666023763,
+          "thin": 320,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1292,
+          "mae": 0.015532609528186192,
+          "supportMAE": 0.04403501171335943,
+          "thin": 324,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1333,
+          "mae": 0.015144378063725405,
+          "supportMAE": 0.042961122102655465,
+          "thin": 315,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1375,
+          "mae": 0.015305103975183754,
+          "supportMAE": 0.04399401178682578,
+          "thin": 348,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1417,
+          "mae": 0.015746771120557498,
+          "supportMAE": 0.04503646869375748,
+          "thin": 348,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1458,
+          "mae": 0.016244506835937426,
+          "supportMAE": 0.04599785390731391,
+          "thin": 341,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1500,
+          "mae": 0.01664075664445455,
+          "supportMAE": 0.04647879782981132,
+          "thin": 331,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1542,
+          "mae": 0.016990512025122424,
+          "supportMAE": 0.047500197659708816,
+          "thin": 336,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1583,
+          "mae": 0.017106538660385903,
+          "supportMAE": 0.04821451106589036,
+          "thin": 338,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1625,
+          "mae": 0.01657972148820455,
+          "supportMAE": 0.046503847308463915,
+          "thin": 340,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1667,
+          "mae": 0.0161691104664521,
+          "supportMAE": 0.04514674333128244,
+          "thin": 344,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1708,
+          "mae": 0.0168114755667891,
+          "supportMAE": 0.04663425047438317,
+          "thin": 331,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1750,
+          "mae": 0.016616342581954574,
+          "supportMAE": 0.04635794995964466,
+          "thin": 323,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1792,
+          "mae": 0.016426355698529318,
+          "supportMAE": 0.046722706072720145,
+          "thin": 335,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1833,
+          "mae": 0.0144796932444852,
+          "supportMAE": 0.04232944188184547,
+          "thin": 328,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1875,
+          "mae": 0.016175273820465585,
+          "supportMAE": 0.04643578352180919,
+          "thin": 334,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1917,
+          "mae": 0.01917425417432588,
+          "supportMAE": 0.05431870715765956,
+          "thin": 327,
+          "missing": 0,
+          "rootMissing": 0
+        },
+        {
+          "tick": 1958,
+          "mae": 0.0193707634420955,
+          "supportMAE": 0.05429828592621237,
+          "thin": 322,
+          "missing": 0,
+          "rootMissing": 0
+        }
+      ],
+      "negative": {
+        "tick": 375,
+        "erased": 331,
+        "mae": 0.028325099571078278,
+        "supportMAE": 0.0871219674310399,
+        "thin": 331,
+        "missing": 331,
+        "rootMissing": 0
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "layout": "grove-off",
+      "unique": 48,
+      "maxProtected": 0,
+      "maxOutside": 0,
+      "maxRoot": 0,
+      "minChanged": 9898,
+      "staticExact": true,
+      "staticSha256": "8648bc1f86ba8423589148468d0873e580014e3ef73de48d98e949cf07951375",
+      "hashes": [
+        "d1ff9f541ebfea825990fce80a1ffcac3d07d82e1a4444be10261416c1c47ab1",
+        "28a683544a7408a408453e593a9131bdff50f7bd777607f4d09c365b05aa3ade",
+        "f5b60df7716684c9397ab78e4e617ad3425d57b623551562e1e718ddb196d85e",
+        "5c58f84f48fc56003858b106864993a16b955453c6c622fd6d6c064c08794bbd",
+        "1d0cee16900179ce0c49b396a49ce9a8d18fcf84a309f0bdbf4d2db4f9c5cf7e",
+        "027bdd4270e708852179dfd6de5d4c9e0cb8a985a4fdb4c7e687e2fbf81bbf12",
+        "dc4b7c71a6f59d41b20e45710891fab821fe4fd4af2fa3399468c885d4ddb8bc",
+        "b67f90c6393cb3629107d2354d60c0e15722aa8e34a7caba8939f68673a45b4e",
+        "36c13dfc9b163f3d1181cd69c94225fb41a5df44a476779beab34931d1973f6e",
+        "105652f79212e9a3e98dfd0044e81cd86f8a0f65e904f9f41af020332c30a1f0",
+        "bc32b2bb789d031de491e6207c0eb173d8c62f88ecfa66a27f6de3df9fbb845a",
+        "2d5faedacb05b6f327724c1406370827b6fb4dfffc128c6dab5f2e0e1eaf5dca",
+        "37f9180ecba1d02c593d2244f7004f3b4e9b3ce3f3117e06f885ed55e7fcf69f",
+        "01c5b1058fd7276749d702e53e80821ce18e4b921a83f01ece4189228c5981e5",
+        "86e88ab129cbf07ae8484e2edbfd6939d49e40a699811d2f5ce2325508737045",
+        "417cf976fcdfcaf4ff27e184df35e3e86aa69eb3062444e318a4bdef0107bf25",
+        "48f9546c493ffffc27abb335b73d7098688105378504c0c26252e0cae413d3c1",
+        "54ca7c76d1e04423fa77d346a4762927f52d853e991734d2c698ca7777fed9aa",
+        "f89e947b048f3abcf4696fc65e6876c319daca80492f975a539bf50d1f4b2549",
+        "c00efd940521f0f3eff2742bbee44b5ca1d06fff1dcd97162250b9c235c54ae5",
+        "89fa3fb9ec566cc602840ea7f1d75dc98cbdba6bc0eee819b6a5b522cb534b6f",
+        "9993538b2c647692fca57d92c7eedb4aa6d150b99a7568c566e743e47ed06ed0",
+        "1c7e62453dab8ca664080861b2787155914236e8be75e169eb8880a84fcf63eb",
+        "6d4bcb012e1036b9f463f715ddb8fa6eb88fc424881308a95243be03013dd5cc",
+        "1a5a867edd773cfaf7a7638c1f18709c8bba02f5d1129f8dfb268f9cded3ba7e",
+        "004f3b197b4d07d55a56507c6aa4c9246312aa6dbcedbe4eca0d6c3ef1b14db7",
+        "30672606954a77dd54c03645e7fe1dfdfa52ae310d23b7529d06704d4be592d8",
+        "25e24e4ac8459d22f5c3f52ddd250fdd6998907ca090476a38076d5e811d2f22",
+        "1cf5dc5529abada00fd3da7aa1ec890f2885ed112099cbbb6b79de4661e94c2a",
+        "240c3127cb52c86c0196f7d14b1bf2f068af00b1a65212bd19b8aa465e18f07a",
+        "c79c42969ba8fad0935d15b8060044ddd7ceebeb04cd7947d0dc0881daa1e199",
+        "d1e5ff629f99fa00e2d2fb08f57f30e401f28c943fc26e7c161cf2cd1e9a32b1",
+        "020e21f63c479144c017b83601680854ff16e3fb2869af967339f86ff58153bf",
+        "8e5dd865f68099f72ea174112303cebaf61b720e38ccc69c2a4bdb1fff94a817",
+        "0c527cd51a3927152df70fa8d172e2d92e9a9931c5b62937150d9bf42accb983",
+        "c2a05ef7dc5f634af606de219bed27cf6f455a4c58956713e686a198f8883cc3",
+        "6418994a45a2fa1eecd94af7727743994e43ef5c3be4cb7f72bbc7ba52b0f1aa",
+        "d517ff55a2cd90b829255d99e6d4787319738f48286ff8f4b7fc291b967084f7",
+        "0b1f7c96f49132d4530dc14a082f540b331b544aaff10481914e20437b7c2dca",
+        "1912ddd32e9b9d350d5a36b9ce20a85d284ebd5d83db2cbfed4aa9c886c63843",
+        "f95f39dd085f051651329e638690bbc903c376b914ce35ba0e7692b364a094dc",
+        "bc63f17386453b2c2a401815d8a5a7d3646f2e97f6de0d4942d922e799547d42",
+        "8bcea660793fee4bf5efc533bcf9403e5b72534c171811e3006e539d191196e4",
+        "b36204221c9cbd2af07692df644c0e1422f4908bcbeaefe88666fe85f0a6e35f",
+        "c753445e0d12f899ad9e6a008324ffd3c663d909ccaf93c73f1f8608f0a54b10",
+        "6565f4320831e3a11e9cb8e5ab13423d3af4e4ffe804f8e15ab6faeb2be2153c",
+        "3be056a66867037f3b396afada22f5278cb5261273f82e4a1a024e92d8faa1ce",
+        "9882df95dd80b4ae3a572cb70af2b184d89d1dc1abb2efdc1944dd6b29bf7675"
+      ],
+      "frames": [
+        {
+          "tick": 0,
+          "hash": "d1ff9f541ebfea825990fce80a1ffcac3d07d82e1a4444be10261416c1c47ab1",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10744
+        },
+        {
+          "tick": 42,
+          "hash": "28a683544a7408a408453e593a9131bdff50f7bd777607f4d09c365b05aa3ade",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10804
+        },
+        {
+          "tick": 83,
+          "hash": "f5b60df7716684c9397ab78e4e617ad3425d57b623551562e1e718ddb196d85e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10858
+        },
+        {
+          "tick": 125,
+          "hash": "5c58f84f48fc56003858b106864993a16b955453c6c622fd6d6c064c08794bbd",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10878
+        },
+        {
+          "tick": 167,
+          "hash": "1d0cee16900179ce0c49b396a49ce9a8d18fcf84a309f0bdbf4d2db4f9c5cf7e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10916
+        },
+        {
+          "tick": 208,
+          "hash": "027bdd4270e708852179dfd6de5d4c9e0cb8a985a4fdb4c7e687e2fbf81bbf12",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10855
+        },
+        {
+          "tick": 250,
+          "hash": "dc4b7c71a6f59d41b20e45710891fab821fe4fd4af2fa3399468c885d4ddb8bc",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10818
+        },
+        {
+          "tick": 292,
+          "hash": "b67f90c6393cb3629107d2354d60c0e15722aa8e34a7caba8939f68673a45b4e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10650
+        },
+        {
+          "tick": 333,
+          "hash": "36c13dfc9b163f3d1181cd69c94225fb41a5df44a476779beab34931d1973f6e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10548
+        },
+        {
+          "tick": 375,
+          "hash": "105652f79212e9a3e98dfd0044e81cd86f8a0f65e904f9f41af020332c30a1f0",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10846
+        },
+        {
+          "tick": 417,
+          "hash": "bc32b2bb789d031de491e6207c0eb173d8c62f88ecfa66a27f6de3df9fbb845a",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11016
+        },
+        {
+          "tick": 458,
+          "hash": "2d5faedacb05b6f327724c1406370827b6fb4dfffc128c6dab5f2e0e1eaf5dca",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11072
+        },
+        {
+          "tick": 500,
+          "hash": "37f9180ecba1d02c593d2244f7004f3b4e9b3ce3f3117e06f885ed55e7fcf69f",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11022
+        },
+        {
+          "tick": 542,
+          "hash": "01c5b1058fd7276749d702e53e80821ce18e4b921a83f01ece4189228c5981e5",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10872
+        },
+        {
+          "tick": 583,
+          "hash": "86e88ab129cbf07ae8484e2edbfd6939d49e40a699811d2f5ce2325508737045",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10637
+        },
+        {
+          "tick": 625,
+          "hash": "417cf976fcdfcaf4ff27e184df35e3e86aa69eb3062444e318a4bdef0107bf25",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10181
+        },
+        {
+          "tick": 667,
+          "hash": "48f9546c493ffffc27abb335b73d7098688105378504c0c26252e0cae413d3c1",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10097
+        },
+        {
+          "tick": 708,
+          "hash": "54ca7c76d1e04423fa77d346a4762927f52d853e991734d2c698ca7777fed9aa",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10590
+        },
+        {
+          "tick": 750,
+          "hash": "f89e947b048f3abcf4696fc65e6876c319daca80492f975a539bf50d1f4b2549",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11000
+        },
+        {
+          "tick": 792,
+          "hash": "c00efd940521f0f3eff2742bbee44b5ca1d06fff1dcd97162250b9c235c54ae5",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11273
+        },
+        {
+          "tick": 833,
+          "hash": "89fa3fb9ec566cc602840ea7f1d75dc98cbdba6bc0eee819b6a5b522cb534b6f",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11424
+        },
+        {
+          "tick": 875,
+          "hash": "9993538b2c647692fca57d92c7eedb4aa6d150b99a7568c566e743e47ed06ed0",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11489
+        },
+        {
+          "tick": 917,
+          "hash": "1c7e62453dab8ca664080861b2787155914236e8be75e169eb8880a84fcf63eb",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11503
+        },
+        {
+          "tick": 958,
+          "hash": "6d4bcb012e1036b9f463f715ddb8fa6eb88fc424881308a95243be03013dd5cc",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11434
+        },
+        {
+          "tick": 1000,
+          "hash": "1a5a867edd773cfaf7a7638c1f18709c8bba02f5d1129f8dfb268f9cded3ba7e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11301
+        },
+        {
+          "tick": 1042,
+          "hash": "004f3b197b4d07d55a56507c6aa4c9246312aa6dbcedbe4eca0d6c3ef1b14db7",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11112
+        },
+        {
+          "tick": 1083,
+          "hash": "30672606954a77dd54c03645e7fe1dfdfa52ae310d23b7529d06704d4be592d8",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10828
+        },
+        {
+          "tick": 1125,
+          "hash": "25e24e4ac8459d22f5c3f52ddd250fdd6998907ca090476a38076d5e811d2f22",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10568
+        },
+        {
+          "tick": 1167,
+          "hash": "1cf5dc5529abada00fd3da7aa1ec890f2885ed112099cbbb6b79de4661e94c2a",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10336
+        },
+        {
+          "tick": 1208,
+          "hash": "240c3127cb52c86c0196f7d14b1bf2f068af00b1a65212bd19b8aa465e18f07a",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10466
+        },
+        {
+          "tick": 1250,
+          "hash": "c79c42969ba8fad0935d15b8060044ddd7ceebeb04cd7947d0dc0881daa1e199",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10808
+        },
+        {
+          "tick": 1292,
+          "hash": "d1e5ff629f99fa00e2d2fb08f57f30e401f28c943fc26e7c161cf2cd1e9a32b1",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10941
+        },
+        {
+          "tick": 1333,
+          "hash": "020e21f63c479144c017b83601680854ff16e3fb2869af967339f86ff58153bf",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10972
+        },
+        {
+          "tick": 1375,
+          "hash": "8e5dd865f68099f72ea174112303cebaf61b720e38ccc69c2a4bdb1fff94a817",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10924
+        },
+        {
+          "tick": 1417,
+          "hash": "0c527cd51a3927152df70fa8d172e2d92e9a9931c5b62937150d9bf42accb983",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10882
+        },
+        {
+          "tick": 1458,
+          "hash": "c2a05ef7dc5f634af606de219bed27cf6f455a4c58956713e686a198f8883cc3",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10813
+        },
+        {
+          "tick": 1500,
+          "hash": "6418994a45a2fa1eecd94af7727743994e43ef5c3be4cb7f72bbc7ba52b0f1aa",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10767
+        },
+        {
+          "tick": 1542,
+          "hash": "d517ff55a2cd90b829255d99e6d4787319738f48286ff8f4b7fc291b967084f7",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10783
+        },
+        {
+          "tick": 1583,
+          "hash": "0b1f7c96f49132d4530dc14a082f540b331b544aaff10481914e20437b7c2dca",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10690
+        },
+        {
+          "tick": 1625,
+          "hash": "1912ddd32e9b9d350d5a36b9ce20a85d284ebd5d83db2cbfed4aa9c886c63843",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10706
+        },
+        {
+          "tick": 1667,
+          "hash": "f95f39dd085f051651329e638690bbc903c376b914ce35ba0e7692b364a094dc",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10574
+        },
+        {
+          "tick": 1708,
+          "hash": "bc63f17386453b2c2a401815d8a5a7d3646f2e97f6de0d4942d922e799547d42",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10360
+        },
+        {
+          "tick": 1750,
+          "hash": "8bcea660793fee4bf5efc533bcf9403e5b72534c171811e3006e539d191196e4",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10101
+        },
+        {
+          "tick": 1792,
+          "hash": "b36204221c9cbd2af07692df644c0e1422f4908bcbeaefe88666fe85f0a6e35f",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 9898
+        },
+        {
+          "tick": 1833,
+          "hash": "c753445e0d12f899ad9e6a008324ffd3c663d909ccaf93c73f1f8608f0a54b10",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10277
+        },
+        {
+          "tick": 1875,
+          "hash": "6565f4320831e3a11e9cb8e5ab13423d3af4e4ffe804f8e15ab6faeb2be2153c",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10513
+        },
+        {
+          "tick": 1917,
+          "hash": "3be056a66867037f3b396afada22f5278cb5261273f82e4a1a024e92d8faa1ce",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10593
+        },
+        {
+          "tick": 1958,
+          "hash": "9882df95dd80b4ae3a572cb70af2b184d89d1dc1abb2efdc1944dd6b29bf7675",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10675
+        }
+      ]
+    },
+    {
+      "layout": "grove-on",
+      "unique": 48,
+      "maxProtected": 0,
+      "maxOutside": 0,
+      "maxRoot": 0,
+      "minChanged": 9898,
+      "staticExact": true,
+      "staticSha256": "5bf1de06eac1b659c8436e1ff3ba4bfbf239022ad2d48091d0a75764321a387a",
+      "hashes": [
+        "9bbcd39f324bcbaa4e50171e196774fb1a9e65d0f2a598bd39b8aab06d80dc57",
+        "b8679436efe9c69474c3691e6e3e2044e82085eac35c77f6576d1a1790f8fed1",
+        "4573a14e5ad4765f7b02a36a71fb116ac041f2634194bc15de953d32e37b5e1b",
+        "f3c4faf24d9cad4e471523eeda53fee08b67a427d255e0c97421e7a554adfe39",
+        "7e149f8fce0d06f9b6a39f836c34127bc7e304f3dfe5df9ab2a2afbe368cf01d",
+        "d1ca8ffdb02ebb993c7d691da04d697f849ca47bc3992d50fbd4a52fe225ca14",
+        "b23afb6859f4b2808400c78d5d257f62f3971727753b32aacc9a37e8f6ae8ae1",
+        "8edb4b1e4d8620d142c284424ed7bd049b0bf98b0a0e305da3dc86454a9d832e",
+        "feaf6dd885d4f488dc4cc5e32a8169cb673d507c672aa4a8b5996cb1b5c5f635",
+        "a497924c136c05a73bdd6a46e168e6203c5697e77efcb1364f24fb3093c6f5df",
+        "4b62a0270e979d5960bad52b463ff7d15bdfe5a035e14f0d027c96d497a5111c",
+        "2696c77210f404d18bdb90aed26931e252fc8ce8b6ed5e44524186d18a09a319",
+        "b0503cb66318c5369a913f45b37a0211075a4af7b300eeabd768eb7154f767e4",
+        "aab6e86b26e90b93831f60fd9c9b93834565ac3f513a2fe96299d2d95ccb54e3",
+        "edbf2543cd779b34510945fdbbc90133cfcab5d63980c8df8a334086b3567450",
+        "ee8d021825ad863376c772780441d296ea5bc86ceefdd4dd4787fa46a456660f",
+        "6493fb202cb5cb13786d51ae18d3cabdbf4655acb80dea421373f332a1b28d51",
+        "be7d2fbd4ec8086b9c75eda9faf95c1de4e92c569ecbefbccaac56a4f2c87076",
+        "bcb8e3000b5aa3fee517a1c6f6e3554fb57abf5ae57f93f62b9fe85e360f4e21",
+        "df28180ccc6cf3cdbbd15e442da7174df5e23cb4e33b9b618102f090c692e390",
+        "040f745f1733379a9c3ee1c91cd1cc9f09e11ca43b1688dea1546b93bab7e69e",
+        "df8565bb294d59f546fa05cbeb9e1e076055f3125275bf482e422489ff43dbd8",
+        "19d1f61c8d6b3642d42600c25127912efd0b5de1d12439afa8f335eda823653f",
+        "a459fbd1e68a053390029ec684769f83fa08e6784764eb483b1b2d9ef7bb9c7b",
+        "c1ceb6d77208e6dfee5a5c9b9196f7d887011318d061354658f4da0a1c903841",
+        "4ef94e6dd9ceb5489914d3a257afa162f227abe78838f1a24e2b258014d29f9c",
+        "e6c69041b9a8ef40139ee6b9355839d16942fd366773572548f00889f16aab4f",
+        "867c3e034655439909f2484e6449b4cf5f2a62ce53500a14903546e1a737cf3e",
+        "7f3cde47e05435882dacdfc37d04e44ff5c7a0adda8b2b7156c6d33dd26e07e1",
+        "0b470bfa72ba40dd49fd9f5367e4140fed79fd884e5ce7ef48de74c54063b610",
+        "96921607450d55b5166597c9e517eecddcae97668c3c66fbb7ecc72eca660228",
+        "69aa8ef1079024db59ea355afce8a86b870ef8dbd5ad078db7fc388eb7e071c5",
+        "0db0bef3b494d454897c2841c79745a7417faba19d75bc9a444c55b41c0076a1",
+        "3344aa1b6e5cf4013abd9b61cf337f867358a18a8be3ff2eca302a7a5e9db5df",
+        "802cda5be1f104cdd8fec466dd22104d101d64fc5295bfa14d04639370913af3",
+        "a6ef3b83882c116c18f2b203c0cc95760c936dedbaf7f139849e50d6af550aa0",
+        "ce0fac9202e375761c0b43bddd60e3fc05ca9223c930c3a4524e24bb9fda9357",
+        "fc4b9561f5395f8beb434ec52d028c2c8cb0529253a2c9a526f6a4b97c7a0faa",
+        "b32d3dc5a4d12e4fd8587994a2f09252dcae709ec82b9e6d9d898dd7d6742307",
+        "95bc8a1169dc8108b4566afd7113c42414e003ae6fe9c7cca4f0a17c2cf42323",
+        "46b3c9266fa3fd253b6f3ec0721b2f4b29ece6d4d54e8014ab30269661624a31",
+        "48778e0cc642ffde2f47a6d7f122e217604d1d4fe3d7c3e2fc745b4303e381a5",
+        "1f1802e8a99bead446c7c537dc5b67482e36b7c7231818ad310cd80bd842c42a",
+        "2ef695b0227a36b1d16501a557702d1d7ae473c76f961a6ce66d6fbf4841f184",
+        "af4ecdf1d91e47d7ca23be248a943a51075b71ab4f8f75893207d45faed8081b",
+        "fc40c269c33305979cb88aff2cb65615ab78cec0e3e4f96679437e5aa0c58c7a",
+        "26c056af4bfeea1783a7c5a536a7a5a9b6f1b829ef08e90bbe94279b4dedbc04",
+        "12b422f03ea0117a325cca54e6e62359d5f5c1e6181f8ec760eb3bc77c45740d"
+      ],
+      "frames": [
+        {
+          "tick": 0,
+          "hash": "9bbcd39f324bcbaa4e50171e196774fb1a9e65d0f2a598bd39b8aab06d80dc57",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10744
+        },
+        {
+          "tick": 42,
+          "hash": "b8679436efe9c69474c3691e6e3e2044e82085eac35c77f6576d1a1790f8fed1",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10804
+        },
+        {
+          "tick": 83,
+          "hash": "4573a14e5ad4765f7b02a36a71fb116ac041f2634194bc15de953d32e37b5e1b",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10858
+        },
+        {
+          "tick": 125,
+          "hash": "f3c4faf24d9cad4e471523eeda53fee08b67a427d255e0c97421e7a554adfe39",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10878
+        },
+        {
+          "tick": 167,
+          "hash": "7e149f8fce0d06f9b6a39f836c34127bc7e304f3dfe5df9ab2a2afbe368cf01d",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10916
+        },
+        {
+          "tick": 208,
+          "hash": "d1ca8ffdb02ebb993c7d691da04d697f849ca47bc3992d50fbd4a52fe225ca14",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10855
+        },
+        {
+          "tick": 250,
+          "hash": "b23afb6859f4b2808400c78d5d257f62f3971727753b32aacc9a37e8f6ae8ae1",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10818
+        },
+        {
+          "tick": 292,
+          "hash": "8edb4b1e4d8620d142c284424ed7bd049b0bf98b0a0e305da3dc86454a9d832e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10650
+        },
+        {
+          "tick": 333,
+          "hash": "feaf6dd885d4f488dc4cc5e32a8169cb673d507c672aa4a8b5996cb1b5c5f635",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10548
+        },
+        {
+          "tick": 375,
+          "hash": "a497924c136c05a73bdd6a46e168e6203c5697e77efcb1364f24fb3093c6f5df",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10846
+        },
+        {
+          "tick": 417,
+          "hash": "4b62a0270e979d5960bad52b463ff7d15bdfe5a035e14f0d027c96d497a5111c",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11016
+        },
+        {
+          "tick": 458,
+          "hash": "2696c77210f404d18bdb90aed26931e252fc8ce8b6ed5e44524186d18a09a319",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11072
+        },
+        {
+          "tick": 500,
+          "hash": "b0503cb66318c5369a913f45b37a0211075a4af7b300eeabd768eb7154f767e4",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11022
+        },
+        {
+          "tick": 542,
+          "hash": "aab6e86b26e90b93831f60fd9c9b93834565ac3f513a2fe96299d2d95ccb54e3",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10872
+        },
+        {
+          "tick": 583,
+          "hash": "edbf2543cd779b34510945fdbbc90133cfcab5d63980c8df8a334086b3567450",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10637
+        },
+        {
+          "tick": 625,
+          "hash": "ee8d021825ad863376c772780441d296ea5bc86ceefdd4dd4787fa46a456660f",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10181
+        },
+        {
+          "tick": 667,
+          "hash": "6493fb202cb5cb13786d51ae18d3cabdbf4655acb80dea421373f332a1b28d51",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10097
+        },
+        {
+          "tick": 708,
+          "hash": "be7d2fbd4ec8086b9c75eda9faf95c1de4e92c569ecbefbccaac56a4f2c87076",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10590
+        },
+        {
+          "tick": 750,
+          "hash": "bcb8e3000b5aa3fee517a1c6f6e3554fb57abf5ae57f93f62b9fe85e360f4e21",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11000
+        },
+        {
+          "tick": 792,
+          "hash": "df28180ccc6cf3cdbbd15e442da7174df5e23cb4e33b9b618102f090c692e390",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11273
+        },
+        {
+          "tick": 833,
+          "hash": "040f745f1733379a9c3ee1c91cd1cc9f09e11ca43b1688dea1546b93bab7e69e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11424
+        },
+        {
+          "tick": 875,
+          "hash": "df8565bb294d59f546fa05cbeb9e1e076055f3125275bf482e422489ff43dbd8",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11489
+        },
+        {
+          "tick": 917,
+          "hash": "19d1f61c8d6b3642d42600c25127912efd0b5de1d12439afa8f335eda823653f",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11503
+        },
+        {
+          "tick": 958,
+          "hash": "a459fbd1e68a053390029ec684769f83fa08e6784764eb483b1b2d9ef7bb9c7b",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11434
+        },
+        {
+          "tick": 1000,
+          "hash": "c1ceb6d77208e6dfee5a5c9b9196f7d887011318d061354658f4da0a1c903841",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11301
+        },
+        {
+          "tick": 1042,
+          "hash": "4ef94e6dd9ceb5489914d3a257afa162f227abe78838f1a24e2b258014d29f9c",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11112
+        },
+        {
+          "tick": 1083,
+          "hash": "e6c69041b9a8ef40139ee6b9355839d16942fd366773572548f00889f16aab4f",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10828
+        },
+        {
+          "tick": 1125,
+          "hash": "867c3e034655439909f2484e6449b4cf5f2a62ce53500a14903546e1a737cf3e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10568
+        },
+        {
+          "tick": 1167,
+          "hash": "7f3cde47e05435882dacdfc37d04e44ff5c7a0adda8b2b7156c6d33dd26e07e1",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10336
+        },
+        {
+          "tick": 1208,
+          "hash": "0b470bfa72ba40dd49fd9f5367e4140fed79fd884e5ce7ef48de74c54063b610",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10466
+        },
+        {
+          "tick": 1250,
+          "hash": "96921607450d55b5166597c9e517eecddcae97668c3c66fbb7ecc72eca660228",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10808
+        },
+        {
+          "tick": 1292,
+          "hash": "69aa8ef1079024db59ea355afce8a86b870ef8dbd5ad078db7fc388eb7e071c5",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10941
+        },
+        {
+          "tick": 1333,
+          "hash": "0db0bef3b494d454897c2841c79745a7417faba19d75bc9a444c55b41c0076a1",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10972
+        },
+        {
+          "tick": 1375,
+          "hash": "3344aa1b6e5cf4013abd9b61cf337f867358a18a8be3ff2eca302a7a5e9db5df",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10924
+        },
+        {
+          "tick": 1417,
+          "hash": "802cda5be1f104cdd8fec466dd22104d101d64fc5295bfa14d04639370913af3",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10882
+        },
+        {
+          "tick": 1458,
+          "hash": "a6ef3b83882c116c18f2b203c0cc95760c936dedbaf7f139849e50d6af550aa0",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10813
+        },
+        {
+          "tick": 1500,
+          "hash": "ce0fac9202e375761c0b43bddd60e3fc05ca9223c930c3a4524e24bb9fda9357",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10767
+        },
+        {
+          "tick": 1542,
+          "hash": "fc4b9561f5395f8beb434ec52d028c2c8cb0529253a2c9a526f6a4b97c7a0faa",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10783
+        },
+        {
+          "tick": 1583,
+          "hash": "b32d3dc5a4d12e4fd8587994a2f09252dcae709ec82b9e6d9d898dd7d6742307",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10690
+        },
+        {
+          "tick": 1625,
+          "hash": "95bc8a1169dc8108b4566afd7113c42414e003ae6fe9c7cca4f0a17c2cf42323",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10706
+        },
+        {
+          "tick": 1667,
+          "hash": "46b3c9266fa3fd253b6f3ec0721b2f4b29ece6d4d54e8014ab30269661624a31",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10574
+        },
+        {
+          "tick": 1708,
+          "hash": "48778e0cc642ffde2f47a6d7f122e217604d1d4fe3d7c3e2fc745b4303e381a5",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10360
+        },
+        {
+          "tick": 1750,
+          "hash": "1f1802e8a99bead446c7c537dc5b67482e36b7c7231818ad310cd80bd842c42a",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10101
+        },
+        {
+          "tick": 1792,
+          "hash": "2ef695b0227a36b1d16501a557702d1d7ae473c76f961a6ce66d6fbf4841f184",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 9898
+        },
+        {
+          "tick": 1833,
+          "hash": "af4ecdf1d91e47d7ca23be248a943a51075b71ab4f8f75893207d45faed8081b",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10277
+        },
+        {
+          "tick": 1875,
+          "hash": "fc40c269c33305979cb88aff2cb65615ab78cec0e3e4f96679437e5aa0c58c7a",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10513
+        },
+        {
+          "tick": 1917,
+          "hash": "26c056af4bfeea1783a7c5a536a7a5a9b6f1b829ef08e90bbe94279b4dedbc04",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10593
+        },
+        {
+          "tick": 1958,
+          "hash": "12b422f03ea0117a325cca54e6e62359d5f5c1e6181f8ec760eb3bc77c45740d",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10675
+        }
+      ]
+    },
+    {
+      "layout": "trail-off",
+      "unique": 48,
+      "maxProtected": 0,
+      "maxOutside": 0,
+      "maxRoot": 0,
+      "minChanged": 10119,
+      "staticExact": true,
+      "staticSha256": "6e3d1fc6f7eb60fd5c41b7a17cc163d81fcc88abad9bff076d2ccff9382b2f27",
+      "hashes": [
+        "5db6740ee87ed4a5a74f49724d10cbde378b5c84cbe1c9c1da13d557d048ac71",
+        "3cd3db4ea5e968afc35e66e11f0bbf7cb1a63eaf2b785c99386dc0e6759bc458",
+        "4ff849c0dc50944069271cb34ab3d9497f0e428e8ebd2353826178f2a8dc4053",
+        "9f5dd1f9ec3120efee049b852d20dffdb0151dee744fdffac2a06f5755d3a399",
+        "5f6d00a2e752660e920aafc8655a6027f748f3ac3c42752b298bc5a6dbf7c2db",
+        "2fb44e61feb5d98643a7f817d128a37271dea8c001f0c3ef81d7b365d8954024",
+        "2ce22e33a72ff85db13ff9b1f779b8da13db700f93132b889207ff12e6e966b4",
+        "a85512055464a82851e18e6fd15164574c7ae32130a0121eb614865520ec5fd3",
+        "4742244fa058dbdfa5e8d0eda5a7b6dc225d4cfc416f454bd76ba136bf4c4e51",
+        "7330f7cb274c7c8b2588fda3402c2707fe09406fc4bc7461ef79fe82f5494267",
+        "3ff1da774b10411d9d01bdac36f806098e5300914535a0320b1b8d9bde34eb59",
+        "17f3a4847a1c97f2018d4087676770e99e49d79768139e14b433b61c3488ad6c",
+        "48af8611bce219ad796cefb72437a25ceceff1a4ee0b71d0056adb40bd68bf82",
+        "77b5ccfc99d0cdf82a3586ddead3ca4a346b6d497461ab11a499237c523419ec",
+        "8732424241bd4dde74620498e9e746bf82f26c8fcbc4fdb6f83a0451b06d231c",
+        "21acbc5e25ceac30b62d2a40657e133d5dc1cef49ab88da893ce8c586f63db49",
+        "a6e7c969bef457810fdc4178e553a8a3efa5863f8c267163dc2f49e8c0643ed5",
+        "b86652410e72020e4a24dfc482fc6ae3b9206741fc63fc3b602f1a99db55bf9d",
+        "7c3e5a6293a4347d530f60148402bc29508e5d4ef1d97b0e619f7d1382de8cf0",
+        "66d7797b362e40425f27f77fbac15abd8b336ef6fb0ee37e1643acad09a824ff",
+        "4fe92bea9afa2ee178762297ecd7a9df38f78df3270a6b567a9a26f3ea486c49",
+        "40d029e04552f1ce41a6af0d1c5b00ab09448b9468bd031fe43f15601e2fdb5a",
+        "9d8095f7444bf318c69a34b247918b5e33fa23a35cba273c2b74f5ac55449fa2",
+        "e9676b982b5599c26b0ab0ceebe8a600fbc7e2b3b506efba6d8e58b0a95574c6",
+        "936727061f0c7fb5256f07e7c836c5480241c56ca07cc1b5e6eb30de38655a07",
+        "3bf46bd94ec5636bd75f4a2195c1c5ab4ed9c4e1e3e1c96be1edddcd21679d3e",
+        "a0d9b55563f395a969ab8ab139af3a05d5b746d8e7829adb7a93713933076884",
+        "c98cc29eb6a8b9a94bf2133f5c315ea4a5c28c01e5ea70a831cb6544f072e30a",
+        "f53d7c2b4bc026b4d756e8786d26c61f55e86c2afa9ee25c5910e407126ff9dd",
+        "1d68f2d5c40880bd2335d55dd4648ddedd2e7465cd879a14cf585d818435f153",
+        "89f05272588a57e8e791dcfa8f998735ea23f7f97359a3ea6dc6e1be6c1fd920",
+        "309ee8ffedc42787312f2aaf5bf9d36dd26b688d8546991567c8bdb572dda55f",
+        "39967036110b44843e59a0afcfdf09ae74d12a0ccd3dffa517679b34e0f5189e",
+        "a6374a3cef6fe56b6ca663df29a3a0e16996474222541ad79ce683b97e32559f",
+        "751fbd6abeeda1e4902c002878cd2d743ecea99fbd47f2f805fda1211d559e95",
+        "06c7b2ea4d6ee464e1404bb93bcad83e23b6fe3899f47e555e7f91f3746099f2",
+        "c6792e593760ccae963732e9f270618b43a37cce6e0c62eb111af22fba7bc0ef",
+        "474066128df34f2d404e1e5279780f31fcac14febe2b78bd3066d927bc266fd0",
+        "30c088078f3540dd533ce3385f4a6cec5098fc761735aa42bdf0036e6ad93401",
+        "b9277bc25067299e914eed05aaf2e2156062ffc400c9db72afe413418f1bb424",
+        "cc8518cbf400da68600f4dc0f58e14741b7f5ab862a063184ca9eb6b2d5da119",
+        "658993837e14bf6147a92b72814c0ddc3c4f0e2684d208c3774d5daac6e112f7",
+        "949960a18e6ad709ecc6983d04854fd915be8cd66783dccb4847a6f82b88c38b",
+        "003f7398a75745f3a2942adeccf3aae842a3bb33db2bebb6b77e839c248f1385",
+        "3f621dcc99c2dc238d575380151a6bef50b6b527220800e8e73970d1ee6a7d36",
+        "3383afc40a9ec5f840c373469021a716126c2a464a498d219dea8e2da21fe194",
+        "6bbbf8f6cb118942e52cd38df7c20a4e617a93a24ff8c403871773f898597403",
+        "2e1d450566ce227fc355aefccf1f10ba9a0ac473dfe1194693c306f31c09441a"
+      ],
+      "frames": [
+        {
+          "tick": 0,
+          "hash": "5db6740ee87ed4a5a74f49724d10cbde378b5c84cbe1c9c1da13d557d048ac71",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10975
+        },
+        {
+          "tick": 42,
+          "hash": "3cd3db4ea5e968afc35e66e11f0bbf7cb1a63eaf2b785c99386dc0e6759bc458",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11024
+        },
+        {
+          "tick": 83,
+          "hash": "4ff849c0dc50944069271cb34ab3d9497f0e428e8ebd2353826178f2a8dc4053",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11097
+        },
+        {
+          "tick": 125,
+          "hash": "9f5dd1f9ec3120efee049b852d20dffdb0151dee744fdffac2a06f5755d3a399",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11119
+        },
+        {
+          "tick": 167,
+          "hash": "5f6d00a2e752660e920aafc8655a6027f748f3ac3c42752b298bc5a6dbf7c2db",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11152
+        },
+        {
+          "tick": 208,
+          "hash": "2fb44e61feb5d98643a7f817d128a37271dea8c001f0c3ef81d7b365d8954024",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11106
+        },
+        {
+          "tick": 250,
+          "hash": "2ce22e33a72ff85db13ff9b1f779b8da13db700f93132b889207ff12e6e966b4",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11081
+        },
+        {
+          "tick": 292,
+          "hash": "a85512055464a82851e18e6fd15164574c7ae32130a0121eb614865520ec5fd3",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10916
+        },
+        {
+          "tick": 333,
+          "hash": "4742244fa058dbdfa5e8d0eda5a7b6dc225d4cfc416f454bd76ba136bf4c4e51",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10787
+        },
+        {
+          "tick": 375,
+          "hash": "7330f7cb274c7c8b2588fda3402c2707fe09406fc4bc7461ef79fe82f5494267",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11100
+        },
+        {
+          "tick": 417,
+          "hash": "3ff1da774b10411d9d01bdac36f806098e5300914535a0320b1b8d9bde34eb59",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11255
+        },
+        {
+          "tick": 458,
+          "hash": "17f3a4847a1c97f2018d4087676770e99e49d79768139e14b433b61c3488ad6c",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11285
+        },
+        {
+          "tick": 500,
+          "hash": "48af8611bce219ad796cefb72437a25ceceff1a4ee0b71d0056adb40bd68bf82",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11245
+        },
+        {
+          "tick": 542,
+          "hash": "77b5ccfc99d0cdf82a3586ddead3ca4a346b6d497461ab11a499237c523419ec",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11074
+        },
+        {
+          "tick": 583,
+          "hash": "8732424241bd4dde74620498e9e746bf82f26c8fcbc4fdb6f83a0451b06d231c",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10835
+        },
+        {
+          "tick": 625,
+          "hash": "21acbc5e25ceac30b62d2a40657e133d5dc1cef49ab88da893ce8c586f63db49",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10382
+        },
+        {
+          "tick": 667,
+          "hash": "a6e7c969bef457810fdc4178e553a8a3efa5863f8c267163dc2f49e8c0643ed5",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10319
+        },
+        {
+          "tick": 708,
+          "hash": "b86652410e72020e4a24dfc482fc6ae3b9206741fc63fc3b602f1a99db55bf9d",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10789
+        },
+        {
+          "tick": 750,
+          "hash": "7c3e5a6293a4347d530f60148402bc29508e5d4ef1d97b0e619f7d1382de8cf0",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11208
+        },
+        {
+          "tick": 792,
+          "hash": "66d7797b362e40425f27f77fbac15abd8b336ef6fb0ee37e1643acad09a824ff",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11472
+        },
+        {
+          "tick": 833,
+          "hash": "4fe92bea9afa2ee178762297ecd7a9df38f78df3270a6b567a9a26f3ea486c49",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11599
+        },
+        {
+          "tick": 875,
+          "hash": "40d029e04552f1ce41a6af0d1c5b00ab09448b9468bd031fe43f15601e2fdb5a",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11667
+        },
+        {
+          "tick": 917,
+          "hash": "9d8095f7444bf318c69a34b247918b5e33fa23a35cba273c2b74f5ac55449fa2",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11675
+        },
+        {
+          "tick": 958,
+          "hash": "e9676b982b5599c26b0ab0ceebe8a600fbc7e2b3b506efba6d8e58b0a95574c6",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11617
+        },
+        {
+          "tick": 1000,
+          "hash": "936727061f0c7fb5256f07e7c836c5480241c56ca07cc1b5e6eb30de38655a07",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11487
+        },
+        {
+          "tick": 1042,
+          "hash": "3bf46bd94ec5636bd75f4a2195c1c5ab4ed9c4e1e3e1c96be1edddcd21679d3e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11328
+        },
+        {
+          "tick": 1083,
+          "hash": "a0d9b55563f395a969ab8ab139af3a05d5b746d8e7829adb7a93713933076884",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11053
+        },
+        {
+          "tick": 1125,
+          "hash": "c98cc29eb6a8b9a94bf2133f5c315ea4a5c28c01e5ea70a831cb6544f072e30a",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10789
+        },
+        {
+          "tick": 1167,
+          "hash": "f53d7c2b4bc026b4d756e8786d26c61f55e86c2afa9ee25c5910e407126ff9dd",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10569
+        },
+        {
+          "tick": 1208,
+          "hash": "1d68f2d5c40880bd2335d55dd4648ddedd2e7465cd879a14cf585d818435f153",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10675
+        },
+        {
+          "tick": 1250,
+          "hash": "89f05272588a57e8e791dcfa8f998735ea23f7f97359a3ea6dc6e1be6c1fd920",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11004
+        },
+        {
+          "tick": 1292,
+          "hash": "309ee8ffedc42787312f2aaf5bf9d36dd26b688d8546991567c8bdb572dda55f",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11169
+        },
+        {
+          "tick": 1333,
+          "hash": "39967036110b44843e59a0afcfdf09ae74d12a0ccd3dffa517679b34e0f5189e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11202
+        },
+        {
+          "tick": 1375,
+          "hash": "a6374a3cef6fe56b6ca663df29a3a0e16996474222541ad79ce683b97e32559f",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11136
+        },
+        {
+          "tick": 1417,
+          "hash": "751fbd6abeeda1e4902c002878cd2d743ecea99fbd47f2f805fda1211d559e95",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11101
+        },
+        {
+          "tick": 1458,
+          "hash": "06c7b2ea4d6ee464e1404bb93bcad83e23b6fe3899f47e555e7f91f3746099f2",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11043
+        },
+        {
+          "tick": 1500,
+          "hash": "c6792e593760ccae963732e9f270618b43a37cce6e0c62eb111af22fba7bc0ef",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10988
+        },
+        {
+          "tick": 1542,
+          "hash": "474066128df34f2d404e1e5279780f31fcac14febe2b78bd3066d927bc266fd0",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10975
+        },
+        {
+          "tick": 1583,
+          "hash": "30c088078f3540dd533ce3385f4a6cec5098fc761735aa42bdf0036e6ad93401",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10904
+        },
+        {
+          "tick": 1625,
+          "hash": "b9277bc25067299e914eed05aaf2e2156062ffc400c9db72afe413418f1bb424",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10903
+        },
+        {
+          "tick": 1667,
+          "hash": "cc8518cbf400da68600f4dc0f58e14741b7f5ab862a063184ca9eb6b2d5da119",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10777
+        },
+        {
+          "tick": 1708,
+          "hash": "658993837e14bf6147a92b72814c0ddc3c4f0e2684d208c3774d5daac6e112f7",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10565
+        },
+        {
+          "tick": 1750,
+          "hash": "949960a18e6ad709ecc6983d04854fd915be8cd66783dccb4847a6f82b88c38b",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10331
+        },
+        {
+          "tick": 1792,
+          "hash": "003f7398a75745f3a2942adeccf3aae842a3bb33db2bebb6b77e839c248f1385",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10119
+        },
+        {
+          "tick": 1833,
+          "hash": "3f621dcc99c2dc238d575380151a6bef50b6b527220800e8e73970d1ee6a7d36",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10498
+        },
+        {
+          "tick": 1875,
+          "hash": "3383afc40a9ec5f840c373469021a716126c2a464a498d219dea8e2da21fe194",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10722
+        },
+        {
+          "tick": 1917,
+          "hash": "6bbbf8f6cb118942e52cd38df7c20a4e617a93a24ff8c403871773f898597403",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10827
+        },
+        {
+          "tick": 1958,
+          "hash": "2e1d450566ce227fc355aefccf1f10ba9a0ac473dfe1194693c306f31c09441a",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10903
+        }
+      ]
+    },
+    {
+      "layout": "trail-on",
+      "unique": 48,
+      "maxProtected": 0,
+      "maxOutside": 0,
+      "maxRoot": 0,
+      "minChanged": 10119,
+      "staticExact": true,
+      "staticSha256": "30382a3b8aea82e58fbe937f255e28d164a627f95f3143fed41bd804a37870a8",
+      "hashes": [
+        "85bd6b1937fc60a895ede7b6b03be5c77d3d6a6181db32b9ea0e0c1d2856343e",
+        "cbe592304f51d0f7a9f76a66ae452a44c4d96880ddab8c01584e956679d99967",
+        "6a3269996c1a0869b1e14d500b503f778b461f9a2c23a3d184159faacc649d88",
+        "b6f2baadd07e568644b704dd6bb0e59742345c79f05a5f41ad56ded79ebd0973",
+        "8dbef5bb6652afba6e92b312ca5775130ad12968395673dc2a57325bbcc2a9da",
+        "587ce6c2b96861408e947d1e992c578b69c715ea87953e9d4a63f7583d464976",
+        "d60e997ababbca40bfd5eba0365fc516ea9ff538785f90ae7847f779252c022d",
+        "b7fd8088b04774f6ff3168de6a20094dc3364eb259159a8c060f022a2b9dca0c",
+        "f4e7db8ab99f6dbe0faa691954e58db8bbef4194127cd2d87f918fcd33fd6396",
+        "036bfa3913d4ac6c3cf7b18ec8c975c3bef25cab31093a616551d622742b6043",
+        "d666878b42c34f6805240873b9f27a61469eb1e56a1409fa8ba3e28f1d15b208",
+        "4bfd570e300951c6cb09a7a4eccc11c1f4a26880f9e55115c983654c4b9b7660",
+        "2f95c6a1022f4c4a728570fd6c25960e63b5abfe5374b397a58b5de0f4005aed",
+        "e7bef72731929ddbf0eb09eb65a6718fcbf9ef0947f9add7bc3cda9bcba4a7ec",
+        "2e28e9142d7dbbe71bed79d0b6c9c8ecb6896d4439397ca79c6c2073c7aabd45",
+        "ba3316975f97e82967131c37736a4b367bf995cacd60d9b95a60dc9886ce60b6",
+        "e414d9688a0427444e1a69c179c07d1265eb4b8ec3bbb6e230aa603349eabfec",
+        "b1ef90ae48084e73351073725aa4b0c5ceac5447a42fac38b50f54bcd6c3431e",
+        "6ba1e7838ca3dbf5271f2db9df9e35793dd9e1967576dbcc10cb0e21e77822bd",
+        "492a87217d78a3a8fe2ed7b993cfc1bd0b733ca364c1d0d74a0a34f949e0d002",
+        "a51cc5da65953604ef72257348ebbcc0fe0da23f6efe7304a6118cdcb7303a70",
+        "37c59e8b11be5d66fea6b671147258c986e6aef2d3627cb141edef9e31e4204f",
+        "154db98a304a8667e7e38e30f62827f0b332bb5ea8389d72e2c5a1aaf3d31780",
+        "e0cb2f1438e63cfc5ed83d3a41084ea8fa26ddd9d37959b1ec69402b246586c4",
+        "8e2fad145a7619d68e9634909c09031c50c1e10e851dda5a6e0a77c1227600fb",
+        "662a6b8b63cc73d235d3c2721a2a27ca9b6e33778e646135dc2585c74e40617e",
+        "d975d3d6936be4f812d303a64e87452fa02f4c7d6a7eeda683ac6b88ffdb7669",
+        "0293286a32bfce62106d0a2cc4588caab886f031a0e14e32d4451bc54ffaa224",
+        "bbd78dabcc621e381175a0ef67175f334f67891ecc18e4e1c4c53827b3c4629c",
+        "beb38ac10c6c3f92fcd5bf4d5fd0eddbc59d4490a9a8ea2bb448f5c53ffb1c1f",
+        "76e8fbe106ce08fa767ddc530bd289811efcbfaa0f8cb7f1006fa46d53bd1810",
+        "8a2e5518c97648d25ca39a99f33da409dd0f137bbed894e8552fc721f5654347",
+        "663577b96b49a48bd9307724be9b4f0cce1ff430d88fb1805b582a3cc9a241aa",
+        "4e3bcc7142653317702abfb6d633edc42eed81bf58bf304716ee4c52e7d27261",
+        "927903a88702a023c9a58e80800ea7474fee9defbbda7e7872a84807eb785b42",
+        "c2113684657718a36e079449d6a96d7d1648087ac8f4cc525c4c4e663c5fb40e",
+        "57333e3da347d67b78c85ceea4d124d434e2601d0760a47f613a3d5da6139a42",
+        "9b4027f1d0e20051fe42f8cc7d72d2f8c462d70e5dfcc1bfd132c65e7624c369",
+        "7bce334ce17f998092b727a2aa9bdccc0bc7727d2224ba46c90b643adf052b03",
+        "98b089561c34223a2d7a102e66e8a69ed183f65dd638aa0d26fc8e9a7df25025",
+        "6fb126955bff60e607e92da791029d8f977a45bb3094b4cbff5788ca551b0352",
+        "d90ff0c0095a9e15140b5b2c63747475f5ae3e9501f4de811465996d00d754d2",
+        "8b82e018b1952aac3486387ee72a9376f45e2ab943a4bafccdbe9cecc39a1968",
+        "85e651461170848fea5590499286250a32e4457ad653509c6948e8d257a42bd3",
+        "08a9442bc4d47026560e57623d62379fa24a223bdf0df783a6ed74590fa3f158",
+        "b0ab7c8d637b9a1e8dea466300fbc798eda0af2902f5bf7dcbbf7e167d56171a",
+        "6a6a9bae5812f1edcb7dfcb3d077c39513dff853361da75f039f3f6484be5c6f",
+        "4a89aec9c8781a4904373b0468b49b6b2f0d6acd133b173bf66c09829c2f502d"
+      ],
+      "frames": [
+        {
+          "tick": 0,
+          "hash": "85bd6b1937fc60a895ede7b6b03be5c77d3d6a6181db32b9ea0e0c1d2856343e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10975
+        },
+        {
+          "tick": 42,
+          "hash": "cbe592304f51d0f7a9f76a66ae452a44c4d96880ddab8c01584e956679d99967",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11024
+        },
+        {
+          "tick": 83,
+          "hash": "6a3269996c1a0869b1e14d500b503f778b461f9a2c23a3d184159faacc649d88",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11097
+        },
+        {
+          "tick": 125,
+          "hash": "b6f2baadd07e568644b704dd6bb0e59742345c79f05a5f41ad56ded79ebd0973",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11119
+        },
+        {
+          "tick": 167,
+          "hash": "8dbef5bb6652afba6e92b312ca5775130ad12968395673dc2a57325bbcc2a9da",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11152
+        },
+        {
+          "tick": 208,
+          "hash": "587ce6c2b96861408e947d1e992c578b69c715ea87953e9d4a63f7583d464976",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11106
+        },
+        {
+          "tick": 250,
+          "hash": "d60e997ababbca40bfd5eba0365fc516ea9ff538785f90ae7847f779252c022d",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11081
+        },
+        {
+          "tick": 292,
+          "hash": "b7fd8088b04774f6ff3168de6a20094dc3364eb259159a8c060f022a2b9dca0c",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10916
+        },
+        {
+          "tick": 333,
+          "hash": "f4e7db8ab99f6dbe0faa691954e58db8bbef4194127cd2d87f918fcd33fd6396",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10788
+        },
+        {
+          "tick": 375,
+          "hash": "036bfa3913d4ac6c3cf7b18ec8c975c3bef25cab31093a616551d622742b6043",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11100
+        },
+        {
+          "tick": 417,
+          "hash": "d666878b42c34f6805240873b9f27a61469eb1e56a1409fa8ba3e28f1d15b208",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11255
+        },
+        {
+          "tick": 458,
+          "hash": "4bfd570e300951c6cb09a7a4eccc11c1f4a26880f9e55115c983654c4b9b7660",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11285
+        },
+        {
+          "tick": 500,
+          "hash": "2f95c6a1022f4c4a728570fd6c25960e63b5abfe5374b397a58b5de0f4005aed",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11245
+        },
+        {
+          "tick": 542,
+          "hash": "e7bef72731929ddbf0eb09eb65a6718fcbf9ef0947f9add7bc3cda9bcba4a7ec",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11075
+        },
+        {
+          "tick": 583,
+          "hash": "2e28e9142d7dbbe71bed79d0b6c9c8ecb6896d4439397ca79c6c2073c7aabd45",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10835
+        },
+        {
+          "tick": 625,
+          "hash": "ba3316975f97e82967131c37736a4b367bf995cacd60d9b95a60dc9886ce60b6",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10382
+        },
+        {
+          "tick": 667,
+          "hash": "e414d9688a0427444e1a69c179c07d1265eb4b8ec3bbb6e230aa603349eabfec",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10319
+        },
+        {
+          "tick": 708,
+          "hash": "b1ef90ae48084e73351073725aa4b0c5ceac5447a42fac38b50f54bcd6c3431e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10789
+        },
+        {
+          "tick": 750,
+          "hash": "6ba1e7838ca3dbf5271f2db9df9e35793dd9e1967576dbcc10cb0e21e77822bd",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11208
+        },
+        {
+          "tick": 792,
+          "hash": "492a87217d78a3a8fe2ed7b993cfc1bd0b733ca364c1d0d74a0a34f949e0d002",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11472
+        },
+        {
+          "tick": 833,
+          "hash": "a51cc5da65953604ef72257348ebbcc0fe0da23f6efe7304a6118cdcb7303a70",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11599
+        },
+        {
+          "tick": 875,
+          "hash": "37c59e8b11be5d66fea6b671147258c986e6aef2d3627cb141edef9e31e4204f",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11667
+        },
+        {
+          "tick": 917,
+          "hash": "154db98a304a8667e7e38e30f62827f0b332bb5ea8389d72e2c5a1aaf3d31780",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11675
+        },
+        {
+          "tick": 958,
+          "hash": "e0cb2f1438e63cfc5ed83d3a41084ea8fa26ddd9d37959b1ec69402b246586c4",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11617
+        },
+        {
+          "tick": 1000,
+          "hash": "8e2fad145a7619d68e9634909c09031c50c1e10e851dda5a6e0a77c1227600fb",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11487
+        },
+        {
+          "tick": 1042,
+          "hash": "662a6b8b63cc73d235d3c2721a2a27ca9b6e33778e646135dc2585c74e40617e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11328
+        },
+        {
+          "tick": 1083,
+          "hash": "d975d3d6936be4f812d303a64e87452fa02f4c7d6a7eeda683ac6b88ffdb7669",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11053
+        },
+        {
+          "tick": 1125,
+          "hash": "0293286a32bfce62106d0a2cc4588caab886f031a0e14e32d4451bc54ffaa224",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10789
+        },
+        {
+          "tick": 1167,
+          "hash": "bbd78dabcc621e381175a0ef67175f334f67891ecc18e4e1c4c53827b3c4629c",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10569
+        },
+        {
+          "tick": 1208,
+          "hash": "beb38ac10c6c3f92fcd5bf4d5fd0eddbc59d4490a9a8ea2bb448f5c53ffb1c1f",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10675
+        },
+        {
+          "tick": 1250,
+          "hash": "76e8fbe106ce08fa767ddc530bd289811efcbfaa0f8cb7f1006fa46d53bd1810",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11004
+        },
+        {
+          "tick": 1292,
+          "hash": "8a2e5518c97648d25ca39a99f33da409dd0f137bbed894e8552fc721f5654347",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11169
+        },
+        {
+          "tick": 1333,
+          "hash": "663577b96b49a48bd9307724be9b4f0cce1ff430d88fb1805b582a3cc9a241aa",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11202
+        },
+        {
+          "tick": 1375,
+          "hash": "4e3bcc7142653317702abfb6d633edc42eed81bf58bf304716ee4c52e7d27261",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11136
+        },
+        {
+          "tick": 1417,
+          "hash": "927903a88702a023c9a58e80800ea7474fee9defbbda7e7872a84807eb785b42",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11101
+        },
+        {
+          "tick": 1458,
+          "hash": "c2113684657718a36e079449d6a96d7d1648087ac8f4cc525c4c4e663c5fb40e",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 11043
+        },
+        {
+          "tick": 1500,
+          "hash": "57333e3da347d67b78c85ceea4d124d434e2601d0760a47f613a3d5da6139a42",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10988
+        },
+        {
+          "tick": 1542,
+          "hash": "9b4027f1d0e20051fe42f8cc7d72d2f8c462d70e5dfcc1bfd132c65e7624c369",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10975
+        },
+        {
+          "tick": 1583,
+          "hash": "7bce334ce17f998092b727a2aa9bdccc0bc7727d2224ba46c90b643adf052b03",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10904
+        },
+        {
+          "tick": 1625,
+          "hash": "98b089561c34223a2d7a102e66e8a69ed183f65dd638aa0d26fc8e9a7df25025",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10903
+        },
+        {
+          "tick": 1667,
+          "hash": "6fb126955bff60e607e92da791029d8f977a45bb3094b4cbff5788ca551b0352",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10777
+        },
+        {
+          "tick": 1708,
+          "hash": "d90ff0c0095a9e15140b5b2c63747475f5ae3e9501f4de811465996d00d754d2",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10565
+        },
+        {
+          "tick": 1750,
+          "hash": "8b82e018b1952aac3486387ee72a9376f45e2ab943a4bafccdbe9cecc39a1968",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10331
+        },
+        {
+          "tick": 1792,
+          "hash": "85e651461170848fea5590499286250a32e4457ad653509c6948e8d257a42bd3",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10119
+        },
+        {
+          "tick": 1833,
+          "hash": "08a9442bc4d47026560e57623d62379fa24a223bdf0df783a6ed74590fa3f158",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10498
+        },
+        {
+          "tick": 1875,
+          "hash": "b0ab7c8d637b9a1e8dea466300fbc798eda0af2902f5bf7dcbbf7e167d56171a",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10722
+        },
+        {
+          "tick": 1917,
+          "hash": "6a6a9bae5812f1edcb7dfcb3d077c39513dff853361da75f039f3f6484be5c6f",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10827
+        },
+        {
+          "tick": 1958,
+          "hash": "4a89aec9c8781a4904373b0468b49b6b2f0d6acd133b173bf66c09829c2f502d",
+          "protectedPx": 0,
+          "outside": 0,
+          "rootPx": 0,
+          "changed": 10903
+        }
+      ]
+    }
+  ]
+}

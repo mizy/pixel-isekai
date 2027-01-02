@@ -1,7 +1,16 @@
 // Read-only structural diagnostics for other art-factory categories.
 // Explicit fixed source report paths, never a user-supplied filesystem path.
+import {measuredThinAlpha} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-alpha-area.mjs';
+import {tabletopSupportStatus} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-tabletop.mjs';
+import {materialDetailStatus} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-material-detail.mjs';
+import {materialAccentStatus,dungeonAccents} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs';
+import {isMeasuredWallProjection} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-wall-projection.mjs';
 import {openingCoverage} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs';
 import {createHash} from 'node:crypto';
+import {measuredTroughMotion} from './trough-motion-evidence.mjs';
+import {measuredPlantMotion} from './plant-motion-evidence.mjs';
+import {structureDetails,structureDetailStatus} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-structure-detail.mjs';
+import {stairReadabilityStatus} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-stair-readability.mjs';
 import {existsSync,realpathSync,readFileSync,statSync} from 'node:fs';
 import {resolve,sep} from 'node:path';
 const defs={
@@ -32,18 +41,89 @@ function focusApertures(root){
 const propAdditions=[
  {batch:'dot-village-supply-v2',from:28,to:32,originals:30},
  {batch:'dot-forest-landmarks-v2',from:32,to:36,originals:34},
- {batch:'dot-town-garden-v2',from:36,to:40,originals:38}
+ {batch:'dot-town-garden-v2',from:36,to:40,originals:38},
+ {batch:'dot-wall-hangings-v2',from:40,to:44,originals:42},
+ {batch:'dot-dungeon-fixtures-v2',from:44,to:48,originals:46},
+ {batch:'dot-tabletop-props-v2',from:48,to:52,originals:50},
+ {batch:'dot-wild-ecology-v2',from:52,to:56,originals:54},
+ {batch:'dot-roadside-structure-v2',from:56,to:60,originals:58},
+ {batch:'dot-travel-structures-v2',from:60,to:64,originals:62},
+ {batch:'dot-artisan-textiles-v2',from:64,to:68,originals:66},
+ {batch:'dot-mining-workshop-v2',from:68,to:72,originals:70}
 ];
 function propAggregate(root,prior,bytes){
  let result=null;
  for(const def of propAdditions){
   const candidate=safeRead(root,'scene-kit-v1/'+def.batch+'/preview/aggregate-quality.json');if(!candidate)break;
   try{const r=JSON.parse(candidate);
-   const valid=r.schema===prior.schema&&prior.count===def.from&&r.count===def.to&&r.distinctOriginals===def.originals&&r.addedRows===4&&r.rows?.length===def.to&&r.priorRowsSha256===createHash('sha256').update(bytes).digest('hex')&&JSON.stringify(r.rows.slice(0,def.from))===JSON.stringify(prior.rows)&&r.rows.slice(def.from).every(x=>x.sourceBatch===def.batch&&x.status==='OBSERVED')&&new Set(r.rows.map(x=>x.id)).size===r.rows.length;
+   const valid=r.schema===prior.schema&&prior.count===def.from&&r.count===def.to&&r.distinctOriginals===def.originals&&r.addedRows===4&&r.rows?.length===def.to&&r.priorRowsSha256===createHash('sha256').update(bytes).digest('hex')&&JSON.stringify(r.rows.slice(0,def.from))===JSON.stringify(prior.rows)&&r.rows.slice(def.from).every(x=>x.sourceBatch===def.batch&&x.status==='OBSERVED'&&(def.batch!=='dot-wall-hangings-v2'||(x.mount==='top'&&x.shadow?.status==='NOT_APPLICABLE'&&isMeasuredWallProjection(x.wallProjection)))&&(def.batch!=='dot-tabletop-props-v2'||(x.supportPlane==='tabletop'&&tabletopSupportStatus(x.surfaceSupport)==='OBSERVED')))&&new Set(r.rows.map(x=>x.id)).size===r.rows.length;
    if(!valid)break;result=r;prior=r;bytes=candidate;
   }catch{break;}
  }
  return result;
+}
+function measuredDensityColor(root,id,row){
+ const base='scene-kit-v1/dot-mining-workshop-v2/',slug=id.slice(7),l=safeRead(root,base+slug+'-1x.png'),h=safeRead(root,base+slug+'-4x.png'),proof=safeRead(root,base+'preview/density-color.json'),sha=b=>createHash('sha256').update(b).digest('hex');
+ if(!l||!h||!proof||!row||row.sourceHashes?.low!==sha(l)||row.sourceHashes?.high!==sha(h))return null;
+ try{const p=JSON.parse(proof);if(p.schema!=='scene-density-color-v1'||JSON.stringify(p.rows.find(x=>x.id===id))!==JSON.stringify(row))return null;
+ const a=row.actual,neg=row.negativeCases;
+ if(a?.status!=='OBSERVED'||!Number.isInteger(a.tested)||a.tested<100||!Number.isFinite(a.q95)||a.q95<0||a.q95>5||!Number.isFinite(a.maxPatch)||a.maxPatch<0||a.maxPatch>7||!Number.isInteger(a.large)||a.large<0||a.large/a.tested>.01||neg?.map(x=>x.mode).join(',')!=='wash,local-shift'||!neg.every(n=>n.changed>0&&n.structuralScore===100&&n.quality.status==='REVIEW'))return null;
+ return a;}catch{return null;}
+}
+function roadsideDetail(root,row){
+ if(structureDetailStatus(row)!=='OBSERVED')return null;
+ const base='scene-kit-v1/'+(row.id.startsWith('dot-ts-')?'dot-travel-structures-v2':'dot-roadside-structure-v2')+'/',slug=row.id.slice(7),sha=b=>createHash('sha256').update(b).digest('hex');
+ const l=safeRead(root,base+slug+'-1x.png'),h=safeRead(root,base+slug+'-4x.png'),raw=safeRead(root,base+'preview/structure-detail.json');
+ if(!l||!h||!raw||sha(l)!==row.sourceHashes.low||sha(h)!==row.sourceHashes.high)return null;
+ try{const report=JSON.parse(raw),contexts=report.contexts?.filter(x=>x.id===row.id),contract=structureDetails[row.id];
+ if(report.schema!=='scene-structure-detail-v1'||JSON.stringify(report.rows?.find(r=>r.id===row.id))!==JSON.stringify(row)||contexts?.length!==2||!contexts.every((c,i)=>{
+  const name=['meadow','deepwater'][i],b=safeRead(root,'scene-kit-v1/dot-seamless-terrain-20270101/materials/'+name+'-4x.png');
+  return b&&c.background===name&&c.backgroundSha===sha(b)&&c.source1xSha===row.sourceHashes.low&&c.variants?.length===3&&c.variants.every((v,j)=>v.mode===['original','fill-gap','erase-support'][j]&&/^[a-f0-9]{64}$/.test(v.renderedSha)&&v.regions?.length===contract.length&&v.regions.every((r,idx)=>{
+   const original=c.variants[0].regions[idx].meanBackgroundDelta,k=contract[idx];return r.name===k.name&&r.kind===k.kind&&Number.isFinite(r.meanBackgroundDelta)&&r.meanBackgroundDelta>=0&&r.meanBackgroundDelta<=255&&(j===0||(j===1&&k.kind==='clear'?r.meanBackgroundDelta>original+10:j===2&&k.kind==='solid'?r.meanBackgroundDelta===0&&original>10:r.meanBackgroundDelta===original));
+  }));
+ }))return null;return row;}catch{return null;}
+}
+function stairReadability(root,r){
+ if(stairReadabilityStatus(r)!=='OBSERVED')return null;
+ const folder='scene-kit-v1/dot-travel-structures-v2/',l=safeRead(root,folder+'stone-stairs-1x.png'),h=safeRead(root,folder+'stone-stairs-4x.png'),p=safeRead(root,folder+'preview/stair-readability.json'),sha=b=>createHash('sha256').update(b).digest('hex');
+ try{return l&&h&&p&&sha(l)===r.sourceHashes.low&&sha(h)===r.sourceHashes.high&&JSON.stringify(JSON.parse(p))===JSON.stringify(r)?r:null;}catch{return null;}
+}
+function ecologyThin(root,e){
+ if(measuredThinAlpha(e)!=='OBSERVED')return null;
+ const names={low:'cattail-reeds-1x.png',high:'cattail-reeds-4x.png',originalLow:'preview/cattail-reeds-original-low.png',atlas:'source/wild-ecology.png'},sha=b=>createHash('sha256').update(b).digest('hex');
+ return Object.entries(names).every(([k,rel])=>{const b=safeRead(root,'scene-kit-v1/dot-wild-ecology-v2/'+rel);return b&&sha(b)===e.sourceHashes?.[k];})?e:null;
+}
+function measuredTabletop(root,r){
+ const e=r.surfaceSupport;if(tabletopSupportStatus(e)!=='OBSERVED'||!/^dot-tp-(scribe-kit|potion-rack|bread-honey|tea-service)$/.test(r.id))return false;
+ const sha=b=>createHash('sha256').update(b).digest('hex'),img=safeRead(root,'scene-kit-v1/dot-tabletop-props-v2/'+r.id.slice(7)+'-4x.png');
+ if(!img||sha(img)!==e.propSourceSha256)return false;
+ if(!e.hosts.every((h,i)=>{const b=safeRead(root,'scene-kit-v1/dot-interior-atoms-20270101/'+(i?'cream-sideboard':'writing-desk')+'-4x.png');return b&&sha(b)===h.hostSourceSha256;}))return false;
+ const low=safeRead(root,'scene-kit-v1/dot-tabletop-props-v2/'+r.id.slice(7)+'-1x.png');return !!low&&r.lowSupport?.length===2&&r.lowSupport.every((v,i)=>{const h=safeRead(root,'scene-kit-v1/dot-interior-atoms-20270101/'+(i?'cream-sideboard':'writing-desk')+'-1x.png'),cast=safeRead(root,'scene-kit-v1/dot-tabletop-props-v2/shadows/'+r.id.slice(7)+'-cast-1x.png'),contact=safeRead(root,'scene-kit-v1/dot-tabletop-props-v2/shadows/'+r.id.slice(7)+'-contact-1x.png');return h&&cast&&contact&&v.host===(i?'sideboard':'desk')&&v.sourceHashes?.host===sha(h)&&v.sourceHashes?.prop===sha(low)&&v.sourceHashes?.cast===sha(cast)&&v.sourceHashes?.contact===sha(contact)&&v.result?.status==='OBSERVED'&&v.result.rows.foot.total>=2&&v.changed>2&&v.changedOpaque===0&&v.changedOutsideSurface===0&&v.subpixel?.length===4&&v.subpixel.map(h=>[h.dx,h.dy].join(',')).join(';')==='-0.25,-0.25;-0.25,0.25;0.25,-0.25;0.25,0.25'&&v.subpixel.every(h=>h.result.status==='OBSERVED'&&h.result.rows.foot.total>=2&&Object.values(h.result.rows).every(x=>x.outside===0&&x.unbacked===0))&&Object.values(v.result.rows).every(x=>x.outside===0&&x.unbacked===0)&&v.negative?.status==='FAIL';});
+}
+function dungeonAccent(root,id,r){
+ const names={'dot-df-jade-chest':'jade-chest','dot-df-rune-pillar':'rune-pillar'},name=names[id];if(!name||materialAccentStatus(r)!=='OBSERVED'||JSON.stringify(r.contract)!==JSON.stringify(dungeonAccents[id]))return null;
+ const raw=safeRead(root,'scene-kit-v1/dot-dungeon-fixtures-v2/'+name+'-1x.png'),high=safeRead(root,'scene-kit-v1/dot-dungeon-fixtures-v2/'+name+'-4x.png');if(!raw||!high||createHash('sha256').update(raw).digest('hex')!==r.sourceHashes?.low||createHash('sha256').update(high).digest('hex')!==r.sourceHashes?.high)return null;return r;
+}
+function dungeonDetail(root,id,accent){
+ const bytes=safeRead(root,'scene-kit-v1/dot-dungeon-fixtures-v2/preview/accent-detail-quality.json');if(!bytes||!accent)return null;
+ try{const q=JSON.parse(bytes),r=q.rows?.find(x=>x.id===id);if(q.schema!=='scene-material-detail-v2'||materialDetailStatus(r)!=='OBSERVED'||r.oldPresenceSame!==true||r.negativeStructuralScore!==100||JSON.stringify(r.sourceHashes)!==JSON.stringify(accent.sourceHashes)||JSON.stringify(r.samples.map(s=>s.presence))!==JSON.stringify(accent.samples)||q.context?.actualOneXOverlays!==24)return null;
+ const rows=q.context.rows?.filter(x=>x.id===id),names=['goblin-dark-floor','tower-bright-floor'];if(rows?.length!==2||!rows.every((c,i)=>{
+  const b=safeRead(root,'chapter-one/A-vfx-context-benchmark-v2/preview/'+names[i]+'.png');return b&&c.background===names[i]&&c.backgroundSha===createHash('sha256').update(b).digest('hex')&&c.source1xSha===accent.sourceHashes.low&&c.variants?.length===6&&c.variants.every((v,j)=>v.mode===['original','cool','warm','dim','stripe','near-black'][j]&&v.status===(j<4?'OBSERVED':'FAIL')&&v.details?.status===v.status&&v.outside===0&&v.opaque>100&&v.opaqueChanged===0&&/^[a-f0-9]{64}$/.test(v.renderedSha));
+ }))return null;return r;
+ }catch{return null;}
+}
+function brazierMotion(root){
+ const folder='chapter-one/A-dungeon-brazier-motion-v2/',source=safeRead(root,'scene-kit-v1/dot-dungeon-fixtures-v2/ritual-brazier-4x.png'),atlas=safeRead(root,folder+'source/flame-atlas.png'),base=safeRead(root,folder+'preview/native-quality.json'),ctx=safeRead(root,folder+'preview/context-quality.json');if(!source||!atlas||!base||!ctx)return null;
+ try{
+ const sha=b=>createHash('sha256').update(b).digest('hex'),r=JSON.parse(base),c=JSON.parse(ctx),validHash=x=>/^[a-f0-9]{64}$/.test(x),names=['isolated-1x','isolated-4x','vault-off','vault-on','entry-off','entry-on','entry-clear-off','entry-clear-on'];
+ if(r.schema!=='scene-brazier-native-v1'||r.sourceSha256!==sha(source)||r.flameAtlasSha256!==sha(atlas)||r.staticExact!==true||r.loopExact!==true)return null;
+ for(const a of [r.full,r.onlyFlame,r.onlyEmber]){
+  if(!a||a.distinct!==48||a.smallDistinct!==48||a.maxOutside!==0||a.maxFront!==0||a.maxAlphaOutside!==0||a.rows?.length!==48||!a.rows.every((x,i)=>x.tick===Math.round(i*2000/48)&&validHash(x.hash)&&validHash(x.smallHash)&&x.outside===0&&x.front===0&&x.alphaOut===0)||new Set(a.rows.map(x=>x.hash)).size!==48||new Set(a.rows.map(x=>x.smallHash)).size!==48)return null;
+ }
+ if(r.full.distinctFlameTextures!==48||r.full.distinctEmberTextures!==48||r.full.minVisibleFlame<=100||r.full.minVisibleEmber<=10||r.full.loopBoundary>r.full.medianAdjacent*2.5||r.negative?.freeze?.distinct!==1||r.negative?.missingEmber?.visibleEmber!==0||!(r.negative?.shiftedFlame?.front>0&&r.negative.shiftedFlame.outside>0))return null;
+ if(c.schema!=='scene-brazier-context-v1'||c.baseSha!==r.sourceSha256||c.contexts!==8||c.frames!==384||c.observedContexts!==6||c.reviewContexts!==2||c.rows?.length!==8||!c.rows.every((v,i)=>v.name===names[i]&&v.frameCount===48&&v.uniques===48&&v.staticRestored===true&&v.maxFront===0&&v.maxOutside===0&&v.samplingHaloPixels===1&&v.frameHashes?.length===48&&v.frameHashes.every(validHash)&&new Set(v.frameHashes).size===48&&((i===4||i===5)?v.status==='REVIEW_NEIGHBOR_OVERLAP'&&v.maxNeighborChanged>0:v.status==='OBSERVED'&&v.maxNeighborChanged===0)))return null;
+ return {maxNeighborChanged:Math.max(...c.rows.map(v=>v.maxNeighborChanged))};
+ }catch{return null;}
 }
 const waterPath='chapter-one/A-garden-fountain-motion-v2/preview/native-quality.json';
 function fountainWater(root){
@@ -80,8 +160,8 @@ export function diagnosticRepository(root=resolve('art-source')){
   if(!Object.hasOwn(defs,id))return null;const def=defs[id],buf=safeRead(root,def.path);
   if(!buf)return null;
   try{const baseReport=JSON.parse(buf.toString('utf8')),extra=id==='props'?propAggregate(root,baseReport,buf):null,equipmentExtra=id==='equipment'?newerEquipment(root,baseReport):null,report=equipmentExtra??extra??baseReport,source=report[def.rows];if(report.schema!==def.schema||!Array.isArray(source)||report.count!==source.length||new Set(source.map(r=>r.id)).size!==source.length)return null;
-   const context=id==='vfx'?contextEvidence(root):null,bow=id==='equipment'?bowControl(root):null,apertures=id==='equipment'&&equipmentExtra?focusApertures(root):null,water=id==='props'?fountainWater(root):null;
-   const rows=source.map(r=>{let summary=def.summary(r);if(id==='equipment'&&r.id==='emerald-astrolabe')summary+=apertures?' · 高清孔隙审阅（不计分）：'+apertures.slice(1).map(a=>(100*Math.min(...a.real.map(v=>v.coverage))).toFixed(1)+'%').join('/'):' · 高清孔隙审阅：PENDING';if(id==='props'&&r.id==='dot-fl-broken-arch'){const passage=report.semanticEvidence?.[r.id];summary+=openingCoverage(passage)==='OBSERVED'?' · 透明通道独立审阅（不计分）：'+passage.original.map(x=>(x.coverage*100).toFixed(0)+'%').join('/'):' · 透明通道独立审阅：PENDING（未验证）';}if(id==='props'&&r.id==='dot-tg-carved-fountain')summary+=water?' · 可选独立水流：48帧 / 双流向审阅通过（不计分）':' · 水流动态审阅：PENDING';const group=context?.groups.filter(g=>g.effect===r.id&&g.width===568)??[];if(group.length===2)summary+=' · 场景审阅（不计分）：'+group.map(g=>(g.context==='goblin-dark-floor'?'暗底':'亮底')+g.weakReviewFrames+'/'+g.activeFrames).join('，');return {id:r.id,score:r[def.scoreKey],status:r.status,summary};});
+   const context=id==='vfx'?contextEvidence(root):null,bow=id==='equipment'?bowControl(root):null,apertures=id==='equipment'&&equipmentExtra?focusApertures(root):null,water=id==='props'?fountainWater(root):null,breeze=id==='props'?measuredPlantMotion(rel=>safeRead(root,rel)):null,trough=id==='props'?measuredTroughMotion(rel=>safeRead(root,rel)):null;
+   const rows=source.map(r=>{let summary=def.summary(r);if(id==='props'&&r.id==='dot-mw-ore-washing-trough')summary+=trough?' · 可选水面反射：双密度48帧，固定槽壁（不计分）':' · 可选水面反射：PENDING';if(id==='props'&&r.id.startsWith('dot-mw-')){const m=measuredDensityColor(root,r.id,report.densityColorEvidence?.[r.id]);summary+=m?' · 双密度颜色保真（不计分）：P95 '+m.q95.toFixed(2):' · 双密度颜色保真：PENDING';}if(id==='props'&&['dot-df-jade-chest','dot-df-rune-pillar'].includes(r.id)){const a=dungeonAccent(root,r.id,report.materialEvidence?.[r.id]);summary+=a?' · 青绿存在/无溢色（不计分）：'+a.samples.map(x=>(x.coverage*100).toFixed(1)+'%').join('/'):' · 青绿存在/无溢色：PENDING';const detail=dungeonDetail(root,r.id,a);summary+=detail?' · 独立空间/亮度专项通过（不计分）':' · 独立空间/亮度：PENDING';}if(id==='props'&&r.id==='dot-we-cattail-reeds'){const t=ecologyThin(root,report.thinEvidence);summary+=t?' · 细叶alpha覆盖 '+(100*t.actual.thinRetained).toFixed(1)+'%（不计分）':' · 细叶alpha覆盖：PENDING';}if(id==='props'&&['dot-we-cattail-reeds','dot-we-moonbell-flowers'].includes(r.id))summary+=breeze?' · 可选微风：双密度48帧/根部固定/四实际布局（不计分）':' · 可选微风：PENDING';if(id==='props'&&Object.hasOwn(structureDetails,r.id))summary+=roadsideDetail(root,report.travelStructureEvidence?.[r.id]??report.roadsideStructureEvidence?.[r.id])?' · 局部孔隙/支撑双密度（不计分）：通过':' · 局部孔隙/支撑：PENDING';if(id==='props'&&r.id==='dot-ts-stone-stairs')summary+=stairReadability(root,report.stairEvidence)?' · 台阶踏面/立面相对明暗（不计分）：通过':' · 台阶踏面/立面：PENDING';if(id==='props'&&r.supportPlane==='tabletop')summary+=' · 两种实际桌面顶面支撑：'+(measuredTabletop(root,r)?'通过':'PENDING')+'（不计分）';if(id==='props'&&r.wallProjection?.status==='OBSERVED')summary+=' · 墙面独立投影 '+r.wallProjection.structuralScore.toFixed(0);if(id==='equipment'&&r.id==='emerald-astrolabe')summary+=apertures?' · 高清孔隙审阅（不计分）：'+apertures.slice(1).map(a=>(100*Math.min(...a.real.map(v=>v.coverage))).toFixed(1)+'%').join('/'):' · 高清孔隙审阅：PENDING';if(id==='props'&&r.id==='dot-fl-broken-arch'){const passage=report.semanticEvidence?.[r.id];summary+=openingCoverage(passage)==='OBSERVED'?' · 透明通道独立审阅（不计分）：'+passage.original.map(x=>(x.coverage*100).toFixed(0)+'%').join('/'):' · 透明通道独立审阅：PENDING（未验证）';}if(id==='props'&&r.id==='dot-df-ritual-brazier'){const fire=brazierMotion(root);summary+=fire?' · 可选火焰48帧：独立动态通过，拥挤布局REVIEW '+fire.maxNeighborChanged+'px（不计分）':' · 火盆动态专项：PENDING';}if(id==='props'&&r.id==='dot-tg-carved-fountain')summary+=water?' · 可选独立水流：48帧 / 双流向审阅通过（不计分）':' · 水流动态审阅：PENDING';const group=context?.groups.filter(g=>g.effect===r.id&&g.width===568)??[];if(group.length===2)summary+=' · 场景审阅（不计分）：'+group.map(g=>(g.context==='goblin-dark-floor'?'暗底':'亮底')+g.weakReviewFrames+'/'+g.activeFrames).join('，');return {id:r.id,score:r[def.scoreKey],status:r.status,summary};});
    if(rows.some(r=>typeof r.id!=='string'||!Number.isFinite(r.score)||r.score<0||r.score>100||!['OBSERVED','REVIEW','FAIL','NOT_COVERED'].includes(r.status)))return null;
    return {id,name:def.name,scope:extra?extra.distinctOriginals+'种独立道具及2个修复版本：早期28行原始实测保留，新增候选分批校验，地面/悬挂/墙面锚和双密度，未正式审批。':def.scope,scoreName:def.score,total:rows.length,observed:rows.filter(r=>r.status==='OBSERVED').length,review:rows.filter(r=>r.status==='REVIEW').length,failed:rows.filter(r=>r.status==='FAIL').length,pending:rows.filter(r=>r.status==='NOT_COVERED').length,rows,report,rawUrl:'/quality-diagnostics/'+id+'/report',previewUrl:safeRead(root,equipmentExtra?'chapter-one/A-tenth-modular-focus-atoms/preview/equipment-native-new-combos.png':def.preview)?'/quality-diagnostics/'+id+'/preview':null,contextUrl:context?'/quality-diagnostics/vfx/context-report':null,contextPreviewUrl:context&&safeRead(root,contextPreviewPath)?'/quality-diagnostics/vfx/context-preview':null,bowControlUrl:bow?'/quality-diagnostics/equipment/bow-control-report':null,bowControlPreviewUrl:bow&&safeRead(root,bowPreviewPath)?'/quality-diagnostics/equipment/bow-control-preview':null,bowCandidateStatus:bow?'NOT_COVERED':null};
   }catch{return null;}

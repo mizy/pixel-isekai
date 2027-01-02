@@ -1,0 +1,5 @@
+import test from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';
+import{roadsideStructureDetails,evaluateStructureDetails,structureDetailStatus}from'./atom-scene-structure-detail.mjs';
+const receipt=()=>JSON.parse(readFileSync('art-source/scene-kit-v1/dot-roadside-structure-v2/preview/structure-detail.json'));
+test('actual three dual-density gap/support reports reject filled aperture and missing support despite generic 100',()=>{const r=receipt();assert.equal(r.rows.length,3);for(const x of r.rows){assert.equal(structureDetailStatus(x),'OBSERVED');assert(x.negatives.every(n=>n.genericScore===100&&n.samples.every(s=>s.status==='FAIL')));}});
+test('missing, duplicate, wrong region and altered local coverage cannot retain semantic gate',()=>{for(const mutate of [x=>x.samples[1]=x.samples[0],x=>x.samples[0].regions[0].good=1,x=>x.samples[0].regions[0].roi[0]++,x=>x.negatives[0].samples[0].regions[0].good=1,x=>x.negatives.pop()]){const x=receipt().rows[0];mutate(x);assert.equal(structureDetailStatus(x),'PENDING');}});

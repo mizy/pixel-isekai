@@ -1,0 +1,799 @@
+{
+  "schema": "scene-prop-structural-v1",
+  "scope": "Four original tabletop prop assets; actual scene prop alpha, anchors, density consistency and separately measured physical contact-shadow structure; candidate only.",
+  "count": 4,
+  "observed": 4,
+  "rows": [
+    {
+      "id": "dot-tp-scribe-kit",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.478271484375,
+        "opaque": 0.450927734375,
+        "edge": 0,
+        "bbox": [
+          5,
+          13,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.4603118896484375,
+        "opaque": 0.4514923095703125,
+        "edge": 0,
+        "bbox": [
+          5,
+          13,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        591,
+        503
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-tp-scribe-kit",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 412,
+              "mass": 20380,
+              "centroid": [
+                35.16113837095191,
+                60.679538763493625
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 384,
+              "mass": 19819,
+              "centroid": [
+                31.326832837176447,
+                57.70813360916292
+              ]
+            },
+            "support": {
+              "count": 53,
+              "covered": 53,
+              "coverage": 1
+            },
+            "delta": [
+              3.8343055337754635,
+              2.9714051543307036
+            ],
+            "direction": 4.812364178353635,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-tp-scribe-kit",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 83,
+              "visible": 6674,
+              "mass": 20409.75,
+              "centroid": [
+                35.16769252440623,
+                60.68096896091329
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 98,
+              "visible": 6068,
+              "mass": 19802.6875,
+              "centroid": [
+                31.335106424948634,
+                57.71496727085655
+              ]
+            },
+            "support": {
+              "count": 211,
+              "covered": 211,
+              "coverage": 1
+            },
+            "delta": [
+              3.8325860994575933,
+              2.9660016900567427
+            ],
+            "direction": 4.807327528457647,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-tp-potion-rack",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.66,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.38525390625,
+        "opaque": 0.35595703125,
+        "edge": 0,
+        "bbox": [
+          5,
+          20,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.36236572265625,
+        "opaque": 0.35382080078125,
+        "edge": 0,
+        "bbox": [
+          5,
+          20,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        582,
+        414
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-tp-potion-rack",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 78,
+              "visible": 338,
+              "mass": 14561,
+              "centroid": [
+                34.865084815603325,
+                60.083201703179725
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 392,
+              "mass": 20330,
+              "centroid": [
+                32,
+                57.70846040334481
+              ]
+            },
+            "support": {
+              "count": 54,
+              "covered": 54,
+              "coverage": 1
+            },
+            "delta": [
+              2.865084815603325,
+              2.374741299834916
+            ],
+            "direction": 3.7051165784647453,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-tp-potion-rack",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 78,
+              "visible": 5406,
+              "mass": 14565.875,
+              "centroid": [
+                34.87355612862255,
+                60.08108528495542
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 98,
+              "visible": 6218,
+              "mass": 20300.375,
+              "centroid": [
+                32,
+                57.71561101088034
+              ]
+            },
+            "support": {
+              "count": 216,
+              "covered": 216,
+              "coverage": 1
+            },
+            "delta": [
+              2.8735561286225533,
+              2.3654742740750834
+            ],
+            "direction": 3.7045539245899874,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-tp-bread-honey",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.87,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.39306640625,
+        "opaque": 0.371826171875,
+        "edge": 0,
+        "bbox": [
+          5,
+          17,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.3773193359375,
+        "opaque": 0.371429443359375,
+        "edge": 0,
+        "bbox": [
+          5,
+          17,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        612,
+        469
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-tp-bread-honey",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 79,
+              "visible": 333,
+              "mass": 15390,
+              "centroid": [
+                36.45497076023392,
+                60.34139051332034
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 334,
+              "mass": 17293,
+              "centroid": [
+                32.70534320245186,
+                57.7081767189036
+              ]
+            },
+            "support": {
+              "count": 45,
+              "covered": 45,
+              "coverage": 1
+            },
+            "delta": [
+              3.7496275577820626,
+              2.63321379441674
+            ],
+            "direction": 4.513350403377686,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-tp-bread-honey",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 79,
+              "visible": 5435,
+              "mass": 15400.0625,
+              "centroid": [
+                36.4617853620724,
+                60.34118723138299
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 98,
+              "visible": 5304,
+              "mass": 17275.0625,
+              "centroid": [
+                32.70210807848018,
+                57.714854052626436
+              ]
+            },
+            "support": {
+              "count": 184,
+              "covered": 184,
+              "coverage": 1
+            },
+            "delta": [
+              3.759677283592218,
+              2.6263331787565534
+            ],
+            "direction": 4.515591302655055,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-tp-tea-service",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.95,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.489501953125,
+        "opaque": 0.4609375,
+        "edge": 0,
+        "bbox": [
+          5,
+          6,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.468719482421875,
+        "opaque": 0.4605712890625,
+        "edge": 0,
+        "bbox": [
+          5,
+          6,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        576,
+        560
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-tp-tea-service",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 391,
+              "mass": 19052,
+              "centroid": [
+                36.646913709846736,
+                60.718297291622925
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 343,
+              "mass": 17760,
+              "centroid": [
+                31.6097972972973,
+                57.70782657657658
+              ]
+            },
+            "support": {
+              "count": 47,
+              "covered": 47,
+              "coverage": 1
+            },
+            "delta": [
+              5.037116412549437,
+              3.0104707150463454
+            ],
+            "direction": 5.690503430112547,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-tp-tea-service",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 6403,
+              "mass": 19066.125,
+              "centroid": [
+                36.64500275357473,
+                60.71973936103954
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 98,
+              "visible": 5440,
+              "mass": 17738,
+              "centroid": [
+                31.606512149058517,
+                57.71462397113542
+              ]
+            },
+            "support": {
+              "count": 189,
+              "covered": 189,
+              "coverage": 1
+            },
+            "delta": [
+              5.038490604516213,
+              3.0051153899041196
+            ],
+            "direction": 5.6876883438473795,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "name": "actual raw atlas control",
+      "result": {
+        "id": "dot-tp-scribe-kit",
+        "mount": "ground",
+        "structuralScore": 75,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": true,
+          "sourceNative": true
+        },
+        "alphaIoU": 99.63,
+        "anchorDelta": [
+          0.38,
+          2.25
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.60205078125,
+          "opaque": 0.58642578125,
+          "edge": 0,
+          "bbox": [
+            3,
+            6,
+            61,
+            60
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.5993499755859375,
+          "opaque": 0.591888427734375,
+          "edge": 0,
+          "bbox": [
+            3.5,
+            5.5,
+            61.25,
+            60.25
+          ]
+        },
+        "sourceSize": [
+          591,
+          503
+        ]
+      }
+    },
+    {
+      "name": "actual white background retained",
+      "result": {
+        "id": "dot-tp-scribe-kit",
+        "mount": "ground",
+        "structuralScore": 30,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": false,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 45.09,
+        "anchorDelta": [
+          0,
+          6
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.478271484375,
+          "opaque": 0.450927734375,
+          "edge": 0,
+          "bbox": [
+            5,
+            13,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 1,
+          "opaque": 1,
+          "edge": 4032,
+          "bbox": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "sourceSize": [
+          591,
+          503
+        ]
+      }
+    },
+    {
+      "name": "actual high-density asset shifted 4 logical pixels",
+      "result": {
+        "id": "dot-tp-scribe-kit",
+        "mount": "ground",
+        "structuralScore": 55,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 77.51,
+        "anchorDelta": [
+          4,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.478271484375,
+          "opaque": 0.450927734375,
+          "edge": 0,
+          "bbox": [
+            5,
+            13,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4603118896484375,
+          "opaque": 0.4514923095703125,
+          "edge": 0,
+          "bbox": [
+            9,
+            13,
+            63,
+            58
+          ]
+        },
+        "sourceSize": [
+          591,
+          503
+        ]
+      }
+    },
+    {
+      "name": "insufficient native source resolution",
+      "result": {
+        "id": "dot-tp-scribe-kit",
+        "mount": "ground",
+        "structuralScore": 90,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": true,
+          "sourceNative": false
+        },
+        "alphaIoU": 100,
+        "anchorDelta": [
+          0,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.46484375,
+          "opaque": 0.458984375,
+          "edge": 0,
+          "bbox": [
+            6,
+            14,
+            58,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.46484375,
+          "opaque": 0.458984375,
+          "edge": 0,
+          "bbox": [
+            6,
+            14,
+            58,
+            58
+          ]
+        },
+        "sourceSize": [
+          32,
+          32
+        ]
+      }
+    }
+  ],
+  "measuredMs": 157.847167
+}

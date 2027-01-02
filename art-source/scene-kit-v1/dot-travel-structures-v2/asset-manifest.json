@@ -1,0 +1,445 @@
+{
+  "scope": "4 new original travel structure, standalone shadow layers; no formal map",
+  "items": [
+    {
+      "id": "dot-ts-stone-stairs",
+      "name": "苔石阶",
+      "slot": "stairs",
+      "material": "青灰石阶、苔藓短护墙",
+      "source": "source/travel-structures.png",
+      "sourceSha256": "50bb22d081598d21a279eccb3e6bb0da9a1b8dc6aabde94c34f4b01a02196a10",
+      "sourceRect": [
+        0,
+        0,
+        636,
+        589
+      ],
+      "crop": [
+        48,
+        167,
+        600,
+        523
+      ],
+      "sourceSize": [
+        552,
+        356
+      ],
+      "logicalSize": [
+        54,
+        34
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "stone-stairs-raw.png",
+      "art1x": "stone-stairs-1x.png",
+      "art4x": "stone-stairs-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      },
+      "lowSampling": "direct-original-lanczos"
+    },
+    {
+      "id": "dot-ts-iron-garden-gate",
+      "name": "铁艺庭门",
+      "slot": "gate",
+      "material": "黑铁镂纹、砂岩立柱",
+      "source": "source/travel-structures.png",
+      "sourceSha256": "50bb22d081598d21a279eccb3e6bb0da9a1b8dc6aabde94c34f4b01a02196a10",
+      "sourceRect": [
+        636,
+        0,
+        1254,
+        589
+      ],
+      "crop": [
+        27,
+        100,
+        564,
+        520
+      ],
+      "sourceSize": [
+        537,
+        420
+      ],
+      "logicalSize": [
+        54,
+        42
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "iron-garden-gate-raw.png",
+      "art1x": "iron-garden-gate-1x.png",
+      "art4x": "iron-garden-gate-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      },
+      "lowSampling": "genuine-4x-area-box"
+    },
+    {
+      "id": "dot-ts-wayfarer-shelter",
+      "name": "旅人歇亭",
+      "slot": "shelter",
+      "material": "木瓦、梁柱、旅人木凳",
+      "source": "source/travel-structures.png",
+      "sourceSha256": "50bb22d081598d21a279eccb3e6bb0da9a1b8dc6aabde94c34f4b01a02196a10",
+      "sourceRect": [
+        0,
+        589,
+        636,
+        1254
+      ],
+      "crop": [
+        39,
+        89,
+        611,
+        613
+      ],
+      "sourceSize": [
+        572,
+        524
+      ],
+      "logicalSize": [
+        54,
+        49
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "wayfarer-shelter-raw.png",
+      "art1x": "wayfarer-shelter-1x.png",
+      "art4x": "wayfarer-shelter-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      },
+      "lowSampling": "genuine-4x-area-box"
+    },
+    {
+      "id": "dot-ts-mill-waterwheel",
+      "name": "木轴水轮",
+      "slot": "waterwheel",
+      "material": "木轮、铁轴、石基",
+      "source": "source/travel-structures.png",
+      "sourceSha256": "50bb22d081598d21a279eccb3e6bb0da9a1b8dc6aabde94c34f4b01a02196a10",
+      "sourceRect": [
+        636,
+        589,
+        1254,
+        1254
+      ],
+      "crop": [
+        27,
+        68,
+        562,
+        634
+      ],
+      "sourceSize": [
+        535,
+        566
+      ],
+      "logicalSize": [
+        51,
+        54
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "mill-waterwheel-raw.png",
+      "art1x": "mill-waterwheel-1x.png",
+      "art4x": "mill-waterwheel-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      },
+      "lowSampling": "genuine-4x-area-box"
+    }
+  ],
+  "shadow": {
+    "dot-ts-stone-stairs": {
+      "cast": {
+        "ref": "ts-sh-stone-stairs-ca",
+        "rect": [
+          3,
+          55,
+          61,
+          11
+        ],
+        "art4x": "shadows/stone-stairs-cast-4x.png",
+        "art1x": "shadows/stone-stairs-cast-1x.png",
+        "peakAlpha": 82,
+        "centroid": [
+          34.22677719736543,
+          59.96434249375426
+        ]
+      },
+      "contact": {
+        "ref": "ts-sh-stone-stairs-co",
+        "rect": [
+          -7,
+          48,
+          77,
+          17
+        ],
+        "art4x": "shadows/stone-stairs-contact-4x.png",
+        "art1x": "shadows/stone-stairs-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.625,
+          56.33979278587874
+        ]
+      },
+      "projectedOffset": [
+        0.2,
+        0.15
+      ],
+      "groundDepth": 7,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "31e7c0ba7ba46a5fbf22515eec5e5f5c84e114299ebf2900fb494704a1885ba4"
+    },
+    "dot-ts-iron-garden-gate": {
+      "cast": {
+        "ref": "ts-sh-iron-garden-gate-ca",
+        "rect": [
+          3,
+          55,
+          65,
+          13
+        ],
+        "art4x": "shadows/iron-garden-gate-cast-4x.png",
+        "art1x": "shadows/iron-garden-gate-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          35.75504762890868,
+          60.94025678194243
+        ]
+      },
+      "contact": {
+        "ref": "ts-sh-iron-garden-gate-co",
+        "rect": [
+          -7,
+          49,
+          78,
+          15
+        ],
+        "art4x": "shadows/iron-garden-gate-contact-4x.png",
+        "art1x": "shadows/iron-garden-gate-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.75,
+          56.54110796348757
+        ]
+      },
+      "projectedOffset": [
+        0.22,
+        0.16
+      ],
+      "groundDepth": 6,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "e322f0e430323f8d5508719d9c25bd8c490640e23b39786c22840eb28630494e"
+    },
+    "dot-ts-wayfarer-shelter": {
+      "cast": {
+        "ref": "ts-sh-wayfarer-shelter-ca",
+        "rect": [
+          7,
+          55,
+          61,
+          14
+        ],
+        "art4x": "shadows/wayfarer-shelter-cast-4x.png",
+        "art1x": "shadows/wayfarer-shelter-cast-1x.png",
+        "peakAlpha": 82,
+        "centroid": [
+          37.17223927851866,
+          61.951285618344045
+        ]
+      },
+      "contact": {
+        "ref": "ts-sh-wayfarer-shelter-co",
+        "rect": [
+          -2,
+          48,
+          68,
+          17
+        ],
+        "art4x": "shadows/wayfarer-shelter-contact-4x.png",
+        "art1x": "shadows/wayfarer-shelter-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.5,
+          56.33777095602055
+        ]
+      },
+      "projectedOffset": [
+        0.22,
+        0.17
+      ],
+      "groundDepth": 7,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "58f8160ec4227c12a4b53e860163860423615f155a873e342acfdd7b87e2bd47"
+    },
+    "dot-ts-mill-waterwheel": {
+      "cast": {
+        "ref": "ts-sh-mill-waterwheel-ca",
+        "rect": [
+          5,
+          55,
+          61,
+          15
+        ],
+        "art4x": "shadows/mill-waterwheel-cast-4x.png",
+        "art1x": "shadows/mill-waterwheel-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          36.88998721577938,
+          61.81147840379874
+        ]
+      },
+      "contact": {
+        "ref": "ts-sh-mill-waterwheel-co",
+        "rect": [
+          -5,
+          48,
+          73,
+          17
+        ],
+        "art4x": "shadows/mill-waterwheel-contact-4x.png",
+        "art1x": "shadows/mill-waterwheel-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.25,
+          56.33746103221337
+        ]
+      },
+      "projectedOffset": [
+        0.23,
+        0.16
+      ],
+      "groundDepth": 7,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "30a53039d5b9db9351b5ad6dcf188f12d8cec6654bf23f10f706b11d7f1fceae"
+    }
+  },
+  "layoutSpots": {
+    "grove": {
+      "stone-stairs": [
+        0.8,
+        0.8,
+        2.7,
+        2.7
+      ],
+      "iron-garden-gate": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "wayfarer-shelter": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "mill-waterwheel": [
+        5.7,
+        3.5,
+        2.8,
+        2.8
+      ]
+    },
+    "trail": {
+      "mill-waterwheel": [
+        0.8,
+        0.8,
+        2.8,
+        2.8
+      ],
+      "wayfarer-shelter": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "iron-garden-gate": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "stone-stairs": [
+        5.7,
+        3.5,
+        2.7,
+        2.7
+      ]
+    }
+  }
+}

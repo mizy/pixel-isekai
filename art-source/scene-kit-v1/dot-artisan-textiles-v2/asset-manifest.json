@@ -1,0 +1,445 @@
+{
+  "scope": "4 new original artisan textiles, standalone shadow layers; no formal map",
+  "items": [
+    {
+      "id": "dot-at-cloth-display-rack",
+      "name": "布商陈列架",
+      "slot": "cloth-rack",
+      "material": "木架、刺绣布卷",
+      "source": "source/artisan-textiles.png",
+      "sourceSha256": "df2e86a56035a09d264da856ed7602f07a2e6e803fbc75a37adecb5b276ab63f",
+      "sourceRect": [
+        0,
+        0,
+        574,
+        630
+      ],
+      "crop": [
+        17,
+        103,
+        543,
+        533
+      ],
+      "sourceSize": [
+        526,
+        430
+      ],
+      "logicalSize": [
+        54,
+        44
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "cloth-display-rack-raw.png",
+      "art1x": "cloth-display-rack-1x.png",
+      "art4x": "cloth-display-rack-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      },
+      "lowSampling": "genuine-4x-area-box"
+    },
+    {
+      "id": "dot-at-hand-loom",
+      "name": "手工织机",
+      "slot": "loom",
+      "material": "木织机、靛蓝经线",
+      "source": "source/artisan-textiles.png",
+      "sourceSha256": "df2e86a56035a09d264da856ed7602f07a2e6e803fbc75a37adecb5b276ab63f",
+      "sourceRect": [
+        574,
+        0,
+        1118,
+        630
+      ],
+      "crop": [
+        33,
+        28,
+        496,
+        608
+      ],
+      "sourceSize": [
+        463,
+        580
+      ],
+      "logicalSize": [
+        43,
+        54
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "hand-loom-raw.png",
+      "art1x": "hand-loom-1x.png",
+      "art4x": "hand-loom-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      },
+      "lowSampling": "genuine-4x-area-box"
+    },
+    {
+      "id": "dot-at-leather-tool-chest",
+      "name": "皮匠工具箱",
+      "slot": "chest",
+      "material": "木箱、皮料与工具",
+      "source": "source/artisan-textiles.png",
+      "sourceSha256": "df2e86a56035a09d264da856ed7602f07a2e6e803fbc75a37adecb5b276ab63f",
+      "sourceRect": [
+        0,
+        630,
+        574,
+        1274
+      ],
+      "crop": [
+        28,
+        71,
+        532,
+        579
+      ],
+      "sourceSize": [
+        504,
+        508
+      ],
+      "logicalSize": [
+        53,
+        54
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "leather-tool-chest-raw.png",
+      "art1x": "leather-tool-chest-1x.png",
+      "art4x": "leather-tool-chest-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      },
+      "lowSampling": "genuine-4x-area-box"
+    },
+    {
+      "id": "dot-at-tailor-mannequin",
+      "name": "裁缝衣架",
+      "slot": "mannequin",
+      "material": "苔绿色绣边短衣、木制支架",
+      "source": "source/artisan-textiles.png",
+      "sourceSha256": "df2e86a56035a09d264da856ed7602f07a2e6e803fbc75a37adecb5b276ab63f",
+      "sourceRect": [
+        574,
+        630,
+        1118,
+        1274
+      ],
+      "crop": [
+        147,
+        23,
+        382,
+        626
+      ],
+      "sourceSize": [
+        235,
+        603
+      ],
+      "logicalSize": [
+        21,
+        54
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "tailor-mannequin-raw.png",
+      "art1x": "tailor-mannequin-1x.png",
+      "art4x": "tailor-mannequin-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 128,
+        "edgeLow": 8,
+        "edgeHigh": 246,
+        "dilationPixels": 2,
+        "minResidualComponentNativePixels": 12,
+        "originalAlphaRange": [
+          0,
+          255
+        ]
+      },
+      "lowSampling": "genuine-4x-area-box"
+    }
+  ],
+  "shadow": {
+    "dot-at-cloth-display-rack": {
+      "cast": {
+        "ref": "at-sh-cloth-display-rack-ca",
+        "rect": [
+          5,
+          55,
+          63,
+          13
+        ],
+        "art4x": "shadows/cloth-display-rack-cast-4x.png",
+        "art1x": "shadows/cloth-display-rack-cast-1x.png",
+        "peakAlpha": 83,
+        "centroid": [
+          36.85224128389596,
+          61.19286109573879
+        ]
+      },
+      "contact": {
+        "ref": "at-sh-cloth-display-rack-co",
+        "rect": [
+          -4,
+          48,
+          65,
+          17
+        ],
+        "art4x": "shadows/cloth-display-rack-contact-4x.png",
+        "art1x": "shadows/cloth-display-rack-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          28.125,
+          56.338625715773034
+        ]
+      },
+      "projectedOffset": [
+        0.2,
+        0.15
+      ],
+      "groundDepth": 7,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "0d6d08c70a60b813dacc435fd274b941a2c7701b4ae9dfceb9ed2fc9e3dd6dd7"
+    },
+    "dot-at-hand-loom": {
+      "cast": {
+        "ref": "at-sh-hand-loom-ca",
+        "rect": [
+          11,
+          55,
+          53,
+          15
+        ],
+        "art4x": "shadows/hand-loom-cast-4x.png",
+        "art1x": "shadows/hand-loom-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          37.69382533545599,
+          62.139271093927675
+        ]
+      },
+      "contact": {
+        "ref": "at-sh-hand-loom-co",
+        "rect": [
+          3,
+          49,
+          57,
+          15
+        ],
+        "art4x": "shadows/hand-loom-contact-4x.png",
+        "art1x": "shadows/hand-loom-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.25,
+          56.54065915153601
+        ]
+      },
+      "projectedOffset": [
+        0.22,
+        0.16
+      ],
+      "groundDepth": 6,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "f4ba7a61be655e7d691164096ee25827a6f2fe1f3a46d517fc5b59a325710232"
+    },
+    "dot-at-leather-tool-chest": {
+      "cast": {
+        "ref": "at-sh-leather-tool-chest-ca",
+        "rect": [
+          6,
+          55,
+          65,
+          15
+        ],
+        "art4x": "shadows/leather-tool-chest-cast-4x.png",
+        "art1x": "shadows/leather-tool-chest-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          38.099133803429964,
+          62.412553321145644
+        ]
+      },
+      "contact": {
+        "ref": "at-sh-leather-tool-chest-co",
+        "rect": [
+          -4,
+          48,
+          66,
+          17
+        ],
+        "art4x": "shadows/leather-tool-chest-contact-4x.png",
+        "art1x": "shadows/leather-tool-chest-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          28.875,
+          56.338625715773034
+        ]
+      },
+      "projectedOffset": [
+        0.22,
+        0.17
+      ],
+      "groundDepth": 7,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "88cc2a0a38ef512cd3f190a449208b7e8e8822733c9e042bf1c8b9a0e2259bc5"
+    },
+    "dot-at-tailor-mannequin": {
+      "cast": {
+        "ref": "at-sh-tailor-mannequin-ca",
+        "rect": [
+          20,
+          55,
+          34,
+          15
+        ],
+        "art4x": "shadows/tailor-mannequin-cast-4x.png",
+        "art1x": "shadows/tailor-mannequin-cast-1x.png",
+        "peakAlpha": 82,
+        "centroid": [
+          37.21341588211216,
+          62.08790421612771
+        ]
+      },
+      "contact": {
+        "ref": "at-sh-tailor-mannequin-co",
+        "rect": [
+          17,
+          48,
+          28,
+          17
+        ],
+        "art4x": "shadows/tailor-mannequin-contact-4x.png",
+        "art1x": "shadows/tailor-mannequin-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.0,
+          56.33753395713855
+        ]
+      },
+      "projectedOffset": [
+        0.23,
+        0.16
+      ],
+      "groundDepth": 7,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "13d0e39641f84e1f30a84dbb0f58a88b4d1302af8c8b39f9fe7710cea4db7a86"
+    }
+  },
+  "layoutSpots": {
+    "grove": {
+      "cloth-display-rack": [
+        0.8,
+        0.8,
+        2.7,
+        2.7
+      ],
+      "hand-loom": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "leather-tool-chest": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "tailor-mannequin": [
+        5.7,
+        3.5,
+        2.8,
+        2.8
+      ]
+    },
+    "trail": {
+      "tailor-mannequin": [
+        0.8,
+        0.8,
+        2.8,
+        2.8
+      ],
+      "leather-tool-chest": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "hand-loom": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "cloth-display-rack": [
+        5.7,
+        3.5,
+        2.7,
+        2.7
+      ]
+    }
+  }
+}

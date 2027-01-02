@@ -1,0 +1,154 @@
+{
+  "schema": "scene-atlas-grid-proof-v1",
+  "scope": "Actual source alpha-based adaptive split, old known corpus only regression; synthetic blocked central gutter rejected; not formal image art score",
+  "rows": [
+    {
+      "kind": "previous-known-regression",
+      "sourceSha256": "4876e780e08bf70a179dd3570d2f9dc897a3254a377e7b1e6d2c7d25a719d9c1",
+      "actual": {
+        "schema": "source-atlas-grid-v1",
+        "actualSourceSize": [
+          1254,
+          1254
+        ],
+        "equalGridEdgeCore": [
+          0,
+          236
+        ],
+        "status": "OBSERVED",
+        "cuts": [
+          639,
+          531
+        ],
+        "axes": [
+          {
+            "cut": 639,
+            "gutter": [
+              627,
+              652
+            ],
+            "width": 25
+          },
+          {
+            "cut": 531,
+            "gutter": [
+              469,
+              595
+            ],
+            "width": 126
+          }
+        ],
+        "edgeCorePixels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cellCorePixels": [
+          83728,
+          115389,
+          159448,
+          159812
+        ]
+      },
+      "blockedCentralGutter": {
+        "schema": "source-atlas-grid-v1",
+        "actualSourceSize": [
+          1254,
+          1254
+        ],
+        "equalGridEdgeCore": [
+          1,
+          236
+        ],
+        "status": "FAIL",
+        "reason": "no central transparent core gutter",
+        "axes": [
+          null,
+          {
+            "cut": 563,
+            "gutter": [
+              532,
+              595
+            ],
+            "width": 63
+          }
+        ]
+      }
+    },
+    {
+      "kind": "fresh-atlas",
+      "sourceSha256": "50bb22d081598d21a279eccb3e6bb0da9a1b8dc6aabde94c34f4b01a02196a10",
+      "actual": {
+        "schema": "source-atlas-grid-v1",
+        "actualSourceSize": [
+          1254,
+          1254
+        ],
+        "equalGridEdgeCore": [
+          0,
+          0
+        ],
+        "status": "OBSERVED",
+        "cuts": [
+          636,
+          589
+        ],
+        "axes": [
+          {
+            "cut": 636,
+            "gutter": [
+              610,
+              664
+            ],
+            "width": 54
+          },
+          {
+            "cut": 589,
+            "gutter": [
+              522,
+              658
+            ],
+            "width": 136
+          }
+        ],
+        "edgeCorePixels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cellCorePixels": [
+          154712,
+          117565,
+          158958,
+          226162
+        ]
+      },
+      "blockedCentralGutter": {
+        "schema": "source-atlas-grid-v1",
+        "actualSourceSize": [
+          1254,
+          1254
+        ],
+        "equalGridEdgeCore": [
+          1,
+          0
+        ],
+        "status": "FAIL",
+        "reason": "no central transparent core gutter",
+        "axes": [
+          null,
+          {
+            "cut": 623,
+            "gutter": [
+              590,
+              658
+            ],
+            "width": 68
+          }
+        ]
+      }
+    }
+  ]
+}

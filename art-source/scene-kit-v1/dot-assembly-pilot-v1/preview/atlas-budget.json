@@ -1,0 +1,325 @@
+{
+  "scope": "shared candidate atlas exact trim; theoretical uncompressed GPU base level, no mipmaps/driver overhead/runtime performance claim",
+  "rows": [
+    {
+      "density": 1,
+      "atlasSize": [
+        128,
+        128
+      ],
+      "rgba8Bytes": 65536,
+      "untrimmedSeparateRgba8Bytes": 75808,
+      "tightUnpaddedRgba8Bytes": 20940,
+      "uniqueTextures": 8,
+      "atlasSha256": "edd28e5fde951cb7f9165f074ce0feba3fe1265d42a6d0edd052246ea027cb1c",
+      "paddingPx": 2,
+      "allCoverageAndVisibleBytesExact": true,
+      "maps": [
+        {
+          "id": "body-front",
+          "rect": [
+            2,
+            2,
+            46,
+            27
+          ],
+          "sourceOffset": [
+            0,
+            7
+          ],
+          "sourceSize": [
+            46,
+            34
+          ],
+          "sourceSha256": "56bfafd7510a19f227b63d31a9a2aba1f51e964308419c34aa76985bbe7bf97a"
+        },
+        {
+          "id": "crystal",
+          "rect": [
+            52,
+            2,
+            32,
+            21
+          ],
+          "sourceOffset": [
+            2,
+            4
+          ],
+          "sourceSize": [
+            36,
+            25
+          ],
+          "sourceSha256": "2a64deed14245440e6121588331b556d110fe4106102099c3e0c81cac0993252"
+        },
+        {
+          "id": "wood",
+          "rect": [
+            88,
+            2,
+            32,
+            21
+          ],
+          "sourceOffset": [
+            2,
+            4
+          ],
+          "sourceSize": [
+            36,
+            25
+          ],
+          "sourceSha256": "08c18f2c688d05604a30260a1dba8db44bfb84455849c56fe81afebe9b8f8add"
+        },
+        {
+          "id": "ore",
+          "rect": [
+            2,
+            33,
+            34,
+            19
+          ],
+          "sourceOffset": [
+            1,
+            6
+          ],
+          "sourceSize": [
+            36,
+            25
+          ],
+          "sourceSha256": "e7f2733bd5becc76983f637ced5666ea44d6e89f0ae733ec73654200dbf20b4e"
+        },
+        {
+          "id": "wheel",
+          "rect": [
+            40,
+            33,
+            18,
+            18
+          ],
+          "sourceOffset": [
+            0,
+            0
+          ],
+          "sourceSize": [
+            18,
+            18
+          ],
+          "sourceSha256": "6c3206049b1bedb4278c9ff5f2486d56e1fd79abc427681d967ed7a258f28ffc"
+        },
+        {
+          "id": "body-back",
+          "rect": [
+            62,
+            33,
+            46,
+            16
+          ],
+          "sourceOffset": [
+            0,
+            0
+          ],
+          "sourceSize": [
+            46,
+            34
+          ],
+          "sourceSha256": "5d3b1b3916ca044f68ff401f2aa6bafc36e07b72819cbdb9e75a0a654ff06fd2"
+        },
+        {
+          "id": "shadow-cast",
+          "rect": [
+            2,
+            56,
+            53,
+            11
+          ],
+          "sourceOffset": [
+            18,
+            63
+          ],
+          "sourceSize": [
+            80,
+            80
+          ],
+          "sourceSha256": "006bf69f4971dd099b9130a0bf384d1f5fedfe4122ca106d11ceaea9ade66123"
+        },
+        {
+          "id": "shadow-contact",
+          "rect": [
+            59,
+            56,
+            45,
+            8
+          ],
+          "sourceOffset": [
+            17,
+            62
+          ],
+          "sourceSize": [
+            80,
+            80
+          ],
+          "sourceSha256": "5e8b5794df836b6442a2a484be3e9047f50c157f5da5289b500d9a1fb7a1c8b6"
+        }
+      ]
+    },
+    {
+      "density": 4,
+      "atlasSize": [
+        512,
+        512
+      ],
+      "rgba8Bytes": 1048576,
+      "untrimmedSeparateRgba8Bytes": 1212928,
+      "tightUnpaddedRgba8Bytes": 326360,
+      "uniqueTextures": 8,
+      "atlasSha256": "49b35abb30b948319e9f45bbc4b4ace01b759ced3ed6b67a87cad5f77417f54f",
+      "paddingPx": 8,
+      "allCoverageAndVisibleBytesExact": true,
+      "maps": [
+        {
+          "id": "body-front",
+          "rect": [
+            8,
+            8,
+            184,
+            109
+          ],
+          "sourceOffset": [
+            0,
+            25
+          ],
+          "sourceSize": [
+            184,
+            136
+          ],
+          "sourceSha256": "7d186e7e1c030a158ab1a5e2978e2ad04bc4b09b05cf6fc5e95a1f3dcb26398b"
+        },
+        {
+          "id": "crystal",
+          "rect": [
+            208,
+            8,
+            127,
+            84
+          ],
+          "sourceOffset": [
+            8,
+            16
+          ],
+          "sourceSize": [
+            144,
+            100
+          ],
+          "sourceSha256": "c9373b1542c47a85313ced4ecaa488af8e26e65fa37001505ea961fb7cb13971"
+        },
+        {
+          "id": "wood",
+          "rect": [
+            351,
+            8,
+            128,
+            81
+          ],
+          "sourceOffset": [
+            8,
+            19
+          ],
+          "sourceSize": [
+            144,
+            100
+          ],
+          "sourceSha256": "8ac01adaab577fdf291cd0a44e5952ceaa68ff819445e2e66ef47223bd9ef557"
+        },
+        {
+          "id": "ore",
+          "rect": [
+            8,
+            133,
+            136,
+            74
+          ],
+          "sourceOffset": [
+            4,
+            26
+          ],
+          "sourceSize": [
+            144,
+            100
+          ],
+          "sourceSha256": "36f69b845e7eb8baa3753b245bd7877221941070a053965ced4438913d295165"
+        },
+        {
+          "id": "wheel",
+          "rect": [
+            160,
+            133,
+            68,
+            70
+          ],
+          "sourceOffset": [
+            2,
+            1
+          ],
+          "sourceSize": [
+            72,
+            72
+          ],
+          "sourceSha256": "3132c829d031c709f6bc7a346d7ad56f96c0b9ccfe0bc11cca19dc47fbea8d72"
+        },
+        {
+          "id": "body-back",
+          "rect": [
+            244,
+            133,
+            184,
+            63
+          ],
+          "sourceOffset": [
+            0,
+            1
+          ],
+          "sourceSize": [
+            184,
+            136
+          ],
+          "sourceSha256": "6e49a185ecf007fb7da06dd70bb64372cc73c82a10f58d447371219456b3f8f2"
+        },
+        {
+          "id": "shadow-cast",
+          "rect": [
+            8,
+            223,
+            211,
+            42
+          ],
+          "sourceOffset": [
+            72,
+            254
+          ],
+          "sourceSize": [
+            320,
+            320
+          ],
+          "sourceSha256": "46051ee0f7d93253885be8066ef627ac1b401cad7c241f09362a5e436aac8fe4"
+        },
+        {
+          "id": "shadow-contact",
+          "rect": [
+            235,
+            223,
+            180,
+            29
+          ],
+          "sourceOffset": [
+            68,
+            250
+          ],
+          "sourceSize": [
+            320,
+            320
+          ],
+          "sourceSha256": "7443aa66ea62ea3079bba4ea0ca0a88ad4922cc71503c0e80c352d11e65b20e3"
+        }
+      ]
+    }
+  ]
+}

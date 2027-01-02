@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { measureCrowd, summarize } from './crowd-browser.mjs';
 import { check, hash } from './scene-metrics.mjs';
 
-export async function gpuProbe(buffers, out) {
+export async function gpuProbe(buffers, out, {atlas=false,atlasImage}={}) {
   const unique = new Map(buffers.map((b) => [hash(b), b]));
   const images = [...unique.values()].map((b) => 'data:image/png;base64,' + b.toString('base64'));
   const server = await createServer({
@@ -42,7 +42,7 @@ export async function gpuProbe(buffers, out) {
         frames: 40,
         warmup: 10,
         gpuTime: true,
-        scenery: { images, count },
+        scenery: { images, count, atlas, atlasImage },
       });
       if (errors.length) throw Error(errors.slice(0, 3).join('\n'));
       for (const f of raw.sceneProbe.frames) {

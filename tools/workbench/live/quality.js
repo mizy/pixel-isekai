@@ -74,7 +74,7 @@ function details(data,myToken){
  const a=data.asset,d=$('detail');d.replaceChildren();
  const top=el('div',undefined,'detail-top'),left=el('div');left.append(el('p',(slots[a.slot]??a.slot)+' · '+statusLabels[a.status],'eyebrow'),el('h2',a.id,'detail-title'),el('p','覆盖 '+num(a.coverage)+'% · 硬失败 '+a.hardFailures.length,'muted'));
  const right=el('div');right.append(el('div',num(score(a)),'score-large'),el('small',form(a),'small'));top.append(left,right);d.append(top);
- evidence(d,a,data,myToken);if(a.candidateScore!=null)d.append(el('p',a.candidateEligible?'候选达标 · 不等同正式PASS':'候选未达入库分数或存在维度底线/硬门禁问题',a.candidateEligible?'small':'notice'));
+ evidence(d,a,data,myToken);if(a.status==='PASS'&&a.reference?.status==='approved'&&Number.isFinite(a.score))d.append(el('p','正式通过 · 已获批的精确参考范围','small'));else if(a.candidateScore!=null)d.append(el('p',a.candidateEligible?'候选达标 · 不等同正式PASS':'候选未达入库分数或存在维度底线/硬门禁问题',a.candidateEligible?'small':'notice'));
  if(a.belowFloor?.length)d.append(el('p','维度底线未达：'+a.belowFloor.map(x=>labels[x.dimension]+' '+num(x.score)+' / '+x.required).join('；'),'notice'));d.append(el('h3','六维成绩'));
  for(const [k,label] of Object.entries(labels)){
   const dim=a.dimensions[k],value=dim.score??dim.observed,axis=el('div',undefined,'axis'),bar=el('div',undefined,'bar'),i=el('i');i.style.width=Math.max(0,Math.min(100,value??0))+'%';bar.append(i);

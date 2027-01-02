@@ -82,3 +82,82 @@ test('fountain water evidence is supplementary, requires actual direction and fr
  writeFileSync(join(f.root,rel[5]),readFileSync('art-source/'+rel[5]));writeFileSync(join(f.root,rel[4]),'unrelated');assert.match(row().summary,/PENDING/);
  }finally{f.clean();}
 });
+test('four real wall projection candidates extend forty preserved rows, with no ground shadows or fabricated missing wall evidence',()=>{
+ const f=fixture();try {
+ const rel=['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json'].map(x=>'scene-kit-v1/'+x);
+ for(const p of rel){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const r=diagnosticRepository(f.root),d=r.detail('props');assert.equal(d.total,44);assert.equal(d.failed,2);assert(d.rows.slice(-4).every(x=>x.score===100&&/无地面阴影.*墙面独立投影 100/.test(x.summary)));
+ const last=join(f.root,rel.at(-1)),data=JSON.parse(readFileSync(last));data.rows.at(-1).wallProjection.samples[0].fields.lightOffset=false;writeFileSync(last,JSON.stringify(data));assert.equal(r.detail('props').total,40);
+ }finally{f.clean()}
+});
+test('dungeon material supplemental diagnostics preserve 44 prior rows and fail closed on wrong source or missing sample',()=>{
+ const f=fixture();try{
+ const paths=['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/preview/aggregate-quality.json',...['jade-chest','rune-pillar'].flatMap(s=>[1,4].map(d=>'dot-dungeon-fixtures-v2/'+s+'-'+d+'x.png'))].map(x=>'scene-kit-v1/'+x);
+ for(const p of paths){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const r=diagnosticRepository(f.root),row=()=>r.detail('props').rows.find(x=>x.id==='dot-df-jade-chest');assert.equal(r.detail('props').total,48);assert.equal(r.detail('props').failed,2);assert.equal(row().score,100);assert.match(row().summary,/青绿存在\/无溢色（不计分）/);
+ const p=join(f.root,paths[5]),a=JSON.parse(readFileSync(p));a.materialEvidence['dot-df-jade-chest'].samples[0].coverage=0;writeFileSync(p,JSON.stringify(a));assert.match(row().summary,/PENDING/);assert.equal(row().score,100);
+ writeFileSync(p,readFileSync('art-source/'+paths[5]));writeFileSync(join(f.root,paths[6]),'wrong source');assert.match(row().summary,/PENDING/);
+ }finally{f.clean();}
+});
+test('brazier optional dynamic evidence preserves candidate structural score and flags measured overlap, never a global pass',()=>{
+ const f=fixture();try{
+ const files=[...['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/ritual-brazier-4x.png'].map(x=>'scene-kit-v1/'+x),...['source/flame-atlas.png','preview/native-quality.json','preview/context-quality.json'].map(x=>'chapter-one/A-dungeon-brazier-motion-v2/'+x)];
+ for(const p of files){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const r=diagnosticRepository(f.root),row=()=>r.detail('props').rows.find(x=>x.id==='dot-df-ritual-brazier');assert.equal(row().score,100);assert.match(row().summary,/48帧.*REVIEW 119px/);
+ const file=join(f.root,files.at(-1)),value=JSON.parse(readFileSync(file));value.rows[4].maxNeighborChanged=0;writeFileSync(file,JSON.stringify(value));assert.match(row().summary,/PENDING/);assert.equal(row().score,100);
+ writeFileSync(file,readFileSync('art-source/'+files.at(-1)));writeFileSync(join(f.root,files[7]),'not original flame atlas');assert.match(row().summary,/PENDING/);
+ }finally{f.clean();}
+});
+test('dungeon declared new spatial/luma evidence does not inflate old score or silently approve changed source/context',()=>{
+ const f=fixture();try{
+ const rel=[...['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/jade-chest-1x.png','dot-dungeon-fixtures-v2/jade-chest-4x.png','dot-dungeon-fixtures-v2/rune-pillar-1x.png','dot-dungeon-fixtures-v2/rune-pillar-4x.png','dot-dungeon-fixtures-v2/preview/accent-detail-quality.json'].map(x=>'scene-kit-v1/'+x),...['goblin-dark-floor','tower-bright-floor'].map(x=>'chapter-one/A-vfx-context-benchmark-v2/preview/'+x+'.png')];
+ for(const p of rel){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const r=diagnosticRepository(f.root),row=()=>r.detail('props').rows.find(x=>x.id==='dot-df-rune-pillar');assert.equal(row().score,100);assert.match(row().summary,/独立空间\/亮度专项通过/);
+ const file=join(f.root,rel[10]),v=JSON.parse(readFileSync(file));v.rows[1].samples[0].displayLuma.q25=0;writeFileSync(file,JSON.stringify(v));assert.match(row().summary,/独立空间\/亮度：PENDING/);assert.equal(row().score,100);
+ writeFileSync(file,readFileSync('art-source/'+rel[10]));writeFileSync(join(f.root,rel[11]),'other background');assert.match(row().summary,/独立空间\/亮度：PENDING/);
+ }finally{f.clean();}
+});
+test('tabletop scene extension retains prior 48 rows and verifies actual host source evidence without ground-map approval',()=>{
+ const f=fixture();try{
+ const rel=['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/preview/aggregate-quality.json','dot-tabletop-props-v2/preview/aggregate-quality.json','dot-tabletop-props-v2/tea-service-4x.png','dot-interior-atoms-20270101/writing-desk-4x.png','dot-interior-atoms-20270101/cream-sideboard-4x.png','dot-tabletop-props-v2/tea-service-1x.png','dot-interior-atoms-20270101/writing-desk-1x.png','dot-interior-atoms-20270101/cream-sideboard-1x.png','dot-tabletop-props-v2/shadows/tea-service-cast-1x.png','dot-tabletop-props-v2/shadows/tea-service-contact-1x.png'].map(x=>'scene-kit-v1/'+x);
+ for(const p of rel){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const r=diagnosticRepository(f.root),row=()=>r.detail('props').rows.find(x=>x.id==='dot-tp-tea-service');assert.equal(r.detail('props').total,52);assert.equal(r.detail('props').failed,2);assert.match(row().summary,/两种实际桌面顶面支撑：通过/);assert.equal(row().score,100);
+ writeFileSync(join(f.root,rel[8]),'wrong furniture');assert.match(row().summary,/顶面支撑：PENDING/);
+ const p=join(f.root,rel[6]),a=JSON.parse(readFileSync(p));a.rows.at(-1).surfaceSupport.hosts[0].negative.status='OBSERVED';writeFileSync(p,JSON.stringify(a));assert.equal(r.detail('props').total,48);
+ }finally{f.clean();}
+});
+test('tabletop duplicate subpixel phases and mutated high-density outside-surface changes cannot retain green evidence',()=>{
+ const f=fixture();try{
+ const rel=['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/preview/aggregate-quality.json','dot-tabletop-props-v2/preview/aggregate-quality.json','dot-tabletop-props-v2/tea-service-4x.png','dot-interior-atoms-20270101/writing-desk-4x.png','dot-interior-atoms-20270101/cream-sideboard-4x.png','dot-tabletop-props-v2/tea-service-1x.png','dot-interior-atoms-20270101/writing-desk-1x.png','dot-interior-atoms-20270101/cream-sideboard-1x.png','dot-tabletop-props-v2/shadows/tea-service-cast-1x.png','dot-tabletop-props-v2/shadows/tea-service-contact-1x.png'].map(x=>'scene-kit-v1/'+x);
+ for(const p of rel){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const repo=diagnosticRepository(f.root),p=join(f.root,rel[6]),base=JSON.parse(readFileSync(p)),row=()=>repo.detail('props').rows.find(x=>x.id==='dot-tp-tea-service');assert.match(row().summary,/顶面支撑：通过/);
+ const dup=structuredClone(base);for(const x of dup.rows.at(-1).lowSupport)x.subpixel=Array(4).fill(x.subpixel[0]);writeFileSync(p,JSON.stringify(dup));assert.match(row().summary,/顶面支撑：PENDING/);
+ const spill=structuredClone(base);spill.rows.at(-1).surfaceSupport.hosts[0].changedOutsideSurface=1;writeFileSync(p,JSON.stringify(spill));assert.equal(repo.detail('props').total,48);
+ }finally{f.clean();}
+});
+test('thin foliage extension preserves 52 rows and requires exact source provenance for independent coverage',()=>{
+ const f=fixture();try{
+ const names=['dot-prop-edge-repair-v2/preview/prop-library-quality.json','dot-village-supply-v2/preview/aggregate-quality.json','dot-forest-landmarks-v2/preview/aggregate-quality.json','dot-town-garden-v2/preview/aggregate-quality.json','dot-wall-hangings-v2/preview/aggregate-quality.json','dot-dungeon-fixtures-v2/preview/aggregate-quality.json','dot-tabletop-props-v2/preview/aggregate-quality.json','dot-wild-ecology-v2/preview/aggregate-quality.json',...['cattail-reeds-1x.png','cattail-reeds-4x.png','preview/cattail-reeds-original-low.png','source/wild-ecology.png'].map(f=>'dot-wild-ecology-v2/'+f)].map(x=>'scene-kit-v1/'+x);
+ for(const p of names){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const repo=diagnosticRepository(f.root),r=()=>repo.detail('props').rows.find(x=>x.id==='dot-we-cattail-reeds');assert.equal(repo.detail('props').total,56);assert.equal(repo.detail('props').failed,2);assert.equal(r().score,100);assert.match(r().summary,/细叶alpha覆盖 100.0%/);
+ const p=join(f.root,names[7]),v=JSON.parse(readFileSync(p));v.thinEvidence.actual.partialMAE=1;writeFileSync(p,JSON.stringify(v));assert.match(r().summary,/细叶alpha覆盖：PENDING/);assert.equal(r().score,100);
+ writeFileSync(p,readFileSync('art-source/'+names[7]));writeFileSync(join(f.root,names[8]),'wrong leaf source');assert.match(r().summary,/细叶alpha覆盖：PENDING/);
+ }finally{f.clean();}
+});
+test('roadside local gap/support receipt preserves previous 56 rows and requires real source and two visual contexts',()=>{
+ const f=fixture();try{
+ const base='scene-kit-v1/',batch='dot-roadside-structure-v2/',previous=['dot-prop-edge-repair-v2/preview/prop-library-quality.json',...['dot-village-supply-v2','dot-forest-landmarks-v2','dot-town-garden-v2','dot-wall-hangings-v2','dot-dungeon-fixtures-v2','dot-tabletop-props-v2','dot-wild-ecology-v2','dot-roadside-structure-v2'].map(x=>x+'/preview/aggregate-quality.json')],files=[...previous,batch+'preview/structure-detail.json',batch+'split-rail-fence-1x.png',batch+'split-rail-fence-4x.png','dot-seamless-terrain-20270101/materials/meadow-4x.png','dot-seamless-terrain-20270101/materials/deepwater-4x.png'].map(x=>base+x);
+ for(const p of files){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const repo=diagnosticRepository(f.root),row=()=>repo.detail('props').rows.find(x=>x.id==='dot-rs-split-rail-fence');assert.equal(repo.detail('props').total,60);assert.equal(repo.detail('props').failed,2);assert.equal(row().score,100);assert.match(row().summary,/局部孔隙\/支撑双密度.*通过/);
+ const p=join(f.root,base+batch+'preview/structure-detail.json'),v=JSON.parse(readFileSync(p));v.contexts[0].variants[1].regions[0].meanBackgroundDelta=0;writeFileSync(p,JSON.stringify(v));assert.match(row().summary,/PENDING/);assert.equal(row().score,100);
+ writeFileSync(p,readFileSync('art-source/'+base+batch+'preview/structure-detail.json'));writeFileSync(join(f.root,base+batch+'split-rail-fence-4x.png'),'changed');assert.match(row().summary,/PENDING/);
+ }finally{f.clean();}
+});
+test('travel batch preserves old 60 rows and independent stair/readability evidence without changing structural score',()=>{
+ const f=fixture();try{
+ const base='scene-kit-v1/',batch='dot-travel-structures-v2/',earlier=['dot-prop-edge-repair-v2/preview/prop-library-quality.json',...['dot-village-supply-v2','dot-forest-landmarks-v2','dot-town-garden-v2','dot-wall-hangings-v2','dot-dungeon-fixtures-v2','dot-tabletop-props-v2','dot-wild-ecology-v2','dot-roadside-structure-v2','dot-travel-structures-v2'].map(n=>n+'/preview/aggregate-quality.json')],files=[...earlier,batch+'preview/stair-readability.json',batch+'preview/structure-detail.json',batch+'stone-stairs-1x.png',batch+'stone-stairs-4x.png','dot-seamless-terrain-20270101/materials/meadow-4x.png','dot-seamless-terrain-20270101/materials/deepwater-4x.png'].map(x=>base+x);
+ for(const p of files){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const repo=diagnosticRepository(f.root),row=()=>repo.detail('props').rows.find(x=>x.id==='dot-ts-stone-stairs');assert.equal(repo.detail('props').total,64);assert.equal(repo.detail('props').failed,2);assert.equal(row().score,100);assert.match(row().summary,/局部孔隙\/支撑双密度.*通过/);assert.match(row().summary,/台阶踏面\/立面相对明暗.*通过/);
+ const p=join(f.root,base+batch+'preview/stair-readability.json'),v=JSON.parse(readFileSync(p));v.samples[0].bands[0].tread.luma=.01;writeFileSync(p,JSON.stringify(v));assert.match(row().summary,/台阶踏面\/立面：PENDING/);assert.equal(row().score,100);writeFileSync(p,readFileSync('art-source/'+base+batch+'preview/stair-readability.json'));writeFileSync(join(f.root,base+batch+'stone-stairs-4x.png'),'wrong source');assert.match(row().summary,/台阶踏面\/立面：PENDING/);
+ }finally{f.clean();}
+});

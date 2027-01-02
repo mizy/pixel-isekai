@@ -3,6 +3,7 @@ import { sources } from './atoms.mjs';
 import { modules, part } from './components.mjs';
 import { prefabs } from './prefabs.mjs';
 import { surfaces, paintSurface } from './tiles.mjs';
+import { pixelAnchor, checkPart, verifyLegacySwap, checkMount, attachPart } from './assembly-contract.mjs';
 
 const unit = 48;
 const name = /^[a-z][a-z0-9-]{0,33}$/;
@@ -12,7 +13,7 @@ function check(ok, msg) {
 function checkSize(w, h) {
   return [w, h].every((n) => Number.isInteger(n) && n >= 1 && n <= 32);
 }
-function meta(id, label, group, slot, level, pixels) {
+function meta(id, label, group, slot, level, pixels, assembly) {
   return {
     id: 'kit-' + id,
     key: id,
@@ -22,6 +23,7 @@ function meta(id, label, group, slot, level, pixels) {
     level,
     pixels,
     anchor: [Math.floor(pixels[0] / 2), pixels[1]],
+    ...(assembly ? { ...pixelAnchor(assembly, pixels), assembly } : {}),
     light: '左上',
   };
 }
@@ -99,7 +101,8 @@ export async function buildKit(plan, images, assets) {
       ctx = canvas.getContext('2d');
     if (surface) paintSurface(ctx, def, (key) => renders.get(key));
     else ctx.drawImage(img, x, y, w, h, 0, 0, w, h);
-    save({ ...meta(id, label, group, slot, 'atom', [w, h]), material, source: def.source, rect, mask }, canvas);
+    if (def.assembly) { checkPart(def.assembly); check(def.assembly.id === id && JSON.stringify(def.assembly.anchor) === JSON.stringify(def.assembly.plug), '原子挂点与anchor须统一'); }
+    save({ ...meta(id, label, group, slot, 'atom', [w, h], def.assembly), material, source: def.source, rect, mask }, canvas);
   }
   const overrides = plan.replace ?? {},
     seen = new Set();
@@ -118,7 +121,7 @@ export async function buildKit(plan, images, assets) {
     );
     const canvas = createCanvas(w * unit, h * unit),
       ctx = canvas.getContext('2d');
-    const nodes = layers.map(({ ref, box, swap }, i) => {
+    const nodes = layers.map(({ ref, box, swap, mount, phase }, i) => {
       const key = id + '/' + i,
         replace = Object.hasOwn(overrides, key);
       const original = parts.get(ref),
@@ -127,14 +130,26 @@ export async function buildKit(plan, images, assets) {
       check(original.level !== 'prefab', '成品不可嵌入成品 ' + key);
       if (replace) {
         check(swap && a?.slot === original.slot && a.level === original.level, '不兼容的替换 ' + key);
+        if (original.assembly || a.assembly) {
+          if (original.level === 'atom') verifyLegacySwap(original, a);
+          else { check(original.assembly && a.assembly && JSON.stringify(original.assembly) === JSON.stringify(a.assembly), '不兼容的模块替换 ' + key); }
+        }
         seen.add(key);
       }
+      if (mount) {
+        check(['behind', 'split', 'front'].includes(phase), '挂点缺少遮挡层级 ' + key);
+        check(def.assembly && a?.assembly, '挂点缺少装配协议 ' + key);
+        checkMount(mount, def.assembly.logicalSize);
+        const placement = attachPart(mount, a.assembly, def.assembly.logicalSize);
+        const scale = canvas.width / def.assembly.logicalSize[0] / unit;
+        check(placement.box.every((n, j) => Math.abs(n * scale - box[j]) < 1e-8), '挂点与盒位不一致 ' + key);
+      } else if (swap && original.assembly && original.level === 'atom') check(false, '可替换原子缺少显式挂点 ' + key);
       const dest = box.map((n) => Math.round(n * unit));
       check(dest[2] && dest[3], '图层不足一像素');
       ctx.drawImage(renders.get(a.key), ...dest);
-      return { ref: a.key, box: dest, swap: !!swap, depth: i };
+      return { ref: a.key, box: dest, swap: !!swap, depth: i, ...(mount ? { mount: mount.id, phase } : {}) };
     });
-    const record = { ...meta(id, label, group, slot, level, [canvas.width, canvas.height]), layers: nodes };
+    const record = { ...meta(id, label, group, slot, level, [canvas.width, canvas.height], def.assembly), layers: nodes };
     save(record, canvas);
     return record;
   }

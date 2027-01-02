@@ -1,0 +1,474 @@
+{
+  "schema": "scene-assembly-v1",
+  "parts": [
+    {
+      "id": "pilot-shelter-back",
+      "art": "shelter-back",
+      "material": "wood-stone-roof",
+      "family": "shelter-back",
+      "support": "structure",
+      "facing": "front",
+      "logicalSize": [
+        64,
+        64
+      ],
+      "plug": [
+        32,
+        58
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "footprint": [
+        50,
+        15
+      ]
+    },
+    {
+      "id": "pilot-shelter-front",
+      "art": "shelter-front",
+      "material": "wood-stone-roof",
+      "family": "shelter-front",
+      "support": "structure",
+      "facing": "front",
+      "logicalSize": [
+        64,
+        64
+      ],
+      "plug": [
+        32,
+        58
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "footprint": [
+        50,
+        15
+      ]
+    }
+  ],
+  "recipe": {
+    "id": "pilot-shelter",
+    "logicalSize": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "sortPoint": [
+      32,
+      56
+    ],
+    "facing": "front",
+    "footprint": [
+      -25,
+      -13,
+      50,
+      15
+    ],
+    "collision": [
+      [
+        -23,
+        -3,
+        7,
+        5
+      ],
+      [
+        16,
+        -3,
+        7,
+        5
+      ],
+      [
+        -16,
+        -13,
+        7,
+        3
+      ],
+      [
+        9,
+        -13,
+        7,
+        3
+      ],
+      [
+        -16,
+        -10,
+        32,
+        5
+      ]
+    ],
+    "walkable": [
+      [
+        -16,
+        -5,
+        32,
+        7
+      ]
+    ],
+    "surfaces": [],
+    "interactionPoints": [
+      {
+        "id": "rest",
+        "point": [
+          0,
+          -3
+        ]
+      }
+    ],
+    "shadows": {
+      "policy": "new independent shadows from new true silhouette",
+      "source": "ortho-shelter-v2"
+    },
+    "mounts": [
+      {
+        "id": "shelter-back",
+        "family": "shelter-back",
+        "support": "structure",
+        "facing": "front",
+        "point": [
+          32,
+          58
+        ],
+        "maxSize": [
+          64,
+          64
+        ],
+        "maxFootprint": [
+          50,
+          15
+        ],
+        "acceptedIds": [
+          "pilot-shelter-back"
+        ],
+        "optional": false
+      },
+      {
+        "id": "shelter-front",
+        "family": "shelter-front",
+        "support": "structure",
+        "facing": "front",
+        "point": [
+          32,
+          58
+        ],
+        "maxSize": [
+          64,
+          64
+        ],
+        "maxFootprint": [
+          50,
+          15
+        ],
+        "acceptedIds": [
+          "pilot-shelter-front"
+        ],
+        "optional": false
+      }
+    ],
+    "layers": [
+      {
+        "id": "shelter-back",
+        "mount": "shelter-back",
+        "z": 0,
+        "swap": false
+      },
+      {
+        "id": "shelter-front",
+        "mount": "shelter-front",
+        "z": 1,
+        "swap": false
+      }
+    ],
+    "occlusion": [
+      {
+        "id": "shelter-back",
+        "phase": "behind"
+      },
+      {
+        "id": "shelter-front",
+        "phase": "front"
+      }
+    ],
+    "variants": [
+      {
+        "id": "static",
+        "assignments": {
+          "shelter-back": "pilot-shelter-back",
+          "shelter-front": "pilot-shelter-front"
+        }
+      }
+    ]
+  },
+  "prefab": {
+    "id": "pilot-shelter-yard",
+    "label": "凉亭 V2 · 正交俯视样板",
+    "use": "yard",
+    "w": 10,
+    "h": 7,
+    "assembly": {
+      "logicalSize": [
+        160,
+        112
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "sortPoint": [
+        80,
+        112
+      ],
+      "worldBounds": [
+        0,
+        0,
+        160,
+        112
+      ],
+      "instances": [
+        {
+          "id": "shelter",
+          "origin": [
+            80,
+            82
+          ],
+          "facing": "front",
+          "assemblyId": "pilot-shelter",
+          "state": "static"
+        }
+      ]
+    },
+    "parts": [
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          0,
+          0,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          2.5,
+          0,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          5,
+          0,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          7.5,
+          0,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          0,
+          1.75,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          2.5,
+          1.75,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          5,
+          1.75,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          7.5,
+          1.75,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          0,
+          3.5,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          2.5,
+          3.5,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          5,
+          3.5,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          7.5,
+          3.5,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          0,
+          5.25,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          2.5,
+          5.25,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          5,
+          5.25,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-ground",
+        "box": [
+          7.5,
+          5.25,
+          2.5,
+          1.75
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-shadow-cast",
+        "box": [
+          3.5,
+          4.9375,
+          3.875,
+          0.9375
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-shadow-contact",
+        "box": [
+          3,
+          4.5,
+          4,
+          1.0625
+        ],
+        "swap": false
+      },
+      {
+        "ref": "pilot-shelter-object",
+        "box": [
+          3,
+          1.5,
+          4,
+          4
+        ],
+        "swap": false
+      }
+    ],
+    "worldFootprints": [
+      {
+        "id": "shelter",
+        "rect": [
+          55,
+          69,
+          50,
+          15
+        ]
+      }
+    ]
+  },
+  "viewPolicy": {
+    "visualProjection": "fixed orthographic display; candidate 1 logical ground unit -> 1 logical display offset from foot anchor",
+    "frontSortGroundY": 1,
+    "behindSortGroundY": -13,
+    "walkRadius": 1.5,
+    "entryPath": [
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -3
+      ]
+    ]
+  }
+}

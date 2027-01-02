@@ -1,0 +1,799 @@
+{
+  "schema": "scene-prop-structural-v1",
+  "scope": "Four original wild ecology assets; actual scene prop alpha, anchors, density consistency and separately measured physical contact-shadow structure; candidate only.",
+  "count": 4,
+  "observed": 4,
+  "rows": [
+    {
+      "id": "dot-we-redcap-cluster",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.03,
+      "anchorDelta": [
+        0,
+        -0.25
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.4248046875,
+        "opaque": 0.37548828125,
+        "edge": 0,
+        "bbox": [
+          7,
+          10,
+          57,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.3927001953125,
+        "opaque": 0.3720550537109375,
+        "edge": 0,
+        "bbox": [
+          7,
+          10.25,
+          57,
+          57.75
+        ]
+      },
+      "sourceSize": [
+        476,
+        460
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-we-redcap-cluster",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 447,
+              "mass": 22897,
+              "centroid": [
+                36.336266759837535,
+                62.002642267545966
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 536,
+              "mass": 23739,
+              "centroid": [
+                31.855153966047432,
+                57.18292682926829
+              ]
+            },
+            "support": {
+              "count": 48,
+              "covered": 48,
+              "coverage": 1
+            },
+            "delta": [
+              4.481112793790103,
+              4.819715438277676
+            ],
+            "direction": 6.576678713546414,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-we-redcap-cluster",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 7046,
+              "mass": 22905.5625,
+              "centroid": [
+                36.33859849818139,
+                62.00219617778433
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 8312,
+              "mass": 23709.625,
+              "centroid": [
+                31.855592006410898,
+                57.18089238547636
+              ]
+            },
+            "support": {
+              "count": 197,
+              "covered": 197,
+              "coverage": 1
+            },
+            "delta": [
+              4.483006491770492,
+              4.821303792307965
+            ],
+            "direction": 6.579140896135609,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-we-moonbell-flowers",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 98.48,
+      "anchorDelta": [
+        -0.5,
+        -0.25
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.39111328125,
+        "opaque": 0.302490234375,
+        "edge": 0,
+        "bbox": [
+          6,
+          4,
+          58,
+          57
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.3316650390625,
+        "opaque": 0.2998199462890625,
+        "edge": 0,
+        "bbox": [
+          5.25,
+          4,
+          57.75,
+          57.75
+        ]
+      },
+      "sourceSize": [
+        493,
+        499
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-we-moonbell-flowers",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 81,
+              "visible": 435,
+              "mass": 18393,
+              "centroid": [
+                38.39979883651389,
+                62.48102539009406
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 389,
+              "mass": 16007,
+              "centroid": [
+                34.688792403323546,
+                57.26622727556694
+              ]
+            },
+            "support": {
+              "count": 31,
+              "covered": 31,
+              "coverage": 1
+            },
+            "delta": [
+              3.7110064331903416,
+              5.21479811452712
+            ],
+            "direction": 6.311496923236741,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-we-moonbell-flowers",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 7005,
+              "mass": 18405,
+              "centroid": [
+                38.397788474599295,
+                62.4856144729693
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 6054,
+              "mass": 16015.8125,
+              "centroid": [
+                34.69632306743726,
+                57.268028569421624
+              ]
+            },
+            "support": {
+              "count": 122,
+              "covered": 122,
+              "coverage": 1
+            },
+            "delta": [
+              3.7014654071620328,
+              5.217585903547679
+            ],
+            "direction": 6.306721663553602,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-we-cattail-reeds",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.62,
+      "anchorDelta": [
+        -0.5,
+        -0.25
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.304931640625,
+        "opaque": 0.191650390625,
+        "edge": 0,
+        "bbox": [
+          10,
+          6,
+          54,
+          57
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.238525390625,
+        "opaque": 0.19635009765625,
+        "edge": 0,
+        "bbox": [
+          9,
+          4.25,
+          54,
+          57.75
+        ]
+      },
+      "sourceSize": [
+        512,
+        606
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-we-cattail-reeds",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 81,
+              "visible": 316,
+              "mass": 12055,
+              "centroid": [
+                35.93857320613853,
+                62.07279137287433
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 95,
+              "visible": 274,
+              "mass": 12227,
+              "centroid": [
+                30.232722662959024,
+                57.35556555164799
+              ]
+            },
+            "support": {
+              "count": 27,
+              "covered": 27,
+              "coverage": 1
+            },
+            "delta": [
+              5.705850543179505,
+              4.717225821226336
+            ],
+            "direction": 7.370227978096596,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-we-cattail-reeds",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 82,
+              "visible": 5124,
+              "mass": 12062.0625,
+              "centroid": [
+                35.958146798070395,
+                62.073371184447105
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 4225,
+              "mass": 12230.1875,
+              "centroid": [
+                30.231926764205372,
+                57.3579188023487
+              ]
+            },
+            "support": {
+              "count": 107,
+              "covered": 107,
+              "coverage": 1
+            },
+            "delta": [
+              5.726220033865022,
+              4.715452382098405
+            ],
+            "direction": 7.38337737225626,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-we-moss-fallen-log",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 98.72,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.30419921875,
+        "opaque": 0.265380859375,
+        "edge": 0,
+        "bbox": [
+          5,
+          16,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.2804107666015625,
+        "opaque": 0.26544189453125,
+        "edge": 0,
+        "bbox": [
+          5,
+          16,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        581,
+        460
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-we-moss-fallen-log",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 80,
+              "visible": 337,
+              "mass": 14629,
+              "centroid": [
+                36.871864105543786,
+                61.09853715223187
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 429,
+              "mass": 18638,
+              "centroid": [
+                22.90229638373216,
+                56.995117501877886
+              ]
+            },
+            "support": {
+              "count": 36,
+              "covered": 36,
+              "coverage": 1
+            },
+            "delta": [
+              13.969567721811625,
+              4.103419650353985
+            ],
+            "direction": 12.779531927157144,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-we-moss-fallen-log",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 80,
+              "visible": 5489,
+              "mass": 14637.3125,
+              "centroid": [
+                36.88723756068609,
+                61.10179944661973
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 6817,
+              "mass": 18646.4375,
+              "centroid": [
+                22.893151925803522,
+                56.98698519824497
+              ]
+            },
+            "support": {
+              "count": 143,
+              "covered": 143,
+              "coverage": 1
+            },
+            "delta": [
+              13.994085634882566,
+              4.114814248374756
+            ],
+            "direction": 12.80492590727953,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "name": "actual raw atlas control",
+      "result": {
+        "id": "dot-we-redcap-cluster",
+        "mount": "ground",
+        "structuralScore": 75,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": true,
+          "sourceNative": true
+        },
+        "alphaIoU": 97.55,
+        "anchorDelta": [
+          -1.12,
+          2.75
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.405517578125,
+          "opaque": 0.385498046875,
+          "edge": 0,
+          "bbox": [
+            7,
+            9,
+            55,
+            61
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4063568115234375,
+          "opaque": 0.3831634521484375,
+          "edge": 0,
+          "bbox": [
+            7,
+            9.5,
+            54.75,
+            60.75
+          ]
+        },
+        "sourceSize": [
+          476,
+          460
+        ]
+      }
+    },
+    {
+      "name": "actual white background retained",
+      "result": {
+        "id": "dot-we-redcap-cluster",
+        "mount": "ground",
+        "structuralScore": 30,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": false,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 37.55,
+        "anchorDelta": [
+          0,
+          6
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4248046875,
+          "opaque": 0.37548828125,
+          "edge": 0,
+          "bbox": [
+            7,
+            10,
+            57,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 1,
+          "opaque": 1,
+          "edge": 4032,
+          "bbox": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "sourceSize": [
+          476,
+          460
+        ]
+      }
+    },
+    {
+      "name": "actual high-density asset shifted 4 logical pixels",
+      "result": {
+        "id": "dot-we-redcap-cluster",
+        "mount": "ground",
+        "structuralScore": 55,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 71.98,
+        "anchorDelta": [
+          4,
+          -0.25
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4248046875,
+          "opaque": 0.37548828125,
+          "edge": 0,
+          "bbox": [
+            7,
+            10,
+            57,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.3927001953125,
+          "opaque": 0.3720550537109375,
+          "edge": 0,
+          "bbox": [
+            11,
+            10.25,
+            61,
+            57.75
+          ]
+        },
+        "sourceSize": [
+          476,
+          460
+        ]
+      }
+    },
+    {
+      "name": "insufficient native source resolution",
+      "result": {
+        "id": "dot-we-redcap-cluster",
+        "mount": "ground",
+        "structuralScore": 90,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": true,
+          "sourceNative": false
+        },
+        "alphaIoU": 100,
+        "anchorDelta": [
+          -1,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4091796875,
+          "opaque": 0.36328125,
+          "edge": 0,
+          "bbox": [
+            8,
+            10,
+            54,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4091796875,
+          "opaque": 0.36328125,
+          "edge": 0,
+          "bbox": [
+            8,
+            10,
+            54,
+            58
+          ]
+        },
+        "sourceSize": [
+          32,
+          32
+        ]
+      }
+    }
+  ],
+  "measuredMs": 142.01725
+}

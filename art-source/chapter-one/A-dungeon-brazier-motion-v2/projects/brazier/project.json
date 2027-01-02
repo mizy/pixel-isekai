@@ -1,0 +1,2744 @@
+{
+  "schemaVersion": 3,
+  "rig": {
+    "size": [
+      320,
+      320
+    ],
+    "bones": {
+      "root": [
+        null,
+        160,
+        280
+      ]
+    },
+    "layers": [
+      "base",
+      "ember-00",
+      "ember-01",
+      "ember-02",
+      "ember-03",
+      "ember-04",
+      "ember-05",
+      "ember-06",
+      "ember-07",
+      "ember-08",
+      "ember-09",
+      "ember-10",
+      "ember-11",
+      "ember-12",
+      "ember-13",
+      "ember-14",
+      "ember-15",
+      "ember-16",
+      "ember-17",
+      "ember-18",
+      "ember-19",
+      "ember-20",
+      "ember-21",
+      "ember-22",
+      "ember-23",
+      "ember-24",
+      "ember-25",
+      "ember-26",
+      "ember-27",
+      "ember-28",
+      "ember-29",
+      "ember-30",
+      "ember-31",
+      "ember-32",
+      "ember-33",
+      "ember-34",
+      "ember-35",
+      "ember-36",
+      "ember-37",
+      "ember-38",
+      "ember-39",
+      "ember-40",
+      "ember-41",
+      "ember-42",
+      "ember-43",
+      "ember-44",
+      "ember-45",
+      "ember-46",
+      "ember-47",
+      "flame-00",
+      "flame-01",
+      "flame-02",
+      "flame-03",
+      "flame-04",
+      "flame-05",
+      "flame-06",
+      "flame-07",
+      "flame-08",
+      "flame-09",
+      "flame-10",
+      "flame-11",
+      "flame-12",
+      "flame-13",
+      "flame-14",
+      "flame-15",
+      "flame-16",
+      "flame-17",
+      "flame-18",
+      "flame-19",
+      "flame-20",
+      "flame-21",
+      "flame-22",
+      "flame-23",
+      "flame-24",
+      "flame-25",
+      "flame-26",
+      "flame-27",
+      "flame-28",
+      "flame-29",
+      "flame-30",
+      "flame-31",
+      "flame-32",
+      "flame-33",
+      "flame-34",
+      "flame-35",
+      "flame-36",
+      "flame-37",
+      "flame-38",
+      "flame-39",
+      "flame-40",
+      "flame-41",
+      "flame-42",
+      "flame-43",
+      "flame-44",
+      "flame-45",
+      "flame-46",
+      "flame-47"
+    ],
+    "attach": {
+      "base": "root",
+      "ember-00": "root",
+      "ember-01": "root",
+      "ember-02": "root",
+      "ember-03": "root",
+      "ember-04": "root",
+      "ember-05": "root",
+      "ember-06": "root",
+      "ember-07": "root",
+      "ember-08": "root",
+      "ember-09": "root",
+      "ember-10": "root",
+      "ember-11": "root",
+      "ember-12": "root",
+      "ember-13": "root",
+      "ember-14": "root",
+      "ember-15": "root",
+      "ember-16": "root",
+      "ember-17": "root",
+      "ember-18": "root",
+      "ember-19": "root",
+      "ember-20": "root",
+      "ember-21": "root",
+      "ember-22": "root",
+      "ember-23": "root",
+      "ember-24": "root",
+      "ember-25": "root",
+      "ember-26": "root",
+      "ember-27": "root",
+      "ember-28": "root",
+      "ember-29": "root",
+      "ember-30": "root",
+      "ember-31": "root",
+      "ember-32": "root",
+      "ember-33": "root",
+      "ember-34": "root",
+      "ember-35": "root",
+      "ember-36": "root",
+      "ember-37": "root",
+      "ember-38": "root",
+      "ember-39": "root",
+      "ember-40": "root",
+      "ember-41": "root",
+      "ember-42": "root",
+      "ember-43": "root",
+      "ember-44": "root",
+      "ember-45": "root",
+      "ember-46": "root",
+      "ember-47": "root",
+      "flame-00": "root",
+      "flame-01": "root",
+      "flame-02": "root",
+      "flame-03": "root",
+      "flame-04": "root",
+      "flame-05": "root",
+      "flame-06": "root",
+      "flame-07": "root",
+      "flame-08": "root",
+      "flame-09": "root",
+      "flame-10": "root",
+      "flame-11": "root",
+      "flame-12": "root",
+      "flame-13": "root",
+      "flame-14": "root",
+      "flame-15": "root",
+      "flame-16": "root",
+      "flame-17": "root",
+      "flame-18": "root",
+      "flame-19": "root",
+      "flame-20": "root",
+      "flame-21": "root",
+      "flame-22": "root",
+      "flame-23": "root",
+      "flame-24": "root",
+      "flame-25": "root",
+      "flame-26": "root",
+      "flame-27": "root",
+      "flame-28": "root",
+      "flame-29": "root",
+      "flame-30": "root",
+      "flame-31": "root",
+      "flame-32": "root",
+      "flame-33": "root",
+      "flame-34": "root",
+      "flame-35": "root",
+      "flame-36": "root",
+      "flame-37": "root",
+      "flame-38": "root",
+      "flame-39": "root",
+      "flame-40": "root",
+      "flame-41": "root",
+      "flame-42": "root",
+      "flame-43": "root",
+      "flame-44": "root",
+      "flame-45": "root",
+      "flame-46": "root",
+      "flame-47": "root"
+    }
+  },
+  "revision": 2,
+  "template": "custom",
+  "width": 320,
+  "height": 320,
+  "fps": 24,
+  "timebase": 1000,
+  "parts": [
+    {
+      "id": "base",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/base.png",
+      "hash": "b2f3b72c5419f857d3d8446eb1b505cbda2e91b993431a4f07bfc1568ae1a5f6",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-00",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-00.png",
+      "hash": "8123ed0381e13b3e9d1532d72763d7edcfd6a92f8a4b9b52c2dfa2793263bd5e",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-01",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-01.png",
+      "hash": "6d0ca3a56e9c3b6048986dea89147cda8959cbb4a6c15cdf308665e55815912c",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-02",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-02.png",
+      "hash": "0906f889320ddeb6a37a765c461639a80eceec75e1e750e1454088a0775bf519",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-03",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-03.png",
+      "hash": "59d50ab33d52186289aa43f216f06b38de37190f4a8e012837ff2e772b679f0a",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-04",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-04.png",
+      "hash": "7163d6b74c84bd152531630990804def5802b6d0c56c61601c30d4fbcbd4906f",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-05",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-05.png",
+      "hash": "f6f8e7dc224f0d92c46eadb2af1d0ab3d0ae1e06eaabe6e0054145c3e4ef64b2",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-06",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-06.png",
+      "hash": "aef9049fec43385acbeb683746be4045c31d3254a7331293a3dc180ba063713a",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-07",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-07.png",
+      "hash": "0412ecd4dd1d296fa45db4565dbd7e7b0cfd8b468375a81804daf03add830c3d",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-08",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-08.png",
+      "hash": "ef1eb03901f70aca2f02a7edfce04cb2ae10a289f34c15d5e8817a83dc6d2c7a",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-09",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-09.png",
+      "hash": "510775ac20df17aa5fbe65fd8abf09fa382b00f2689fd242377677218841a4bb",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-10",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-10.png",
+      "hash": "eac0d3dc408e1a94c59a149a2fd960404935e0b6fed2c371bd475bbc1c6f9bc5",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-11",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-11.png",
+      "hash": "aec9a7906b3e94f5aca1f77d2679c537d135d2b492d771577790970de152adef",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-12",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-12.png",
+      "hash": "74df1d90be08aec77f6f73e26858c3a8e6cb5376cbc72ffd83a9e38b3aca765b",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-13",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-13.png",
+      "hash": "3cf556546c8c31b06af8aa93428f19d4be2558b01e44cbc87508d0d0bb96ac08",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-14",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-14.png",
+      "hash": "3e319f6ea04499b50314472e3a8686af69abd4d9df6f628cce52f456aca0fd23",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-15",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-15.png",
+      "hash": "3a760a3f3ab389ee9db2b96217dfdcba029411a9534eb92e0dc6eb005d390185",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-16",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-16.png",
+      "hash": "c7e73ff81bec38b48a08c9827ce12bd7568cd6a2928683964b2357498a8ec6f3",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-17",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-17.png",
+      "hash": "2c91788c9938e28bc2b3b2ed7ae0580d746892ea716e0ad2c61e41224f77d597",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-18",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-18.png",
+      "hash": "e9ba494488c3a1364f6c3218b12db0f47b863cdb0766857356dbe130b5039d42",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-19",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-19.png",
+      "hash": "e0719db113e9b15d80db05482b505a9a1042233183cf2a7c19fa0bd3c2b0c156",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-20",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-20.png",
+      "hash": "09906820d59d35eba8580e0cdba464e7ac956de4869c1e95ebabd897a488f0b4",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-21",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-21.png",
+      "hash": "2423065e2efc334d4621ef01434ee675140423cc46c224dbf432239031ee1b9e",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-22",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-22.png",
+      "hash": "7450734081fe5ebd4a94f34e8f0b688b0f30d90a5605c355b85eaa7d7ca7c76a",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-23",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-23.png",
+      "hash": "99d418c316ce4598eb2a466425de986d900e570c70f67f4dbda400bf8c591f25",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-24",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-24.png",
+      "hash": "61742ac51feaa486e6eab00a9f0bf0ec7afca59de941b27826a6149b82bab411",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-25",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-25.png",
+      "hash": "498874fc32a6e01038c1f124c9e76b2277ce4f748efa718aa60fc2a133587427",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-26",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-26.png",
+      "hash": "05818613873b0a54d07a7709acff4ff0a12041bb099a92f4471431aea6109f29",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-27",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-27.png",
+      "hash": "3405c20c1326d3a7694f81da905240edbf78df2bb4f3038aaa8aa47865000998",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-28",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-28.png",
+      "hash": "de4b29a6ea2019ee48707fa507ec622645093b39b3f6f2dc8a93324fa0c50d96",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-29",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-29.png",
+      "hash": "393810c80498f084704a059ae3cd2049195dc6d059c938df7f4bb76b5a394c63",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-30",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-30.png",
+      "hash": "557d0cbf67a8ef2e80f28b873f9f6fd55768410561ccbdf1a1ccef85b77bfda1",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-31",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-31.png",
+      "hash": "163675af3184efeee377f02efed9875336e795a90105c5dcf3692f12ef90477c",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-32",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-32.png",
+      "hash": "6dc5777255341e67130ffb1320c199e72652adcdb55ec3275e6f3550cb6c2825",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-33",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-33.png",
+      "hash": "8128c33c93d03adb19585d9646265794bce6b5983698999c5ac83e30aa44f26a",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-34",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-34.png",
+      "hash": "b51e835588a1e7b777d3edcf64a2859c812c7641682f2551a5e6ef037129b334",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-35",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-35.png",
+      "hash": "c44d50da393f9684f3bea5aa5e6058af6e1092203dd3169ee6e0074c6678cb9b",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-36",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-36.png",
+      "hash": "53553c3212edfe14e3575d155bf7c3ea451b7b00818a63a35be373b0aca461a5",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-37",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-37.png",
+      "hash": "f1480f0473107b21f103a9cddf70d56280d460196d400dd350f1de6bb74a14f5",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-38",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-38.png",
+      "hash": "316adf289567439e3d23006aa3c11f0c704b6f199be1f1ded98c545dbb9596df",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-39",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-39.png",
+      "hash": "21a5ab3aae6cf4c1fd04445cf908c63b753ee5cc594ad3260c393bb77d3a6b18",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-40",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-40.png",
+      "hash": "7255a81e33fd4e4d1d339954024f70e679c7a361aadd354badf84d58a400f007",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-41",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-41.png",
+      "hash": "767eab2cbfcf3bc8129c5d7bf2414e1292a9ebc26803f456c4d79bc3122f5602",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-42",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-42.png",
+      "hash": "e60daf943cd0131f9b23d5927a8e7b88d6f025fd996792fa2fce63251c445721",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-43",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-43.png",
+      "hash": "3ce4caf2c771001dc97e160c31c6b5e605d31605c1658a9f186e973d1b46bb62",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-44",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-44.png",
+      "hash": "8b2ade7bb29c779779dc6af86d6ed58e3964e6072a425a6425bcea4ae63adf5c",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-45",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-45.png",
+      "hash": "edc917aeec80352ff2298a768059f52ea346d40f82904dbc679acdad4f83b8da",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-46",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-46.png",
+      "hash": "cc99e90e84f4898470726c216f51fa29e746e1746ddf8fcbe72709022785d533",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "ember-47",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/ember-47.png",
+      "hash": "e4575ebe49cee6c1eaeb93c9b1def3148d12c22c060c903002a42e3cdd408eaa",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-00",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-00.png",
+      "hash": "00d787740c47cbb8fe210ef9cf60958e41760e477a31317473446f670b386925",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-01",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-01.png",
+      "hash": "6c32738f38c06dcd1387fb1764551d7e7d3485e9cf2edc48827ac4115c51e5c4",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-02",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-02.png",
+      "hash": "705a393945b27436b47e9222d39a1781ce093a90fdc7904b8fd838a0f883211b",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-03",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-03.png",
+      "hash": "5d81c4cd1eac94d1d51b04ca02e63ce399404a069f9953e7a3ba4f5906a09d9f",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-04",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-04.png",
+      "hash": "3352542e5345f48ebaf81d618557114708f41da6d6a737497604225bab63a621",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-05",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-05.png",
+      "hash": "fe69677b2690cb4b08da4a1e3045f904778729cd7453d5de8895ea86a1a94755",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-06",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-06.png",
+      "hash": "9ee06757dac835003bfd916411fe1b88d0b13a46f8637f56351f517da031542c",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-07",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-07.png",
+      "hash": "bb0b3c849c66e8a8a000b5824b81bda55145f15f1850b6acf08237865edb8bad",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-08",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-08.png",
+      "hash": "22aa07ab84bb2dc4a49b407267ff6488a3333678ff5cdd8f1ddaee8dbf6d87e1",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-09",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-09.png",
+      "hash": "7f58aaa78eac5f87a64a106d71a4f785c4680a9fe159d03385b47e86c74c7c44",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-10",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-10.png",
+      "hash": "be93bc00e3e51d3eb5fe5af2a0d8e6fbb1808a56b8e347c23ec5cd58c1efe281",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-11",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-11.png",
+      "hash": "7cccc0fe2d89a0fad7016b4a36ab6fe61e4d0f3ab4fed78600a11832e6e1a8c6",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-12",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-12.png",
+      "hash": "808453fba003fecccb35c74bbe276779600f93c9306dee0c1ed540eec5ef13c9",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-13",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-13.png",
+      "hash": "754c1002e7364cd82746c9d6c1d8f00bca48fdd79e7689f742e851245a801fe5",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-14",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-14.png",
+      "hash": "b7cda4900159b3d93d4abaa0a860a5ba1e5e6e6299a5ce3212244bbaaed3bef9",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-15",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-15.png",
+      "hash": "cf9df0906c4b285c9a33164c3189dde0d2508c68a34ae5a889a45a4c61933d2f",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-16",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-16.png",
+      "hash": "313e6a9cf9e1838efad2a161177f8d6e7be9822c27269b4d95d65fc3e34673b1",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-17",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-17.png",
+      "hash": "a82286ad2be09866f61d2c83802d1b9b532f8d3d5c30c4e0b32fb0fdf82eaed4",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-18",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-18.png",
+      "hash": "20d089d3e2f0ac3b4c323c3ebde3515628ee6b349666e486032874ef80613360",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-19",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-19.png",
+      "hash": "3a77aff2a422ece55b3d1a54b187c62f2ab6cf11b37bf713e839b7ac89133fac",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-20",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-20.png",
+      "hash": "d388bb28c6d18e6f8b896e9d55ca1249bd146a9b4b3c01c7f72843272b5a0762",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-21",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-21.png",
+      "hash": "1d2d6fe1db743f18628dcad05df8a5b2e89a50bb8bd86b1ca0ad3eeb16222997",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-22",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-22.png",
+      "hash": "ba67a5b96b7e382ee85ab1f2e6c4d035e923fe92d9aa0ab0921862e68ba660ba",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-23",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-23.png",
+      "hash": "c90639da6b3dc429d01d92bd59480cdd431f427f990c66660289d3474acec081",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-24",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-24.png",
+      "hash": "d1f68fe858b489fe32990e65d01cc32fa5ee6c55ed8de7d091eb9640e0ac792e",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-25",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-25.png",
+      "hash": "8c231326001ac974a35ec0f362543630027a58a281ffbde766ef739355eec731",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-26",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-26.png",
+      "hash": "a0b8ad877cfa94700af397a7f69472efe591813aa9d654c835134ed86d99748a",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-27",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-27.png",
+      "hash": "102363319f8c95c094be8557d7c3442f0e06036d3d3ac48e98894e31f010a479",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-28",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-28.png",
+      "hash": "5a6414534f7c31e77c6d1a9dab566fa6f73546eded495af557861480354a2fac",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-29",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-29.png",
+      "hash": "ef4f103c65b06363e56700f660c79d5995780e6823b4b76d309842b73a982cbd",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-30",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-30.png",
+      "hash": "e5853d2c4a4e5df1c90b090c4686ad7dcc7ba1c17b78b81fcfd2fd8a2546dc96",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-31",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-31.png",
+      "hash": "4bc7885c0d03bc2d116f79d19aefb9c7c0a36c309f140ecba00d7e71c3103e60",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-32",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-32.png",
+      "hash": "66570844116dd6d827b3e0d9951849682f944b67e4ae7d08cd101c11f83b0309",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-33",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-33.png",
+      "hash": "1ccf3ab88d01eb78bb665576bb6a611160734e5ae6c710ba79d3215cb0e84f1c",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-34",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-34.png",
+      "hash": "03e90b42954d808888ae31047b14ca8d96831e2eb8ab053d1c0c404b522372a5",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-35",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-35.png",
+      "hash": "cbe84707da1541e4b33ca03e5502bdac75279db84b85fcdee977a2be71f2fe90",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-36",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-36.png",
+      "hash": "9e49436607c66b545a3903b2dda89997afa28c0139fd00abd2f2bc32d64a27ca",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-37",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-37.png",
+      "hash": "1f3f7ad10ab75b2c6a8aecdff31ca1538ce75e8afbed8768090858b0aa585649",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-38",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-38.png",
+      "hash": "c67fe91efcfd98548ee805aab403437d39b31e35ae696160650c73bf4d274f9a",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-39",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-39.png",
+      "hash": "ecdf3af02855ed3856517f5e719aecb906b7fe000c26d1253efb66f434053ef3",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-40",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-40.png",
+      "hash": "f954347da0e6d8d2d6eefe5ea37f6603d1ce026e7a114f2126c39e52d6d9813a",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-41",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-41.png",
+      "hash": "eaa1756013a509ce509186b4676a854ff4faae95c9dfeaf964fca4c35c62588b",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-42",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-42.png",
+      "hash": "cd22623469bf2b9a8ffeff3864c7bb79e5621277fa201f34967d07ca4e4e7aaf",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-43",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-43.png",
+      "hash": "68d2a21bd3ff64423e708e8f50592f8d3e52014d45d6d19fb261e54c718bcf43",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-44",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-44.png",
+      "hash": "38fc1e3ca8b0ec0e3759468b5ce66a0f91ccf50a270a0f5987385439261949cb",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-45",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-45.png",
+      "hash": "b36e0d7146504c8ae42467449b16bf4cdc5c8196c236433c29dfbb001d831dda",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-46",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-46.png",
+      "hash": "200093c83dc401f8f2ec1139911d7e8f7f59b61d59eec54c297d2ee4a4b88579",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    },
+    {
+      "id": "flame-47",
+      "pivot": [
+        160,
+        280
+      ],
+      "license": "Original Pixel Isekai scene texture, optional authored flame atlas/coal derived layer",
+      "texture": "textures/flame-47.png",
+      "hash": "0ea8aba5d98f3f0685616e8b53c4884395c595e5d2b4bfb008e67982369aec1c",
+      "width": 320,
+      "height": 320,
+      "bone": "root"
+    }
+  ],
+  "clips": {
+    "static": {
+      "duration": 2000,
+      "loop": true,
+      "events": [],
+      "tracks": {},
+      "sequences": [
+        {
+          "parts": [
+            "ember-00",
+            "ember-01",
+            "ember-02",
+            "ember-03",
+            "ember-04",
+            "ember-05",
+            "ember-06",
+            "ember-07",
+            "ember-08",
+            "ember-09",
+            "ember-10",
+            "ember-11",
+            "ember-12",
+            "ember-13",
+            "ember-14",
+            "ember-15",
+            "ember-16",
+            "ember-17",
+            "ember-18",
+            "ember-19",
+            "ember-20",
+            "ember-21",
+            "ember-22",
+            "ember-23",
+            "ember-24",
+            "ember-25",
+            "ember-26",
+            "ember-27",
+            "ember-28",
+            "ember-29",
+            "ember-30",
+            "ember-31",
+            "ember-32",
+            "ember-33",
+            "ember-34",
+            "ember-35",
+            "ember-36",
+            "ember-37",
+            "ember-38",
+            "ember-39",
+            "ember-40",
+            "ember-41",
+            "ember-42",
+            "ember-43",
+            "ember-44",
+            "ember-45",
+            "ember-46",
+            "ember-47"
+          ],
+          "keys": [
+            [
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "parts": [
+            "flame-00",
+            "flame-01",
+            "flame-02",
+            "flame-03",
+            "flame-04",
+            "flame-05",
+            "flame-06",
+            "flame-07",
+            "flame-08",
+            "flame-09",
+            "flame-10",
+            "flame-11",
+            "flame-12",
+            "flame-13",
+            "flame-14",
+            "flame-15",
+            "flame-16",
+            "flame-17",
+            "flame-18",
+            "flame-19",
+            "flame-20",
+            "flame-21",
+            "flame-22",
+            "flame-23",
+            "flame-24",
+            "flame-25",
+            "flame-26",
+            "flame-27",
+            "flame-28",
+            "flame-29",
+            "flame-30",
+            "flame-31",
+            "flame-32",
+            "flame-33",
+            "flame-34",
+            "flame-35",
+            "flame-36",
+            "flame-37",
+            "flame-38",
+            "flame-39",
+            "flame-40",
+            "flame-41",
+            "flame-42",
+            "flame-43",
+            "flame-44",
+            "flame-45",
+            "flame-46",
+            "flame-47"
+          ],
+          "keys": [
+            [
+              0,
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    "dynamic": {
+      "duration": 2000,
+      "loop": true,
+      "events": [],
+      "tracks": {},
+      "sequences": [
+        {
+          "parts": [
+            "ember-00",
+            "ember-01",
+            "ember-02",
+            "ember-03",
+            "ember-04",
+            "ember-05",
+            "ember-06",
+            "ember-07",
+            "ember-08",
+            "ember-09",
+            "ember-10",
+            "ember-11",
+            "ember-12",
+            "ember-13",
+            "ember-14",
+            "ember-15",
+            "ember-16",
+            "ember-17",
+            "ember-18",
+            "ember-19",
+            "ember-20",
+            "ember-21",
+            "ember-22",
+            "ember-23",
+            "ember-24",
+            "ember-25",
+            "ember-26",
+            "ember-27",
+            "ember-28",
+            "ember-29",
+            "ember-30",
+            "ember-31",
+            "ember-32",
+            "ember-33",
+            "ember-34",
+            "ember-35",
+            "ember-36",
+            "ember-37",
+            "ember-38",
+            "ember-39",
+            "ember-40",
+            "ember-41",
+            "ember-42",
+            "ember-43",
+            "ember-44",
+            "ember-45",
+            "ember-46",
+            "ember-47"
+          ],
+          "keys": [
+            [
+              0,
+              "ember-00"
+            ],
+            [
+              42,
+              "ember-01"
+            ],
+            [
+              83,
+              "ember-02"
+            ],
+            [
+              125,
+              "ember-03"
+            ],
+            [
+              167,
+              "ember-04"
+            ],
+            [
+              208,
+              "ember-05"
+            ],
+            [
+              250,
+              "ember-06"
+            ],
+            [
+              292,
+              "ember-07"
+            ],
+            [
+              333,
+              "ember-08"
+            ],
+            [
+              375,
+              "ember-09"
+            ],
+            [
+              417,
+              "ember-10"
+            ],
+            [
+              458,
+              "ember-11"
+            ],
+            [
+              500,
+              "ember-12"
+            ],
+            [
+              542,
+              "ember-13"
+            ],
+            [
+              583,
+              "ember-14"
+            ],
+            [
+              625,
+              "ember-15"
+            ],
+            [
+              667,
+              "ember-16"
+            ],
+            [
+              708,
+              "ember-17"
+            ],
+            [
+              750,
+              "ember-18"
+            ],
+            [
+              792,
+              "ember-19"
+            ],
+            [
+              833,
+              "ember-20"
+            ],
+            [
+              875,
+              "ember-21"
+            ],
+            [
+              917,
+              "ember-22"
+            ],
+            [
+              958,
+              "ember-23"
+            ],
+            [
+              1000,
+              "ember-24"
+            ],
+            [
+              1042,
+              "ember-25"
+            ],
+            [
+              1083,
+              "ember-26"
+            ],
+            [
+              1125,
+              "ember-27"
+            ],
+            [
+              1167,
+              "ember-28"
+            ],
+            [
+              1208,
+              "ember-29"
+            ],
+            [
+              1250,
+              "ember-30"
+            ],
+            [
+              1292,
+              "ember-31"
+            ],
+            [
+              1333,
+              "ember-32"
+            ],
+            [
+              1375,
+              "ember-33"
+            ],
+            [
+              1417,
+              "ember-34"
+            ],
+            [
+              1458,
+              "ember-35"
+            ],
+            [
+              1500,
+              "ember-36"
+            ],
+            [
+              1542,
+              "ember-37"
+            ],
+            [
+              1583,
+              "ember-38"
+            ],
+            [
+              1625,
+              "ember-39"
+            ],
+            [
+              1667,
+              "ember-40"
+            ],
+            [
+              1708,
+              "ember-41"
+            ],
+            [
+              1750,
+              "ember-42"
+            ],
+            [
+              1792,
+              "ember-43"
+            ],
+            [
+              1833,
+              "ember-44"
+            ],
+            [
+              1875,
+              "ember-45"
+            ],
+            [
+              1917,
+              "ember-46"
+            ],
+            [
+              1958,
+              "ember-47"
+            ]
+          ]
+        },
+        {
+          "parts": [
+            "flame-00",
+            "flame-01",
+            "flame-02",
+            "flame-03",
+            "flame-04",
+            "flame-05",
+            "flame-06",
+            "flame-07",
+            "flame-08",
+            "flame-09",
+            "flame-10",
+            "flame-11",
+            "flame-12",
+            "flame-13",
+            "flame-14",
+            "flame-15",
+            "flame-16",
+            "flame-17",
+            "flame-18",
+            "flame-19",
+            "flame-20",
+            "flame-21",
+            "flame-22",
+            "flame-23",
+            "flame-24",
+            "flame-25",
+            "flame-26",
+            "flame-27",
+            "flame-28",
+            "flame-29",
+            "flame-30",
+            "flame-31",
+            "flame-32",
+            "flame-33",
+            "flame-34",
+            "flame-35",
+            "flame-36",
+            "flame-37",
+            "flame-38",
+            "flame-39",
+            "flame-40",
+            "flame-41",
+            "flame-42",
+            "flame-43",
+            "flame-44",
+            "flame-45",
+            "flame-46",
+            "flame-47"
+          ],
+          "keys": [
+            [
+              0,
+              "flame-00"
+            ],
+            [
+              42,
+              "flame-01"
+            ],
+            [
+              83,
+              "flame-02"
+            ],
+            [
+              125,
+              "flame-03"
+            ],
+            [
+              167,
+              "flame-04"
+            ],
+            [
+              208,
+              "flame-05"
+            ],
+            [
+              250,
+              "flame-06"
+            ],
+            [
+              292,
+              "flame-07"
+            ],
+            [
+              333,
+              "flame-08"
+            ],
+            [
+              375,
+              "flame-09"
+            ],
+            [
+              417,
+              "flame-10"
+            ],
+            [
+              458,
+              "flame-11"
+            ],
+            [
+              500,
+              "flame-12"
+            ],
+            [
+              542,
+              "flame-13"
+            ],
+            [
+              583,
+              "flame-14"
+            ],
+            [
+              625,
+              "flame-15"
+            ],
+            [
+              667,
+              "flame-16"
+            ],
+            [
+              708,
+              "flame-17"
+            ],
+            [
+              750,
+              "flame-18"
+            ],
+            [
+              792,
+              "flame-19"
+            ],
+            [
+              833,
+              "flame-20"
+            ],
+            [
+              875,
+              "flame-21"
+            ],
+            [
+              917,
+              "flame-22"
+            ],
+            [
+              958,
+              "flame-23"
+            ],
+            [
+              1000,
+              "flame-24"
+            ],
+            [
+              1042,
+              "flame-25"
+            ],
+            [
+              1083,
+              "flame-26"
+            ],
+            [
+              1125,
+              "flame-27"
+            ],
+            [
+              1167,
+              "flame-28"
+            ],
+            [
+              1208,
+              "flame-29"
+            ],
+            [
+              1250,
+              "flame-30"
+            ],
+            [
+              1292,
+              "flame-31"
+            ],
+            [
+              1333,
+              "flame-32"
+            ],
+            [
+              1375,
+              "flame-33"
+            ],
+            [
+              1417,
+              "flame-34"
+            ],
+            [
+              1458,
+              "flame-35"
+            ],
+            [
+              1500,
+              "flame-36"
+            ],
+            [
+              1542,
+              "flame-37"
+            ],
+            [
+              1583,
+              "flame-38"
+            ],
+            [
+              1625,
+              "flame-39"
+            ],
+            [
+              1667,
+              "flame-40"
+            ],
+            [
+              1708,
+              "flame-41"
+            ],
+            [
+              1750,
+              "flame-42"
+            ],
+            [
+              1792,
+              "flame-43"
+            ],
+            [
+              1833,
+              "flame-44"
+            ],
+            [
+              1875,
+              "flame-45"
+            ],
+            [
+              1917,
+              "flame-46"
+            ],
+            [
+              1958,
+              "flame-47"
+            ]
+          ]
+        }
+      ]
+    },
+    "flame_only": {
+      "duration": 2000,
+      "loop": true,
+      "events": [],
+      "tracks": {},
+      "sequences": [
+        {
+          "parts": [
+            "ember-00",
+            "ember-01",
+            "ember-02",
+            "ember-03",
+            "ember-04",
+            "ember-05",
+            "ember-06",
+            "ember-07",
+            "ember-08",
+            "ember-09",
+            "ember-10",
+            "ember-11",
+            "ember-12",
+            "ember-13",
+            "ember-14",
+            "ember-15",
+            "ember-16",
+            "ember-17",
+            "ember-18",
+            "ember-19",
+            "ember-20",
+            "ember-21",
+            "ember-22",
+            "ember-23",
+            "ember-24",
+            "ember-25",
+            "ember-26",
+            "ember-27",
+            "ember-28",
+            "ember-29",
+            "ember-30",
+            "ember-31",
+            "ember-32",
+            "ember-33",
+            "ember-34",
+            "ember-35",
+            "ember-36",
+            "ember-37",
+            "ember-38",
+            "ember-39",
+            "ember-40",
+            "ember-41",
+            "ember-42",
+            "ember-43",
+            "ember-44",
+            "ember-45",
+            "ember-46",
+            "ember-47"
+          ],
+          "keys": [
+            [
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "parts": [
+            "flame-00",
+            "flame-01",
+            "flame-02",
+            "flame-03",
+            "flame-04",
+            "flame-05",
+            "flame-06",
+            "flame-07",
+            "flame-08",
+            "flame-09",
+            "flame-10",
+            "flame-11",
+            "flame-12",
+            "flame-13",
+            "flame-14",
+            "flame-15",
+            "flame-16",
+            "flame-17",
+            "flame-18",
+            "flame-19",
+            "flame-20",
+            "flame-21",
+            "flame-22",
+            "flame-23",
+            "flame-24",
+            "flame-25",
+            "flame-26",
+            "flame-27",
+            "flame-28",
+            "flame-29",
+            "flame-30",
+            "flame-31",
+            "flame-32",
+            "flame-33",
+            "flame-34",
+            "flame-35",
+            "flame-36",
+            "flame-37",
+            "flame-38",
+            "flame-39",
+            "flame-40",
+            "flame-41",
+            "flame-42",
+            "flame-43",
+            "flame-44",
+            "flame-45",
+            "flame-46",
+            "flame-47"
+          ],
+          "keys": [
+            [
+              0,
+              "flame-00"
+            ],
+            [
+              42,
+              "flame-01"
+            ],
+            [
+              83,
+              "flame-02"
+            ],
+            [
+              125,
+              "flame-03"
+            ],
+            [
+              167,
+              "flame-04"
+            ],
+            [
+              208,
+              "flame-05"
+            ],
+            [
+              250,
+              "flame-06"
+            ],
+            [
+              292,
+              "flame-07"
+            ],
+            [
+              333,
+              "flame-08"
+            ],
+            [
+              375,
+              "flame-09"
+            ],
+            [
+              417,
+              "flame-10"
+            ],
+            [
+              458,
+              "flame-11"
+            ],
+            [
+              500,
+              "flame-12"
+            ],
+            [
+              542,
+              "flame-13"
+            ],
+            [
+              583,
+              "flame-14"
+            ],
+            [
+              625,
+              "flame-15"
+            ],
+            [
+              667,
+              "flame-16"
+            ],
+            [
+              708,
+              "flame-17"
+            ],
+            [
+              750,
+              "flame-18"
+            ],
+            [
+              792,
+              "flame-19"
+            ],
+            [
+              833,
+              "flame-20"
+            ],
+            [
+              875,
+              "flame-21"
+            ],
+            [
+              917,
+              "flame-22"
+            ],
+            [
+              958,
+              "flame-23"
+            ],
+            [
+              1000,
+              "flame-24"
+            ],
+            [
+              1042,
+              "flame-25"
+            ],
+            [
+              1083,
+              "flame-26"
+            ],
+            [
+              1125,
+              "flame-27"
+            ],
+            [
+              1167,
+              "flame-28"
+            ],
+            [
+              1208,
+              "flame-29"
+            ],
+            [
+              1250,
+              "flame-30"
+            ],
+            [
+              1292,
+              "flame-31"
+            ],
+            [
+              1333,
+              "flame-32"
+            ],
+            [
+              1375,
+              "flame-33"
+            ],
+            [
+              1417,
+              "flame-34"
+            ],
+            [
+              1458,
+              "flame-35"
+            ],
+            [
+              1500,
+              "flame-36"
+            ],
+            [
+              1542,
+              "flame-37"
+            ],
+            [
+              1583,
+              "flame-38"
+            ],
+            [
+              1625,
+              "flame-39"
+            ],
+            [
+              1667,
+              "flame-40"
+            ],
+            [
+              1708,
+              "flame-41"
+            ],
+            [
+              1750,
+              "flame-42"
+            ],
+            [
+              1792,
+              "flame-43"
+            ],
+            [
+              1833,
+              "flame-44"
+            ],
+            [
+              1875,
+              "flame-45"
+            ],
+            [
+              1917,
+              "flame-46"
+            ],
+            [
+              1958,
+              "flame-47"
+            ]
+          ]
+        }
+      ]
+    },
+    "ember_only": {
+      "duration": 2000,
+      "loop": true,
+      "events": [],
+      "tracks": {},
+      "sequences": [
+        {
+          "parts": [
+            "ember-00",
+            "ember-01",
+            "ember-02",
+            "ember-03",
+            "ember-04",
+            "ember-05",
+            "ember-06",
+            "ember-07",
+            "ember-08",
+            "ember-09",
+            "ember-10",
+            "ember-11",
+            "ember-12",
+            "ember-13",
+            "ember-14",
+            "ember-15",
+            "ember-16",
+            "ember-17",
+            "ember-18",
+            "ember-19",
+            "ember-20",
+            "ember-21",
+            "ember-22",
+            "ember-23",
+            "ember-24",
+            "ember-25",
+            "ember-26",
+            "ember-27",
+            "ember-28",
+            "ember-29",
+            "ember-30",
+            "ember-31",
+            "ember-32",
+            "ember-33",
+            "ember-34",
+            "ember-35",
+            "ember-36",
+            "ember-37",
+            "ember-38",
+            "ember-39",
+            "ember-40",
+            "ember-41",
+            "ember-42",
+            "ember-43",
+            "ember-44",
+            "ember-45",
+            "ember-46",
+            "ember-47"
+          ],
+          "keys": [
+            [
+              0,
+              "ember-00"
+            ],
+            [
+              42,
+              "ember-01"
+            ],
+            [
+              83,
+              "ember-02"
+            ],
+            [
+              125,
+              "ember-03"
+            ],
+            [
+              167,
+              "ember-04"
+            ],
+            [
+              208,
+              "ember-05"
+            ],
+            [
+              250,
+              "ember-06"
+            ],
+            [
+              292,
+              "ember-07"
+            ],
+            [
+              333,
+              "ember-08"
+            ],
+            [
+              375,
+              "ember-09"
+            ],
+            [
+              417,
+              "ember-10"
+            ],
+            [
+              458,
+              "ember-11"
+            ],
+            [
+              500,
+              "ember-12"
+            ],
+            [
+              542,
+              "ember-13"
+            ],
+            [
+              583,
+              "ember-14"
+            ],
+            [
+              625,
+              "ember-15"
+            ],
+            [
+              667,
+              "ember-16"
+            ],
+            [
+              708,
+              "ember-17"
+            ],
+            [
+              750,
+              "ember-18"
+            ],
+            [
+              792,
+              "ember-19"
+            ],
+            [
+              833,
+              "ember-20"
+            ],
+            [
+              875,
+              "ember-21"
+            ],
+            [
+              917,
+              "ember-22"
+            ],
+            [
+              958,
+              "ember-23"
+            ],
+            [
+              1000,
+              "ember-24"
+            ],
+            [
+              1042,
+              "ember-25"
+            ],
+            [
+              1083,
+              "ember-26"
+            ],
+            [
+              1125,
+              "ember-27"
+            ],
+            [
+              1167,
+              "ember-28"
+            ],
+            [
+              1208,
+              "ember-29"
+            ],
+            [
+              1250,
+              "ember-30"
+            ],
+            [
+              1292,
+              "ember-31"
+            ],
+            [
+              1333,
+              "ember-32"
+            ],
+            [
+              1375,
+              "ember-33"
+            ],
+            [
+              1417,
+              "ember-34"
+            ],
+            [
+              1458,
+              "ember-35"
+            ],
+            [
+              1500,
+              "ember-36"
+            ],
+            [
+              1542,
+              "ember-37"
+            ],
+            [
+              1583,
+              "ember-38"
+            ],
+            [
+              1625,
+              "ember-39"
+            ],
+            [
+              1667,
+              "ember-40"
+            ],
+            [
+              1708,
+              "ember-41"
+            ],
+            [
+              1750,
+              "ember-42"
+            ],
+            [
+              1792,
+              "ember-43"
+            ],
+            [
+              1833,
+              "ember-44"
+            ],
+            [
+              1875,
+              "ember-45"
+            ],
+            [
+              1917,
+              "ember-46"
+            ],
+            [
+              1958,
+              "ember-47"
+            ]
+          ]
+        },
+        {
+          "parts": [
+            "flame-00",
+            "flame-01",
+            "flame-02",
+            "flame-03",
+            "flame-04",
+            "flame-05",
+            "flame-06",
+            "flame-07",
+            "flame-08",
+            "flame-09",
+            "flame-10",
+            "flame-11",
+            "flame-12",
+            "flame-13",
+            "flame-14",
+            "flame-15",
+            "flame-16",
+            "flame-17",
+            "flame-18",
+            "flame-19",
+            "flame-20",
+            "flame-21",
+            "flame-22",
+            "flame-23",
+            "flame-24",
+            "flame-25",
+            "flame-26",
+            "flame-27",
+            "flame-28",
+            "flame-29",
+            "flame-30",
+            "flame-31",
+            "flame-32",
+            "flame-33",
+            "flame-34",
+            "flame-35",
+            "flame-36",
+            "flame-37",
+            "flame-38",
+            "flame-39",
+            "flame-40",
+            "flame-41",
+            "flame-42",
+            "flame-43",
+            "flame-44",
+            "flame-45",
+            "flame-46",
+            "flame-47"
+          ],
+          "keys": [
+            [
+              0,
+              null
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "bones": {
+    "root": [
+      null,
+      160,
+      280
+    ]
+  },
+  "chains": [],
+  "order": [
+    "root"
+  ]
+}

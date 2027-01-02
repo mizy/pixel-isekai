@@ -1,0 +1,1358 @@
+{
+  "schema": "scene-stair-readability-v1",
+  "id": "dot-ts-stone-stairs",
+  "contract": {
+    "id": "dot-ts-stone-stairs",
+    "x": [
+      26,
+      38
+    ],
+    "bands": [
+      [
+        [
+          31,
+          33
+        ],
+        [
+          33,
+          36
+        ]
+      ],
+      [
+        [
+          36,
+          38
+        ],
+        [
+          38,
+          41
+        ]
+      ],
+      [
+        [
+          41,
+          43
+        ],
+        [
+          43,
+          46
+        ]
+      ],
+      [
+        [
+          47,
+          49
+        ],
+        [
+          49,
+          52
+        ]
+      ],
+      [
+        [
+          52,
+          54
+        ],
+        [
+          54,
+          57
+        ]
+      ]
+    ],
+    "minRelativeContrast": 0.2,
+    "minOpaqueCoverage": 0.95
+  },
+  "sourceHashes": {
+    "low": "00322b207167ac209ac1f4a4ccbc827273e66aa5b62dd12c83620ef31fe6db13",
+    "high": "31e7c0ba7ba46a5fbf22515eec5e5f5c84e114299ebf2900fb494704a1885ba4"
+  },
+  "samples": [
+    {
+      "density": 1,
+      "bands": [
+        {
+          "top": [
+            31,
+            33
+          ],
+          "bottom": [
+            33,
+            36
+          ],
+          "tread": {
+            "luma": 0.7184772549019608,
+            "coverage": 1,
+            "count": 24,
+            "total": 24
+          },
+          "riser": {
+            "luma": 0.3763725490196078,
+            "coverage": 1,
+            "count": 36,
+            "total": 36
+          },
+          "relativeContrast": 0.4761524509624659,
+          "status": "OBSERVED"
+        },
+        {
+          "top": [
+            36,
+            38
+          ],
+          "bottom": [
+            38,
+            41
+          ],
+          "tread": {
+            "luma": 0.671418431372549,
+            "coverage": 1,
+            "count": 24,
+            "total": 24
+          },
+          "riser": {
+            "luma": 0.34934078431372545,
+            "coverage": 1,
+            "count": 36,
+            "total": 36
+          },
+          "relativeContrast": 0.4796973571315512,
+          "status": "OBSERVED"
+        },
+        {
+          "top": [
+            41,
+            43
+          ],
+          "bottom": [
+            43,
+            46
+          ],
+          "tread": {
+            "luma": 0.6342972549019608,
+            "coverage": 1,
+            "count": 24,
+            "total": 24
+          },
+          "riser": {
+            "luma": 0.3723250980392157,
+            "coverage": 1,
+            "count": 36,
+            "total": 36
+          },
+          "relativeContrast": 0.4130116516163016,
+          "status": "OBSERVED"
+        },
+        {
+          "top": [
+            47,
+            49
+          ],
+          "bottom": [
+            49,
+            52
+          ],
+          "tread": {
+            "luma": 0.6977580392156862,
+            "coverage": 1,
+            "count": 24,
+            "total": 24
+          },
+          "riser": {
+            "luma": 0.33758392156862743,
+            "coverage": 1,
+            "count": 36,
+            "total": 36
+          },
+          "relativeContrast": 0.5161877003264799,
+          "status": "OBSERVED"
+        },
+        {
+          "top": [
+            52,
+            54
+          ],
+          "bottom": [
+            54,
+            57
+          ],
+          "tread": {
+            "luma": 0.6563062745098038,
+            "coverage": 1,
+            "count": 24,
+            "total": 24
+          },
+          "riser": {
+            "luma": 0.4118082352941176,
+            "coverage": 1,
+            "count": 36,
+            "total": 36
+          },
+          "relativeContrast": 0.37253649509644293,
+          "status": "OBSERVED"
+        }
+      ],
+      "status": "OBSERVED"
+    },
+    {
+      "density": 4,
+      "bands": [
+        {
+          "top": [
+            31,
+            33
+          ],
+          "bottom": [
+            33,
+            36
+          ],
+          "tread": {
+            "luma": 0.7320768627450981,
+            "coverage": 1,
+            "count": 384,
+            "total": 384
+          },
+          "riser": {
+            "luma": 0.3672764705882352,
+            "coverage": 1,
+            "count": 576,
+            "total": 576
+          },
+          "relativeContrast": 0.49830886717134615,
+          "status": "OBSERVED"
+        },
+        {
+          "top": [
+            36,
+            38
+          ],
+          "bottom": [
+            38,
+            41
+          ],
+          "tread": {
+            "luma": 0.7121623529411765,
+            "coverage": 1,
+            "count": 384,
+            "total": 384
+          },
+          "riser": {
+            "luma": 0.35484235294117644,
+            "coverage": 1,
+            "count": 576,
+            "total": 576
+          },
+          "relativeContrast": 0.5017395240345064,
+          "status": "OBSERVED"
+        },
+        {
+          "top": [
+            41,
+            43
+          ],
+          "bottom": [
+            43,
+            46
+          ],
+          "tread": {
+            "luma": 0.7005627450980392,
+            "coverage": 1,
+            "count": 384,
+            "total": 384
+          },
+          "riser": {
+            "luma": 0.37229921568627455,
+            "coverage": 1,
+            "count": 576,
+            "total": 576
+          },
+          "relativeContrast": 0.4685712046617984,
+          "status": "OBSERVED"
+        },
+        {
+          "top": [
+            47,
+            49
+          ],
+          "bottom": [
+            49,
+            52
+          ],
+          "tread": {
+            "luma": 0.6970478431372549,
+            "coverage": 1,
+            "count": 384,
+            "total": 384
+          },
+          "riser": {
+            "luma": 0.32623607843137253,
+            "coverage": 1,
+            "count": 576,
+            "total": 576
+          },
+          "relativeContrast": 0.5319746246354373,
+          "status": "OBSERVED"
+        },
+        {
+          "top": [
+            52,
+            54
+          ],
+          "bottom": [
+            54,
+            57
+          ],
+          "tread": {
+            "luma": 0.6669180392156863,
+            "coverage": 1,
+            "count": 384,
+            "total": 384
+          },
+          "riser": {
+            "luma": 0.3928635294117647,
+            "coverage": 1,
+            "count": 576,
+            "total": 576
+          },
+          "relativeContrast": 0.41092682112215334,
+          "status": "OBSERVED"
+        }
+      ],
+      "status": "OBSERVED"
+    }
+  ],
+  "variants": [
+    {
+      "mode": "dim",
+      "samples": [
+        {
+          "density": 1,
+          "bands": [
+            {
+              "top": [
+                31,
+                33
+              ],
+              "bottom": [
+                33,
+                36
+              ],
+              "tread": {
+                "luma": 0.5178188235294118,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.27106901960784313,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": 0.47651764035872946,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                36,
+                38
+              ],
+              "bottom": [
+                38,
+                41
+              ],
+              "tread": {
+                "luma": 0.482383137254902,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.2520298039215686,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": 0.4775318943448257,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                41,
+                43
+              ],
+              "bottom": [
+                43,
+                46
+              ],
+              "tread": {
+                "luma": 0.4566098039215686,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.2681462745098039,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": 0.41274525381004934,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                47,
+                49
+              ],
+              "bottom": [
+                49,
+                52
+              ],
+              "tread": {
+                "luma": 0.5025572549019608,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.24153137254901963,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": 0.519395312289069,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                52,
+                54
+              ],
+              "bottom": [
+                54,
+                57
+              ],
+              "tread": {
+                "luma": 0.4728701960784314,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.29699176470588234,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": 0.37193807694189596,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        },
+        {
+          "density": 4,
+          "bands": [
+            {
+              "top": [
+                31,
+                33
+              ],
+              "bottom": [
+                33,
+                36
+              ],
+              "tread": {
+                "luma": 0.5256698039215686,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.26477764705882356,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": 0.49630424824947883,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                36,
+                38
+              ],
+              "bottom": [
+                38,
+                41
+              ],
+              "tread": {
+                "luma": 0.5130478431372549,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.25511529411764705,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": 0.5027456064182372,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                41,
+                43
+              ],
+              "bottom": [
+                43,
+                46
+              ],
+              "tread": {
+                "luma": 0.5052047058823529,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.26729450980392155,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": 0.47091840853484357,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                47,
+                49
+              ],
+              "bottom": [
+                49,
+                52
+              ],
+              "tread": {
+                "luma": 0.5022717647058823,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.23451411764705882,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": 0.5330931696222574,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                52,
+                54
+              ],
+              "bottom": [
+                54,
+                57
+              ],
+              "tread": {
+                "luma": 0.479444705882353,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.2835360784313725,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": 0.40861568612054483,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        }
+      ],
+      "genericScore": 100
+    },
+    {
+      "mode": "warm",
+      "samples": [
+        {
+          "density": 1,
+          "bands": [
+            {
+              "top": [
+                31,
+                33
+              ],
+              "bottom": [
+                33,
+                36
+              ],
+              "tread": {
+                "luma": 0.7101486274509803,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.37108117647058825,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": 0.47745984132567654,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                36,
+                38
+              ],
+              "bottom": [
+                38,
+                41
+              ],
+              "tread": {
+                "luma": 0.6629639215686275,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.3439156862745098,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": 0.4812452456526189,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                41,
+                43
+              ],
+              "bottom": [
+                43,
+                46
+              ],
+              "tread": {
+                "luma": 0.6268360784313725,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.36633372549019605,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": 0.4155828962383135,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                47,
+                49
+              ],
+              "bottom": [
+                49,
+                52
+              ],
+              "tread": {
+                "luma": 0.6887372549019608,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.3321588235294118,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": 0.5177278110551848,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                52,
+                54
+              ],
+              "bottom": [
+                54,
+                57
+              ],
+              "tread": {
+                "luma": 0.6486956862745099,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.4063674509803922,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": 0.3735622733763196,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        },
+        {
+          "density": 4,
+          "bands": [
+            {
+              "top": [
+                31,
+                33
+              ],
+              "bottom": [
+                33,
+                36
+              ],
+              "tread": {
+                "luma": 0.721336862745098,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.36157843137254897,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": 0.498738453492399,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                36,
+                38
+              ],
+              "bottom": [
+                38,
+                41
+              ],
+              "tread": {
+                "luma": 0.7042427450980392,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.3492733333333333,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": 0.5040441158045438,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                41,
+                43
+              ],
+              "bottom": [
+                43,
+                46
+              ],
+              "tread": {
+                "luma": 0.6920564705882352,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.367416862745098,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": 0.4690941009007538,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                47,
+                49
+              ],
+              "bottom": [
+                49,
+                52
+              ],
+              "tread": {
+                "luma": 0.6889764705882353,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.3234819607843137,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": 0.530489102903426,
+              "status": "OBSERVED"
+            },
+            {
+              "top": [
+                52,
+                54
+              ],
+              "bottom": [
+                54,
+                57
+              ],
+              "tread": {
+                "luma": 0.6582141176470587,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.38777882352941173,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": 0.41086219038324734,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        }
+      ],
+      "genericScore": 100
+    },
+    {
+      "mode": "flat",
+      "samples": [
+        {
+          "density": 1,
+          "bands": [
+            {
+              "top": [
+                31,
+                33
+              ],
+              "bottom": [
+                33,
+                36
+              ],
+              "tread": {
+                "luma": 0.5090980392156863,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.5106498039215686,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": -0.003038804076620365,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                36,
+                38
+              ],
+              "bottom": [
+                38,
+                41
+              ],
+              "tread": {
+                "luma": 0.5098058823529411,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.5101250980392156,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": -0.0006257596175946748,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                41,
+                43
+              ],
+              "bottom": [
+                43,
+                46
+              ],
+              "tread": {
+                "luma": 0.5103611764705882,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.5097901960784313,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": 0.0011187770905802168,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                47,
+                49
+              ],
+              "bottom": [
+                49,
+                52
+              ],
+              "tread": {
+                "luma": 0.5118690196078431,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.5100094117647058,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": 0.003632975960455703,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                52,
+                54
+              ],
+              "bottom": [
+                54,
+                57
+              ],
+              "tread": {
+                "luma": 0.509221568627451,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.5115172549019608,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": -0.004487993811566946,
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        {
+          "density": 4,
+          "bands": [
+            {
+              "top": [
+                31,
+                33
+              ],
+              "bottom": [
+                33,
+                36
+              ],
+              "tread": {
+                "luma": 0.5086654901960784,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.5115329411764705,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": -0.00560560376385002,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                36,
+                38
+              ],
+              "bottom": [
+                38,
+                41
+              ],
+              "tread": {
+                "luma": 0.5099105882352941,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.510593725490196,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": -0.0013379272419496168,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                41,
+                43
+              ],
+              "bottom": [
+                43,
+                46
+              ],
+              "tread": {
+                "luma": 0.5090901960784313,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.5109745098039216,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": -0.003687686350955795,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                47,
+                49
+              ],
+              "bottom": [
+                49,
+                52
+              ],
+              "tread": {
+                "luma": 0.5109070588235294,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.5101407843137254,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": 0.0014998315184144063,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                52,
+                54
+              ],
+              "bottom": [
+                54,
+                57
+              ],
+              "tread": {
+                "luma": 0.5103956862745098,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.5104239215686275,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": -0.000055317340987644024,
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        }
+      ],
+      "genericScore": 100
+    },
+    {
+      "mode": "inverted",
+      "samples": [
+        {
+          "density": 1,
+          "bands": [
+            {
+              "top": [
+                31,
+                33
+              ],
+              "bottom": [
+                33,
+                36
+              ],
+              "tread": {
+                "luma": 0.2799537254901961,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.6259349019607843,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": -0.5527430654318497,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                36,
+                38
+              ],
+              "bottom": [
+                38,
+                41
+              ],
+              "tread": {
+                "luma": 0.3126207843137255,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.651301568627451,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": -0.5200060933792304,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                41,
+                43
+              ],
+              "bottom": [
+                43,
+                46
+              ],
+              "tread": {
+                "luma": 0.3120286274509804,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.636315294117647,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": -0.5096320482385104,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                47,
+                49
+              ],
+              "bottom": [
+                49,
+                52
+              ],
+              "tread": {
+                "luma": 0.30206509803921566,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.6790356862745097,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": -0.5551557832012063,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                52,
+                54
+              ],
+              "bottom": [
+                54,
+                57
+              ],
+              "tread": {
+                "luma": 0.32042705882352934,
+                "coverage": 1,
+                "count": 24,
+                "total": 24
+              },
+              "riser": {
+                "luma": 0.5979411764705882,
+                "coverage": 1,
+                "count": 36,
+                "total": 36
+              },
+              "relativeContrast": -0.46411608460403353,
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        {
+          "density": 4,
+          "bands": [
+            {
+              "top": [
+                31,
+                33
+              ],
+              "bottom": [
+                33,
+                36
+              ],
+              "tread": {
+                "luma": 0.25564784313725486,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.6332611764705882,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": -0.5962995164774192,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                36,
+                38
+              ],
+              "bottom": [
+                38,
+                41
+              ],
+              "tread": {
+                "luma": 0.26611803921568633,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.6405145098039216,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": -0.5845245733821829,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                41,
+                43
+              ],
+              "bottom": [
+                43,
+                46
+              ],
+              "tread": {
+                "luma": 0.27814196078431375,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.6303149019607843,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": -0.5587253927853055,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                47,
+                49
+              ],
+              "bottom": [
+                49,
+                52
+              ],
+              "tread": {
+                "luma": 0.2995850980392156,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.6760996078431372,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": -0.5568920695059436,
+              "status": "FAIL"
+            },
+            {
+              "top": [
+                52,
+                54
+              ],
+              "bottom": [
+                54,
+                57
+              ],
+              "tread": {
+                "luma": 0.30573882352941173,
+                "coverage": 1,
+                "count": 384,
+                "total": 384
+              },
+              "riser": {
+                "luma": 0.61406,
+                "coverage": 1,
+                "count": 576,
+                "total": 576
+              },
+              "relativeContrast": -0.502102687800196,
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        }
+      ],
+      "genericScore": 100
+    }
+  ],
+  "status": "OBSERVED"
+}

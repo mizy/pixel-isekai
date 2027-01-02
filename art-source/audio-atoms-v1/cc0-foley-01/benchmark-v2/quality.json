@@ -1,0 +1,1308 @@
+{
+  "schema": "foley-library-structural-v1",
+  "scope": "Only explicitly selected existing authorized CC0 nonmusic foley. Per-file structural candidate score, group gain consistency review separately; not aesthetic approval or formal runtime registration.",
+  "groups": [
+    {
+      "id": "door-open-wood",
+      "count": 2,
+      "structuralScore": 100,
+      "structureStatus": "OBSERVED",
+      "status": "OBSERVED",
+      "beforeSpreadDb": 1.200539769083381,
+      "afterSpreadDb": 1.200539769083381,
+      "recommended": [],
+      "reason": "Preserve existing natural dynamics within 6 dB candidate spread."
+    },
+    {
+      "id": "door-close-wood",
+      "count": 4,
+      "structuralScore": 100,
+      "structureStatus": "OBSERVED",
+      "status": "OBSERVED",
+      "beforeSpreadDb": 1.6528428981917855,
+      "afterSpreadDb": 1.6528428981917855,
+      "recommended": [],
+      "reason": "Preserve existing natural dynamics within 6 dB candidate spread."
+    },
+    {
+      "id": "footstep-wood",
+      "count": 3,
+      "structuralScore": 100,
+      "structureStatus": "OBSERVED",
+      "status": "OBSERVED",
+      "beforeSpreadDb": 2.303563604570847,
+      "afterSpreadDb": 2.303563604570847,
+      "recommended": [],
+      "reason": "Preserve existing natural dynamics within 6 dB candidate spread."
+    },
+    {
+      "id": "footstep-stone",
+      "count": 4,
+      "structuralScore": 100,
+      "structureStatus": "OBSERVED",
+      "status": "OBSERVED",
+      "beforeSpreadDb": 4.737879124510098,
+      "afterSpreadDb": 4.737879124510098,
+      "recommended": [],
+      "reason": "Preserve existing natural dynamics within 6 dB candidate spread."
+    },
+    {
+      "id": "scroll-turn-paper",
+      "count": 4,
+      "structuralScore": 100,
+      "structureStatus": "OBSERVED",
+      "status": "REVIEW",
+      "beforeSpreadDb": 12.242252674543504,
+      "afterSpreadDb": 7.105427357601002e-15,
+      "targetActiveRmsDbFS": -29.861371515500572,
+      "recommended": [
+        {
+          "id": "scroll-turn-paper-v01",
+          "gainDb": -7.373160478599704,
+          "gainLinear": 0.4278996941566758,
+          "afterActiveRmsDbFS": -29.861371515500572,
+          "afterEstimated4xTruePeakDbFS": -15.36251612854165,
+          "unchangedSamples": 66251
+        },
+        {
+          "id": "scroll-turn-paper-v02",
+          "gainDb": -6.415508532059452,
+          "gainLinear": 0.47777626759240194,
+          "afterActiveRmsDbFS": -29.861371515500576,
+          "afterEstimated4xTruePeakDbFS": -13.757083534598468,
+          "unchangedSamples": 34766
+        },
+        {
+          "id": "scroll-turn-paper-v03",
+          "gainDb": -0.2504110158280497,
+          "gainLinear": 0.9715819752827775,
+          "afterActiveRmsDbFS": -29.86137151550057,
+          "afterEstimated4xTruePeakDbFS": -7.793512456099578,
+          "unchangedSamples": 33634
+        },
+        {
+          "id": "scroll-turn-paper-v04",
+          "gainDb": 4.869092195943798,
+          "gainLinear": 1.7516793482167554,
+          "afterActiveRmsDbFS": -29.861371515500576,
+          "afterEstimated4xTruePeakDbFS": -3.0999999999999988,
+          "unchangedSamples": 20661
+        }
+      ],
+      "reason": "Original variation exceeds 6 dB. Optional playback gains preserve waveform timing; perceptual review remains necessary."
+    },
+    {
+      "id": "coin-pouch",
+      "count": 3,
+      "structuralScore": 100,
+      "structureStatus": "OBSERVED",
+      "status": "OBSERVED",
+      "beforeSpreadDb": 2.893198099485417,
+      "afterSpreadDb": 2.893198099485417,
+      "recommended": [],
+      "reason": "Preserve existing natural dynamics within 6 dB candidate spread."
+    },
+    {
+      "id": "equip-leather-buckle",
+      "count": 4,
+      "structuralScore": 100,
+      "structureStatus": "OBSERVED",
+      "status": "OBSERVED",
+      "beforeSpreadDb": 5.359665772559239,
+      "afterSpreadDb": 5.359665772559239,
+      "recommended": [],
+      "reason": "Preserve existing natural dynamics within 6 dB candidate spread."
+    },
+    {
+      "id": "cork-potion",
+      "count": 3,
+      "structuralScore": 100,
+      "structureStatus": "OBSERVED",
+      "status": "OBSERVED",
+      "beforeSpreadDb": 5.730624496799052,
+      "afterSpreadDb": 5.730624496799052,
+      "recommended": [],
+      "reason": "Preserve existing natural dynamics within 6 dB candidate spread."
+    }
+  ],
+  "rows": [
+    {
+      "id": "door-open-wood-v01",
+      "group": "door-open-wood",
+      "sourceSha256": "4ab93bab96522d8eb109ff96dc57cb6765deb02448fe14c10472084be5bb2a0b",
+      "sha256": "cd1ccb51e33a0bd7b071169b810598d18daab898b1b1d43b892d4b52490c4979",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -7.0005506829029605,
+        "estimated4xTruePeakDbFS": -6.995023307871891,
+        "rmsDbFS": -28.255991126595003,
+        "activeRmsDbFS": -22.907445730800255,
+        "activeWindowCount": 13,
+        "windows": 46,
+        "dcDbFS": -90.58304949820149,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 6.9375,
+        "tailMs": 54.33333333333333
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 44110,
+      "frames": 44110,
+      "removedStart": 0,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "door-open-wood-v02",
+      "group": "door-open-wood",
+      "sourceSha256": "68962fb0458c9bac59dec3adefa9849703c7c89d34712de03dd0075d095e79e9",
+      "sha256": "c816ea534219c6b5726e4c6fbe2417c174287f15ba3e8bf4bdffb44652a9bc46",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -7.0005506829029605,
+        "estimated4xTruePeakDbFS": -6.838245492111379,
+        "rmsDbFS": -30.85723363912003,
+        "activeRmsDbFS": -24.107985499883636,
+        "activeWindowCount": 14,
+        "windows": 70,
+        "dcDbFS": -91.62950050947524,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 25.0,
+        "tailMs": 59.125
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 67839,
+      "frames": 67387,
+      "removedStart": 452,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "door-close-wood-v01",
+      "group": "door-close-wood",
+      "sourceSha256": "834d29c60a8a8bfb50b158cdb6b7dfa8f02812a408a1ee9703d038dfab0b1aeb",
+      "sha256": "8c001b3bcdab28263e079adde9a12c18e8a937a732392bce2412942bfdf55e82",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -6.000477743319013,
+        "estimated4xTruePeakDbFS": -5.975938301653196,
+        "rmsDbFS": -23.364714921360125,
+        "activeRmsDbFS": -20.407823933295543,
+        "activeWindowCount": 12,
+        "windows": 24,
+        "dcDbFS": -88.67408934400181,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 5.0,
+        "tailMs": 65.0
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 32402,
+      "frames": 23360,
+      "removedStart": 0,
+      "removedEnd": 9042,
+      "renderExact": true
+    },
+    {
+      "id": "door-close-wood-v02",
+      "group": "door-close-wood",
+      "sourceSha256": "4aa4fe79836c53cd6d0cb0b22ddc33b9901429463ae1bb75131f072683f63f21",
+      "sha256": "0d327d1ac88829247ce597864e56641b646b8fb58815e4e5aae7528a793132c8",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -6.000477743319013,
+        "estimated4xTruePeakDbFS": -5.9949503682879435,
+        "rmsDbFS": -22.775781539653348,
+        "activeRmsDbFS": -20.627073777004725,
+        "activeWindowCount": 17,
+        "windows": 28,
+        "dcDbFS": -70.97691181800496,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 10.145833333333334,
+        "tailMs": 65.0
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 29399,
+      "frames": 26830,
+      "removedStart": 0,
+      "removedEnd": 2569,
+      "renderExact": true
+    },
+    {
+      "id": "door-close-wood-v03",
+      "group": "door-close-wood",
+      "sourceSha256": "d0a2540e5e1639bc2fbeef34e76f28e9f9cb8a151736a0ac4c13859994328d0e",
+      "sha256": "ca2ba16d819888e21d77978fd9290f0e65536295a518c0dd41c1d6e5bd530609",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -6.000477743319013,
+        "estimated4xTruePeakDbFS": -5.979675732450143,
+        "rmsDbFS": -21.090452605621298,
+        "activeRmsDbFS": -18.97423087881294,
+        "activeWindowCount": 22,
+        "windows": 36,
+        "dcDbFS": -81.07565568914593,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 16.1875,
+        "tailMs": 32.5625
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 34269,
+      "frames": 34269,
+      "removedStart": 0,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "door-close-wood-v04",
+      "group": "door-close-wood",
+      "sourceSha256": "fd21c0e7a9d0317375d2561590f0770dd3380ee35507d064862cb44d6f71595b",
+      "sha256": "bb29beb70231d39260f791b70db9ba0c9be0ed18be2c7461e2b5886e1093e8bc",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -6.000477743319013,
+        "estimated4xTruePeakDbFS": -5.789117562984397,
+        "rmsDbFS": -24.44282444082404,
+        "activeRmsDbFS": -20.595376092073366,
+        "activeWindowCount": 11,
+        "windows": 27,
+        "dcDbFS": -93.26955554913049,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 12.354166666666666,
+        "tailMs": 65.0
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 28962,
+      "frames": 26209,
+      "removedStart": 0,
+      "removedEnd": 2753,
+      "renderExact": true
+    },
+    {
+      "id": "footstep-wood-v01",
+      "group": "footstep-wood",
+      "sourceSha256": "482d97c5e1e6eb7b239be46f25d093ebebb94cefb56eedb04807b6a5dc68e972",
+      "sha256": "c4a6b821ad813c5fbf15a8190dc470e09fe74d163e9fc05c21dd5e0ed4fc619a",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -10.308130153657105,
+        "estimated4xTruePeakDbFS": -10.302602778626035,
+        "rmsDbFS": -26.972568475238216,
+        "activeRmsDbFS": -26.973863997526706,
+        "activeWindowCount": 12,
+        "windows": 12,
+        "dcDbFS": -83.12767071135839,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 7.0625,
+        "tailMs": 2.458333333333333
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 11600,
+      "frames": 11600,
+      "removedStart": 0,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "footstep-wood-v02",
+      "group": "footstep-wood",
+      "sourceSha256": "588bb121bd3db005b4c2a5b55c1cf39b8ec620f820c2123ac1f62748d132dac2",
+      "sha256": "4c4ef4c0b1024469996c4ccb9a428d3787988690be278c310377f87d5cabe577",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -15.21744557829975,
+        "estimated4xTruePeakDbFS": -15.204335921003425,
+        "rmsDbFS": -29.65356612792239,
+        "activeRmsDbFS": -29.277427602097553,
+        "activeWindowCount": 11,
+        "windows": 12,
+        "dcDbFS": -72.35806832931794,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 11.020833333333334,
+        "tailMs": 2.916666666666667
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 11600,
+      "frames": 11600,
+      "removedStart": 0,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "footstep-wood-v03",
+      "group": "footstep-wood",
+      "sourceSha256": "9b677c284389163f132b94e1323ea713a4c7ac9d5fba849cf7cbf8b53a1627e2",
+      "sha256": "fa77368b62c124d4b4338c963ee81e40e3d0557b26c1418dbf3acc78d55db215",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -10.000126940172311,
+        "estimated4xTruePeakDbFS": -9.99459956514124,
+        "rmsDbFS": -29.119914867097695,
+        "activeRmsDbFS": -27.545027440399437,
+        "activeWindowCount": 11,
+        "windows": 16,
+        "dcDbFS": -68.72366636619206,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 2.3541666666666665,
+        "tailMs": 2.2916666666666665
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 15260,
+      "frames": 15260,
+      "removedStart": 0,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "footstep-stone-v01",
+      "group": "footstep-stone",
+      "sourceSha256": "7cfa4a2f500ae2bd19a961022296611d837c34ca2e556fe68deb692388f49971",
+      "sha256": "f68e171dbf29fa8f8e10ba4b3b27ad3349bfda30ccf62ecc7deeb0540b3a5cc0",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -10.000126940172311,
+        "estimated4xTruePeakDbFS": -9.994322855273479,
+        "rmsDbFS": -30.27553121587633,
+        "activeRmsDbFS": -27.964459431663823,
+        "activeWindowCount": 11,
+        "windows": 19,
+        "dcDbFS": -142.11090268516074,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 2.020833333333333,
+        "tailMs": 32.0
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 17900,
+      "frames": 17900,
+      "removedStart": 0,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "footstep-stone-v02",
+      "group": "footstep-stone",
+      "sourceSha256": "7073bddd2e3ba432e15a83844180c0ebc52835c2c6bab0fa902ee5952499c729",
+      "sha256": "af4a2866e4522d882325af6192e305830732faacf7fa73b4c514c7b6d3c846d6",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -10.000126940172311,
+        "estimated4xTruePeakDbFS": -9.885817101985563,
+        "rmsDbFS": -31.02410786771305,
+        "activeRmsDbFS": -30.24327782076059,
+        "activeWindowCount": 15,
+        "windows": 18,
+        "dcDbFS": -131.0059321669286,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 2.0833333333333335,
+        "tailMs": 24.270833333333332
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 17120,
+      "frames": 17120,
+      "removedStart": 0,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "footstep-stone-v03",
+      "group": "footstep-stone",
+      "sourceSha256": "dcbd6be44af4b3206daa36c5398035ca527bb057c51ce00482b9ca6356be2468",
+      "sha256": "8d8afa9e372be244ad08ac548f27e075ce4297459856f9fd35fed7c856cb17aa",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -10.000126940172311,
+        "estimated4xTruePeakDbFS": -9.829919244626135,
+        "rmsDbFS": -29.455796562968022,
+        "activeRmsDbFS": -27.595899187741484,
+        "activeWindowCount": 11,
+        "windows": 17,
+        "dcDbFS": -91.5743144569754,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 4.916666666666666,
+        "tailMs": 15.8125
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 15919,
+      "frames": 15919,
+      "removedStart": 0,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "footstep-stone-v04",
+      "group": "footstep-stone",
+      "sourceSha256": "99b04d784eb6b531777a64fb0e319f104eb7cdd6b625c1fac68f511605930a2c",
+      "sha256": "1ee221053fe6452c884de9774ea1a54254e2e8415fae23c8c0ac56c6915b95a5",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -10.000126940172311,
+        "estimated4xTruePeakDbFS": -9.95216386681638,
+        "rmsDbFS": -35.01123827987956,
+        "activeRmsDbFS": -32.33377831225158,
+        "activeWindowCount": 8,
+        "windows": 15,
+        "dcDbFS": -74.89920379576908,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 1.7291666666666665,
+        "tailMs": 18.541666666666668
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 14087,
+      "frames": 14087,
+      "removedStart": 0,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "scroll-turn-paper-v01",
+      "group": "scroll-turn-paper",
+      "sourceSha256": "d279158a5da1689941add3d5e148d827c38eb6b12f22834f499f72ddc47f0b44",
+      "sha256": "16af55ab18b6e73d680c8c8173718278277ef990d7485a8951e910f096898dd3",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -8.000117030469568,
+        "estimated4xTruePeakDbFS": -7.989355649941946,
+        "rmsDbFS": -28.904303512464217,
+        "activeRmsDbFS": -22.488211036900868,
+        "activeWindowCount": 15,
+        "windows": 69,
+        "dcDbFS": -87.16503675848853,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 25.0,
+        "tailMs": 37.479166666666664
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 71925,
+      "frames": 66251,
+      "removedStart": 5674,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "scroll-turn-paper-v02",
+      "group": "scroll-turn-paper",
+      "sourceSha256": "b14e15141984eb84bcbe8841139d3f1d4715eac4e64cf52091acffd8fe440331",
+      "sha256": "a776a2b5c509da22ee3be449f1ed6b4d3d5b53f97db5360b5287a05f024baf46",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -8.000117030469568,
+        "estimated4xTruePeakDbFS": -7.341575002539016,
+        "rmsDbFS": -24.68394778464422,
+        "activeRmsDbFS": -23.44586298344112,
+        "activeWindowCount": 27,
+        "windows": 36,
+        "dcDbFS": -65.46927818631029,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 25.0,
+        "tailMs": 16.25
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 35168,
+      "frames": 34766,
+      "removedStart": 402,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "scroll-turn-paper-v03",
+      "group": "scroll-turn-paper",
+      "sourceSha256": "fa81ac2fedc8c641661b87e349630a36c9800e795e0c800e029214efdbe26a7d",
+      "sha256": "32463fdd7401de45ab987ed75477742f013f2923a9f2800baf21b1678566d9cc",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -8.000117030469568,
+        "estimated4xTruePeakDbFS": -7.543101440271527,
+        "rmsDbFS": -37.86900877131204,
+        "activeRmsDbFS": -29.610960499672522,
+        "activeWindowCount": 5,
+        "windows": 35,
+        "dcDbFS": -113.3386143317645,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 25.0,
+        "tailMs": 65.0
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 36895,
+      "frames": 33634,
+      "removedStart": 2369,
+      "removedEnd": 892,
+      "renderExact": true
+    },
+    {
+      "id": "scroll-turn-paper-v04",
+      "group": "scroll-turn-paper",
+      "sourceSha256": "3409042acbfaebc24c1a6327dc073e36f9250841712e96c5040da566a97df73c",
+      "sha256": "9793d320d2185e23ffafecdd05e767289dd6cc40de7db6c6bf1ca9d1dcec9603",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -8.000117030469568,
+        "estimated4xTruePeakDbFS": -7.969092195943798,
+        "rmsDbFS": -35.59654686736374,
+        "activeRmsDbFS": -34.73046371144437,
+        "activeWindowCount": 18,
+        "windows": 22,
+        "dcDbFS": -94.62255633301064,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 2.1458333333333335,
+        "tailMs": 55.79166666666667
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 20661,
+      "frames": 20661,
+      "removedStart": 0,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "coin-pouch-v01",
+      "group": "coin-pouch",
+      "sourceSha256": "11c1eb2f1052e83e50d7cd73454104cd684041a4c78f2500001b3bb75b46c290",
+      "sha256": "bdeae44002c08b5fb6c80d1608e0b4397a21e0acde360d5f79a856419eca6469",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -7.0005506829029605,
+        "estimated4xTruePeakDbFS": -5.814568962765704,
+        "rmsDbFS": -35.55996464232748,
+        "activeRmsDbFS": -30.269540614779004,
+        "activeWindowCount": 13,
+        "windows": 45,
+        "dcDbFS": -91.23884882883186,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 25.0,
+        "tailMs": 65.0
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 57038,
+      "frames": 43301,
+      "removedStart": 10734,
+      "removedEnd": 3003,
+      "renderExact": true
+    },
+    {
+      "id": "coin-pouch-v02",
+      "group": "coin-pouch",
+      "sourceSha256": "8a91f969e932df709df80ee124d86a51389eed9b67f22e5e716bc2bbf60d8dab",
+      "sha256": "bd8eacc4abe6a73b79159daf4727de2b7772c301363d8fec8c799fc157d917b6",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -7.0005506829029605,
+        "estimated4xTruePeakDbFS": -6.080026355092113,
+        "rmsDbFS": -35.372505132904216,
+        "activeRmsDbFS": -29.157555750780357,
+        "activeWindowCount": 9,
+        "windows": 39,
+        "dcDbFS": -133.01768778648497,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 25.0,
+        "tailMs": 65.0
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 40585,
+      "frames": 37427,
+      "removedStart": 1397,
+      "removedEnd": 1761,
+      "renderExact": true
+    },
+    {
+      "id": "coin-pouch-v03",
+      "group": "coin-pouch",
+      "sourceSha256": "4b857968d64f9ac9336a10ffac6694d7547e1f01566ad6857b30bc8db3ee6c32",
+      "sha256": "99de0b151cb6af32eff360e3eb95f22f3750eff220c43dabc7232f70bed9120f",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -7.0005506829029605,
+        "estimated4xTruePeakDbFS": -6.828282916093901,
+        "rmsDbFS": -29.25545732839271,
+        "activeRmsDbFS": -27.376342515293587,
+        "activeWindowCount": 11,
+        "windows": 17,
+        "dcDbFS": -139.24894966055734,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 20.208333333333332,
+        "tailMs": 42.583333333333336
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 16234,
+      "frames": 16234,
+      "removedStart": 0,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "equip-leather-buckle-v01",
+      "group": "equip-leather-buckle",
+      "sourceSha256": "f29560a2aea95bbfeb643e1e8f56ec2b6f7e32f32ce4e140645a36db81de3253",
+      "sha256": "6e2d679e8e7e2a382add3e7daf294da609b87819927e0eff868e798d86196794",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -8.000117030469568,
+        "estimated4xTruePeakDbFS": -7.994589655438498,
+        "rmsDbFS": -34.957625829867126,
+        "activeRmsDbFS": -32.32771364965156,
+        "activeWindowCount": 19,
+        "windows": 36,
+        "dcDbFS": -99.5331907572298,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 25.0,
+        "tailMs": 55.0
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 34681,
+      "frames": 34086,
+      "removedStart": 595,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "equip-leather-buckle-v02",
+      "group": "equip-leather-buckle",
+      "sourceSha256": "d545b1d9f20e6188140aaf551a96f1e82fe0d15f7ca066fac8b065e1231e0038",
+      "sha256": "516d6345c50f5aa5cf3f7a41b24517817a63596782c981f193b7c093084ffbe3",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -8.000117030469568,
+        "estimated4xTruePeakDbFS": -7.929019035935978,
+        "rmsDbFS": -31.559167796620947,
+        "activeRmsDbFS": -30.166005359215813,
+        "activeWindowCount": 21,
+        "windows": 29,
+        "dcDbFS": -94.80172194658829,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 9.479166666666668,
+        "tailMs": 65.0
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 36158,
+      "frames": 28083,
+      "removedStart": 0,
+      "removedEnd": 8075,
+      "renderExact": true
+    },
+    {
+      "id": "equip-leather-buckle-v03",
+      "group": "equip-leather-buckle",
+      "sourceSha256": "2ef665bd8b65dbe669f4560be38a6d8f04a162e618b15a49e3e71b58e558aab0",
+      "sha256": "94ce7963d640b7643c60b0a8c120016a4dca6bd25b33da11520d2109f175721f",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -8.000117030469568,
+        "estimated4xTruePeakDbFS": -7.794279376602549,
+        "rmsDbFS": -32.198804054054094,
+        "activeRmsDbFS": -28.56592727750079,
+        "activeWindowCount": 6,
+        "windows": 14,
+        "dcDbFS": -118.15120799942063,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 16.708333333333332,
+        "tailMs": 65.0
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 13282,
+      "frames": 13246,
+      "removedStart": 0,
+      "removedEnd": 36,
+      "renderExact": true
+    },
+    {
+      "id": "equip-leather-buckle-v04",
+      "group": "equip-leather-buckle",
+      "sourceSha256": "ae3cbf695aa0a8b98b5a80a835be5a3ccbd5446a24db2235cd4c3cd6fc92ed96",
+      "sha256": "241751bd66c5e4d72696a526b1ea61c819a25ba6a1bdc34417f20022fa0684ed",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -8.000117030469568,
+        "estimated4xTruePeakDbFS": -7.993341603911009,
+        "rmsDbFS": -30.59173692513233,
+        "activeRmsDbFS": -26.968047877092317,
+        "activeWindowCount": 6,
+        "windows": 14,
+        "dcDbFS": -88.24193719761125,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 25.0,
+        "tailMs": 65.0
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 16234,
+      "frames": 13127,
+      "removedStart": 408,
+      "removedEnd": 2699,
+      "renderExact": true
+    },
+    {
+      "id": "cork-potion-v01",
+      "group": "cork-potion",
+      "sourceSha256": "ed873427b5b41827e904f7bdc75bd41147d9466d1c46a641b1bbaec1ebd644f4",
+      "sha256": "dfb3a1a5a487ee5a935de266395b19d46987ac605fd7fa5c0d129a9f82748216",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -8.000117030469568,
+        "estimated4xTruePeakDbFS": -7.994589655438498,
+        "rmsDbFS": -26.39391317101603,
+        "activeRmsDbFS": -21.917460306742353,
+        "activeWindowCount": 6,
+        "windows": 17,
+        "dcDbFS": -69.01893479131384,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 24.229166666666668,
+        "tailMs": 65.02083333333333
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 24035,
+      "frames": 16066,
+      "removedStart": 0,
+      "removedEnd": 7969,
+      "renderExact": true
+    },
+    {
+      "id": "cork-potion-v02",
+      "group": "cork-potion",
+      "sourceSha256": "af8a6f3fde9764856cbd1dde6749912876764e2c2cb34a5b72f97ee6c476f3b4",
+      "sha256": "ca9be0ae57d7dabd16e272d58f86ff25a026002757762eea27ab57be82257db7",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -8.000117030469568,
+        "estimated4xTruePeakDbFS": -7.9894324587981895,
+        "rmsDbFS": -22.33012444778129,
+        "activeRmsDbFS": -19.373518960252543,
+        "activeWindowCount": 12,
+        "windows": 24,
+        "dcDbFS": -90.80678221490638,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 12.729166666666666,
+        "tailMs": 48.770833333333336
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 22981,
+      "frames": 22981,
+      "removedStart": 0,
+      "removedEnd": 0,
+      "renderExact": true
+    },
+    {
+      "id": "cork-potion-v03",
+      "group": "cork-potion",
+      "sourceSha256": "97ee737089a5dc3e918b98ca3a0c1b8f43e83f71cb8911530cf378dca7efda2d",
+      "sha256": "905a044e16f9cd35969237c4b1b7d6db12b06ebf3ef2bdee8ecb94959a27eb53",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "provenance": true,
+        "format": true,
+        "editExact": true,
+        "integrity": true,
+        "diversity": true
+      },
+      "metrics": {
+        "peakDbFS": -8.000117030469568,
+        "estimated4xTruePeakDbFS": -7.977854231306071,
+        "rmsDbFS": -26.45009870977162,
+        "activeRmsDbFS": -25.104143457051595,
+        "activeWindowCount": 11,
+        "windows": 15,
+        "dcDbFS": -70.53877152930336,
+        "clippedSamples": 0,
+        "firstSample": 0.0,
+        "lastSample": 0.0,
+        "onsetMs": 25.0,
+        "tailMs": 65.0
+      },
+      "signalChecks": {
+        "audible": true,
+        "headroom": true,
+        "dc": true,
+        "endpoint": true
+      },
+      "sourceFrames": 17543,
+      "frames": 14502,
+      "removedStart": 647,
+      "removedEnd": 2394,
+      "renderExact": true
+    }
+  ],
+  "count": 27,
+  "observed": 27,
+  "sourceAuthors": 4,
+  "licenseFacts": {
+    "kenney": {
+      "valid": true,
+      "mode": "original-exact-after-CRLF-restoration",
+      "localSHA256": "d57fc2c11d3d228fb3f98d9f1638055165d01ac578b90a09749490181c16c6a0"
+    },
+    "tinyworlds": {
+      "valid": true,
+      "mode": "previously-recorded-author-page-license-receipt",
+      "localSHA256": "490274243bc5e1484fb0462891b90678a248e7e43e75b80a08da95c517c9b654"
+    },
+    "fantozzi": {
+      "valid": true,
+      "mode": "previously-recorded-author-page-license-receipt",
+      "localSHA256": "a461e6f96eba91513c1e2b480eebaba16bf16870975163b44d46f67d91e22a4d"
+    },
+    "vehicle": {
+      "valid": true,
+      "mode": "original-byte-exact",
+      "localSHA256": "6d6712d2a41e54f5dad0e61255da0d9259a299a9b2953b23534eb853429c10cd"
+    }
+  },
+  "negativeControls": {
+    "silentRejected": true,
+    "clippedRejected": true,
+    "discontinuousEndpointRejected": true,
+    "gainOnlyDuplicateDetected": true,
+    "independentSourceDistinct": true,
+    "trimmedSampleMismatch": true
+  },
+  "immutableInputSha256": {
+    "licenses/kenney-original.txt": "d57fc2c11d3d228fb3f98d9f1638055165d01ac578b90a09749490181c16c6a0",
+    "licenses/tinyworlds-source-receipt.txt": "490274243bc5e1484fb0462891b90678a248e7e43e75b80a08da95c517c9b654",
+    "licenses/fantozzi-source-receipt.txt": "a461e6f96eba91513c1e2b480eebaba16bf16870975163b44d46f67d91e22a4d",
+    "licenses/vehicle-original.txt": "6d6712d2a41e54f5dad0e61255da0d9259a299a9b2953b23534eb853429c10cd",
+    "source/kenney/doorOpen_1.ogg": "4ab93bab96522d8eb109ff96dc57cb6765deb02448fe14c10472084be5bb2a0b",
+    "wav/door-open-wood-v01.wav": "cd1ccb51e33a0bd7b071169b810598d18daab898b1b1d43b892d4b52490c4979",
+    "source/kenney/doorOpen_2.ogg": "68962fb0458c9bac59dec3adefa9849703c7c89d34712de03dd0075d095e79e9",
+    "wav/door-open-wood-v02.wav": "c816ea534219c6b5726e4c6fbe2417c174287f15ba3e8bf4bdffb44652a9bc46",
+    "source/kenney/doorClose_1.ogg": "834d29c60a8a8bfb50b158cdb6b7dfa8f02812a408a1ee9703d038dfab0b1aeb",
+    "wav/door-close-wood-v01.wav": "8c001b3bcdab28263e079adde9a12c18e8a937a732392bce2412942bfdf55e82",
+    "source/kenney/doorClose_2.ogg": "4aa4fe79836c53cd6d0cb0b22ddc33b9901429463ae1bb75131f072683f63f21",
+    "wav/door-close-wood-v02.wav": "0d327d1ac88829247ce597864e56641b646b8fb58815e4e5aae7528a793132c8",
+    "source/kenney/doorClose_3.ogg": "d0a2540e5e1639bc2fbeef34e76f28e9f9cb8a151736a0ac4c13859994328d0e",
+    "wav/door-close-wood-v03.wav": "ca2ba16d819888e21d77978fd9290f0e65536295a518c0dd41c1d6e5bd530609",
+    "source/kenney/doorClose_4.ogg": "fd21c0e7a9d0317375d2561590f0770dd3380ee35507d064862cb44d6f71595b",
+    "wav/door-close-wood-v04.wav": "bb29beb70231d39260f791b70db9ba0c9be0ed18be2c7461e2b5886e1093e8bc",
+    "source/tinyworlds/wood01.ogg": "482d97c5e1e6eb7b239be46f25d093ebebb94cefb56eedb04807b6a5dc68e972",
+    "wav/footstep-wood-v01.wav": "c4a6b821ad813c5fbf15a8190dc470e09fe74d163e9fc05c21dd5e0ed4fc619a",
+    "source/tinyworlds/wood02.ogg": "588bb121bd3db005b4c2a5b55c1cf39b8ec620f820c2123ac1f62748d132dac2",
+    "wav/footstep-wood-v02.wav": "4c4ef4c0b1024469996c4ccb9a428d3787988690be278c310377f87d5cabe577",
+    "source/tinyworlds/wood03.ogg": "9b677c284389163f132b94e1323ea713a4c7ac9d5fba849cf7cbf8b53a1627e2",
+    "wav/footstep-wood-v03.wav": "fa77368b62c124d4b4338c963ee81e40e3d0557b26c1418dbf3acc78d55db215",
+    "source/fantozzi/Fantozzi-StoneL1.flac": "7cfa4a2f500ae2bd19a961022296611d837c34ca2e556fe68deb692388f49971",
+    "wav/footstep-stone-v01.wav": "f68e171dbf29fa8f8e10ba4b3b27ad3349bfda30ccf62ecc7deeb0540b3a5cc0",
+    "source/fantozzi/Fantozzi-StoneR1.flac": "7073bddd2e3ba432e15a83844180c0ebc52835c2c6bab0fa902ee5952499c729",
+    "wav/footstep-stone-v02.wav": "af4a2866e4522d882325af6192e305830732faacf7fa73b4c514c7b6d3c846d6",
+    "source/fantozzi/Fantozzi-StoneL2.flac": "dcbd6be44af4b3206daa36c5398035ca527bb057c51ce00482b9ca6356be2468",
+    "wav/footstep-stone-v03.wav": "8d8afa9e372be244ad08ac548f27e075ce4297459856f9fd35fed7c856cb17aa",
+    "source/tinyworlds/stone01.ogg": "99b04d784eb6b531777a64fb0e319f104eb7cdd6b625c1fac68f511605930a2c",
+    "wav/footstep-stone-v04.wav": "1ee221053fe6452c884de9774ea1a54254e2e8415fae23c8c0ac56c6915b95a5",
+    "source/vehicle/book-page-01.wav": "d279158a5da1689941add3d5e148d827c38eb6b12f22834f499f72ddc47f0b44",
+    "wav/scroll-turn-paper-v01.wav": "16af55ab18b6e73d680c8c8173718278277ef990d7485a8951e910f096898dd3",
+    "source/vehicle/book-page-02.wav": "b14e15141984eb84bcbe8841139d3f1d4715eac4e64cf52091acffd8fe440331",
+    "wav/scroll-turn-paper-v02.wav": "a776a2b5c509da22ee3be449f1ed6b4d3d5b53f97db5360b5287a05f024baf46",
+    "source/kenney/bookFlip1.ogg": "fa81ac2fedc8c641661b87e349630a36c9800e795e0c800e029214efdbe26a7d",
+    "wav/scroll-turn-paper-v03.wav": "32463fdd7401de45ab987ed75477742f013f2923a9f2800baf21b1678566d9cc",
+    "source/kenney/bookFlip2.ogg": "3409042acbfaebc24c1a6327dc073e36f9250841712e96c5040da566a97df73c",
+    "wav/scroll-turn-paper-v04.wav": "9793d320d2185e23ffafecdd05e767289dd6cc40de7db6c6bf1ca9d1dcec9603",
+    "source/vehicle/coins-shake-01.wav": "11c1eb2f1052e83e50d7cd73454104cd684041a4c78f2500001b3bb75b46c290",
+    "wav/coin-pouch-v01.wav": "bdeae44002c08b5fb6c80d1608e0b4397a21e0acde360d5f79a856419eca6469",
+    "source/kenney/handleCoins.ogg": "8a91f969e932df709df80ee124d86a51389eed9b67f22e5e716bc2bbf60d8dab",
+    "wav/coin-pouch-v02.wav": "bd8eacc4abe6a73b79159daf4727de2b7772c301363d8fec8c799fc157d917b6",
+    "source/kenney/handleCoins2.ogg": "4b857968d64f9ac9336a10ffac6694d7547e1f01566ad6857b30bc8db3ee6c32",
+    "wav/coin-pouch-v03.wav": "99de0b151cb6af32eff360e3eb95f22f3750eff220c43dabc7232f70bed9120f",
+    "source/kenney/clothBelt.ogg": "f29560a2aea95bbfeb643e1e8f56ec2b6f7e32f32ce4e140645a36db81de3253",
+    "wav/equip-leather-buckle-v01.wav": "6e2d679e8e7e2a382add3e7daf294da609b87819927e0eff868e798d86196794",
+    "source/kenney/clothBelt2.ogg": "d545b1d9f20e6188140aaf551a96f1e82fe0d15f7ca066fac8b065e1231e0038",
+    "wav/equip-leather-buckle-v02.wav": "516d6345c50f5aa5cf3f7a41b24517817a63596782c981f193b7c093084ffbe3",
+    "source/kenney/beltHandle1.ogg": "2ef665bd8b65dbe669f4560be38a6d8f04a162e618b15a49e3e71b58e558aab0",
+    "wav/equip-leather-buckle-v03.wav": "94ce7963d640b7643c60b0a8c120016a4dca6bd25b33da11520d2109f175721f",
+    "source/kenney/handleSmallLeather.ogg": "ae3cbf695aa0a8b98b5a80a835be5a3ccbd5446a24db2235cd4c3cd6fc92ed96",
+    "wav/equip-leather-buckle-v04.wav": "241751bd66c5e4d72696a526b1ea61c819a25ba6a1bdc34417f20022fa0684ed",
+    "source/vehicle/vial-glass-uncork-01.wav": "ed873427b5b41827e904f7bdc75bd41147d9466d1c46a641b1bbaec1ebd644f4",
+    "wav/cork-potion-v01.wav": "dfb3a1a5a487ee5a935de266395b19d46987ac605fd7fa5c0d129a9f82748216",
+    "source/vehicle/bottle-glass-uncork-01.wav": "af8a6f3fde9764856cbd1dde6749912876764e2c2cb34a5b72f97ee6c476f3b4",
+    "wav/cork-potion-v02.wav": "ca9be0ae57d7dabd16e272d58f86ff25a026002757762eea27ab57be82257db7",
+    "source/vehicle/bottle-clay-uncork-01.wav": "97ee737089a5dc3e918b98ca3a0c1b8f43e83f71cb8911530cf378dca7efda2d",
+    "wav/cork-potion-v03.wav": "905a044e16f9cd35969237c4b1b7d6db12b06ebf3ef2bdee8ecb94959a27eb53",
+    "asset-manifest.json": "2a187ac1a96ca9af8ac0f1b15f23f80ed7bd3641d6f40dbc66676d81f4bea16d",
+    "source-receipts.json": "066568b6484f5133368778d1d46a2ed86b6da37f34db9d21d97a0a66f2aa0e44",
+    "selection.json": "eb160615465b9dc6d94f0e1babf3b20ac8e6f43a7e98713909934d8664a1d77a",
+    "audio-candidates.json": "59d6644523404987ecd169879556e65ad7944c1a82f8f84e79518fbe14dad522"
+  },
+  "measuredMs": 1045.5828749691136
+}
