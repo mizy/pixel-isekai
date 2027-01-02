@@ -1,0 +1,95 @@
+{
+  "policy": "Current game's rectilinear map axes, not the rejected original image. E/W structural edges must align screen x; vertical pillars align screen y. Manually traced visible pixels on actual 4x images. No pitch value inferred from one 2D sprite.",
+  "axis": [
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "old": {
+    "source": "art-source/scene-kit-v1/dot-travel-structures-v2/wayfarer-shelter-4x.png",
+    "sha256": "58f8160ec4227c12a4b53e860163860423615f155a873e342acfdd7b87e2bd47",
+    "lines": [
+      [
+        72,
+        58,
+        184,
+        39
+      ],
+      [
+        25,
+        114,
+        141,
+        110
+      ],
+      [
+        86,
+        170,
+        181,
+        171
+      ],
+      [
+        46,
+        129,
+        46,
+        199
+      ]
+    ]
+  },
+  "new": {
+    "source": "art-source/scene-kit-v1/dot-shelter-orthographic-v2/source/shelter-4x.png",
+    "lines": [
+      [
+        50,
+        19,
+        206,
+        19
+      ],
+      [
+        42,
+        103,
+        214,
+        103
+      ],
+      [
+        80,
+        138,
+        177,
+        138
+      ],
+      [
+        52,
+        122,
+        52,
+        201
+      ]
+    ],
+    "sha256": "f7689c4285f7119e25debbd3ed7172d02cab874fa0a9f3cc834bba9c30e8de82"
+  },
+  "labels": [
+    "roof ridge",
+    "front eave",
+    "bench back upper rail",
+    "front left upright"
+  ]
+}

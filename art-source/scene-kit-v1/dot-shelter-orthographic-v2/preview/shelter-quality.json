@@ -1,0 +1,276 @@
+{
+  "schema": "scene-shelter-pilot-v1",
+  "sourcePreserved": true,
+  "nativeStaticExact": true,
+  "scope": "true pixels and candidate local route, not formal physics, navigation or runtime",
+  "batch": "14b1070367d48d74",
+  "sourceActor": {
+    "scope": "read-only existing native actor renderer, historical branch actor preview not new character reference approval",
+    "actor": "hero-four",
+    "cell": 0,
+    "sourceCastSha256": "ff1b3e3d0c33850755298df0b28bde7d8b5ed220b617b10a7e59796cc5a3caaf",
+    "sourceHeroSha256": "8fbb67b2d9fc1a3bb0c869b01cecabe4dbde7e1eb1579cb940dcdb5431d620be",
+    "sourceCrop": [
+      69,
+      206,
+      256,
+      600
+    ],
+    "nativeActorSha256": "f8670ae231dca839a8b556d335bf6a9788f64b41c641a16cf479eeee16b91f76",
+    "size": [
+      187,
+      394
+    ]
+  },
+  "variants": [
+    {
+      "density": 1,
+      "sourceStaticExact": true,
+      "poses": [
+        {
+          "phase": "front",
+          "point": [
+            -19,
+            6
+          ],
+          "solidOverlap": 67,
+          "wrongChanged": 110,
+          "unrelated": 0,
+          "hash": "8b1dba53f4f90b17ebb31d358ec7fe4b31597185e1750adf35aa3cc89734cb6c"
+        },
+        {
+          "phase": "inside",
+          "point": [
+            -14,
+            -3
+          ],
+          "solidOverlap": 28,
+          "wrongChanged": 77,
+          "unrelated": 0,
+          "hash": "422c9409ffb65dd7410993598b9eb8073c1f65d236c0c06136318ae8bf5c7591"
+        },
+        {
+          "phase": "behind",
+          "point": [
+            0,
+            -16
+          ],
+          "solidOverlap": 106,
+          "wrongChanged": 171,
+          "unrelated": 0,
+          "hash": "d3d3049c461ad4a69b300f7d67c47af54a2dce03708fc30fdd78371c8068df22"
+        }
+      ],
+      "sequence": [
+        {
+          "point": [
+            0,
+            8
+          ],
+          "phase": "front",
+          "sha256": "24654c43ce9647558acbdf6866d7b547ad71b032c4c04727f66a231001accbb0"
+        },
+        {
+          "point": [
+            0,
+            4
+          ],
+          "phase": "front",
+          "sha256": "b467287d7a110e3b5e1db08d27d8d241009b283e00f5dfc245386b406b1703c9"
+        },
+        {
+          "point": [
+            0,
+            0
+          ],
+          "phase": "inside",
+          "sha256": "0fd518827d96d460a3a33b49e52df4f7c917fb66c2b77f11e9754a8047a2d7cc"
+        },
+        {
+          "point": [
+            0,
+            -3
+          ],
+          "phase": "inside",
+          "sha256": "d17e6ef4b79c947d7afb58937a57058121a46ed72b2d23ce68a4dc74dfdad3ee"
+        }
+      ]
+    },
+    {
+      "density": 4,
+      "sourceStaticExact": true,
+      "poses": [
+        {
+          "phase": "front",
+          "point": [
+            -19,
+            6
+          ],
+          "solidOverlap": 1294,
+          "wrongChanged": 1503,
+          "unrelated": 0,
+          "hash": "36f20b292266a4215e862398458e5fd0ccad9b6ca5f3df523c8931b069b1df69"
+        },
+        {
+          "phase": "inside",
+          "point": [
+            -14,
+            -3
+          ],
+          "solidOverlap": 613,
+          "wrongChanged": 876,
+          "unrelated": 0,
+          "hash": "0dc80f99f6d9256405a8a3f953a23700258edbb7be1e6b8c85f890692736af91"
+        },
+        {
+          "phase": "behind",
+          "point": [
+            0,
+            -16
+          ],
+          "solidOverlap": 1869,
+          "wrongChanged": 2311,
+          "unrelated": 0,
+          "hash": "ee49f20cab07db3e7e24bc07d0ca800486d2e5d2e11c51d10ac53959fe4333dc"
+        }
+      ],
+      "sequence": [
+        {
+          "point": [
+            0,
+            8
+          ],
+          "phase": "front",
+          "sha256": "56fd22ab5f3d7080a7c9d7f1fb8ec560dfc52524f6a1bfaf374b130b0dd449bb"
+        },
+        {
+          "point": [
+            0,
+            4
+          ],
+          "phase": "front",
+          "sha256": "9d57aef7b2d21007b2170b8bc4d737f7d2fbb89777e05c3ebe7018e52aa8335b"
+        },
+        {
+          "point": [
+            0,
+            0
+          ],
+          "phase": "inside",
+          "sha256": "e4e93d9622357c9d8598ddb1f4cb3be587d8609343eeaa9e016d97a2f0f7f66c"
+        },
+        {
+          "point": [
+            0,
+            -3
+          ],
+          "phase": "inside",
+          "sha256": "9664e470ef785699738d2b975acae2751869e68ac5ad2e4687d822abd73bbd1c"
+        }
+      ]
+    }
+  ],
+  "path": {
+    "status": "OBSERVED",
+    "count": 45,
+    "inside": 21,
+    "collision": 0,
+    "undeclared": 0,
+    "minClearance": 0.5,
+    "step": 0.25,
+    "continuousCollisionClear": true
+  },
+  "negativePaths": [
+    {
+      "name": "post",
+      "status": "REVIEW",
+      "count": 53,
+      "inside": 21,
+      "collision": 26,
+      "undeclared": 21,
+      "minClearance": -1.5,
+      "step": 0.25,
+      "continuousCollisionClear": false
+    },
+    {
+      "name": "bench",
+      "status": "REVIEW",
+      "count": 81,
+      "inside": 49,
+      "collision": 26,
+      "undeclared": 20,
+      "minClearance": -1.5,
+      "step": 0.25,
+      "continuousCollisionClear": false
+    },
+    {
+      "name": "undeclared",
+      "status": "REVIEW",
+      "count": 61,
+      "inside": 29,
+      "collision": 29,
+      "undeclared": 29,
+      "minClearance": -0.5,
+      "step": 0.25,
+      "continuousCollisionClear": false
+    }
+  ],
+  "assemblyAnchor": [
+    96,
+    174
+  ],
+  "sortPoint": [
+    96,
+    168
+  ],
+  "worldInstances": [
+    {
+      "id": "shelter",
+      "origin": [
+        80,
+        82
+      ],
+      "facing": "front",
+      "assemblyId": "pilot-shelter",
+      "state": "static"
+    }
+  ],
+  "nativeContext": {
+    "staticExact": true,
+    "context": [
+      {
+        "phase": "front",
+        "point": [
+          -19,
+          6
+        ],
+        "validChanged": 1808,
+        "wrongChanged": 847,
+        "outside": 0,
+        "hash": "0ffd96c1cd7fda1c663a1507eacfffaf15f60f88da61a88fe8fe05267eca791c"
+      },
+      {
+        "phase": "inside",
+        "point": [
+          -14,
+          -3
+        ],
+        "validChanged": 1472,
+        "wrongChanged": 438,
+        "outside": 0,
+        "hash": "237610298d1774a7734d7492b0ddade6b8a2b771f57896219a386022a1755144"
+      },
+      {
+        "phase": "behind",
+        "point": [
+          0,
+          -16
+        ],
+        "validChanged": 737,
+        "wrongChanged": 1297,
+        "outside": 0,
+        "hash": "ad0609b61a679a32804af016d2009cdf1117e432a70abe0e359a2e9528a6d06c"
+      }
+    ]
+  }
+}
