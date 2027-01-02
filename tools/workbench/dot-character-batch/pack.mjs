@@ -62,9 +62,22 @@ for(const [i,d]of dirs.entries()){
   // Native shoulderX is an existing explicit per-slot interface, not a new runtime branch.
   map.coat[side+'Arm']=put('coat',sl.im,sl.rect,{...a,x:desiredX},{shoulderX:shift});
   map.coat[side+'Hand']=put('coat',handImg,handRect,{...h,x:(hx-center)*uniform,y:(hy-foot)*uniform},{elbow:[hx-sl.rect[0],hy-sl.rect[1]]});
-  const leg=await source('leg'+lk),boot=await source('boot'+lk),upper=p(side),lower=p(side+'Boot');
+  let leg=await source('leg'+lk);const boot=await source('boot'+lk),upper=p(side),lower=p(side+'Boot');
+  // The hidden full tights sheet includes the pelvis, but the native upper
+  // leg rotates at the hip. Trim only proven hidden pixels above that
+  // anatomical overlap; otherwise a long skirt can hide a false thigh fin.
+  const hipOverlap=config.trimHiddenLegAboveHip?.[d];
+  if(hipOverlap!==undefined){
+   const y0=Math.max(0,Math.round(foot+upper.y/uniform-hipOverlap-leg.rect[1]));
+   if(y0>0){
+    const a=createCanvas(leg.im.width,leg.im.height),g=a.getContext('2d');g.drawImage(leg.im,0,0);
+    const raw=g.getImageData(0,0,a.width,y0).data,mask=await loadImage(D+'parts/'+d+'/leg'+lk+'-hidden.png'),b=createCanvas(mask.width,mask.height),bg=b.getContext('2d');bg.drawImage(mask,0,0);const hidden=bg.getImageData(0,0,b.width,y0).data;
+    for(let i=0;i<raw.length;i+=4)if(raw[i+3]>=128&&hidden[i]<128)throw Error('refusing to trim visible leg '+d+side);
+    const c=createCanvas(leg.im.width,leg.im.height-y0);c.getContext('2d').drawImage(leg.im,0,-y0);leg={im:c,rect:[leg.rect[0],leg.rect[1]+y0,leg.rect[2],leg.rect[3]-y0]};
+   }
+  }
   if(lower){
-   const split=Math.round(foot+lower.y/uniform),rel=split-leg.rect[1],uw=Math.min(leg.rect[3],Math.max(1,rel+36)),ly=Math.max(0,rel-36);
+   const split=Math.round(foot+lower.y/uniform),rel=split-leg.rect[1],overlap=config.kneeOverlap?.[d]??36,upperOverlap=typeof overlap==='number'?overlap:overlap.upper,lowerOverlap=typeof overlap==='number'?overlap:overlap.lower,uw=Math.min(leg.rect[3],Math.max(1,rel+upperOverlap)),ly=Math.max(0,rel-lowerOverlap);
    for(const [bone,y0,hh,anchor]of [[side,0,uw,upper],[side+'Boot',ly,leg.rect[3]-ly,lower]]){
     const c=createCanvas(leg.rect[2],hh);c.getContext('2d').drawImage(leg.im,0,y0,leg.rect[2],hh,0,0,leg.rect[2],hh);
     map.socks[bone]=put('socks',c,[leg.rect[0],leg.rect[1]+y0,leg.rect[2],hh],anchor);

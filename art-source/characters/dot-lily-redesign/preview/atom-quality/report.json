@@ -1,0 +1,1182 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-lily-redesign-face",
+    "hair/dot-lily-redesign-hair",
+    "coat/dot-lily-redesign-coat",
+    "skirt/dot-lily-redesign-skirt",
+    "socks/dot-lily-redesign-socks",
+    "shoes/dot-lily-redesign-shoes"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "25e5032ad4856541baeb554c7e0eac5f8e61a761",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-lily-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-lily-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-lily-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-lily-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-lily-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-lily-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-lily-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 30422,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 71,
+            "contrast": 10.61
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 34363,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 88,
+            "contrast": 7.51
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 34461,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 67,
+            "contrast": 6.58
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 32718,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 120,
+            "contrast": 5.51
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 30652,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 83,
+            "contrast": 5.42
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-lily-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            549,
+            622,
+            624,
+            598,
+            550,
+            598,
+            624,
+            622
+          ],
+          [
+            428,
+            486,
+            487,
+            465,
+            431,
+            465,
+            487,
+            486
+          ]
+        ],
+        "differences": [
+          [
+            566,
+            621,
+            669,
+            640,
+            583,
+            640,
+            669,
+            621
+          ],
+          [
+            182,
+            241,
+            304,
+            144,
+            143,
+            144,
+            304,
+            241
+          ]
+        ],
+        "durationMs": 301.3946249999999,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-lily-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 27572,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 55,
+            "contrast": 15.31
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 30097,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 7,
+            "fringe": 0,
+            "edge": 47,
+            "contrast": 14.29
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 32980,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 54,
+            "contrast": 12.27
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 40121,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 33,
+            "contrast": 11.45
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 42194,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 69,
+            "contrast": 10.21
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-lily-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            412,
+            444,
+            497,
+            603,
+            632,
+            603,
+            497,
+            444
+          ],
+          [
+            323,
+            353,
+            373,
+            454,
+            482,
+            454,
+            373,
+            353
+          ]
+        ],
+        "differences": [
+          [
+            412,
+            444,
+            497,
+            603,
+            632,
+            603,
+            497,
+            444
+          ],
+          [
+            323,
+            353,
+            373,
+            454,
+            482,
+            454,
+            373,
+            353
+          ]
+        ],
+        "durationMs": 166.04825000000005,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-lily-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 12888,
+            "soft": 164,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 23.16
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 6125,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 12,
+            "contrast": 18.64
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 1778,
+            "soft": 10,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 26.72
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 5752,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 13,
+            "contrast": 20.42
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 1724,
+            "soft": 13,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 30,
+            "contrast": 27.43
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 13457,
+            "soft": 176,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 15,
+            "contrast": 20.9
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 4150,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 27.8
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 728,
+            "soft": 8,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 22,
+            "contrast": 27.03
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 7153,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 16.82
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 1837,
+            "soft": 10,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 25,
+            "contrast": 22.67
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 12954,
+            "soft": 32,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 41,
+            "contrast": 18.48
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 7307,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 13.6
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 2032,
+            "soft": 18,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 15.16
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 7307,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 13.62
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 1889,
+            "soft": 15,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 25,
+            "contrast": 14.87
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 12344,
+            "soft": 172,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 14.66
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 5868,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 18.09
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 1375,
+            "soft": 9,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 24,
+            "contrast": 26.04
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 6740,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 17,
+            "contrast": 16.24
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 1620,
+            "soft": 9,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 44,
+            "contrast": 25.82
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 12751,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 19,
+            "contrast": 12.86
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 6098,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 15,
+            "contrast": 19.46
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 1711,
+            "soft": 8,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 27.99
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 6121,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 6,
+            "contrast": 18.98
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 1802,
+            "soft": 10,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 28.93
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-lily-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            347,
+            340,
+            243,
+            339,
+            343,
+            339,
+            243,
+            340
+          ],
+          [
+            333,
+            301,
+            236,
+            282,
+            329,
+            282,
+            236,
+            301
+          ]
+        ],
+        "differences": [
+          [
+            684,
+            646,
+            450,
+            525,
+            693,
+            525,
+            450,
+            646
+          ],
+          [
+            456,
+            434,
+            295,
+            355,
+            432,
+            355,
+            295,
+            434
+          ]
+        ],
+        "durationMs": 232.25312499999995,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-lily-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 51484,
+            "soft": 0,
+            "isolated": 1,
+            "holes": 4,
+            "fringe": 0,
+            "edge": 108,
+            "contrast": 14.99
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 50973,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 11,
+            "fringe": 0,
+            "edge": 128,
+            "contrast": 14.2
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 44648,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 17,
+            "fringe": 0,
+            "edge": 100,
+            "contrast": 11.04
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 47237,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 3,
+            "fringe": 0,
+            "edge": 136,
+            "contrast": 9.64
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 51411,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 6,
+            "fringe": 2,
+            "edge": 98,
+            "contrast": 8.98
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-lily-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            569,
+            605,
+            504,
+            546,
+            588,
+            546,
+            504,
+            605
+          ],
+          [
+            554,
+            687,
+            501,
+            533,
+            579,
+            532,
+            501,
+            687
+          ]
+        ],
+        "differences": [
+          [
+            573,
+            622,
+            507,
+            565,
+            598,
+            565,
+            507,
+            622
+          ],
+          [
+            555,
+            687,
+            501,
+            533,
+            581,
+            532,
+            501,
+            687
+          ]
+        ],
+        "durationMs": 191.94516699999986,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-lily-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 17171,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 221,
+            "contrast": 7.13
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 16185,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 222,
+            "contrast": 6.95
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 15719,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 131,
+            "contrast": 6.65
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 6166,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 65,
+            "contrast": 7.85
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 12939,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 114,
+            "contrast": 5.99
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 6346,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 77,
+            "contrast": 9.56
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 10389,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 159,
+            "contrast": 6.62
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 6054,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 71,
+            "contrast": 8.94
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 10389,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 159,
+            "contrast": 6.62
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 6054,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 71,
+            "contrast": 8.95
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 14415,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 105,
+            "contrast": 5.84
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 6330,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 57,
+            "contrast": 8.85
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 14615,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 120,
+            "contrast": 5.63
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 6601,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 83,
+            "contrast": 8.14
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 17348,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 108,
+            "contrast": 6.98
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 18419,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 126,
+            "contrast": 6.77
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-lily-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            207,
+            264,
+            244,
+            207,
+            244,
+            207,
+            244,
+            264
+          ],
+          [
+            196,
+            264,
+            279,
+            196,
+            197,
+            196,
+            279,
+            263
+          ]
+        ],
+        "differences": [
+          [
+            441,
+            512,
+            574,
+            405,
+            468,
+            405,
+            574,
+            512
+          ],
+          [
+            321,
+            381,
+            465,
+            282,
+            318,
+            282,
+            465,
+            381
+          ]
+        ],
+        "durationMs": 159.9598329999999,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-lily-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 3045,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 66,
+            "contrast": 19.48
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 2990,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 65,
+            "contrast": 19.54
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 4279,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 93,
+            "contrast": 14.65
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 4109,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 16.83
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 6452,
+            "soft": 268,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 3,
+            "edge": 140,
+            "contrast": 15.3
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 6452,
+            "soft": 268,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 3,
+            "edge": 140,
+            "contrast": 15.35
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 3320,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 9.63
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 4728,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 12.42
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 3760,
+            "soft": 166,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 99,
+            "contrast": 15.67
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 3744,
+            "soft": 154,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 98,
+            "contrast": 15.35
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-lily-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            65,
+            108,
+            176,
+            65,
+            82,
+            65,
+            175,
+            108
+          ],
+          [
+            66,
+            112,
+            173,
+            73,
+            88,
+            73,
+            173,
+            112
+          ]
+        ],
+        "differences": [
+          [
+            117,
+            169,
+            208,
+            117,
+            131,
+            117,
+            207,
+            169
+          ],
+          [
+            86,
+            122,
+            180,
+            84,
+            93,
+            84,
+            180,
+            122
+          ]
+        ],
+        "durationMs": 138.92612499999996,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 6
+    },
+    "assetCount": 6,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}

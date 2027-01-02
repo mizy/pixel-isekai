@@ -375,11 +375,11 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    full['hair'][corrected]=full['hair'][nearHair[0][corrected],nearHair[1][corrected]];hidden['hair']|=crown
   constraint={'source':'existing standard alpha geometry + actual occlusion completion skin','headTarget':[left+start,top,ww,hh],'templateCoveredFraction':coveredFraction,'hiddenUpperScalpCoveredFraction':scalpFraction,'sourceContourFitWidth':fitWidth,'standardWidth':ww,'visibleFaceUntouched':True,'firstBaldBounds':[b0+start,t0,b1-b0,t1-t0]}
  else:add('face',bare&(owner('hair')|owner('hat')),hs)
- if config.get('fillHairCoveredGarments') and 'neck' not in visible:
+ if (config.get('fillHairCoveredGarments') or config.get('fillHiddenCollar')) and 'neck' not in visible:
   # True no-hair garment reference exposes the otherwise hidden collar.
   # Keep its registered neck rectangle and only pixels covered by hair.
   nx=neck['x']-start;ny=neck['y'];nw=neck['width'];nh=neck['height']
-  add('neck',owner('hair')&G&(X>=nx)&(X<nx+nw)&(Y>=ny)&(Y<ny+nh),gs)
+  add('neck',owner('hair')&(H if config.get('fillHiddenCollar') else G)&(X>=nx)&(X<nx+nw)&(Y>=ny)&(Y<ny+nh),hs if config.get('fillHiddenCollar') else gs)
  # Complete the original vest and skirt underneath the nearer arm using
  # the no-arm original-aligned edit. Leave visible pixels unchanged.
  arm=owner('sleeve'+str(n))|owner('hand'+str(n))

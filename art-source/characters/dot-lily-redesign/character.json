@@ -1,0 +1,56 @@
+{
+  "id": "dot-lily-redesign",
+  "name": "莉莉",
+  "role": "裁缝·布料",
+  "body": "female",
+  "standard": "F0",
+  "host": "lily",
+  "targetHeads": 3.5,
+  "ratioTolerance": 0.08,
+  "gender": "female",
+  "age": "adult",
+  "status": "candidate",
+  "constrainOccludedScalp": true,
+  "hasHat": false,
+  "compareOriginal": true,
+  "fillOriginalForegroundGaps": true,
+  "fillOriginalMatteHoles": true,
+  "matteRecoveryMax": 215,
+  "identityScalpDetail": true,
+  "allowIdentityJawVariation": true,
+  "identityHeadRefinement": true,
+  "pruneHiddenOnlyComponents": true,
+  "preserveBaldSourceTexture": true,
+  "registerBaldFeatures": true,
+  "rearChinFromNeck": true,
+  "useSemanticHeadOwnership": true,
+  "disableNearestSkinBlend": true,
+  "neckAnchors": {
+    "ne": [
+      1198,
+      294,
+      61,
+      25
+    ],
+    "up": [
+      1534,
+      294,
+      62,
+      26
+    ]
+  },
+  "fillHiddenCollar": true,
+  "sourceContourWidthTolerance": 0.2,
+  "trimHiddenLegAboveHip": {
+    "right": 35
+  },
+  "bootOverlap": {
+    "right": 15
+  },
+  "kneeOverlap": {
+    "right": {
+      "upper": -12,
+      "lower": 20
+    }
+  }
+}
