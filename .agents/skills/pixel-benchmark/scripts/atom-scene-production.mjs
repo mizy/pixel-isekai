@@ -6,6 +6,7 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync,statSync} f
 import {resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
+import {auditDetailSet,materialDetailStatus,dungeonMaterialDetails,perturbMaterialDetail} from './atom-scene-material-detail.mjs';
 import {auditMaterialAccent,materialAccentStatus,dungeonAccents,alterMaterialAccent} from './atom-scene-material-accent.mjs';
 import {auditSceneProp} from './atom-scene-prop.mjs';
 import {openingContract,evaluateOpening,openingCoverage} from './atom-scene-semantic.mjs';
@@ -122,6 +123,17 @@ async function runBatch(name,root){
     semantic.push({id,status,oldFactsExact:exact(result,old),fresh:result});
    }
  }
+ if(name==='dot-dungeon-fixtures-v2'||Object.keys(dungeonMaterialDetails).some(id=>inputs.has(id))){
+   const report=existsSync(resolve(dir,'preview/accent-detail-quality.json'))?json('preview/accent-detail-quality.json'):null;
+   for(const id of Object.keys(dungeonMaterialDetails)){
+    const item=m.items.find(x=>x.id===id),x=inputs.get(id)?.x,old=report?.rows?.find(r=>r.id===id);
+    if(!item||!x||!old){semantic.push({id,kind:'material-detail-v2',status:'PENDING',reason:'declared spatial/luma evidence missing'});continue;}
+    const detail=auditDetailSet(id,x.low,x.high),contract=dungeonMaterialDetails[id],negativeStructuralScore=Math.min(...['stripe','near-black'].map(mode=>auditSceneProp({...x,low:perturbMaterialDetail(x.low,1,contract,mode),high:perturbMaterialDetail(x.high,4,contract,mode)}).structuralScore));
+    const previousPresence=semantic.find(r=>r.id===id&&r.kind===undefined)?.fresh?.samples;const result={...detail,sourceHashes:{low:sha(read(item.art1x)),high:sha(read(item.art4x))},oldPresenceSame:exact(detail.samples.map(s=>s.presence),previousPresence),negativeStructuralScore};
+    const status=materialDetailStatus(result)==='OBSERVED'&&exact(result,old)?'OBSERVED':'REVIEW';
+    semantic.push({id,kind:'material-detail-v2',status,oldFactsExact:exact(result,old),fresh:result});
+   }
+ }
  const semanticStatus=semantic.length?semantic.every(x=>x.status==='OBSERVED')?'OBSERVED':semantic.some(x=>x.status==='REVIEW')?'REVIEW':'PENDING':'NOT_APPLICABLE';
  const staticMs=performance.now()-start;
  // Source references of actual native kit, including reused real terrain, are frozen.
@@ -159,7 +171,7 @@ async function runBatch(name,root){
 }
 async function main(opts){
  const start=performance.now(),repo=realpathSync(process.cwd()),base=resolve(repo,'.verify/scene-production');mkdirSync(base,{recursive:true});ok(realpathSync(base)===base,'unsafe output root');const out=resolve(base,opts.run);ok(!existsSync(out),'run exists; choose new label');mkdirSync(out);ok(realpathSync(out)===out,'unsafe output');
- const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
+ const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-detail.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
  try{
   const batches=[];for(const name of opts.batches)batches.push(await runBatch(name,resolve(repo,'art-source/scene-kit-v1')));
   ok(tools.every(([p,d])=>sha(safeRead(repo,p).bytes)===d),'checker source changed');

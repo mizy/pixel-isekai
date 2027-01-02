@@ -29,3 +29,6 @@ node .agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs fresh-dung
 # STUDIO_PORT=5303 node tools/workbench/index.mjs serve
 DOT_WORKBENCH_ORIGIN=http://127.0.0.1:5303 node "$D/check-browser.mjs"
 ```
+
+### 后续独立材质空间/亮度补测
+旧青绿像素统计只证明存在与无溢色，不代表完整可辨识度。新实际空间跨度/中心/上下半区、显示亮度四分位检测：4个原图和12个合法冷暖/调暗对照全通过；保持原色统计的横带压缩及近黑8个故障双密度全拒，结构分100不变。实际历史明暗游戏裁片24个1×候选组合中16正常、8故障，原图无改动；原像素可辨测量独立、不修改正式评分。完整 [新专项审片](accent-detail-review.html)、[逐件量化](preview/accent-detail-quality.json)、[真实原生一键复演](preview/detail-replay.json)。

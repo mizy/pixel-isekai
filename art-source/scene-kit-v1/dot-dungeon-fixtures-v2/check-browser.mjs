@@ -14,7 +14,7 @@ try{for(const [width,height] of [[1440,900],[390,844]]){
  await page.locator('#diagnostic-category').selectOption('props');await page.waitForFunction(()=>document.querySelectorAll('.diagnostic-row').length>=4);
  await page.locator('#diagnostic-search').fill('dot-df-');assert.equal(await page.locator('.diagnostic-row').count(),4);
  await page.locator('#diagnostic-search').fill('ritual-brazier');assert.equal(await page.locator('.diagnostic-row').count(),1);
- await page.locator('#diagnostic-search').fill('jade-chest');assert.equal(await page.locator('.diagnostic-row').count(),1);assert((await page.locator('.diagnostic-row').innerText()).includes('独立材质可辨'));
+ await page.locator('#diagnostic-search').fill('jade-chest');assert.equal(await page.locator('.diagnostic-row').count(),1);assert((await page.locator('.diagnostic-row').innerText()).includes('青绿存在/无溢色'));
  await page.locator('#diagnostic-search').fill('dot-df-');assert.equal(await page.locator('.diagnostic-row').count(),4);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.screenshot({path:new URL('quality-'+width+'.png',evidence).pathname});
