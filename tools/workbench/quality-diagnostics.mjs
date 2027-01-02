@@ -8,7 +8,8 @@ import {isMeasuredWallProjection} from '../../.agents/skills/pixel-benchmark/scr
 import {openingCoverage} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs';
 import {createHash} from 'node:crypto';
 import {measuredPlantMotion} from './plant-motion-evidence.mjs';
-import {roadsideStructureDetails,structureDetailStatus} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-structure-detail.mjs';
+import {structureDetails,structureDetailStatus} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-structure-detail.mjs';
+import {stairReadabilityStatus} from '../../.agents/skills/pixel-benchmark/scripts/atom-scene-stair-readability.mjs';
 import {existsSync,realpathSync,readFileSync,statSync} from 'node:fs';
 import {resolve,sep} from 'node:path';
 const defs={
@@ -44,7 +45,8 @@ const propAdditions=[
  {batch:'dot-dungeon-fixtures-v2',from:44,to:48,originals:46},
  {batch:'dot-tabletop-props-v2',from:48,to:52,originals:50},
  {batch:'dot-wild-ecology-v2',from:52,to:56,originals:54},
- {batch:'dot-roadside-structure-v2',from:56,to:60,originals:58}
+ {batch:'dot-roadside-structure-v2',from:56,to:60,originals:58},
+ {batch:'dot-travel-structures-v2',from:60,to:64,originals:62}
 ];
 function propAggregate(root,prior,bytes){
  let result=null;
@@ -59,16 +61,21 @@ function propAggregate(root,prior,bytes){
 }
 function roadsideDetail(root,row){
  if(structureDetailStatus(row)!=='OBSERVED')return null;
- const base='scene-kit-v1/dot-roadside-structure-v2/',slug=row.id.slice(7),sha=b=>createHash('sha256').update(b).digest('hex');
+ const base='scene-kit-v1/'+(row.id.startsWith('dot-ts-')?'dot-travel-structures-v2':'dot-roadside-structure-v2')+'/',slug=row.id.slice(7),sha=b=>createHash('sha256').update(b).digest('hex');
  const l=safeRead(root,base+slug+'-1x.png'),h=safeRead(root,base+slug+'-4x.png'),raw=safeRead(root,base+'preview/structure-detail.json');
  if(!l||!h||!raw||sha(l)!==row.sourceHashes.low||sha(h)!==row.sourceHashes.high)return null;
- try{const report=JSON.parse(raw),contexts=report.contexts?.filter(x=>x.id===row.id),contract=roadsideStructureDetails[row.id];
+ try{const report=JSON.parse(raw),contexts=report.contexts?.filter(x=>x.id===row.id),contract=structureDetails[row.id];
  if(report.schema!=='scene-structure-detail-v1'||JSON.stringify(report.rows?.find(r=>r.id===row.id))!==JSON.stringify(row)||contexts?.length!==2||!contexts.every((c,i)=>{
   const name=['meadow','deepwater'][i],b=safeRead(root,'scene-kit-v1/dot-seamless-terrain-20270101/materials/'+name+'-4x.png');
   return b&&c.background===name&&c.backgroundSha===sha(b)&&c.source1xSha===row.sourceHashes.low&&c.variants?.length===3&&c.variants.every((v,j)=>v.mode===['original','fill-gap','erase-support'][j]&&/^[a-f0-9]{64}$/.test(v.renderedSha)&&v.regions?.length===contract.length&&v.regions.every((r,idx)=>{
    const original=c.variants[0].regions[idx].meanBackgroundDelta,k=contract[idx];return r.name===k.name&&r.kind===k.kind&&Number.isFinite(r.meanBackgroundDelta)&&r.meanBackgroundDelta>=0&&r.meanBackgroundDelta<=255&&(j===0||(j===1&&k.kind==='clear'?r.meanBackgroundDelta>original+10:j===2&&k.kind==='solid'?r.meanBackgroundDelta===0&&original>10:r.meanBackgroundDelta===original));
   }));
  }))return null;return row;}catch{return null;}
+}
+function stairReadability(root,r){
+ if(stairReadabilityStatus(r)!=='OBSERVED')return null;
+ const folder='scene-kit-v1/dot-travel-structures-v2/',l=safeRead(root,folder+'stone-stairs-1x.png'),h=safeRead(root,folder+'stone-stairs-4x.png'),p=safeRead(root,folder+'preview/stair-readability.json'),sha=b=>createHash('sha256').update(b).digest('hex');
+ try{return l&&h&&p&&sha(l)===r.sourceHashes.low&&sha(h)===r.sourceHashes.high&&JSON.stringify(JSON.parse(p))===JSON.stringify(r)?r:null;}catch{return null;}
 }
 function ecologyThin(root,e){
  if(measuredThinAlpha(e)!=='OBSERVED')return null;
@@ -143,7 +150,7 @@ export function diagnosticRepository(root=resolve('art-source')){
   if(!buf)return null;
   try{const baseReport=JSON.parse(buf.toString('utf8')),extra=id==='props'?propAggregate(root,baseReport,buf):null,equipmentExtra=id==='equipment'?newerEquipment(root,baseReport):null,report=equipmentExtra??extra??baseReport,source=report[def.rows];if(report.schema!==def.schema||!Array.isArray(source)||report.count!==source.length||new Set(source.map(r=>r.id)).size!==source.length)return null;
    const context=id==='vfx'?contextEvidence(root):null,bow=id==='equipment'?bowControl(root):null,apertures=id==='equipment'&&equipmentExtra?focusApertures(root):null,water=id==='props'?fountainWater(root):null,breeze=id==='props'?measuredPlantMotion(rel=>safeRead(root,rel)):null;
-   const rows=source.map(r=>{let summary=def.summary(r);if(id==='props'&&['dot-df-jade-chest','dot-df-rune-pillar'].includes(r.id)){const a=dungeonAccent(root,r.id,report.materialEvidence?.[r.id]);summary+=a?' · 青绿存在/无溢色（不计分）：'+a.samples.map(x=>(x.coverage*100).toFixed(1)+'%').join('/'):' · 青绿存在/无溢色：PENDING';const detail=dungeonDetail(root,r.id,a);summary+=detail?' · 独立空间/亮度专项通过（不计分）':' · 独立空间/亮度：PENDING';}if(id==='props'&&r.id==='dot-we-cattail-reeds'){const t=ecologyThin(root,report.thinEvidence);summary+=t?' · 细叶alpha覆盖 '+(100*t.actual.thinRetained).toFixed(1)+'%（不计分）':' · 细叶alpha覆盖：PENDING';}if(id==='props'&&['dot-we-cattail-reeds','dot-we-moonbell-flowers'].includes(r.id))summary+=breeze?' · 可选微风：双密度48帧/根部固定/四实际布局（不计分）':' · 可选微风：PENDING';if(id==='props'&&Object.hasOwn(roadsideStructureDetails,r.id))summary+=roadsideDetail(root,report.roadsideStructureEvidence?.[r.id])?' · 局部孔隙/支撑双密度（不计分）：通过':' · 局部孔隙/支撑：PENDING';if(id==='props'&&r.supportPlane==='tabletop')summary+=' · 两种实际桌面顶面支撑：'+(measuredTabletop(root,r)?'通过':'PENDING')+'（不计分）';if(id==='props'&&r.wallProjection?.status==='OBSERVED')summary+=' · 墙面独立投影 '+r.wallProjection.structuralScore.toFixed(0);if(id==='equipment'&&r.id==='emerald-astrolabe')summary+=apertures?' · 高清孔隙审阅（不计分）：'+apertures.slice(1).map(a=>(100*Math.min(...a.real.map(v=>v.coverage))).toFixed(1)+'%').join('/'):' · 高清孔隙审阅：PENDING';if(id==='props'&&r.id==='dot-fl-broken-arch'){const passage=report.semanticEvidence?.[r.id];summary+=openingCoverage(passage)==='OBSERVED'?' · 透明通道独立审阅（不计分）：'+passage.original.map(x=>(x.coverage*100).toFixed(0)+'%').join('/'):' · 透明通道独立审阅：PENDING（未验证）';}if(id==='props'&&r.id==='dot-df-ritual-brazier'){const fire=brazierMotion(root);summary+=fire?' · 可选火焰48帧：独立动态通过，拥挤布局REVIEW '+fire.maxNeighborChanged+'px（不计分）':' · 火盆动态专项：PENDING';}if(id==='props'&&r.id==='dot-tg-carved-fountain')summary+=water?' · 可选独立水流：48帧 / 双流向审阅通过（不计分）':' · 水流动态审阅：PENDING';const group=context?.groups.filter(g=>g.effect===r.id&&g.width===568)??[];if(group.length===2)summary+=' · 场景审阅（不计分）：'+group.map(g=>(g.context==='goblin-dark-floor'?'暗底':'亮底')+g.weakReviewFrames+'/'+g.activeFrames).join('，');return {id:r.id,score:r[def.scoreKey],status:r.status,summary};});
+   const rows=source.map(r=>{let summary=def.summary(r);if(id==='props'&&['dot-df-jade-chest','dot-df-rune-pillar'].includes(r.id)){const a=dungeonAccent(root,r.id,report.materialEvidence?.[r.id]);summary+=a?' · 青绿存在/无溢色（不计分）：'+a.samples.map(x=>(x.coverage*100).toFixed(1)+'%').join('/'):' · 青绿存在/无溢色：PENDING';const detail=dungeonDetail(root,r.id,a);summary+=detail?' · 独立空间/亮度专项通过（不计分）':' · 独立空间/亮度：PENDING';}if(id==='props'&&r.id==='dot-we-cattail-reeds'){const t=ecologyThin(root,report.thinEvidence);summary+=t?' · 细叶alpha覆盖 '+(100*t.actual.thinRetained).toFixed(1)+'%（不计分）':' · 细叶alpha覆盖：PENDING';}if(id==='props'&&['dot-we-cattail-reeds','dot-we-moonbell-flowers'].includes(r.id))summary+=breeze?' · 可选微风：双密度48帧/根部固定/四实际布局（不计分）':' · 可选微风：PENDING';if(id==='props'&&Object.hasOwn(structureDetails,r.id))summary+=roadsideDetail(root,report.travelStructureEvidence?.[r.id]??report.roadsideStructureEvidence?.[r.id])?' · 局部孔隙/支撑双密度（不计分）：通过':' · 局部孔隙/支撑：PENDING';if(id==='props'&&r.id==='dot-ts-stone-stairs')summary+=stairReadability(root,report.stairEvidence)?' · 台阶踏面/立面相对明暗（不计分）：通过':' · 台阶踏面/立面：PENDING';if(id==='props'&&r.supportPlane==='tabletop')summary+=' · 两种实际桌面顶面支撑：'+(measuredTabletop(root,r)?'通过':'PENDING')+'（不计分）';if(id==='props'&&r.wallProjection?.status==='OBSERVED')summary+=' · 墙面独立投影 '+r.wallProjection.structuralScore.toFixed(0);if(id==='equipment'&&r.id==='emerald-astrolabe')summary+=apertures?' · 高清孔隙审阅（不计分）：'+apertures.slice(1).map(a=>(100*Math.min(...a.real.map(v=>v.coverage))).toFixed(1)+'%').join('/'):' · 高清孔隙审阅：PENDING';if(id==='props'&&r.id==='dot-fl-broken-arch'){const passage=report.semanticEvidence?.[r.id];summary+=openingCoverage(passage)==='OBSERVED'?' · 透明通道独立审阅（不计分）：'+passage.original.map(x=>(x.coverage*100).toFixed(0)+'%').join('/'):' · 透明通道独立审阅：PENDING（未验证）';}if(id==='props'&&r.id==='dot-df-ritual-brazier'){const fire=brazierMotion(root);summary+=fire?' · 可选火焰48帧：独立动态通过，拥挤布局REVIEW '+fire.maxNeighborChanged+'px（不计分）':' · 火盆动态专项：PENDING';}if(id==='props'&&r.id==='dot-tg-carved-fountain')summary+=water?' · 可选独立水流：48帧 / 双流向审阅通过（不计分）':' · 水流动态审阅：PENDING';const group=context?.groups.filter(g=>g.effect===r.id&&g.width===568)??[];if(group.length===2)summary+=' · 场景审阅（不计分）：'+group.map(g=>(g.context==='goblin-dark-floor'?'暗底':'亮底')+g.weakReviewFrames+'/'+g.activeFrames).join('，');return {id:r.id,score:r[def.scoreKey],status:r.status,summary};});
    if(rows.some(r=>typeof r.id!=='string'||!Number.isFinite(r.score)||r.score<0||r.score>100||!['OBSERVED','REVIEW','FAIL','NOT_COVERED'].includes(r.status)))return null;
    return {id,name:def.name,scope:extra?extra.distinctOriginals+'种独立道具及2个修复版本：早期28行原始实测保留，新增候选分批校验，地面/悬挂/墙面锚和双密度，未正式审批。':def.scope,scoreName:def.score,total:rows.length,observed:rows.filter(r=>r.status==='OBSERVED').length,review:rows.filter(r=>r.status==='REVIEW').length,failed:rows.filter(r=>r.status==='FAIL').length,pending:rows.filter(r=>r.status==='NOT_COVERED').length,rows,report,rawUrl:'/quality-diagnostics/'+id+'/report',previewUrl:safeRead(root,equipmentExtra?'chapter-one/A-tenth-modular-focus-atoms/preview/equipment-native-new-combos.png':def.preview)?'/quality-diagnostics/'+id+'/preview':null,contextUrl:context?'/quality-diagnostics/vfx/context-report':null,contextPreviewUrl:context&&safeRead(root,contextPreviewPath)?'/quality-diagnostics/vfx/context-preview':null,bowControlUrl:bow?'/quality-diagnostics/equipment/bow-control-report':null,bowControlPreviewUrl:bow&&safeRead(root,bowPreviewPath)?'/quality-diagnostics/equipment/bow-control-preview':null,bowCandidateStatus:bow?'NOT_COVERED':null};
   }catch{return null;}

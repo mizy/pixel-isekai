@@ -153,3 +153,11 @@ test('roadside local gap/support receipt preserves previous 56 rows and requires
  writeFileSync(p,readFileSync('art-source/'+base+batch+'preview/structure-detail.json'));writeFileSync(join(f.root,base+batch+'split-rail-fence-4x.png'),'changed');assert.match(row().summary,/PENDING/);
  }finally{f.clean();}
 });
+test('travel batch preserves old 60 rows and independent stair/readability evidence without changing structural score',()=>{
+ const f=fixture();try{
+ const base='scene-kit-v1/',batch='dot-travel-structures-v2/',earlier=['dot-prop-edge-repair-v2/preview/prop-library-quality.json',...['dot-village-supply-v2','dot-forest-landmarks-v2','dot-town-garden-v2','dot-wall-hangings-v2','dot-dungeon-fixtures-v2','dot-tabletop-props-v2','dot-wild-ecology-v2','dot-roadside-structure-v2','dot-travel-structures-v2'].map(n=>n+'/preview/aggregate-quality.json')],files=[...earlier,batch+'preview/stair-readability.json',batch+'preview/structure-detail.json',batch+'stone-stairs-1x.png',batch+'stone-stairs-4x.png','dot-seamless-terrain-20270101/materials/meadow-4x.png','dot-seamless-terrain-20270101/materials/deepwater-4x.png'].map(x=>base+x);
+ for(const p of files){const d=join(f.root,p);mkdirSync(dirname(d),{recursive:true});writeFileSync(d,readFileSync('art-source/'+p));}
+ const repo=diagnosticRepository(f.root),row=()=>repo.detail('props').rows.find(x=>x.id==='dot-ts-stone-stairs');assert.equal(repo.detail('props').total,64);assert.equal(repo.detail('props').failed,2);assert.equal(row().score,100);assert.match(row().summary,/局部孔隙\/支撑双密度.*通过/);assert.match(row().summary,/台阶踏面\/立面相对明暗.*通过/);
+ const p=join(f.root,base+batch+'preview/stair-readability.json'),v=JSON.parse(readFileSync(p));v.samples[0].bands[0].tread.luma=.01;writeFileSync(p,JSON.stringify(v));assert.match(row().summary,/台阶踏面\/立面：PENDING/);assert.equal(row().score,100);writeFileSync(p,readFileSync('art-source/'+base+batch+'preview/stair-readability.json'));writeFileSync(join(f.root,base+batch+'stone-stairs-4x.png'),'wrong source');assert.match(row().summary,/台阶踏面\/立面：PENDING/);
+ }finally{f.clean();}
+});

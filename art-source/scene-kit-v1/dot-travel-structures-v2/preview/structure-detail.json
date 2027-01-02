@@ -1,0 +1,3224 @@
+{
+  "schema": "scene-structure-detail-v1",
+  "scope": "Declared visual apertures and continuous supports in the actual candidate art; no navigation/collision guarantee.",
+  "rows": [
+    {
+      "id": "dot-ts-stone-stairs",
+      "contract": [
+        {
+          "name": "landing-entry",
+          "roi": [
+            25,
+            26,
+            16,
+            2
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "upper-step",
+          "roi": [
+            25,
+            31,
+            14,
+            3
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "middle-step",
+          "roi": [
+            22,
+            40,
+            19,
+            3
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "lower-step",
+          "roi": [
+            18,
+            51,
+            26,
+            4
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        }
+      ],
+      "sourceHashes": {
+        "low": "00322b207167ac209ac1f4a4ccbc827273e66aa5b62dd12c83620ef31fe6db13",
+        "high": "31e7c0ba7ba46a5fbf22515eec5e5f5c84e114299ebf2900fb494704a1885ba4"
+      },
+      "samples": [
+        {
+          "density": 1,
+          "regions": [
+            {
+              "name": "landing-entry",
+              "roi": [
+                25,
+                26,
+                16,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 32,
+              "good": 32,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "upper-step",
+              "roi": [
+                25,
+                31,
+                14,
+                3
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 42,
+              "good": 42,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "middle-step",
+              "roi": [
+                22,
+                40,
+                19,
+                3
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 57,
+              "good": 57,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "lower-step",
+              "roi": [
+                18,
+                51,
+                26,
+                4
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 104,
+              "good": 104,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        },
+        {
+          "density": 4,
+          "regions": [
+            {
+              "name": "landing-entry",
+              "roi": [
+                25,
+                26,
+                16,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 512,
+              "good": 512,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "upper-step",
+              "roi": [
+                25,
+                31,
+                14,
+                3
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 672,
+              "good": 672,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "middle-step",
+              "roi": [
+                22,
+                40,
+                19,
+                3
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 912,
+              "good": 912,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "lower-step",
+              "roi": [
+                18,
+                51,
+                26,
+                4
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 1664,
+              "good": 1664,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        }
+      ],
+      "negatives": [
+        {
+          "mode": "fill-gap",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "landing-entry",
+                  "roi": [
+                    25,
+                    26,
+                    16,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 32,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "upper-step",
+                  "roi": [
+                    25,
+                    31,
+                    14,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 42,
+                  "good": 42,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "middle-step",
+                  "roi": [
+                    22,
+                    40,
+                    19,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 57,
+                  "good": 57,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "lower-step",
+                  "roi": [
+                    18,
+                    51,
+                    26,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 104,
+                  "good": 104,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "landing-entry",
+                  "roi": [
+                    25,
+                    26,
+                    16,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 512,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "upper-step",
+                  "roi": [
+                    25,
+                    31,
+                    14,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 672,
+                  "good": 672,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "middle-step",
+                  "roi": [
+                    22,
+                    40,
+                    19,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 912,
+                  "good": 912,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "lower-step",
+                  "roi": [
+                    18,
+                    51,
+                    26,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 1664,
+                  "good": 1664,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        },
+        {
+          "mode": "erase-support",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "landing-entry",
+                  "roi": [
+                    25,
+                    26,
+                    16,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 32,
+                  "good": 32,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "upper-step",
+                  "roi": [
+                    25,
+                    31,
+                    14,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 42,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "middle-step",
+                  "roi": [
+                    22,
+                    40,
+                    19,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 57,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "lower-step",
+                  "roi": [
+                    18,
+                    51,
+                    26,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 104,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "landing-entry",
+                  "roi": [
+                    25,
+                    26,
+                    16,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 512,
+                  "good": 512,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "upper-step",
+                  "roi": [
+                    25,
+                    31,
+                    14,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 672,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "middle-step",
+                  "roi": [
+                    22,
+                    40,
+                    19,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 912,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "lower-step",
+                  "roi": [
+                    18,
+                    51,
+                    26,
+                    4
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 1664,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        }
+      ],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "dot-ts-iron-garden-gate",
+      "contract": [
+        {
+          "name": "central-passage",
+          "roi": [
+            29,
+            24,
+            5,
+            24
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "left-bar-gap",
+          "roi": [
+            23,
+            34,
+            1,
+            4
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "right-bar-gap",
+          "roi": [
+            39,
+            34,
+            1,
+            4
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "left-column",
+          "roi": [
+            9,
+            29,
+            6,
+            22
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "right-column",
+          "roi": [
+            50,
+            29,
+            6,
+            22
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        }
+      ],
+      "sourceHashes": {
+        "low": "dbf936c0a303d78bdabf85171680b911de080155c98384e12560aeaf39af99ac",
+        "high": "e322f0e430323f8d5508719d9c25bd8c490640e23b39786c22840eb28630494e"
+      },
+      "samples": [
+        {
+          "density": 1,
+          "regions": [
+            {
+              "name": "central-passage",
+              "roi": [
+                29,
+                24,
+                5,
+                24
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 120,
+              "good": 120,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "left-bar-gap",
+              "roi": [
+                23,
+                34,
+                1,
+                4
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 4,
+              "good": 4,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "right-bar-gap",
+              "roi": [
+                39,
+                34,
+                1,
+                4
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 4,
+              "good": 4,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "left-column",
+              "roi": [
+                9,
+                29,
+                6,
+                22
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 132,
+              "good": 132,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "right-column",
+              "roi": [
+                50,
+                29,
+                6,
+                22
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 132,
+              "good": 132,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        },
+        {
+          "density": 4,
+          "regions": [
+            {
+              "name": "central-passage",
+              "roi": [
+                29,
+                24,
+                5,
+                24
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 1920,
+              "good": 1920,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "left-bar-gap",
+              "roi": [
+                23,
+                34,
+                1,
+                4
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 64,
+              "good": 64,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "right-bar-gap",
+              "roi": [
+                39,
+                34,
+                1,
+                4
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 64,
+              "good": 64,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "left-column",
+              "roi": [
+                9,
+                29,
+                6,
+                22
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 2112,
+              "good": 2112,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "right-column",
+              "roi": [
+                50,
+                29,
+                6,
+                22
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 2112,
+              "good": 2112,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        }
+      ],
+      "negatives": [
+        {
+          "mode": "fill-gap",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "central-passage",
+                  "roi": [
+                    29,
+                    24,
+                    5,
+                    24
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 120,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "left-bar-gap",
+                  "roi": [
+                    23,
+                    34,
+                    1,
+                    4
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 4,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "right-bar-gap",
+                  "roi": [
+                    39,
+                    34,
+                    1,
+                    4
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 4,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "left-column",
+                  "roi": [
+                    9,
+                    29,
+                    6,
+                    22
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 132,
+                  "good": 132,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "right-column",
+                  "roi": [
+                    50,
+                    29,
+                    6,
+                    22
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 132,
+                  "good": 132,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "central-passage",
+                  "roi": [
+                    29,
+                    24,
+                    5,
+                    24
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 1920,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "left-bar-gap",
+                  "roi": [
+                    23,
+                    34,
+                    1,
+                    4
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 64,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "right-bar-gap",
+                  "roi": [
+                    39,
+                    34,
+                    1,
+                    4
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 64,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "left-column",
+                  "roi": [
+                    9,
+                    29,
+                    6,
+                    22
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 2112,
+                  "good": 2112,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "right-column",
+                  "roi": [
+                    50,
+                    29,
+                    6,
+                    22
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 2112,
+                  "good": 2112,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        },
+        {
+          "mode": "erase-support",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "central-passage",
+                  "roi": [
+                    29,
+                    24,
+                    5,
+                    24
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 120,
+                  "good": 120,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "left-bar-gap",
+                  "roi": [
+                    23,
+                    34,
+                    1,
+                    4
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 4,
+                  "good": 4,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "right-bar-gap",
+                  "roi": [
+                    39,
+                    34,
+                    1,
+                    4
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 4,
+                  "good": 4,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "left-column",
+                  "roi": [
+                    9,
+                    29,
+                    6,
+                    22
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 132,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "right-column",
+                  "roi": [
+                    50,
+                    29,
+                    6,
+                    22
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 132,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "central-passage",
+                  "roi": [
+                    29,
+                    24,
+                    5,
+                    24
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 1920,
+                  "good": 1920,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "left-bar-gap",
+                  "roi": [
+                    23,
+                    34,
+                    1,
+                    4
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 64,
+                  "good": 64,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "right-bar-gap",
+                  "roi": [
+                    39,
+                    34,
+                    1,
+                    4
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 64,
+                  "good": 64,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "left-column",
+                  "roi": [
+                    9,
+                    29,
+                    6,
+                    22
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 2112,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "right-column",
+                  "roi": [
+                    50,
+                    29,
+                    6,
+                    22
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 2112,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        }
+      ],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "dot-ts-wayfarer-shelter",
+      "contract": [
+        {
+          "name": "center-gap",
+          "roi": [
+            27,
+            35,
+            5,
+            6
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "side-gap",
+          "roi": [
+            16,
+            37,
+            4,
+            7
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "bench",
+          "roi": [
+            25,
+            43,
+            8,
+            3
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "roof",
+          "roi": [
+            24,
+            17,
+            14,
+            5
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "post",
+          "roi": [
+            35,
+            38,
+            2,
+            8
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        }
+      ],
+      "sourceHashes": {
+        "low": "078ca41a472c782c568d0d933068843eb3ebb990ca0fac1f6f52847aa08876d6",
+        "high": "58f8160ec4227c12a4b53e860163860423615f155a873e342acfdd7b87e2bd47"
+      },
+      "samples": [
+        {
+          "density": 1,
+          "regions": [
+            {
+              "name": "center-gap",
+              "roi": [
+                27,
+                35,
+                5,
+                6
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 30,
+              "good": 30,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "side-gap",
+              "roi": [
+                16,
+                37,
+                4,
+                7
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 28,
+              "good": 28,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "bench",
+              "roi": [
+                25,
+                43,
+                8,
+                3
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 24,
+              "good": 24,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "roof",
+              "roi": [
+                24,
+                17,
+                14,
+                5
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 70,
+              "good": 70,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "post",
+              "roi": [
+                35,
+                38,
+                2,
+                8
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 16,
+              "good": 16,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        },
+        {
+          "density": 4,
+          "regions": [
+            {
+              "name": "center-gap",
+              "roi": [
+                27,
+                35,
+                5,
+                6
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 480,
+              "good": 480,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "side-gap",
+              "roi": [
+                16,
+                37,
+                4,
+                7
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 448,
+              "good": 448,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "bench",
+              "roi": [
+                25,
+                43,
+                8,
+                3
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 384,
+              "good": 384,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "roof",
+              "roi": [
+                24,
+                17,
+                14,
+                5
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 1120,
+              "good": 1120,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "post",
+              "roi": [
+                35,
+                38,
+                2,
+                8
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 256,
+              "good": 256,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        }
+      ],
+      "negatives": [
+        {
+          "mode": "fill-gap",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "center-gap",
+                  "roi": [
+                    27,
+                    35,
+                    5,
+                    6
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 30,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "side-gap",
+                  "roi": [
+                    16,
+                    37,
+                    4,
+                    7
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 28,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "bench",
+                  "roi": [
+                    25,
+                    43,
+                    8,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 24,
+                  "good": 24,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "roof",
+                  "roi": [
+                    24,
+                    17,
+                    14,
+                    5
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 70,
+                  "good": 70,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "post",
+                  "roi": [
+                    35,
+                    38,
+                    2,
+                    8
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 16,
+                  "good": 16,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "center-gap",
+                  "roi": [
+                    27,
+                    35,
+                    5,
+                    6
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 480,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "side-gap",
+                  "roi": [
+                    16,
+                    37,
+                    4,
+                    7
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 448,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "bench",
+                  "roi": [
+                    25,
+                    43,
+                    8,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 384,
+                  "good": 384,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "roof",
+                  "roi": [
+                    24,
+                    17,
+                    14,
+                    5
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 1120,
+                  "good": 1120,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "post",
+                  "roi": [
+                    35,
+                    38,
+                    2,
+                    8
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 256,
+                  "good": 256,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        },
+        {
+          "mode": "erase-support",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "center-gap",
+                  "roi": [
+                    27,
+                    35,
+                    5,
+                    6
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 30,
+                  "good": 30,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "side-gap",
+                  "roi": [
+                    16,
+                    37,
+                    4,
+                    7
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 28,
+                  "good": 28,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "bench",
+                  "roi": [
+                    25,
+                    43,
+                    8,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 24,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "roof",
+                  "roi": [
+                    24,
+                    17,
+                    14,
+                    5
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 70,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "post",
+                  "roi": [
+                    35,
+                    38,
+                    2,
+                    8
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 16,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "center-gap",
+                  "roi": [
+                    27,
+                    35,
+                    5,
+                    6
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 480,
+                  "good": 480,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "side-gap",
+                  "roi": [
+                    16,
+                    37,
+                    4,
+                    7
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 448,
+                  "good": 448,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "bench",
+                  "roi": [
+                    25,
+                    43,
+                    8,
+                    3
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 384,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "roof",
+                  "roi": [
+                    24,
+                    17,
+                    14,
+                    5
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 1120,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "post",
+                  "roi": [
+                    35,
+                    38,
+                    2,
+                    8
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 256,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        }
+      ],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "dot-ts-mill-waterwheel",
+      "contract": [
+        {
+          "name": "spoke-gap-1",
+          "roi": [
+            24,
+            26,
+            3,
+            2
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "spoke-gap-2",
+          "roi": [
+            44,
+            23,
+            1,
+            1
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "spoke-gap-3",
+          "roi": [
+            26,
+            41,
+            2,
+            2
+          ],
+          "kind": "clear",
+          "threshold": 32,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "hub",
+          "roi": [
+            36,
+            28,
+            8,
+            6
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "rim",
+          "roi": [
+            18,
+            32,
+            4,
+            8
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        },
+        {
+          "name": "pedestal",
+          "roi": [
+            36,
+            48,
+            8,
+            5
+          ],
+          "kind": "solid",
+          "threshold": 224,
+          "minCoverage": 0.95
+        }
+      ],
+      "sourceHashes": {
+        "low": "2947170c05a6fa148d10720fc3bb957be191c655f210f45509a1d6390e4816d6",
+        "high": "30a53039d5b9db9351b5ad6dcf188f12d8cec6654bf23f10f706b11d7f1fceae"
+      },
+      "samples": [
+        {
+          "density": 1,
+          "regions": [
+            {
+              "name": "spoke-gap-1",
+              "roi": [
+                24,
+                26,
+                3,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 6,
+              "good": 6,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "spoke-gap-2",
+              "roi": [
+                44,
+                23,
+                1,
+                1
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 1,
+              "good": 1,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "spoke-gap-3",
+              "roi": [
+                26,
+                41,
+                2,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 4,
+              "good": 4,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "hub",
+              "roi": [
+                36,
+                28,
+                8,
+                6
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 48,
+              "good": 48,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "rim",
+              "roi": [
+                18,
+                32,
+                4,
+                8
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 32,
+              "good": 32,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "pedestal",
+              "roi": [
+                36,
+                48,
+                8,
+                5
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 40,
+              "good": 40,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        },
+        {
+          "density": 4,
+          "regions": [
+            {
+              "name": "spoke-gap-1",
+              "roi": [
+                24,
+                26,
+                3,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 96,
+              "good": 95,
+              "coverage": 0.9895833333333334,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "spoke-gap-2",
+              "roi": [
+                44,
+                23,
+                1,
+                1
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 16,
+              "good": 16,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "spoke-gap-3",
+              "roi": [
+                26,
+                41,
+                2,
+                2
+              ],
+              "kind": "clear",
+              "threshold": 32,
+              "minCoverage": 0.95,
+              "total": 64,
+              "good": 61,
+              "coverage": 0.953125,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "hub",
+              "roi": [
+                36,
+                28,
+                8,
+                6
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 768,
+              "good": 768,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "rim",
+              "roi": [
+                18,
+                32,
+                4,
+                8
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 512,
+              "good": 512,
+              "coverage": 1,
+              "status": "OBSERVED"
+            },
+            {
+              "name": "pedestal",
+              "roi": [
+                36,
+                48,
+                8,
+                5
+              ],
+              "kind": "solid",
+              "threshold": 224,
+              "minCoverage": 0.95,
+              "total": 640,
+              "good": 640,
+              "coverage": 1,
+              "status": "OBSERVED"
+            }
+          ],
+          "status": "OBSERVED"
+        }
+      ],
+      "negatives": [
+        {
+          "mode": "fill-gap",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "spoke-gap-1",
+                  "roi": [
+                    24,
+                    26,
+                    3,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 6,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "spoke-gap-2",
+                  "roi": [
+                    44,
+                    23,
+                    1,
+                    1
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 1,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "spoke-gap-3",
+                  "roi": [
+                    26,
+                    41,
+                    2,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 4,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "hub",
+                  "roi": [
+                    36,
+                    28,
+                    8,
+                    6
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 48,
+                  "good": 48,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "rim",
+                  "roi": [
+                    18,
+                    32,
+                    4,
+                    8
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 32,
+                  "good": 32,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "pedestal",
+                  "roi": [
+                    36,
+                    48,
+                    8,
+                    5
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 40,
+                  "good": 40,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "spoke-gap-1",
+                  "roi": [
+                    24,
+                    26,
+                    3,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 96,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "spoke-gap-2",
+                  "roi": [
+                    44,
+                    23,
+                    1,
+                    1
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 16,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "spoke-gap-3",
+                  "roi": [
+                    26,
+                    41,
+                    2,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 64,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "hub",
+                  "roi": [
+                    36,
+                    28,
+                    8,
+                    6
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 768,
+                  "good": 768,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "rim",
+                  "roi": [
+                    18,
+                    32,
+                    4,
+                    8
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 512,
+                  "good": 512,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "pedestal",
+                  "roi": [
+                    36,
+                    48,
+                    8,
+                    5
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 640,
+                  "good": 640,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        },
+        {
+          "mode": "erase-support",
+          "samples": [
+            {
+              "density": 1,
+              "regions": [
+                {
+                  "name": "spoke-gap-1",
+                  "roi": [
+                    24,
+                    26,
+                    3,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 6,
+                  "good": 6,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "spoke-gap-2",
+                  "roi": [
+                    44,
+                    23,
+                    1,
+                    1
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 1,
+                  "good": 1,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "spoke-gap-3",
+                  "roi": [
+                    26,
+                    41,
+                    2,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 4,
+                  "good": 4,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "hub",
+                  "roi": [
+                    36,
+                    28,
+                    8,
+                    6
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 48,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "rim",
+                  "roi": [
+                    18,
+                    32,
+                    4,
+                    8
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 32,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "pedestal",
+                  "roi": [
+                    36,
+                    48,
+                    8,
+                    5
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 40,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            },
+            {
+              "density": 4,
+              "regions": [
+                {
+                  "name": "spoke-gap-1",
+                  "roi": [
+                    24,
+                    26,
+                    3,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 96,
+                  "good": 95,
+                  "coverage": 0.9895833333333334,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "spoke-gap-2",
+                  "roi": [
+                    44,
+                    23,
+                    1,
+                    1
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 16,
+                  "good": 16,
+                  "coverage": 1,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "spoke-gap-3",
+                  "roi": [
+                    26,
+                    41,
+                    2,
+                    2
+                  ],
+                  "kind": "clear",
+                  "threshold": 32,
+                  "minCoverage": 0.95,
+                  "total": 64,
+                  "good": 61,
+                  "coverage": 0.953125,
+                  "status": "OBSERVED"
+                },
+                {
+                  "name": "hub",
+                  "roi": [
+                    36,
+                    28,
+                    8,
+                    6
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 768,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "rim",
+                  "roi": [
+                    18,
+                    32,
+                    4,
+                    8
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 512,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                },
+                {
+                  "name": "pedestal",
+                  "roi": [
+                    36,
+                    48,
+                    8,
+                    5
+                  ],
+                  "kind": "solid",
+                  "threshold": 224,
+                  "minCoverage": 0.95,
+                  "total": 640,
+                  "good": 0,
+                  "coverage": 0,
+                  "status": "FAIL"
+                }
+              ],
+              "status": "FAIL"
+            }
+          ],
+          "genericScore": 100
+        }
+      ],
+      "status": "OBSERVED"
+    }
+  ],
+  "contexts": [
+    {
+      "id": "dot-ts-stone-stairs",
+      "background": "meadow",
+      "backgroundSha": "6e4142f6af468f61b708fcda2de8c622a572d12cfb7a2be35e9abeeaedbecf4b",
+      "source1xSha": "00322b207167ac209ac1f4a4ccbc827273e66aa5b62dd12c83620ef31fe6db13",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "landing-entry",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.5625
+            },
+            {
+              "name": "upper-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 101.66666666666667
+            },
+            {
+              "name": "middle-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 93.10526315789474
+            },
+            {
+              "name": "lower-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 85.4423076923077
+            }
+          ],
+          "renderedSha": "72e6854a5016119c2954dcfc3b6f820bab1208d27e49152698bf477e2a465423"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "landing-entry",
+              "kind": "clear",
+              "meanBackgroundDelta": 100.90625
+            },
+            {
+              "name": "upper-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 101.66666666666667
+            },
+            {
+              "name": "middle-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 93.10526315789474
+            },
+            {
+              "name": "lower-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 85.4423076923077
+            }
+          ],
+          "renderedSha": "b0b566e0bd104ba3e7d01f15d6fa1a5edf4ab44c075663f5cccc55c0e02db257"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "landing-entry",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.5625
+            },
+            {
+              "name": "upper-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "middle-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "lower-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "71e0d5f60c79c45676e5bf8f45583d9630bf1beae5482f48ca2e416b152d504a"
+        }
+      ]
+    },
+    {
+      "id": "dot-ts-stone-stairs",
+      "background": "deepwater",
+      "backgroundSha": "9fe574bd1f7d4e1cedd274522e91685a613cf5047f789cb1638b25f8834e144c",
+      "source1xSha": "00322b207167ac209ac1f4a4ccbc827273e66aa5b62dd12c83620ef31fe6db13",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "landing-entry",
+              "kind": "clear",
+              "meanBackgroundDelta": 1.03125
+            },
+            {
+              "name": "upper-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 156.54761904761904
+            },
+            {
+              "name": "middle-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 139.91228070175438
+            },
+            {
+              "name": "lower-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 129.10576923076923
+            }
+          ],
+          "renderedSha": "7e1adf9f3324e684e2424d77971f2696f26a1eb7cb20a81cce786acde50c497d"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "landing-entry",
+              "kind": "clear",
+              "meanBackgroundDelta": 109.0625
+            },
+            {
+              "name": "upper-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 156.54761904761904
+            },
+            {
+              "name": "middle-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 139.91228070175438
+            },
+            {
+              "name": "lower-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 129.10576923076923
+            }
+          ],
+          "renderedSha": "3a0578cb7af3a4c1fac9e29fa848e3eb1d6ec9fee9e8ca58128f6026f74f4a2e"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "landing-entry",
+              "kind": "clear",
+              "meanBackgroundDelta": 1.03125
+            },
+            {
+              "name": "upper-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "middle-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "lower-step",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "9500de9fab5b536983321e0153c940b37dbd8ec7b5d6613367286a2f74374c52"
+        }
+      ]
+    },
+    {
+      "id": "dot-ts-iron-garden-gate",
+      "background": "meadow",
+      "backgroundSha": "6e4142f6af468f61b708fcda2de8c622a572d12cfb7a2be35e9abeeaedbecf4b",
+      "source1xSha": "dbf936c0a303d78bdabf85171680b911de080155c98384e12560aeaf39af99ac",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "central-passage",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "left-bar-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "right-bar-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.75
+            },
+            {
+              "name": "left-column",
+              "kind": "solid",
+              "meanBackgroundDelta": 79.56060606060606
+            },
+            {
+              "name": "right-column",
+              "kind": "solid",
+              "meanBackgroundDelta": 78.12878787878788
+            }
+          ],
+          "renderedSha": "4424c1482bbb23d7ff0aac60d2bde48547c642c0bdfbd2c9232286e1ac570305"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "central-passage",
+              "kind": "clear",
+              "meanBackgroundDelta": 110.98333333333333
+            },
+            {
+              "name": "left-bar-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 107.5
+            },
+            {
+              "name": "right-bar-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 118
+            },
+            {
+              "name": "left-column",
+              "kind": "solid",
+              "meanBackgroundDelta": 79.56060606060606
+            },
+            {
+              "name": "right-column",
+              "kind": "solid",
+              "meanBackgroundDelta": 78.12878787878788
+            }
+          ],
+          "renderedSha": "55c5c6d1f541f1c63a490dab08af7eaa66072338ca00948747b59c813b18d550"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "central-passage",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "left-bar-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "right-bar-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.75
+            },
+            {
+              "name": "left-column",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "right-column",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "a7e9674eb68e4d0494c526833dc709f2d2e60252309496a2dca7cda30356420b"
+        }
+      ]
+    },
+    {
+      "id": "dot-ts-iron-garden-gate",
+      "background": "deepwater",
+      "backgroundSha": "9fe574bd1f7d4e1cedd274522e91685a613cf5047f789cb1638b25f8834e144c",
+      "source1xSha": "dbf936c0a303d78bdabf85171680b911de080155c98384e12560aeaf39af99ac",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "central-passage",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "left-bar-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "right-bar-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.75
+            },
+            {
+              "name": "left-column",
+              "kind": "solid",
+              "meanBackgroundDelta": 157.37878787878788
+            },
+            {
+              "name": "right-column",
+              "kind": "solid",
+              "meanBackgroundDelta": 157.04545454545453
+            }
+          ],
+          "renderedSha": "fa3900093e31a70787584e8a54df17d2c10aaedcc4175a0cf53c9a27ee567b67"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "central-passage",
+              "kind": "clear",
+              "meanBackgroundDelta": 109.14166666666667
+            },
+            {
+              "name": "left-bar-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 110.5
+            },
+            {
+              "name": "right-bar-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 122.5
+            },
+            {
+              "name": "left-column",
+              "kind": "solid",
+              "meanBackgroundDelta": 157.37878787878788
+            },
+            {
+              "name": "right-column",
+              "kind": "solid",
+              "meanBackgroundDelta": 157.04545454545453
+            }
+          ],
+          "renderedSha": "95b703029f64e483bcf21c09d5b749042b47757ce7c0c1fe0ed16a7b1711f450"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "central-passage",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "left-bar-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "right-bar-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.75
+            },
+            {
+              "name": "left-column",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "right-column",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "ace47bf2f233938685eedd7fd98c665a9b2db24019b1e644057b4ac1a9062099"
+        }
+      ]
+    },
+    {
+      "id": "dot-ts-wayfarer-shelter",
+      "background": "meadow",
+      "backgroundSha": "6e4142f6af468f61b708fcda2de8c622a572d12cfb7a2be35e9abeeaedbecf4b",
+      "source1xSha": "078ca41a472c782c568d0d933068843eb3ebb990ca0fac1f6f52847aa08876d6",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "center-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "side-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "bench",
+              "kind": "solid",
+              "meanBackgroundDelta": 49.708333333333336
+            },
+            {
+              "name": "roof",
+              "kind": "solid",
+              "meanBackgroundDelta": 71.2
+            },
+            {
+              "name": "post",
+              "kind": "solid",
+              "meanBackgroundDelta": 91.125
+            }
+          ],
+          "renderedSha": "4e48d8d099658010586478c7eaf2b29fc4f467eb19537266b670218f509ee41a"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "center-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 114.4
+            },
+            {
+              "name": "side-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 122.92857142857143
+            },
+            {
+              "name": "bench",
+              "kind": "solid",
+              "meanBackgroundDelta": 49.708333333333336
+            },
+            {
+              "name": "roof",
+              "kind": "solid",
+              "meanBackgroundDelta": 71.2
+            },
+            {
+              "name": "post",
+              "kind": "solid",
+              "meanBackgroundDelta": 91.125
+            }
+          ],
+          "renderedSha": "c541ddd5e9be1bcc0f66f6dd8f53db29f4ade4748a44925b18de7f2d69dbcd50"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "center-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "side-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "bench",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "roof",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "post",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "284b8239fb20b7c06b77f30076b534b5739709dedf668d056d42b45fc8582dc9"
+        }
+      ]
+    },
+    {
+      "id": "dot-ts-wayfarer-shelter",
+      "background": "deepwater",
+      "backgroundSha": "9fe574bd1f7d4e1cedd274522e91685a613cf5047f789cb1638b25f8834e144c",
+      "source1xSha": "078ca41a472c782c568d0d933068843eb3ebb990ca0fac1f6f52847aa08876d6",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "center-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "side-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "bench",
+              "kind": "solid",
+              "meanBackgroundDelta": 109.5
+            },
+            {
+              "name": "roof",
+              "kind": "solid",
+              "meanBackgroundDelta": 123.38571428571429
+            },
+            {
+              "name": "post",
+              "kind": "solid",
+              "meanBackgroundDelta": 161.1875
+            }
+          ],
+          "renderedSha": "7859b36e310fd3d550d7a8e66130259790e542fa73279292587ec47c2c5a48e4"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "center-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 109.1
+            },
+            {
+              "name": "side-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 94.89285714285714
+            },
+            {
+              "name": "bench",
+              "kind": "solid",
+              "meanBackgroundDelta": 109.5
+            },
+            {
+              "name": "roof",
+              "kind": "solid",
+              "meanBackgroundDelta": 123.38571428571429
+            },
+            {
+              "name": "post",
+              "kind": "solid",
+              "meanBackgroundDelta": 161.1875
+            }
+          ],
+          "renderedSha": "51204e1190e8bab9ad95b2033e2e79d71c89f387936966d74b0f70be0d97477e"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "center-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "side-gap",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "bench",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "roof",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "post",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "ac7e29b81b16a89a8065ffd61b831d47fc5cc7d85b652bf5f7e3d894d00a4ccc"
+        }
+      ]
+    },
+    {
+      "id": "dot-ts-mill-waterwheel",
+      "background": "meadow",
+      "backgroundSha": "6e4142f6af468f61b708fcda2de8c622a572d12cfb7a2be35e9abeeaedbecf4b",
+      "source1xSha": "2947170c05a6fa148d10720fc3bb957be191c655f210f45509a1d6390e4816d6",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "spoke-gap-1",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.16666666666666666
+            },
+            {
+              "name": "spoke-gap-2",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "spoke-gap-3",
+              "kind": "clear",
+              "meanBackgroundDelta": 2.5
+            },
+            {
+              "name": "hub",
+              "kind": "solid",
+              "meanBackgroundDelta": 78.66666666666667
+            },
+            {
+              "name": "rim",
+              "kind": "solid",
+              "meanBackgroundDelta": 66.875
+            },
+            {
+              "name": "pedestal",
+              "kind": "solid",
+              "meanBackgroundDelta": 61.7
+            }
+          ],
+          "renderedSha": "998ecfda4365cc86189a6feb5629af6f1f0a6121ec117cffa55b874b2e02a51d"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "spoke-gap-1",
+              "kind": "clear",
+              "meanBackgroundDelta": 109
+            },
+            {
+              "name": "spoke-gap-2",
+              "kind": "clear",
+              "meanBackgroundDelta": 114
+            },
+            {
+              "name": "spoke-gap-3",
+              "kind": "clear",
+              "meanBackgroundDelta": 121.75
+            },
+            {
+              "name": "hub",
+              "kind": "solid",
+              "meanBackgroundDelta": 78.66666666666667
+            },
+            {
+              "name": "rim",
+              "kind": "solid",
+              "meanBackgroundDelta": 66.875
+            },
+            {
+              "name": "pedestal",
+              "kind": "solid",
+              "meanBackgroundDelta": 61.7
+            }
+          ],
+          "renderedSha": "3b23968ee28e71bd82e6a57b4dc1fb8f6b3d6554d9bac6f7bfb03fe95acfd5da"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "spoke-gap-1",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.16666666666666666
+            },
+            {
+              "name": "spoke-gap-2",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "spoke-gap-3",
+              "kind": "clear",
+              "meanBackgroundDelta": 2.5
+            },
+            {
+              "name": "hub",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "rim",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "pedestal",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "49911aaf1ce1b0f881de126bd723811996532b5f39b14a71b0d00b307dd25eb7"
+        }
+      ]
+    },
+    {
+      "id": "dot-ts-mill-waterwheel",
+      "background": "deepwater",
+      "backgroundSha": "9fe574bd1f7d4e1cedd274522e91685a613cf5047f789cb1638b25f8834e144c",
+      "source1xSha": "2947170c05a6fa148d10720fc3bb957be191c655f210f45509a1d6390e4816d6",
+      "variants": [
+        {
+          "mode": "original",
+          "regions": [
+            {
+              "name": "spoke-gap-1",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.16666666666666666
+            },
+            {
+              "name": "spoke-gap-2",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "spoke-gap-3",
+              "kind": "clear",
+              "meanBackgroundDelta": 2
+            },
+            {
+              "name": "hub",
+              "kind": "solid",
+              "meanBackgroundDelta": 96.04166666666667
+            },
+            {
+              "name": "rim",
+              "kind": "solid",
+              "meanBackgroundDelta": 108.0625
+            },
+            {
+              "name": "pedestal",
+              "kind": "solid",
+              "meanBackgroundDelta": 123.05
+            }
+          ],
+          "renderedSha": "bbc65d796ee589373b5d921b47cbe860a3245c38e65dfbdd7573d217a31100c4"
+        },
+        {
+          "mode": "fill-gap",
+          "regions": [
+            {
+              "name": "spoke-gap-1",
+              "kind": "clear",
+              "meanBackgroundDelta": 127.5
+            },
+            {
+              "name": "spoke-gap-2",
+              "kind": "clear",
+              "meanBackgroundDelta": 105
+            },
+            {
+              "name": "spoke-gap-3",
+              "kind": "clear",
+              "meanBackgroundDelta": 98.25
+            },
+            {
+              "name": "hub",
+              "kind": "solid",
+              "meanBackgroundDelta": 96.04166666666667
+            },
+            {
+              "name": "rim",
+              "kind": "solid",
+              "meanBackgroundDelta": 108.0625
+            },
+            {
+              "name": "pedestal",
+              "kind": "solid",
+              "meanBackgroundDelta": 123.05
+            }
+          ],
+          "renderedSha": "4163a89eb38b9ea91b66ca445487469844d659ab67bacd8b02bc0810474af912"
+        },
+        {
+          "mode": "erase-support",
+          "regions": [
+            {
+              "name": "spoke-gap-1",
+              "kind": "clear",
+              "meanBackgroundDelta": 0.16666666666666666
+            },
+            {
+              "name": "spoke-gap-2",
+              "kind": "clear",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "spoke-gap-3",
+              "kind": "clear",
+              "meanBackgroundDelta": 2
+            },
+            {
+              "name": "hub",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "rim",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            },
+            {
+              "name": "pedestal",
+              "kind": "solid",
+              "meanBackgroundDelta": 0
+            }
+          ],
+          "renderedSha": "5198e47be5967dacb87c1c02b1d8649c046bfb5d542b3795c935ac60db60b3b3"
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,8 @@ import {auditMaterialAccent,materialAccentStatus,dungeonAccents,alterMaterialAcc
 import {auditSceneProp} from './atom-scene-prop.mjs';
 import {openingContract,evaluateOpening,openingCoverage} from './atom-scene-semantic.mjs';
 import {auditShadowAsset} from './atom-scene-shadow.mjs';
-import {roadsideStructureDetails,evaluateStructureDetails,structureDetailStatus} from './atom-scene-structure-detail.mjs';
+import {roadsideStructureDetails,travelStructureDetails,evaluateStructureDetails,structureDetailStatus} from './atom-scene-structure-detail.mjs';
+import {stairContract,evaluateStair,stairReadabilityStatus} from './atom-scene-stair-readability.mjs';
 import {buildKit} from '../../../../tools/scenes/kit.mjs';
 const ok=(v,msg)=>{if(!v)throw Error(msg);};
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -150,14 +151,23 @@ async function runBatch(name,root){
    const status=measuredThinAlpha(result)==='OBSERVED'&&sourceRows.every(r=>r.status==='OBSERVED')&&exact(result,old)?'OBSERVED':'REVIEW';semantic.push({id:a.id,kind:'thin-alpha-area',status,oldFactsExact:exact(result,old),fresh:result});
   }
  }
- if(name==='dot-roadside-structure-v2'||Object.keys(roadsideStructureDetails).some(id=>inputs.has(id))){
+ const declared=name==='dot-travel-structures-v2'||Object.keys(travelStructureDetails).some(id=>inputs.has(id))?travelStructureDetails:name==='dot-roadside-structure-v2'||Object.keys(roadsideStructureDetails).some(id=>inputs.has(id))?roadsideStructureDetails:null;
+ if(declared){
   const report=existsSync(resolve(dir,'preview/structure-detail.json'))?json('preview/structure-detail.json'):null;
-  for(const id of Object.keys(roadsideStructureDetails)){
+  for(const id of Object.keys(declared)){
    const item=m.items.find(r=>r.id===id),x=inputs.get(id)?.x,old=report?.rows?.find(r=>r.id===id);
    if(!item||!x||!old){semantic.push({id,kind:'visual-gap-support',status:'PENDING',reason:'declared local gap or support evidence missing'});continue;}
    const fresh=evaluateStructureDetails(id,x.low,x.high,{low:sha(read(item.art1x)),high:sha(read(item.art4x))},(low,high)=>auditSceneProp({...x,low,high}).structuralScore);
    const status=structureDetailStatus(fresh)==='OBSERVED'&&fresh.negatives.every(r=>r.genericScore===100)&&exact(fresh,old)?'OBSERVED':'REVIEW';
    semantic.push({id,kind:'visual-gap-support',status,oldFactsExact:exact(fresh,old),fresh});
+  }
+ }
+ if(name==='dot-travel-structures-v2'||inputs.has(stairContract.id)){
+  const item=m.items.find(r=>r.id===stairContract.id),x=inputs.get(stairContract.id)?.x,old=existsSync(resolve(dir,'preview/stair-readability.json'))?json('preview/stair-readability.json'):null;
+  if(!item||!x||!old)semantic.push({id:stairContract.id,kind:'stair-tread-readability',status:'PENDING',reason:'declared tread contrast evidence missing'});
+  else{
+   const fresh=evaluateStair(x.low,x.high,{low:sha(read(item.art1x)),high:sha(read(item.art4x))},(low,high)=>auditSceneProp({...x,low,high}).structuralScore),status=stairReadabilityStatus(fresh)==='OBSERVED'&&exact(fresh,old)?'OBSERVED':'REVIEW';
+   semantic.push({id:item.id,kind:'stair-tread-readability',status,oldFactsExact:exact(fresh,old),fresh});
   }
  }
  const semanticStatus=semantic.length?semantic.every(x=>x.status==='OBSERVED')?'OBSERVED':semantic.some(x=>x.status==='REVIEW')?'REVIEW':'PENDING':'NOT_APPLICABLE';
@@ -197,7 +207,7 @@ async function runBatch(name,root){
 }
 async function main(opts){
  const start=performance.now(),repo=realpathSync(process.cwd()),base=resolve(repo,'.verify/scene-production');mkdirSync(base,{recursive:true});ok(realpathSync(base)===base,'unsafe output root');const out=resolve(base,opts.run);ok(!existsSync(out),'run exists; choose new label');mkdirSync(out);ok(realpathSync(out)===out,'unsafe output');
- const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-alpha-area.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-structure-detail.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
+ const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-accent.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-material-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-alpha-area.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-structure-detail.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-stair-readability.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
  try{
   const batches=[];for(const name of opts.batches)batches.push(await runBatch(name,resolve(repo,'art-source/scene-kit-v1')));
   ok(tools.every(([p,d])=>sha(safeRead(repo,p).bytes)===d),'checker source changed');
