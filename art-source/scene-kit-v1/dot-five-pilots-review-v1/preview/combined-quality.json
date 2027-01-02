@@ -1,0 +1,184 @@
+{
+  "batch": "8c12bbef320e1333",
+  "scope": "eight actual native visual-composition prefabs, not world gameplay physics; each single state change isolated; waterwheel motion in independent proof",
+  "replayNegative": {
+    "changed": 26507,
+    "max": 123
+  },
+  "states": [
+    {
+      "id": "review-five-go-co-ore",
+      "sha256": "aaee02aa0d263865ce6d68884d255204fa1bc635518559f84c5fb7f223b41dd1",
+      "replay": {
+        "mismatch": 0,
+        "peak": 0
+      }
+    },
+    {
+      "id": "review-five-go-co-crystal",
+      "sha256": "8d7c479e6a94b8a9a6f29eef7d9062e3156f85a6484669c7969c96d084d64a85",
+      "replay": {
+        "mismatch": 0,
+        "peak": 0
+      }
+    },
+    {
+      "id": "review-five-go-cc-ore",
+      "sha256": "210ffd03f9cb57cae4e949705587bd8f6284f1af3dc92655c3b2623effde5d17",
+      "replay": {
+        "mismatch": 0,
+        "peak": 0
+      }
+    },
+    {
+      "id": "review-five-go-cc-crystal",
+      "sha256": "149a4036794801544ea53d90660f48523ffccbb3ff8cd67a43b8b2ec8795f092",
+      "replay": {
+        "mismatch": 0,
+        "peak": 0
+      }
+    },
+    {
+      "id": "review-five-gc-co-ore",
+      "sha256": "ea8a737688dc6035e27b3ca54f52f8a6145f0178b49cfa59f68b889f35bd2a65",
+      "replay": {
+        "mismatch": 0,
+        "peak": 0
+      }
+    },
+    {
+      "id": "review-five-gc-co-crystal",
+      "sha256": "64f9c50c46fd9df97cb29bbb7d159d01c8f0cab741654022e9d9b0df257af584",
+      "replay": {
+        "mismatch": 0,
+        "peak": 0
+      }
+    },
+    {
+      "id": "review-five-gc-cc-ore",
+      "sha256": "7dc98819737655d850afdb384f5f636d37adc60d37353b3e71dd1a868b4ba330",
+      "replay": {
+        "mismatch": 0,
+        "peak": 0
+      }
+    },
+    {
+      "id": "review-five-gc-cc-crystal",
+      "sha256": "af8dd0487278c260c5262b1e7be2346cd5c2b2e5c4d0121856d6b23c4989b7e9",
+      "replay": {
+        "mismatch": 0,
+        "peak": 0
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "first": "review-five-go-co-ore",
+      "second": "review-five-gc-co-ore",
+      "component": "gate",
+      "changedLayers": 6,
+      "changed": 10522,
+      "outside": 0,
+      "max": 167
+    },
+    {
+      "first": "review-five-go-co-ore",
+      "second": "review-five-go-cc-ore",
+      "component": "chest",
+      "changedLayers": 4,
+      "changed": 7882,
+      "outside": 0,
+      "max": 195
+    },
+    {
+      "first": "review-five-go-co-ore",
+      "second": "review-five-go-co-crystal",
+      "component": "cart",
+      "changedLayers": 2,
+      "changed": 2303,
+      "outside": 0,
+      "max": 228
+    },
+    {
+      "first": "review-five-go-co-crystal",
+      "second": "review-five-gc-co-crystal",
+      "component": "gate",
+      "changedLayers": 6,
+      "changed": 10522,
+      "outside": 0,
+      "max": 167
+    },
+    {
+      "first": "review-five-go-co-crystal",
+      "second": "review-five-go-cc-crystal",
+      "component": "chest",
+      "changedLayers": 4,
+      "changed": 7882,
+      "outside": 0,
+      "max": 195
+    },
+    {
+      "first": "review-five-go-cc-ore",
+      "second": "review-five-gc-cc-ore",
+      "component": "gate",
+      "changedLayers": 6,
+      "changed": 10522,
+      "outside": 0,
+      "max": 167
+    },
+    {
+      "first": "review-five-go-cc-ore",
+      "second": "review-five-go-cc-crystal",
+      "component": "cart",
+      "changedLayers": 2,
+      "changed": 2303,
+      "outside": 0,
+      "max": 228
+    },
+    {
+      "first": "review-five-go-cc-crystal",
+      "second": "review-five-gc-cc-crystal",
+      "component": "gate",
+      "changedLayers": 6,
+      "changed": 10522,
+      "outside": 0,
+      "max": 167
+    },
+    {
+      "first": "review-five-gc-co-ore",
+      "second": "review-five-gc-cc-ore",
+      "component": "chest",
+      "changedLayers": 4,
+      "changed": 7882,
+      "outside": 0,
+      "max": 195
+    },
+    {
+      "first": "review-five-gc-co-ore",
+      "second": "review-five-gc-co-crystal",
+      "component": "cart",
+      "changedLayers": 2,
+      "changed": 2303,
+      "outside": 0,
+      "max": 228
+    },
+    {
+      "first": "review-five-gc-co-crystal",
+      "second": "review-five-gc-cc-crystal",
+      "component": "chest",
+      "changedLayers": 4,
+      "changed": 7882,
+      "outside": 0,
+      "max": 195
+    },
+    {
+      "first": "review-five-gc-cc-ore",
+      "second": "review-five-gc-cc-crystal",
+      "component": "cart",
+      "changedLayers": 2,
+      "changed": 2303,
+      "outside": 0,
+      "max": 228
+    }
+  ]
+}
