@@ -19,6 +19,7 @@ head=np.array(Image.open(D/'standing/completion-head-legs.png').convert('RGBA'))
 legs=np.array(Image.open(D/'standing/completion-legs.png').convert('RGBA')) if (D/'standing/completion-legs.png').exists() else head
 garment=np.array(Image.open(D/'standing/completion-garment.png').convert('RGBA'))
 hairRef=np.array(Image.open(D/'standing/completion-hair.png').convert('RGBA')) if (D/'standing/completion-hair.png').exists() else None
+scalpRef=np.array(Image.open(D/'standing/completion-scalp-detail.png').convert('RGBA')) if (D/'standing/completion-scalp-detail.png').exists() else None
 assert source.shape==head.shape==garment.shape==legs.shape, (source.shape,head.shape,garment.shape,legs.shape)
 height,width=source.shape[:2]
 dirs=['down','se','right','ne','up']
@@ -106,13 +107,19 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
     yy,xx=np.where(lab==li);x1,y1,x2,y2=bbox
     if xx.min()+start>=x1-3 and xx.max()+start<=x2+3 and yy.min()>=y1-3 and yy.max()<=y2+3:sel|=(lab==li)
    visible[right][sel]=a[sel];a[sel]=0
+ # A hand-painted profile rim can be mistaken for the apron below it.
+ if config.get('restoreHandOutline') and d=='right' and 'hand0' in visible:
+  hand=visible['hand0'];skirt=visible['skirt'];rr,gg,bb=np.moveaxis(src[:,:,:3].astype('int16'),-1,0)
+  delta=np.abs(src[:,:,:3].astype('int16')-gs[:,:,:3].astype('int16')).sum(2)
+  rim=owner('skirt')&binary_dilation(owner('hand0'),iterations=6)&(Y>=455)&(Y<=566)&(rr<150)&(gg<105)&(delta>45)&G
+  hand[rim]=skirt[rim];skirt[rim]=0
  # Correct actual hairline outline ownership (not face pixels), preserving RGB.
- if underV and 'cape' in visible:
+ if underV and config.get('metalHelmet', True) and 'cape' in visible:
   # The existing segmentation heuristic reclassifies red at ~30% body
   # height to cape. Here the label is the helmet's low cheek guard,
   # not a separate cape (the red scarf is already torso-owned).
   c=visible['cape'];sel=(c[:,:,3]>0);visible['hat'][sel]=c[sel];c[sel]=0
- if underV:
+ if underV and config.get('metalHelmet', True):
   # The original semantic palette's brown boots occasionally get a
   # red label on a few pixels. No genuine helmet pixel lies below the
   # shoulder; reassign those original pixels to their nearest actual
@@ -282,6 +289,18 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    fitWidth=round((b1-b0)*hh/(t1-t0));fitLeft=round((b0+b1-fitWidth)/2)
    assert abs(fitWidth/ww-1)<=config.get('sourceContourWidthTolerance',.15),(d,'source skull width outside standard tolerance',fitWidth,ww)
    art=np.array(Image.fromarray(old).resize((fitWidth,hh),Image.Resampling.LANCZOS))
+   if scalpRef is not None:
+    # The independently painted bald source supplies real skin shading, not a
+    # nearest-sample vertical streak in the hidden rear/side face completion.
+    # Keep the existing geometry, and only transfer actual skin (no duplicate
+    # eyebrows, ears, mouth or beard over the original source features).
+    detail=scalpRef[:,start:end];detailMask=largest(maskfg(detail)&(Y<=chin)&(Y>v['top']))
+    dy,dx=np.where(detailMask);d0,d1=int(dx.min()),int(dx.max()+1);e0,e1=int(dy.min()),int(dy.max()+1)
+    real=np.array(Image.fromarray(detail[e0:e1,d0:d1]).resize((fitWidth,hh),Image.Resampling.LANCZOS))
+    rr0,gg0,bb0=np.moveaxis(real[:,:,:3].astype('int16'),-1,0)
+    good=(rr0>145)&(rr0-gg0>12)&(gg0-bb0>5)&(gg0>60)
+    if d=='up':good=(real[:,:,:3].min(2)<235)&(rr0>105)&(rr0-gg0>10)&(gg0-bb0>3)
+    art[good]=real[good]
    alpha=np.array(Image.fromarray((oldMask*255).astype('uint8')).resize((fitWidth,hh),Image.Resampling.LANCZOS))>=128
    art[:,:,3]=np.where(alpha,255,0)
    # Match existing original rim color only along the actual new exterior.
@@ -311,6 +330,21 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    Image.fromarray(debug).save(D/'preview'/('scalp-failure-'+d+'.png'))
   assert scalpFraction>=.95 and (coveredFraction>=.95 or config.get('allowIdentityJawVariation')),(d,'canonical hidden scalp not inside original silhouette',scalpFraction,coveredFraction)
   add('face',desired&(owner('hair')|owner('hat'))&(~(full.get('face',blank())[:,:,3]>0) if underV else np.ones_like(desired)),template)
+  if config.get('repairHiddenHairCrown') and 'hair' in full:
+   # A removable straw hat needs a continuous coiffure beneath it. Extend
+   # only real hair pixels over tiny source-aligned crown gaps, never paint
+   # into visible forehead/face or outside the original hat silhouette.
+   hm=full['hair'][:,:,3]>0;fm=full['face'][:,:,3]>0
+   distance=distance_transform_edt(~hm)
+   rrh,ggh,bbh=np.moveaxis(full['hair'][:,:,:3].astype('int16'),-1,0)
+   trueRim=hm&(rrh<150)&(ggh<105)&(rrh-ggh>12)
+   _,nearHair=distance_transform_edt(~trueRim,return_indices=True)
+   crown=fm&(~hm)&owner('hat')&(Y<top+hh*.26)&(distance<=16)
+   # Replace only bright matte fringe from the hidden hair completion with
+   # the nearest genuine dark hair-rim texture; source visible RGB is fixed.
+   matte=hidden['hair']&(Y<top+hh*.30)&(rrh>175)&(ggh>135)&(bbh>100)
+   corrected=crown|matte
+   full['hair'][corrected]=full['hair'][nearHair[0][corrected],nearHair[1][corrected]];hidden['hair']|=crown
   constraint={'source':'existing standard alpha geometry + actual occlusion completion skin','headTarget':[left+start,top,ww,hh],'templateCoveredFraction':coveredFraction,'hiddenUpperScalpCoveredFraction':scalpFraction,'sourceContourFitWidth':fitWidth,'standardWidth':ww,'visibleFaceUntouched':True,'firstBaldBounds':[b0+start,t0,b1-b0,t1-t0]}
  else:add('face',bare&(owner('hair')|owner('hat')),hs)
  # Complete the original vest and skirt underneath the nearer arm using
@@ -423,7 +457,7 @@ board=Image.new('RGBA',(width,height*2),'#d8d8d8');board.alpha_composite(Image.f
 for d in dirs:
  p=parts[d];board.alpha_composite(Image.open(D/'preview'/(d+'-reassembled.png')).convert('RGBA'),(p['start'],height))
 board.save(D/'preview/reassembled.png')
-out={'schema':1,'source':sha(D/'standing/concept.png'),'mask':sha(D/'standing/semantic.png'),'completionHeadLegs':sha(D/'standing/completion-head-legs.png'),'completionGarment':sha(D/'standing/completion-garment.png'),'completionHair':sha(D/'standing/completion-hair.png') if hairRef is not None else None,'completionLegs':sha(D/'standing/completion-legs.png') if (D/'standing/completion-legs.png').exists() else sha(D/'standing/completion-head-legs.png'),'views':parts,'metrics':reports,'standard':config['standard'],'targetHeads':config['targetHeads'],'ratioTolerance':config['ratioTolerance'],'proportionPass':all(abs(r['ratio']-config['targetHeads'])<=config['ratioTolerance'] for r in reports)}
+out={'schema':1,'source':sha(D/'standing/concept.png'),'mask':sha(D/'standing/semantic.png'),'completionHeadLegs':sha(D/'standing/completion-head-legs.png'),'completionGarment':sha(D/'standing/completion-garment.png'),'completionHair':sha(D/'standing/completion-hair.png') if hairRef is not None else None,'completionScalpDetail':sha(D/'standing/completion-scalp-detail.png') if scalpRef is not None else None,'completionLegs':sha(D/'standing/completion-legs.png') if (D/'standing/completion-legs.png').exists() else sha(D/'standing/completion-head-legs.png'),'views':parts,'metrics':reports,'standard':config['standard'],'targetHeads':config['targetHeads'],'ratioTolerance':config['ratioTolerance'],'proportionPass':all(abs(r['ratio']-config['targetHeads'])<=config['ratioTolerance'] for r in reports)}
 (D/'assembly-completed.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
 assert all(r['visibleRgbDifferences']==0 and r['extraPixels']==0 for r in reports),reports
 if not out['proportionPass']: raise SystemExit('裸头比例未达目标±0.08，先返工原画/裸头补全，不进入正式挂点。')

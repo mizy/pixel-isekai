@@ -1,0 +1,1305 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-farmer-redesign-face",
+    "hair/dot-farmer-redesign-hair",
+    "hat/dot-farmer-redesign-hat",
+    "coat/dot-farmer-redesign-coat",
+    "skirt/dot-farmer-redesign-skirt",
+    "socks/dot-farmer-redesign-socks",
+    "shoes/dot-farmer-redesign-shoes"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "56d1f6d88c31a7ea724d875b9088dcfce7cb3b5e",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-farmer-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-farmer-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-farmer-redesign.webp",
+    "?? public/assets/actors/parts/hat-dot-farmer-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-farmer-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-farmer-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-farmer-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-farmer-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 30533,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 3,
+            "fringe": 0,
+            "edge": 112,
+            "contrast": 10.32
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 29257,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 83,
+            "contrast": 9.38
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 32432,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 85,
+            "contrast": 7.7
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 32178,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 91,
+            "contrast": 6.63
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 31945,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 139,
+            "contrast": 6.61
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-farmer-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            603,
+            578,
+            638,
+            615,
+            618,
+            615,
+            638,
+            578
+          ],
+          [
+            480,
+            454,
+            506,
+            482,
+            497,
+            482,
+            506,
+            454
+          ]
+        ],
+        "differences": [
+          [
+            508,
+            473,
+            487,
+            460,
+            494,
+            460,
+            487,
+            473
+          ],
+          [
+            476,
+            441,
+            488,
+            478,
+            477,
+            478,
+            488,
+            441
+          ]
+        ],
+        "durationMs": 1923.3304579999995,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-farmer-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 15721,
+            "soft": 0,
+            "isolated": 1,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 38,
+            "contrast": 7.17
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 18649,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 8,
+            "fringe": 0,
+            "edge": 44,
+            "contrast": 6.37
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 24319,
+            "soft": 0,
+            "isolated": 1,
+            "holes": 5,
+            "fringe": 0,
+            "edge": 58,
+            "contrast": 6.21
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 29054,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 74,
+            "contrast": 5.61
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 32994,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 5.55
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-farmer-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            292,
+            352,
+            463,
+            541,
+            616,
+            541,
+            463,
+            352
+          ],
+          [
+            224,
+            267,
+            350,
+            423,
+            468,
+            423,
+            350,
+            267
+          ]
+        ],
+        "differences": [
+          [
+            292,
+            352,
+            463,
+            541,
+            616,
+            541,
+            463,
+            352
+          ],
+          [
+            224,
+            267,
+            350,
+            423,
+            468,
+            423,
+            350,
+            267
+          ]
+        ],
+        "durationMs": 607.2750829999986,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hat/dot-farmer-redesign-hat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 19139,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 55,
+            "contrast": 9.75
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 21695,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 82,
+            "contrast": 9.58
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 24278,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 75,
+            "contrast": 9.08
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 31770,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 75,
+            "contrast": 8.72
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 36378,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 100,
+            "contrast": 8.72
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hat/dot-farmer-redesign-hat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            359,
+            410,
+            457,
+            591,
+            684,
+            591,
+            457,
+            410
+          ],
+          [
+            273,
+            317,
+            351,
+            452,
+            521,
+            452,
+            351,
+            317
+          ]
+        ],
+        "differences": [
+          [
+            359,
+            410,
+            457,
+            591,
+            684,
+            591,
+            457,
+            410
+          ],
+          [
+            273,
+            317,
+            351,
+            452,
+            521,
+            452,
+            351,
+            317
+          ]
+        ],
+        "durationMs": 441.5371670000004,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-farmer-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 18610,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 12.1
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 5733,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 54,
+            "contrast": 14.35
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 5124,
+            "soft": 23,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 2,
+            "edge": 25,
+            "contrast": 15.48
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 5362,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 38,
+            "contrast": 14.91
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 5086,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 40,
+            "contrast": 15.63
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 19669,
+            "soft": 148,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 44,
+            "contrast": 11.81
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 4727,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 42,
+            "contrast": 19.2
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 3735,
+            "soft": 9,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 39,
+            "contrast": 15.92
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 6878,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 40,
+            "contrast": 11.44
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 5471,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 46,
+            "contrast": 14.37
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 16551,
+            "soft": 74,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 94,
+            "contrast": 12.29
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 7246,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 63,
+            "contrast": 9.55
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 6352,
+            "soft": 21,
+            "isolated": 0,
+            "holes": 12,
+            "fringe": 6,
+            "edge": 34,
+            "contrast": 11.56
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 7246,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 63,
+            "contrast": 9.53
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 5961,
+            "soft": 17,
+            "isolated": 0,
+            "holes": 11,
+            "fringe": 3,
+            "edge": 34,
+            "contrast": 11.95
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 17037,
+            "soft": 152,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 49,
+            "contrast": 11.99
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 4612,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 17.65
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 3532,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 30,
+            "contrast": 13.13
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 6105,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 32,
+            "contrast": 10.92
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 4967,
+            "soft": 13,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 13.8
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 18660,
+            "soft": 112,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 36,
+            "contrast": 10.85
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 5041,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 13.76
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 4726,
+            "soft": 17,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 14.96
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 5146,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 42,
+            "contrast": 13.86
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 4941,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 1,
+            "edge": 46,
+            "contrast": 14.41
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-farmer-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            482,
+            463,
+            335,
+            365,
+            474,
+            365,
+            335,
+            463
+          ],
+          [
+            406,
+            379,
+            318,
+            298,
+            380,
+            298,
+            318,
+            379
+          ]
+        ],
+        "differences": [
+          [
+            654,
+            636,
+            371,
+            461,
+            687,
+            461,
+            371,
+            636
+          ],
+          [
+            454,
+            424,
+            315,
+            322,
+            427,
+            322,
+            315,
+            424
+          ]
+        ],
+        "durationMs": 938.6014999999989,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-farmer-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 28754,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 88,
+            "contrast": 6.1
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 25958,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 131,
+            "contrast": 6.29
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 19627,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 102,
+            "contrast": 7.2
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 17342,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 98,
+            "contrast": 8.39
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 17678,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 96,
+            "contrast": 9.12
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-farmer-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            268,
+            266,
+            176,
+            155,
+            136,
+            155,
+            176,
+            266
+          ],
+          [
+            290,
+            249,
+            190,
+            172,
+            175,
+            172,
+            190,
+            249
+          ]
+        ],
+        "differences": [
+          [
+            268,
+            266,
+            177,
+            168,
+            141,
+            168,
+            177,
+            266
+          ],
+          [
+            316,
+            268,
+            190,
+            234,
+            264,
+            234,
+            190,
+            268
+          ]
+        ],
+        "durationMs": 594.5177500000009,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-farmer-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 18006,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 119,
+            "contrast": 7.64
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 18573,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 185,
+            "contrast": 7.18
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 15769,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 184,
+            "contrast": 7.26
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 5805,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 101,
+            "contrast": 6.25
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 15743,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 177,
+            "contrast": 6.56
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 6885,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 140,
+            "contrast": 6.78
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 22136,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 210,
+            "contrast": 7.28
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 7541,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 131,
+            "contrast": 7.75
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 22136,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 210,
+            "contrast": 7.31
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 7541,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 131,
+            "contrast": 7.79
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 12749,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 125,
+            "contrast": 8.23
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 5071,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 69,
+            "contrast": 6.93
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 17860,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 201,
+            "contrast": 7.72
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 7138,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 141,
+            "contrast": 7.26
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 18589,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 109,
+            "contrast": 7.93
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 18328,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 146,
+            "contrast": 7.43
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-farmer-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            240,
+            298,
+            369,
+            222,
+            246,
+            222,
+            369,
+            297
+          ],
+          [
+            274,
+            318,
+            424,
+            218,
+            285,
+            218,
+            423,
+            317
+          ]
+        ],
+        "differences": [
+          [
+            450,
+            548,
+            636,
+            406,
+            457,
+            406,
+            636,
+            547
+          ],
+          [
+            352,
+            445,
+            548,
+            299,
+            364,
+            299,
+            547,
+            444
+          ]
+        ],
+        "durationMs": 531.7871250000007,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-farmer-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 5448,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 87,
+            "contrast": 8.47
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 5576,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 105,
+            "contrast": 8.4
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 6073,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 57,
+            "contrast": 6.82
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 6744,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 86,
+            "contrast": 7.28
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 8168,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 150,
+            "contrast": 7.28
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 8168,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 150,
+            "contrast": 7.36
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 5341,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 45,
+            "contrast": 6.56
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 6962,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 64,
+            "contrast": 7.49
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 6485,
+            "soft": 92,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 138,
+            "contrast": 7.97
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 6348,
+            "soft": 43,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 148,
+            "contrast": 7.4
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-farmer-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            121,
+            176,
+            239,
+            114,
+            147,
+            114,
+            239,
+            176
+          ],
+          [
+            120,
+            175,
+            232,
+            117,
+            141,
+            117,
+            233,
+            175
+          ]
+        ],
+        "differences": [
+          [
+            186,
+            269,
+            230,
+            185,
+            214,
+            185,
+            229,
+            270
+          ],
+          [
+            128,
+            199,
+            247,
+            134,
+            147,
+            134,
+            248,
+            199
+          ]
+        ],
+        "durationMs": 398.660084000001,
+        "page": 1,
+        "line": 7
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 7
+    },
+    "assetCount": 7,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}
