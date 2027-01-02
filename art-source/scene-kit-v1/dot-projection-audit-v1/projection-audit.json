@@ -1,0 +1,1323 @@
+{
+  "scope": "real 48 legacy assets eye reviewed, 25 selected actual 4x manual landmarks; front axis is required only for declared world-front or grid attachment; rotated objects can be orthographic; parallel check compares declared same-direction structural edges, not arbitrary objects. No camera pitch inferred, formal approval all PENDING.",
+  "counts": {
+    "FRONT_AXIS_REVIEW": 5,
+    "DECLARED_ROTATED_FACING_REVIEW": 8,
+    "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW": 17,
+    "ANNOTATED_FRONT_AXIS_CANDIDATE": 14,
+    "LEGACY_REPLACEMENT_CANDIDATE": 3,
+    "MOUNT_ORIENTATION_REVIEW": 1
+  },
+  "rows": [
+    {
+      "i": 1,
+      "id": "dot-at-cloth-display-rack",
+      "path": "art-source/scene-kit-v1/dot-artisan-textiles-v2/cloth-display-rack-4x.png",
+      "name": "布商陈列架",
+      "sourceSha256": "0d6d08c70a60b813dacc435fd274b941a2c7701b4ae9dfceb9ed2fc9e3dd6dd7",
+      "status": "FRONT_AXIS_REVIEW",
+      "axis": {
+        "value": 0.913,
+        "ok": false,
+        "actual": [
+          6.4588,
+          7.8291
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "parallel": {
+        "value": 0.9848,
+        "ok": true,
+        "actual": [
+          1.3703
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          59,
+          70,
+          218,
+          88
+        ],
+        [
+          24,
+          181,
+          184,
+          203
+        ]
+      ],
+      "note": "展示架前后平行但有偏航；正轴摆放不合格",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 2,
+      "id": "dot-at-hand-loom",
+      "path": "art-source/scene-kit-v1/dot-artisan-textiles-v2/hand-loom-4x.png",
+      "name": "手工织机",
+      "sourceSha256": "f4ba7a61be655e7d691164096ee25827a6f2fe1f3a46d517fc5b59a325710232",
+      "status": "FRONT_AXIS_REVIEW",
+      "axis": {
+        "value": 0.9066,
+        "ok": false,
+        "actual": [
+          8.4089,
+          7.4115
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "parallel": {
+        "value": 0.9889,
+        "ok": true,
+        "actual": [
+          0.9974
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          74,
+          33,
+          189,
+          50
+        ],
+        [
+          48,
+          204,
+          171,
+          220
+        ]
+      ],
+      "note": "手织机前向边有斜角；若按墙/网格正向摆放须返工",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 3,
+      "id": "dot-at-leather-tool-chest",
+      "path": "art-source/scene-kit-v1/dot-artisan-textiles-v2/leather-tool-chest-4x.png",
+      "name": "皮匠工具箱",
+      "sourceSha256": "88cc2a0a38ef512cd3f190a449208b7e8e8822733c9e042bf1c8b9a0e2259bc5",
+      "status": "DECLARED_ROTATED_FACING_REVIEW",
+      "axis": {
+        "value": 0.9208,
+        "ok": false,
+        "actual": [
+          6.2994,
+          7.125
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "parallel": {
+        "value": 0.9908,
+        "ok": true,
+        "actual": [
+          0.8257
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          65,
+          30,
+          219,
+          47
+        ],
+        [
+          29,
+          199,
+          197,
+          220
+        ]
+      ],
+      "note": "皮匠工具箱为旋转物件；仅同向斜放或改正向",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 4,
+      "id": "dot-at-tailor-mannequin",
+      "path": "art-source/scene-kit-v1/dot-artisan-textiles-v2/tailor-mannequin-4x.png",
+      "name": "裁缝衣架",
+      "sourceSha256": "13d0e39641f84e1f30a84dbb0f58a88b4d1302af8c8b39f9fe7710cea4db7a86",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 5,
+      "id": "dot-craft-weaver-loom",
+      "path": "art-source/scene-kit-v1/dot-craft-furnishings-v2/weaver-loom-4x.png",
+      "name": "织布工坊木织机",
+      "sourceSha256": "55d3418334e98668c3261a084a01231c2097d0e5ddc03f37e7239c65714d9c67",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0,
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          54,
+          31,
+          197,
+          31
+        ],
+        [
+          52,
+          205,
+          199,
+          205
+        ]
+      ],
+      "note": "正向织机对照",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 6,
+      "id": "dot-craft-merchant-scale-counter",
+      "path": "art-source/scene-kit-v1/dot-craft-furnishings-v2/merchant-scale-counter-4x.png",
+      "name": "商贩黄铜秤台",
+      "sourceSha256": "ce8981da4f0fb93410575ee6d4cc04e251475da12399f3052b09709069ce8330",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0,
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          43,
+          145,
+          213,
+          145
+        ],
+        [
+          39,
+          218,
+          229,
+          218
+        ]
+      ],
+      "note": "正向柜台对照",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 7,
+      "id": "dot-craft-ceramic-workbench",
+      "path": "art-source/scene-kit-v1/dot-craft-furnishings-v2/ceramic-workbench-4x.png",
+      "name": "陶工转轮工作台",
+      "sourceSha256": "1bb18362f80bd2579f7a93079bb0b42c3d417ccdfa3665f70bef096e8c6d86a5",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0,
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          35,
+          147,
+          220,
+          147
+        ],
+        [
+          40,
+          207,
+          219,
+          207
+        ]
+      ],
+      "note": "正向工作台对照",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 8,
+      "id": "dot-craft-reagent-cabinet",
+      "path": "art-source/scene-kit-v1/dot-craft-furnishings-v2/reagent-cabinet-4x.png",
+      "name": "药剂陈列柜",
+      "sourceSha256": "aae9207c78b29e3f92acf681e94a14a125d2343d22ad63e4a26418ccf34f8fbd",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0,
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          38,
+          108,
+          222,
+          108
+        ],
+        [
+          43,
+          211,
+          216,
+          211
+        ]
+      ],
+      "note": "正向陈列柜对照",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 9,
+      "id": "dot-df-ritual-brazier",
+      "path": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/ritual-brazier-4x.png",
+      "name": "狮纹祭祀火盆",
+      "sourceSha256": "9ec78e91cd1a043925847bf5a898068081794cf05c45a0586d880310fe402322",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 10,
+      "id": "dot-df-jade-chest",
+      "path": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/jade-chest-4x.png",
+      "name": "翡翠锁纹宝箱",
+      "sourceSha256": "4c49e8a2c4faeeee0ddbfe88094f2e4cb0ee7431a01b4200f16077ac4ec6194e",
+      "status": "LEGACY_REPLACEMENT_CANDIDATE",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "新正交样板另候选，不删除历史图",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 11,
+      "id": "dot-df-rune-pillar",
+      "path": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/rune-pillar-4x.png",
+      "name": "古石符文柱",
+      "sourceSha256": "c9d11e2312d70c3a0592fbc7fadfacc629cba71b868d1c2cd432616796790754",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 12,
+      "id": "dot-df-floor-lever",
+      "path": "art-source/scene-kit-v1/dot-dungeon-fixtures-v2/floor-lever-4x.png",
+      "name": "石座机关拉杆",
+      "sourceSha256": "37c6d125e9be0a72623b608644ab9af514b5c86d95747fa49970e0e9c4e4e615",
+      "status": "FRONT_AXIS_REVIEW",
+      "axis": {
+        "value": 0.7578,
+        "ok": false,
+        "actual": [
+          21.8014
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "parallel": null,
+      "observedLandmarkLines": [
+        [
+          39,
+          184,
+          159,
+          232
+        ]
+      ],
+      "note": "地面机关基座为斜放；若作为正向格状地面机关须返工",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 13,
+      "id": "dot-fl-moss-monument",
+      "path": "art-source/scene-kit-v1/dot-forest-landmarks-v2/moss-monument-4x.png",
+      "name": "苔痕铭文古碑",
+      "sourceSha256": "f51a2386c46ba280a688552bddfd93b3a8e2c1db4023d371b7c579e6b15c7803",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 14,
+      "id": "dot-fl-broken-arch",
+      "path": "art-source/scene-kit-v1/dot-forest-landmarks-v2/broken-arch-4x.png",
+      "name": "残缺林地石拱",
+      "sourceSha256": "79e4fe56e6a2ca3abd70069938f3aa005b4f4c60d28c02b58f48feb8d1b00542",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 15,
+      "id": "dot-fl-hollow-stump",
+      "path": "art-source/scene-kit-v1/dot-forest-landmarks-v2/hollow-stump-4x.png",
+      "name": "根缠枯木桩",
+      "sourceSha256": "f4809a7d8b61a38aea73145f4b093f43da093d4a8a4592d31d3257ee894a19b7",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 16,
+      "id": "dot-fl-crystal-outcrop",
+      "path": "art-source/scene-kit-v1/dot-forest-landmarks-v2/crystal-outcrop-4x.png",
+      "name": "星矿晶簇岩",
+      "sourceSha256": "36a61665e5405c6686c64657ac00fbffe3da60be3fa84f43985ab8cb02aae545",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 17,
+      "id": "dot-mw-ore-minecart",
+      "path": "art-source/scene-kit-v1/dot-mining-workshop-v2/ore-minecart-4x.png",
+      "name": "载矿小车",
+      "sourceSha256": "572866a0fd3f8e39d86114252fe12d86856f0edcccbdafdaf7df9c33b65abd19",
+      "status": "DECLARED_ROTATED_FACING_REVIEW",
+      "axis": {
+        "value": 0.8929,
+        "ok": false,
+        "actual": [
+          8.547,
+          9.6375
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "parallel": {
+        "value": 0.9879,
+        "ok": true,
+        "actual": [
+          1.0906
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          29,
+          116,
+          202,
+          142
+        ],
+        [
+          29,
+          164,
+          188,
+          191
+        ]
+      ],
+      "note": "矿车现有候选明确front-right，平行性可检查，不把斜向本身判为透视不正",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 18,
+      "id": "dot-mw-ore-washing-trough",
+      "path": "art-source/scene-kit-v1/dot-mining-workshop-v2/ore-washing-trough-4x.png",
+      "name": "洗矿水槽",
+      "sourceSha256": "7c9aaf02da5a7c32b10c16f9db4feaf410ee8233698ad04ce98c33f65ccfe080",
+      "status": "DECLARED_ROTATED_FACING_REVIEW",
+      "axis": {
+        "value": 0.6435,
+        "ok": false,
+        "actual": [
+          31.7742,
+          32.0871
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "parallel": {
+        "value": 0.9965,
+        "ok": true,
+        "actual": [
+          0.3129
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          24,
+          125,
+          158,
+          42
+        ],
+        [
+          99,
+          151,
+          225,
+          72
+        ]
+      ],
+      "note": "长水槽是斜向，正向河道/墙衔接须另外标准化",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 19,
+      "id": "dot-mw-wooden-crank-winch",
+      "path": "art-source/scene-kit-v1/dot-mining-workshop-v2/wooden-crank-winch-4x.png",
+      "name": "木架绞盘",
+      "sourceSha256": "cf036ec8695a2972e516c06e7ebfbd4c58b09e9ba5a268ea8ad5484866dbe639",
+      "status": "FRONT_AXIS_REVIEW",
+      "axis": {
+        "value": 0.8927,
+        "ok": false,
+        "actual": [
+          9.6599,
+          5.985
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "parallel": {
+        "value": 0.9592,
+        "ok": false,
+        "actual": [
+          3.6749
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "observedLandmarkLines": [
+        [
+          54,
+          77,
+          148,
+          93
+        ],
+        [
+          30,
+          207,
+          154,
+          220
+        ]
+      ],
+      "note": "绞盘同向边斜率可能不一致，待同机位核对",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 20,
+      "id": "dot-mw-ore-sorting-sieve",
+      "path": "art-source/scene-kit-v1/dot-mining-workshop-v2/ore-sorting-sieve-4x.png",
+      "name": "矿石筛台",
+      "sourceSha256": "91754a1523d23d4562bc97997fde1c50639ff8840fe1d45d985a699e5798443d",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0,
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          52,
+          84,
+          202,
+          84
+        ],
+        [
+          36,
+          152,
+          220,
+          152
+        ]
+      ],
+      "note": "正向筛台对照",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 21,
+      "id": "dot-rs-split-rail-fence",
+      "path": "art-source/scene-kit-v1/dot-roadside-structure-v2/split-rail-fence-4x.png",
+      "name": "栗木横栏",
+      "sourceSha256": "48b27528558486a1704de735d413b84e3111ad9ad7b47afdc53fa5dae97305f9",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0,
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          43,
+          140,
+          210,
+          140
+        ],
+        [
+          45,
+          179,
+          210,
+          179
+        ]
+      ],
+      "note": "两柱固定端水平，杆体自然弯曲不强制直线",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 22,
+      "id": "dot-rs-moss-stone-wall",
+      "path": "art-source/scene-kit-v1/dot-roadside-structure-v2/moss-stone-wall-4x.png",
+      "name": "苔纹石墙",
+      "sourceSha256": "6c3ce05fef01e043cac2103dbfe5c7188c68956036271f8e1066a276a94e7124",
+      "status": "DECLARED_ROTATED_FACING_REVIEW",
+      "axis": {
+        "value": 0.8417,
+        "ok": false,
+        "actual": [
+          14.1751,
+          14.2456
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "parallel": {
+        "value": 0.9992,
+        "ok": true,
+        "actual": [
+          0.0705
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          26,
+          158,
+          220,
+          109
+        ],
+        [
+          29,
+          207,
+          222,
+          158
+        ]
+      ],
+      "note": "可用合法斜向石墙，禁止作为未声明正轴拼接墙",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 23,
+      "id": "dot-rs-plank-footbridge",
+      "path": "art-source/scene-kit-v1/dot-roadside-structure-v2/plank-footbridge-4x.png",
+      "name": "栈木小桥",
+      "sourceSha256": "a18e5eb7604857c292d9a0ad958e50cd1535c75df7a210dd074aa76807e062be",
+      "status": "DECLARED_ROTATED_FACING_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 24,
+      "id": "dot-rs-bell-shrine",
+      "path": "art-source/scene-kit-v1/dot-roadside-structure-v2/bell-shrine-4x.png",
+      "name": "路畔铜铃祠",
+      "sourceSha256": "fd5a6ce9c67df7aa7ec026a18c64145723773e97bbfe54936c15bb1a349eb9ac",
+      "status": "FRONT_AXIS_REVIEW",
+      "axis": {
+        "value": 0.9141,
+        "ok": false,
+        "actual": [
+          5.2624,
+          7.7336
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "parallel": {
+        "value": 0.8556,
+        "ok": false,
+        "actual": [
+          12.996
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "observedLandmarkLines": [
+        [
+          91,
+          24,
+          167,
+          17
+        ],
+        [
+          73,
+          101,
+          154,
+          112
+        ]
+      ],
+      "note": "固定屋顶和横梁存在明显斜向或不同轴，优先复核，与原凉亭同类",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 25,
+      "id": "dot-tp-scribe-kit",
+      "path": "art-source/scene-kit-v1/dot-tabletop-props-v2/scribe-kit-4x.png",
+      "name": "书卷墨水托盘",
+      "sourceSha256": "c56c5fa479a3923d87b9bf0a6187101f51067692eeabddcd163eb2009f602b8f",
+      "status": "DECLARED_ROTATED_FACING_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 26,
+      "id": "dot-tp-potion-rack",
+      "path": "art-source/scene-kit-v1/dot-tabletop-props-v2/potion-rack-4x.png",
+      "name": "三色药瓶托架",
+      "sourceSha256": "787cf31dbf6a15136e4f956ea55a9171a72a1b639d0fcf402e30a8b905a92932",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0,
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          33,
+          175,
+          223,
+          175
+        ],
+        [
+          30,
+          204,
+          226,
+          204
+        ]
+      ],
+      "note": "正向托架对照",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 27,
+      "id": "dot-tp-bread-honey",
+      "path": "art-source/scene-kit-v1/dot-tabletop-props-v2/bread-honey-4x.png",
+      "name": "面包蜂蜜托盘",
+      "sourceSha256": "a4f14c95eef2a616eb9ce3a74695e4a3826a46ec1205d386157c645b82e95dc2",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 28,
+      "id": "dot-tp-tea-service",
+      "path": "art-source/scene-kit-v1/dot-tabletop-props-v2/tea-service-4x.png",
+      "name": "花纹瓷茶具",
+      "sourceSha256": "1af0d7b57e86ff54ec16e2fd99d2255ec9d697ea4b950199c221afc412efc09f",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 29,
+      "id": "dot-tg-carved-fountain",
+      "path": "art-source/scene-kit-v1/dot-town-garden-v2/carved-fountain-4x.png",
+      "name": "雕花石泉",
+      "sourceSha256": "2ec2ebdb4edbed65a88a895fa25d60c14d18d358ba3fe831d4db4d0a6a71d5fd",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 30,
+      "id": "dot-tg-floral-planter",
+      "path": "art-source/scene-kit-v1/dot-town-garden-v2/floral-planter-4x.png",
+      "name": "雕木花箱",
+      "sourceSha256": "69d61cd1f7af7a739154c11402065046a6dcbf2dad63771bfa60acb85f0b63e6",
+      "status": "DECLARED_ROTATED_FACING_REVIEW",
+      "axis": {
+        "value": 0.8851,
+        "ok": false,
+        "actual": [
+          8.9726,
+          10.3416
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "parallel": {
+        "value": 0.9848,
+        "ok": true,
+        "actual": [
+          1.369
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          26,
+          139,
+          178,
+          163
+        ],
+        [
+          38,
+          188,
+          175,
+          213
+        ]
+      ],
+      "note": "斜向花箱可声明朝向，不能冒充正面靠墙花箱",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 31,
+      "id": "dot-tg-brass-sundial",
+      "path": "art-source/scene-kit-v1/dot-town-garden-v2/brass-sundial-4x.png",
+      "name": "黄铜日晷",
+      "sourceSha256": "88b723e26bdef7530e6920fb1887c7fe2a06da5a3de763d8b70737b3492790d8",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 32,
+      "id": "dot-tg-songbird-post",
+      "path": "art-source/scene-kit-v1/dot-town-garden-v2/songbird-post-4x.png",
+      "name": "红瓦鸟舍",
+      "sourceSha256": "1b2872a6c167683e8cffcf7c9cb63b60798e49f95ed553f347fc6293dae26bc4",
+      "status": "DECLARED_ROTATED_FACING_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 33,
+      "id": "dot-ts-stone-stairs",
+      "path": "art-source/scene-kit-v1/dot-travel-structures-v2/stone-stairs-4x.png",
+      "name": "苔石阶",
+      "sourceSha256": "31e7c0ba7ba46a5fbf22515eec5e5f5c84e114299ebf2900fb494704a1885ba4",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0,
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          79,
+          129,
+          180,
+          129
+        ],
+        [
+          47,
+          213,
+          208,
+          213
+        ]
+      ],
+      "note": "正向踏步",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 34,
+      "id": "dot-ts-iron-garden-gate",
+      "path": "art-source/scene-kit-v1/dot-travel-structures-v2/iron-garden-gate-4x.png",
+      "name": "铁艺庭门",
+      "sourceSha256": "e322f0e430323f8d5508719d9c25bd8c490640e23b39786c22840eb28630494e",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0,
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          52,
+          91,
+          202,
+          91
+        ],
+        [
+          45,
+          217,
+          212,
+          217
+        ]
+      ],
+      "note": "固定左右门柱对应水平；开门扇旋转自身允许斜向",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 35,
+      "id": "dot-ts-wayfarer-shelter",
+      "path": "art-source/scene-kit-v1/dot-travel-structures-v2/wayfarer-shelter-4x.png",
+      "name": "旅人歇亭",
+      "sourceSha256": "58f8160ec4227c12a4b53e860163860423615f155a873e342acfdd7b87e2bd47",
+      "status": "LEGACY_REPLACEMENT_CANDIDATE",
+      "axis": {
+        "value": 0.893,
+        "ok": false,
+        "actual": [
+          9.6282,
+          1.9749
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "parallel": {
+        "value": 0.915,
+        "ok": false,
+        "actual": [
+          7.6532
+        ],
+        "limit": "≤3°",
+        "fix": "按标准图对应边复核投影斜率"
+      },
+      "observedLandmarkLines": [
+        [
+          72,
+          58,
+          184,
+          39
+        ],
+        [
+          25,
+          114,
+          141,
+          110
+        ]
+      ],
+      "note": "旧凉亭已被用户指出偏航，正交V2替代候选",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 36,
+      "id": "dot-ts-mill-waterwheel",
+      "path": "art-source/scene-kit-v1/dot-travel-structures-v2/mill-waterwheel-4x.png",
+      "name": "木轴水轮",
+      "sourceSha256": "30a53039d5b9db9351b5ad6dcf188f12d8cec6654bf23f10f706b11d7f1fceae",
+      "status": "LEGACY_REPLACEMENT_CANDIDATE",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "新正交样板另候选，不删除历史图",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 37,
+      "id": "dot-vs-herb-rack",
+      "path": "art-source/scene-kit-v1/dot-village-supply-v2/herb-rack-4x.png",
+      "name": "药草晾晒架",
+      "sourceSha256": "965295b7251f8bf9873f5a80983a361a0452d36779814b4a6cfcad113e14a293",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 0.9893,
+        "ok": true,
+        "actual": [
+          0,
+          0.9656
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 0.9893,
+        "ok": true,
+        "actual": [
+          0.9656
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          54,
+          31,
+          203,
+          31
+        ],
+        [
+          40,
+          217,
+          218,
+          220
+        ]
+      ],
+      "note": "支架同向近水平，布料自然垂曲",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 38,
+      "id": "dot-vs-supply-cart",
+      "path": "art-source/scene-kit-v1/dot-village-supply-v2/supply-cart-4x.png",
+      "name": "村落补给木车",
+      "sourceSha256": "57c2044b6d3da4c7f09f679eb304b0e613402c019c5a18b140e5560503e1860f",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0,
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          50,
+          126,
+          218,
+          126
+        ],
+        [
+          50,
+          177,
+          216,
+          177
+        ]
+      ],
+      "note": "手推车侧向水平对照",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 39,
+      "id": "dot-vs-prayer-stone",
+      "path": "art-source/scene-kit-v1/dot-village-supply-v2/prayer-stone-4x.png",
+      "name": "乡野祈愿石台",
+      "sourceSha256": "4f62a2a068cce566840a1ac459350c6df20b031ac4271d6cb368d3f3ffedf5c3",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 40,
+      "id": "dot-vs-apple-baskets",
+      "path": "art-source/scene-kit-v1/dot-village-supply-v2/apple-baskets-4x.png",
+      "name": "丰收藤编篮",
+      "sourceSha256": "f9d8aa43277b7e6d0503b1949217fd5e7e096854b6c9e08e411f277421215ee0",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 41,
+      "id": "dot-wh-guild-notice",
+      "path": "art-source/scene-kit-v1/dot-wall-hangings-v2/guild-notice-4x.png",
+      "name": "公会告示板",
+      "sourceSha256": "4f74de466a2baab6eba53e83874ea32c049e1804b0a3a73f0b6c618945ecde72",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0,
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          22,
+          80,
+          232,
+          80
+        ],
+        [
+          25,
+          172,
+          231,
+          172
+        ]
+      ],
+      "note": "墙挂告示板正向",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 42,
+      "id": "dot-wh-herb-garland",
+      "path": "art-source/scene-kit-v1/dot-wall-hangings-v2/herb-garland-4x.png",
+      "name": "悬挂药草束",
+      "sourceSha256": "418ff79111e1c000e42aecd66d465371f3acebc3f8474426b62501aa43126b1c",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": null,
+      "observedLandmarkLines": [
+        [
+          31,
+          48,
+          224,
+          48
+        ]
+      ],
+      "note": "两端固定挂点水平，柔性绳带不要求直",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 43,
+      "id": "dot-wh-scribe-scroll",
+      "path": "art-source/scene-kit-v1/dot-wall-hangings-v2/scribe-scroll-4x.png",
+      "name": "卷轴展示架",
+      "sourceSha256": "c98c061d25948a1345fb8ff1cb88070d56620732dfd1ebac3643be33f162af43",
+      "status": "ANNOTATED_FRONT_AXIS_CANDIDATE",
+      "axis": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0,
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "parallel": {
+        "value": 1,
+        "ok": true,
+        "actual": [
+          0
+        ],
+        "limit": "≤3°"
+      },
+      "observedLandmarkLines": [
+        [
+          45,
+          93,
+          210,
+          93
+        ],
+        [
+          57,
+          214,
+          196,
+          214
+        ]
+      ],
+      "note": "卷轴端横向",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 44,
+      "id": "dot-wh-brass-lantern",
+      "path": "art-source/scene-kit-v1/dot-wall-hangings-v2/brass-lantern-4x.png",
+      "name": "黄铜吊灯",
+      "sourceSha256": "ff70232c77dd70c894fbae1e6737e0f27651db303662a18ae9c379512e360ff9",
+      "status": "MOUNT_ORIENTATION_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 45,
+      "id": "dot-we-redcap-cluster",
+      "path": "art-source/scene-kit-v1/dot-wild-ecology-v2/redcap-cluster-4x.png",
+      "name": "胭脂菌簇",
+      "sourceSha256": "8947cdcf97de3727bcd95bee7c88252b265931097a2cc5ee4ded88b6e6d0349e",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 46,
+      "id": "dot-we-moonbell-flowers",
+      "path": "art-source/scene-kit-v1/dot-wild-ecology-v2/moonbell-flowers-4x.png",
+      "name": "蓝月铃花",
+      "sourceSha256": "c28a22b5e691221094303426866cf4cd65d8208dbe95baf403d63f953df7fe91",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 47,
+      "id": "dot-we-cattail-reeds",
+      "path": "art-source/scene-kit-v1/dot-wild-ecology-v2/cattail-reeds-4x.png",
+      "name": "河岸香蒲",
+      "sourceSha256": "189d0fee51d5b3dff8592bb6eb85fdaf2bfdde6b5e96c90a2415364cceb4107d",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    },
+    {
+      "i": 48,
+      "id": "dot-we-moss-fallen-log",
+      "path": "art-source/scene-kit-v1/dot-wild-ecology-v2/moss-fallen-log-4x.png",
+      "name": "苔藓倒木",
+      "sourceSha256": "4fc5e7cc81225625ef4ee3bb3e4d8dd29eeea4a0b8c26465901e92405772fae3",
+      "status": "FREE_FORM_OR_SYMMETRY_CONTEXT_REVIEW",
+      "axis": null,
+      "parallel": null,
+      "observedLandmarkLines": null,
+      "note": "缺可核对轴或需同场实景/朝向证据，非正式通过",
+      "formalStatus": "PENDING"
+    }
+  ]
+}
