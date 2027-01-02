@@ -1,0 +1,84 @@
+import {createHash} from 'node:crypto';
+
+import test from 'node:test';import assert from 'node:assert/strict';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,symlinkSync} from 'node:fs';import {tmpdir} from 'node:os';import {join,dirname} from 'node:path';
+import {diagnosticRepository,diagnosticFiles} from './quality-diagnostics.mjs';
+const path='chapter-one/A-sixth-modular-focus-atoms/preview/equipment-visual-quality.json';
+const data={schema:'equipment-visual-structural-v1',count:1,rows:[{id:'example',structuralScore:100,status:'OBSERVED',socket:true,pairs:4,failedPairs:0}]};
+function fixture(){const root=mkdtempSync(join(tmpdir(),'v2-diagnostics-'));const file=join(root,path);mkdirSync(dirname(file),{recursive:true});writeFileSync(file,JSON.stringify(data));return {root,file,clean:()=>rmSync(root,{recursive:true,force:true})};}
+test('known reports show explicitly scoped structural scores only',()=>{const f=fixture();try{const r=diagnosticRepository(f.root);assert.equal(r.list().length,1);assert.equal(r.detail('equipment').rows[0].score,100);assert.equal(r.detail('equipment').rows[0].status,'OBSERVED');assert.equal(r.detail('terrain'),null);assert.equal(r.report('../secret'),null);}finally{f.clean()}});
+test('invalid schema, symlink or invalid score refused',()=>{const f=fixture();try{const r=diagnosticRepository(f.root);writeFileSync(f.file,JSON.stringify({...data,count:2}));assert.equal(r.list().length,0);writeFileSync(f.file,JSON.stringify({...data,rows:[{...data.rows[0],structuralScore:101}]}));assert.equal(r.list().length,0);rmSync(f.file);const outside=join(f.root,'private.json');writeFileSync(outside,JSON.stringify(data));symlinkSync(outside,f.file);assert.equal(r.list().length,0);}finally{f.clean()}});
+test('diagnostic routes accept fixed identifiers, not traversal',()=>{const f=fixture();try{const serve=diagnosticFiles(diagnosticRepository(f.root));const res={writeHead:(s)=>res.s=s,end:b=>res.b=b};assert.equal(serve('/quality-diagnostics',res),true);assert.equal(res.s,200);assert.equal(serve('/quality-diagnostics/equipment/summary',res),true);assert.equal(res.s,200);assert.equal(serve('/quality-diagnostics/terrain/report',res),true);assert.equal(res.s,404);assert.equal(serve('/quality-diagnostics/../report',res),false);}finally{f.clean()}});
+
+test('scene prop structure and separately measured shadow score are exposed without approval',()=>{const f=fixture();try{
+const file=join(f.root,'scene-kit-v1/dot-prop-edge-repair-v2/preview/prop-library-quality.json');mkdirSync(dirname(file),{recursive:true});writeFileSync(file,JSON.stringify({schema:'scene-prop-structural-v1',count:2,rows:[{id:'prop',structuralScore:90,status:'FAIL',alphaIoU:99.12,shadow:{structuralScore:100,status:'OBSERVED'}},{id:'wall',structuralScore:100,status:'OBSERVED',alphaIoU:99.12,shadow:{structuralScore:null,status:'NOT_APPLICABLE'}}]}));
+const r=diagnosticRepository(f.root);assert.equal(r.detail('props').rows[0].status,'FAIL');assert.equal(r.detail('props').rows[0].score,90);assert.match(r.detail('props').rows[0].summary,/99.12% · 阴影 100/);assert.equal(r.detail('props').failed,1);assert.match(r.detail('props').rows[1].summary,/无地面阴影/);
+}finally{f.clean()}});
+
+test('context-only VFX supplement cannot replace or inflate structural status',()=>{const f=fixture();try{
+const a=join(f.root,'chapter-one/A-vfx-benchmark-v2/preview/native-vfx-quality.json'),b=join(f.root,'chapter-one/A-vfx-context-benchmark-v2/preview/context-quality.json');mkdirSync(dirname(a),{recursive:true});mkdirSync(dirname(b),{recursive:true});writeFileSync(a,JSON.stringify({schema:'vfx-native-candidate-structural-v1',count:1,effects:[{id:'shadow-rift',score:100,status:'OBSERVED',groups:[{count:25}]}]}));
+const groups=['shadow-rift','holy-descent','legend-loot'].flatMap(effect=>['goblin-dark-floor','tower-bright-floor'].flatMap(context=>[844,568].map(width=>({effect,context,width,status:'REVIEW_ONLY',activeFrames:20,weakReviewFrames:3}))));
+writeFileSync(b,JSON.stringify({schema:'vfx-context-candidate-review-v1',contract:{candidateOnly:true},count:3,groups,allOutsideUnchanged:true}));const r=diagnosticRepository(f.root),d=r.detail('vfx');assert.equal(d.rows[0].score,100);assert.equal(d.rows[0].status,'OBSERVED');assert.match(d.rows[0].summary,/场景审阅（不计分）：暗底3\/20，亮底3\/20/);assert.equal(d.contextUrl,'/quality-diagnostics/vfx/context-report');
+const serve=diagnosticFiles(r),res={writeHead:s=>res.s=s,end:b=>res.b=b};assert.equal(serve('/quality-diagnostics/vfx/context-report',res),true);assert.equal(res.s,200);assert.equal(serve('/quality-diagnostics/props/context-report',res),false);
+writeFileSync(b,JSON.stringify({schema:'vfx-context-candidate-review-v1',contract:{candidateOnly:false},count:3,groups,allOutsideUnchanged:true}));assert.equal(r.detail('vfx').contextUrl,null);assert.equal(r.contextReport(),null);
+}finally{f.clean()}});
+
+test('default bow supplemental control must not inflate candidate coverage',()=>{const f=fixture();try{
+const path=join(f.root,'chapter-one/A-equipment-benchmark-v2/preview/bow-default-visual-control.json');mkdirSync(dirname(path),{recursive:true});const data={schema:'bow-default-visual-control-v1',defaultControl:'OBSERVED',candidate:{status:'NOT_COVERED',sourceGuardObserved:true},count:144,rows:Array.from({length:144},()=>({})),observedOverlayContributions:144};writeFileSync(path,JSON.stringify(data));
+const r=diagnosticRepository(f.root),a=r.detail('equipment');assert.equal(a.total,1);assert.equal(a.bowCandidateStatus,'NOT_COVERED');assert.equal(a.bowControlUrl,'/quality-diagnostics/equipment/bow-control-report');
+const serve=diagnosticFiles(r),res={writeHead:s=>res.s=s,end:b=>res.b=b};assert.equal(serve('/quality-diagnostics/equipment/bow-control-report',res),true);assert.equal(res.s,200);assert.equal(serve('/quality-diagnostics/vfx/bow-control-report',res),false);
+writeFileSync(path,JSON.stringify({...data,candidate:{status:'OBSERVED',sourceGuardObserved:true}}));assert.equal(r.defaultBowReport(),null);
+}finally{f.clean()}});
+test('new village aggregate preserves every old measured row and refuses altered history',()=>{
+ const f=fixture();try{
+ const a=join(f.root,'scene-kit-v1/dot-prop-edge-repair-v2/preview/prop-library-quality.json'),b=join(f.root,'scene-kit-v1/dot-village-supply-v2/preview/aggregate-quality.json');
+ mkdirSync(dirname(a),{recursive:true});mkdirSync(dirname(b),{recursive:true});
+ const row={structuralScore:100,status:'OBSERVED',alphaIoU:99.12,shadow:{structuralScore:100,status:'OBSERVED'}};
+ const old={schema:'scene-prop-structural-v1',count:28,rows:Array.from({length:28},(_,i)=>({...row,id:'old-'+i}))};
+ old.rows[0].status='FAIL';old.rows[0].structuralScore=75;
+ const encoded=JSON.stringify(old);writeFileSync(a,encoded);
+ const extra={...old,count:32,distinctOriginals:30,addedRows:4,priorRowsSha256:createHash('sha256').update(encoded).digest('hex'),rows:[...old.rows,...Array.from({length:4},(_,i)=>({...row,id:'new-'+i,sourceBatch:'dot-village-supply-v2'}))]};
+ writeFileSync(b,JSON.stringify(extra));const r=diagnosticRepository(f.root);assert.equal(r.detail('props').total,32);assert.equal(r.detail('props').failed,1);assert.equal(r.detail('props').rows[0].score,75);
+ extra.rows[0]={...row,id:'old-0'};writeFileSync(b,JSON.stringify(extra));assert.equal(r.detail('props').total,28);assert.equal(r.detail('props').failed,1);
+ }finally{f.clean();}
+});
+test('later prop batch cannot bypass or replace trusted prior batch',()=>{
+ const f=fixture();try{
+ const paths=['scene-kit-v1/dot-prop-edge-repair-v2/preview/prop-library-quality.json','scene-kit-v1/dot-village-supply-v2/preview/aggregate-quality.json','scene-kit-v1/dot-forest-landmarks-v2/preview/aggregate-quality.json','scene-kit-v1/dot-town-garden-v2/preview/aggregate-quality.json'].map(x=>join(f.root,x));paths.forEach(x=>mkdirSync(dirname(x),{recursive:true}));
+ const row={structuralScore:100,status:'OBSERVED',alphaIoU:99.12,shadow:{structuralScore:100,status:'OBSERVED'}},old={schema:'scene-prop-structural-v1',count:28,rows:Array.from({length:28},(_,i)=>({...row,id:'old-'+i}))};
+ old.rows[0].status='FAIL';old.rows[0].structuralScore=75;
+ const add=(a,batch)=>({...a,count:a.count+4,distinctOriginals:a.count+2,addedRows:4,priorRowsSha256:createHash('sha256').update(JSON.stringify(a)).digest('hex'),rows:[...a.rows,...Array.from({length:4},(_,i)=>({...row,id:batch+'-'+i,sourceBatch:batch}))]});
+ const village=add(old,'dot-village-supply-v2'),forest=add(village,'dot-forest-landmarks-v2'),garden=add(forest,'dot-town-garden-v2');
+ [old,village,forest,garden].forEach((x,i)=>writeFileSync(paths[i],JSON.stringify(x)));const r=diagnosticRepository(f.root);assert.equal(r.detail('props').total,40);assert.equal(r.detail('props').failed,1);
+ garden.rows[35]={...garden.rows[35],alphaIoU:96};writeFileSync(paths[3],JSON.stringify(garden));assert.equal(r.detail('props').total,36);
+ forest.rows[31]={...forest.rows[31],alphaIoU:96};writeFileSync(paths[2],JSON.stringify(forest));assert.equal(r.detail('props').total,32);
+ rmSync(paths[1]);assert.equal(r.detail('props').total,28);
+ }finally{f.clean();}
+});
+
+test('real new equipment candidate report preserves prior measured facts and pair groups',()=>{
+ const f=fixture();try{
+ const old=JSON.parse(readFileSync('art-source/'+path)),rel='chapter-one/A-tenth-modular-focus-atoms/preview/equipment-visual-quality.json',newer=JSON.parse(readFileSync('art-source/'+rel)),file=join(f.root,rel);mkdirSync(dirname(file),{recursive:true});
+ writeFileSync(f.file,JSON.stringify(old));writeFileSync(file,JSON.stringify(newer));
+ const r=diagnosticRepository(f.root);assert.equal(r.detail('equipment').total,32);assert.equal(r.detail('equipment').observed,32);
+ const summary=()=>r.detail('equipment').rows.find(a=>a.id==='emerald-astrolabe').summary;assert.match(summary(),/PENDING/);
+ const ar='chapter-one/A-tenth-modular-focus-atoms/preview/decorative-openings.json',aPath=join(f.root,ar),evidence=JSON.parse(readFileSync('art-source/'+ar));
+ writeFileSync(aPath,JSON.stringify(evidence));assert.match(summary(),/87.5%\/96.9%\/98.0%/);
+ evidence.rows[1].real[0].clear=0;writeFileSync(aPath,JSON.stringify(evidence));assert.match(summary(),/PENDING/);
+
+ const altered=structuredClone(newer);altered.rows.find(x=>x.id===old.rows[0].id).structuralScore=99;writeFileSync(file,JSON.stringify(altered));assert.equal(r.detail('equipment').total,28);
+ const missing=structuredClone(newer);missing.pairs=missing.pairs.filter(x=>x.top!==old.pairs[0].top||x.lower!==old.pairs[0].lower||x.density!==old.pairs[0].density);missing.pairCount=missing.pairs.length;writeFileSync(file,JSON.stringify(missing));assert.equal(r.detail('equipment').total,28);
+ }finally{f.clean();}
+});
+
+
+test('fountain water evidence is supplementary, requires actual direction and frozen-source identity',()=>{
+ const f=fixture();try{
+ const rel=['scene-kit-v1/dot-prop-edge-repair-v2/preview/prop-library-quality.json','scene-kit-v1/dot-village-supply-v2/preview/aggregate-quality.json','scene-kit-v1/dot-forest-landmarks-v2/preview/aggregate-quality.json','scene-kit-v1/dot-town-garden-v2/preview/aggregate-quality.json','scene-kit-v1/dot-town-garden-v2/carved-fountain-4x.png','chapter-one/A-garden-fountain-motion-v2/preview/native-quality.json','chapter-one/A-garden-fountain-motion-v2/preview/context-quality.json'];
+ for(const path of rel){const dest=join(f.root,path);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,readFileSync('art-source/'+path));}
+ const r=diagnosticRepository(f.root),row=()=>r.detail('props').rows.find(x=>x.id==='dot-tg-carved-fountain');
+ assert.equal(r.detail('props').total,40);assert.equal(row().score,100);assert.match(row().summary,/48帧/);
+ const report=JSON.parse(readFileSync('art-source/'+rel[5]));report.direction.actual[0].downMse=report.direction.actual[0].upMse+1;writeFileSync(join(f.root,rel[5]),JSON.stringify(report));assert.match(row().summary,/PENDING/);assert.equal(row().score,100);
+ writeFileSync(join(f.root,rel[5]),readFileSync('art-source/'+rel[5]));writeFileSync(join(f.root,rel[4]),'unrelated');assert.match(row().summary,/PENDING/);
+ }finally{f.clean();}
+});

@@ -1,0 +1,6786 @@
+{
+  "schema": "atom-profile-gate-v1",
+  "status": "CANDIDATE_COMPLETE",
+  "referenceDigest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+  "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+  "required": [
+    {
+      "profile": "quick",
+      "bodyScope": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "profile": "batch",
+      "bodyScope": [
+        "male",
+        "female",
+        "sturdy"
+      ]
+    },
+    {
+      "profile": "full",
+      "bodyScope": [
+        "male",
+        "female",
+        "sturdy"
+      ]
+    }
+  ],
+  "absent": [],
+  "assetCount": 186,
+  "candidateEligible": 186,
+  "formalAccepted": 0,
+  "assets": [
+    {
+      "id": "coat/adventurer-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 94.47,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.97,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.97,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dawn",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 94.23,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.92,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.92,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-aila-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.7,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.65,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.65,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-balo-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.5,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.57,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.57,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-creek_bridgekeeper-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.39,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.6,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.6,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-evelyn-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.29,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.36,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.36,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-farmer-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.5,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.57,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.57,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-forest_hunter-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.16,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.2,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.2,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-geln-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.83,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-lily-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.26,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.66,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.66,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-pip-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.83,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.98,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.98,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-portal_bookbinder-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.63,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.88,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.88,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-ranger-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.51,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.71,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.71,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-rena-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.16,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.91,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.91,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-reuse-moon-blouse",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.79,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-reuse-trail-vest",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.39,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.39,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-rosa-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.95,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.93,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.93,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-south_keeper-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.07,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.28,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.28,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-tiya-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.77,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.53,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.53,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-vera-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.73,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.48,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.48,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/dot-xiaoluo-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.68,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.71,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.71,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/ember-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 94.24,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 94.31,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 94.31,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/forest",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.34,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.94,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.94,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/forest-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.28,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.28,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/guard-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.39,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.32,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.32,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/guild",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.34,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.94,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.94,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/hunter-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.79,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.56,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.56,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/mage-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.96,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.49,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.49,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/mira",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.64,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.28,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.6,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/moon-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.56,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.56,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/roland",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 94.96,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.17,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 94.19,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/ruin-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.53,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.3,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.3,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/shirt-forest",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.4,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.4,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/shirt-umber",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.4,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.4,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/shirt-violet",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.4,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.4,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/shirt-wine",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.4,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.4,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/silver-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.8,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.8,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.8,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/smith-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.72,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.44,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.44,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/starlight-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.07,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.15,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.15,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/traveler-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.4,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.09,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.09,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/umber",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.34,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.94,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.94,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/violet",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.34,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.94,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.94,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/wine",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.34,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.94,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.94,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/zip-forest-scout-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/zip-market-perfumer-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.23,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.26,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.26,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/zip-portal-keeper-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.61,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.77,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.77,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/zip-tavern-singer-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.66,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.65,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.65,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "coat/zip-tower-scribe-coat",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dawn",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.72,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.72,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.72,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-aila-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.34,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.89,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.89,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-bain-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.39,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.39,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.39,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-balo-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.88,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.85,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.85,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-creek_bridgekeeper-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.88,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.86,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.86,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-farmer-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.71,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.71,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.71,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-forest_hunter-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.88,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.85,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.85,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-geln-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.71,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.71,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.71,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-lily-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.88,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.8,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.8,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-nico-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.68,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.67,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.67,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-pip-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.84,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-portal_bookbinder-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.65,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.67,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.67,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-ranger-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.98,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-river_netmender-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.49,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.49,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.49,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-rosa-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.85,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.78,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.78,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-south_keeper-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.65,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.67,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.67,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-tiya-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.85,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-tom-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.51,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.51,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.51,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/dot-vera-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.85,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/mira",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.97,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.97,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/zip-forest-scout-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.97,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.97,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/zip-market-perfumer-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.93,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.88,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.88,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/zip-portal-keeper-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.88,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.87,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.87,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/zip-tavern-singer-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.45,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.36,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.36,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "face/zip-tower-scribe-face",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.69,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.66,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.66,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/bob",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dawn",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.5,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.5,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.5,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-aila-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 94.86,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.01,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.01,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-bain-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.84,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.85,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.85,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-balo-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 91.87,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 92.95,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 92.95,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-creek_bridgekeeper-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.86,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.86,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-farmer-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.63,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.78,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.78,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-forest_hunter-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-geln-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.24,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.41,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.41,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-lily-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.05,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.05,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.05,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-nico-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.1,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.16,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.16,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-pip-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 92.23,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 92.79,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 92.79,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-portal_bookbinder-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.56,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.57,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.57,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-ranger-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.71,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.8,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.8,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-river_netmender-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 92.62,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 92.72,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 92.72,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-rosa-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.67,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.79,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.79,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-south_keeper-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.85,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.91,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.91,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-tiya-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.97,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.97,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.97,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-tom-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.37,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.44,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.44,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/dot-vera-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.04,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.92,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.92,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/forest",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/mira",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.96,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.96,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.96,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/navy",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/umber",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/violet",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/wine",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/zip-forest-scout-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.83,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.84,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.84,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/zip-market-perfumer-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.46,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.65,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.65,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/zip-portal-keeper-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 93.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/zip-tavern-singer-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.95,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.25,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.25,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hair/zip-tower-scribe-hair",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hat/artificer-goggles",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.96,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.88,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.88,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hat/dot-reuse-starfall-mage",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.95,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.96,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.96,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hat/guild",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 93.22,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.38,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.38,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hat/mira",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.48,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.51,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.51,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hat/ridgeguard-helm",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.39,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.56,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.56,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hat/roland",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.76,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.55,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.57,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hat/starfall-mage",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.95,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.96,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.96,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "hat/wayfarer-turban",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.78,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/dawn",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.59,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.22,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.22,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/dot-balo-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.18,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.7,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.7,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/dot-farmer-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 93.68,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 94.51,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 94.51,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/dot-forest_hunter-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.18,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/dot-geln-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 94.83,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.33,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.33,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/dot-pip-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.53,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.83,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.83,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/dot-ranger-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.69,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.19,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.19,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/dot-rena-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.54,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.54,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/dot-reuse-moon-boots",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.24,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.87,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.87,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/dot-reuse-trail-boots",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 94.49,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.26,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.26,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/dot-xiaoluo-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.06,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.38,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.38,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/guild",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.63,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.09,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.09,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/mira",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.72,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.95,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.95,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/roland",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 94.62,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/zip-forest-scout-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.29,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.06,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.06,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/zip-market-perfumer-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.77,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.68,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.68,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/zip-portal-keeper-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 92.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.05,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.05,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/zip-tavern-singer-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.67,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.09,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.09,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "shoes/zip-tower-scribe-shoes",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.05,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.44,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.44,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-aila-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-balo-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-creek_bridgekeeper-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-evelyn-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-farmer-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.19,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.12,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.12,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-forest_hunter-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.58,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.58,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.58,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-geln-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-lily-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.93,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.77,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.77,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-pip-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.26,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.7,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.7,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-portal_bookbinder-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.93,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.95,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.95,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-ranger-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.93,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.93,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.93,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-rena-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-reuse-moon-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.49,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.59,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.59,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-reuse-trail-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-rosa-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.93,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.95,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.95,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-south_keeper-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-tiya-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.58,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.47,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.47,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-vera-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/dot-xiaoluo-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.93,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.77,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.77,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/forest",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/guild",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/mira",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.25,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.75,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.75,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/roland",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/umber",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/violet",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/wine",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/zip-forest-scout-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/zip-market-perfumer-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/zip-tavern-singer-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "skirt/zip-tower-scribe-skirt",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 100,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/adventurer-trousers",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.15,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.81,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/dawn",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.54,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.34,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.34,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/dot-balo-socks",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.8,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.99,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/dot-farmer-socks",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.62,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.94,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.94,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/dot-forest_hunter-socks",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.18,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.42,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.42,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/dot-geln-socks",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.65,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.89,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.89,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/dot-pip-socks",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.79,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.2,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.2,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/dot-ranger-socks",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.79,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.22,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.22,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/ember-trousers",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 94.63,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 94.26,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 94.26,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/forest-trousers",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.26,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.55,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.55,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/guard-trousers",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.23,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 94.38,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 94.38,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/hunter-trousers",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.69,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.34,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.34,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/mage-trousers",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 94.32,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.91,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.91,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/moon-trousers",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 94.28,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.89,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 93.89,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/navy",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 92.79,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 92.24,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 92.24,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/roland",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 99.36,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.37,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 99.37,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/ruin-trousers",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.21,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.82,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/silver-trousers",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.5,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.06,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.06,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/smith-trousers",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 96.73,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.69,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 96.69,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/starlight-trousers",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.16,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 94.44,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 94.44,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/traveler-trousers",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.98,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.78,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.78,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/zip-forest-scout-socks",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 93.37,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 92.55,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 92.55,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/zip-market-perfumer-socks",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 97.85,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.6,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 97.6,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/zip-portal-keeper-socks",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 95.86,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.52,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 95.52,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "socks/zip-tower-scribe-socks",
+      "candidateEligible": true,
+      "formal": false,
+      "hard": 0,
+      "failed": [],
+      "samples": [
+        {
+          "profileScope": "quick/[\"male\",\"female\"]",
+          "status": "PENDING",
+          "score": 98.5,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "batch/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.41,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        },
+        {
+          "profileScope": "full/[\"male\",\"female\",\"sturdy\"]",
+          "status": "PENDING",
+          "score": 98.41,
+          "hard": 0,
+          "coverage": 100,
+          "candidateEligible": true,
+          "formal": false
+        }
+      ]
+    }
+  ],
+  "note": "Strict intersection of explicit native profile/body scopes; no score average, no promotion without independently approved references. One stable byte-exact native target asset input fingerprint across all runs; legacy exit codes retained.",
+  "fingerprint": {
+    "digest": "e11459a14a2bed9d3077d274196e85c55362c59e7a82e006983e4caf1ca9fb31",
+    "files": 75
+  },
+  "runs": [
+    {
+      "name": "heads4-186-final-quick",
+      "scope": {
+        "profile": "quick",
+        "bodyScope": [
+          "male",
+          "female"
+        ]
+      },
+      "status": 1,
+      "elapsedMs": 17452.029083,
+      "assetCount": 186
+    },
+    {
+      "name": "heads4-186-final-batch",
+      "scope": {
+        "profile": "batch",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ]
+      },
+      "status": 1,
+      "elapsedMs": 54716.414625000005,
+      "assetCount": 186
+    },
+    {
+      "name": "heads4-186-final-full",
+      "scope": {
+        "profile": "full",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ]
+      },
+      "status": 1,
+      "elapsedMs": 133767.681917,
+      "assetCount": 186
+    }
+  ],
+  "legacyProcessExitCodes": [
+    1,
+    1,
+    1
+  ]
+}

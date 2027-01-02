@@ -1,0 +1,26 @@
+{
+  "scope": "exact same stored source, first/repeat, no cached result; actual static/native groups and prior frozen facts unchanged",
+  "seconds": [
+    16.16578525,
+    16.12897
+  ],
+  "gate": {
+    "status": "CANDIDATE_COMPLETE",
+    "errors": [],
+    "current": {
+      "parts": 32,
+      "pairs": 384,
+      "frames": 28416
+    },
+    "baseline": {
+      "parts": 28,
+      "pairs": 272,
+      "frames": 23040
+    },
+    "newParts": 4,
+    "newPairs": 112,
+    "newFrames": 5376,
+    "note": "Post-source candidate quality only; formal runtime and art approval are separate."
+  },
+  "allActualIoUMeasuresAndSourceHashesIdentical": true
+}

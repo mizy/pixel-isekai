@@ -1,0 +1,1901 @@
+{
+  "schema": "scene-production-readonly-v1",
+  "scope": "Already-prepared, explicitly declared ground prop batches; actual native fresh build and historical facts; no formal approval or source production.",
+  "gate": {
+    "status": "CANDIDATE_COMPLETE",
+    "count": 8,
+    "shadowSamples": 16,
+    "nativeLayouts": 8,
+    "elapsedMs": 2936.246917
+  },
+  "batches": [
+    {
+      "name": "dot-craft-furnishings-v2",
+      "gate": {
+        "status": "CANDIDATE_COMPLETE",
+        "errors": []
+      },
+      "rows": [
+        {
+          "id": "dot-craft-weaver-loom",
+          "mount": "ground",
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "fields": {
+            "dimensions": true,
+            "matte": true,
+            "anchored": true,
+            "registered": true,
+            "sourceNative": true
+          },
+          "alphaIoU": 99.63,
+          "anchorDelta": [
+            -0.5,
+            0
+          ],
+          "low": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.506103515625,
+            "opaque": 0.46728515625,
+            "edge": 0,
+            "bbox": [
+              8,
+              3,
+              55,
+              58
+            ]
+          },
+          "high": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.4799041748046875,
+            "opaque": 0.4683380126953125,
+            "edge": 0,
+            "bbox": [
+              8,
+              3,
+              55,
+              58
+            ]
+          },
+          "sourceSize": [
+            463,
+            543
+          ],
+          "shadow": {
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "samples": [
+              {
+                "id": "dot-craft-weaver-loom",
+                "density": 1,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 572,
+                  "mass": 31986,
+                  "centroid": [
+                    40.341024198086664,
+                    63.47008066028888
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 94,
+                  "visible": 543,
+                  "mass": 23828,
+                  "centroid": [
+                    31.634169884169886,
+                    56.99626489843881
+                  ]
+                },
+                "support": {
+                  "count": 46,
+                  "covered": 46,
+                  "coverage": 1
+                },
+                "delta": [
+                  8.706854313916779,
+                  6.473815761850069
+                ],
+                "direction": 10.734354753530438,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              },
+              {
+                "id": "dot-craft-weaver-loom",
+                "density": 4,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 9303,
+                  "mass": 31995.8125,
+                  "centroid": [
+                    40.33578490739999,
+                    63.46876617643324
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 99,
+                  "visible": 8705,
+                  "mass": 23843.5625,
+                  "centroid": [
+                    31.631314597493557,
+                    56.98811818965811
+                  ]
+                },
+                "support": {
+                  "count": 183,
+                  "covered": 183,
+                  "coverage": 1
+                },
+                "delta": [
+                  8.704470309906434,
+                  6.480647986775132
+                ],
+                "direction": 10.73750012070345,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              }
+            ]
+          }
+        },
+        {
+          "id": "dot-craft-merchant-scale-counter",
+          "mount": "ground",
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "fields": {
+            "dimensions": true,
+            "matte": true,
+            "anchored": true,
+            "registered": true,
+            "sourceNative": true
+          },
+          "alphaIoU": 99.58,
+          "anchorDelta": [
+            0,
+            0
+          ],
+          "low": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.552734375,
+            "opaque": 0.522705078125,
+            "edge": 0,
+            "bbox": [
+              3,
+              6,
+              61,
+              58
+            ]
+          },
+          "high": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.5298004150390625,
+            "opaque": 0.51837158203125,
+            "edge": 0,
+            "bbox": [
+              3,
+              6,
+              61,
+              58
+            ]
+          },
+          "sourceSize": [
+            538,
+            481
+          ],
+          "shadow": {
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "samples": [
+              {
+                "id": "dot-craft-merchant-scale-counter",
+                "density": 1,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 680,
+                  "mass": 39416,
+                  "centroid": [
+                    39.83367160543941,
+                    62.75073574183073
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 94,
+                  "visible": 655,
+                  "mass": 28618,
+                  "centroid": [
+                    32.044202949192815,
+                    56.99343070794605
+                  ]
+                },
+                "support": {
+                  "count": 56,
+                  "covered": 56,
+                  "coverage": 1
+                },
+                "delta": [
+                  7.789468656246598,
+                  5.757305033884684
+                ],
+                "direction": 9.579015539491339,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              },
+              {
+                "id": "dot-craft-merchant-scale-counter",
+                "density": 4,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 11018,
+                  "mass": 39427.5625,
+                  "centroid": [
+                    39.838495555932475,
+                    62.75313965801208
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 99,
+                  "visible": 10444,
+                  "mass": 28644.125,
+                  "centroid": [
+                    32.041627209768144,
+                    56.987926734539805
+                  ]
+                },
+                "support": {
+                  "count": 220,
+                  "covered": 220,
+                  "coverage": 1
+                },
+                "delta": [
+                  7.796868346164331,
+                  5.765212923472276
+                ],
+                "direction": 9.589839632763107,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              }
+            ]
+          }
+        },
+        {
+          "id": "dot-craft-ceramic-workbench",
+          "mount": "ground",
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "fields": {
+            "dimensions": true,
+            "matte": true,
+            "anchored": true,
+            "registered": true,
+            "sourceNative": true
+          },
+          "alphaIoU": 99.85,
+          "anchorDelta": [
+            0,
+            0
+          ],
+          "low": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.53271484375,
+            "opaque": 0.500732421875,
+            "edge": 0,
+            "bbox": [
+              3,
+              7,
+              61,
+              58
+            ]
+          },
+          "high": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.5105133056640625,
+            "opaque": 0.4996490478515625,
+            "edge": 0,
+            "bbox": [
+              3,
+              7,
+              61,
+              58
+            ]
+          },
+          "sourceSize": [
+            531,
+            467
+          ],
+          "shadow": {
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "samples": [
+              {
+                "id": "dot-craft-ceramic-workbench",
+                "density": 1,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 599,
+                  "mass": 32710,
+                  "centroid": [
+                    39.50198715988994,
+                    62.4276368083155
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 94,
+                  "visible": 650,
+                  "mass": 28397,
+                  "centroid": [
+                    32.203877170123604,
+                    56.993854984681484
+                  ]
+                },
+                "support": {
+                  "count": 55,
+                  "covered": 55,
+                  "coverage": 1
+                },
+                "delta": [
+                  7.298109989766338,
+                  5.433781823634014
+                ],
+                "direction": 9.002807038588879,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              },
+              {
+                "id": "dot-craft-ceramic-workbench",
+                "density": 4,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 9571,
+                  "mass": 32707.8125,
+                  "centroid": [
+                    39.49872712941289,
+                    62.430929393780154
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 99,
+                  "visible": 10355,
+                  "mass": 28401.0625,
+                  "centroid": [
+                    32.22950863414001,
+                    56.98889483668085
+                  ]
+                },
+                "support": {
+                  "count": 218,
+                  "covered": 218,
+                  "coverage": 1
+                },
+                "delta": [
+                  7.269218495272881,
+                  5.442034557099305
+                ],
+                "direction": 8.988213230710572,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              }
+            ]
+          }
+        },
+        {
+          "id": "dot-craft-reagent-cabinet",
+          "mount": "ground",
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "fields": {
+            "dimensions": true,
+            "matte": true,
+            "anchored": true,
+            "registered": true,
+            "sourceNative": true
+          },
+          "alphaIoU": 99.96,
+          "anchorDelta": [
+            0,
+            0
+          ],
+          "low": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.696533203125,
+            "opaque": 0.67578125,
+            "edge": 0,
+            "bbox": [
+              3,
+              1,
+              61,
+              58
+            ]
+          },
+          "high": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.6783447265625,
+            "opaque": 0.6687469482421875,
+            "edge": 0,
+            "bbox": [
+              3,
+              1,
+              61,
+              58
+            ]
+          },
+          "sourceSize": [
+            535,
+            527
+          ],
+          "shadow": {
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "samples": [
+              {
+                "id": "dot-craft-reagent-cabinet",
+                "density": 1,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 810,
+                  "mass": 50762,
+                  "centroid": [
+                    42.144773649580394,
+                    64.15842559394822
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 94,
+                  "visible": 688,
+                  "mass": 30196,
+                  "centroid": [
+                    32.008179891376344,
+                    56.992217512253276
+                  ]
+                },
+                "support": {
+                  "count": 58,
+                  "covered": 58,
+                  "coverage": 1
+                },
+                "delta": [
+                  10.13659375820405,
+                  7.166208081694947
+                ],
+                "direction": 12.234928514519652,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              },
+              {
+                "id": "dot-craft-reagent-cabinet",
+                "density": 4,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 13177,
+                  "mass": 50755.625,
+                  "centroid": [
+                    42.139321072787496,
+                    64.15668214114199
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 99,
+                  "visible": 11006,
+                  "mass": 30201.5625,
+                  "centroid": [
+                    32.01118759377102,
+                    56.98897744322003
+                  ]
+                },
+                "support": {
+                  "count": 232,
+                  "covered": 232,
+                  "coverage": 1
+                },
+                "delta": [
+                  10.128133479016476,
+                  7.167704697921955
+                ],
+                "direction": 12.230004461218337,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              }
+            ]
+          }
+        }
+      ],
+      "negatives": [
+        {
+          "name": "actual untouched atlas alpha",
+          "result": {
+            "id": "dot-craft-weaver-loom",
+            "mount": "ground",
+            "structuralScore": 50,
+            "status": "FAIL",
+            "fields": {
+              "dimensions": true,
+              "matte": false,
+              "anchored": false,
+              "registered": true,
+              "sourceNative": true
+            },
+            "alphaIoU": 99.92,
+            "anchorDelta": [
+              0.88,
+              6
+            ],
+            "low": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 1,
+              "opaque": 0.910400390625,
+              "edge": 252,
+              "bbox": [
+                2,
+                0,
+                64,
+                64
+              ]
+            },
+            "high": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 1,
+              "opaque": 0.9113922119140625,
+              "edge": 4032,
+              "bbox": [
+                1.75,
+                0,
+                64,
+                64
+              ]
+            },
+            "sourceSize": [
+              463,
+              543
+            ]
+          }
+        },
+        {
+          "name": "actual white background retained",
+          "result": {
+            "id": "dot-craft-weaver-loom",
+            "mount": "ground",
+            "structuralScore": 30,
+            "status": "FAIL",
+            "fields": {
+              "dimensions": true,
+              "matte": false,
+              "anchored": false,
+              "registered": false,
+              "sourceNative": true
+            },
+            "alphaIoU": 46.73,
+            "anchorDelta": [
+              0,
+              6
+            ],
+            "low": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 0.506103515625,
+              "opaque": 0.46728515625,
+              "edge": 0,
+              "bbox": [
+                8,
+                3,
+                55,
+                58
+              ]
+            },
+            "high": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 1,
+              "opaque": 1,
+              "edge": 4032,
+              "bbox": [
+                0,
+                0,
+                64,
+                64
+              ]
+            },
+            "sourceSize": [
+              463,
+              543
+            ]
+          }
+        },
+        {
+          "name": "actual high-density asset shifted 4 logical pixels",
+          "result": {
+            "id": "dot-craft-weaver-loom",
+            "mount": "ground",
+            "structuralScore": 55,
+            "status": "FAIL",
+            "fields": {
+              "dimensions": true,
+              "matte": true,
+              "anchored": false,
+              "registered": false,
+              "sourceNative": true
+            },
+            "alphaIoU": 73.72,
+            "anchorDelta": [
+              3.5,
+              0
+            ],
+            "low": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 0.506103515625,
+              "opaque": 0.46728515625,
+              "edge": 0,
+              "bbox": [
+                8,
+                3,
+                55,
+                58
+              ]
+            },
+            "high": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 0.4799041748046875,
+              "opaque": 0.4683380126953125,
+              "edge": 0,
+              "bbox": [
+                12,
+                3,
+                59,
+                58
+              ]
+            },
+            "sourceSize": [
+              463,
+              543
+            ]
+          }
+        },
+        {
+          "name": "insufficient native source resolution",
+          "result": {
+            "id": "dot-craft-weaver-loom",
+            "mount": "ground",
+            "structuralScore": 90,
+            "status": "FAIL",
+            "fields": {
+              "dimensions": true,
+              "matte": true,
+              "anchored": true,
+              "registered": true,
+              "sourceNative": false
+            },
+            "alphaIoU": 100,
+            "anchorDelta": [
+              -1,
+              0
+            ],
+            "low": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 0.486328125,
+              "opaque": 0.4677734375,
+              "edge": 0,
+              "bbox": [
+                8,
+                4,
+                54,
+                58
+              ]
+            },
+            "high": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 0.486328125,
+              "opaque": 0.4677734375,
+              "edge": 0,
+              "bbox": [
+                8,
+                4,
+                54,
+                58
+              ]
+            },
+            "sourceSize": [
+              32,
+              32
+            ]
+          }
+        }
+      ],
+      "atoms": [
+        {
+          "id": "dot-craft-weaver-loom",
+          "pixels": [
+            256,
+            256
+          ],
+          "nativeCoverage": 47.6,
+          "nativePixelsExact": true,
+          "factoryCanvasAnchor": [
+            128,
+            256
+          ],
+          "authoredSupportAnchor": [
+            128,
+            232
+          ]
+        },
+        {
+          "id": "dot-craft-merchant-scale-counter",
+          "pixels": [
+            256,
+            256
+          ],
+          "nativeCoverage": 52.6,
+          "nativePixelsExact": true,
+          "factoryCanvasAnchor": [
+            128,
+            256
+          ],
+          "authoredSupportAnchor": [
+            128,
+            232
+          ]
+        },
+        {
+          "id": "dot-craft-ceramic-workbench",
+          "pixels": [
+            256,
+            256
+          ],
+          "nativeCoverage": 50.8,
+          "nativePixelsExact": true,
+          "factoryCanvasAnchor": [
+            128,
+            256
+          ],
+          "authoredSupportAnchor": [
+            128,
+            232
+          ]
+        },
+        {
+          "id": "dot-craft-reagent-cabinet",
+          "pixels": [
+            256,
+            256
+          ],
+          "nativeCoverage": 67.6,
+          "nativePixelsExact": true,
+          "factoryCanvasAnchor": [
+            128,
+            256
+          ],
+          "authoredSupportAnchor": [
+            128,
+            232
+          ]
+        }
+      ],
+      "layouts": [
+        {
+          "name": "atelier",
+          "dimensions": [
+            480,
+            336
+          ],
+          "unchangedOpaqueObjectPixels": 35441,
+          "changedOpaqueObjectPixels": 0,
+          "changed": 20602,
+          "darkened": 20602,
+          "allPlacementsIdentical": true,
+          "independentShadowLayers": 8
+        },
+        {
+          "name": "market",
+          "dimensions": [
+            480,
+            336
+          ],
+          "unchangedOpaqueObjectPixels": 35441,
+          "changedOpaqueObjectPixels": 0,
+          "changed": 21089,
+          "darkened": 21089,
+          "allPlacementsIdentical": true,
+          "independentShadowLayers": 8
+        }
+      ],
+      "staticMs": 81.679583,
+      "nativeMs": 1392.8363749999999,
+      "inputHashes": {
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/asset-manifest.json": "792346708cab56a2f57f9387528fc63750d20062c087ffbcc68aaa86a7f74689",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/kit.json": "8db33e27df8c8a670090f197044ec70787e55aa995fd67084205179b8a292b71",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/preview/prop-quality.json": "292107fa3304b78c96f7badcb1f8eeeddf3c7674e41e842c3efb82267f808243",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/preview/native-scene-review.json": "d75be03e3154edd11c3722f5f0c7d4b2f1008b539ea900dba65c833068ed957d",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/source/craft-furnishings.png": "f99798a4aa64f93f85a6a755c6933a08156423dd081d8839affd686029bf2c8b",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/weaver-loom-raw.png": "828df18ad4cf0b50f4ba27752ff67cad42c98a31b2d317b9feceffbf54193552",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/weaver-loom-1x.png": "1bc242177dc8b03dc8a9c8f6530afdb078cc3ddbc809db9f3f5c6229adb09332",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/weaver-loom-4x.png": "55d3418334e98668c3261a084a01231c2097d0e5ddc03f37e7239c65714d9c67",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/weaver-loom-cast-1x.png": "a8abcb60db850b8d65719aa151823fd8ed59619d95738c525da43bf56651521f",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/weaver-loom-contact-1x.png": "bdf66a820a691e77de0c9e64b9c4c2b593ce50dabeee43c2b40967679f0725c2",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/weaver-loom-cast-4x.png": "0887e97ce8d45146efe24697be64b21e4cc4db41af61b6db7f4af521affd05ec",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/weaver-loom-contact-4x.png": "cdab9a35d0a3d0232a972bd5cd6aa28000b93fa1f424f8a2eaa623f5174dc2fe",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/merchant-scale-counter-raw.png": "cfbbbc4ea173082216eb755a6633f83dc76c6e5aad794835823f1b2797142d9f",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/merchant-scale-counter-1x.png": "d451b34b17cfaa175eca9154fb427eac82c946b568da8e0a2f137d558504cede",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/merchant-scale-counter-4x.png": "ce8981da4f0fb93410575ee6d4cc04e251475da12399f3052b09709069ce8330",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/merchant-scale-counter-cast-1x.png": "d6b6e61abab4f1c020b9337157a3f0d6b3f9f597b8c335fedb8b8fb58c618c01",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/merchant-scale-counter-contact-1x.png": "a93349cc8a0dc5f190d242923a05d241bb6264d3565c7dd4a1cd389ff895b0c8",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/merchant-scale-counter-cast-4x.png": "bb8b8e4f4544751bb213851a4fed39f8a5db729ebc89b72f9174edf1f5ec10c1",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/merchant-scale-counter-contact-4x.png": "969d53327f29732c017a58f7889b6c2c5e82cf398d8e6948f40c54d6ab6bfe67",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/ceramic-workbench-raw.png": "14f480c92a30f990c7dc91e579c057f2841682265185b9e9213be165215db4ed",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/ceramic-workbench-1x.png": "0a8e071ca73090c71c755f89f9f81f8058cafdcaab5cb0b58981f6dcba44aefd",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/ceramic-workbench-4x.png": "1bb18362f80bd2579f7a93079bb0b42c3d417ccdfa3665f70bef096e8c6d86a5",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/ceramic-workbench-cast-1x.png": "8c47a979fd7f7ad7bd9245993bc5f588151e137808620ab80875a6a438d57dd7",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/ceramic-workbench-contact-1x.png": "6d6293f326ada9a0709c45529c14594cc24544b8690a9c7f6788fedba357261b",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/ceramic-workbench-cast-4x.png": "dfed527ed60ad058a15c7685d7d541bb2884f9176e158fba1221c19099fa9ff1",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/ceramic-workbench-contact-4x.png": "87a9c2aded2561b59fd30dbf553287c410f88f89c7b01ddd99b3fede8dee7923",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/reagent-cabinet-raw.png": "acf939fdc292237dc91960d333949a2a775c4e16b61d428766b1d3ec8e56285c",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/reagent-cabinet-1x.png": "6613b7e7117519ce9e20603216ceccaebcf446582f333d69063212afe6ba763f",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/reagent-cabinet-4x.png": "aae9207c78b29e3f92acf681e94a14a125d2343d22ad63e4a26418ccf34f8fbd",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/reagent-cabinet-cast-1x.png": "6067a7258a6969d4dd2021c49bc7682393db6896c31a709fbc47479a7a13ae1f",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/reagent-cabinet-contact-1x.png": "c44d5d694470331a53586ce6dd81b40fcd154c50bb704d0c2e9cd00566a2d188",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/reagent-cabinet-cast-4x.png": "9f3a7c167494ea5d896b6cb17596dd961d0d30bc16a71d18f20af0168ca9b9e4",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/reagent-cabinet-contact-4x.png": "6b2e28bea22179303e012341b32cba84b8b8488229047ad3f4837155f95effb0",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/preview/atelier-off.png": "4d5afe98ab7e2ffd960560bc61a257a9a5a152ef6b60c52b6aa5d9450cbb397c",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/preview/atelier-on.png": "ae414dcea5fecbfdcd79f81750870e652b8faeb0364d81fd1498aa3f25f34b54",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/preview/market-off.png": "4f7326a6c4eb3f598124f7fcc9971c348b1582d7e3e43e55e23e344b49228590",
+        "art-source/scene-kit-v1/dot-craft-furnishings-v2/preview/market-on.png": "5b6662b6255390284f60f509439c621387376cd9659fe8dfdd6b3691bd6cb1f1"
+      }
+    },
+    {
+      "name": "dot-village-supply-v2",
+      "gate": {
+        "status": "CANDIDATE_COMPLETE",
+        "errors": []
+      },
+      "rows": [
+        {
+          "id": "dot-vs-herb-rack",
+          "mount": "ground",
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "fields": {
+            "dimensions": true,
+            "matte": true,
+            "anchored": true,
+            "registered": true,
+            "sourceNative": true
+          },
+          "alphaIoU": 99.34,
+          "anchorDelta": [
+            0,
+            0
+          ],
+          "low": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.472412109375,
+            "opaque": 0.4072265625,
+            "edge": 0,
+            "bbox": [
+              5,
+              7,
+              59,
+              58
+            ]
+          },
+          "high": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.423980712890625,
+            "opaque": 0.402984619140625,
+            "edge": 0,
+            "bbox": [
+              5,
+              7,
+              59,
+              58
+            ]
+          },
+          "sourceSize": [
+            521,
+            496
+          ],
+          "shadow": {
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "samples": [
+              {
+                "id": "dot-vs-herb-rack",
+                "density": 1,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 82,
+                  "visible": 586,
+                  "mass": 27608,
+                  "centroid": [
+                    40.93994494349464,
+                    63.75655607070414
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 90,
+                  "visible": 634,
+                  "mass": 21212,
+                  "centroid": [
+                    31.778238732792758,
+                    56.63662078069017
+                  ]
+                },
+                "support": {
+                  "count": 24,
+                  "covered": 24,
+                  "coverage": 1
+                },
+                "delta": [
+                  9.16170621070188,
+                  7.11993529001397
+                ],
+                "direction": 11.512859114004494,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              },
+              {
+                "id": "dot-vs-herb-rack",
+                "density": 4,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 82,
+                  "visible": 9346,
+                  "mass": 27608.1875,
+                  "centroid": [
+                    40.94790919134043,
+                    63.757915167828386
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 94,
+                  "visible": 10011,
+                  "mass": 21212.5,
+                  "centroid": [
+                    31.78403948143783,
+                    56.6319306128462
+                  ]
+                },
+                "support": {
+                  "count": 90,
+                  "covered": 90,
+                  "coverage": 1
+                },
+                "delta": [
+                  9.163869709902599,
+                  7.125984554982189
+                ],
+                "direction": 11.518666415240634,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              }
+            ]
+          }
+        },
+        {
+          "id": "dot-vs-supply-cart",
+          "mount": "ground",
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "fields": {
+            "dimensions": true,
+            "matte": true,
+            "anchored": true,
+            "registered": true,
+            "sourceNative": true
+          },
+          "alphaIoU": 99.84,
+          "anchorDelta": [
+            0,
+            0
+          ],
+          "low": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.47607421875,
+            "opaque": 0.44775390625,
+            "edge": 0,
+            "bbox": [
+              5,
+              11,
+              59,
+              58
+            ]
+          },
+          "high": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.4541015625,
+            "opaque": 0.445159912109375,
+            "edge": 0,
+            "bbox": [
+              5,
+              11,
+              59,
+              58
+            ]
+          },
+          "sourceSize": [
+            553,
+            484
+          ],
+          "shadow": {
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "samples": [
+              {
+                "id": "dot-vs-supply-cart",
+                "density": 1,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 577,
+                  "mass": 33712,
+                  "centroid": [
+                    39.77040816326531,
+                    63.06457641196013
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 94,
+                  "visible": 549,
+                  "mass": 21442,
+                  "centroid": [
+                    30.971271336629044,
+                    56.85728943195598
+                  ]
+                },
+                "support": {
+                  "count": 34,
+                  "covered": 34,
+                  "coverage": 1
+                },
+                "delta": [
+                  8.799136826636264,
+                  6.207286980004156
+                ],
+                "direction": 10.611144035034684,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              },
+              {
+                "id": "dot-vs-supply-cart",
+                "density": 4,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 9390,
+                  "mass": 33719.5625,
+                  "centroid": [
+                    39.776745185009446,
+                    63.064653910100404
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 98,
+                  "visible": 8701,
+                  "mass": 21456.4375,
+                  "centroid": [
+                    30.975481207563,
+                    56.851608127514176
+                  ]
+                },
+                "support": {
+                  "count": 137,
+                  "covered": 137,
+                  "coverage": 1
+                },
+                "delta": [
+                  8.801263977446446,
+                  6.213045782586228
+                ],
+                "direction": 10.616720246154468,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              }
+            ]
+          }
+        },
+        {
+          "id": "dot-vs-prayer-stone",
+          "mount": "ground",
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "fields": {
+            "dimensions": true,
+            "matte": true,
+            "anchored": true,
+            "registered": true,
+            "sourceNative": true
+          },
+          "alphaIoU": 99.71,
+          "anchorDelta": [
+            0,
+            0
+          ],
+          "low": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.35693359375,
+            "opaque": 0.3349609375,
+            "edge": 0,
+            "bbox": [
+              13,
+              4,
+              51,
+              58
+            ]
+          },
+          "high": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.3401336669921875,
+            "opaque": 0.3335113525390625,
+            "edge": 0,
+            "bbox": [
+              13,
+              4,
+              51,
+              58
+            ]
+          },
+          "sourceSize": [
+            382,
+            545
+          ],
+          "shadow": {
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "samples": [
+              {
+                "id": "dot-vs-prayer-stone",
+                "density": 1,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 396,
+                  "mass": 21855,
+                  "centroid": [
+                    39.401487073896135,
+                    62.211736444749484
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 94,
+                  "visible": 445,
+                  "mass": 19525,
+                  "centroid": [
+                    31.709423815620998,
+                    56.99265044814341
+                  ]
+                },
+                "support": {
+                  "count": 38,
+                  "covered": 38,
+                  "coverage": 1
+                },
+                "delta": [
+                  7.692063258275137,
+                  5.219085996606076
+                ],
+                "direction": 9.129561191038146,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              },
+              {
+                "id": "dot-vs-prayer-stone",
+                "density": 4,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 6628,
+                  "mass": 21857.0625,
+                  "centroid": [
+                    39.40025213532239,
+                    62.213542604936045
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 99,
+                  "visible": 7149,
+                  "mass": 19532.875,
+                  "centroid": [
+                    31.719658524410768,
+                    56.985766784203555
+                  ]
+                },
+                "support": {
+                  "count": 150,
+                  "covered": 150,
+                  "coverage": 1
+                },
+                "delta": [
+                  7.680593610911622,
+                  5.227775820732489
+                ],
+                "direction": 9.12759555917669,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              }
+            ]
+          }
+        },
+        {
+          "id": "dot-vs-apple-baskets",
+          "mount": "ground",
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "fields": {
+            "dimensions": true,
+            "matte": true,
+            "anchored": true,
+            "registered": true,
+            "sourceNative": true
+          },
+          "alphaIoU": 99.87,
+          "anchorDelta": [
+            0,
+            0
+          ],
+          "low": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.40234375,
+            "opaque": 0.376953125,
+            "edge": 0,
+            "bbox": [
+              5,
+              15,
+              59,
+              58
+            ]
+          },
+          "high": {
+            "shape": [
+              64,
+              64
+            ],
+            "occupied": 0.38519287109375,
+            "opaque": 0.3784332275390625,
+            "edge": 0,
+            "bbox": [
+              5,
+              15,
+              59,
+              58
+            ]
+          },
+          "sourceSize": [
+            541,
+            431
+          ],
+          "shadow": {
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "samples": [
+              {
+                "id": "dot-vs-apple-baskets",
+                "density": 1,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 514,
+                  "mass": 28729,
+                  "centroid": [
+                    39.38123498903547,
+                    62.349524870340076
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 94,
+                  "visible": 536,
+                  "mass": 23460,
+                  "centroid": [
+                    30.002046035805627,
+                    56.995950554134694
+                  ]
+                },
+                "support": {
+                  "count": 45,
+                  "covered": 45,
+                  "coverage": 1
+                },
+                "delta": [
+                  9.379188953229843,
+                  5.353574316205382
+                ],
+                "direction": 10.417636813433738,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              },
+              {
+                "id": "dot-vs-apple-baskets",
+                "density": 4,
+                "flat": false,
+                "structuralScore": 100,
+                "status": "OBSERVED",
+                "shape": true,
+                "opacity": true,
+                "coverage": true,
+                "directionAway": true,
+                "cast": {
+                  "shape": true,
+                  "peak": 84,
+                  "visible": 8315,
+                  "mass": 28736.9375,
+                  "centroid": [
+                    39.383806718704804,
+                    62.349375314001364
+                  ]
+                },
+                "contact": {
+                  "shape": true,
+                  "peak": 99,
+                  "visible": 8562,
+                  "mass": 23462.5625,
+                  "centroid": [
+                    30.001150436466606,
+                    56.98887423048953
+                  ]
+                },
+                "support": {
+                  "count": 180,
+                  "covered": 180,
+                  "coverage": 1
+                },
+                "delta": [
+                  9.382656282238198,
+                  5.360501083511835
+                ],
+                "direction": 10.424986549422245,
+                "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+              }
+            ]
+          }
+        }
+      ],
+      "negatives": [
+        {
+          "name": "actual raw atlas control",
+          "result": {
+            "id": "dot-vs-herb-rack",
+            "mount": "ground",
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "fields": {
+              "dimensions": true,
+              "matte": true,
+              "anchored": true,
+              "registered": true,
+              "sourceNative": true
+            },
+            "alphaIoU": 98.03,
+            "anchorDelta": [
+              0,
+              0.25
+            ],
+            "low": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 0.42529296875,
+              "opaque": 0.40380859375,
+              "edge": 0,
+              "bbox": [
+                5,
+                8,
+                59,
+                58
+              ]
+            },
+            "high": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 0.429901123046875,
+              "opaque": 0.40972900390625,
+              "edge": 0,
+              "bbox": [
+                5.25,
+                7.5,
+                58.75,
+                58.25
+              ]
+            },
+            "sourceSize": [
+              521,
+              496
+            ]
+          }
+        },
+        {
+          "name": "actual white background retained",
+          "result": {
+            "id": "dot-vs-herb-rack",
+            "mount": "ground",
+            "structuralScore": 30,
+            "status": "FAIL",
+            "fields": {
+              "dimensions": true,
+              "matte": false,
+              "anchored": false,
+              "registered": false,
+              "sourceNative": true
+            },
+            "alphaIoU": 40.72,
+            "anchorDelta": [
+              0,
+              6
+            ],
+            "low": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 0.472412109375,
+              "opaque": 0.4072265625,
+              "edge": 0,
+              "bbox": [
+                5,
+                7,
+                59,
+                58
+              ]
+            },
+            "high": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 1,
+              "opaque": 1,
+              "edge": 4032,
+              "bbox": [
+                0,
+                0,
+                64,
+                64
+              ]
+            },
+            "sourceSize": [
+              521,
+              496
+            ]
+          }
+        },
+        {
+          "name": "actual high-density asset shifted 4 logical pixels",
+          "result": {
+            "id": "dot-vs-herb-rack",
+            "mount": "ground",
+            "structuralScore": 55,
+            "status": "FAIL",
+            "fields": {
+              "dimensions": true,
+              "matte": true,
+              "anchored": false,
+              "registered": false,
+              "sourceNative": true
+            },
+            "alphaIoU": 53.35,
+            "anchorDelta": [
+              4,
+              0
+            ],
+            "low": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 0.472412109375,
+              "opaque": 0.4072265625,
+              "edge": 0,
+              "bbox": [
+                5,
+                7,
+                59,
+                58
+              ]
+            },
+            "high": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 0.423980712890625,
+              "opaque": 0.402984619140625,
+              "edge": 0,
+              "bbox": [
+                9,
+                7,
+                63,
+                58
+              ]
+            },
+            "sourceSize": [
+              521,
+              496
+            ]
+          }
+        },
+        {
+          "name": "insufficient native source resolution",
+          "result": {
+            "id": "dot-vs-herb-rack",
+            "mount": "ground",
+            "structuralScore": 90,
+            "status": "FAIL",
+            "fields": {
+              "dimensions": true,
+              "matte": true,
+              "anchored": true,
+              "registered": true,
+              "sourceNative": false
+            },
+            "alphaIoU": 100,
+            "anchorDelta": [
+              0,
+              0
+            ],
+            "low": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 0.4326171875,
+              "opaque": 0.3955078125,
+              "edge": 0,
+              "bbox": [
+                6,
+                8,
+                58,
+                58
+              ]
+            },
+            "high": {
+              "shape": [
+                64,
+                64
+              ],
+              "occupied": 0.4326171875,
+              "opaque": 0.3955078125,
+              "edge": 0,
+              "bbox": [
+                6,
+                8,
+                58,
+                58
+              ]
+            },
+            "sourceSize": [
+              32,
+              32
+            ]
+          }
+        }
+      ],
+      "atoms": [
+        {
+          "id": "dot-vs-herb-rack",
+          "pixels": [
+            256,
+            256
+          ],
+          "nativeCoverage": 41.8,
+          "nativePixelsExact": true,
+          "factoryCanvasAnchor": [
+            128,
+            256
+          ],
+          "authoredSupportAnchor": [
+            128,
+            232
+          ]
+        },
+        {
+          "id": "dot-vs-supply-cart",
+          "pixels": [
+            256,
+            256
+          ],
+          "nativeCoverage": 45.2,
+          "nativePixelsExact": true,
+          "factoryCanvasAnchor": [
+            128,
+            256
+          ],
+          "authoredSupportAnchor": [
+            128,
+            232
+          ]
+        },
+        {
+          "id": "dot-vs-prayer-stone",
+          "pixels": [
+            256,
+            256
+          ],
+          "nativeCoverage": 33.8,
+          "nativePixelsExact": true,
+          "factoryCanvasAnchor": [
+            128,
+            256
+          ],
+          "authoredSupportAnchor": [
+            128,
+            232
+          ]
+        },
+        {
+          "id": "dot-vs-apple-baskets",
+          "pixels": [
+            256,
+            256
+          ],
+          "nativeCoverage": 38.4,
+          "nativePixelsExact": true,
+          "factoryCanvasAnchor": [
+            128,
+            256
+          ],
+          "authoredSupportAnchor": [
+            128,
+            232
+          ]
+        }
+      ],
+      "layouts": [
+        {
+          "name": "atelier",
+          "dimensions": [
+            480,
+            336
+          ],
+          "unchangedOpaqueObjectPixels": 24470,
+          "changedOpaqueObjectPixels": 0,
+          "changed": 18109,
+          "darkened": 18091,
+          "allPlacementsIdentical": true,
+          "independentShadowLayers": 8
+        },
+        {
+          "name": "market",
+          "dimensions": [
+            480,
+            336
+          ],
+          "unchangedOpaqueObjectPixels": 24470,
+          "changedOpaqueObjectPixels": 0,
+          "changed": 18929,
+          "darkened": 18929,
+          "allPlacementsIdentical": true,
+          "independentShadowLayers": 8
+        }
+      ],
+      "staticMs": 63.99137500000006,
+      "nativeMs": 1384.8024999999998,
+      "inputHashes": {
+        "art-source/scene-kit-v1/dot-village-supply-v2/asset-manifest.json": "e987e298e3612be0062b7afa8029f91b3127ad27256f8087ed9f8d587e7ea69a",
+        "art-source/scene-kit-v1/dot-village-supply-v2/kit.json": "5f0cfcea3ce9855854a6d74bed2c4bb8942bc785711c72772562c65da1b4fb88",
+        "art-source/scene-kit-v1/dot-village-supply-v2/preview/prop-quality.json": "dc50935cfd0e8643d81b7ebe3cc8de608ae441d65b4e314cba4883f09e29a431",
+        "art-source/scene-kit-v1/dot-village-supply-v2/preview/native-scene-review.json": "0c23abaec9ffd192cb8ba0490014ed7fdfc41d25d2b9bfa87d2caef4e9c3a9ce",
+        "art-source/scene-kit-v1/dot-village-supply-v2/source/village-supply.png": "fc9bb424365d948b59c5b7eb694234a50a84b143d09c8432714596c1d13fb920",
+        "art-source/scene-kit-v1/dot-village-supply-v2/herb-rack-raw.png": "4b064a2cc4ac1e542d4d38483382197ad405b6de10c69e358fc282ab9cbbd9a8",
+        "art-source/scene-kit-v1/dot-village-supply-v2/herb-rack-1x.png": "d7ba59307b8f98d43f1526b051411632d0d1d93b67445754e464f2e5d7cf9893",
+        "art-source/scene-kit-v1/dot-village-supply-v2/herb-rack-4x.png": "965295b7251f8bf9873f5a80983a361a0452d36779814b4a6cfcad113e14a293",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/herb-rack-cast-1x.png": "2ba0b48686ad53a914b503fc3a264e0858a0766f83c3d6c8d35fd64540b59846",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/herb-rack-contact-1x.png": "7f023b1d55f3a152e7782f1051f068b4416aa8f8e2555751992524508424f72d",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/herb-rack-cast-4x.png": "7831d55e58218998a13908e35a4d2a63a3a31afabd5240785206146ea7618900",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/herb-rack-contact-4x.png": "3070a18356f0b8a0b2659ff2379cc89289eae824dda1b34c53f00db6120adb31",
+        "art-source/scene-kit-v1/dot-village-supply-v2/supply-cart-raw.png": "3771d3b3766a7f29f94165dc2ddacded01d32e17e845bf78a71adf8ce2110421",
+        "art-source/scene-kit-v1/dot-village-supply-v2/supply-cart-1x.png": "2b6f23c45eb778c4049c62201019c018571b87a6a7ec113cf8a4eac4074ff82e",
+        "art-source/scene-kit-v1/dot-village-supply-v2/supply-cart-4x.png": "57c2044b6d3da4c7f09f679eb304b0e613402c019c5a18b140e5560503e1860f",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/supply-cart-cast-1x.png": "704f5e1c921eb58ac3e91f1f431d15401b29811ad33e2d9d830e4c58db78cf10",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/supply-cart-contact-1x.png": "f56cf1a72cee5c922d2508d8bca84dbb8a36ab4add9218e38ff0436acb94ef2e",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/supply-cart-cast-4x.png": "8991f9f99c0e10949093c46142ce1a7bc033d7e9f386c3e5c7a24232570f8d23",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/supply-cart-contact-4x.png": "0c0d37c3a1d89eb2af922e906bee0ca54fdf99a5ebc83317e67ee71b49c7b7b7",
+        "art-source/scene-kit-v1/dot-village-supply-v2/prayer-stone-raw.png": "39f4199944d492630af3f4606246337b535d859bd79b43a0f9a1ac8a5788577f",
+        "art-source/scene-kit-v1/dot-village-supply-v2/prayer-stone-1x.png": "02f8102d6602674fdaee1f3ffb071d7740b82b05ffdd0bff87fe2b439dda94e8",
+        "art-source/scene-kit-v1/dot-village-supply-v2/prayer-stone-4x.png": "4f62a2a068cce566840a1ac459350c6df20b031ac4271d6cb368d3f3ffedf5c3",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/prayer-stone-cast-1x.png": "d17dc4ffd53309e1c9028bfebcdbfc6f07bc4ded58d51a901321add276ca9139",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/prayer-stone-contact-1x.png": "05bb8cece1fa6ea7cc0fee68b7e74832a7efc0d0aa001d7360bae2785a6d2014",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/prayer-stone-cast-4x.png": "4d57a5401c8c03f95f7065388acbb57688e3d7fbc1f648737dd5ca20b1f1b9d8",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/prayer-stone-contact-4x.png": "9156ce2b5502700c784c97d7e39d682d3782ac1531168d2ba17bb87f322dca51",
+        "art-source/scene-kit-v1/dot-village-supply-v2/apple-baskets-raw.png": "478b1d6129a4c5a6d81032bf65f14b899cbfbd50cd879330d7aaaffeb9309e59",
+        "art-source/scene-kit-v1/dot-village-supply-v2/apple-baskets-1x.png": "95bed6072c40623728f678d58a7bc79fe8d0b9f7058ba659f4fb31fc30b615db",
+        "art-source/scene-kit-v1/dot-village-supply-v2/apple-baskets-4x.png": "f9d8aa43277b7e6d0503b1949217fd5e7e096854b6c9e08e411f277421215ee0",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/apple-baskets-cast-1x.png": "1ddea751dd8a4a47ea2d5174202d226276e398ce9613248a9349b32117bf85db",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/apple-baskets-contact-1x.png": "b6c6f29b7d3364cab4a6116c07547fc6d8369058ba347c3d2f80086956eb94eb",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/apple-baskets-cast-4x.png": "1f0a7733f9cdb189913631b033431b93f7540624c9b09cca09759595661696ad",
+        "art-source/scene-kit-v1/dot-village-supply-v2/shadows/apple-baskets-contact-4x.png": "ea863ef5de830e8d1d9c9b8d461c60a73040c7765c26cdb5691c6244ab75446b",
+        "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-4x.png": "6e4142f6af468f61b708fcda2de8c622a572d12cfb7a2be35e9abeeaedbecf4b",
+        "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/earth-4x.png": "46ea8c5880f0295e06a387f090b8d5b8c1077e2e8de5f6af953eb7eb5f9b8b56",
+        "art-source/scene-kit-v1/dot-village-supply-v2/preview/atelier-off.png": "fe8a592e48aaca263c60fed1c54c20d2c58ca84512b3e58c10766f87edaf04e1",
+        "art-source/scene-kit-v1/dot-village-supply-v2/preview/atelier-on.png": "696f57c73b83f8e1876e0a6352b7716108f6233ea7cc22ac6d25ee6b7cd974c9",
+        "art-source/scene-kit-v1/dot-village-supply-v2/preview/market-off.png": "4f2aee6977b04f15861e2095bec66ae66b81e1c1dca53b7c1b5e4a4b3aff388a",
+        "art-source/scene-kit-v1/dot-village-supply-v2/preview/market-on.png": "4c3b283a9cd57f18e09dc6fca13c7e4a8e9ef0fa4152a736b16d6e10c7669083"
+      }
+    }
+  ],
+  "toolHashes": {
+    ".agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs": "beed32d6fb23c865f01b8c2fe251d63ec9ae6a8781c5e3259647822106e4d735",
+    ".agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs": "ceddc1aa0c28a4f9988a3fabba1688c206e2d3d056ab21bdd3d62c1f05af7f13",
+    ".agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs": "41935384b2357e6fcc7558872bdd76d16618a53ee4924697a7b69dfaaad805a0",
+    "tools/scenes/kit.mjs": "05ebaa4b1a7d102cd9f6f4ad1a6262dc22d27ef078e6a551992187681ffb2163",
+    "tools/scenes/atoms.mjs": "23c4870f03340bd0fa80f4358f4843a24ae41b339a8341f133581554a3b0ccff",
+    "tools/scenes/components.mjs": "08e71b3334b54ab888bc3ba9e148e0145fdb14ac34ce5f755cb4f699b2b91747",
+    "tools/scenes/prefabs.mjs": "bc15f5b4bf683b04c3d268a1295483df9cd0d0d7fdaff8bff791353b69d03a24",
+    "tools/scenes/tiles.mjs": "02fa7c35bad83136842a213974aec9b6b722b4e96045474b6316d9feae5d92b0"
+  }
+}

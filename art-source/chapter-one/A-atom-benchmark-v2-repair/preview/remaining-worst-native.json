@@ -1,0 +1,585 @@
+{
+  "sourceReport": ".verify/atoms/dot-v2-aila-library/quality.json",
+  "meaning": "exact same native run pose; green=interface alpha covered, red=missing, yellow=target outside selected standard bone. Pair panels preserve original native rendering.",
+  "rows": [
+    {
+      "slot": "coat",
+      "id": "mage-coat",
+      "metric": "assembly.requiredCoverage",
+      "metricScore": 44.73,
+      "sample": "female/down/run:.25/nearArm",
+      "value": 64.28571428571429,
+      "body": "female",
+      "direction": "down",
+      "i": 0,
+      "host": 2,
+      "bone": "nearArm",
+      "slots": {
+        "coat": "mage-coat"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 514,
+        "standardAlpha": 53,
+        "roiSupported": 7,
+        "roiMissing": 5
+      }
+    },
+    {
+      "slot": "coat",
+      "id": "mage-coat",
+      "metric": "assembly.connection",
+      "metricScore": 63.48,
+      "sample": "male/se/run:.25/far/shoulderGap",
+      "value": 3.169,
+      "body": "male",
+      "direction": "se",
+      "i": 1,
+      "host": 3,
+      "bone": "far",
+      "slots": {
+        "coat": "mage-coat"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 879,
+        "standardAlpha": 149,
+        "roiSupported": 0,
+        "roiMissing": 0
+      }
+    },
+    {
+      "slot": "coat",
+      "id": "mira",
+      "metric": "assembly.requiredCoverage",
+      "metricScore": 64.54,
+      "sample": "male/right/run:.25/farArm",
+      "value": 46.15384615384615,
+      "body": "male",
+      "direction": "right",
+      "i": 2,
+      "host": 3,
+      "bone": "farArm",
+      "slots": {
+        "coat": "mira"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 370,
+        "standardAlpha": 121,
+        "roiSupported": 26,
+        "roiMissing": 0
+      }
+    },
+    {
+      "slot": "coat",
+      "id": "mira",
+      "metric": "assembly.connection",
+      "metricScore": 49.29,
+      "sample": "male/down/run:.25/near/shoulderGap",
+      "value": 3.2710000000000004,
+      "body": "male",
+      "direction": "down",
+      "i": 0,
+      "host": 3,
+      "bone": "near",
+      "slots": {
+        "coat": "mira"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 572,
+        "standardAlpha": 337,
+        "roiSupported": 0,
+        "roiMissing": 0
+      }
+    },
+    {
+      "slot": "hat",
+      "id": "roland",
+      "metric": "geometry.anchor",
+      "metricScore": 38.68,
+      "sample": "male/down/run:.25/head/0",
+      "value": 3.0329203539823055,
+      "body": "male",
+      "direction": "down",
+      "i": 0,
+      "host": 3,
+      "bone": "head",
+      "slots": {
+        "hat": "roland"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 432,
+        "standardAlpha": 609,
+        "roiSupported": 77,
+        "roiMissing": 14
+      }
+    },
+    {
+      "slot": "shoes",
+      "id": "dawn",
+      "metric": "assembly.requiredCoverage",
+      "metricScore": 12.8,
+      "sample": "male/se/run:.25/nearBoot",
+      "value": 61.76470588235294,
+      "body": "male",
+      "direction": "se",
+      "i": 1,
+      "host": 3,
+      "bone": "nearBoot",
+      "slots": {
+        "shoes": "dawn"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 233,
+        "standardAlpha": 179,
+        "roiSupported": 34,
+        "roiMissing": 21
+      }
+    },
+    {
+      "slot": "shoes",
+      "id": "dot-balo-shoes",
+      "metric": "assembly.requiredCoverage",
+      "metricScore": 56.84,
+      "sample": "female/se/run:.25/nearBoot",
+      "value": 50,
+      "body": "female",
+      "direction": "se",
+      "i": 1,
+      "host": 2,
+      "bone": "nearBoot",
+      "slots": {
+        "shoes": "dot-balo-shoes"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 241,
+        "standardAlpha": 119,
+        "roiSupported": 24,
+        "roiMissing": 12
+      }
+    },
+    {
+      "slot": "shoes",
+      "id": "dot-balo-shoes",
+      "metric": "assembly.compatibility",
+      "metricScore": 60,
+      "sample": "socks/dawn + shoes/dot-balo-shoes/male/down/run:.25/new-detached-percent",
+      "value": 13.449972662657196,
+      "body": "male",
+      "direction": "down",
+      "i": 0,
+      "host": 3,
+      "bone": "new-detached-percent",
+      "slots": {
+        "shoes": "dot-balo-shoes"
+      },
+      "combo": {
+        "socks": "dawn",
+        "shoes": "dot-balo-shoes"
+      },
+      "reproduced": {
+        "a": {
+          "area": 2002,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "b": {
+          "area": 1880,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "combo": {
+          "area": 1829,
+          "border": 0,
+          "detached": 0.13449972662657195,
+          "pass": false
+        }
+      }
+    },
+    {
+      "slot": "shoes",
+      "id": "dot-farmer-shoes",
+      "metric": "assembly.requiredCoverage",
+      "metricScore": 51.82,
+      "sample": "female/ne/run:.25/farBoot",
+      "value": 56.25,
+      "body": "female",
+      "direction": "ne",
+      "i": 3,
+      "host": 2,
+      "bone": "farBoot",
+      "slots": {
+        "shoes": "dot-farmer-shoes"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 279,
+        "standardAlpha": 128,
+        "roiSupported": 16,
+        "roiMissing": 9
+      }
+    },
+    {
+      "slot": "shoes",
+      "id": "dot-farmer-shoes",
+      "metric": "assembly.compatibility",
+      "metricScore": 70,
+      "sample": "socks/dawn + shoes/dot-farmer-shoes/male/down/run:.25/new-detached-percent",
+      "value": 16.508438818565395,
+      "body": "male",
+      "direction": "down",
+      "i": 0,
+      "host": 3,
+      "bone": "new-detached-percent",
+      "slots": {
+        "shoes": "dot-farmer-shoes"
+      },
+      "combo": {
+        "socks": "dawn",
+        "shoes": "dot-farmer-shoes"
+      },
+      "reproduced": {
+        "a": {
+          "area": 1995,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "b": {
+          "area": 1880,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "combo": {
+          "area": 1896,
+          "border": 0,
+          "detached": 0.16508438818565396,
+          "pass": false
+        }
+      }
+    },
+    {
+      "slot": "shoes",
+      "id": "dot-forest_hunter-shoes",
+      "metric": "assembly.requiredCoverage",
+      "metricScore": 56.84,
+      "sample": "female/se/run:.25/nearBoot",
+      "value": 50,
+      "body": "female",
+      "direction": "se",
+      "i": 1,
+      "host": 2,
+      "bone": "nearBoot",
+      "slots": {
+        "shoes": "dot-forest_hunter-shoes"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 223,
+        "standardAlpha": 119,
+        "roiSupported": 24,
+        "roiMissing": 12
+      }
+    },
+    {
+      "slot": "shoes",
+      "id": "dot-forest_hunter-shoes",
+      "metric": "assembly.compatibility",
+      "metricScore": 70,
+      "sample": "socks/zip-market-perfumer-socks + shoes/dot-forest_hunter-shoes/male/se/run:.25/new-detached-percent",
+      "value": 5.534858967535927,
+      "body": "male",
+      "direction": "se",
+      "i": 1,
+      "host": 3,
+      "bone": "new-detached-percent",
+      "slots": {
+        "shoes": "dot-forest_hunter-shoes"
+      },
+      "combo": {
+        "socks": "zip-market-perfumer-socks",
+        "shoes": "dot-forest_hunter-shoes"
+      },
+      "reproduced": {
+        "a": {
+          "area": 1908,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "b": {
+          "area": 1823,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "combo": {
+          "area": 1879,
+          "border": 0,
+          "detached": 0.05534858967535927,
+          "pass": false
+        }
+      }
+    },
+    {
+      "slot": "shoes",
+      "id": "dot-pip-shoes",
+      "metric": "assembly.requiredCoverage",
+      "metricScore": 47.71,
+      "sample": "female/ne/run:.25/farBoot",
+      "value": 56.25,
+      "body": "female",
+      "direction": "ne",
+      "i": 3,
+      "host": 2,
+      "bone": "farBoot",
+      "slots": {
+        "shoes": "dot-pip-shoes"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 163,
+        "standardAlpha": 128,
+        "roiSupported": 16,
+        "roiMissing": 9
+      }
+    },
+    {
+      "slot": "shoes",
+      "id": "dot-pip-shoes",
+      "metric": "assembly.compatibility",
+      "metricScore": 70,
+      "sample": "socks/zip-tower-scribe-socks + shoes/dot-pip-shoes/male/se/run:.25/new-detached-percent",
+      "value": 4.033149171270722,
+      "body": "male",
+      "direction": "se",
+      "i": 1,
+      "host": 3,
+      "bone": "new-detached-percent",
+      "slots": {
+        "shoes": "dot-pip-shoes"
+      },
+      "combo": {
+        "socks": "zip-tower-scribe-socks",
+        "shoes": "dot-pip-shoes"
+      },
+      "reproduced": {
+        "a": {
+          "area": 1911,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "b": {
+          "area": 1787,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "combo": {
+          "area": 1810,
+          "border": 0,
+          "detached": 0.040331491712707224,
+          "pass": false
+        }
+      }
+    },
+    {
+      "slot": "socks",
+      "id": "dawn",
+      "metric": "assembly.requiredCoverage",
+      "metricScore": 39.84,
+      "sample": "male/se/run:.25/nearBoot",
+      "value": 100,
+      "body": "male",
+      "direction": "se",
+      "i": 1,
+      "host": 3,
+      "bone": "nearBoot",
+      "slots": {
+        "socks": "dawn"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 305,
+        "standardAlpha": 179,
+        "roiSupported": 30,
+        "roiMissing": 30
+      }
+    },
+    {
+      "slot": "socks",
+      "id": "dawn",
+      "metric": "assembly.compatibility",
+      "metricScore": 50,
+      "sample": "socks/dawn + shoes/dot-balo-shoes/male/down/run:.25/new-detached-percent",
+      "value": 13.449972662657196,
+      "body": "male",
+      "direction": "down",
+      "i": 0,
+      "host": 3,
+      "bone": "new-detached-percent",
+      "slots": {
+        "socks": "dawn"
+      },
+      "combo": {
+        "socks": "dawn",
+        "shoes": "dot-balo-shoes"
+      },
+      "reproduced": {
+        "a": {
+          "area": 1880,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "b": {
+          "area": 2002,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "combo": {
+          "area": 1829,
+          "border": 0,
+          "detached": 0.13449972662657195,
+          "pass": false
+        }
+      }
+    },
+    {
+      "slot": "socks",
+      "id": "zip-market-perfumer-socks",
+      "metric": "assembly.requiredCoverage",
+      "metricScore": 58.34,
+      "sample": "male/se/run:.25/nearBoot",
+      "value": 90,
+      "body": "male",
+      "direction": "se",
+      "i": 1,
+      "host": 3,
+      "bone": "nearBoot",
+      "slots": {
+        "socks": "zip-market-perfumer-socks"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 567,
+        "standardAlpha": 179,
+        "roiSupported": 30,
+        "roiMissing": 27
+      }
+    },
+    {
+      "slot": "socks",
+      "id": "zip-market-perfumer-socks",
+      "metric": "assembly.compatibility",
+      "metricScore": 65,
+      "sample": "socks/zip-market-perfumer-socks + shoes/dot-forest_hunter-shoes/male/se/run:.25/new-detached-percent",
+      "value": 5.534858967535927,
+      "body": "male",
+      "direction": "se",
+      "i": 1,
+      "host": 3,
+      "bone": "new-detached-percent",
+      "slots": {
+        "socks": "zip-market-perfumer-socks"
+      },
+      "combo": {
+        "socks": "zip-market-perfumer-socks",
+        "shoes": "dot-forest_hunter-shoes"
+      },
+      "reproduced": {
+        "a": {
+          "area": 1823,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "b": {
+          "area": 1908,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "combo": {
+          "area": 1879,
+          "border": 0,
+          "detached": 0.05534858967535927,
+          "pass": false
+        }
+      }
+    },
+    {
+      "slot": "socks",
+      "id": "zip-tower-scribe-socks",
+      "metric": "assembly.requiredCoverage",
+      "metricScore": 59.76,
+      "sample": "male/se/run:.25/nearBoot",
+      "value": 63.33333333333333,
+      "body": "male",
+      "direction": "se",
+      "i": 1,
+      "host": 3,
+      "bone": "nearBoot",
+      "slots": {
+        "socks": "zip-tower-scribe-socks"
+      },
+      "combo": null,
+      "reproduced": {
+        "targetAlpha": 523,
+        "standardAlpha": 179,
+        "roiSupported": 30,
+        "roiMissing": 19
+      }
+    },
+    {
+      "slot": "socks",
+      "id": "zip-tower-scribe-socks",
+      "metric": "assembly.compatibility",
+      "metricScore": 65,
+      "sample": "socks/zip-tower-scribe-socks + shoes/dot-pip-shoes/male/se/run:.25/new-detached-percent",
+      "value": 4.033149171270722,
+      "body": "male",
+      "direction": "se",
+      "i": 1,
+      "host": 3,
+      "bone": "new-detached-percent",
+      "slots": {
+        "socks": "zip-tower-scribe-socks"
+      },
+      "combo": {
+        "socks": "zip-tower-scribe-socks",
+        "shoes": "dot-pip-shoes"
+      },
+      "reproduced": {
+        "a": {
+          "area": 1787,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "b": {
+          "area": 1911,
+          "border": 0,
+          "detached": 0,
+          "pass": true
+        },
+        "combo": {
+          "area": 1810,
+          "border": 0,
+          "detached": 0.040331491712707224,
+          "pass": false
+        }
+      }
+    }
+  ]
+}

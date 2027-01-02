@@ -1,0 +1,331 @@
+[
+  {
+    "actor": "lily",
+    "source": "source/lily.png",
+    "sourceHash": "23e7484530ee2ee9c9db0a485d51ed7547d74691d7a71c9a1f2950ce2efff83e",
+    "sourcePixels": [
+      2172,
+      724
+    ],
+    "rowSplit": 341,
+    "directions": {
+      "down": {
+        "face": {
+          "sourcePixels": [
+            264,
+            324
+          ],
+          "cropCell": [
+            0,
+            0,
+            434,
+            341
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            366,
+            323
+          ],
+          "cropCell": [
+            0,
+            341,
+            434,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "se": {
+        "face": {
+          "sourcePixels": [
+            261,
+            320
+          ],
+          "cropCell": [
+            434,
+            0,
+            869,
+            341
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            344,
+            324
+          ],
+          "cropCell": [
+            434,
+            341,
+            869,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "right": {
+        "face": {
+          "sourcePixels": [
+            277,
+            311
+          ],
+          "cropCell": [
+            869,
+            0,
+            1303,
+            341
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            337,
+            323
+          ],
+          "cropCell": [
+            869,
+            341,
+            1303,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "ne": {
+        "face": {
+          "sourcePixels": [
+            263,
+            315
+          ],
+          "cropCell": [
+            1303,
+            0,
+            1738,
+            341
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            325,
+            331
+          ],
+          "cropCell": [
+            1303,
+            341,
+            1738,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "up": {
+        "face": {
+          "sourcePixels": [
+            262,
+            314
+          ],
+          "cropCell": [
+            1738,
+            0,
+            2172,
+            341
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            362,
+            330
+          ],
+          "cropCell": [
+            1738,
+            341,
+            2172,
+            724
+          ],
+          "upscaled": false
+        }
+      }
+    }
+  },
+  {
+    "actor": "nico",
+    "source": "source/nico.png",
+    "sourceHash": "dae1f75196d6f217f643e35450e25a8fa53c04f879b6491b52f5c4a8c5b5fa1a",
+    "sourcePixels": [
+      1983,
+      793
+    ],
+    "rowSplit": 361,
+    "directions": {
+      "down": {
+        "face": {
+          "sourcePixels": [
+            281,
+            334
+          ],
+          "cropCell": [
+            0,
+            0,
+            397,
+            361
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            364,
+            374
+          ],
+          "cropCell": [
+            0,
+            361,
+            397,
+            793
+          ],
+          "upscaled": false,
+          "warmFragmentCleanup": {
+            "removedPixels": 2481,
+            "strongOpaqueBefore": 1249,
+            "strongOpaqueAfter": 0
+          }
+        }
+      },
+      "se": {
+        "face": {
+          "sourcePixels": [
+            287,
+            332
+          ],
+          "cropCell": [
+            397,
+            0,
+            793,
+            361
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            357,
+            374
+          ],
+          "cropCell": [
+            397,
+            361,
+            793,
+            793
+          ],
+          "upscaled": false,
+          "warmFragmentCleanup": {
+            "removedPixels": 1267,
+            "strongOpaqueBefore": 678,
+            "strongOpaqueAfter": 0
+          }
+        }
+      },
+      "right": {
+        "face": {
+          "sourcePixels": [
+            302,
+            329
+          ],
+          "cropCell": [
+            793,
+            0,
+            1190,
+            361
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            352,
+            373
+          ],
+          "cropCell": [
+            793,
+            361,
+            1190,
+            793
+          ],
+          "upscaled": false,
+          "warmFragmentCleanup": {
+            "removedPixels": 719,
+            "strongOpaqueBefore": 426,
+            "strongOpaqueAfter": 0
+          }
+        }
+      },
+      "ne": {
+        "face": {
+          "sourcePixels": [
+            288,
+            322
+          ],
+          "cropCell": [
+            1190,
+            0,
+            1586,
+            361
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            344,
+            359
+          ],
+          "cropCell": [
+            1190,
+            361,
+            1586,
+            793
+          ],
+          "upscaled": false,
+          "warmFragmentCleanup": {
+            "removedPixels": 201,
+            "strongOpaqueBefore": 99,
+            "strongOpaqueAfter": 0
+          }
+        }
+      },
+      "up": {
+        "face": {
+          "sourcePixels": [
+            298,
+            325
+          ],
+          "cropCell": [
+            1586,
+            0,
+            1983,
+            361
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            370,
+            364
+          ],
+          "cropCell": [
+            1586,
+            361,
+            1983,
+            793
+          ],
+          "upscaled": false,
+          "warmFragmentCleanup": {
+            "removedPixels": 27,
+            "strongOpaqueBefore": 0,
+            "strongOpaqueAfter": 0
+          }
+        }
+      }
+    }
+  }
+]

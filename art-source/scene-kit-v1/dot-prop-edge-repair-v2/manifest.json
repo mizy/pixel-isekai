@@ -1,0 +1,131 @@
+{
+  "scope": "two corrective versions, no new atom count; original files unchanged",
+  "items": [
+    {
+      "id": "dot-arch-bookcase-edge-v2",
+      "replaces": "dot-arch-bookcase",
+      "sourceBatch": "dot-interior-atoms-20270101",
+      "source": "source/sheet-1.png",
+      "sourceSha256": "4542495341aa33b1dc52fa57c4f6b7e3fcd549fb0ab01d6803f64b1e6bd2e3e7",
+      "raw": "arch-bookcase-raw.png",
+      "rawSha256": "f2570eb1534b4c005df8049bec59268948fbcc2b00b633e1e9822d64129d8b96",
+      "sourceSize": [
+        442,
+        596
+      ],
+      "logicalSize": [
+        42,
+        56
+      ],
+      "priorLogicalSize": [
+        43,
+        58
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "art1x": "arch-bookcase-1x.png",
+      "art4x": "arch-bookcase-4x.png",
+      "prior4xSha256": "1ccbfec486bd2c8c8ae2a31c3c0c88f4023dfb4fa14e8d62e37a956076d5e087",
+      "slot": "shelf"
+    },
+    {
+      "id": "dot-town-market-stall-edge-v2",
+      "replaces": "dot-town-market-stall",
+      "sourceBatch": "dot-town-amenities-20270101",
+      "source": "source/town-amenities.png",
+      "sourceSha256": "7e624db429084fa6906fdb8cba9ea1bcfc7ac56d45d91bc09bf2d280bc2f3817",
+      "raw": "market-stall-raw.png",
+      "rawSha256": "de77ff6d3ac9d32c48cb8cede35b5e679d09b80ed46c497eef49ecb4cb0ecebc",
+      "sourceSize": [
+        432,
+        429
+      ],
+      "logicalSize": [
+        56,
+        56
+      ],
+      "priorLogicalSize": [
+        58,
+        58
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "art1x": "market-stall-1x.png",
+      "art4x": "market-stall-4x.png",
+      "prior4xSha256": "0709ad5c4fd63986774cc4d958828727e56f8de3283e2bf133aaf184d45a1806",
+      "slot": "stall"
+    }
+  ],
+  "shadow": {
+    "dot-arch-bookcase-edge-v2": {
+      "cast": {
+        "ref": "dc-edge-arch-bookcase-ca",
+        "rect": [
+          10,
+          55,
+          61,
+          16
+        ],
+        "art4x": "shadows/arch-bookcase-cast-4x.png",
+        "art1x": "shadows/arch-bookcase-cast-1x.png"
+      },
+      "contact": {
+        "ref": "dc-edge-arch-bookcase-co",
+        "rect": [
+          4,
+          48,
+          56,
+          17
+        ],
+        "art4x": "shadows/arch-bookcase-contact-4x.png",
+        "art1x": "shadows/arch-bookcase-contact-1x.png"
+      },
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "f46dda5a684ad1fcd0e990e983ac970371f6b1aae8e6d51b750d1d6fdb9d4d71"
+    },
+    "dot-town-market-stall-edge-v2": {
+      "cast": {
+        "ref": "dc-edge-market-stall-ca",
+        "rect": [
+          5,
+          55,
+          74,
+          18
+        ],
+        "art4x": "shadows/market-stall-cast-4x.png",
+        "art1x": "shadows/market-stall-cast-1x.png"
+      },
+      "contact": {
+        "ref": "dc-edge-market-stall-co",
+        "rect": [
+          -4,
+          43,
+          71,
+          25
+        ],
+        "art4x": "shadows/market-stall-contact-4x.png",
+        "art1x": "shadows/market-stall-contact-1x.png"
+      },
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "1cd4b936688b16963a4f7e7420dbbcc938bc681b2e2dbe3469ac59ce2d204708"
+    }
+  }
+}

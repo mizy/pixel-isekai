@@ -1,0 +1,549 @@
+{
+  "sourcePreparationStartedAt": "2027-01-01T15:50:10Z",
+  "recordedAt": "2027-01-01T15:54:33.035Z",
+  "sourceCreation": "five source sheets generated before this measured preparation interval; source-generation time excluded",
+  "benchmark": {
+    "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+    "semanticSchema": "atom-semantic-contracts-v1",
+    "semanticReport": "semantic-visibility.json",
+    "structuralReport": "structural-registration.json",
+    "motionReport": "motion-quality.json",
+    "compatibilityReport": "compatibility-quality.json",
+    "materialReport": "material-quality.json",
+    "referenceDigest": "fb8c27c0495680131e2b1fce47995d9bbcac3f6502c712fc6839bd09164f87fd",
+    "referenceReport": "quality-reference.json",
+    "pairs": 235,
+    "pairMs": 1368.5950839999998,
+    "profile": "batch",
+    "suiteMeasurementMs": 3112.438917
+  },
+  "assets": [
+    {
+      "id": "dot-bain-face",
+      "slot": "face",
+      "candidateScore": 98.39,
+      "candidateGrade": "S",
+      "eligible": true,
+      "status": "PENDING",
+      "coverage": 100,
+      "hardFailures": [],
+      "dimensions": {
+        "T": 100,
+        "G": 100,
+        "A": 93.57,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "dot-farmer-face",
+      "slot": "face",
+      "candidateScore": 96.71,
+      "candidateGrade": "S",
+      "eligible": true,
+      "status": "PENDING",
+      "coverage": 100,
+      "hardFailures": [],
+      "dimensions": {
+        "T": 100,
+        "G": 100,
+        "A": 86.84,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "dot-forest_hunter-face",
+      "slot": "face",
+      "candidateScore": 96.88,
+      "candidateGrade": "S",
+      "eligible": true,
+      "status": "PENDING",
+      "coverage": 100,
+      "hardFailures": [],
+      "dimensions": {
+        "T": 100,
+        "G": 100,
+        "A": 87.5,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "dot-ranger-face",
+      "slot": "face",
+      "candidateScore": 97.98,
+      "candidateGrade": "S",
+      "eligible": true,
+      "status": "PENDING",
+      "coverage": 100,
+      "hardFailures": [],
+      "dimensions": {
+        "T": 100,
+        "G": 100,
+        "A": 91.91,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "dot-tom-face",
+      "slot": "face",
+      "candidateScore": 98.51,
+      "candidateGrade": "S",
+      "eligible": true,
+      "status": "PENDING",
+      "coverage": 100,
+      "hardFailures": [],
+      "dimensions": {
+        "T": 100,
+        "G": 100,
+        "A": 94.02,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "dot-bain-hair",
+      "slot": "hair",
+      "candidateScore": 99.84,
+      "candidateGrade": "S",
+      "eligible": true,
+      "status": "PENDING",
+      "coverage": 100,
+      "hardFailures": [],
+      "dimensions": {
+        "T": 100,
+        "G": 100,
+        "A": 99.37,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "dot-farmer-hair",
+      "slot": "hair",
+      "candidateScore": 96.63,
+      "candidateGrade": "S",
+      "eligible": true,
+      "status": "PENDING",
+      "coverage": 100,
+      "hardFailures": [],
+      "dimensions": {
+        "T": 100,
+        "G": 92.8,
+        "A": 93.73,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "dot-forest_hunter-hair",
+      "slot": "hair",
+      "candidateScore": 100,
+      "candidateGrade": "S",
+      "eligible": true,
+      "status": "PENDING",
+      "coverage": 100,
+      "hardFailures": [],
+      "dimensions": {
+        "T": 100,
+        "G": 100,
+        "A": 100,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "dot-ranger-hair",
+      "slot": "hair",
+      "candidateScore": 99.71,
+      "candidateGrade": "S",
+      "eligible": true,
+      "status": "PENDING",
+      "coverage": 100,
+      "hardFailures": [],
+      "dimensions": {
+        "T": 100,
+        "G": 100,
+        "A": 98.84,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "id": "dot-tom-hair",
+      "slot": "hair",
+      "candidateScore": 99.37,
+      "candidateGrade": "S",
+      "eligible": true,
+      "status": "PENDING",
+      "coverage": 100,
+      "hardFailures": [],
+      "dimensions": {
+        "T": 100,
+        "G": 99.03,
+        "A": 98.46,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    }
+  ],
+  "checks": {
+    "timings": {
+      "count": 10,
+      "scope": "per-atom native quality measurements and image preparation, not art generation",
+      "totalMs": 538.5093749999999,
+      "medianMs": 35.02062500000011,
+      "p95Ms": 142.66095900000005,
+      "maxMs": 142.66095900000005
+    },
+    "paired": {
+      "hair/dot-farmer-hair": [
+        {
+          "body": "farmer",
+          "paired": true,
+          "result": {
+            "regions": {
+              "leftEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 14,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 1.1137629276054097
+              },
+              "rightEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              },
+              "mouth": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              }
+            }
+          }
+        },
+        {
+          "body": "farmer",
+          "negative": true,
+          "result": {
+            "regions": {
+              "leftEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 1014,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 80.66825775656325
+              },
+              "rightEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 665,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 52.90373906125696
+              },
+              "mouth": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              }
+            }
+          },
+          "detected": true
+        }
+      ],
+      "hair/dot-forest_hunter-hair": [
+        {
+          "body": "forest_hunter",
+          "paired": true,
+          "result": {
+            "regions": {
+              "leftEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 42,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 3.341288782816229
+              },
+              "rightEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              },
+              "mouth": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              }
+            }
+          }
+        },
+        {
+          "body": "forest_hunter",
+          "negative": true,
+          "result": {
+            "regions": {
+              "leftEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 1257,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 100
+              },
+              "rightEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 1035,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 82.33890214797135
+              },
+              "mouth": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              }
+            }
+          },
+          "detected": true
+        }
+      ],
+      "hair/dot-ranger-hair": [
+        {
+          "body": "ranger",
+          "paired": true,
+          "result": {
+            "regions": {
+              "leftEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 8,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0.6364359586316627
+              },
+              "rightEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              },
+              "mouth": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              }
+            }
+          }
+        },
+        {
+          "body": "ranger",
+          "negative": true,
+          "result": {
+            "regions": {
+              "leftEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 1252,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 99.60222752585521
+              },
+              "rightEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 522,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 41.527446300715994
+              },
+              "mouth": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              }
+            }
+          },
+          "detected": true
+        }
+      ],
+      "hair/dot-tom-hair": [
+        {
+          "body": "tom",
+          "paired": true,
+          "result": {
+            "regions": {
+              "leftEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              },
+              "rightEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              },
+              "mouth": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              }
+            }
+          }
+        },
+        {
+          "body": "tom",
+          "negative": true,
+          "result": {
+            "regions": {
+              "leftEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 1016,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 80.82736674622116
+              },
+              "rightEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 469,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 37.31105807478122
+              },
+              "mouth": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              }
+            }
+          },
+          "detected": true
+        }
+      ],
+      "hair/dot-bain-hair": [
+        {
+          "body": "bain",
+          "paired": true,
+          "result": {
+            "regions": {
+              "leftEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              },
+              "rightEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              },
+              "mouth": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              }
+            }
+          }
+        },
+        {
+          "body": "bain",
+          "negative": true,
+          "result": {
+            "regions": {
+              "leftEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 448,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 35.64041368337311
+              },
+              "rightEye": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 399,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 31.742243436754176
+              },
+              "mouth": {
+                "total": 1257,
+                "support": 1257,
+                "covered": 0,
+                "outside": 0,
+                "faceSupport": 100,
+                "occluded": 0
+              }
+            }
+          },
+          "detected": true
+        }
+      ]
+    }
+  }
+}

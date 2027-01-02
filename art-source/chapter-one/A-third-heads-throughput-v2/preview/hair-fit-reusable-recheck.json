@@ -1,0 +1,116 @@
+{
+  "schema": "native-head-fit-search-v1",
+  "status": "CANDIDATE_FOUND",
+  "limits": {
+    "eyeMax": 8,
+    "mouthMax": 2,
+    "crownMin": 96
+  },
+  "base": [
+    -191.53448,
+    -337.06897,
+    389.10345,
+    348.53902
+  ],
+  "initial": {
+    "sx": 1,
+    "sy": 1,
+    "dy": 0,
+    "dx": 0,
+    "box": [
+      -191.53448,
+      -337.06897,
+      389.10345,
+      348.53902
+    ],
+    "eyes": 51.07398568019092,
+    "crown": 75.81543357199682,
+    "mouth": 0,
+    "regions": {
+      "leftEye": 51.07398568019092,
+      "rightEye": 13.28560063643596,
+      "mouth": 0,
+      "crown": 75.81543357199682,
+      "upperScalp": 99.68178202068417
+    },
+    "cost": 0,
+    "measurable": true,
+    "eligible": false
+  },
+  "passing": 13,
+  "count": 241,
+  "selected": {
+    "sx": 1.08,
+    "sy": 1,
+    "dy": -24,
+    "dx": -6,
+    "box": [
+      -213.09861800000002,
+      -361.06897,
+      420.23172600000004,
+      348.53902
+    ],
+    "eyes": 6.523468575974542,
+    "crown": 100,
+    "mouth": 0,
+    "regions": {
+      "leftEye": 6.523468575974542,
+      "rightEye": 0.5568814638027049,
+      "mouth": 0,
+      "crown": 100,
+      "upperScalp": 100
+    },
+    "cost": 9.200000000000003,
+    "measurable": true,
+    "eligible": true
+  },
+  "actualFinal": [
+    -213.09862,
+    -361.06897,
+    420.23172,
+    348.53902
+  ],
+  "finalNative": {
+    "leftEye": {
+      "total": 1257,
+      "support": 1257,
+      "covered": 82,
+      "outside": 0,
+      "faceSupport": 100,
+      "occluded": 6.523468575974542
+    },
+    "rightEye": {
+      "total": 1257,
+      "support": 1257,
+      "covered": 7,
+      "outside": 0,
+      "faceSupport": 100,
+      "occluded": 0.5568814638027049
+    },
+    "mouth": {
+      "total": 1257,
+      "support": 1257,
+      "covered": 0,
+      "outside": 0,
+      "faceSupport": 100,
+      "occluded": 0
+    },
+    "crown": {
+      "total": 1257,
+      "support": 1257,
+      "covered": 1257,
+      "outside": 0,
+      "faceSupport": 100,
+      "occluded": 100
+    },
+    "upperScalp": {
+      "total": 1257,
+      "support": 1257,
+      "covered": 1257,
+      "outside": 0,
+      "faceSupport": 100,
+      "occluded": 100
+    }
+  },
+  "elapsedMs": 151.2891249999999
+}

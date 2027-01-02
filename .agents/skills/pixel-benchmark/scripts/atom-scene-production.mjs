@@ -1,0 +1,156 @@
+// Already-prepared ground props only: immutable source/evidence, fresh native Scene Kit,
+// exact previous facts. No art approval, map placement, source generation or runtime integration.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync,statSync} from 'node:fs';
+import {resolve,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createCanvas,loadImage} from '@napi-rs/canvas';
+import {auditSceneProp} from './atom-scene-prop.mjs';
+import {openingContract,evaluateOpening,openingCoverage} from './atom-scene-semantic.mjs';
+import {auditShadowAsset} from './atom-scene-shadow.mjs';
+import {buildKit} from '../../../../tools/scenes/kit.mjs';
+const ok=(v,msg)=>{if(!v)throw Error(msg);};
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const exact=(a,b)=>{try{assert.deepEqual(a,b);return true;}catch{return false;}};
+export function parseSceneProductionArgs([run,...args]){
+ ok(/^[a-zA-Z0-9_-]{1,80}$/.test(run??''),'named fresh run required');
+ const batches=args.map(a=>{ok(/^--batch=dot-[a-z0-9-]{1,65}$/.test(a),'explicit ground prop batch required');return a.slice(8);});
+ ok(batches.length>0&&new Set(batches).size===batches.length,'unique batches required');return {run,batches};
+}
+function safeRead(base,rel){
+ ok(typeof rel==='string'&&!rel.startsWith('/')&&!rel.includes('\\'),'relative path required');
+ const root=realpathSync(base),p=resolve(root,rel);ok(p.startsWith(root+sep)&&realpathSync(p)===p&&statSync(p).isFile(),'unsafe file '+rel);
+ return {path:p,bytes:readFileSync(p)};
+}
+async function decoded(bytes){
+ const im=await loadImage(bytes),c=createCanvas(im.width,im.height),g=c.getContext('2d');g.drawImage(im,0,0);
+ return {width:im.width,height:im.height,data:g.getImageData(0,0,im.width,im.height).data,canvas:c};
+}
+export function validateSceneLayout(manifest,kit){
+ const ids=manifest.items.map(a=>a.id),shadowIds=ids.flatMap(id=>['cast','contact'].map(k=>manifest.shadow[id]?.[k]?.ref));
+ ok(new Set(ids).size===ids.length&&ids.length>0,'explicit distinct sources');
+ ok(shadowIds.every(Boolean)&&new Set(shadowIds).size===2*ids.length,'exact independent shadow ids');
+ const sourceIds=new Set(kit.sources.map(s=>s.id));ok([...ids,...shadowIds].every(id=>sourceIds.has(id)),'missing native source layer');
+ const keys=new Set(kit.modules.map(l=>l.id));ok(keys.size===kit.modules.length,'duplicate modules');
+ const off=kit.modules.filter(m=>m.id.endsWith('-off')),on=kit.modules.filter(m=>m.id.endsWith('-on'));
+ ok(off.length>=2&&off.length===on.length,'two or more pairs required');
+ const select=(m,refs)=>m.parts.filter(l=>refs.includes(l.ref));
+ return off.map(a=>{
+  const b=on.find(m=>m.id===a.id.slice(0,-4)+'-on');ok(b,'missing on variant');
+  const ao=select(a,ids),bo=select(b,ids);
+  ok(ao.length===ids.length&&new Set(ao.map(l=>l.ref)).size===ids.length&&exact(ao,bo),'native object layout differs');
+  ok(select(a,shadowIds).length===0&&select(b,shadowIds).length===shadowIds.length&&new Set(select(b,shadowIds).map(l=>l.ref)).size===shadowIds.length,'missing, duplicate or baked off shadow layer');
+  ok(a.w===b.w&&a.h===b.h&&exact(a.parts,b.parts.filter(l=>!shadowIds.includes(l.ref))),'off/on base differs');
+  for(const o of ao){
+   const objectAt=b.parts.findIndex(l=>l.ref===o.ref);const s=manifest.shadow[o.ref];
+   const canvas=manifest.items.find(x=>x.id===o.ref).logicalCanvas;
+   for(const key of ['cast','contact']){
+    const l=b.parts.find(x=>x.ref===s[key].ref),[dx,dy,sw,sh]=s[key].rect,[x,y,w,h]=o.box;
+    ok(b.parts.indexOf(l)<objectAt,'shadow must be under own object');
+    ok(l.box.every((n,i)=>Math.abs(n-[x+dx*w/canvas[0],y+dy*h/canvas[1],sw*w/canvas[0],sh*h/canvas[1]][i])<1e-8),'shadow placement does not use authored anchor');
+   }
+  }
+  return {name:a.id,off:a.id,on:b.id};
+ });
+}
+export function gateSceneRows(rows,reference){
+ const errors=[];
+ if(reference?.schema!=='scene-prop-structural-v1'||rows.length!==reference?.count||rows.length!==reference?.rows?.length)errors.push('reference coverage');
+ for(const row of rows){
+  if(row.status!=='OBSERVED'||row.structuralScore!==100||row.shadow?.status!=='OBSERVED'||row.shadow?.structuralScore!==100)errors.push('structure or shadow '+row.id);
+  const old=reference?.rows?.find(x=>x.id===row.id); // legacy pre-mount report only supported ground props
+  if(!old||!exact(row,{...old,mount:old.mount??'ground'}))errors.push('historic facts '+row.id);
+ }
+ if(new Set(rows.map(x=>x.id)).size!==rows.length)errors.push('duplicate rows');
+ return {status:errors.length?'REVIEW':'CANDIDATE_COMPLETE',errors};
+}
+// Replay real historical negative cases; raw atlas is a control, not presumed faulty.
+async function replayNegatives(m,read,inputs,prior){
+ const item=m.items[0],base=inputs.get(item.id).x,src=await decoded(read(item.source)),q=item.sourceRect;
+ const pixels=c=>({width:c.width,height:c.height,data:c.getContext('2d').getImageData(0,0,c.width,c.height).data,canvas:c});
+ function raw(d){const c=createCanvas(64*d,64*d);c.getContext('2d').drawImage(src.canvas,q[0],q[1],q[2]-q[0],q[3]-q[1],0,0,c.width,c.height);return pixels(c);}
+ function alter(im,kind){const c=createCanvas(im.width,im.height),g=c.getContext('2d');if(kind==='white'){g.fillStyle='#eee';g.fillRect(0,0,im.width,im.height);}g.drawImage(im.canvas,kind==='shift'?16:0,0);return pixels(c);}
+ const scarce=createCanvas(32,32);scarce.getContext('2d').drawImage(base.high.canvas,0,0,32,32);
+ function up(d){const c=createCanvas(64*d,64*d),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(scarce,0,0,c.width,c.height);return pixels(c);}
+ const cases=[{...base,low:raw(1),high:raw(4)},{...base,high:alter(base.high,'white')},{...base,high:alter(base.high,'shift')},{...base,low:up(1),high:up(4),sourceSize:[32,32]}];
+ ok(prior.negatives?.length===4,'historical controls missing');
+ const rows=cases.map((x,i)=>{const result=auditSceneProp(x),old=prior.negatives[i].result;ok(exact(result,{...old,mount:old.mount??'ground'}),'historical negative facts changed '+i);return {name:prior.negatives[i].name,result};});
+ ok(rows.slice(1).every(r=>r.result.status==='FAIL'),'injected faults not rejected');return rows;
+}
+async function runBatch(name,root){
+ const dir=resolve(root,name);ok(realpathSync(dir)===dir,'unsafe batch');
+ const hashes=new Map(),read=(p)=>{const f=safeRead(dir,p);hashes.set(f.path,sha(f.bytes));return f.bytes;},json=p=>JSON.parse(read(p));
+ const m=json('asset-manifest.json'),kit=json('kit.json').kit,prior=json('preview/prop-quality.json'),nativePrior=json('preview/native-scene-review.json');
+ const layouts=validateSceneLayout(m,kit),rows=[],inputs=new Map(),start=performance.now();
+ for(const item of m.items){
+  const source=read(item.source);ok(sha(source)===item.sourceSha256,'source atlas SHA mismatch '+item.id);
+  const raw=await decoded(read(item.raw)),low=await decoded(read(item.art1x)),highBytes=read(item.art4x),high=await decoded(highBytes),s=m.shadow[item.id];
+  ok(exact([raw.width,raw.height],item.sourceSize),'raw source shape mismatch');
+  ok(sha(highBytes)===s.casterSha256,'shadow caster hash mismatch');
+  const x={id:item.id,low,high,anchor:item.anchor,canvas:item.logicalCanvas,sourceSize:item.sourceSize},r=auditSceneProp(x);
+  const samples=[];
+  for(const density of [1,4]){
+   const q='art'+density+'x';
+   samples.push(auditShadowAsset({id:item.id,density,anchor:item.anchor,light:s.lightDirection,castRect:s.cast.rect,contactRect:s.contact.rect,caster:density===1?low:high,cast:await decoded(read(s.cast[q])),contact:await decoded(read(s.contact[q]))}));
+  }
+  const shadow={structuralScore:Math.min(...samples.map(s=>s.structuralScore)),status:samples.every(s=>s.status==='OBSERVED')?'OBSERVED':'FAIL',samples};
+  rows.push({...r,shadow,status:r.status==='OBSERVED'&&shadow.status==='OBSERVED'?'OBSERVED':'FAIL'});inputs.set(item.id,{x,high,s});
+ }
+ const gate=gateSceneRows(rows,prior);ok(gate.status==='CANDIDATE_COMPLETE',gate.errors.join('; '));const negatives=await replayNegatives(m,read,inputs,prior);
+ const semantic=[];
+ if(name==='dot-forest-landmarks-v2'||inputs.has(openingContract.id)){
+  const item=m.items.find(i=>i.id===openingContract.id),input=inputs.get(openingContract.id)?.x;
+  if(!item||!input||!existsSync(resolve(dir,'preview/arch-opening.json')))semantic.push({id:openingContract.id,status:'PENDING',reason:'declared opening or historical receipt missing'});
+  else {const previous=json('preview/arch-opening.json'),result=evaluateOpening(item,[input.low.canvas,input.high.canvas]);
+   const status=openingCoverage(previous)==='OBSERVED'&&openingCoverage(result)==='OBSERVED'&&exact(previous,result)?'OBSERVED':'REVIEW';
+   semantic.push({id:item.id,status,oldFactsExact:exact(previous,result),fresh:result});
+  }
+ }
+ const semanticStatus=semantic.length?semantic.every(x=>x.status==='OBSERVED')?'OBSERVED':semantic.some(x=>x.status==='REVIEW')?'REVIEW':'PENDING':'NOT_APPLICABLE';
+ const staticMs=performance.now()-start;
+ // Source references of actual native kit, including reused real terrain, are frozen.
+ const gitRoot=realpathSync(process.cwd());
+ for(const s of kit.sources){const f=safeRead(gitRoot,s.source);hashes.set(f.path,sha(f.bytes));}
+ const nativeStart=performance.now(),images=new Map(),native=await buildKit(kit,images,[]);
+ const piece=key=>{const p=native.find(x=>x.key===key);ok(p,'missing native key '+key);return p;};
+ const pix=async p=>decoded(images.get(p.id));
+ const atoms=[];
+ for(const item of m.items){
+  const p=piece(item.id),actual=await pix(p),expected=inputs.get(item.id).high;ok(exact(actual.data,expected.data),'native atom pixel mismatch');
+  const row={id:item.id,pixels:p.pixels,nativeCoverage:p.coverage,nativePixelsExact:true,factoryCanvasAnchor:p.anchor,authoredSupportAnchor:item.anchor.map(n=>4*n)};
+  ok(exact(nativePrior.atoms.find(a=>a.id===item.id),row),'historical native atom facts');atoms.push(row);
+ }
+ const rendered=[];
+ for(const l of layouts){
+  const a=piece(l.off),b=piece(l.on),id=l.off.endsWith('atelier-off')?'atelier':l.off.endsWith('market-off')?'market':null;
+  ok(id,'existing candidate layout not declared');
+  const low=await pix(a),high=await pix(b),oldLow=await decoded(read('preview/'+id+'-off.png')),oldHigh=await decoded(read('preview/'+id+'-on.png'));
+  ok(exact(low.data,oldLow.data)&&exact(high.data,oldHigh.data),'actual native rendered image historical mismatch');
+  const mask=createCanvas(...a.pixels),g=mask.getContext('2d');
+  for(const layer of a.layers.filter(z=>inputs.has(z.ref))){g.drawImage((await pix(piece(layer.ref))).canvas,...layer.box);}
+  const md=g.getImageData(0,0,...a.pixels).data;let opaque=0,changedOpaque=0,changed=0,darkened=0;
+  for(let i=0;i<md.length;i+=4){
+   const av=low.data.slice(i,i+4),bv=high.data.slice(i,i+4),same=av.every((v,j)=>v===bv[j]);
+   if(md[i+3]===255){opaque++;if(!same)changedOpaque++;}
+   if(!same){changed++;if(bv[0]+bv[1]+bv[2]<av[0]+av[1]+av[2])darkened++;}
+  }
+  const row={name:id,dimensions:a.pixels,unchangedOpaqueObjectPixels:opaque,changedOpaqueObjectPixels:changedOpaque,changed,darkened,allPlacementsIdentical:true,independentShadowLayers:m.items.length*2};
+  ok(changed>1000&&darkened/changed>.99&&changedOpaque===0&&exact(row,nativePrior.layouts.find(x=>x.name===id)),'actual native shadow or historical layout mismatch');
+  rendered.push(row);
+ }
+ const nativeMs=performance.now()-nativeStart;ok([...hashes].every(([p,d])=>sha(readFileSync(p))===d),'source or historic evidence changed during run');
+ return {name,gate,rows,negatives,semantic,semanticStatus,atoms,layouts:rendered,staticMs,nativeMs,inputHashes:Object.fromEntries([...hashes].map(([p,d])=>[p.slice(gitRoot.length+1),d]))};
+}
+async function main(opts){
+ const start=performance.now(),repo=realpathSync(process.cwd()),base=resolve(repo,'.verify/scene-production');mkdirSync(base,{recursive:true});ok(realpathSync(base)===base,'unsafe output root');const out=resolve(base,opts.run);ok(!existsSync(out),'run exists; choose new label');mkdirSync(out);ok(realpathSync(out)===out,'unsafe output');
+ const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
+ try{
+  const batches=[];for(const name of opts.batches)batches.push(await runBatch(name,resolve(repo,'art-source/scene-kit-v1')));
+  ok(tools.every(([p,d])=>sha(safeRead(repo,p).bytes)===d),'checker source changed');
+  const rows=batches.flatMap(x=>x.rows),semantic=batches.flatMap(x=>x.semantic),semanticStatus=semantic.length?semantic.every(x=>x.status==='OBSERVED')?'OBSERVED':semantic.some(x=>x.status==='REVIEW')?'REVIEW':'PENDING':'NOT_APPLICABLE',gate={status:['OBSERVED','NOT_APPLICABLE'].includes(semanticStatus)?'CANDIDATE_COMPLETE':'STRUCTURE_COMPLETE_SEMANTIC_'+semanticStatus,semanticStatus,semanticChecks:semantic.length,count:rows.length,shadowSamples:rows.reduce((n,r)=>n+r.shadow.samples.length,0),nativeLayouts:batches.reduce((n,r)=>n+r.layouts.length*2,0),elapsedMs:performance.now()-start};
+  const report={schema:'scene-production-readonly-v1',scope:'Already-prepared, explicitly declared ground prop batches; actual native fresh build and historical facts; no formal approval or source production.',gate,batches,toolHashes:Object.fromEntries(tools)};
+  writeFileSync(resolve(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(gate);if(!['OBSERVED','NOT_APPLICABLE'].includes(semanticStatus))process.exitCode=1;
+ }catch(e){writeFileSync(resolve(out,'error.json'),JSON.stringify({status:'REVIEW',error:e.message},null,2)+'\n');throw e;}
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main(parseSceneProductionArgs(process.argv.slice(2)));

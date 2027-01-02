@@ -1,0 +1,107 @@
+{
+  "schema": "portrait-placement-source-local-v1",
+  "units": "200x200 normalized actual front transparent source crop",
+  "purpose": "Source-local manually marked functional areas before diagnostic. Independent of candidate speech anchors; no concept art comparison.",
+  "actors": {
+    "river_netmender": {
+      "allowed": [
+        77,
+        149,
+        133,
+        167
+      ],
+      "targets": {
+        "leftSmileCorner": [
+          85,
+          153,
+          94,
+          161
+        ],
+        "mouthCenter": [
+          99,
+          153,
+          112,
+          162
+        ],
+        "rightSmileCorner": [
+          116,
+          152,
+          126,
+          161
+        ]
+      },
+      "protected": {
+        "eyes": [
+          43,
+          90,
+          161,
+          128
+        ],
+        "nose": [
+          86,
+          130,
+          119,
+          145
+        ],
+        "chin": [
+          65,
+          173,
+          140,
+          192
+        ]
+      },
+      "source": "atoms/river_netmender-down-face-raw.png",
+      "sourceGitBlob": "45422405e931d44d35e4ddb914ccbbb40dada2f8"
+    },
+    "portal_bookbinder": {
+      "allowed": [
+        68,
+        148,
+        133,
+        166
+      ],
+      "targets": {
+        "leftSmileCorner": [
+          77,
+          153,
+          87,
+          160
+        ],
+        "mouthCenter": [
+          96,
+          153,
+          107,
+          161
+        ],
+        "rightSmileCorner": [
+          116,
+          153,
+          127,
+          160
+        ]
+      },
+      "protected": {
+        "eyes": [
+          44,
+          94,
+          160,
+          123
+        ],
+        "nose": [
+          87,
+          130,
+          116,
+          145
+        ],
+        "chin": [
+          66,
+          173,
+          142,
+          192
+        ]
+      },
+      "source": "atoms/portal_bookbinder-down-face-raw.png",
+      "sourceGitBlob": "73f346824004e34af9ed58124977432179a86e04"
+    }
+  }
+}

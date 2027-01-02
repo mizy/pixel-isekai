@@ -1,0 +1,290 @@
+{
+  "schema": "scene-replay-timing-v1",
+  "scope": "historical final recipe machine replay; warmup excluded; not source generation, operator wait/rework, whole-line speedup, new production or formal acceptance. Gate uses fresh native build in memory; browser uses exact previously published render pixels.",
+  "newOriginals": 0,
+  "rows": [
+    {
+      "batch": "dot-craft-furnishings-v2",
+      "sample": "warmup",
+      "timings": {
+        "packMs": 480.57291604345664,
+        "nativeGateProcessMs": 1608.600875013508,
+        "staticAuditMs": 85.986709,
+        "freshNativeMs": 1394.9564579999999,
+        "browserMs": 5790.179000003263
+      },
+      "programStageTotalMs": 7879.352791060228,
+      "packedFileCount": 31,
+      "sourceAndHistoricEvidenceUnchanged": true,
+      "negativeStatuses": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "gate": "CANDIDATE_COMPLETE",
+      "nativeLayouts": 4,
+      "browserWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "batch": "dot-village-supply-v2",
+      "sample": "warmup",
+      "timings": {
+        "packMs": 381.70183304464445,
+        "sourceDiagnosticMs": 336.4532080013305,
+        "nativeGateProcessMs": 1625.967500032857,
+        "staticAuditMs": 63.47108299999999,
+        "freshNativeMs": 1428.910125,
+        "browserMs": 3452.413292019628
+      },
+      "programStageTotalMs": 5796.53583309846,
+      "packedFileCount": 31,
+      "sourceAndHistoricEvidenceUnchanged": true,
+      "negativeStatuses": [
+        "OBSERVED",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "gate": "CANDIDATE_COMPLETE",
+      "nativeLayouts": 4,
+      "browserWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "batch": "dot-village-supply-v2",
+      "sample": "r1",
+      "timings": {
+        "packMs": 380.87308302056044,
+        "sourceDiagnosticMs": 345.50116601167247,
+        "nativeGateProcessMs": 1592.5299159716815,
+        "staticAuditMs": 62.620458,
+        "freshNativeMs": 1397.947958,
+        "browserMs": 3472.8071670397185
+      },
+      "programStageTotalMs": 5791.711332043633,
+      "packedFileCount": 31,
+      "sourceAndHistoricEvidenceUnchanged": true,
+      "negativeStatuses": [
+        "OBSERVED",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "gate": "CANDIDATE_COMPLETE",
+      "nativeLayouts": 4,
+      "browserWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "batch": "dot-craft-furnishings-v2",
+      "sample": "r1",
+      "timings": {
+        "packMs": 406.5253749722615,
+        "nativeGateProcessMs": 1610.178624978289,
+        "staticAuditMs": 81.52879200000001,
+        "freshNativeMs": 1395.880541,
+        "browserMs": 3411.5018749726005
+      },
+      "programStageTotalMs": 5428.205874923151,
+      "packedFileCount": 31,
+      "sourceAndHistoricEvidenceUnchanged": true,
+      "negativeStatuses": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "gate": "CANDIDATE_COMPLETE",
+      "nativeLayouts": 4,
+      "browserWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "batch": "dot-craft-furnishings-v2",
+      "sample": "r2",
+      "timings": {
+        "packMs": 410.40754201821983,
+        "nativeGateProcessMs": 1593.7026669853367,
+        "staticAuditMs": 81.705542,
+        "freshNativeMs": 1378.527791,
+        "browserMs": 3503.5877079935744
+      },
+      "programStageTotalMs": 5507.697916997131,
+      "packedFileCount": 31,
+      "sourceAndHistoricEvidenceUnchanged": true,
+      "negativeStatuses": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "gate": "CANDIDATE_COMPLETE",
+      "nativeLayouts": 4,
+      "browserWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "batch": "dot-village-supply-v2",
+      "sample": "r2",
+      "timings": {
+        "packMs": 381.22995902085677,
+        "sourceDiagnosticMs": 345.2756659826264,
+        "nativeGateProcessMs": 1589.366499974858,
+        "staticAuditMs": 62.76687500000001,
+        "freshNativeMs": 1394.955875,
+        "browserMs": 3415.4784589773044
+      },
+      "programStageTotalMs": 5731.350583955646,
+      "packedFileCount": 31,
+      "sourceAndHistoricEvidenceUnchanged": true,
+      "negativeStatuses": [
+        "OBSERVED",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "gate": "CANDIDATE_COMPLETE",
+      "nativeLayouts": 4,
+      "browserWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "batch": "dot-village-supply-v2",
+      "sample": "r3",
+      "timings": {
+        "packMs": 380.6150419986807,
+        "sourceDiagnosticMs": 339.37991701532155,
+        "nativeGateProcessMs": 1594.0664590452798,
+        "staticAuditMs": 62.54383300000001,
+        "freshNativeMs": 1401.220458,
+        "browserMs": 3412.0307499542832
+      },
+      "programStageTotalMs": 5726.092168013565,
+      "packedFileCount": 31,
+      "sourceAndHistoricEvidenceUnchanged": true,
+      "negativeStatuses": [
+        "OBSERVED",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "gate": "CANDIDATE_COMPLETE",
+      "nativeLayouts": 4,
+      "browserWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "batch": "dot-craft-furnishings-v2",
+      "sample": "r3",
+      "timings": {
+        "packMs": 407.4495420209132,
+        "nativeGateProcessMs": 1584.9912500125356,
+        "staticAuditMs": 81.140375,
+        "freshNativeMs": 1372.5058749999998,
+        "browserMs": 3368.8832499901764
+      },
+      "programStageTotalMs": 5361.324042023625,
+      "packedFileCount": 31,
+      "sourceAndHistoricEvidenceUnchanged": true,
+      "negativeStatuses": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "gate": "CANDIDATE_COMPLETE",
+      "nativeLayouts": 4,
+      "browserWidths": [
+        1440,
+        390
+      ]
+    }
+  ],
+  "stats": {
+    "dot-craft-furnishings-v2": {
+      "packMs": {
+        "medianMs": 407.4495420209132,
+        "minMs": 406.5253749722615,
+        "maxMs": 410.40754201821983
+      },
+      "nativeGateProcessMs": {
+        "medianMs": 1593.7026669853367,
+        "minMs": 1584.9912500125356,
+        "maxMs": 1610.178624978289
+      },
+      "staticAuditMs": {
+        "medianMs": 81.52879200000001,
+        "minMs": 81.140375,
+        "maxMs": 81.705542
+      },
+      "freshNativeMs": {
+        "medianMs": 1378.527791,
+        "minMs": 1372.5058749999998,
+        "maxMs": 1395.880541
+      },
+      "browserMs": {
+        "medianMs": 3411.5018749726005,
+        "minMs": 3368.8832499901764,
+        "maxMs": 3503.5877079935744
+      },
+      "programStageTotalMs": {
+        "medianMs": 5428.205874923151,
+        "minMs": 5361.324042023625,
+        "maxMs": 5507.697916997131
+      }
+    },
+    "dot-village-supply-v2": {
+      "packMs": {
+        "medianMs": 380.87308302056044,
+        "minMs": 380.6150419986807,
+        "maxMs": 381.22995902085677
+      },
+      "sourceDiagnosticMs": {
+        "medianMs": 345.2756659826264,
+        "minMs": 339.37991701532155,
+        "maxMs": 345.50116601167247
+      },
+      "nativeGateProcessMs": {
+        "medianMs": 1592.5299159716815,
+        "minMs": 1589.366499974858,
+        "maxMs": 1594.0664590452798
+      },
+      "staticAuditMs": {
+        "medianMs": 62.620458,
+        "minMs": 62.54383300000001,
+        "maxMs": 62.76687500000001
+      },
+      "freshNativeMs": {
+        "medianMs": 1397.947958,
+        "minMs": 1394.955875,
+        "maxMs": 1401.220458
+      },
+      "browserMs": {
+        "medianMs": 3415.4784589773044,
+        "minMs": 3412.0307499542832,
+        "maxMs": 3472.8071670397185
+      },
+      "programStageTotalMs": {
+        "medianMs": 5731.350583955646,
+        "minMs": 5726.092168013565,
+        "maxMs": 5791.711332043633
+      }
+    }
+  }
+}

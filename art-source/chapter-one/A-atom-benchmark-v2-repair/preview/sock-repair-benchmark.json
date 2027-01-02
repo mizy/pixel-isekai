@@ -1,0 +1,173 @@
+{
+  "before": [
+    {
+      "slot": "socks",
+      "id": "zip-market-perfumer-socks",
+      "score": 88.43,
+      "eligible": false,
+      "coverage": 100,
+      "hard": 0,
+      "dimensions": {
+        "T": 100,
+        "G": 84.8,
+        "A": 68.92,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "slot": "socks",
+      "id": "zip-tower-scribe-socks",
+      "score": 89.74,
+      "eligible": false,
+      "coverage": 100,
+      "hard": 0,
+      "dimensions": {
+        "T": 100,
+        "G": 85.09,
+        "A": 73.88,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    }
+  ],
+  "after": [
+    {
+      "slot": "socks",
+      "id": "zip-market-perfumer-socks",
+      "score": 97.6,
+      "eligible": true,
+      "coverage": 100,
+      "hard": 0,
+      "dimensions": {
+        "T": 100,
+        "G": 96.67,
+        "A": 93.72,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    },
+    {
+      "slot": "socks",
+      "id": "zip-tower-scribe-socks",
+      "score": 98.41,
+      "eligible": true,
+      "coverage": 100,
+      "hard": 0,
+      "dimensions": {
+        "T": 100,
+        "G": 96.89,
+        "A": 96.76,
+        "D": 100,
+        "M": 100,
+        "V": 100
+      }
+    }
+  ],
+  "library": {
+    "total": 178,
+    "eligible": 171,
+    "remaining": [
+      {
+        "slot": "coat",
+        "id": "mage-coat",
+        "score": 93.43,
+        "weak": [
+          {
+            "dimension": "A",
+            "score": 77.05,
+            "required": 80
+          }
+        ]
+      },
+      {
+        "slot": "coat",
+        "id": "mira",
+        "score": 89.34,
+        "weak": [
+          {
+            "dimension": "A",
+            "score": 78.46,
+            "required": 80
+          }
+        ]
+      },
+      {
+        "slot": "hat",
+        "id": "roland",
+        "score": 93.65,
+        "weak": [
+          {
+            "dimension": "G",
+            "score": 76.81,
+            "required": 80
+          }
+        ]
+      },
+      {
+        "slot": "shoes",
+        "id": "dawn",
+        "score": 88.68,
+        "weak": [
+          {
+            "dimension": "A",
+            "score": 70.93,
+            "required": 80
+          }
+        ]
+      },
+      {
+        "slot": "shoes",
+        "id": "dot-balo-shoes",
+        "score": 91.84,
+        "weak": [
+          {
+            "dimension": "A",
+            "score": 72.28,
+            "required": 80
+          }
+        ]
+      },
+      {
+        "slot": "shoes",
+        "id": "dot-farmer-shoes",
+        "score": 91.18,
+        "weak": [
+          {
+            "dimension": "A",
+            "score": 73.94,
+            "required": 80
+          }
+        ]
+      },
+      {
+        "slot": "socks",
+        "id": "dawn",
+        "score": 85.55,
+        "weak": [
+          {
+            "dimension": "A",
+            "score": 63.28,
+            "required": 80
+          }
+        ]
+      }
+    ],
+    "newlyEligible": [
+      "shoes/dot-forest_hunter-shoes",
+      "shoes/dot-pip-shoes",
+      "socks/zip-market-perfumer-socks",
+      "socks/zip-tower-scribe-socks"
+    ],
+    "formal": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 178
+    }
+  },
+  "scope": "Before quick and after full assessed 3 adult bodies; both use same underlying assembly/material facts. Whole catalogue before/after quick matches 2 bodies. Four-way checks capture actual failures at all 8 directions."
+}

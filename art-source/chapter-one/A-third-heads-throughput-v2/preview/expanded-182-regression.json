@@ -1,0 +1,68 @@
+{
+  "schema": "atom-profile-regression-v1",
+  "status": "PASS",
+  "before": "980a0fc95a54b43f01c9ed568f2367d4e7f1ed647ea1092252a7c6ff07a1f36b",
+  "after": "4e766526972feb41cea799c17e9f214507d03bad66525e16f77680f49084ec50",
+  "comparable": true,
+  "maxScoreLoss": 0.05,
+  "targets": [],
+  "allowedAdds": [
+    "face/dot-portal_bookbinder-face",
+    "face/dot-river_netmender-face",
+    "hair/dot-portal_bookbinder-hair",
+    "hair/dot-river_netmender-hair"
+  ],
+  "matched": 178,
+  "changes": [
+    {
+      "id": "hair/zip-forest-scout-hair",
+      "profile": "batch/[\"male\",\"female\",\"sturdy\"]",
+      "before": 96.83,
+      "after": 96.84,
+      "delta": 0.01,
+      "target": false
+    },
+    {
+      "id": "hair/zip-forest-scout-hair",
+      "profile": "full/[\"male\",\"female\",\"sturdy\"]",
+      "before": 96.83,
+      "after": 96.84,
+      "delta": 0.01,
+      "target": false
+    }
+  ],
+  "impacted": [
+    "hair/zip-forest-scout-hair"
+  ],
+  "unintended": [
+    "hair/zip-forest-scout-hair"
+  ],
+  "regressions": [],
+  "observations": [
+    {
+      "id": "face/dot-portal_bookbinder-face",
+      "added": true,
+      "candidate": true,
+      "formal": false
+    },
+    {
+      "id": "face/dot-river_netmender-face",
+      "added": true,
+      "candidate": true,
+      "formal": false
+    },
+    {
+      "id": "hair/dot-portal_bookbinder-hair",
+      "added": true,
+      "candidate": true,
+      "formal": false
+    },
+    {
+      "id": "hair/dot-river_netmender-hair",
+      "added": true,
+      "candidate": true,
+      "formal": false
+    }
+  ],
+  "note": "PASSED regression check is not formal asset acceptance. It only preserves measured quality between comparable sealed native runs."
+}

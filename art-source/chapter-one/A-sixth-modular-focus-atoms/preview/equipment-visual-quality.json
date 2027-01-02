@@ -1,0 +1,6036 @@
+{
+  "schema": "equipment-visual-structural-v1",
+  "count": 28,
+  "observed": 28,
+  "failed": 0,
+  "pairCount": 272,
+  "failedPairs": 0,
+  "rows": [
+    {
+      "id": "astral-glass",
+      "family": "sword",
+      "role": "blade",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 11,
+          "bounded": true,
+          "alphaPixels": 101,
+          "solidPixels": 101,
+          "bounds": [
+            28,
+            11,
+            36,
+            34
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 1642,
+          "solidPixels": 1638,
+          "bounds": [
+            28.25,
+            10,
+            36,
+            34.25
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 9.875,
+          "bounded": true,
+          "alphaPixels": 6535,
+          "solidPixels": 6507,
+          "bounds": [
+            28.125,
+            9.875,
+            35.875,
+            34.125
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 16,
+          "shape": true,
+          "margin": 9.9375,
+          "bounded": true,
+          "alphaPixels": 26202,
+          "solidPixels": 26018,
+          "bounds": [
+            28.125,
+            9.9375,
+            35.9375,
+            34.1875
+          ],
+          "socketDistance": 0.04419417382415922,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 20,
+      "failedPairs": 0,
+      "densityBoundsSpread": 1.125
+    },
+    {
+      "id": "tidecrest",
+      "family": "sword",
+      "role": "blade",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 100,
+          "solidPixels": 100,
+          "bounds": [
+            28,
+            10,
+            37,
+            34
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 1635,
+          "solidPixels": 1630,
+          "bounds": [
+            27.5,
+            10,
+            36.75,
+            34.25
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 9.875,
+          "bounded": true,
+          "alphaPixels": 6540,
+          "solidPixels": 6487,
+          "bounds": [
+            27.5,
+            9.875,
+            36.75,
+            34.25
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 16,
+          "shape": true,
+          "margin": 9.875,
+          "bounded": true,
+          "alphaPixels": 26161,
+          "solidPixels": 25938,
+          "bounds": [
+            27.4375,
+            9.875,
+            36.6875,
+            34.25
+          ],
+          "socketDistance": 0.04419417382415922,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 20,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.5625
+    },
+    {
+      "id": "lily-crescent",
+      "family": "sword",
+      "role": "hilt",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 21,
+          "bounded": true,
+          "alphaPixels": 58,
+          "solidPixels": 58,
+          "bounds": [
+            26,
+            29,
+            38,
+            43
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 20.75,
+          "bounded": true,
+          "alphaPixels": 917,
+          "solidPixels": 905,
+          "bounds": [
+            25.75,
+            28.5,
+            38,
+            43.25
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 20.625,
+          "bounded": true,
+          "alphaPixels": 3683,
+          "solidPixels": 3640,
+          "bounds": [
+            25.625,
+            28.625,
+            38.125,
+            43.375
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": 0.08838834764831845,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 16,
+          "shape": true,
+          "margin": 20.625,
+          "bounded": true,
+          "alphaPixels": 14718,
+          "solidPixels": 14556,
+          "bounds": [
+            25.6875,
+            28.5625,
+            38.0625,
+            43.375
+          ],
+          "socketDistance": 0.04419417382415922,
+          "gripDistance": 0.04419417382415922,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 20,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.5
+    },
+    {
+      "id": "pearl-moon",
+      "family": "sword",
+      "role": "hilt",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 21,
+          "bounded": true,
+          "alphaPixels": 65,
+          "solidPixels": 65,
+          "bounds": [
+            25,
+            28,
+            39,
+            43
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 20.5,
+          "bounded": true,
+          "alphaPixels": 1037,
+          "solidPixels": 1016,
+          "bounds": [
+            25.25,
+            28.25,
+            38.75,
+            43.5
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 20.5,
+          "bounded": true,
+          "alphaPixels": 4155,
+          "solidPixels": 4121,
+          "bounds": [
+            25.125,
+            28.25,
+            38.75,
+            43.5
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": 0.08838834764831845,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 16,
+          "shape": true,
+          "margin": 20.375,
+          "bounded": true,
+          "alphaPixels": 16645,
+          "solidPixels": 16461,
+          "bounds": [
+            25.1875,
+            28.25,
+            38.75,
+            43.625
+          ],
+          "socketDistance": 0.04419417382415922,
+          "gripDistance": 0.04419417382415922,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 20,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.625
+    },
+    {
+      "id": "pearl-shell",
+      "family": "staff",
+      "role": "crown",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 106,
+          "solidPixels": 101,
+          "bounds": [
+            26,
+            10,
+            38,
+            23
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 1415,
+          "solidPixels": 1374,
+          "bounds": [
+            26.25,
+            10,
+            38,
+            23
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 5396,
+          "solidPixels": 5300,
+          "bounds": [
+            26.25,
+            10,
+            38,
+            23
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 22,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.25
+    },
+    {
+      "id": "floating-tome",
+      "family": "staff",
+      "role": "crown",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 113,
+          "solidPixels": 98,
+          "bounds": [
+            26,
+            10,
+            39,
+            23
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 1431,
+          "solidPixels": 1374,
+          "bounds": [
+            25.75,
+            10,
+            38.75,
+            23
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 10.125,
+          "bounded": true,
+          "alphaPixels": 5345,
+          "solidPixels": 5224,
+          "bounds": [
+            25.75,
+            10.125,
+            38.75,
+            23
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 22,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.25
+    },
+    {
+      "id": "frost-bloom",
+      "family": "staff",
+      "role": "crown",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 79,
+          "solidPixels": 77,
+          "bounds": [
+            27,
+            10,
+            38,
+            23
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 1074,
+          "solidPixels": 1029,
+          "bounds": [
+            26.75,
+            10,
+            37.5,
+            23
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 4108,
+          "solidPixels": 4031,
+          "bounds": [
+            26.625,
+            10,
+            37.5,
+            23
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 22,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.5
+    },
+    {
+      "id": "ember-onyx",
+      "family": "staff",
+      "role": "crown",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 101,
+          "solidPixels": 93,
+          "bounds": [
+            26,
+            10,
+            38,
+            23
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 1313,
+          "solidPixels": 1263,
+          "bounds": [
+            26,
+            10,
+            37.75,
+            23
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 4960,
+          "solidPixels": 4853,
+          "bounds": [
+            25.875,
+            10,
+            37.625,
+            23
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 22,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.375
+    },
+    {
+      "id": "tide-driftwood",
+      "family": "staff",
+      "role": "shaft",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 12,
+          "bounded": true,
+          "alphaPixels": 91,
+          "solidPixels": 83,
+          "bounds": [
+            31,
+            21,
+            36,
+            52
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 12.25,
+          "bounded": true,
+          "alphaPixels": 953,
+          "solidPixels": 913,
+          "bounds": [
+            30.5,
+            21,
+            35,
+            51.75
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 12.375,
+          "bounded": true,
+          "alphaPixels": 3653,
+          "solidPixels": 3559,
+          "bounds": [
+            30.5,
+            21,
+            35.125,
+            51.625
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": 0.08838834764831845,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 22,
+      "failedPairs": 0,
+      "densityBoundsSpread": 1
+    },
+    {
+      "id": "brass-burgundy",
+      "family": "staff",
+      "role": "shaft",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 12,
+          "bounded": true,
+          "alphaPixels": 93,
+          "solidPixels": 93,
+          "bounds": [
+            31,
+            21,
+            34,
+            52
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 12.25,
+          "bounded": true,
+          "alphaPixels": 1003,
+          "solidPixels": 903,
+          "bounds": [
+            31,
+            21,
+            33.5,
+            51.75
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 12.375,
+          "bounded": true,
+          "alphaPixels": 3622,
+          "solidPixels": 3596,
+          "bounds": [
+            30.875,
+            21,
+            33.375,
+            51.625
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": 0.08838834764831845,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 22,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.625
+    },
+    {
+      "id": "glacier-handle",
+      "family": "staff",
+      "role": "shaft",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 11,
+          "bounded": true,
+          "alphaPixels": 94,
+          "solidPixels": 86,
+          "bounds": [
+            31,
+            21,
+            34,
+            53
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 11.25,
+          "bounded": true,
+          "alphaPixels": 958,
+          "solidPixels": 938,
+          "bounds": [
+            30.5,
+            21,
+            33.5,
+            52.75
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 11.375,
+          "bounded": true,
+          "alphaPixels": 3668,
+          "solidPixels": 3596,
+          "bounds": [
+            30.625,
+            21,
+            33.625,
+            52.625
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": 0.08838834764831845,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 22,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.5
+    },
+    {
+      "id": "nightwood-vines",
+      "family": "staff",
+      "role": "shaft",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 11,
+          "bounded": true,
+          "alphaPixels": 96,
+          "solidPixels": 95,
+          "bounds": [
+            31,
+            21,
+            34,
+            53
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 11.25,
+          "bounded": true,
+          "alphaPixels": 1004,
+          "solidPixels": 976,
+          "bounds": [
+            30.75,
+            21,
+            33.5,
+            52.75
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 11.375,
+          "bounded": true,
+          "alphaPixels": 3847,
+          "solidPixels": 3753,
+          "bounds": [
+            30.75,
+            21,
+            33.5,
+            52.625
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": 0.08838834764831845,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 22,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.5
+    },
+    {
+      "id": "auric-crest-blade",
+      "family": "sword",
+      "role": "blade",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 11,
+          "bounded": true,
+          "alphaPixels": 79,
+          "solidPixels": 76,
+          "bounds": [
+            28,
+            11,
+            36,
+            35
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 1297,
+          "solidPixels": 1256,
+          "bounds": [
+            27,
+            10,
+            36.75,
+            34.75
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 12,
+      "failedPairs": 0,
+      "densityBoundsSpread": 1
+    },
+    {
+      "id": "auric-crest-hilt",
+      "family": "sword",
+      "role": "hilt",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 24,
+          "bounded": true,
+          "alphaPixels": 16,
+          "solidPixels": 16,
+          "bounds": [
+            30,
+            33,
+            34,
+            40
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 22.75,
+          "bounded": true,
+          "alphaPixels": 238,
+          "solidPixels": 228,
+          "bounds": [
+            29.5,
+            33,
+            34.25,
+            41.25
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 12,
+      "failedPairs": 0,
+      "densityBoundsSpread": 1.25
+    },
+    {
+      "id": "crimson-prism-blade",
+      "family": "sword",
+      "role": "blade",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 11,
+          "bounded": true,
+          "alphaPixels": 70,
+          "solidPixels": 67,
+          "bounds": [
+            27,
+            11,
+            37,
+            35
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 999,
+          "solidPixels": 940,
+          "bounds": [
+            27.25,
+            10,
+            36.75,
+            34.75
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 12,
+      "failedPairs": 0,
+      "densityBoundsSpread": 1
+    },
+    {
+      "id": "crimson-prism-hilt",
+      "family": "sword",
+      "role": "hilt",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 24,
+          "bounded": true,
+          "alphaPixels": 33,
+          "solidPixels": 31,
+          "bounds": [
+            28,
+            33,
+            36,
+            40
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 22.75,
+          "bounded": true,
+          "alphaPixels": 475,
+          "solidPixels": 454,
+          "bounds": [
+            28.25,
+            33,
+            35.75,
+            41.25
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 12,
+      "failedPairs": 0,
+      "densityBoundsSpread": 1.25
+    },
+    {
+      "id": "amber-tower-crown",
+      "family": "staff",
+      "role": "crown",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 11,
+          "bounded": true,
+          "alphaPixels": 29,
+          "solidPixels": 27,
+          "bounds": [
+            30,
+            11,
+            34,
+            23
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 10.75,
+          "bounded": true,
+          "alphaPixels": 404,
+          "solidPixels": 398,
+          "bounds": [
+            30.25,
+            10.75,
+            34.25,
+            22.75
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 16,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.25
+    },
+    {
+      "id": "amber-tower-shaft",
+      "family": "staff",
+      "role": "shaft",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 6,
+          "bounded": true,
+          "alphaPixels": 81,
+          "solidPixels": 81,
+          "bounds": [
+            30,
+            21,
+            34,
+            58
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 6.25,
+          "bounded": true,
+          "alphaPixels": 1083,
+          "solidPixels": 1065,
+          "bounds": [
+            29.75,
+            21,
+            34,
+            57.75
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 16,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.25
+    },
+    {
+      "id": "solar-crest-crown",
+      "family": "staff",
+      "role": "crown",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 11,
+          "bounded": true,
+          "alphaPixels": 28,
+          "solidPixels": 28,
+          "bounds": [
+            30,
+            11,
+            34,
+            22
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 460,
+          "solidPixels": 438,
+          "bounds": [
+            29.25,
+            10,
+            34.75,
+            22.75
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 16,
+      "failedPairs": 0,
+      "densityBoundsSpread": 1
+    },
+    {
+      "id": "solar-crest-shaft",
+      "family": "staff",
+      "role": "shaft",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 20,
+          "bounded": true,
+          "alphaPixels": 46,
+          "solidPixels": 46,
+          "bounds": [
+            31,
+            21,
+            33,
+            44
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 18.75,
+          "bounded": true,
+          "alphaPixels": 510,
+          "solidPixels": 505,
+          "bounds": [
+            30.75,
+            21,
+            33.25,
+            45.25
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 16,
+      "failedPairs": 0,
+      "densityBoundsSpread": 1.25
+    },
+    {
+      "id": "tideglass-prism",
+      "family": "sword",
+      "role": "blade",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 11,
+          "bounded": true,
+          "alphaPixels": 84,
+          "solidPixels": 84,
+          "bounds": [
+            29,
+            11,
+            35,
+            34
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 1307,
+          "solidPixels": 1301,
+          "bounds": [
+            29,
+            10,
+            35,
+            35.5
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 9.875,
+          "bounded": true,
+          "alphaPixels": 5252,
+          "solidPixels": 5218,
+          "bounds": [
+            28.875,
+            9.875,
+            35.125,
+            35.375
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 16,
+          "shape": true,
+          "margin": 9.875,
+          "bounded": true,
+          "alphaPixels": 20963,
+          "solidPixels": 20858,
+          "bounds": [
+            28.875,
+            9.875,
+            35.125,
+            35.4375
+          ],
+          "socketDistance": 0.04419417382415922,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 20,
+      "failedPairs": 0,
+      "densityBoundsSpread": 1.5
+    },
+    {
+      "id": "sunstone-crescent",
+      "family": "sword",
+      "role": "blade",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 93,
+          "solidPixels": 93,
+          "bounds": [
+            28,
+            10,
+            35,
+            34
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 1476,
+          "solidPixels": 1470,
+          "bounds": [
+            27.5,
+            10,
+            35,
+            35.5
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 9.875,
+          "bounded": true,
+          "alphaPixels": 5892,
+          "solidPixels": 5857,
+          "bounds": [
+            27.625,
+            9.875,
+            35,
+            35.375
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 16,
+          "shape": true,
+          "margin": 9.8125,
+          "bounded": true,
+          "alphaPixels": 23586,
+          "solidPixels": 23442,
+          "bounds": [
+            27.5625,
+            9.8125,
+            35.0625,
+            35.4375
+          ],
+          "socketDistance": 0.04419417382415922,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 20,
+      "failedPairs": 0,
+      "densityBoundsSpread": 1.5
+    },
+    {
+      "id": "pearl-tide-guard",
+      "family": "sword",
+      "role": "hilt",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 20,
+          "bounded": true,
+          "alphaPixels": 36,
+          "solidPixels": 35,
+          "bounds": [
+            28,
+            33,
+            36,
+            44
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 19.25,
+          "bounded": true,
+          "alphaPixels": 594,
+          "solidPixels": 585,
+          "bounds": [
+            27.5,
+            32.5,
+            36.5,
+            44.75
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 19.25,
+          "bounded": true,
+          "alphaPixels": 2355,
+          "solidPixels": 2338,
+          "bounds": [
+            27.5,
+            32.625,
+            36.5,
+            44.75
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": 0.08838834764831845,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 16,
+          "shape": true,
+          "margin": 19.1875,
+          "bounded": true,
+          "alphaPixels": 9405,
+          "solidPixels": 9321,
+          "bounds": [
+            27.5,
+            32.625,
+            36.5625,
+            44.8125
+          ],
+          "socketDistance": 0.04419417382415922,
+          "gripDistance": 0.04419417382415922,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 20,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.8125
+    },
+    {
+      "id": "oak-sun-guard",
+      "family": "sword",
+      "role": "hilt",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 20,
+          "bounded": true,
+          "alphaPixels": 42,
+          "solidPixels": 40,
+          "bounds": [
+            28,
+            33,
+            37,
+            44
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 19.25,
+          "bounded": true,
+          "alphaPixels": 639,
+          "solidPixels": 634,
+          "bounds": [
+            27.25,
+            32.5,
+            36.75,
+            44.75
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 19.25,
+          "bounded": true,
+          "alphaPixels": 2533,
+          "solidPixels": 2504,
+          "bounds": [
+            27.25,
+            32.5,
+            36.875,
+            44.75
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": 0.08838834764831845,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 16,
+          "shape": true,
+          "margin": 19.1875,
+          "bounded": true,
+          "alphaPixels": 10085,
+          "solidPixels": 9991,
+          "bounds": [
+            27.3125,
+            32.5625,
+            36.8125,
+            44.8125
+          ],
+          "socketDistance": 0.04419417382415922,
+          "gripDistance": 0.04419417382415922,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 20,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.8125
+    },
+    {
+      "id": "tide-coral-orbit",
+      "family": "staff",
+      "role": "crown",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 9,
+          "bounded": true,
+          "alphaPixels": 128,
+          "solidPixels": 123,
+          "bounds": [
+            25,
+            9,
+            39,
+            24
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 9.5,
+          "bounded": true,
+          "alphaPixels": 1646,
+          "solidPixels": 1592,
+          "bounds": [
+            25,
+            9.5,
+            39,
+            24
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 9.5,
+          "bounded": true,
+          "alphaPixels": 6281,
+          "solidPixels": 6152,
+          "bounds": [
+            25.125,
+            9.5,
+            38.875,
+            24
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 16,
+          "shape": true,
+          "margin": 9.5625,
+          "bounded": true,
+          "alphaPixels": 24183,
+          "solidPixels": 24057,
+          "bounds": [
+            25.125,
+            9.5625,
+            38.875,
+            24
+          ],
+          "socketDistance": 0.04419417382415922,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 24,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.5625
+    },
+    {
+      "id": "opal-cathedral",
+      "family": "staff",
+      "role": "crown",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 10,
+          "bounded": true,
+          "alphaPixels": 127,
+          "solidPixels": 119,
+          "bounds": [
+            25,
+            10,
+            39,
+            24
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 9.75,
+          "bounded": true,
+          "alphaPixels": 1671,
+          "solidPixels": 1634,
+          "bounds": [
+            25,
+            9.75,
+            39,
+            24.25
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 9.75,
+          "bounded": true,
+          "alphaPixels": 6378,
+          "solidPixels": 6287,
+          "bounds": [
+            25,
+            9.75,
+            39,
+            24.25
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        },
+        {
+          "density": 16,
+          "shape": true,
+          "margin": 9.8125,
+          "bounded": true,
+          "alphaPixels": 24763,
+          "solidPixels": 24623,
+          "bounds": [
+            25,
+            9.8125,
+            39,
+            24.25
+          ],
+          "socketDistance": 0.04419417382415922,
+          "gripDistance": null,
+          "socketSupported": true,
+          "gripSupported": null
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": null,
+      "seam": true,
+      "pairs": 24,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.25
+    },
+    {
+      "id": "porcelain-birch-wrap",
+      "family": "staff",
+      "role": "shaft",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 7,
+          "bounded": true,
+          "alphaPixels": 134,
+          "solidPixels": 116,
+          "bounds": [
+            29,
+            21,
+            35,
+            57
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 7.5,
+          "bounded": true,
+          "alphaPixels": 1575,
+          "solidPixels": 1538,
+          "bounds": [
+            29.75,
+            21.25,
+            34.25,
+            56.5
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 7.5,
+          "bounded": true,
+          "alphaPixels": 6112,
+          "solidPixels": 6025,
+          "bounds": [
+            29.75,
+            21.25,
+            34.25,
+            56.5
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": 0.08838834764831845,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 16,
+          "shape": true,
+          "margin": 7.5,
+          "bounded": true,
+          "alphaPixels": 23929,
+          "solidPixels": 23766,
+          "bounds": [
+            29.75,
+            21.3125,
+            34.25,
+            56.5
+          ],
+          "socketDistance": 0.04419417382415922,
+          "gripDistance": 0.04419417382415922,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 24,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.75
+    },
+    {
+      "id": "amber-walnut-wrap",
+      "family": "staff",
+      "role": "shaft",
+      "samples": [
+        {
+          "density": 1,
+          "shape": true,
+          "margin": 8,
+          "bounded": true,
+          "alphaPixels": 140,
+          "solidPixels": 134,
+          "bounds": [
+            29,
+            21,
+            35,
+            56
+          ],
+          "socketDistance": 0.7071067811865476,
+          "gripDistance": 0.7071067811865476,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 4,
+          "shape": true,
+          "margin": 8,
+          "bounded": true,
+          "alphaPixels": 1704,
+          "solidPixels": 1679,
+          "bounds": [
+            29.75,
+            21.25,
+            34.25,
+            56
+          ],
+          "socketDistance": 0.1767766952966369,
+          "gripDistance": 0.1767766952966369,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 8,
+          "shape": true,
+          "margin": 8.125,
+          "bounded": true,
+          "alphaPixels": 6548,
+          "solidPixels": 6492,
+          "bounds": [
+            29.75,
+            21.25,
+            34.25,
+            55.875
+          ],
+          "socketDistance": 0.08838834764831845,
+          "gripDistance": 0.08838834764831845,
+          "socketSupported": true,
+          "gripSupported": true
+        },
+        {
+          "density": 16,
+          "shape": true,
+          "margin": 8.1875,
+          "bounded": true,
+          "alphaPixels": 25651,
+          "solidPixels": 25516,
+          "bounds": [
+            29.75,
+            21.3125,
+            34.25,
+            55.8125
+          ],
+          "socketDistance": 0.04419417382415922,
+          "gripDistance": 0.04419417382415922,
+          "socketSupported": true,
+          "gripSupported": true
+        }
+      ],
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "geometry": true,
+      "texture": true,
+      "socket": true,
+      "grip": true,
+      "seam": true,
+      "pairs": 24,
+      "failedPairs": 0,
+      "densityBoundsSpread": 0.75
+    }
+  ],
+  "pairs": [
+    {
+      "top": "astral-glass",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 14,
+      "nearOverlap": 11,
+      "nearSolidOverlap": 11,
+      "logicalOverlapArea": 11,
+      "union": 145,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 271,
+      "nearOverlap": 205,
+      "nearSolidOverlap": 204,
+      "logicalOverlapArea": 12.8125,
+      "union": 2288,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 1076,
+      "nearOverlap": 807,
+      "nearSolidOverlap": 800,
+      "logicalOverlapArea": 12.609375,
+      "union": 9142,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 4375,
+      "nearOverlap": 3280,
+      "nearSolidOverlap": 3219,
+      "logicalOverlapArea": 12.8125,
+      "union": 36545,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 16,
+      "nearOverlap": 10,
+      "nearSolidOverlap": 10,
+      "logicalOverlapArea": 10,
+      "union": 150,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 320,
+      "nearOverlap": 208,
+      "nearSolidOverlap": 204,
+      "logicalOverlapArea": 13,
+      "union": 2359,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 1251,
+      "nearOverlap": 805,
+      "nearSolidOverlap": 801,
+      "logicalOverlapArea": 12.578125,
+      "union": 9439,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 5045,
+      "nearOverlap": 3252,
+      "nearSolidOverlap": 3199,
+      "logicalOverlapArea": 12.703125,
+      "union": 37802,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "auric-crest-hilt",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 115,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "auric-crest-hilt",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 25,
+      "nearOverlap": 25,
+      "nearSolidOverlap": 25,
+      "logicalOverlapArea": 1.5625,
+      "union": 1855,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "crimson-prism-hilt",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 3,
+      "nearOverlap": 3,
+      "nearSolidOverlap": 3,
+      "logicalOverlapArea": 3,
+      "union": 131,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "crimson-prism-hilt",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 50,
+      "nearOverlap": 50,
+      "nearSolidOverlap": 49,
+      "logicalOverlapArea": 3.125,
+      "union": 2067,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 135,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 52,
+      "nearOverlap": 52,
+      "nearSolidOverlap": 52,
+      "logicalOverlapArea": 3.25,
+      "union": 2184,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 179,
+      "nearOverlap": 179,
+      "nearSolidOverlap": 179,
+      "logicalOverlapArea": 2.796875,
+      "union": 8711,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 762,
+      "nearOverlap": 762,
+      "nearSolidOverlap": 727,
+      "logicalOverlapArea": 2.9765625,
+      "union": 34845,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 141,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 56,
+      "nearOverlap": 56,
+      "nearSolidOverlap": 56,
+      "logicalOverlapArea": 3.5,
+      "union": 2225,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 202,
+      "nearOverlap": 202,
+      "nearSolidOverlap": 199,
+      "logicalOverlapArea": 3.15625,
+      "union": 8866,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "astral-glass",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 840,
+      "nearOverlap": 840,
+      "nearSolidOverlap": 802,
+      "logicalOverlapArea": 3.28125,
+      "union": 35447,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 8,
+      "nearOverlap": 7,
+      "nearSolidOverlap": 7,
+      "logicalOverlapArea": 7,
+      "union": 150,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 200,
+      "nearOverlap": 158,
+      "nearSolidOverlap": 157,
+      "logicalOverlapArea": 9.875,
+      "union": 2352,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 797,
+      "nearOverlap": 638,
+      "nearSolidOverlap": 625,
+      "logicalOverlapArea": 9.96875,
+      "union": 9426,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 3182,
+      "nearOverlap": 2528,
+      "nearSolidOverlap": 2502,
+      "logicalOverlapArea": 9.875,
+      "union": 37697,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 10,
+      "nearOverlap": 7,
+      "nearSolidOverlap": 7,
+      "logicalOverlapArea": 7,
+      "union": 155,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 212,
+      "nearOverlap": 157,
+      "nearSolidOverlap": 153,
+      "logicalOverlapArea": 9.8125,
+      "union": 2460,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 837,
+      "nearOverlap": 625,
+      "nearSolidOverlap": 615,
+      "logicalOverlapArea": 9.765625,
+      "union": 9858,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 3316,
+      "nearOverlap": 2463,
+      "nearSolidOverlap": 2439,
+      "logicalOverlapArea": 9.62109375,
+      "union": 39490,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "auric-crest-hilt",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 114,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "auric-crest-hilt",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 25,
+      "nearOverlap": 25,
+      "nearSolidOverlap": 25,
+      "logicalOverlapArea": 1.5625,
+      "union": 1848,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "crimson-prism-hilt",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 131,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "crimson-prism-hilt",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 41,
+      "nearOverlap": 41,
+      "nearSolidOverlap": 41,
+      "logicalOverlapArea": 2.5625,
+      "union": 2069,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 134,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 46,
+      "nearOverlap": 46,
+      "nearSolidOverlap": 46,
+      "logicalOverlapArea": 2.875,
+      "union": 2183,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 176,
+      "nearOverlap": 176,
+      "nearSolidOverlap": 176,
+      "logicalOverlapArea": 2.75,
+      "union": 8719,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 705,
+      "nearOverlap": 705,
+      "nearSolidOverlap": 696,
+      "logicalOverlapArea": 2.75390625,
+      "union": 34861,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 140,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 49,
+      "nearOverlap": 49,
+      "nearSolidOverlap": 49,
+      "logicalOverlapArea": 3.0625,
+      "union": 2225,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 194,
+      "nearOverlap": 194,
+      "nearSolidOverlap": 191,
+      "logicalOverlapArea": 3.03125,
+      "union": 8879,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tidecrest",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 764,
+      "nearOverlap": 764,
+      "nearSolidOverlap": 748,
+      "logicalOverlapArea": 2.984375,
+      "union": 35482,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 5,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 5,
+      "union": 192,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 61,
+      "nearOverlap": 61,
+      "nearSolidOverlap": 60,
+      "logicalOverlapArea": 3.8125,
+      "union": 2307,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 239,
+      "nearOverlap": 239,
+      "nearSolidOverlap": 235,
+      "logicalOverlapArea": 3.734375,
+      "union": 8810,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 5,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 5,
+      "union": 194,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 70,
+      "nearOverlap": 70,
+      "nearSolidOverlap": 65,
+      "logicalOverlapArea": 4.375,
+      "union": 2348,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 264,
+      "nearOverlap": 264,
+      "nearSolidOverlap": 260,
+      "logicalOverlapArea": 4.125,
+      "union": 8754,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 5,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 5,
+      "union": 195,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 75,
+      "nearOverlap": 75,
+      "nearSolidOverlap": 71,
+      "logicalOverlapArea": 4.6875,
+      "union": 2298,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 276,
+      "nearOverlap": 276,
+      "nearSolidOverlap": 269,
+      "logicalOverlapArea": 4.3125,
+      "union": 8788,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 5,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 5,
+      "union": 197,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 74,
+      "nearOverlap": 74,
+      "nearSolidOverlap": 70,
+      "logicalOverlapArea": 4.625,
+      "union": 2345,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 270,
+      "nearOverlap": 270,
+      "nearSolidOverlap": 266,
+      "logicalOverlapArea": 4.21875,
+      "union": 8973,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 183,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 48,
+      "nearOverlap": 48,
+      "nearSolidOverlap": 48,
+      "logicalOverlapArea": 3,
+      "union": 2450,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 148,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 40,
+      "nearOverlap": 40,
+      "nearSolidOverlap": 39,
+      "logicalOverlapArea": 2.5,
+      "union": 1885,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 236,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 47,
+      "nearOverlap": 47,
+      "nearSolidOverlap": 42,
+      "logicalOverlapArea": 2.9375,
+      "union": 2943,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 168,
+      "nearOverlap": 168,
+      "nearSolidOverlap": 161,
+      "logicalOverlapArea": 2.625,
+      "union": 11340,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 242,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 48,
+      "nearOverlap": 48,
+      "nearSolidOverlap": 43,
+      "logicalOverlapArea": 3,
+      "union": 3071,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "pearl-shell",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 170,
+      "nearOverlap": 170,
+      "nearSolidOverlap": 165,
+      "logicalOverlapArea": 2.65625,
+      "union": 11774,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 6,
+      "union": 198,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 61,
+      "nearOverlap": 61,
+      "nearSolidOverlap": 60,
+      "logicalOverlapArea": 3.8125,
+      "union": 2323,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 240,
+      "nearOverlap": 240,
+      "nearSolidOverlap": 235,
+      "logicalOverlapArea": 3.75,
+      "union": 8758,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 6,
+      "union": 200,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 68,
+      "nearOverlap": 68,
+      "nearSolidOverlap": 64,
+      "logicalOverlapArea": 4.25,
+      "union": 2366,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 262,
+      "nearOverlap": 262,
+      "nearSolidOverlap": 257,
+      "logicalOverlapArea": 4.09375,
+      "union": 8705,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 6,
+      "union": 201,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 73,
+      "nearOverlap": 73,
+      "nearSolidOverlap": 71,
+      "logicalOverlapArea": 4.5625,
+      "union": 2316,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 273,
+      "nearOverlap": 273,
+      "nearSolidOverlap": 264,
+      "logicalOverlapArea": 4.265625,
+      "union": 8740,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 6,
+      "union": 203,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 72,
+      "nearOverlap": 72,
+      "nearSolidOverlap": 69,
+      "logicalOverlapArea": 4.5,
+      "union": 2363,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 267,
+      "nearOverlap": 267,
+      "nearSolidOverlap": 261,
+      "logicalOverlapArea": 4.171875,
+      "union": 8925,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 190,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 48,
+      "nearOverlap": 48,
+      "nearSolidOverlap": 48,
+      "logicalOverlapArea": 3,
+      "union": 2466,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 155,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 40,
+      "nearOverlap": 40,
+      "nearSolidOverlap": 39,
+      "logicalOverlapArea": 2.5,
+      "union": 1901,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 5,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 5,
+      "union": 242,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 46,
+      "nearOverlap": 46,
+      "nearSolidOverlap": 43,
+      "logicalOverlapArea": 2.875,
+      "union": 2960,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 171,
+      "nearOverlap": 171,
+      "nearSolidOverlap": 161,
+      "logicalOverlapArea": 2.671875,
+      "union": 11286,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 5,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 5,
+      "union": 248,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 47,
+      "nearOverlap": 47,
+      "nearSolidOverlap": 44,
+      "logicalOverlapArea": 2.9375,
+      "union": 3088,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "floating-tome",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 173,
+      "nearOverlap": 173,
+      "nearSolidOverlap": 165,
+      "logicalOverlapArea": 2.703125,
+      "union": 11720,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 6,
+      "union": 164,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 60,
+      "nearOverlap": 60,
+      "nearSolidOverlap": 59,
+      "logicalOverlapArea": 3.75,
+      "union": 1967,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 238,
+      "nearOverlap": 238,
+      "nearSolidOverlap": 235,
+      "logicalOverlapArea": 3.71875,
+      "union": 7523,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 166,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 67,
+      "nearOverlap": 67,
+      "nearSolidOverlap": 64,
+      "logicalOverlapArea": 4.1875,
+      "union": 2010,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 257,
+      "nearOverlap": 257,
+      "nearSolidOverlap": 253,
+      "logicalOverlapArea": 4.015625,
+      "union": 7473,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 167,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 68,
+      "nearOverlap": 68,
+      "nearSolidOverlap": 66,
+      "logicalOverlapArea": 4.25,
+      "union": 1964,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 264,
+      "nearOverlap": 264,
+      "nearSolidOverlap": 259,
+      "logicalOverlapArea": 4.125,
+      "union": 7512,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 169,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 68,
+      "nearOverlap": 68,
+      "nearSolidOverlap": 66,
+      "logicalOverlapArea": 4.25,
+      "union": 2010,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 260,
+      "nearOverlap": 260,
+      "nearSolidOverlap": 256,
+      "logicalOverlapArea": 4.0625,
+      "union": 7695,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 156,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 48,
+      "nearOverlap": 48,
+      "nearSolidOverlap": 48,
+      "logicalOverlapArea": 3,
+      "union": 2109,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 121,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 40,
+      "nearOverlap": 40,
+      "nearSolidOverlap": 39,
+      "logicalOverlapArea": 2.5,
+      "union": 1544,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 5,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 5,
+      "union": 208,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 43,
+      "nearOverlap": 43,
+      "nearSolidOverlap": 40,
+      "logicalOverlapArea": 2.6875,
+      "union": 2606,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 166,
+      "nearOverlap": 166,
+      "nearSolidOverlap": 160,
+      "logicalOverlapArea": 2.59375,
+      "union": 10054,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 5,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 5,
+      "union": 214,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 44,
+      "nearOverlap": 44,
+      "nearSolidOverlap": 41,
+      "logicalOverlapArea": 2.75,
+      "union": 2734,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "frost-bloom",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 168,
+      "nearOverlap": 168,
+      "nearSolidOverlap": 163,
+      "logicalOverlapArea": 2.625,
+      "union": 10488,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 6,
+      "union": 186,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 59,
+      "nearOverlap": 59,
+      "nearSolidOverlap": 58,
+      "logicalOverlapArea": 3.6875,
+      "union": 2207,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 236,
+      "nearOverlap": 236,
+      "nearSolidOverlap": 233,
+      "logicalOverlapArea": 3.6875,
+      "union": 8377,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 6,
+      "union": 188,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 67,
+      "nearOverlap": 67,
+      "nearSolidOverlap": 65,
+      "logicalOverlapArea": 4.1875,
+      "union": 2249,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 251,
+      "nearOverlap": 251,
+      "nearSolidOverlap": 248,
+      "logicalOverlapArea": 3.921875,
+      "union": 8331,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 6,
+      "union": 189,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 70,
+      "nearOverlap": 70,
+      "nearSolidOverlap": 67,
+      "logicalOverlapArea": 4.375,
+      "union": 2201,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 260,
+      "nearOverlap": 260,
+      "nearSolidOverlap": 253,
+      "logicalOverlapArea": 4.0625,
+      "union": 8368,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 6,
+      "union": 191,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 69,
+      "nearOverlap": 69,
+      "nearSolidOverlap": 66,
+      "logicalOverlapArea": 4.3125,
+      "union": 2248,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 254,
+      "nearOverlap": 254,
+      "nearSolidOverlap": 250,
+      "logicalOverlapArea": 3.96875,
+      "union": 8553,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 178,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 48,
+      "nearOverlap": 48,
+      "nearSolidOverlap": 48,
+      "logicalOverlapArea": 3,
+      "union": 2348,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 143,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 40,
+      "nearOverlap": 40,
+      "nearSolidOverlap": 39,
+      "logicalOverlapArea": 2.5,
+      "union": 1783,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 5,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 5,
+      "union": 230,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 45,
+      "nearOverlap": 45,
+      "nearSolidOverlap": 42,
+      "logicalOverlapArea": 2.8125,
+      "union": 2843,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 167,
+      "nearOverlap": 167,
+      "nearSolidOverlap": 160,
+      "logicalOverlapArea": 2.609375,
+      "union": 10905,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 5,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 5,
+      "union": 236,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 45,
+      "nearOverlap": 45,
+      "nearSolidOverlap": 43,
+      "logicalOverlapArea": 2.8125,
+      "union": 2972,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "ember-onyx",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 169,
+      "nearOverlap": 169,
+      "nearSolidOverlap": 163,
+      "logicalOverlapArea": 2.640625,
+      "union": 11339,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "auric-crest-blade",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 20,
+      "nearOverlap": 15,
+      "nearSolidOverlap": 14,
+      "logicalOverlapArea": 15,
+      "union": 117,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "auric-crest-blade",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 307,
+      "nearOverlap": 208,
+      "nearSolidOverlap": 206,
+      "logicalOverlapArea": 13,
+      "union": 1907,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "auric-crest-blade",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 22,
+      "nearOverlap": 14,
+      "nearSolidOverlap": 13,
+      "logicalOverlapArea": 14,
+      "union": 122,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "auric-crest-blade",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 361,
+      "nearOverlap": 214,
+      "nearSolidOverlap": 209,
+      "logicalOverlapArea": 13.375,
+      "union": 1973,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "auric-crest-blade",
+      "lower": "auric-crest-hilt",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 3,
+      "nearOverlap": 3,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 3,
+      "union": 92,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "auric-crest-blade",
+      "lower": "auric-crest-hilt",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 28,
+      "nearOverlap": 28,
+      "nearSolidOverlap": 28,
+      "logicalOverlapArea": 1.75,
+      "union": 1507,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "auric-crest-blade",
+      "lower": "crimson-prism-hilt",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 5,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 5,
+      "union": 107,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "auric-crest-blade",
+      "lower": "crimson-prism-hilt",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 50,
+      "nearOverlap": 45,
+      "nearSolidOverlap": 44,
+      "logicalOverlapArea": 2.8125,
+      "union": 1722,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "auric-crest-blade",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 7,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 5,
+      "union": 108,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "auric-crest-blade",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 68,
+      "nearOverlap": 44,
+      "nearSolidOverlap": 43,
+      "logicalOverlapArea": 2.75,
+      "union": 1823,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "auric-crest-blade",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 7,
+      "nearOverlap": 5,
+      "nearSolidOverlap": 3,
+      "logicalOverlapArea": 5,
+      "union": 114,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "auric-crest-blade",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 81,
+      "nearOverlap": 48,
+      "nearSolidOverlap": 48,
+      "logicalOverlapArea": 3,
+      "union": 1855,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "crimson-prism-blade",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 18,
+      "nearOverlap": 15,
+      "nearSolidOverlap": 13,
+      "logicalOverlapArea": 15,
+      "union": 110,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "crimson-prism-blade",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 294,
+      "nearOverlap": 234,
+      "nearSolidOverlap": 222,
+      "logicalOverlapArea": 14.625,
+      "union": 1622,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "crimson-prism-blade",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 20,
+      "nearOverlap": 14,
+      "nearSolidOverlap": 13,
+      "logicalOverlapArea": 14,
+      "union": 115,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "crimson-prism-blade",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 342,
+      "nearOverlap": 237,
+      "nearSolidOverlap": 221,
+      "logicalOverlapArea": 14.8125,
+      "union": 1694,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "crimson-prism-blade",
+      "lower": "auric-crest-hilt",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 82,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "crimson-prism-blade",
+      "lower": "auric-crest-hilt",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 34,
+      "nearOverlap": 34,
+      "nearSolidOverlap": 34,
+      "logicalOverlapArea": 2.125,
+      "union": 1203,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "crimson-prism-blade",
+      "lower": "crimson-prism-hilt",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 9,
+      "nearOverlap": 9,
+      "nearSolidOverlap": 8,
+      "logicalOverlapArea": 9,
+      "union": 94,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "crimson-prism-blade",
+      "lower": "crimson-prism-hilt",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 101,
+      "nearOverlap": 101,
+      "nearSolidOverlap": 99,
+      "logicalOverlapArea": 6.3125,
+      "union": 1373,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "crimson-prism-blade",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 8,
+      "nearOverlap": 8,
+      "nearSolidOverlap": 8,
+      "logicalOverlapArea": 8,
+      "union": 98,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "crimson-prism-blade",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 94,
+      "nearOverlap": 94,
+      "nearSolidOverlap": 91,
+      "logicalOverlapArea": 5.875,
+      "union": 1499,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "crimson-prism-blade",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 8,
+      "nearOverlap": 8,
+      "nearSolidOverlap": 8,
+      "logicalOverlapArea": 8,
+      "union": 104,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "crimson-prism-blade",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 105,
+      "nearOverlap": 105,
+      "nearSolidOverlap": 102,
+      "logicalOverlapArea": 6.5625,
+      "union": 1533,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 3,
+      "logicalOverlapArea": 4,
+      "union": 116,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 28,
+      "nearOverlap": 28,
+      "nearSolidOverlap": 28,
+      "logicalOverlapArea": 1.75,
+      "union": 1329,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 118,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 28,
+      "nearOverlap": 28,
+      "nearSolidOverlap": 28,
+      "logicalOverlapArea": 1.75,
+      "union": 1379,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 119,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 28,
+      "nearOverlap": 28,
+      "nearSolidOverlap": 28,
+      "logicalOverlapArea": 1.75,
+      "union": 1334,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 121,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 28,
+      "nearOverlap": 28,
+      "nearSolidOverlap": 28,
+      "logicalOverlapArea": 1.75,
+      "union": 1380,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 106,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 28,
+      "nearOverlap": 28,
+      "nearSolidOverlap": 28,
+      "logicalOverlapArea": 1.75,
+      "union": 1459,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 71,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 28,
+      "nearOverlap": 28,
+      "nearSolidOverlap": 28,
+      "logicalOverlapArea": 1.75,
+      "union": 886,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 159,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 22,
+      "nearOverlap": 22,
+      "nearSolidOverlap": 22,
+      "logicalOverlapArea": 1.375,
+      "union": 1957,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 4,
+      "nearOverlap": 4,
+      "nearSolidOverlap": 4,
+      "logicalOverlapArea": 4,
+      "union": 165,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "amber-tower-crown",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 22,
+      "nearOverlap": 22,
+      "nearSolidOverlap": 22,
+      "logicalOverlapArea": 1.375,
+      "union": 2086,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 117,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 30,
+      "nearOverlap": 30,
+      "nearSolidOverlap": 24,
+      "logicalOverlapArea": 1.875,
+      "union": 1383,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 119,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 30,
+      "nearOverlap": 30,
+      "nearSolidOverlap": 24,
+      "logicalOverlapArea": 1.875,
+      "union": 1433,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 120,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 30,
+      "nearOverlap": 30,
+      "nearSolidOverlap": 24,
+      "logicalOverlapArea": 1.875,
+      "union": 1388,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 122,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 30,
+      "nearOverlap": 30,
+      "nearSolidOverlap": 24,
+      "logicalOverlapArea": 1.875,
+      "union": 1434,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 107,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 30,
+      "nearOverlap": 30,
+      "nearSolidOverlap": 24,
+      "logicalOverlapArea": 1.875,
+      "union": 1513,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 72,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 30,
+      "nearOverlap": 30,
+      "nearSolidOverlap": 24,
+      "logicalOverlapArea": 1.875,
+      "union": 940,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 160,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 20,
+      "nearOverlap": 20,
+      "nearSolidOverlap": 16,
+      "logicalOverlapArea": 1.25,
+      "union": 2015,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 166,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "solar-crest-crown",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 20,
+      "nearOverlap": 20,
+      "nearSolidOverlap": 16,
+      "logicalOverlapArea": 1.25,
+      "union": 2144,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 7,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 135,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 161,
+      "nearOverlap": 133,
+      "nearSolidOverlap": 132,
+      "logicalOverlapArea": 8.3125,
+      "union": 2063,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 640,
+      "nearOverlap": 532,
+      "nearSolidOverlap": 524,
+      "logicalOverlapArea": 8.3125,
+      "union": 8295,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 2571,
+      "nearOverlap": 2123,
+      "nearSolidOverlap": 2097,
+      "logicalOverlapArea": 8.29296875,
+      "union": 33110,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 10,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 139,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 188,
+      "nearOverlap": 138,
+      "nearSolidOverlap": 134,
+      "logicalOverlapArea": 8.625,
+      "union": 2156,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 750,
+      "nearOverlap": 544,
+      "nearSolidOverlap": 539,
+      "logicalOverlapArea": 8.5,
+      "union": 8657,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 2986,
+      "nearOverlap": 2165,
+      "nearSolidOverlap": 2143,
+      "logicalOverlapArea": 8.45703125,
+      "union": 34622,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "auric-crest-hilt",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 98,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "auric-crest-hilt",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 40,
+      "nearOverlap": 40,
+      "nearSolidOverlap": 39,
+      "logicalOverlapArea": 2.5,
+      "union": 1505,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "crimson-prism-hilt",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 115,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "crimson-prism-hilt",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 43,
+      "nearOverlap": 43,
+      "nearSolidOverlap": 42,
+      "logicalOverlapArea": 2.6875,
+      "union": 1739,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 118,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 53,
+      "nearOverlap": 53,
+      "nearSolidOverlap": 52,
+      "logicalOverlapArea": 3.3125,
+      "union": 1848,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 199,
+      "nearOverlap": 199,
+      "nearSolidOverlap": 199,
+      "logicalOverlapArea": 3.109375,
+      "union": 7408,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 808,
+      "nearOverlap": 808,
+      "nearSolidOverlap": 800,
+      "logicalOverlapArea": 3.15625,
+      "union": 29560,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 124,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 54,
+      "nearOverlap": 54,
+      "nearSolidOverlap": 53,
+      "logicalOverlapArea": 3.375,
+      "union": 1892,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 209,
+      "nearOverlap": 209,
+      "nearSolidOverlap": 209,
+      "logicalOverlapArea": 3.265625,
+      "union": 7576,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tideglass-prism",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 839,
+      "nearOverlap": 839,
+      "nearSolidOverlap": 828,
+      "logicalOverlapArea": 3.27734375,
+      "union": 30209,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 7,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 144,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 150,
+      "nearOverlap": 116,
+      "nearSolidOverlap": 116,
+      "logicalOverlapArea": 7.25,
+      "union": 2243,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 594,
+      "nearOverlap": 460,
+      "nearSolidOverlap": 454,
+      "logicalOverlapArea": 7.1875,
+      "union": 8981,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "lily-crescent",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 2396,
+      "nearOverlap": 1851,
+      "nearSolidOverlap": 1830,
+      "logicalOverlapArea": 7.23046875,
+      "union": 35908,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 8,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 150,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 157,
+      "nearOverlap": 121,
+      "nearSolidOverlap": 118,
+      "logicalOverlapArea": 7.5625,
+      "union": 2356,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 603,
+      "nearOverlap": 469,
+      "nearSolidOverlap": 462,
+      "logicalOverlapArea": 7.328125,
+      "union": 9444,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "pearl-moon",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 2409,
+      "nearOverlap": 1868,
+      "nearSolidOverlap": 1850,
+      "logicalOverlapArea": 7.296875,
+      "union": 37822,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "auric-crest-hilt",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 107,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "auric-crest-hilt",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 40,
+      "nearOverlap": 40,
+      "nearSolidOverlap": 40,
+      "logicalOverlapArea": 2.5,
+      "union": 1674,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "crimson-prism-hilt",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 124,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "crimson-prism-hilt",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 45,
+      "nearOverlap": 45,
+      "nearSolidOverlap": 45,
+      "logicalOverlapArea": 2.8125,
+      "union": 1906,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 127,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 55,
+      "nearOverlap": 55,
+      "nearSolidOverlap": 55,
+      "logicalOverlapArea": 3.4375,
+      "union": 2015,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 201,
+      "nearOverlap": 201,
+      "nearSolidOverlap": 199,
+      "logicalOverlapArea": 3.140625,
+      "union": 8046,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "pearl-tide-guard",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 816,
+      "nearOverlap": 816,
+      "nearSolidOverlap": 803,
+      "logicalOverlapArea": 3.1875,
+      "union": 32175,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 1,
+      "totalOverlap": 2,
+      "nearOverlap": 2,
+      "nearSolidOverlap": 2,
+      "logicalOverlapArea": 2,
+      "union": 133,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 4,
+      "totalOverlap": 56,
+      "nearOverlap": 56,
+      "nearSolidOverlap": 56,
+      "logicalOverlapArea": 3.5,
+      "union": 2059,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 8,
+      "totalOverlap": 211,
+      "nearOverlap": 211,
+      "nearSolidOverlap": 209,
+      "logicalOverlapArea": 3.296875,
+      "union": 8214,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "sunstone-crescent",
+      "lower": "oak-sun-guard",
+      "family": "sword",
+      "density": 16,
+      "totalOverlap": 848,
+      "nearOverlap": 848,
+      "nearSolidOverlap": 832,
+      "logicalOverlapArea": 3.3125,
+      "union": 32823,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 6,
+      "union": 213,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 44,
+      "nearOverlap": 44,
+      "nearSolidOverlap": 40,
+      "logicalOverlapArea": 2.75,
+      "union": 2555,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 158,
+      "nearOverlap": 158,
+      "nearSolidOverlap": 149,
+      "logicalOverlapArea": 2.46875,
+      "union": 9776,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 215,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 44,
+      "nearOverlap": 44,
+      "nearSolidOverlap": 40,
+      "logicalOverlapArea": 2.75,
+      "union": 2605,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 158,
+      "nearOverlap": 158,
+      "nearSolidOverlap": 149,
+      "logicalOverlapArea": 2.46875,
+      "union": 9745,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 216,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 44,
+      "nearOverlap": 44,
+      "nearSolidOverlap": 40,
+      "logicalOverlapArea": 2.75,
+      "union": 2560,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 158,
+      "nearOverlap": 158,
+      "nearSolidOverlap": 149,
+      "logicalOverlapArea": 2.46875,
+      "union": 9791,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 218,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 44,
+      "nearOverlap": 44,
+      "nearSolidOverlap": 40,
+      "logicalOverlapArea": 2.75,
+      "union": 2606,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 158,
+      "nearOverlap": 158,
+      "nearSolidOverlap": 149,
+      "logicalOverlapArea": 2.46875,
+      "union": 9970,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 203,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 44,
+      "nearOverlap": 44,
+      "nearSolidOverlap": 40,
+      "logicalOverlapArea": 2.75,
+      "union": 2685,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 168,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 42,
+      "nearOverlap": 42,
+      "nearSolidOverlap": 40,
+      "logicalOverlapArea": 2.625,
+      "union": 2114,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 256,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 40,
+      "nearOverlap": 40,
+      "nearSolidOverlap": 36,
+      "logicalOverlapArea": 2.5,
+      "union": 3181,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 143,
+      "nearOverlap": 143,
+      "nearSolidOverlap": 133,
+      "logicalOverlapArea": 2.234375,
+      "union": 12250,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 16,
+      "totalOverlap": 511,
+      "nearOverlap": 511,
+      "nearSolidOverlap": 505,
+      "logicalOverlapArea": 1.99609375,
+      "union": 47601,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 262,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 40,
+      "nearOverlap": 40,
+      "nearSolidOverlap": 36,
+      "logicalOverlapArea": 2.5,
+      "union": 3310,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 143,
+      "nearOverlap": 143,
+      "nearSolidOverlap": 133,
+      "logicalOverlapArea": 2.234375,
+      "union": 12686,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "tide-coral-orbit",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 16,
+      "totalOverlap": 511,
+      "nearOverlap": 511,
+      "nearSolidOverlap": 504,
+      "logicalOverlapArea": 1.99609375,
+      "union": 49323,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 5,
+      "logicalOverlapArea": 6,
+      "union": 212,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 48,
+      "nearOverlap": 48,
+      "nearSolidOverlap": 46,
+      "logicalOverlapArea": 3,
+      "union": 2576,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "tide-driftwood",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 178,
+      "nearOverlap": 178,
+      "nearSolidOverlap": 172,
+      "logicalOverlapArea": 2.78125,
+      "union": 9853,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 214,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 48,
+      "nearOverlap": 48,
+      "nearSolidOverlap": 45,
+      "logicalOverlapArea": 3,
+      "union": 2626,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "brass-burgundy",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 178,
+      "nearOverlap": 178,
+      "nearSolidOverlap": 173,
+      "logicalOverlapArea": 2.78125,
+      "union": 9822,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 215,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 48,
+      "nearOverlap": 48,
+      "nearSolidOverlap": 46,
+      "logicalOverlapArea": 3,
+      "union": 2581,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "glacier-handle",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 180,
+      "nearOverlap": 180,
+      "nearSolidOverlap": 174,
+      "logicalOverlapArea": 2.8125,
+      "union": 9866,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 217,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 48,
+      "nearOverlap": 48,
+      "nearSolidOverlap": 46,
+      "logicalOverlapArea": 3,
+      "union": 2627,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "nightwood-vines",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 178,
+      "nearOverlap": 178,
+      "nearSolidOverlap": 173,
+      "logicalOverlapArea": 2.78125,
+      "union": 10047,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 202,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "amber-tower-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 47,
+      "nearOverlap": 47,
+      "nearSolidOverlap": 45,
+      "logicalOverlapArea": 2.9375,
+      "union": 2707,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 167,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "solar-crest-shaft",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 41,
+      "nearOverlap": 41,
+      "nearSolidOverlap": 39,
+      "logicalOverlapArea": 2.5625,
+      "union": 2140,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 255,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 42,
+      "nearOverlap": 42,
+      "nearSolidOverlap": 41,
+      "logicalOverlapArea": 2.625,
+      "union": 3204,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 157,
+      "nearOverlap": 157,
+      "nearSolidOverlap": 151,
+      "logicalOverlapArea": 2.453125,
+      "union": 12333,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "porcelain-birch-wrap",
+      "family": "staff",
+      "density": 16,
+      "totalOverlap": 571,
+      "nearOverlap": 571,
+      "nearSolidOverlap": 563,
+      "logicalOverlapArea": 2.23046875,
+      "union": 48121,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 1,
+      "totalOverlap": 6,
+      "nearOverlap": 6,
+      "nearSolidOverlap": 6,
+      "logicalOverlapArea": 6,
+      "union": 261,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 4,
+      "totalOverlap": 42,
+      "nearOverlap": 42,
+      "nearSolidOverlap": 41,
+      "logicalOverlapArea": 2.625,
+      "union": 3333,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 8,
+      "totalOverlap": 157,
+      "nearOverlap": 157,
+      "nearSolidOverlap": 151,
+      "logicalOverlapArea": 2.453125,
+      "union": 12769,
+      "connectedAtSocket": true
+    },
+    {
+      "top": "opal-cathedral",
+      "lower": "amber-walnut-wrap",
+      "family": "staff",
+      "density": 16,
+      "totalOverlap": 571,
+      "nearOverlap": 571,
+      "nearSolidOverlap": 561,
+      "logicalOverlapArea": 2.23046875,
+      "union": 49843,
+      "connectedAtSocket": true
+    }
+  ],
+  "note": "Static pixel structure only. Top component grip is not applicable; no formal art or runtime motion acceptance. Density bounds spread is diagnostic, not an uncalibrated failure.",
+  "loadedMs": 56.087666999999996,
+  "measuredMs": 151.17612499999998,
+  "images": 88,
+  "scope": "Actual previous game sprite component PNG readback, all shared-resolution cross-family-local socket pairs. No runtime or art changes.",
+  "negative": [
+    {
+      "id": "astral-glass/4",
+      "kind": "actual digital artwork shifted 8 logical pixels",
+      "socket": 4.902167887781895,
+      "pairFailures": 6,
+      "result": "FAIL",
+      "detected": true
+    },
+    {
+      "id": "lily-crescent/4",
+      "kind": "clear actual grip alpha pixels only",
+      "distance": 2.7669929526473322,
+      "result": "FAIL",
+      "detected": true
+    }
+  ],
+  "items": [
+    {
+      "id": "astral-glass",
+      "family": "sword",
+      "role": "blade",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "source": "source/sheet.png",
+      "folder": "A-atomic-sword-ornaments"
+    },
+    {
+      "id": "tidecrest",
+      "family": "sword",
+      "role": "blade",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "source": "source/sheet.png",
+      "folder": "A-atomic-sword-ornaments"
+    },
+    {
+      "id": "lily-crescent",
+      "family": "sword",
+      "role": "hilt",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "source": "source/sheet.png",
+      "folder": "A-atomic-sword-ornaments"
+    },
+    {
+      "id": "pearl-moon",
+      "family": "sword",
+      "role": "hilt",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "source": "source/sheet.png",
+      "folder": "A-atomic-sword-ornaments"
+    },
+    {
+      "id": "pearl-shell",
+      "family": "staff",
+      "role": "crown",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4,
+        8
+      ],
+      "source": "source/crowns.png",
+      "folder": "A-atomic-magic-parts"
+    },
+    {
+      "id": "floating-tome",
+      "family": "staff",
+      "role": "crown",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4,
+        8
+      ],
+      "source": "source/crowns.png",
+      "folder": "A-atomic-magic-parts"
+    },
+    {
+      "id": "frost-bloom",
+      "family": "staff",
+      "role": "crown",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4,
+        8
+      ],
+      "source": "source/crowns.png",
+      "folder": "A-atomic-magic-parts"
+    },
+    {
+      "id": "ember-onyx",
+      "family": "staff",
+      "role": "crown",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4,
+        8
+      ],
+      "source": "source/crowns.png",
+      "folder": "A-atomic-magic-parts"
+    },
+    {
+      "id": "tide-driftwood",
+      "family": "staff",
+      "role": "shaft",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4,
+        8
+      ],
+      "source": "source/shafts.png",
+      "folder": "A-atomic-magic-parts"
+    },
+    {
+      "id": "brass-burgundy",
+      "family": "staff",
+      "role": "shaft",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4,
+        8
+      ],
+      "source": "source/shafts.png",
+      "folder": "A-atomic-magic-parts"
+    },
+    {
+      "id": "glacier-handle",
+      "family": "staff",
+      "role": "shaft",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4,
+        8
+      ],
+      "source": "source/shafts.png",
+      "folder": "A-atomic-magic-parts"
+    },
+    {
+      "id": "nightwood-vines",
+      "family": "staff",
+      "role": "shaft",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4,
+        8
+      ],
+      "source": "source/shafts.png",
+      "folder": "A-atomic-magic-parts"
+    },
+    {
+      "id": "auric-crest-blade",
+      "family": "sword",
+      "role": "blade",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "source": "source/auric-crest.png",
+      "folder": "A-cc0-cethiel-weapon-atoms"
+    },
+    {
+      "id": "auric-crest-hilt",
+      "family": "sword",
+      "role": "hilt",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "source": "source/auric-crest.png",
+      "folder": "A-cc0-cethiel-weapon-atoms"
+    },
+    {
+      "id": "crimson-prism-blade",
+      "family": "sword",
+      "role": "blade",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "source": "source/crimson-prism.png",
+      "folder": "A-cc0-cethiel-weapon-atoms"
+    },
+    {
+      "id": "crimson-prism-hilt",
+      "family": "sword",
+      "role": "hilt",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "source": "source/crimson-prism.png",
+      "folder": "A-cc0-cethiel-weapon-atoms"
+    },
+    {
+      "id": "amber-tower-crown",
+      "family": "staff",
+      "role": "crown",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "source": "source/amber-tower.png",
+      "folder": "A-cc0-cethiel-weapon-atoms"
+    },
+    {
+      "id": "amber-tower-shaft",
+      "family": "staff",
+      "role": "shaft",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "source": "source/amber-tower.png",
+      "folder": "A-cc0-cethiel-weapon-atoms"
+    },
+    {
+      "id": "solar-crest-crown",
+      "family": "staff",
+      "role": "crown",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "source": "source/solar-crest.png",
+      "folder": "A-cc0-cethiel-weapon-atoms"
+    },
+    {
+      "id": "solar-crest-shaft",
+      "family": "staff",
+      "role": "shaft",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "source": "source/solar-crest.png",
+      "folder": "A-cc0-cethiel-weapon-atoms"
+    },
+    {
+      "id": "tideglass-prism",
+      "family": "sword",
+      "role": "blade",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "source": "source/sheet.png",
+      "folder": "A-fourth-modular-sword-atoms"
+    },
+    {
+      "id": "sunstone-crescent",
+      "family": "sword",
+      "role": "blade",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "source": "source/sheet.png",
+      "folder": "A-fourth-modular-sword-atoms"
+    },
+    {
+      "id": "pearl-tide-guard",
+      "family": "sword",
+      "role": "hilt",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "source": "source/sheet.png",
+      "folder": "A-fourth-modular-sword-atoms"
+    },
+    {
+      "id": "oak-sun-guard",
+      "family": "sword",
+      "role": "hilt",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "source": "source/sheet.png",
+      "folder": "A-fourth-modular-sword-atoms"
+    },
+    {
+      "id": "tide-coral-orbit",
+      "family": "staff",
+      "role": "crown",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "source": "source/sheet.png",
+      "folder": "A-sixth-modular-focus-atoms"
+    },
+    {
+      "id": "opal-cathedral",
+      "family": "staff",
+      "role": "crown",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "source": "source/sheet.png",
+      "folder": "A-sixth-modular-focus-atoms"
+    },
+    {
+      "id": "porcelain-birch-wrap",
+      "family": "staff",
+      "role": "shaft",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "source": "source/sheet.png",
+      "folder": "A-sixth-modular-focus-atoms"
+    },
+    {
+      "id": "amber-walnut-wrap",
+      "family": "staff",
+      "role": "shaft",
+      "canvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "source": "source/sheet.png",
+      "folder": "A-sixth-modular-focus-atoms"
+    }
+  ]
+}

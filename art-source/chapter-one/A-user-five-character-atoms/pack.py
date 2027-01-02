@@ -266,6 +266,15 @@ for profile in profiles:
     views[d]={'skirt':put(slot,img,box,'replace')}
    elif slot=='socks':views[d]=socks(who,body,d,img,oldslot)
    elif slot=='shoes':views[d]=shoes(who,body,d,img)
+  # Source UV/texture stays intact. Apply measured native fit only to the two calibrated socks.
+  fit_file=R/'sock-fit-overrides.json'
+  if fit_file.exists():
+   fit=json.loads(fit_file.read_text()).get('targets',{}).get(vid)
+   if fit:
+    for direction,bones in fit.items():
+     for bone,measurement in bones.items():
+      assert views[direction][bone]['box']==measurement['before'],(vid,direction,bone,'source binding drift')
+      views[direction][bone]['box']=measurement['after']
   entry[slot].append({'slot':slot,'id':vid,'name':name+'·'+{'face':'脸型','hair':'发型','coat':'上衣','skirt':'裙/腰衣','socks':'裤袜/腿部','shoes':'鞋靴'}[slot],'views':views})
   recipes[who]['slots'][slot]=vid;record.append({'role':who,'sourceSlot':oldslot,'nativeSlot':slot,'id':vid,'sourceViews':5,'totalBoneBindings':sum(map(len,views.values()))})
 for slot,folder in slots.items():

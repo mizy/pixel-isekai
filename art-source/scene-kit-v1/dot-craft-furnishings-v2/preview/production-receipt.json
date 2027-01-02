@@ -1,0 +1,46 @@
+{
+  "schema": "dot-scene-prop-production-v1",
+  "scope": "four newly created original scene props; no source reference library, no formal runtime registration",
+  "generation": {
+    "mode": "built-in ImageGen",
+    "wallSeconds": 35,
+    "sourceReadyAt": "2027-01-01T18:44:18.442Z",
+    "sourceFile": "source/craft-furnishings.png",
+    "sourceSize": [
+      1254,
+      1254
+    ]
+  },
+  "timestamps": {
+    "copiedAt": "2027-01-01T18:45:29.345Z",
+    "nativeBuildAt": "2027-01-01T18:45:47.233Z",
+    "firstCompleteBrowserAt": "2027-01-01T18:48:15.145Z",
+    "finalAdditionalNegativeBrowserAt": "2027-01-01T18:49:06.691Z",
+    "extraFactoryPathVerificationAt": "2027-01-01T18:49:48.485Z"
+  },
+  "observedElapsedFromSourceReady": {
+    "sourceToCopySeconds": 71,
+    "sourceToNativeBuildSeconds": 89,
+    "sourceToFirstCandidateBrowserSeconds": 237,
+    "sourceToFinalEvidenceSeconds": 288
+  },
+  "outcomes": {
+    "independentNewAtoms": 4,
+    "firstUntouchedAtlasAlphaDiagnostic": "FAIL",
+    "correctedAll4": "OBSERVED",
+    "firstCandidateBrowser": 4,
+    "actualNegativeCases": 4,
+    "shadowContactBothDensities": 100,
+    "sourceSizeNative": true,
+    "formalApproval": false,
+    "extraExactVisibleFactorySourcePathVerification": true,
+    "benchmarkUnitTests": 108,
+    "sceneIntegrationTests": 10
+  },
+  "initialRework": [
+    "actual source translucent white background (not a transparent usable cut-out)",
+    "first native composition shadow position exceeded bounds; corrected within room",
+    "factory shadow ID exceeded existing length limit; shortened"
+  ],
+  "notes": "Wall time includes investigation and environment/tool overhead, not a controlled like-for-like speedup comparison. Source-ready timestamp is actual output mtime; generation tool wall measured independently. No repeated assets, generated shadows not counted as new."
+}

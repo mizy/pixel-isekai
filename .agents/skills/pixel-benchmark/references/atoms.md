@@ -38,3 +38,17 @@ flowchart LR
 `.verify/atoms/<批次名>/report.json` 记录版本、输入状态、角色 ID、图页行号和测量值。失败退出码为 1。expressions.png 从左到右为静止、说话、思考、眨眼、惊讶。parts-*.png 展示单件八向，cast.png 展示完整搭配。轮廓异常另存 failure-格号-方向索引-相位.png。以当次报告为准。
 
 这些是项目的故障筛查阈值。审片仍须确认发际线、眼角残影、情绪辨识度、材质、衣摆穿插和身体比例。连在一起的穿模、合法的悬空装饰和极小配件需要人工复核。新体型和脸型先检查骨点与表情标注，不用调整门槛来消除失败。
+
+## V2 单件质量成绩单（分阶段建设）
+
+同一个 `pnpm benchmark atoms <批次名>` 额外输出 `quality.json` 与 `quality.md`。六维权重、局部量化、覆盖、控制归因和未验证项详见[实施计划](../../../../docs/project/dot-atom-benchmark-v2.md)。暂无全项与批准参考的部件只提供暂测分、覆盖率和 PENDING；旧硬错误仍使运行失败。新分数不得用于绕开现有门禁。
+
+V2 两份额外证据 `semantic-visibility.json`（实际 face/发帽层逐像素、仅前向已标定五官）与 `structural-registration.json`（同相位标准控制的挂点、上衣接缝、镜像实际目标层）。每个待测标准必须独立批准且列出全部必测 sample；当前通用发帽遮挡与关节距离只为诊断，刻意设计和公共错误需归因。罗莎正面已知问题另用真实缩小下移反例。
+
+`pnpm benchmark atoms <name> [quick|batch|full]`：quick 使用原生待机/跑步/攻击代表相位及相邻类别的互相覆盖；batch 额外走路、施法、跳跃和全部相邻对的八方向；full 按支持动作的原生帧展开。动态采集真实游戏层坐标，使用最新已提交 MZ Animate `inspectMotion` 检查控制相对轨迹；API 未安装只标 PENDING，不造平行动画。详细指标以 `quality-details/*.json.gz` 保存全部可复算样本，`quality.json` 小型汇总；`motion-quality.json`、`compatibility-quality.json` 记录诊断而非全审批。
+
+V2 候选合同从固定标准宿主、源骨映射和 profile 构造必测 sample（不从测试结果反向推导），记录每项缺失、候选整体分/候选等级、已测覆盖与 PENDING；只有标准经过批准才显示正式成绩，候选分不是入库资格。material-quality.json 包含候选语义界面覆盖、实际1×可见贡献。
+
+快速单件/批次用 `pnpm benchmark atoms <name> quick --asset=hair/dot-rosa-hair,face/dot-rosa-face`，也可多次指定 --asset；针对性模式仅测目标原子与其关联组合，不声称全库或正式cast通过。--gate 要求所有目标正式PASS，否则非零退出。
+
+标准参考文件 `quality-reference.json/png` 由真实标准体型原生采样记录；`atom-reference-approvals.json` 仅在独立确认后登记精确指纹、体型/槽位/profile范围和审核证据。候选分不能替代正式审批。 --cache 仅用于指定目标的同输入复用，保留原测时间/版本，另记缓存耗时；严格gate不会因缓存而变为PASS。正式通过同时要求每完整维度≥80。

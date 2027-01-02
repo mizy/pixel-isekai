@@ -1,0 +1,529 @@
+{
+  "schema": "scene-water-native-candidate-v1",
+  "scope": "Native MZ static and dynamic art: sampled flow, not a fluid simulation",
+  "sourceSha256": "2ec2ebdb4edbed65a88a895fa25d60c14d18d358ba3fe831d4db4d0a6a71d5fd",
+  "staticExact": true,
+  "loopExact": true,
+  "actual": {
+    "count": 48,
+    "unique": 48,
+    "gameUnique": 48,
+    "alphaChanged": 0,
+    "outsideChanged": 0,
+    "maxAnchorDrift": 0,
+    "wrongLayers": 0,
+    "minPoolChanged": 4560,
+    "minStreamChanged": 1017,
+    "distinctPoolTextures": 48,
+    "distinctStreamTextures": 48,
+    "loopBoundaryDelta": 41322,
+    "medianAdjacentDelta": 37745,
+    "maxAdjacentDelta": 41322,
+    "rows": [
+      {
+        "tick": 0,
+        "hash": "4dc3db07069b1ef212fbc116a8685c394f7e2bf772ea89c4934a83019b74da68",
+        "gameSizeHash": "60e902e20e178a9b05ce282ed1597c08becc7b3090b38135b9630ef13ccc4cd6",
+        "poolChanged": 4575,
+        "streamChanged": 1019,
+        "maxDelta": 168,
+        "deltaSum": 107829
+      },
+      {
+        "tick": 42,
+        "hash": "bee0b1ed4c08ba3ab4771c2d2145547f9ef7105fb8eba9134643a2ad06f236ce",
+        "gameSizeHash": "afa83c4fe74b96a6e96230ab444c1bd969c458d61a0703063e13e79ee814b032",
+        "poolChanged": 4572,
+        "streamChanged": 1019,
+        "maxDelta": 152,
+        "deltaSum": 108021
+      },
+      {
+        "tick": 83,
+        "hash": "a97e939b172148e8e45749d7811a4802a2e1f43f13de1d1499a3c2cf8495340c",
+        "gameSizeHash": "3375a6e7a25e0075994b184be9ea4dbe0fe78b901cf1437c34ad0e189b9025a9",
+        "poolChanged": 4587,
+        "streamChanged": 1019,
+        "maxDelta": 151,
+        "deltaSum": 105644
+      },
+      {
+        "tick": 125,
+        "hash": "ee930ef949ba0405e3995d5697961a79bd1459d2dbffa83fba894b87ce4eb9e1",
+        "gameSizeHash": "635bb96cabf13e7398c6be070cd002deabfec05a47277552b244282d2be7c4f0",
+        "poolChanged": 4602,
+        "streamChanged": 1018,
+        "maxDelta": 153,
+        "deltaSum": 103455
+      },
+      {
+        "tick": 167,
+        "hash": "d4ab1688e8d64d4039a35b3976ce14d9ab41456398ef2470fbb47c72e6b1c20d",
+        "gameSizeHash": "fea2903823d265fc6e8c762b991dfeac3c6d6c753c45364cf3762ae63e92d19d",
+        "poolChanged": 4607,
+        "streamChanged": 1019,
+        "maxDelta": 152,
+        "deltaSum": 102755
+      },
+      {
+        "tick": 208,
+        "hash": "3bc17037dc58d0e81e48b73a3ddae6d5245e19f1e2c4e81366d54b56e3c35541",
+        "gameSizeHash": "c3f2df41796afc9be8b09ff1aa0b505aedf7e27b80dcd797347d8ab77e3a51a5",
+        "poolChanged": 4629,
+        "streamChanged": 1018,
+        "maxDelta": 139,
+        "deltaSum": 103467
+      },
+      {
+        "tick": 250,
+        "hash": "633f2d1b4a4e8905d4ddc066e8b5bfab1fb474efecf36ecc89c562253e707c10",
+        "gameSizeHash": "d0f16bbfade01969bbff78a856ac08061c6a04a876804e39be5622dddc8d5505",
+        "poolChanged": 4611,
+        "streamChanged": 1019,
+        "maxDelta": 166,
+        "deltaSum": 105743
+      },
+      {
+        "tick": 292,
+        "hash": "78dff73a7d4dedaff0a1ceb4d9d4aa61bed81fe6c3aef38c49c42a19e96522ae",
+        "gameSizeHash": "b70a49ce00f8dc63116af78e8f968b1a23c856583b27593a3985bd798945708a",
+        "poolChanged": 4618,
+        "streamChanged": 1019,
+        "maxDelta": 147,
+        "deltaSum": 105269
+      },
+      {
+        "tick": 333,
+        "hash": "577a9da8ac120c982d4b811547f4683ed3eed0dfcda7c298752ea329b8c250b7",
+        "gameSizeHash": "737096116bd9db03c727dcb70ecc163cceeed76b008311d1516c07d2b5c2b5e2",
+        "poolChanged": 4619,
+        "streamChanged": 1019,
+        "maxDelta": 140,
+        "deltaSum": 102477
+      },
+      {
+        "tick": 375,
+        "hash": "ad2376a341d1a1760f96880e876fd6d5a63d1dffaa05237518e96f24be859fbd",
+        "gameSizeHash": "59cc5b420c31a52d37ea06254f23489b81f43a59439ec520783ad4a8662f9f82",
+        "poolChanged": 4615,
+        "streamChanged": 1019,
+        "maxDelta": 153,
+        "deltaSum": 100889
+      },
+      {
+        "tick": 417,
+        "hash": "ec5d7cb90337caad06471366714d49ea42e644c302b568a90be3b378fa10a421",
+        "gameSizeHash": "77eac3420de47d11c67a144ce65abf4a6e9972d1d2bb050d04ffc115c78cc1bc",
+        "poolChanged": 4605,
+        "streamChanged": 1019,
+        "maxDelta": 152,
+        "deltaSum": 101585
+      },
+      {
+        "tick": 458,
+        "hash": "b8088ab9597aef3c511f86d978aa6afe416438aba4311c48afce54eff8d57478",
+        "gameSizeHash": "1cf9df6b827527dc5c74aa9e851438e89cf750a5d0bf47032401ade92ef8c571",
+        "poolChanged": 4591,
+        "streamChanged": 1019,
+        "maxDelta": 138,
+        "deltaSum": 102555
+      },
+      {
+        "tick": 500,
+        "hash": "53856e8e6484e1b24418e3e1a63ba7b057da0bd05343d69b24fc466efca4ffc2",
+        "gameSizeHash": "dc784149eae542163bb612472fd919ed16ca6a642496f5a3a471b99708b96872",
+        "poolChanged": 4606,
+        "streamChanged": 1019,
+        "maxDelta": 166,
+        "deltaSum": 103929
+      },
+      {
+        "tick": 542,
+        "hash": "b0c836334dbe7cbc32a314a1d9268978dde6cdb8409b3934524d43cda23b5ff4",
+        "gameSizeHash": "d4f884b4882866c639e4948f34e89b99bfa373a839d4a38bd158c8c24776027d",
+        "poolChanged": 4586,
+        "streamChanged": 1019,
+        "maxDelta": 140,
+        "deltaSum": 102298
+      },
+      {
+        "tick": 583,
+        "hash": "54d556644642cdba6e926d1de91bf4f31629ab59ddbec81bd6793fcefb61fc3d",
+        "gameSizeHash": "4629c0571a97b0fa6c067f797ec90315512caab4df8d83977979bc74883a23c0",
+        "poolChanged": 4591,
+        "streamChanged": 1019,
+        "maxDelta": 141,
+        "deltaSum": 99816
+      },
+      {
+        "tick": 625,
+        "hash": "5bbc2076794cddef71ad3d599770c05552ef929de8ee20ba22b18b344f521aa7",
+        "gameSizeHash": "7cb3b3e1d825d4fa7a07a3f10789d3e09e70f11b19ef30748ab0e42b24c39156",
+        "poolChanged": 4581,
+        "streamChanged": 1017,
+        "maxDelta": 154,
+        "deltaSum": 98537
+      },
+      {
+        "tick": 667,
+        "hash": "57bf870e9654544e4d6ffbc3e8029d0a957c754cb8f47600c1e5742904347799",
+        "gameSizeHash": "32b75a78bb40ce044bd580d54aa0fd1514f2ef2ab65902d47f7b31c2f913ca94",
+        "poolChanged": 4588,
+        "streamChanged": 1019,
+        "maxDelta": 149,
+        "deltaSum": 99206
+      },
+      {
+        "tick": 708,
+        "hash": "b6979131c88082e125f1e21459c0f923f6902255616372e197afa4fdce321a61",
+        "gameSizeHash": "4a07315b76e0576064bd26ba4883736f6f218a7775d29d542f05f02077bc9349",
+        "poolChanged": 4579,
+        "streamChanged": 1019,
+        "maxDelta": 138,
+        "deltaSum": 101460
+      },
+      {
+        "tick": 750,
+        "hash": "0375532488e10961befa30501a1014077292e3e2660828e8cf8e5e40f7a64739",
+        "gameSizeHash": "20c2ee74af4290e53f227c350a3755e2c9677311f9f5bdadb074484213214623",
+        "poolChanged": 4594,
+        "streamChanged": 1017,
+        "maxDelta": 168,
+        "deltaSum": 104697
+      },
+      {
+        "tick": 792,
+        "hash": "e3997ccb3310d08a6b54faca1868be85b9bb86a3e3cfab1f19057f1394447326",
+        "gameSizeHash": "59c07a303b11005eda987b4ffa792eb5261b0487027073eab411fe8f1d89230a",
+        "poolChanged": 4593,
+        "streamChanged": 1019,
+        "maxDelta": 147,
+        "deltaSum": 103732
+      },
+      {
+        "tick": 833,
+        "hash": "496d66586d5ff796e55df6324fcc0ab0e7a852622127cf46b8a43cea3df96b44",
+        "gameSizeHash": "15fde3b08b6e54a8412d98b53c5068a00b0b10e66b57257fd8bb2f4c52b8a77c",
+        "poolChanged": 4614,
+        "streamChanged": 1019,
+        "maxDelta": 154,
+        "deltaSum": 100185
+      },
+      {
+        "tick": 875,
+        "hash": "6dbf58d2d1c34b5a563d67f4b57aac62b7dc313f704a2239b01710291f1a96dd",
+        "gameSizeHash": "b4846ad36967de8c1301483a5fb06ad42f3228a65a8bc46dbc5968952fd4341d",
+        "poolChanged": 4611,
+        "streamChanged": 1019,
+        "maxDelta": 165,
+        "deltaSum": 97560
+      },
+      {
+        "tick": 917,
+        "hash": "38eb06ceff0def7f4569a37775a80ba8990f7c76707b24300743d2c160ab8e15",
+        "gameSizeHash": "728488e2a5c0077c157cdbfdfdadcdc456222e5ad24c414e16cdb03b3b1ead09",
+        "poolChanged": 4630,
+        "streamChanged": 1019,
+        "maxDelta": 148,
+        "deltaSum": 97505
+      },
+      {
+        "tick": 958,
+        "hash": "01f33b08cfb7c3f9b34aa163f90de619f64c43682f9c7016ff46bbd58bb9cc84",
+        "gameSizeHash": "51f6c3e8221aa80d281199e9583ac7e0d18022657ed3e5210e3f0ff942096282",
+        "poolChanged": 4606,
+        "streamChanged": 1019,
+        "maxDelta": 153,
+        "deltaSum": 98850
+      },
+      {
+        "tick": 1000,
+        "hash": "6917d3b293a007749038210f4730d1530f685a254fefeefbd429748036387373",
+        "gameSizeHash": "446297d4a504d4c9bc8c720fb4ba020cfe6843881a115ac867cdc29631bed1f2",
+        "poolChanged": 4617,
+        "streamChanged": 1018,
+        "maxDelta": 183,
+        "deltaSum": 102129
+      },
+      {
+        "tick": 1042,
+        "hash": "6eba00a1f538f46265ff3afa6706f7716b573c26576f047cafc6bb1e561823c4",
+        "gameSizeHash": "cad5a337f2b7e8ae2932b9ce591de907bd76b61eb8e9a83f8c76d3176a1994e4",
+        "poolChanged": 4597,
+        "streamChanged": 1019,
+        "maxDelta": 159,
+        "deltaSum": 102768
+      },
+      {
+        "tick": 1083,
+        "hash": "57fd3b719e741fdd9f206af1597613f8722bc90c70381d8bac9bcb7c5d162463",
+        "gameSizeHash": "088879479b53c5fecd29a119520388c1fb7ab727736f17cd97226ee14ee99d9d",
+        "poolChanged": 4589,
+        "streamChanged": 1019,
+        "maxDelta": 159,
+        "deltaSum": 100827
+      },
+      {
+        "tick": 1125,
+        "hash": "df52be9332064ef952f7fa4a2cae0a91b1013c360b0e5f27a687c49ed465e479",
+        "gameSizeHash": "20b205b51cc91951a3fc1b6093a5019907d90393e3f043e9275344fc6b07d047",
+        "poolChanged": 4579,
+        "streamChanged": 1019,
+        "maxDelta": 163,
+        "deltaSum": 99254
+      },
+      {
+        "tick": 1167,
+        "hash": "3e4dcfb25b6e1474a5b00b04288d0d031bbbdf2bf8f5f90f7f7a5c8438f681b1",
+        "gameSizeHash": "8e11e21678462bb8f54a6acfbcc899d171bd216bb6926bcd6f74d26fc3e67c16",
+        "poolChanged": 4585,
+        "streamChanged": 1019,
+        "maxDelta": 148,
+        "deltaSum": 98568
+      },
+      {
+        "tick": 1208,
+        "hash": "37ae27da28bd9d19d7965b8b6a30bde3c3512d02052a23ae1c575cc0a2d10773",
+        "gameSizeHash": "3f44b35d1ad83a343ee4e653e5ceb92c082edf05ef1d9e51d03ee840fc3683cf",
+        "poolChanged": 4571,
+        "streamChanged": 1019,
+        "maxDelta": 140,
+        "deltaSum": 99314
+      },
+      {
+        "tick": 1250,
+        "hash": "50a1e1fb57f03172bcaa9af3dfb0f1eac8cd047ce64a4c62c3de58d2ade94166",
+        "gameSizeHash": "ab3bfdd6670f307ba7873266fffcfd738ec28c659075f35b5321830632070716",
+        "poolChanged": 4565,
+        "streamChanged": 1018,
+        "maxDelta": 186,
+        "deltaSum": 102205
+      },
+      {
+        "tick": 1292,
+        "hash": "48167c7ae6b7ab68772e862294124c8fd005ceeaf0e51a67e73f7e9e5acc26f5",
+        "gameSizeHash": "86574c3008b6470ca9897f316444d9840a80ac62f6aaeb96d0c17656f175a901",
+        "poolChanged": 4560,
+        "streamChanged": 1019,
+        "maxDelta": 158,
+        "deltaSum": 102618
+      },
+      {
+        "tick": 1333,
+        "hash": "d2d4e8d2b5204629f59c8cd4361d6cdb4b16cf60619a4be0917688c7920a942d",
+        "gameSizeHash": "27220ff99e3f48188b689c33851d9da6ff4ad80fcec51409100138c26cd4347c",
+        "poolChanged": 4573,
+        "streamChanged": 1019,
+        "maxDelta": 159,
+        "deltaSum": 101180
+      },
+      {
+        "tick": 1375,
+        "hash": "13d52689e03844b253d7713f6985a6d29be751877a20e0b75ebcb541f5962ff6",
+        "gameSizeHash": "945d9975259a09de15211b71e6d0c5bdef79129f06f0b276ca7d7eaf275cf605",
+        "poolChanged": 4581,
+        "streamChanged": 1019,
+        "maxDelta": 162,
+        "deltaSum": 101010
+      },
+      {
+        "tick": 1417,
+        "hash": "90ee79192e958eb971a8d1ff4733a1b93a3c839d2575d0734bfb41901b4a8298",
+        "gameSizeHash": "1749b85c4a007829aaaec86b321b5163cd5a5f160ed0e7b520ee4204ca6d87da",
+        "poolChanged": 4576,
+        "streamChanged": 1019,
+        "maxDelta": 153,
+        "deltaSum": 102402
+      },
+      {
+        "tick": 1458,
+        "hash": "f17a3c962a33f53dc0e0dfdff46d9f847df03d9e644bd62212f6bdb39357352f",
+        "gameSizeHash": "64f1fd1ef01500196570b62f7b05cd9fbd189e4b5bb090eaa8c687e7b741350a",
+        "poolChanged": 4589,
+        "streamChanged": 1019,
+        "maxDelta": 152,
+        "deltaSum": 103913
+      },
+      {
+        "tick": 1500,
+        "hash": "b14a962af3d19233d9ae6356e0bff9bc24430a537b7864b4f278ccff6d700cf8",
+        "gameSizeHash": "84130e83707ca5272b35a66f3bf927a792fa20cc415fe1a5b5c4adb4b48e092d",
+        "poolChanged": 4605,
+        "streamChanged": 1018,
+        "maxDelta": 186,
+        "deltaSum": 106367
+      },
+      {
+        "tick": 1542,
+        "hash": "5b124316cba2a403d662306ce46b09cefaa4df6a4bc28b9281d2b7ad9c4aa93a",
+        "gameSizeHash": "c9b09ffd01ce0461a2f49f3e5e8711e5c0256f6aa346d689e30737d3325a1883",
+        "poolChanged": 4590,
+        "streamChanged": 1019,
+        "maxDelta": 158,
+        "deltaSum": 105326
+      },
+      {
+        "tick": 1583,
+        "hash": "fe4d2315f2b2cd42e627dce7aecc96661949b0f8a628207a3df11179f1bd01b0",
+        "gameSizeHash": "87e4a640f3fc2a7cc77358b64e4c22419c378b02f97bcfbaf57e0a703556cc12",
+        "poolChanged": 4605,
+        "streamChanged": 1018,
+        "maxDelta": 159,
+        "deltaSum": 102355
+      },
+      {
+        "tick": 1625,
+        "hash": "7078fa8d8e238c1c77cc3690afe3050c92a30f64ef7c9308e3ad907337e1310b",
+        "gameSizeHash": "96c7eda79b1345524f26bc59c69cb2656fe0b68aaa34b686f7500d810a34e250",
+        "poolChanged": 4605,
+        "streamChanged": 1017,
+        "maxDelta": 163,
+        "deltaSum": 100873
+      },
+      {
+        "tick": 1667,
+        "hash": "1109e170c4c8fe0b8a48e52e8be730d2af23657121f40e42757ab8ee381c8cea",
+        "gameSizeHash": "87e16ea6e92db945dc708976cc082b81f06a97ad2a9743138ca2765f19742ec5",
+        "poolChanged": 4598,
+        "streamChanged": 1019,
+        "maxDelta": 148,
+        "deltaSum": 101840
+      },
+      {
+        "tick": 1708,
+        "hash": "81d02ea5dd679bb44cc37e64d6195057ed9b73198e8aa69306e378d8ed5c57ec",
+        "gameSizeHash": "1d18e86bc7fcfbbdb5c2be18228ae19ab2c5514b2b16715243edc7fcd6d174b4",
+        "poolChanged": 4603,
+        "streamChanged": 1019,
+        "maxDelta": 149,
+        "deltaSum": 104002
+      },
+      {
+        "tick": 1750,
+        "hash": "7d29dfa62483e0f58a39d4e013c3fa41d88c44a8a59b8b6cfb97ef3a8659d1ed",
+        "gameSizeHash": "50bfedb0a76e73389d0a37a516eff7e15be2a7952401844a5e79de27bc2ef49b",
+        "poolChanged": 4586,
+        "streamChanged": 1019,
+        "maxDelta": 183,
+        "deltaSum": 107444
+      },
+      {
+        "tick": 1792,
+        "hash": "0efbc2699815246dde0074215cbd27f2a35b15f776e3356b029c68b0433a21eb",
+        "gameSizeHash": "44cb6c7bab9165b708f381d4382058244435aa02e7074234a2d498042e66d00b",
+        "poolChanged": 4594,
+        "streamChanged": 1019,
+        "maxDelta": 159,
+        "deltaSum": 107111
+      },
+      {
+        "tick": 1833,
+        "hash": "d90cdd2b912c945cf9e9cdae9affd615099287e5d899987b94dc0126daa714c8",
+        "gameSizeHash": "e8b369abe3f5978f7469ae26f4df1b0aee1e8bac56f66e9fd7af728d5350976a",
+        "poolChanged": 4587,
+        "streamChanged": 1019,
+        "maxDelta": 159,
+        "deltaSum": 104186
+      },
+      {
+        "tick": 1875,
+        "hash": "a1e28cdf912c224b2d4d7f73b624408b7daec23441c59f03fa8c39c957e20c32",
+        "gameSizeHash": "a04b5ed208c501b1847158ce4cbf2a4982c84d13cd69bf17cb457f5215fe3998",
+        "poolChanged": 4573,
+        "streamChanged": 1019,
+        "maxDelta": 163,
+        "deltaSum": 101894
+      },
+      {
+        "tick": 1917,
+        "hash": "765dbb4a19e3829db34fa946d0cd3ec3df22b94c58b978c355f9304af8033614",
+        "gameSizeHash": "ea3f93523869804e3421dba384ca89a0fd38bc958adf842ed0dee489ffadf932",
+        "poolChanged": 4590,
+        "streamChanged": 1019,
+        "maxDelta": 151,
+        "deltaSum": 102242
+      },
+      {
+        "tick": 1958,
+        "hash": "50dd6e4548d6753b3b5f2ff0c48a7f23b919fe3574172941e61bf8febbb9ba6f",
+        "gameSizeHash": "3f8ed6777c3337fbbd83cb7580b212df69ef7f40db15108845daf9ec2b932219",
+        "poolChanged": 4581,
+        "streamChanged": 1019,
+        "maxDelta": 146,
+        "deltaSum": 104360
+      }
+    ]
+  },
+  "direction": {
+    "actual": [
+      {
+        "roi": [
+          79,
+          106,
+          19,
+          32
+        ],
+        "supportPixels": 215,
+        "upMse": 367.88210594315245,
+        "sameMse": 152.78204134366925,
+        "downMse": 116.1810723514212,
+        "downPreferred": true
+      },
+      {
+        "roi": [
+          160,
+          106,
+          17,
+          32
+        ],
+        "supportPixels": 246,
+        "upMse": 354.0870596205962,
+        "sameMse": 144.19523486901537,
+        "downMse": 102.7737691960253,
+        "downPreferred": true
+      }
+    ],
+    "reversed": [
+      {
+        "roi": [
+          79,
+          106,
+          19,
+          32
+        ],
+        "supportPixels": 215,
+        "upMse": 117.95652454780362,
+        "sameMse": 152.78204134366925,
+        "downMse": 371.68210594315246,
+        "downPreferred": false
+      },
+      {
+        "roi": [
+          160,
+          106,
+          17,
+          32
+        ],
+        "supportPixels": 246,
+        "upMse": 106.6634485094851,
+        "sameMse": 144.19523486901537,
+        "downMse": 346.75474254742545,
+        "downPreferred": false
+      }
+    ],
+    "scope": "one-frame local displacement preference, not fluid solver accuracy"
+  },
+  "negative": {
+    "freeze": {
+      "unique": 1,
+      "gameUnique": 1
+    },
+    "removeStream": {
+      "minStreamChanged": 0,
+      "wrongLayers": 48
+    },
+    "removePool": {
+      "minPoolChanged": 0
+    }
+  }
+}

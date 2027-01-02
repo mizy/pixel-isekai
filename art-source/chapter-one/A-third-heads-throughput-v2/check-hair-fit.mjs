@@ -1,0 +1,22 @@
+import {createCanvas,loadImage} from '@napi-rs/canvas';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {load} from '../../../tools/workbench/frames.mjs';
+import {visibilitySampler} from '../../../.agents/skills/pixel-benchmark/scripts/atom-visibility.mjs';
+import {searchHeadFit} from '../../../.agents/skills/pixel-benchmark/scripts/atom-head-fit.mjs';
+const {loadAssembly,bindHero,bindResidentLibrary,withRecipe}=await load('assets');const {sampleActorRig,drawSkin}=await load('animation');
+const image=p=>loadImage('public/assets/'+p),json=p=>JSON.parse(readFileSync('public/assets/'+p));const hero=await image('web/dawn-hero.webp'),lib=await loadAssembly(image,json);const prev=globalThis.document;globalThis.document={createElement:()=>createCanvas(1,1)};let skin;try{skin=bindHero(hero)}finally{if(prev===undefined)delete globalThis.document;else globalThis.document=prev}const skins=bindResidentLibrary(skin);skins[0]=skin;const sheets={hero,skill:hero,production:await image('actors/production.webp'),assembly:lib,skins};
+const id='river_netmender',cell=+Object.keys(lib.cells).find(k=>lib.cells[k].id===id),recipe={...lib.cells[cell],slots:{...lib.cells[cell].slots,face:'dot-'+id+'-face',hair:'dot-'+id+'-hair'}};await lib.prepare(recipe.slots);
+const semantic=JSON.parse(readFileSync('.agents/skills/pixel-benchmark/scripts/atom-semantic-contracts.json')).pairedFront.find(x=>x.actor===id).regions;
+const regions={...semantic,crown:[.50,.07,.19,.045],upperScalp:[.50,.15,.30,.08]};
+const vis=visibilitySampler(drawSkin),p=lib.items.down.hair[recipe.slots.hair].head,actualFinal=p.box.slice(),base=JSON.parse(readFileSync(new URL('./preview/hair-fit-receipt.json',import.meta.url))).base;
+const current=()=>sampleActorRig({...sheets,assembly:withRecipe(lib,cell,recipe)},cell,{dir:'down',phase:0,moving:false,stride:0,time:.43},{x:160,y:600},12).live;
+const began=performance.now(),search=searchHeadFit({base,measure:box=>{p.box=box;return vis(current(),regions,['hair']);}}),elapsedMs=performance.now()-began;
+p.box=actualFinal;const finalNative=vis(current(),regions,['hair']).regions,top=search.top;
+if(!top.length||top[0].box.some((x,i)=>Math.abs(x-actualFinal[i])>.005))throw Error('native selected fit differs from packed source');
+if(finalNative.leftEye.occluded>10||finalNative.rightEye.occluded>10||finalNative.crown.occluded<96||finalNative.upperScalp.occluded<96)throw Error('packed source did not preserve native fit');
+if(search.count!==241||search.passing!==13)throw Error('real production replay drift');
+console.log({count:search.count,passing:search.passing,selected:search.selected,elapsedMs,actualFinal,finalNative});
+writeFileSync('.verify/dot-v2-third-hair-fit-reusable.json',JSON.stringify({schema:search.schema,status:search.status,limits:search.limits,base,initial:search.initial,passing:search.passing,count:search.count,selected:search.selected,actualFinal,finalNative,elapsedMs},null,2)+'\n');
+const c=createCanvas(6*192,2*192),g=c.getContext('2d');g.fillStyle='#20304a';g.fillRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.fillStyle='white';const v=createCanvas(320,640),s=v.getContext('2d');
+for(const [i,r] of [search.initial,...top].entries()){p.box=r.box;s.clearRect(0,0,320,640);drawSkin(s,current());g.drawImage(v,50,130,220,220,i%6*192,Math.floor(i/6)*192,192,192);g.fillText(i+' E'+r.eyes.toFixed(1)+' C'+r.crown.toFixed(1),i%6*192+4,Math.floor(i/6)*192+12)}
+p.box=actualFinal;writeFileSync('.verify/dot-v2-third-hair-fit.png',c.toBuffer('image/png'));

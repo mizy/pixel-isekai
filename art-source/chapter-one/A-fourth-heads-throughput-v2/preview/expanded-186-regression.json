@@ -1,0 +1,47 @@
+{
+  "schema": "atom-profile-regression-v1",
+  "status": "PASS",
+  "before": "4e766526972feb41cea799c17e9f214507d03bad66525e16f77680f49084ec50",
+  "after": "e11459a14a2bed9d3077d274196e85c55362c59e7a82e006983e4caf1ca9fb31",
+  "comparable": true,
+  "maxScoreLoss": 0.05,
+  "targets": [],
+  "allowedAdds": [
+    "face/dot-lily-face",
+    "face/dot-nico-face",
+    "hair/dot-lily-hair",
+    "hair/dot-nico-hair"
+  ],
+  "matched": 182,
+  "changes": [],
+  "impacted": [],
+  "unintended": [],
+  "regressions": [],
+  "observations": [
+    {
+      "id": "face/dot-lily-face",
+      "added": true,
+      "candidate": true,
+      "formal": false
+    },
+    {
+      "id": "face/dot-nico-face",
+      "added": true,
+      "candidate": true,
+      "formal": false
+    },
+    {
+      "id": "hair/dot-lily-hair",
+      "added": true,
+      "candidate": true,
+      "formal": false
+    },
+    {
+      "id": "hair/dot-nico-hair",
+      "added": true,
+      "candidate": true,
+      "formal": false
+    }
+  ],
+  "note": "PASSED regression check is not formal asset acceptance. It only preserves measured quality between comparable sealed native runs."
+}

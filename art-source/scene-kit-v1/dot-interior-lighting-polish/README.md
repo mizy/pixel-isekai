@@ -8,3 +8,8 @@
 - 本批仅资产供给和候选预览，**不**改共享光照引擎、正式地图或游戏运行时。旧原子及旧动效保留供对照，V2 不代表用户审美已经确认。
 
 重建：`shadow.py` 后执行真实 `tools/scenes/build.mjs kit.json`，在独立 `A-interior-plant-polish` 目录用固定 MZ SDK b1b7de1 重建原生帧；执行 `collect.py`、`review.py [portable.html]`、`verify.mjs portable.html`。浏览器实际验证及工厂收据均保留。
+
+## Benchmark V2 · 独立阴影结构检测（2027-01-02）
+真实读取既有8件家具的本体、接触遮蔽和投影1×/4× PNG，验证4×家具源hash未变、阴影裁片尺寸、实际alpha、直接投影图的加权质心与既有左上屏幕光方向。7件立体家具按真实脚部像素带计算接触阴影覆盖、地毯按真实平面面积，16密度样本全部结构候选通过：接触支持覆盖99.80%–100%，真实投影相对于接触均向下右。此静态结构分对应20裁片/20有效alpha/35接触覆盖/25方向，不证明审美或真实物理光照，未增原子、未修改共享引擎。实际桌子负例：接触层挪偏50逻辑像素，覆盖100%→10.45%；投影反方向、接触遮蔽删空也均触发FAIL。实际输出与原始错误对照见 [逐件回执](benchmark-v2-shadow.json)、[真实原图合成与故意坏影](benchmark-v2-shadow-negatives.png)。
+
+复现：node art-source/scene-kit-v1/dot-interior-lighting-polish/check-v2-shadow.mjs。

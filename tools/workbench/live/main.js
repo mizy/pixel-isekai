@@ -40,6 +40,7 @@ function link(parent, href, text) {
 }
 for (const f of factories) link(nav, '/' + f.id, f.label).setAttribute('aria-current', String(id === f.id));
 const soundPage=['audio','bgm','sfx'].includes(id);
+if(!offline)link(nav,'/quality','质量检测');
 if(!offline)link(nav,'/audio','声音').setAttribute('aria-current',String(soundPage));
 if(!offline)link(nav,'/cinema','演出').setAttribute('aria-current',String(id==='cinema'));
 if(!offline)link(nav,'/review#opening','剧情验收').setAttribute('aria-current',String(id==='review'));

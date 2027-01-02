@@ -1,0 +1,1107 @@
+{
+  "schema": 1,
+  "seed": 20270102,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-craft-weaver-loom",
+        "label": "织布工坊木织机",
+        "group": "原子 · 手作设施",
+        "slot": "loom",
+        "material": "蜂蜜木、青织物、金属",
+        "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/weaver-loom-4x.png"
+      },
+      {
+        "id": "dc-sh-weaver-loom-ca",
+        "label": "weaver-loom cast 独立阴影",
+        "group": "原子 · 手作独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/weaver-loom-cast-4x.png"
+      },
+      {
+        "id": "dc-sh-weaver-loom-co",
+        "label": "weaver-loom contact 独立阴影",
+        "group": "原子 · 手作独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/weaver-loom-contact-4x.png"
+      },
+      {
+        "id": "dot-craft-merchant-scale-counter",
+        "label": "商贩黄铜秤台",
+        "group": "原子 · 手作设施",
+        "slot": "counter",
+        "material": "深橡木、黄铜、织物",
+        "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/merchant-scale-counter-4x.png"
+      },
+      {
+        "id": "dc-sh-merchant-scale-counter-ca",
+        "label": "merchant-scale-counter cast 独立阴影",
+        "group": "原子 · 手作独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/merchant-scale-counter-cast-4x.png"
+      },
+      {
+        "id": "dc-sh-merchant-scale-counter-co",
+        "label": "merchant-scale-counter contact 独立阴影",
+        "group": "原子 · 手作独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/merchant-scale-counter-contact-4x.png"
+      },
+      {
+        "id": "dot-craft-ceramic-workbench",
+        "label": "陶工转轮工作台",
+        "group": "原子 · 手作设施",
+        "slot": "workbench",
+        "material": "蓝灰石、蜂蜜木、陶土",
+        "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/ceramic-workbench-4x.png"
+      },
+      {
+        "id": "dc-sh-ceramic-workbench-ca",
+        "label": "ceramic-workbench cast 独立阴影",
+        "group": "原子 · 手作独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/ceramic-workbench-cast-4x.png"
+      },
+      {
+        "id": "dc-sh-ceramic-workbench-co",
+        "label": "ceramic-workbench contact 独立阴影",
+        "group": "原子 · 手作独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/ceramic-workbench-contact-4x.png"
+      },
+      {
+        "id": "dot-craft-reagent-cabinet",
+        "label": "药剂陈列柜",
+        "group": "原子 · 手作设施",
+        "slot": "cabinet",
+        "material": "橡木、玻璃、布帘",
+        "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/reagent-cabinet-4x.png"
+      },
+      {
+        "id": "dc-sh-reagent-cabinet-ca",
+        "label": "reagent-cabinet cast 独立阴影",
+        "group": "原子 · 手作独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/reagent-cabinet-cast-4x.png"
+      },
+      {
+        "id": "dc-sh-reagent-cabinet-co",
+        "label": "reagent-cabinet contact 独立阴影",
+        "group": "原子 · 手作独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-craft-furnishings-v2/shadows/reagent-cabinet-contact-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-craft-atelier-off",
+        "label": "atelier · off",
+        "group": "原子 · 手作组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-weaver-loom",
+            "box": [
+              0.8,
+              0.8,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-merchant-scale-counter",
+            "box": [
+              5.8,
+              0.8,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-ceramic-workbench",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-reagent-cabinet",
+            "box": [
+              5.7,
+              3.5,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-craft-atelier-on",
+        "label": "atelier · on",
+        "group": "原子 · 手作组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-weaver-loom-ca",
+            "box": [
+              1.0953125000000001,
+              3.1203125,
+              2.6578125000000004,
+              0.7171875000000001
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-weaver-loom-co",
+            "box": [
+              0.7156250000000001,
+              2.740625,
+              2.8265625,
+              0.84375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-weaver-loom",
+            "box": [
+              0.8,
+              0.8,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-merchant-scale-counter-ca",
+            "box": [
+              5.9359375,
+              3.2921875,
+              3.2624999999999997,
+              0.7703125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-merchant-scale-counter-co",
+            "box": [
+              5.4375,
+              2.8843750000000004,
+              3.625,
+              0.90625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-merchant-scale-counter",
+            "box": [
+              5.8,
+              0.8,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-ceramic-workbench-ca",
+            "box": [
+              1.4359375,
+              5.9921875,
+              3.171875,
+              0.725
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-ceramic-workbench-co",
+            "box": [
+              0.9828125000000001,
+              5.584375,
+              3.5796875,
+              0.90625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-ceramic-workbench",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-reagent-cabinet-ca",
+            "box": [
+              5.74375,
+              5.90625,
+              3.3249999999999997,
+              0.7875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-reagent-cabinet-co",
+            "box": [
+              5.3500000000000005,
+              5.512499999999999,
+              3.5875,
+              0.875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-reagent-cabinet",
+            "box": [
+              5.7,
+              3.5,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-craft-market-off",
+        "label": "market · off",
+        "group": "原子 · 手作组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-reagent-cabinet",
+            "box": [
+              0.8,
+              0.8,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-ceramic-workbench",
+            "box": [
+              5.8,
+              0.8,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-merchant-scale-counter",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-weaver-loom",
+            "box": [
+              5.7,
+              3.5,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-craft-market-on",
+        "label": "market · on",
+        "group": "原子 · 手作组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "floor",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-reagent-cabinet-ca",
+            "box": [
+              0.84375,
+              3.20625,
+              3.3249999999999997,
+              0.7875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-reagent-cabinet-co",
+            "box": [
+              0.45000000000000007,
+              2.8125,
+              3.5875,
+              0.875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-reagent-cabinet",
+            "box": [
+              0.8,
+              0.8,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-ceramic-workbench-ca",
+            "box": [
+              5.9359375,
+              3.2921875,
+              3.171875,
+              0.725
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-ceramic-workbench-co",
+            "box": [
+              5.4828125,
+              2.8843750000000004,
+              3.5796875,
+              0.90625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-ceramic-workbench",
+            "box": [
+              5.8,
+              0.8,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-merchant-scale-counter-ca",
+            "box": [
+              1.4359375,
+              5.9921875,
+              3.2624999999999997,
+              0.7703125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-merchant-scale-counter-co",
+            "box": [
+              0.9375,
+              5.584375,
+              3.625,
+              0.90625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-merchant-scale-counter",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-weaver-loom-ca",
+            "box": [
+              5.9953125,
+              5.8203125,
+              2.6578125000000004,
+              0.7171875000000001
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dc-sh-weaver-loom-co",
+            "box": [
+              5.6156250000000005,
+              5.440625,
+              2.8265625,
+              0.84375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-craft-weaver-loom",
+            "box": [
+              5.7,
+              3.5,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          }
+        ]
+      }
+    ]
+  }
+}

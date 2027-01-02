@@ -1,0 +1,160 @@
+{
+  "schema": "scene-water-context-v1",
+  "scope": "Actual native water-only layers composited at authored original scene boxes and density; immutable static art and shadows; no runtime registration.",
+  "cases": [
+    {
+      "name": "isolated-1x",
+      "blend": "source-atop",
+      "size": [
+        64,
+        64
+      ],
+      "box": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "baseHash": "9c92f1cf773b388c00301fcd9be56387fa04841ac20bbd3ca419b31de34e37a9",
+      "frames": 48,
+      "distinct": 48,
+      "minChanged": 395,
+      "maxChanged": 397,
+      "outside": 0,
+      "alphaDelta": 0,
+      "offRestores": true
+    },
+    {
+      "name": "isolated-4x",
+      "blend": "source-over",
+      "size": [
+        256,
+        256
+      ],
+      "box": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "baseHash": "d7dbbc1853e1475b84526783884a580973454be2513a27d025d52af1bf9472b1",
+      "frames": 48,
+      "distinct": 48,
+      "minChanged": 5579,
+      "maxChanged": 5649,
+      "outside": 0,
+      "alphaDelta": 0,
+      "offRestores": true
+    },
+    {
+      "name": "atelier-on",
+      "blend": "source-over",
+      "size": [
+        480,
+        336
+      ],
+      "box": [
+        38,
+        38,
+        130,
+        130
+      ],
+      "baseHash": "91bbd6bafc44bf06ec3eff7a9ba5a71ebcef111b9b336720618f969d57321a7e",
+      "frames": 48,
+      "distinct": 48,
+      "minChanged": 1587,
+      "maxChanged": 1599,
+      "outside": 0,
+      "alphaDelta": 0,
+      "offRestores": true
+    },
+    {
+      "name": "atelier-off",
+      "blend": "source-over",
+      "size": [
+        480,
+        336
+      ],
+      "box": [
+        38,
+        38,
+        130,
+        130
+      ],
+      "baseHash": "a8d8c22e830654d365e11ad0f7c7eb39f980df927167593fd3019135c3351f70",
+      "frames": 48,
+      "distinct": 48,
+      "minChanged": 1587,
+      "maxChanged": 1599,
+      "outside": 0,
+      "alphaDelta": 0,
+      "offRestores": true
+    },
+    {
+      "name": "market-on",
+      "blend": "source-over",
+      "size": [
+        480,
+        336
+      ],
+      "box": [
+        274,
+        168,
+        130,
+        130
+      ],
+      "baseHash": "32fb5e6d6d4c8f97e8e4e629062631c062805aec2735dca971746813999d3b73",
+      "frames": 48,
+      "distinct": 48,
+      "minChanged": 1587,
+      "maxChanged": 1599,
+      "outside": 0,
+      "alphaDelta": 0,
+      "offRestores": true
+    },
+    {
+      "name": "market-off",
+      "blend": "source-over",
+      "size": [
+        480,
+        336
+      ],
+      "box": [
+        274,
+        168,
+        130,
+        130
+      ],
+      "baseHash": "fb6f136c3ee70b1bf747a64acd6c569fa7a20fa19c91d9d6b00a518607e64ae5",
+      "frames": 48,
+      "distinct": 48,
+      "minChanged": 1587,
+      "maxChanged": 1599,
+      "outside": 0,
+      "alphaDelta": 0,
+      "offRestores": true
+    }
+  ],
+  "negative": {
+    "name": "isolated-1x-source-over-control",
+    "blend": "source-over",
+    "size": [
+      64,
+      64
+    ],
+    "box": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "baseHash": "9c92f1cf773b388c00301fcd9be56387fa04841ac20bbd3ca419b31de34e37a9",
+    "frames": 48,
+    "distinct": 48,
+    "minChanged": 394,
+    "maxChanged": 397,
+    "outside": 0,
+    "alphaDelta": 96,
+    "offRestores": true
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "portrait-placement-source-local-v1",
+  "units": "200x200 normalized actual front transparent source crop",
+  "purpose": "Independent source-local regions directly annotated from actual source, not original reference library.",
+  "actors": {
+    "lily": {
+      "allowed": [
+        70,
+        155,
+        133,
+        174
+      ],
+      "targets": {
+        "leftSmileCorner": [
+          76,
+          158,
+          87,
+          167
+        ],
+        "mouthCenter": [
+          95,
+          159,
+          105,
+          169
+        ],
+        "rightSmileCorner": [
+          116,
+          158,
+          126,
+          167
+        ]
+      },
+      "protected": {
+        "eyes": [
+          42,
+          99,
+          159,
+          130
+        ],
+        "nose": [
+          86,
+          135,
+          116,
+          151
+        ],
+        "chin": [
+          65,
+          180,
+          140,
+          195
+        ]
+      },
+      "source": "atoms/lily-down-face-raw.png",
+      "sourceGitBlob": "31ef019650f9c55779c30bef24e7453858cb01b1"
+    },
+    "nico": {
+      "allowed": [
+        70,
+        155,
+        133,
+        174
+      ],
+      "targets": {
+        "leftSmileCorner": [
+          76,
+          158,
+          87,
+          167
+        ],
+        "mouthCenter": [
+          95,
+          159,
+          105,
+          169
+        ],
+        "rightSmileCorner": [
+          116,
+          158,
+          126,
+          167
+        ]
+      },
+      "protected": {
+        "eyes": [
+          42,
+          99,
+          159,
+          130
+        ],
+        "nose": [
+          86,
+          135,
+          116,
+          151
+        ],
+        "chin": [
+          65,
+          180,
+          140,
+          195
+        ]
+      },
+      "source": "atoms/nico-down-face-raw.png",
+      "sourceGitBlob": "632422f9bb9b015c69540a76d8f8859d55382127"
+    }
+  }
+}

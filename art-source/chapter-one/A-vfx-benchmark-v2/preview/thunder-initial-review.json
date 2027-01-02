@@ -1,0 +1,1186 @@
+{
+  "id": "thunder-chain",
+  "folder": "A-elemental-vfx-lab-v1",
+  "duration": 720,
+  "anchor": [
+    192,
+    190
+  ],
+  "groups": [
+    {
+      "id": "thunder-chain",
+      "clip": "atom",
+      "loop": false,
+      "structuralScore": 100,
+      "status": "REVIEW",
+      "checks": {
+        "anchor": true,
+        "dynamic": true,
+        "bounds": true,
+        "endpoints": true,
+        "native": true
+      },
+      "review": [
+        "interior-blank-pulses: review against intended pulse timing"
+      ],
+      "count": 19,
+      "active": 12,
+      "activeUnique": 12,
+      "activeUniqueRatio": 1,
+      "maxCoverage": 7740,
+      "clippedFrames": 0,
+      "anchor": [
+        192,
+        190
+      ],
+      "maxAnchorDrift": 0,
+      "nativeErrorCount": 0,
+      "endpoints": {
+        "first": 0,
+        "last": 0,
+        "exactLoop": true
+      },
+      "interiorBlank": [
+        200,
+        400
+      ],
+      "temporal": {
+        "medianChange": 0.9799222117102911,
+        "p95Change": 1,
+        "wrap": null,
+        "transitions": [
+          {
+            "from": 0,
+            "to": 40,
+            "changed": 7710,
+            "union": 7710,
+            "fraction": 1,
+            "alphaDelta": 0.6291050583657588
+          },
+          {
+            "from": 40,
+            "to": 80,
+            "changed": 9471,
+            "union": 9667,
+            "fraction": 0.9797248370745837,
+            "alphaDelta": 0.31368573497465607
+          },
+          {
+            "from": 80,
+            "to": 120,
+            "changed": 9192,
+            "union": 9487,
+            "fraction": 0.9689048171181617,
+            "alphaDelta": 0.2974249592321381
+          },
+          {
+            "from": 120,
+            "to": 160,
+            "changed": 9282,
+            "union": 9511,
+            "fraction": 0.9759226159184102,
+            "alphaDelta": 0.29566755521470495
+          },
+          {
+            "from": 160,
+            "to": 200,
+            "changed": 7720,
+            "union": 7720,
+            "fraction": 1,
+            "alphaDelta": 0.6278822513461343
+          },
+          {
+            "from": 200,
+            "to": 240,
+            "changed": 7716,
+            "union": 7716,
+            "fraction": 1,
+            "alphaDelta": 0.6278845078726151
+          },
+          {
+            "from": 240,
+            "to": 280,
+            "changed": 9322,
+            "union": 9513,
+            "fraction": 0.9799222117102911,
+            "alphaDelta": 0.29972030018777196
+          },
+          {
+            "from": 280,
+            "to": 320,
+            "changed": 9410,
+            "union": 9671,
+            "fraction": 0.9730120980250233,
+            "alphaDelta": 0.30849821885118434
+          },
+          {
+            "from": 320,
+            "to": 360,
+            "changed": 8563,
+            "union": 9312,
+            "fraction": 0.9195661512027491,
+            "alphaDelta": 0.26040613840037735
+          },
+          {
+            "from": 360,
+            "to": 400,
+            "changed": 7725,
+            "union": 7725,
+            "fraction": 1,
+            "alphaDelta": 0.6285454660828733
+          },
+          {
+            "from": 400,
+            "to": 440,
+            "changed": 7727,
+            "union": 7727,
+            "fraction": 1,
+            "alphaDelta": 0.6282706171636507
+          },
+          {
+            "from": 440,
+            "to": 480,
+            "changed": 9664,
+            "union": 9855,
+            "fraction": 0.9806189751395231,
+            "alphaDelta": 0.33798668934849435
+          },
+          {
+            "from": 480,
+            "to": 520,
+            "changed": 9312,
+            "union": 9606,
+            "fraction": 0.9693941286695815,
+            "alphaDelta": 0.29282433773009514
+          },
+          {
+            "from": 520,
+            "to": 560,
+            "changed": 9193,
+            "union": 9505,
+            "fraction": 0.9671751709626513,
+            "alphaDelta": 0.29267650668894596
+          },
+          {
+            "from": 560,
+            "to": 600,
+            "changed": 7701,
+            "union": 7701,
+            "fraction": 1,
+            "alphaDelta": 0.628867144832222
+          },
+          {
+            "from": 600,
+            "to": 640,
+            "changed": 0,
+            "union": 0,
+            "fraction": 0,
+            "alphaDelta": 0
+          },
+          {
+            "from": 640,
+            "to": 680,
+            "changed": 0,
+            "union": 0,
+            "fraction": 0,
+            "alphaDelta": 0
+          },
+          {
+            "from": 680,
+            "to": 720,
+            "changed": 0,
+            "union": 0,
+            "fraction": 0,
+            "alphaDelta": 0
+          }
+        ]
+      },
+      "rows": [
+        {
+          "tick": 0,
+          "visible": 0,
+          "peak": 0,
+          "alpha": 0,
+          "bounds": null,
+          "centroid": null,
+          "borderPixels": 0,
+          "hash": "250480ecefa3655c774b6a4e5d4eb16675ee4f181c2285c25020fac6e3aaf3b5",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 40,
+          "visible": 7710,
+          "peak": 253,
+          "alpha": 1236852,
+          "bounds": [
+            82,
+            99,
+            300,
+            279
+          ],
+          "centroid": [
+            192.1265988169967,
+            195.45917215640998
+          ],
+          "borderPixels": 0,
+          "hash": "bf8e70dfd05028ec8b346c27b682a4d8d5831ddee98d302de1a8e2879b0cccf8",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 80,
+          "visible": 7729,
+          "peak": 253,
+          "alpha": 1237630,
+          "bounds": [
+            82,
+            104,
+            303,
+            279
+          ],
+          "centroid": [
+            190.87647600656092,
+            194.0294053957968
+          ],
+          "borderPixels": 0,
+          "hash": "40dc475ff86e3c9d252718ac49aea5ef7c82785b3791946ac40448f1ba2da8a1",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 120,
+          "visible": 7716,
+          "peak": 253,
+          "alpha": 1236501,
+          "bounds": [
+            83,
+            107,
+            305,
+            280
+          ],
+          "centroid": [
+            191.16898530611783,
+            194.35341055122478
+          ],
+          "borderPixels": 0,
+          "hash": "fff01a2d11d6098c9a8b4129f30089eca7b8c0f76a626f78f4cc241bf2477575",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 160,
+          "visible": 7720,
+          "peak": 253,
+          "alpha": 1236049,
+          "bounds": [
+            83,
+            106,
+            303,
+            280
+          ],
+          "centroid": [
+            191.0752360950092,
+            194.3319111944591
+          ],
+          "borderPixels": 0,
+          "hash": "addf279bb54ca24716933ecc13531912a3287c97430e2e976d77c694b3ef1181",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 200,
+          "visible": 0,
+          "peak": 0,
+          "alpha": 0,
+          "bounds": null,
+          "centroid": null,
+          "borderPixels": 0,
+          "hash": "250480ecefa3655c774b6a4e5d4eb16675ee4f181c2285c25020fac6e3aaf3b5",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 240,
+          "visible": 7716,
+          "peak": 253,
+          "alpha": 1235413,
+          "bounds": [
+            82,
+            100,
+            300,
+            281
+          ],
+          "centroid": [
+            191.26925287333063,
+            194.58997719790872
+          ],
+          "borderPixels": 0,
+          "hash": "1c987af505283c475401e9349a2b79ec47e84c8232a384e7018ce1be14d99e51",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 280,
+          "visible": 7737,
+          "peak": 253,
+          "alpha": 1236300,
+          "bounds": [
+            80,
+            94,
+            297,
+            279
+          ],
+          "centroid": [
+            190.2934320148831,
+            193.58033729677263
+          ],
+          "borderPixels": 0,
+          "hash": "13e1fd96f215866afe335c1466a37d21591b414bb7a6fec18bc4c4a77faf2588",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 320,
+          "visible": 7740,
+          "peak": 253,
+          "alpha": 1237642,
+          "bounds": [
+            82,
+            94,
+            298,
+            279
+          ],
+          "centroid": [
+            191.7846323896571,
+            195.16712425725694
+          ],
+          "borderPixels": 0,
+          "hash": "a8728c28db2f0b7985933d1e4cc10e58ab00bc48a619ec8fdd2c76e55c7f6e13",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 360,
+          "visible": 7725,
+          "peak": 253,
+          "alpha": 1238156,
+          "bounds": [
+            79,
+            97,
+            297,
+            276
+          ],
+          "centroid": [
+            191.24236848991566,
+            194.50684324107786
+          ],
+          "borderPixels": 0,
+          "hash": "8a970eea95305bab19a19bfd65adfdbacf703f44b9ee154f4264217c42d6e35e",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 400,
+          "visible": 0,
+          "peak": 0,
+          "alpha": 0,
+          "bounds": null,
+          "centroid": null,
+          "borderPixels": 0,
+          "hash": "250480ecefa3655c774b6a4e5d4eb16675ee4f181c2285c25020fac6e3aaf3b5",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 440,
+          "visible": 7727,
+          "peak": 253,
+          "alpha": 1237935,
+          "bounds": [
+            77,
+            101,
+            299,
+            274
+          ],
+          "centroid": [
+            190.16319879476708,
+            193.351430002383
+          ],
+          "borderPixels": 0,
+          "hash": "360c052084b490b8d89ed33b43d37a65628e62d8425f8b544cab501dec427fdb",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 480,
+          "visible": 7738,
+          "peak": 253,
+          "alpha": 1237167,
+          "bounds": [
+            80,
+            107,
+            299,
+            277
+          ],
+          "centroid": [
+            191.94257080895304,
+            195.12177620321268
+          ],
+          "borderPixels": 0,
+          "hash": "c86d2808924fa0500eb4e0f159620219a1c393020424daec9cdcad7d7b1adc76",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 520,
+          "visible": 7733,
+          "peak": 253,
+          "alpha": 1236049,
+          "bounds": [
+            84,
+            107,
+            302,
+            281
+          ],
+          "centroid": [
+            191.66112468033225,
+            194.91545359447724
+          ],
+          "borderPixels": 0,
+          "hash": "daf64f753ec3a24b3758c96c59805f505071a727fc0f3064e165bc47c2c5e960",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 560,
+          "visible": 7701,
+          "peak": 253,
+          "alpha": 1234941,
+          "bounds": [
+            87,
+            103,
+            303,
+            285
+          ],
+          "centroid": [
+            192.21698971853715,
+            195.55411108708836
+          ],
+          "borderPixels": 0,
+          "hash": "e0e0ff5b95ebc526ca5096f9607ca0808037529ce5e48ac6c74f33c4b9ac50ef",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 600,
+          "visible": 0,
+          "peak": 0,
+          "alpha": 0,
+          "bounds": null,
+          "centroid": null,
+          "borderPixels": 0,
+          "hash": "250480ecefa3655c774b6a4e5d4eb16675ee4f181c2285c25020fac6e3aaf3b5",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 640,
+          "visible": 0,
+          "peak": 0,
+          "alpha": 0,
+          "bounds": null,
+          "centroid": null,
+          "borderPixels": 0,
+          "hash": "250480ecefa3655c774b6a4e5d4eb16675ee4f181c2285c25020fac6e3aaf3b5",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 680,
+          "visible": 0,
+          "peak": 0,
+          "alpha": 0,
+          "bounds": null,
+          "centroid": null,
+          "borderPixels": 0,
+          "hash": "250480ecefa3655c774b6a4e5d4eb16675ee4f181c2285c25020fac6e3aaf3b5",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 720,
+          "visible": 0,
+          "peak": 0,
+          "alpha": 0,
+          "bounds": null,
+          "centroid": null,
+          "borderPixels": 0,
+          "hash": "250480ecefa3655c774b6a4e5d4eb16675ee4f181c2285c25020fac6e3aaf3b5",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        }
+      ],
+      "note": "Candidate structural diagnostics only. Motion uniqueness and temporal pixel change are not a substitute for artistic fluidity or gameplay timing."
+    },
+    {
+      "id": "thunder-chain",
+      "clip": "combination",
+      "loop": false,
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "checks": {
+        "anchor": true,
+        "dynamic": true,
+        "bounds": true,
+        "endpoints": true,
+        "native": true
+      },
+      "review": [],
+      "count": 19,
+      "active": 16,
+      "activeUnique": 16,
+      "activeUniqueRatio": 1,
+      "maxCoverage": 9151,
+      "clippedFrames": 0,
+      "anchor": [
+        192,
+        190
+      ],
+      "maxAnchorDrift": 0,
+      "nativeErrorCount": 0,
+      "endpoints": {
+        "first": 0,
+        "last": 0,
+        "exactLoop": false
+      },
+      "interiorBlank": [],
+      "temporal": {
+        "medianChange": 0.9850352112676056,
+        "p95Change": 1,
+        "wrap": null,
+        "transitions": [
+          {
+            "from": 0,
+            "to": 40,
+            "changed": 7710,
+            "union": 7710,
+            "fraction": 1,
+            "alphaDelta": 0.6291050583657588
+          },
+          {
+            "from": 40,
+            "to": 80,
+            "changed": 9994,
+            "union": 10161,
+            "fraction": 0.9835646097825017,
+            "alphaDelta": 0.3183367392818755
+          },
+          {
+            "from": 80,
+            "to": 120,
+            "changed": 10739,
+            "union": 10977,
+            "fraction": 0.9783183019039811,
+            "alphaDelta": 0.30917265512381503
+          },
+          {
+            "from": 120,
+            "to": 160,
+            "changed": 11137,
+            "union": 11314,
+            "fraction": 0.9843556655471097,
+            "alphaDelta": 0.30518150339506495
+          },
+          {
+            "from": 160,
+            "to": 200,
+            "changed": 9124,
+            "union": 9124,
+            "fraction": 1,
+            "alphaDelta": 0.5682212823752912
+          },
+          {
+            "from": 200,
+            "to": 240,
+            "changed": 8977,
+            "union": 8978,
+            "fraction": 0.9998886166184006,
+            "alphaDelta": 0.5900777062885747
+          },
+          {
+            "from": 240,
+            "to": 280,
+            "changed": 10331,
+            "union": 10502,
+            "fraction": 0.9837173871643496,
+            "alphaDelta": 0.3163808200865568
+          },
+          {
+            "from": 280,
+            "to": 320,
+            "changed": 11332,
+            "union": 11563,
+            "fraction": 0.98002248551414,
+            "alphaDelta": 0.3157959888962936
+          },
+          {
+            "from": 320,
+            "to": 360,
+            "changed": 10209,
+            "union": 10947,
+            "fraction": 0.9325842696629213,
+            "alphaDelta": 0.2555836767885194
+          },
+          {
+            "from": 360,
+            "to": 400,
+            "changed": 8716,
+            "union": 8716,
+            "fraction": 1,
+            "alphaDelta": 0.5820532894204034
+          },
+          {
+            "from": 400,
+            "to": 440,
+            "changed": 8505,
+            "union": 8505,
+            "fraction": 1,
+            "alphaDelta": 0.5977558760129567
+          },
+          {
+            "from": 440,
+            "to": 480,
+            "changed": 10071,
+            "union": 10224,
+            "fraction": 0.9850352112676056,
+            "alphaDelta": 0.3336417195986376
+          },
+          {
+            "from": 480,
+            "to": 520,
+            "changed": 9915,
+            "union": 10130,
+            "fraction": 0.9787759131293189,
+            "alphaDelta": 0.29550084199523835
+          },
+          {
+            "from": 520,
+            "to": 560,
+            "changed": 9602,
+            "union": 9878,
+            "fraction": 0.9720591212796112,
+            "alphaDelta": 0.28617128973476413
+          },
+          {
+            "from": 560,
+            "to": 600,
+            "changed": 7926,
+            "union": 7926,
+            "fraction": 1,
+            "alphaDelta": 0.615439382919456
+          },
+          {
+            "from": 600,
+            "to": 640,
+            "changed": 18,
+            "union": 18,
+            "fraction": 1,
+            "alphaDelta": 0.13616557734204793
+          },
+          {
+            "from": 640,
+            "to": 680,
+            "changed": 4,
+            "union": 4,
+            "fraction": 1,
+            "alphaDelta": 0.11666666666666667
+          },
+          {
+            "from": 680,
+            "to": 720,
+            "changed": 0,
+            "union": 0,
+            "fraction": 0,
+            "alphaDelta": 0
+          }
+        ]
+      },
+      "rows": [
+        {
+          "tick": 0,
+          "visible": 0,
+          "peak": 0,
+          "alpha": 0,
+          "bounds": null,
+          "centroid": null,
+          "borderPixels": 0,
+          "hash": "250480ecefa3655c774b6a4e5d4eb16675ee4f181c2285c25020fac6e3aaf3b5",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 40,
+          "visible": 7710,
+          "peak": 253,
+          "alpha": 1236852,
+          "bounds": [
+            82,
+            99,
+            300,
+            279
+          ],
+          "centroid": [
+            192.1265988169967,
+            195.45917215640998
+          ],
+          "borderPixels": 0,
+          "hash": "bf8e70dfd05028ec8b346c27b682a4d8d5831ddee98d302de1a8e2879b0cccf8",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 80,
+          "visible": 8360,
+          "peak": 255,
+          "alpha": 1341742,
+          "bounds": [
+            82,
+            104,
+            303,
+            279
+          ],
+          "centroid": [
+            193.2782472338199,
+            192.26853374195636
+          ],
+          "borderPixels": 0,
+          "hash": "89abef62f1f80402528ed96769ae74c504cb778b43eef15d000340383fe697eb",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 120,
+          "visible": 9095,
+          "peak": 254,
+          "alpha": 1403195,
+          "bounds": [
+            83,
+            99,
+            305,
+            280
+          ],
+          "centroid": [
+            194.01340334023425,
+            195.02146636782484
+          ],
+          "borderPixels": 0,
+          "hash": "72d6a03805072fe80ddbb7e1e946f18123fb20df407307a4c2cf7292de810924",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 160,
+          "visible": 8633,
+          "peak": 254,
+          "alpha": 1326628,
+          "bounds": [
+            83,
+            106,
+            303,
+            290
+          ],
+          "centroid": [
+            192.25336944493858,
+            196.74158920209734
+          ],
+          "borderPixels": 0,
+          "hash": "2a4f040c8598f504a3195cc3049d81ca6c12bf26f5eb0f62ca32b5817948636d",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 200,
+          "visible": 1033,
+          "peak": 82,
+          "alpha": 51495,
+          "bounds": [
+            162,
+            164,
+            316,
+            303
+          ],
+          "centroid": [
+            206.22548791144771,
+            239.98911544810176
+          ],
+          "borderPixels": 0,
+          "hash": "260edaa9427b1c11eaf30a2d307646089ab58ff5884caf5399f8028b18f1e6f5",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 240,
+          "visible": 8203,
+          "peak": 255,
+          "alpha": 1326072,
+          "bounds": [
+            82,
+            100,
+            327,
+            281
+          ],
+          "centroid": [
+            192.74496256613517,
+            195.08802010750549
+          ],
+          "borderPixels": 0,
+          "hash": "436f418f561b69e9ee4523d9fa199114030b308a6cefa1f7f02db9a7b580b8e4",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 280,
+          "visible": 8503,
+          "peak": 253,
+          "alpha": 1328451,
+          "bounds": [
+            80,
+            94,
+            297,
+            279
+          ],
+          "centroid": [
+            192.50725807726442,
+            194.57813084562397
+          ],
+          "borderPixels": 0,
+          "hash": "62cdea3fed8d33e205a2bd272080eec8f81ad37d9d7871f63c5350b4d23d547b",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 320,
+          "visible": 9151,
+          "peak": 254,
+          "alpha": 1365038,
+          "bounds": [
+            82,
+            94,
+            298,
+            279
+          ],
+          "centroid": [
+            193.8184812437456,
+            193.79494636779341
+          ],
+          "borderPixels": 0,
+          "hash": "d94b782a0b2ce693ae649069b9c41507bbc6288c3ecdaa5c69fc8c4846d979b6",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 360,
+          "visible": 8345,
+          "peak": 254,
+          "alpha": 1303287,
+          "bounds": [
+            79,
+            97,
+            297,
+            302
+          ],
+          "centroid": [
+            192.0718118879418,
+            192.68995509047508
+          ],
+          "borderPixels": 0,
+          "hash": "424fc0589e400b089d7abb27d04450acb599a7dbf8677b1f89a0c2520382d20f",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 400,
+          "visible": 891,
+          "peak": 91,
+          "alpha": 38744,
+          "bounds": [
+            124,
+            94,
+            238,
+            319
+          ],
+          "centroid": [
+            216.96404604583935,
+            151.79176130497626
+          ],
+          "borderPixels": 0,
+          "hash": "327a6fbb419875b72ef8da1d6e5b3eeeabd87fe7b165e41494e68ab22d770bfb",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 440,
+          "visible": 7999,
+          "peak": 255,
+          "alpha": 1293929,
+          "bounds": [
+            77,
+            101,
+            299,
+            332
+          ],
+          "centroid": [
+            189.9007785589472,
+            194.0911182143688
+          ],
+          "borderPixels": 0,
+          "hash": "6beb5d26edb3b74a498ebacb4aac3c663a7344f4a9538bab4ab25e9384dd4e7f",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 480,
+          "visible": 8006,
+          "peak": 255,
+          "alpha": 1278181,
+          "bounds": [
+            80,
+            107,
+            299,
+            277
+          ],
+          "centroid": [
+            191.59474401512776,
+            195.88625515478637
+          ],
+          "borderPixels": 0,
+          "hash": "28f1cce6bb6f1eff874c3f0a068945aebfd26bf6c47a62be4bc344d0c2147d6e",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 520,
+          "visible": 8072,
+          "peak": 254,
+          "alpha": 1266339,
+          "bounds": [
+            84,
+            107,
+            302,
+            281
+          ],
+          "centroid": [
+            191.30519118498285,
+            195.9994286679949
+          ],
+          "borderPixels": 0,
+          "hash": "eb32adccaeae10e0c9a35f24b5cf8efa12cb384a4ea16224a74857b863c42430",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 560,
+          "visible": 7919,
+          "peak": 253,
+          "alpha": 1244067,
+          "bounds": [
+            87,
+            103,
+            303,
+            285
+          ],
+          "centroid": [
+            192.05903259229606,
+            195.90614854344662
+          ],
+          "borderPixels": 0,
+          "hash": "01299dc023ec96db47304618009efb899e4364be952cef333a74b5cd9ba59b19",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 600,
+          "visible": 14,
+          "peak": 52,
+          "alpha": 506,
+          "bounds": [
+            160,
+            113,
+            212,
+            269
+          ],
+          "centroid": [
+            184.78656126482213,
+            244.79644268774703
+          ],
+          "borderPixels": 0,
+          "hash": "6c80c8a88ec836647e2992387528ccb6a1f2f84717bc964ffde33079ff709bc5",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 640,
+          "visible": 4,
+          "peak": 39,
+          "alpha": 119,
+          "bounds": [
+            160,
+            242,
+            210,
+            273
+          ],
+          "centroid": [
+            170.08823529411765,
+            247.97058823529412
+          ],
+          "borderPixels": 0,
+          "hash": "1f95e83b22d0930bfe0a5d8f68256a99430c3a34c48d8b5b5ed569832e678460",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 680,
+          "visible": 0,
+          "peak": 10,
+          "alpha": 0,
+          "bounds": null,
+          "centroid": null,
+          "borderPixels": 0,
+          "hash": "5b5be9a03ed850e792b6f71f34b05b6b7c331b6617a0b71d6cb8863122bbb162",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        },
+        {
+          "tick": 720,
+          "visible": 0,
+          "peak": 1,
+          "alpha": 0,
+          "bounds": null,
+          "centroid": null,
+          "borderPixels": 0,
+          "hash": "f3f910f0e864a63f4b34e8658dfecbdc9604ce4615a8bb3e6f01e4658609438f",
+          "anchor": [
+            192,
+            190
+          ],
+          "errors": []
+        }
+      ],
+      "note": "Candidate structural diagnostics only. Motion uniqueness and temporal pixel change are not a substitute for artistic fluidity or gameplay timing."
+    }
+  ],
+  "score": 100,
+  "status": "REVIEW"
+}

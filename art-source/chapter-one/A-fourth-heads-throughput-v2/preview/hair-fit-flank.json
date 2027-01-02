@@ -1,0 +1,2341 @@
+{
+  "scope": "actual native five directional candidate boxes, front and side face visibility and crown regions; independent of formal score",
+  "rows": [
+    {
+      "id": "lily",
+      "dir": "down",
+      "regions": {
+        "leftEye": [
+          0.3,
+          0.555,
+          0.1,
+          0.06
+        ],
+        "rightEye": [
+          0.705,
+          0.555,
+          0.1,
+          0.06
+        ],
+        "mouth": [
+          0.5,
+          0.82,
+          0.115,
+          0.035
+        ],
+        "crown": [
+          0.5,
+          0.09,
+          0.18,
+          0.045
+        ],
+        "upperScalp": [
+          0.5,
+          0.15,
+          0.28,
+          0.07
+        ],
+        "crownLeft": [
+          0.22,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "crownRight": [
+          0.78,
+          0.2,
+          0.095,
+          0.06
+        ]
+      },
+      "before": {
+        "leftEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 123,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 9.785202863961814
+        },
+        "rightEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 70,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 5.568814638027049
+        },
+        "mouth": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1085,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 86.31662688941925
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1064,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 84.64598249801114
+        }
+      },
+      "totalCandidates": 735,
+      "eligible": 314,
+      "selected": {
+        "sx": 1,
+        "sy": 1,
+        "dy": -16,
+        "dx": 0,
+        "box": [
+          -184.05172,
+          -358.17241,
+          374.13793,
+          330.18184
+        ],
+        "cost": 2.4,
+        "m": {
+          "leftEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0.07955449482895784
+          },
+          "rightEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 14,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 1.1137629276054097
+          },
+          "mouth": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          },
+          "crown": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "upperScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownLeft": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1251,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 99.52267303102626
+          },
+          "crownRight": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1233,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 98.09069212410502
+          }
+        }
+      },
+      "after": {
+        "leftEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0.07955449482895784
+        },
+        "rightEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 14,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 1.1137629276054097
+        },
+        "mouth": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1251,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 99.52267303102626
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1233,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 98.09069212410502
+        }
+      },
+      "fit": [
+        1,
+        -32.48,
+        1,
+        0
+      ],
+      "elapsedMs": 492.34775,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "lily",
+      "dir": "se",
+      "regions": {
+        "nearEye": [
+          0.55,
+          0.53,
+          0.09,
+          0.065
+        ],
+        "farEye": [
+          0.9,
+          0.55,
+          0.05,
+          0.055
+        ],
+        "mouth": [
+          0.72,
+          0.82,
+          0.08,
+          0.025
+        ],
+        "crown": [
+          0.5,
+          0.09,
+          0.18,
+          0.045
+        ],
+        "upperScalp": [
+          0.5,
+          0.15,
+          0.28,
+          0.07
+        ],
+        "crownLeft": [
+          0.22,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "crownRight": [
+          0.78,
+          0.2,
+          0.095,
+          0.06
+        ]
+      },
+      "before": {
+        "nearEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "farEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 78,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 6.205250596658711
+        },
+        "mouth": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "totalCandidates": 735,
+      "eligible": 430,
+      "selected": {
+        "sx": 1,
+        "sy": 1,
+        "dy": 0,
+        "dx": 0,
+        "box": [
+          -188.13159,
+          -354.17241,
+          386.60801,
+          343.51962
+        ],
+        "cost": 0,
+        "m": {
+          "nearEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          },
+          "farEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 78,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 6.205250596658711
+          },
+          "mouth": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          },
+          "crown": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "upperScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownLeft": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownRight": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          }
+        }
+      },
+      "after": {
+        "nearEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "farEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 78,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 6.205250596658711
+        },
+        "mouth": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "fit": [
+        1.06,
+        -27.839999999999996,
+        1,
+        0
+      ],
+      "elapsedMs": 490.09237499999995,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "lily",
+      "dir": "right",
+      "regions": {
+        "nearEye": [
+          0.78,
+          0.54,
+          0.06,
+          0.055
+        ],
+        "mouth": [
+          0.85,
+          0.82,
+          0.04,
+          0.025
+        ],
+        "crown": [
+          0.5,
+          0.09,
+          0.18,
+          0.045
+        ],
+        "upperScalp": [
+          0.5,
+          0.15,
+          0.28,
+          0.07
+        ],
+        "crownLeft": [
+          0.22,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "crownRight": [
+          0.78,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "rearScalp": [
+          0.18,
+          0.4,
+          0.08,
+          0.09
+        ]
+      },
+      "before": {
+        "nearEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "mouth": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1191,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 94.74940334128878
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1166,
+          "covered": 1166,
+          "outside": 0,
+          "faceSupport": 92.76054097056485,
+          "occluded": 100
+        },
+        "rearScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "totalCandidates": 735,
+      "eligible": 576,
+      "selected": {
+        "sx": 1,
+        "sy": 1,
+        "dy": -8,
+        "dx": 0,
+        "box": [
+          -168.5905,
+          -350.17241,
+          349.24997,
+          334.74107
+        ],
+        "cost": 1.2,
+        "m": {
+          "nearEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          },
+          "mouth": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          },
+          "crown": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "upperScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownLeft": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1252,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 99.60222752585521
+          },
+          "crownRight": {
+            "total": 1257,
+            "support": 1166,
+            "covered": 1166,
+            "outside": 0,
+            "faceSupport": 92.76054097056485,
+            "occluded": 100
+          },
+          "rearScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          }
+        }
+      },
+      "after": {
+        "nearEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "mouth": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1252,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 99.60222752585521
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1166,
+          "covered": 1166,
+          "outside": 0,
+          "faceSupport": 92.76054097056485,
+          "occluded": 100
+        },
+        "rearScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "fit": [
+        1,
+        -23.199999999999996,
+        1,
+        0
+      ],
+      "elapsedMs": 481.54616699999997,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "lily",
+      "dir": "ne",
+      "regions": {
+        "crown": [
+          0.5,
+          0.09,
+          0.18,
+          0.045
+        ],
+        "upperScalp": [
+          0.5,
+          0.15,
+          0.28,
+          0.07
+        ],
+        "crownLeft": [
+          0.22,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "crownRight": [
+          0.78,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "rearScalp": [
+          0.18,
+          0.4,
+          0.08,
+          0.09
+        ]
+      },
+      "before": {
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1158,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 92.12410501193318
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "rearScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "totalCandidates": 735,
+      "eligible": 669,
+      "selected": {
+        "sx": 1,
+        "sy": 1,
+        "dy": -8,
+        "dx": 0,
+        "box": [
+          -156.73102,
+          -350.17241,
+          346.22066,
+          352.61243
+        ],
+        "cost": 1.2,
+        "m": {
+          "crown": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "upperScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownLeft": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1235,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 98.24980111376293
+          },
+          "crownRight": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "rearScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          }
+        }
+      },
+      "after": {
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1235,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 98.24980111376293
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "rearScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "fit": [
+        1,
+        -23.199999999999996,
+        1,
+        0
+      ],
+      "elapsedMs": 432.8274580000002,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "lily",
+      "dir": "up",
+      "regions": {
+        "crown": [
+          0.5,
+          0.09,
+          0.18,
+          0.045
+        ],
+        "upperScalp": [
+          0.5,
+          0.15,
+          0.28,
+          0.07
+        ],
+        "crownLeft": [
+          0.22,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "crownRight": [
+          0.78,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "backScalp": [
+          0.5,
+          0.75,
+          0.2,
+          0.06
+        ],
+        "lowerBack": [
+          0.5,
+          0.87,
+          0.16,
+          0.05
+        ]
+      },
+      "before": {
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1130,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 89.89657915672235
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1176,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 93.55608591885442
+        },
+        "backScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "lowerBack": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "totalCandidates": 735,
+      "eligible": 290,
+      "selected": {
+        "sx": 1,
+        "sy": 1,
+        "dy": -8,
+        "dx": 0,
+        "box": [
+          -187.93103,
+          -350.17241,
+          374.13793,
+          341.06496
+        ],
+        "cost": 1.2,
+        "m": {
+          "crown": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "upperScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownLeft": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1211,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 96.34049323786795
+          },
+          "crownRight": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1247,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 99.20445505171041
+          },
+          "backScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "lowerBack": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1255,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 99.84089101034208
+          }
+        }
+      },
+      "after": {
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1211,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 96.34049323786795
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1247,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 99.20445505171041
+        },
+        "backScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "lowerBack": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1255,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 99.84089101034208
+        }
+      },
+      "fit": [
+        1,
+        -23.199999999999996,
+        1,
+        0
+      ],
+      "elapsedMs": 462.7461659999999,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "down",
+      "regions": {
+        "leftEye": [
+          0.3,
+          0.57,
+          0.1,
+          0.065
+        ],
+        "rightEye": [
+          0.7,
+          0.57,
+          0.1,
+          0.065
+        ],
+        "mouth": [
+          0.505,
+          0.82,
+          0.115,
+          0.035
+        ],
+        "crown": [
+          0.5,
+          0.09,
+          0.18,
+          0.045
+        ],
+        "upperScalp": [
+          0.5,
+          0.15,
+          0.28,
+          0.07
+        ],
+        "crownLeft": [
+          0.22,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "crownRight": [
+          0.78,
+          0.2,
+          0.095,
+          0.06
+        ]
+      },
+      "before": {
+        "leftEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 84,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 6.682577565632458
+        },
+        "rightEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "mouth": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1250,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 99.44311853619729
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "totalCandidates": 735,
+      "eligible": 432,
+      "selected": {
+        "sx": 1,
+        "sy": 1,
+        "dy": 0,
+        "dx": 0,
+        "box": [
+          -187.20168,
+          -378.24138,
+          380.43785,
+          383.22494
+        ],
+        "cost": 0,
+        "m": {
+          "leftEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 84,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 6.682577565632458
+          },
+          "rightEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          },
+          "mouth": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          },
+          "crown": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "upperScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownLeft": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1250,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 99.44311853619729
+          },
+          "crownRight": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          }
+        }
+      },
+      "after": {
+        "leftEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 84,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 6.682577565632458
+        },
+        "rightEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "mouth": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1250,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 99.44311853619729
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "fit": [
+        1.02,
+        -55.76,
+        1,
+        0
+      ],
+      "elapsedMs": 487.6856249999996,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "se",
+      "regions": {
+        "nearEye": [
+          0.57,
+          0.55,
+          0.09,
+          0.065
+        ],
+        "farEye": [
+          0.9,
+          0.55,
+          0.05,
+          0.055
+        ],
+        "mouth": [
+          0.72,
+          0.82,
+          0.08,
+          0.025
+        ],
+        "crown": [
+          0.5,
+          0.09,
+          0.18,
+          0.045
+        ],
+        "upperScalp": [
+          0.5,
+          0.15,
+          0.28,
+          0.07
+        ],
+        "crownLeft": [
+          0.22,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "crownRight": [
+          0.78,
+          0.2,
+          0.095,
+          0.06
+        ]
+      },
+      "before": {
+        "nearEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 16,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 1.2728719172633254
+        },
+        "farEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 21,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 1.6706443914081146
+        },
+        "mouth": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1243,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 98.8862370723946
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "totalCandidates": 735,
+      "eligible": 380,
+      "selected": {
+        "sx": 1,
+        "sy": 1,
+        "dy": 0,
+        "dx": 0,
+        "box": [
+          -191.44481,
+          -364.51724,
+          393.23445,
+          360.60916
+        ],
+        "cost": 0,
+        "m": {
+          "nearEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 16,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 1.2728719172633254
+          },
+          "farEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 21,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 1.6706443914081146
+          },
+          "mouth": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          },
+          "crown": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1243,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 98.8862370723946
+          },
+          "upperScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownLeft": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownRight": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          }
+        }
+      },
+      "after": {
+        "nearEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 16,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 1.2728719172633254
+        },
+        "farEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 21,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 1.6706443914081146
+        },
+        "mouth": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1243,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 98.8862370723946
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "fit": [
+        1.1424,
+        -39.839999999999996,
+        1,
+        0
+      ],
+      "elapsedMs": 492.51016700000037,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "right",
+      "regions": {
+        "nearEye": [
+          0.78,
+          0.54,
+          0.06,
+          0.055
+        ],
+        "mouth": [
+          0.85,
+          0.82,
+          0.04,
+          0.025
+        ],
+        "crown": [
+          0.5,
+          0.09,
+          0.18,
+          0.045
+        ],
+        "upperScalp": [
+          0.5,
+          0.15,
+          0.28,
+          0.07
+        ],
+        "crownLeft": [
+          0.22,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "crownRight": [
+          0.78,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "rearScalp": [
+          0.18,
+          0.4,
+          0.08,
+          0.09
+        ]
+      },
+      "before": {
+        "nearEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "mouth": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1210,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 96.26093874303898
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1177,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 93.63564041368338
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1235,
+          "covered": 1235,
+          "outside": 0,
+          "faceSupport": 98.24980111376293,
+          "occluded": 100
+        },
+        "rearScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "totalCandidates": 735,
+      "eligible": 371,
+      "selected": {
+        "sx": 1,
+        "sy": 1,
+        "dy": -8,
+        "dx": 0,
+        "box": [
+          -164.60996,
+          -377.68966,
+          341.28888,
+          354.55869
+        ],
+        "cost": 1.2,
+        "m": {
+          "nearEye": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          },
+          "mouth": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 0,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 0
+          },
+          "crown": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "upperScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownLeft": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1244,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 98.96579156722355
+          },
+          "crownRight": {
+            "total": 1257,
+            "support": 1235,
+            "covered": 1235,
+            "outside": 0,
+            "faceSupport": 98.24980111376293,
+            "occluded": 100
+          },
+          "rearScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          }
+        }
+      },
+      "after": {
+        "nearEye": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "mouth": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 0,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 0
+        },
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1244,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 98.96579156722355
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1235,
+          "covered": 1235,
+          "outside": 0,
+          "faceSupport": 98.24980111376293,
+          "occluded": 100
+        },
+        "rearScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "fit": [
+        1.02,
+        -55.12,
+        1,
+        0
+      ],
+      "elapsedMs": 492.46941699999934,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "ne",
+      "regions": {
+        "crown": [
+          0.5,
+          0.09,
+          0.18,
+          0.045
+        ],
+        "upperScalp": [
+          0.5,
+          0.15,
+          0.28,
+          0.07
+        ],
+        "crownLeft": [
+          0.22,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "crownRight": [
+          0.78,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "rearScalp": [
+          0.18,
+          0.4,
+          0.08,
+          0.09
+        ]
+      },
+      "before": {
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "rearScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "totalCandidates": 735,
+      "eligible": 704,
+      "selected": {
+        "sx": 1,
+        "sy": 1,
+        "dy": 0,
+        "dx": 0,
+        "box": [
+          -154.29239,
+          -381.68966,
+          341.34339,
+          349.2427
+        ],
+        "cost": 0,
+        "m": {
+          "crown": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "upperScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownLeft": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownRight": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "rearScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          }
+        }
+      },
+      "after": {
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "rearScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        }
+      },
+      "fit": [
+        1.02,
+        -59.76,
+        1,
+        0
+      ],
+      "elapsedMs": 465.82024999999976,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "dir": "up",
+      "regions": {
+        "crown": [
+          0.5,
+          0.09,
+          0.18,
+          0.045
+        ],
+        "upperScalp": [
+          0.5,
+          0.15,
+          0.28,
+          0.07
+        ],
+        "crownLeft": [
+          0.22,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "crownRight": [
+          0.78,
+          0.2,
+          0.095,
+          0.06
+        ],
+        "backScalp": [
+          0.5,
+          0.75,
+          0.2,
+          0.06
+        ],
+        "lowerBack": [
+          0.5,
+          0.87,
+          0.16,
+          0.05
+        ]
+      },
+      "before": {
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1247,
+          "covered": 1241,
+          "outside": 0,
+          "faceSupport": 99.20445505171041,
+          "occluded": 99.51884522854851
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1235,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 98.24980111376293
+        },
+        "backScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "lowerBack": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 757,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 60.22275258552108
+        }
+      },
+      "totalCandidates": 735,
+      "eligible": 171,
+      "selected": {
+        "sx": 1.06,
+        "sy": 1.06,
+        "dy": 0,
+        "dx": 0,
+        "box": [
+          -194.7042597,
+          -378.24138,
+          387.6843894,
+          373.9192294
+        ],
+        "cost": 4.800000000000004,
+        "m": {
+          "crown": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1256,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 99.92044550517105
+          },
+          "upperScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "crownLeft": {
+            "total": 1257,
+            "support": 1247,
+            "covered": 1247,
+            "outside": 0,
+            "faceSupport": 99.20445505171041,
+            "occluded": 100
+          },
+          "crownRight": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1253,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 99.68178202068417
+          },
+          "backScalp": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1257,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 100
+          },
+          "lowerBack": {
+            "total": 1257,
+            "support": 1257,
+            "covered": 1220,
+            "outside": 0,
+            "faceSupport": 100,
+            "occluded": 97.05648369132857
+          }
+        }
+      },
+      "after": {
+        "crown": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1256,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 99.92044550517105
+        },
+        "upperScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "crownLeft": {
+          "total": 1257,
+          "support": 1247,
+          "covered": 1247,
+          "outside": 0,
+          "faceSupport": 99.20445505171041,
+          "occluded": 100
+        },
+        "crownRight": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1253,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 99.68178202068417
+        },
+        "backScalp": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1257,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 100
+        },
+        "lowerBack": {
+          "total": 1257,
+          "support": 1257,
+          "covered": 1220,
+          "outside": 0,
+          "faceSupport": 100,
+          "occluded": 97.05648369132857
+        }
+      },
+      "fit": [
+        1.0812000000000002,
+        -55.76,
+        1.06,
+        0
+      ],
+      "elapsedMs": 498.51116700000057,
+      "status": "OBSERVED"
+    }
+  ],
+  "fit": {
+    "lily": {
+      "down": [
+        1,
+        -32.48,
+        1,
+        0
+      ],
+      "se": [
+        1.06,
+        -27.839999999999996,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        -23.199999999999996,
+        1,
+        0
+      ],
+      "ne": [
+        1,
+        -23.199999999999996,
+        1,
+        0
+      ],
+      "up": [
+        1,
+        -23.199999999999996,
+        1,
+        0
+      ]
+    },
+    "nico": {
+      "down": [
+        1.02,
+        -55.76,
+        1,
+        0
+      ],
+      "se": [
+        1.1424,
+        -39.839999999999996,
+        1,
+        0
+      ],
+      "right": [
+        1.02,
+        -55.12,
+        1,
+        0
+      ],
+      "ne": [
+        1.02,
+        -59.76,
+        1,
+        0
+      ],
+      "up": [
+        1.0812000000000002,
+        -55.76,
+        1.06,
+        0
+      ]
+    }
+  }
+}

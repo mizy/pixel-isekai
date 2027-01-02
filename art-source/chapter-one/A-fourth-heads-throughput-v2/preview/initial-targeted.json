@@ -1,0 +1,175 @@
+{
+  "schema": "head-production-v1",
+  "status": "REVIEW",
+  "targets": [
+    "face/dot-lily-face",
+    "face/dot-nico-face",
+    "hair/dot-lily-hair",
+    "hair/dot-nico-hair"
+  ],
+  "profiles": [
+    {
+      "profile": "batch",
+      "referenceDigest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+      "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+      "bodyScope": [
+        "male",
+        "female",
+        "sturdy"
+      ],
+      "exactTargetSet": true,
+      "candidate": 2,
+      "formal": 0,
+      "rows": [
+        {
+          "id": "face/dot-lily-face",
+          "present": true,
+          "score": 96.8,
+          "eligible": true,
+          "coverage": 100,
+          "hard": 0,
+          "formal": false
+        },
+        {
+          "id": "face/dot-nico-face",
+          "present": true,
+          "score": 96.67,
+          "eligible": true,
+          "coverage": 100,
+          "hard": 0,
+          "formal": false
+        },
+        {
+          "id": "hair/dot-lily-hair",
+          "present": true,
+          "score": 97.79,
+          "eligible": false,
+          "coverage": 100,
+          "hard": 2,
+          "formal": false
+        },
+        {
+          "id": "hair/dot-nico-hair",
+          "present": true,
+          "score": 97.72,
+          "eligible": false,
+          "coverage": 100,
+          "hard": 1,
+          "formal": false
+        }
+      ]
+    },
+    {
+      "profile": "full",
+      "referenceDigest": "8d3589dd586caed199b711ade2025a1aca9d174138fd75ba89a9456ac3f61232",
+      "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+      "bodyScope": [
+        "male",
+        "female",
+        "sturdy"
+      ],
+      "exactTargetSet": true,
+      "candidate": 2,
+      "formal": 0,
+      "rows": [
+        {
+          "id": "face/dot-lily-face",
+          "present": true,
+          "score": 96.8,
+          "eligible": true,
+          "coverage": 100,
+          "hard": 0,
+          "formal": false
+        },
+        {
+          "id": "face/dot-nico-face",
+          "present": true,
+          "score": 96.67,
+          "eligible": true,
+          "coverage": 100,
+          "hard": 0,
+          "formal": false
+        },
+        {
+          "id": "hair/dot-lily-hair",
+          "present": true,
+          "score": 97.79,
+          "eligible": false,
+          "coverage": 100,
+          "hard": 2,
+          "formal": false
+        },
+        {
+          "id": "hair/dot-nico-hair",
+          "present": true,
+          "score": 97.72,
+          "eligible": false,
+          "coverage": 100,
+          "hard": 1,
+          "formal": false
+        }
+      ]
+    }
+  ],
+  "stableReference": true,
+  "nativeRoles": {
+    "valid": [
+      "lily",
+      "nico"
+    ]
+  },
+  "portrait": {
+    "observed": [
+      "lily",
+      "nico"
+    ],
+    "probeCovered": [
+      "lily",
+      "nico"
+    ],
+    "missing": [],
+    "diagnosticOnly": true
+  },
+  "note": "Only targeted candidate quality; run sealed full-catalogue and approved formal reference separately.",
+  "fingerprint": {
+    "digest": "e49c3af3de20857f3c23b2550020997b84d38f68b5a75b430fb50b143e6b6c2f",
+    "files": 75
+  },
+  "expressions": [
+    {
+      "id": "lily",
+      "key": "face:dot-lily-face",
+      "valid": true,
+      "compiled": true
+    },
+    {
+      "id": "nico",
+      "key": "face:dot-nico-face",
+      "valid": true,
+      "compiled": true
+    }
+  ],
+  "steps": [
+    {
+      "stage": "native-portrait",
+      "elapsedMs": 1009.066917,
+      "exit": 0
+    },
+    {
+      "stage": "native-role",
+      "elapsedMs": 1576.2613330000001,
+      "exit": 0
+    },
+    {
+      "stage": "profile-batch",
+      "elapsedMs": 3382.625125,
+      "exit": 0
+    },
+    {
+      "stage": "profile-full",
+      "elapsedMs": 4434.490792,
+      "exit": 0
+    }
+  ],
+  "measuredStepMs": 10402.444167
+}

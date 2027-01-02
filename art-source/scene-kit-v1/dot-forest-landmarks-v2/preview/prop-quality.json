@@ -1,0 +1,799 @@
+{
+  "schema": "scene-prop-structural-v1",
+  "scope": "Four original forest landmark assets; actual scene prop alpha, anchors, density consistency and separately measured physical contact-shadow structure; candidate only.",
+  "count": 4,
+  "observed": 4,
+  "rows": [
+    {
+      "id": "dot-fl-moss-monument",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.66,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.3056640625,
+        "opaque": 0.288330078125,
+        "edge": 0,
+        "bbox": [
+          13,
+          4,
+          51,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.292724609375,
+        "opaque": 0.2872314453125,
+        "edge": 0,
+        "bbox": [
+          13,
+          4,
+          51,
+          58
+        ]
+      },
+      "sourceSize": [
+        383,
+        548
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-fl-moss-monument",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 368,
+              "mass": 19827,
+              "centroid": [
+                39.38238260957281,
+                62.44709234881727
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 448,
+              "mass": 19817,
+              "centroid": [
+                32.002800625725385,
+                56.99634152495332
+              ]
+            },
+            "support": {
+              "count": 38,
+              "covered": 38,
+              "coverage": 1
+            },
+            "delta": [
+              7.379581983847423,
+              5.450750823863949
+            ],
+            "direction": 9.072415333212946,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-fl-moss-monument",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 5949,
+              "mass": 19824.25,
+              "centroid": [
+                39.38970184874585,
+                62.44892776523702
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 7240,
+              "mass": 19818.3125,
+              "centroid": [
+                32.003750082783284,
+                56.98767593418965
+              ]
+            },
+            "support": {
+              "count": 152,
+              "covered": 152,
+              "coverage": 1
+            },
+            "delta": [
+              7.385951765962567,
+              5.46125183104737
+            ],
+            "direction": 9.08434478272993,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-fl-broken-arch",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.57,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.31689453125,
+        "opaque": 0.284423828125,
+        "edge": 0,
+        "bbox": [
+          5,
+          9,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.291839599609375,
+        "opaque": 0.282745361328125,
+        "edge": 0,
+        "bbox": [
+          5,
+          9,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        535,
+        489
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-fl-broken-arch",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 466,
+              "mass": 21458,
+              "centroid": [
+                41.134075869139714,
+                63.26274582906142
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 642,
+              "mass": 24978,
+              "centroid": [
+                32.0268236047722,
+                56.84682520618144
+              ]
+            },
+            "support": {
+              "count": 40,
+              "covered": 40,
+              "coverage": 1
+            },
+            "delta": [
+              9.107252264367517,
+              6.41592062287998
+            ],
+            "direction": 10.976540814103863,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-fl-broken-arch",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 7680,
+              "mass": 21471.8125,
+              "centroid": [
+                41.130974402486984,
+                63.262815129719485
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 98,
+              "visible": 10193,
+              "mass": 24966.5625,
+              "centroid": [
+                32.02793204661234,
+                56.84154900929994
+              ]
+            },
+            "support": {
+              "count": 157,
+              "covered": 157,
+              "coverage": 1
+            },
+            "delta": [
+              9.103042355874642,
+              6.421266120419546
+            ],
+            "direction": 10.977343796819419,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-fl-hollow-stump",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.63,
+      "anchorDelta": [
+        0,
+        -0.25
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.4228515625,
+        "opaque": 0.39453125,
+        "edge": 0,
+        "bbox": [
+          5,
+          10,
+          58,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.40142822265625,
+        "opaque": 0.392578125,
+        "edge": 0,
+        "bbox": [
+          5,
+          10,
+          59,
+          57.75
+        ]
+      },
+      "sourceSize": [
+        583,
+        518
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-fl-hollow-stump",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 464,
+              "mass": 25630,
+              "centroid": [
+                39.98490050721811,
+                62.29254779555209
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 584,
+              "mass": 24673,
+              "centroid": [
+                31.19894216349856,
+                56.95770680500952
+              ]
+            },
+            "support": {
+              "count": 44,
+              "covered": 44,
+              "coverage": 1
+            },
+            "delta": [
+              8.785958343719546,
+              5.334840990542567
+            ],
+            "direction": 9.984912965031226,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-fl-hollow-stump",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 7547,
+              "mass": 25630.625,
+              "centroid": [
+                39.97703552878637,
+                62.29013753078593
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 9304,
+              "mass": 24677.625,
+              "centroid": [
+                31.20042573991622,
+                56.9485401755639
+              ]
+            },
+            "support": {
+              "count": 182,
+              "covered": 182,
+              "coverage": 1
+            },
+            "delta": [
+              8.776609788870147,
+              5.341597355222028
+            ],
+            "direction": 9.983080009783937,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-fl-crystal-outcrop",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.94,
+      "anchorDelta": [
+        0.13,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.444091796875,
+        "opaque": 0.420166015625,
+        "edge": 0,
+        "bbox": [
+          5,
+          5,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.4260406494140625,
+        "opaque": 0.419097900390625,
+        "edge": 0,
+        "bbox": [
+          5.25,
+          5,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        506,
+        501
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-fl-crystal-outcrop",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 552,
+              "mass": 31723,
+              "centroid": [
+                40.97631056331368,
+                62.7941714213662
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 614,
+              "mass": 26925,
+              "centroid": [
+                31.63949860724234,
+                56.99623026926648
+              ]
+            },
+            "support": {
+              "count": 51,
+              "covered": 51,
+              "coverage": 1
+            },
+            "delta": [
+              9.33681195607134,
+              5.7979411520997175
+            ],
+            "direction": 10.701886554371931,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-fl-crystal-outcrop",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 8890,
+              "mass": 31711.9375,
+              "centroid": [
+                40.97661147911571,
+                62.795185320591024
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 9833,
+              "mass": 26944.8125,
+              "centroid": [
+                31.625523639754405,
+                56.988012824824814
+              ]
+            },
+            "support": {
+              "count": 207,
+              "covered": 207,
+              "coverage": 1
+            },
+            "delta": [
+              9.351087839361305,
+              5.80717249576621
+            ],
+            "direction": 10.718508673959734,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "name": "actual raw atlas control",
+      "result": {
+        "id": "dot-fl-moss-monument",
+        "mount": "ground",
+        "structuralScore": 75,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": true,
+          "sourceNative": true
+        },
+        "alphaIoU": 99.61,
+        "anchorDelta": [
+          -0.5,
+          1.5
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.32080078125,
+          "opaque": 0.3125,
+          "edge": 0,
+          "bbox": [
+            12,
+            3,
+            51,
+            59
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.3216094970703125,
+          "opaque": 0.3128662109375,
+          "edge": 0,
+          "bbox": [
+            11.75,
+            3.25,
+            51.25,
+            59.5
+          ]
+        },
+        "sourceSize": [
+          383,
+          548
+        ]
+      }
+    },
+    {
+      "name": "actual white background retained",
+      "result": {
+        "id": "dot-fl-moss-monument",
+        "mount": "ground",
+        "structuralScore": 30,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": false,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 28.83,
+        "anchorDelta": [
+          0,
+          6
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.3056640625,
+          "opaque": 0.288330078125,
+          "edge": 0,
+          "bbox": [
+            13,
+            4,
+            51,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 1,
+          "opaque": 1,
+          "edge": 4032,
+          "bbox": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "sourceSize": [
+          383,
+          548
+        ]
+      }
+    },
+    {
+      "name": "actual high-density asset shifted 4 logical pixels",
+      "result": {
+        "id": "dot-fl-moss-monument",
+        "mount": "ground",
+        "structuralScore": 55,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 69.27,
+        "anchorDelta": [
+          4,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.3056640625,
+          "opaque": 0.288330078125,
+          "edge": 0,
+          "bbox": [
+            13,
+            4,
+            51,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.292724609375,
+          "opaque": 0.2872314453125,
+          "edge": 0,
+          "bbox": [
+            17,
+            4,
+            55,
+            58
+          ]
+        },
+        "sourceSize": [
+          383,
+          548
+        ]
+      }
+    },
+    {
+      "name": "insufficient native source resolution",
+      "result": {
+        "id": "dot-fl-moss-monument",
+        "mount": "ground",
+        "structuralScore": 90,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": true,
+          "sourceNative": false
+        },
+        "alphaIoU": 100,
+        "anchorDelta": [
+          0,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.2978515625,
+          "opaque": 0.283203125,
+          "edge": 0,
+          "bbox": [
+            14,
+            4,
+            50,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.2978515625,
+          "opaque": 0.283203125,
+          "edge": 0,
+          "bbox": [
+            14,
+            4,
+            50,
+            58
+          ]
+        },
+        "sourceSize": [
+          32,
+          32
+        ]
+      }
+    }
+  ],
+  "measuredMs": 147.68479100000002
+}

@@ -1,0 +1,5415 @@
+{
+  "scope": "Candidate-only real native renderer; MZ sample/inspectMotion depth, unchanged geometry/runtime/legacy threshold",
+  "records": [
+    {
+      "id": "roland",
+      "frames": 128,
+      "beforeErrorFrames": 11,
+      "afterErrorFrames": 0,
+      "originalBadRecovered": 11,
+      "newErrorFrames": 0,
+      "nonBackPixelIdentical": 112,
+      "negativeReproduced": 11,
+      "negativeEngineOrderIssues": 11,
+      "changed": 14,
+      "rows": [
+        {
+          "direction": "down",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "nw",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "nw",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.07142857142857142,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.14285714285714285,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.21428571428571427,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.2857142857142857,
+          "before": [
+            "nearHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "nearHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.35714285714285715,
+          "before": [
+            "nearHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "nearHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.6428571428571429,
+          "before": [
+            "nearHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "nearHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.7142857142857143,
+          "before": [
+            "nearHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "nearHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.7857142857142857,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.8571428571428571,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.9285714285714286,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        }
+      ]
+    },
+    {
+      "id": "ranger",
+      "frames": 128,
+      "beforeErrorFrames": 2,
+      "afterErrorFrames": 0,
+      "originalBadRecovered": 2,
+      "newErrorFrames": 0,
+      "nonBackPixelIdentical": 112,
+      "negativeReproduced": 2,
+      "negativeEngineOrderIssues": 2,
+      "changed": 14,
+      "rows": [
+        {
+          "direction": "down",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "nw",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "nw",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.21428571428571427,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.7142857142857143,
+          "before": [
+            "nearHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "nearHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        }
+      ]
+    },
+    {
+      "id": "bain",
+      "frames": 128,
+      "beforeErrorFrames": 11,
+      "afterErrorFrames": 0,
+      "originalBadRecovered": 11,
+      "newErrorFrames": 0,
+      "nonBackPixelIdentical": 112,
+      "negativeReproduced": 11,
+      "negativeEngineOrderIssues": 11,
+      "changed": 14,
+      "rows": [
+        {
+          "direction": "down",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "nw",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "nw",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.07142857142857142,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.14285714285714285,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.21428571428571427,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.2857142857142857,
+          "before": [
+            "nearHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "nearHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.35714285714285715,
+          "before": [
+            "nearHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "nearHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.6428571428571429,
+          "before": [
+            "nearHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "nearHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.7142857142857143,
+          "before": [
+            "nearHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "nearHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.7857142857142857,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.8571428571428571,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.9285714285714286,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        }
+      ]
+    },
+    {
+      "id": "forest_hunter",
+      "frames": 128,
+      "beforeErrorFrames": 2,
+      "afterErrorFrames": 0,
+      "originalBadRecovered": 2,
+      "newErrorFrames": 0,
+      "nonBackPixelIdentical": 112,
+      "negativeReproduced": 2,
+      "negativeEngineOrderIssues": 2,
+      "changed": 14,
+      "rows": [
+        {
+          "direction": "down",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "nw",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.25,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "nw",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.75,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.07142857142857142,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.14285714285714285,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.21428571428571427,
+          "before": [
+            "farHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "farHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.21428571428571427,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.2857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.35714285714285715,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.42857142857142855,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.5,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.5714285714285714,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.6428571428571429,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.7142857142857143,
+          "before": [
+            "nearHand/hand-over-torso"
+          ],
+          "after": [],
+          "negative": {
+            "errors": [
+              "nearHand/hand-over-torso"
+            ],
+            "issues": [
+              "order"
+            ]
+          },
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.7142857142857143,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.7857142857142857,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.8571428571428571,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "down",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "se",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "right",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "ne",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "up",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 1,
+          "mzIssues": [],
+          "pixelIdentical": false
+        },
+        {
+          "direction": "nw",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "left",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        },
+        {
+          "direction": "sw",
+          "stride": 0.9285714285714286,
+          "before": [],
+          "after": [],
+          "negative": null,
+          "moved": 0,
+          "mzIssues": [],
+          "pixelIdentical": true
+        }
+      ]
+    }
+  ]
+}

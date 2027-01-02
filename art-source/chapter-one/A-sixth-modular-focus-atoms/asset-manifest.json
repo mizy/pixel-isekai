@@ -1,0 +1,398 @@
+{
+  "scope": "4 independent original decorative fantasy focus sprites; not runtime registration",
+  "items": [
+    {
+      "id": "tide-coral-orbit",
+      "name": "潮珊珠环",
+      "role": "crown",
+      "source": "source/sheet.png",
+      "sourceSha256": "c4e1d9fa6f1468a6066164a0864f14f1d1bf08ee665436793db304b970196b3f",
+      "sourceRect": [
+        0,
+        0,
+        627,
+        550
+      ],
+      "sourceCrop": [
+        64,
+        12,
+        561,
+        535
+      ],
+      "sourceSize": [
+        497,
+        523
+      ],
+      "sourceVisualPoints": [
+        [
+          312,
+          28
+        ],
+        [
+          314,
+          462
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 36.16705068920544,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        22
+      ],
+      "gripAnchor": [
+        32,
+        40
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/tide-coral-orbit/raw.png",
+      "art": {
+        "1": "parts/tide-coral-orbit/art-1x.png",
+        "4": "parts/tide-coral-orbit/art-4x.png",
+        "8": "parts/tide-coral-orbit/art-8x.png",
+        "16": "parts/tide-coral-orbit/art-16x.png"
+      }
+    },
+    {
+      "id": "opal-cathedral",
+      "name": "星穹琉璃",
+      "role": "crown",
+      "source": "source/sheet.png",
+      "sourceSha256": "c4e1d9fa6f1468a6066164a0864f14f1d1bf08ee665436793db304b970196b3f",
+      "sourceRect": [
+        627,
+        0,
+        1254,
+        550
+      ],
+      "sourceCrop": [
+        66,
+        23,
+        561,
+        533
+      ],
+      "sourceSize": [
+        495,
+        510
+      ],
+      "sourceVisualPoints": [
+        [
+          941,
+          29
+        ],
+        [
+          940,
+          454
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 35.41676470574666,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        22
+      ],
+      "gripAnchor": [
+        32,
+        40
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/opal-cathedral/raw.png",
+      "art": {
+        "1": "parts/opal-cathedral/art-1x.png",
+        "4": "parts/opal-cathedral/art-4x.png",
+        "8": "parts/opal-cathedral/art-8x.png",
+        "16": "parts/opal-cathedral/art-16x.png"
+      }
+    },
+    {
+      "id": "porcelain-birch-wrap",
+      "name": "白桦瓷纹",
+      "role": "shaft",
+      "source": "source/sheet.png",
+      "sourceSha256": "c4e1d9fa6f1468a6066164a0864f14f1d1bf08ee665436793db304b970196b3f",
+      "sourceRect": [
+        0,
+        550,
+        627,
+        1254
+      ],
+      "sourceCrop": [
+        273,
+        30,
+        354,
+        670
+      ],
+      "sourceSize": [
+        81,
+        640
+      ],
+      "sourceVisualPoints": [
+        [
+          313,
+          592
+        ],
+        [
+          315,
+          920
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 18.222560972461082,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        22
+      ],
+      "gripAnchor": [
+        32,
+        40
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/porcelain-birch-wrap/raw.png",
+      "art": {
+        "1": "parts/porcelain-birch-wrap/art-1x.png",
+        "4": "parts/porcelain-birch-wrap/art-4x.png",
+        "8": "parts/porcelain-birch-wrap/art-8x.png",
+        "16": "parts/porcelain-birch-wrap/art-16x.png"
+      }
+    },
+    {
+      "id": "amber-walnut-wrap",
+      "name": "琥珀胡桃",
+      "role": "shaft",
+      "source": "source/sheet.png",
+      "sourceSha256": "c4e1d9fa6f1468a6066164a0864f14f1d1bf08ee665436793db304b970196b3f",
+      "sourceRect": [
+        627,
+        550,
+        1254,
+        1254
+      ],
+      "sourceCrop": [
+        272,
+        30,
+        355,
+        671
+      ],
+      "sourceSize": [
+        83,
+        641
+      ],
+      "sourceVisualPoints": [
+        [
+          940,
+          592
+        ],
+        [
+          941,
+          927
+        ]
+      ],
+      "sourcePixelsPerLogicalPixel": 18.611194029666034,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "visualSocket": [
+        32,
+        22
+      ],
+      "gripAnchor": [
+        32,
+        40
+      ],
+      "density": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "raw": "parts/amber-walnut-wrap/raw.png",
+      "art": {
+        "1": "parts/amber-walnut-wrap/art-1x.png",
+        "4": "parts/amber-walnut-wrap/art-4x.png",
+        "8": "parts/amber-walnut-wrap/art-8x.png",
+        "16": "parts/amber-walnut-wrap/art-16x.png"
+      }
+    }
+  ],
+  "combinations": [
+    {
+      "crown": "tide-coral-orbit",
+      "shaft": "porcelain-birch-wrap",
+      "density": 1,
+      "overlap": 6,
+      "sha": "2ef602896ba2464528a58dc7863c9f2e85cc4d11593afe3b07f139c3fa9789b0"
+    },
+    {
+      "crown": "tide-coral-orbit",
+      "shaft": "amber-walnut-wrap",
+      "density": 1,
+      "overlap": 6,
+      "sha": "eaf96ccacece2aec95b0b10480a3df8f408e234eb9eb61bbf07ab78d672747db"
+    },
+    {
+      "crown": "opal-cathedral",
+      "shaft": "porcelain-birch-wrap",
+      "density": 1,
+      "overlap": 6,
+      "sha": "2477c488292f35347e378462919321f48408e2830be4b887c01b74c26a9410af"
+    },
+    {
+      "crown": "opal-cathedral",
+      "shaft": "amber-walnut-wrap",
+      "density": 1,
+      "overlap": 6,
+      "sha": "527e28fd5e97e5b32cd365aba157101aff1a00f7319fd3e36ad4cf844ea54330"
+    },
+    {
+      "crown": "tide-coral-orbit",
+      "shaft": "porcelain-birch-wrap",
+      "density": 4,
+      "overlap": 40,
+      "sha": "e50f44d2d53ff17ea50e51d3f8783624b8f1373f2765e2e6152e40e82f53c07b"
+    },
+    {
+      "crown": "tide-coral-orbit",
+      "shaft": "amber-walnut-wrap",
+      "density": 4,
+      "overlap": 40,
+      "sha": "daceefc779e099903ef1a3b1b43c89dfa8cc6c38790c5d01ddcc010dffd576ae"
+    },
+    {
+      "crown": "opal-cathedral",
+      "shaft": "porcelain-birch-wrap",
+      "density": 4,
+      "overlap": 42,
+      "sha": "b4b7ab28e9595f9c2b58f4e2dd958a5aee544cd0a3c53edd0d4a22941db62609"
+    },
+    {
+      "crown": "opal-cathedral",
+      "shaft": "amber-walnut-wrap",
+      "density": 4,
+      "overlap": 42,
+      "sha": "cb65087ece0ebab670659cfaad539c3f09f0f43edfd24af9a74fe8d25caf1a91"
+    },
+    {
+      "crown": "tide-coral-orbit",
+      "shaft": "porcelain-birch-wrap",
+      "density": 8,
+      "overlap": 143,
+      "sha": "1db0107d6285f66874d93dc5db0f1153df91dd91e5b1c7df2a1729c338c8f55e"
+    },
+    {
+      "crown": "tide-coral-orbit",
+      "shaft": "amber-walnut-wrap",
+      "density": 8,
+      "overlap": 143,
+      "sha": "1787b5d682b7ab1fcd2b8e16676fac808dc81e26e672b5e64752cc6624fa7468"
+    },
+    {
+      "crown": "opal-cathedral",
+      "shaft": "porcelain-birch-wrap",
+      "density": 8,
+      "overlap": 157,
+      "sha": "d0233a798f29ed1bab2308b81c530f7359d92fe3e425a24597f6b6f113a75f22"
+    },
+    {
+      "crown": "opal-cathedral",
+      "shaft": "amber-walnut-wrap",
+      "density": 8,
+      "overlap": 157,
+      "sha": "1ebdbdeba6c7dd8581d6aa2b6fab08414f38a8ab9ad5ba728c5725d9f166bcc9"
+    },
+    {
+      "crown": "tide-coral-orbit",
+      "shaft": "porcelain-birch-wrap",
+      "density": 16,
+      "overlap": 511,
+      "sha": "6532f91f0184d41a859f8e93f7cff24195908ed46ec10484996d9fb38ee3e237"
+    },
+    {
+      "crown": "tide-coral-orbit",
+      "shaft": "amber-walnut-wrap",
+      "density": 16,
+      "overlap": 511,
+      "sha": "207c3df63cb002c3371612780cc20380790e86d07088bd7625b1e27b935ef59e"
+    },
+    {
+      "crown": "opal-cathedral",
+      "shaft": "porcelain-birch-wrap",
+      "density": 16,
+      "overlap": 571,
+      "sha": "5ef397a6bf4cd5de5b5bdad39ed4e326434b802b66cb6198ba76635541072e01"
+    },
+    {
+      "crown": "opal-cathedral",
+      "shaft": "amber-walnut-wrap",
+      "density": 16,
+      "overlap": 571,
+      "sha": "36aa55c2227280f9317a280797fc857faf611a29c276c8720f049f0c79108da5"
+    }
+  ],
+  "assembly": [
+    {
+      "id": "c0-s0",
+      "crown": "tide-coral-orbit",
+      "shaft": "porcelain-birch-wrap",
+      "image": "factory-art/c0-s0.png",
+      "config": "factory-art/c0-s0.json"
+    },
+    {
+      "id": "c0-s1",
+      "crown": "tide-coral-orbit",
+      "shaft": "amber-walnut-wrap",
+      "image": "factory-art/c0-s1.png",
+      "config": "factory-art/c0-s1.json"
+    },
+    {
+      "id": "c1-s0",
+      "crown": "opal-cathedral",
+      "shaft": "porcelain-birch-wrap",
+      "image": "factory-art/c1-s0.png",
+      "config": "factory-art/c1-s0.json"
+    },
+    {
+      "id": "c1-s1",
+      "crown": "opal-cathedral",
+      "shaft": "amber-walnut-wrap",
+      "image": "factory-art/c1-s1.png",
+      "config": "factory-art/c1-s1.json"
+    }
+  ],
+  "logicalCanvas": [
+    64,
+    64
+  ],
+  "gripAnchor": [
+    32,
+    40
+  ],
+  "visualSocket": [
+    32,
+    22
+  ],
+  "visualTipLength": 30
+}
