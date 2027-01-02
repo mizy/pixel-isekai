@@ -31,6 +31,7 @@ for(const [i,d]of dirs.entries()){
  function neckUnderlap(t){const pad=26,c=createCanvas(t.im.width,t.im.height+pad),g=c.getContext('2d'),src=createCanvas(t.im.width,t.im.height),sg=src.getContext('2d');sg.drawImage(t.im,0,0);const a=sg.getImageData(0,0,src.width,src.height).data;g.drawImage(t.im,0,pad);for(let x=Math.round(src.width*.18);x<Math.round(src.width*.82);x++){let y=0;while(y<src.height&&a[(y*src.width+x)*4+3]<128)y++;if(y+2>=src.height)continue;g.drawImage(src,x,y,1,2,x,y,1,pad+1);}return{im:c,rect:[t.rect[0],t.rect[1]-pad,t.rect[2],t.rect[3]+pad]};}
  const neckCap=neck?neckUnderlap(neck):null;
  map.coat.body={...put('coat',coat.im,coat.rect,p('body')),...(neckCap?{under:[{...put('coat',neckCap.im,neckCap.rect,p('body')),tag:'neck'}]}:{})};
+ if(config.hasCapeOverlay&&list.cape){const c=await source('cape');map.coat.body.overlay=put('coat',c.im,c.rect,p('body'));}
  map.skirt.skirt=put('skirt',skirt.im,skirt.rect,p('skirt'),{aligned:true});
  const armN=p('nearArm').x>p('farArm').x?1:0,legN=p('near').x>p('far').x?1:0;
  for(const side of ['far','near']){

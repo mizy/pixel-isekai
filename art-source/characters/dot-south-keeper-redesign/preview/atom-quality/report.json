@@ -1,0 +1,1182 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-south-keeper-redesign-face",
+    "hair/dot-south-keeper-redesign-hair",
+    "coat/dot-south-keeper-redesign-coat",
+    "skirt/dot-south-keeper-redesign-skirt",
+    "socks/dot-south-keeper-redesign-socks",
+    "shoes/dot-south-keeper-redesign-shoes"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "5d3680c4ecd87da126686df97379975d9f95fee4",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-south-keeper-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-south-keeper-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-south-keeper-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-south-keeper-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-south-keeper-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-south-keeper-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-south-keeper-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 28766,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 6,
+            "fringe": 0,
+            "edge": 65,
+            "contrast": 9.87
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 28159,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 67,
+            "contrast": 8.65
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 28243,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 6,
+            "fringe": 0,
+            "edge": 56,
+            "contrast": 8.1
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 29068,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 51,
+            "contrast": 6.79
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 27622,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 57,
+            "contrast": 6.9
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-south-keeper-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            536,
+            553,
+            557,
+            570,
+            548,
+            570,
+            557,
+            553
+          ],
+          [
+            440,
+            437,
+            442,
+            452,
+            430,
+            452,
+            442,
+            437
+          ]
+        ],
+        "differences": [
+          [
+            386,
+            422,
+            382,
+            435,
+            476,
+            435,
+            382,
+            422
+          ],
+          [
+            458,
+            448,
+            465,
+            466,
+            446,
+            466,
+            465,
+            448
+          ]
+        ],
+        "durationMs": 319.5643749999999,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-south-keeper-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 21230,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 4,
+            "fringe": 0,
+            "edge": 57,
+            "contrast": 8.89
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 24030,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 9.41
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 28421,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 9.11
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 34196,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 8.54
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 36303,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 36,
+            "contrast": 8.24
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-south-keeper-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            398,
+            447,
+            517,
+            631,
+            665,
+            631,
+            517,
+            447
+          ],
+          [
+            293,
+            335,
+            397,
+            480,
+            501,
+            480,
+            397,
+            335
+          ]
+        ],
+        "differences": [
+          [
+            398,
+            447,
+            517,
+            631,
+            665,
+            631,
+            517,
+            447
+          ],
+          [
+            293,
+            335,
+            397,
+            480,
+            501,
+            480,
+            397,
+            335
+          ]
+        ],
+        "durationMs": 166.64870799999971,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-south-keeper-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 16103,
+            "soft": 152,
+            "isolated": 2,
+            "holes": 6,
+            "fringe": 0,
+            "edge": 24,
+            "contrast": 16.13
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 5234,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 15.22
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 3397,
+            "soft": 14,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 2,
+            "edge": 30,
+            "contrast": 18.08
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 4930,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 36,
+            "contrast": 13.94
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 3451,
+            "soft": 13,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 18.52
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 15329,
+            "soft": 128,
+            "isolated": 1,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 8,
+            "contrast": 15.14
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 2606,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 13.89
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 2845,
+            "soft": 12,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 2,
+            "edge": 25,
+            "contrast": 21.05
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 5784,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 30,
+            "contrast": 15.2
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 3652,
+            "soft": 15,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 18.48
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 12519,
+            "soft": 56,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 17,
+            "contrast": 13.03
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 6988,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 48,
+            "contrast": 14.91
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 4820,
+            "soft": 21,
+            "isolated": 1,
+            "holes": 14,
+            "fringe": 0,
+            "edge": 23,
+            "contrast": 14.82
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 6873,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 3,
+            "fringe": 0,
+            "edge": 48,
+            "contrast": 14.89
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 4555,
+            "soft": 18,
+            "isolated": 1,
+            "holes": 14,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 15.19
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 14336,
+            "soft": 52,
+            "isolated": 0,
+            "holes": 13,
+            "fringe": 0,
+            "edge": 12,
+            "contrast": 9.81
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 3712,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 14.02
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 2620,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 2,
+            "edge": 29,
+            "contrast": 20.23
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 5725,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 32,
+            "contrast": 14.26
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 3557,
+            "soft": 19,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 2,
+            "edge": 34,
+            "contrast": 15.86
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 15972,
+            "soft": 20,
+            "isolated": 1,
+            "holes": 7,
+            "fringe": 0,
+            "edge": 23,
+            "contrast": 10.46
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 5434,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 15.09
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 3222,
+            "soft": 11,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 18.65
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 5074,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 3,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 13.75
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 3425,
+            "soft": 13,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 2,
+            "edge": 27,
+            "contrast": 17.82
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-south-keeper-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            296,
+            282,
+            229,
+            217,
+            249,
+            216,
+            229,
+            282
+          ],
+          [
+            252,
+            252,
+            230,
+            164,
+            210,
+            164,
+            230,
+            252
+          ]
+        ],
+        "differences": [
+          [
+            673,
+            624,
+            419,
+            474,
+            706,
+            474,
+            419,
+            624
+          ],
+          [
+            446,
+            431,
+            335,
+            352,
+            438,
+            352,
+            335,
+            431
+          ]
+        ],
+        "durationMs": 257.8164999999999,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-south-keeper-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 21305,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 63,
+            "contrast": 16.9
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 19873,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 152,
+            "contrast": 16.02
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 18127,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 64,
+            "contrast": 13.95
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 19777,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 149,
+            "contrast": 11.45
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 20802,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 72,
+            "contrast": 11.5
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-south-keeper-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            166,
+            173,
+            138,
+            174,
+            165,
+            174,
+            138,
+            173
+          ],
+          [
+            185,
+            179,
+            164,
+            196,
+            215,
+            196,
+            164,
+            179
+          ]
+        ],
+        "differences": [
+          [
+            165,
+            168,
+            139,
+            171,
+            165,
+            171,
+            139,
+            168
+          ],
+          [
+            214,
+            209,
+            164,
+            225,
+            255,
+            225,
+            164,
+            209
+          ]
+        ],
+        "durationMs": 185.87445900000012,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-south-keeper-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 15379,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 189,
+            "contrast": 11.96
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 15784,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 179,
+            "contrast": 12.81
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 14452,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 99,
+            "contrast": 12.3
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 4467,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 94,
+            "contrast": 11.5
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 14956,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 87,
+            "contrast": 12.24
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 4804,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 82,
+            "contrast": 11.59
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 20523,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 152,
+            "contrast": 13.33
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 5832,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 99,
+            "contrast": 12.22
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 20523,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 152,
+            "contrast": 13.36
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 5832,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 99,
+            "contrast": 12.24
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 14285,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 104,
+            "contrast": 12.22
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 4482,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 77,
+            "contrast": 11.77
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 14777,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 129,
+            "contrast": 13.12
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 4572,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 86,
+            "contrast": 12.39
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 15104,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 111,
+            "contrast": 12.13
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 15598,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 159,
+            "contrast": 12.42
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-south-keeper-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            186,
+            242,
+            335,
+            169,
+            180,
+            169,
+            334,
+            242
+          ],
+          [
+            239,
+            265,
+            366,
+            176,
+            229,
+            176,
+            366,
+            265
+          ]
+        ],
+        "differences": [
+          [
+            437,
+            526,
+            639,
+            399,
+            442,
+            399,
+            638,
+            526
+          ],
+          [
+            343,
+            418,
+            529,
+            279,
+            339,
+            279,
+            529,
+            418
+          ]
+        ],
+        "durationMs": 165.2393750000001,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-south-keeper-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 6718,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 67,
+            "contrast": 10.85
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 6832,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 90,
+            "contrast": 11.2
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 7418,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 60,
+            "contrast": 10.79
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 7608,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 75,
+            "contrast": 11.56
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 10059,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 116,
+            "contrast": 11.51
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 10059,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 116,
+            "contrast": 11.53
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 6978,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 86,
+            "contrast": 9.68
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 7968,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 39,
+            "contrast": 11.43
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 7821,
+            "soft": 131,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 108,
+            "contrast": 9.26
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 7602,
+            "soft": 136,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 134,
+            "contrast": 9.36
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-south-keeper-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            147,
+            205,
+            261,
+            125,
+            162,
+            125,
+            261,
+            205
+          ],
+          [
+            141,
+            200,
+            253,
+            139,
+            165,
+            139,
+            252,
+            200
+          ]
+        ],
+        "differences": [
+          [
+            247,
+            291,
+            302,
+            220,
+            263,
+            220,
+            303,
+            291
+          ],
+          [
+            150,
+            219,
+            269,
+            156,
+            167,
+            156,
+            269,
+            219
+          ]
+        ],
+        "durationMs": 143.830375,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 6
+    },
+    "assetCount": 6,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}

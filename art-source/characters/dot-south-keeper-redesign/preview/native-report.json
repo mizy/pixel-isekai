@@ -1,0 +1,4029 @@
+{
+  "candidate": {
+    "id": "dot-south-keeper-redesign",
+    "body": "male",
+    "slots": {
+      "face": "dot-south-keeper-redesign-face",
+      "hair": "dot-south-keeper-redesign-hair",
+      "coat": "dot-south-keeper-redesign-coat",
+      "skirt": "dot-south-keeper-redesign-skirt",
+      "socks": "dot-south-keeper-redesign-socks",
+      "shoes": "dot-south-keeper-redesign-shoes"
+    },
+    "fit": "male-town",
+    "proportions": {
+      "scale": 0.89,
+      "head": 0.75
+    }
+  },
+  "host": "south_keeper",
+  "frames": 120,
+  "controls": 120,
+  "missing": 0,
+  "clipped": 0,
+  "nonfinite": 0,
+  "otherSlotsStable": 120,
+  "originalFullControlFrames": 120,
+  "originalDetachedFrames": 16,
+  "castUnchanged": true,
+  "records": [
+    {
+      "dir": "down",
+      "action": "idle",
+      "phase": 0,
+      "bounds": [
+        158,
+        336,
+        280,
+        674
+      ],
+      "pixels": 26104,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        26104
+      ],
+      "hash": "7650a26729d6aa4ca9fa1e1cba25d2310bb05537dd46c794fc3edf3ad1447aa0",
+      "before": {
+        "components": [
+          35817,
+          1
+        ],
+        "pixels": 35818,
+        "hash": "cdd7d91c36d856a5120f0ed05170b0fc137a276463d198c273d0439387872f54",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "idle",
+      "phase": 0.5,
+      "bounds": [
+        158,
+        335,
+        280,
+        674
+      ],
+      "pixels": 26101,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        26101
+      ],
+      "hash": "0c0785c7303271ada4a2a04f35f4a51d49073452c452921c1263af1b7ef8403e",
+      "before": {
+        "components": [
+          35828,
+          1
+        ],
+        "pixels": 35829,
+        "hash": "68f0cad300714a8821ecb3cb5141b8c633d90ebf753931392ef43201f5958835",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "idle",
+      "phase": 0.875,
+      "bounds": [
+        159,
+        336,
+        281,
+        674
+      ],
+      "pixels": 26081,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        26081
+      ],
+      "hash": "147f4f663d0e8562f298f7a66e446a028981d94ddd02aee181e73e06f5a1084a",
+      "before": {
+        "components": [
+          35713
+        ],
+        "pixels": 35713,
+        "hash": "88f0b372b70f827a1fdc66986b2b150de2f916ed04c11649bf934d04b6e4a6de",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "walk",
+      "phase": 0.125,
+      "bounds": [
+        156,
+        337,
+        279,
+        674
+      ],
+      "pixels": 25152,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25152
+      ],
+      "hash": "d0810fe51d19434ac67a9f2e2fbb9272eb8315a5d3359b92dbe28cadaf3df491",
+      "before": {
+        "components": [
+          34227
+        ],
+        "pixels": 34227,
+        "hash": "ed3fd980af396d2a274e8452ef6117be90732ff2840680d5b54113c8b49e0c4e",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "walk",
+      "phase": 0.375,
+      "bounds": [
+        160,
+        341,
+        280,
+        673
+      ],
+      "pixels": 25150,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25150
+      ],
+      "hash": "a2875ce66159ed7c63c22802c412cd3f69f83655601ceb9fd8f6c5b0a0e81055",
+      "before": {
+        "components": [
+          34023
+        ],
+        "pixels": 34023,
+        "hash": "dfeb2c64ec4fd44461deaa98ec32be9dc1900c393dc69cc55c52c59b7fdbb12c",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "walk",
+      "phase": 0.75,
+      "bounds": [
+        160,
+        338,
+        280,
+        674
+      ],
+      "pixels": 25184,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25184
+      ],
+      "hash": "968877364d895091fe0468502d885d2d288f9c20761a36eb1f08f851f364d19a",
+      "before": {
+        "components": [
+          34038
+        ],
+        "pixels": 34038,
+        "hash": "a1908c48f04df6de5ed0744ea2ba80106258e707886c8c041fa6a11e1c28430c",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "run",
+      "phase": 0.125,
+      "bounds": [
+        154,
+        348,
+        281,
+        672
+      ],
+      "pixels": 22705,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        22705
+      ],
+      "hash": "63876a8d4fafaa9970bd8a85e19a3d21b2a98fe8513b68936ad3435e3c360c08",
+      "before": {
+        "components": [
+          30364
+        ],
+        "pixels": 30364,
+        "hash": "88bc15a8893c5abcd725c9550fea1d1e439a73a71b00167aac3a6b8254ac9186",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "run",
+      "phase": 0.375,
+      "bounds": [
+        160,
+        336,
+        280,
+        652
+      ],
+      "pixels": 24266,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24266
+      ],
+      "hash": "bee8b2c79a80bd03c5149d28bdaab814ec8b19d22040d589eb9916ca39e87e3e",
+      "before": {
+        "components": [
+          32770
+        ],
+        "pixels": 32770,
+        "hash": "9bb39e428ffd409294343c421812ab8651c8debce91394601eb98497a4d60178",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "run",
+      "phase": 0.75,
+      "bounds": [
+        159,
+        344,
+        280,
+        672
+      ],
+      "pixels": 23602,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23602
+      ],
+      "hash": "84b756a3e2f5e20b4da42a99a99f8578d5bca13a165d26623926133160258dd1",
+      "before": {
+        "components": [
+          31838,
+          1
+        ],
+        "pixels": 31839,
+        "hash": "fe58b6a41c9e2193a9de916c65f4159a22944d5094cc0c53a35c1a067af2c021",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "attack",
+      "phase": 0,
+      "bounds": [
+        152,
+        335,
+        286,
+        674
+      ],
+      "pixels": 26144,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        26144
+      ],
+      "hash": "407033d10352f839b36adca728cc132016c4a4ad4c66a42cac564d9f33ddd6c9",
+      "before": {
+        "components": [
+          36098
+        ],
+        "pixels": 36098,
+        "hash": "d6e5184ba7b75faf886b12dadd7d29894057b9c6661c7a3b3a4a37476a9daa4f",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "attack",
+      "phase": 0.5,
+      "bounds": [
+        156,
+        334,
+        277,
+        674
+      ],
+      "pixels": 25296,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25296
+      ],
+      "hash": "f1d9b591f14787b48cb83f8da6e89b8e3a8c4cb02ea77af52cbed73179e190f7",
+      "before": {
+        "components": [
+          34159
+        ],
+        "pixels": 34159,
+        "hash": "8dac07876e1071c801a599cecd18dc2ae8bbb63921a38bab2d27c7daae4c374c",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "attack",
+      "phase": 1,
+      "bounds": [
+        152,
+        335,
+        286,
+        674
+      ],
+      "pixels": 26136,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        26136
+      ],
+      "hash": "f3691b743002f3a07c32d77ed402063ddccd63df90fba0cd2d566d69e44b0c57",
+      "before": {
+        "components": [
+          36129,
+          1
+        ],
+        "pixels": 36130,
+        "hash": "7c162bacd4aae00bcc3dc5b9c2798617dd9314eb0800f500a88334a093abb0ca",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "cast",
+      "phase": 0.15,
+      "bounds": [
+        151,
+        337,
+        287,
+        674
+      ],
+      "pixels": 26118,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        26118
+      ],
+      "hash": "bbb378c882a0510b5b3157fc78231e3c8645a0fdb827076b9f0b57c6a35e8ad2",
+      "before": {
+        "components": [
+          36305
+        ],
+        "pixels": 36305,
+        "hash": "08c6f94b8a977d0b149432a27d8d197959a435577035b289b21d3fd5f3e7563a",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "cast",
+      "phase": 0.5,
+      "bounds": [
+        118,
+        338,
+        320,
+        674
+      ],
+      "pixels": 26355,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        26355
+      ],
+      "hash": "9ea0fdc614063082efe73e621cc8c0b6b8863f7ce663b09b306b1845ca8fbe4d",
+      "before": {
+        "components": [
+          23316,
+          13153
+        ],
+        "pixels": 36469,
+        "hash": "659de1043aa59c55e8573bcb99b353abe7eea97dcfe8005f073b1dff57531a79",
+        "border": 0
+      }
+    },
+    {
+      "dir": "down",
+      "action": "cast",
+      "phase": 0.85,
+      "bounds": [
+        105,
+        337,
+        333,
+        674
+      ],
+      "pixels": 26407,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        26407
+      ],
+      "hash": "a32386b5867c508e7abe2dde6ec5416869bfaaa127822bd56a59dfe4f7d3edf1",
+      "before": {
+        "components": [
+          36605
+        ],
+        "pixels": 36605,
+        "hash": "b217b87460a39558a27c41c248d443c5f107c3b7fb62d09e0a2f5c1729f48df7",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "idle",
+      "phase": 0,
+      "bounds": [
+        160,
+        336,
+        275,
+        674
+      ],
+      "pixels": 25276,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25276
+      ],
+      "hash": "ebaada4ab80d1a6918043ac3e49ebccc69bdc1862b787191a1a93263bd423094",
+      "before": {
+        "components": [
+          32542
+        ],
+        "pixels": 32542,
+        "hash": "4812a09b50058990429dd641b288e7d096349cf693cc6b74b3869be2ea54202a",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "idle",
+      "phase": 0.5,
+      "bounds": [
+        161,
+        335,
+        276,
+        674
+      ],
+      "pixels": 25284,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25284
+      ],
+      "hash": "03638d52a757d5d46c5cf156eb485911647160514160c9075055fdba1b0ead78",
+      "before": {
+        "components": [
+          32558
+        ],
+        "pixels": 32558,
+        "hash": "2681b99a28d1c88d2b0a13162dc3f3a7c34fdc1dbe0b5e808de7afa11330c892",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "idle",
+      "phase": 0.875,
+      "bounds": [
+        160,
+        336,
+        275,
+        674
+      ],
+      "pixels": 25247,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25247
+      ],
+      "hash": "8eec083ea968886c8433fe976d9e041e5a706c01e1efc8f68f47f2a310cd4fd9",
+      "before": {
+        "components": [
+          32408
+        ],
+        "pixels": 32408,
+        "hash": "94897acd965b9b468a21803d1ef8a516761e455e91f15fe079b79319098459ca",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "walk",
+      "phase": 0.125,
+      "bounds": [
+        159,
+        337,
+        287,
+        674
+      ],
+      "pixels": 23829,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23829
+      ],
+      "hash": "183ddbd40cf3d8c075c6294608e63f1a06f7d74748328a11030dee6e10da471d",
+      "before": {
+        "components": [
+          31708
+        ],
+        "pixels": 31708,
+        "hash": "6a17c74b7131c759e8ded5651dbab986d9b0432ffa94d154e17ba0c301bc06e5",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "walk",
+      "phase": 0.375,
+      "bounds": [
+        164,
+        341,
+        282,
+        678
+      ],
+      "pixels": 24480,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24480
+      ],
+      "hash": "4b93501c52271fbfe37ecb9141a10b9107a2e56bd6742c036224ac845f8eb556",
+      "before": {
+        "components": [
+          31268
+        ],
+        "pixels": 31268,
+        "hash": "281c10373a83e69d4385f04f0136145afeaab1e224cffbcdf983332e36562ae9",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "walk",
+      "phase": 0.75,
+      "bounds": [
+        164,
+        338,
+        280,
+        676
+      ],
+      "pixels": 23833,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23833
+      ],
+      "hash": "4bcbdff9f7875faa7c9f334e355b8f135ad9d4e48ea3cee45345f1df846f1f15",
+      "before": {
+        "components": [
+          30604
+        ],
+        "pixels": 30604,
+        "hash": "bc3dfea9fcca4604fee9163922747d2fbbbc242864ebe14f3d8abf9c9ee78c66",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "run",
+      "phase": 0.125,
+      "bounds": [
+        157,
+        349,
+        298,
+        679
+      ],
+      "pixels": 23563,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23563
+      ],
+      "hash": "5a7742d1dec00ed0d82a410316f6ca21c4257ac536997586666bfd8932537e93",
+      "before": {
+        "components": [
+          30450
+        ],
+        "pixels": 30450,
+        "hash": "b80ca96d80224c96593090b41767f226b2316c4c41f1d17ea25b9d5f83ee57f3",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "run",
+      "phase": 0.375,
+      "bounds": [
+        149,
+        336,
+        303,
+        663
+      ],
+      "pixels": 23987,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23986,
+        1
+      ],
+      "hash": "9a1f7c5a129fa3d2298af43c6fa26161267744bf178e8dd83712cad541763453",
+      "before": {
+        "components": [
+          30569
+        ],
+        "pixels": 30569,
+        "hash": "d0f9d1be1787ace19fd961db0ab82bad0ef97928af75abeb2dcd7caf06ff1342",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "run",
+      "phase": 0.75,
+      "bounds": [
+        168,
+        345,
+        283,
+        678
+      ],
+      "pixels": 21323,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        21323
+      ],
+      "hash": "cb98d3f5a9bffeb8fba6eee273cded0fa6e99d0ef9f0a853e72852af3820b9a4",
+      "before": {
+        "components": [
+          27867
+        ],
+        "pixels": 27867,
+        "hash": "42b19331d8ad8b5fe84f139a06a05869ba1de5e3a44717069c2cb4b0fc655e09",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "attack",
+      "phase": 0,
+      "bounds": [
+        160,
+        337,
+        276,
+        676
+      ],
+      "pixels": 25186,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25186
+      ],
+      "hash": "e0bb7826dde5a8892a07dabe043d7817904ffb35b2122769e4f6dfb0dc348a9d",
+      "before": {
+        "components": [
+          32475
+        ],
+        "pixels": 32475,
+        "hash": "7d9cf784460834982c15717f1d06d57f7e52aea32247a1bd9ae09bbde744dba2",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "attack",
+      "phase": 0.5,
+      "bounds": [
+        194,
+        335,
+        312,
+        676
+      ],
+      "pixels": 23837,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23837
+      ],
+      "hash": "87850440bc9cc28f8e269c8acba15acaa0f1ea78eab64459beca134d7653d44a",
+      "before": {
+        "components": [
+          30357
+        ],
+        "pixels": 30357,
+        "hash": "4b7c92659f06cb1e83af30542d4810beea010cea5b3a539b1c55915f65c35ec3",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "attack",
+      "phase": 1,
+      "bounds": [
+        160,
+        337,
+        276,
+        676
+      ],
+      "pixels": 25216,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25216
+      ],
+      "hash": "78347b57a62a038c91eb2e42979148eed5817cc096e009ffbb27829093f6b47c",
+      "before": {
+        "components": [
+          32480
+        ],
+        "pixels": 32480,
+        "hash": "60c0b4b23b49d76a993b0c0cdb5df96e3f882cafbce72acd796fec351d261e5c",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "cast",
+      "phase": 0.15,
+      "bounds": [
+        160,
+        338,
+        302,
+        676
+      ],
+      "pixels": 24617,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24617
+      ],
+      "hash": "75cdffd54883145ed88c63de5f12d6f28fc06b742b3bcdca91a2834c0d09aa9a",
+      "before": {
+        "components": [
+          31939
+        ],
+        "pixels": 31939,
+        "hash": "1c2e9ba4c728f95a458d296b2bbd9337374d6901b3dbaaab5014197fc606798c",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "cast",
+      "phase": 0.5,
+      "bounds": [
+        160,
+        334,
+        328,
+        676
+      ],
+      "pixels": 24592,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24592
+      ],
+      "hash": "a160dca76faba872d152e3c5eb0a3ffe27384b252fb87a2b19a52805511fbce2",
+      "before": {
+        "components": [
+          19653,
+          11454
+        ],
+        "pixels": 31107,
+        "hash": "6d5792752909d62739a0b7794e095b942c935300dccb934dd59c5cc571614adb",
+        "border": 0
+      }
+    },
+    {
+      "dir": "se",
+      "action": "cast",
+      "phase": 0.85,
+      "bounds": [
+        160,
+        335,
+        332,
+        676
+      ],
+      "pixels": 24304,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24304
+      ],
+      "hash": "922d5d74db70836efdc86ed613c86eaee40f5694004e088594fe966f8d3feec0",
+      "before": {
+        "components": [
+          31245
+        ],
+        "pixels": 31245,
+        "hash": "688bab439824aa33bff418de50939b3064ff6b8d5dc4544427668f563f9afc7b",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "idle",
+      "phase": 0,
+      "bounds": [
+        157,
+        336,
+        267,
+        674
+      ],
+      "pixels": 19853,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        19853
+      ],
+      "hash": "e2ac8aa503b6d3c03b34bed877e4e817dc27f500988c027f6ad9060fb8c6482d",
+      "before": {
+        "components": [
+          22327
+        ],
+        "pixels": 22327,
+        "hash": "cbf172dd9dd5f32a717d73bf19e35e79130f73a40677fc12f51cfce7e9a7f6bd",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "idle",
+      "phase": 0.5,
+      "bounds": [
+        158,
+        335,
+        268,
+        674
+      ],
+      "pixels": 19857,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        19857
+      ],
+      "hash": "fac6557f214071ad0e732707faef51049c0b7b195a8770d8c497a07e19290abc",
+      "before": {
+        "components": [
+          22335
+        ],
+        "pixels": 22335,
+        "hash": "0d6795bf236f5644835eec0ba294770c28adcb8f323c2df89c7d3a1a02fccf5e",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "idle",
+      "phase": 0.875,
+      "bounds": [
+        157,
+        336,
+        266,
+        674
+      ],
+      "pixels": 19811,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        19811
+      ],
+      "hash": "bc8e08645843a31b79c3b05f80515d594ea029e7695cc01239ce31c150398e06",
+      "before": {
+        "components": [
+          22254
+        ],
+        "pixels": 22254,
+        "hash": "b672bf21730e05ab3d620f49228a72d9e07759c8dc131fbfb366ac376d43b4e4",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "walk",
+      "phase": 0.125,
+      "bounds": [
+        163,
+        337,
+        275,
+        679
+      ],
+      "pixels": 23004,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23004
+      ],
+      "hash": "da4dcb4bc6547155e338e673cbffc23b61cfed4f819d2a6485cd4703ecba8277",
+      "before": {
+        "components": [
+          26093
+        ],
+        "pixels": 26093,
+        "hash": "6a651abd46deda7dc54740389c9152e557442a7f3637adabf62cd7c0dcb8b82e",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "walk",
+      "phase": 0.375,
+      "bounds": [
+        164,
+        341,
+        274,
+        683
+      ],
+      "pixels": 22935,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        22935
+      ],
+      "hash": "093f068531a64ed3bbbf0958259e887708bfa73a69eda9db27e9651cd5261cb6",
+      "before": {
+        "components": [
+          25942,
+          1
+        ],
+        "pixels": 25943,
+        "hash": "8bf20c123cac58dd9152de08a870b3faaf6028921c1ff86909e56ad7a78799c6",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "walk",
+      "phase": 0.75,
+      "bounds": [
+        164,
+        338,
+        275,
+        679
+      ],
+      "pixels": 21168,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        21165,
+        3
+      ],
+      "hash": "92504c66cb12a218b653497429a5ade4fb612d75a9c8fb637c8561998e90212f",
+      "before": {
+        "components": [
+          24374
+        ],
+        "pixels": 24374,
+        "hash": "770d2b5cedada64dc44d72bcac8cd06d88ea3a0d200d47d86f03855ecfbab84a",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "run",
+      "phase": 0.125,
+      "bounds": [
+        170,
+        349,
+        291,
+        683
+      ],
+      "pixels": 23716,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23713,
+        3
+      ],
+      "hash": "46e03273428f90c94ef3bf3a0ffbc1feed8b8dcc0f2b091e042c56a702074d3e",
+      "before": {
+        "components": [
+          26440
+        ],
+        "pixels": 26440,
+        "hash": "489855d4d5e78cab85f3ce913e9b3ddf3a7304d46af67e20c2a2414dd37f9fb5",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "run",
+      "phase": 0.375,
+      "bounds": [
+        140,
+        336,
+        302,
+        672
+      ],
+      "pixels": 24400,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24400
+      ],
+      "hash": "9f72b564bd68d838ee118068ac23cd9d137b1ba31f0bfddff74ceb3710e5d0c3",
+      "before": {
+        "components": [
+          28490
+        ],
+        "pixels": 28490,
+        "hash": "a24ef938954e2bc76576a677b4b91291e0f7f11eda5fab7d78479437ea023cc8",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "run",
+      "phase": 0.75,
+      "bounds": [
+        163,
+        345,
+        294,
+        685
+      ],
+      "pixels": 24406,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24404,
+        1,
+        1
+      ],
+      "hash": "46bf4f1c15927e1144a53e5485adb2692699cd1a0eadf2a7b64c0ac9b747473f",
+      "before": {
+        "components": [
+          27694
+        ],
+        "pixels": 27694,
+        "hash": "94eb840d3f590ca7f7d8a29a506e081c38639d56efa82ba8b131643743e77bdc",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "attack",
+      "phase": 0,
+      "bounds": [
+        157,
+        337,
+        267,
+        676
+      ],
+      "pixels": 19886,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        19886
+      ],
+      "hash": "e679fa65b41d8db81692edfd669f7093f82c6a07721c78c29b015a1f2788a529",
+      "before": {
+        "components": [
+          22361
+        ],
+        "pixels": 22361,
+        "hash": "a2d3d8f792abce6fc169c810db9b7dfc3892f3c4bc7ff1c228d34637d389a3c6",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "attack",
+      "phase": 0.5,
+      "bounds": [
+        192,
+        335,
+        331,
+        676
+      ],
+      "pixels": 22066,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        22064,
+        1,
+        1
+      ],
+      "hash": "71fd479c55e33ec82b1ea6dabe9dd7072ff23bea6e19d454bec4ea7c2d9d2146",
+      "before": {
+        "components": [
+          24930
+        ],
+        "pixels": 24930,
+        "hash": "e81a2d744d334f0333f56be317f6e25c057161062f1ebb37f74862afedb58b4a",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "attack",
+      "phase": 1,
+      "bounds": [
+        157,
+        337,
+        267,
+        676
+      ],
+      "pixels": 19882,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        19882
+      ],
+      "hash": "a183923a00ceb40bb814b4a63c6ec133547ce191590575882dd5fb8383fc3b74",
+      "before": {
+        "components": [
+          22381
+        ],
+        "pixels": 22381,
+        "hash": "c31948618e0f0bd9d4a2aeb81807e82b0d2b1652fc67da99e57981fe1c61d443",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "cast",
+      "phase": 0.15,
+      "bounds": [
+        157,
+        338,
+        267,
+        676
+      ],
+      "pixels": 19941,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        19941
+      ],
+      "hash": "4ff7aa872e9bcac0439f345ede5c8d7f7d68546e215013d2e5d643d1295ef9e1",
+      "before": {
+        "components": [
+          23170
+        ],
+        "pixels": 23170,
+        "hash": "2ffba69b3c1e57c1c5d071d079f8e76f011e8322c03df8c1c5155b2e790272ee",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "cast",
+      "phase": 0.5,
+      "bounds": [
+        157,
+        334,
+        293,
+        676
+      ],
+      "pixels": 21157,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        21155,
+        2
+      ],
+      "hash": "84f168d6d48e6905ffaea09bf69f6df8b1c8c5ccbd180b51a7c4685cbda9c0f6",
+      "before": {
+        "components": [
+          16475,
+          7729
+        ],
+        "pixels": 24204,
+        "hash": "a59fb03bdccfc415b9814a8ee4ba347c55c726a947a59a92a197903244814a41",
+        "border": 0
+      }
+    },
+    {
+      "dir": "right",
+      "action": "cast",
+      "phase": 0.85,
+      "bounds": [
+        157,
+        335,
+        294,
+        676
+      ],
+      "pixels": 20943,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        20943
+      ],
+      "hash": "0d37e3624d65b4e280030c19f9f704bdbac0966159cce565709252a79bc10646",
+      "before": {
+        "components": [
+          16426,
+          7728
+        ],
+        "pixels": 24154,
+        "hash": "80990e69079df2ae4e25327096f31398a4788a884b3af3581eb6e78aa55dfff4",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "idle",
+      "phase": 0,
+      "bounds": [
+        163,
+        336,
+        274,
+        674
+      ],
+      "pixels": 24725,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24725
+      ],
+      "hash": "ece80581e72135c58d9eec89c74907b77c2b554e7ddb8acd2ce98f2a28ac2d13",
+      "before": {
+        "components": [
+          30793
+        ],
+        "pixels": 30793,
+        "hash": "f704cd35ac2dd252be6bf3c2f7f7f4b14ca2f46177411251cb7a91295987a3c5",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "idle",
+      "phase": 0.5,
+      "bounds": [
+        164,
+        335,
+        275,
+        674
+      ],
+      "pixels": 24710,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24710
+      ],
+      "hash": "fe9ff259913bcabda936ce3713fbce8429295d28a6fdcf5fa1fb5f550ce7b139",
+      "before": {
+        "components": [
+          30792
+        ],
+        "pixels": 30792,
+        "hash": "42f60938a9f612ffafbf85e1a5afbffc66e2e048509a27a012a01e78aa16f619",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "idle",
+      "phase": 0.875,
+      "bounds": [
+        163,
+        336,
+        273,
+        674
+      ],
+      "pixels": 24673,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24673
+      ],
+      "hash": "32ef9a33111f8574001e015238b75dd38719e04de9bf2c990b6f095deab777d2",
+      "before": {
+        "components": [
+          30791
+        ],
+        "pixels": 30791,
+        "hash": "12aecb3eed88eef4931351a3cadd05333e20d11ac119d143023f8588769f1f83",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "walk",
+      "phase": 0.125,
+      "bounds": [
+        160,
+        337,
+        278,
+        674
+      ],
+      "pixels": 23543,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23543
+      ],
+      "hash": "faeb15fa7c4b3ca4fe7cb98ecc37e629c9786c9e90c52d59e3d47b9e5855f1ce",
+      "before": {
+        "components": [
+          29302
+        ],
+        "pixels": 29302,
+        "hash": "8f4cbaa65a96ce4d3d48d254589b1b4b22d0bec8d2bad5310e1a94c25164ffd3",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "walk",
+      "phase": 0.375,
+      "bounds": [
+        168,
+        341,
+        284,
+        677
+      ],
+      "pixels": 22652,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        22652
+      ],
+      "hash": "3c1be89cc8e452c9ee38e4048901e28d866f61548fdaa28b9e99acc2ea08ede6",
+      "before": {
+        "components": [
+          29665
+        ],
+        "pixels": 29665,
+        "hash": "4f786f93fbf349fe27a2a5819574b7c1e044e2e2ba06fe3d2c623fa2f33e7984",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "walk",
+      "phase": 0.75,
+      "bounds": [
+        170,
+        338,
+        288,
+        675
+      ],
+      "pixels": 24432,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24432
+      ],
+      "hash": "257217dcb4c01f7a0b83d8d546fd79c8ef9343e7e412f672e91e69825d06dee4",
+      "before": {
+        "components": [
+          30755
+        ],
+        "pixels": 30755,
+        "hash": "002ca5ab2e4e0b6f7be2d7fd9be1c327d786ede03efc1d10af443cb155941d8d",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "run",
+      "phase": 0.125,
+      "bounds": [
+        169,
+        349,
+        281,
+        678
+      ],
+      "pixels": 21802,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        21802
+      ],
+      "hash": "a0dbbd082d74929fc331ed6a49d7d4acf054ba97e73eecb61bca063968306cd1",
+      "before": {
+        "components": [
+          26956
+        ],
+        "pixels": 26956,
+        "hash": "239dc4557c254ba4593a414f600ab6c957dc23b0d27a5a05528bfe10ff08d1e4",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "run",
+      "phase": 0.375,
+      "bounds": [
+        171,
+        336,
+        293,
+        662
+      ],
+      "pixels": 22521,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        22521
+      ],
+      "hash": "5eb88b0e5cdc6ad02d40be13ed73e995657f25179e4e5c8895d5368b0c789388",
+      "before": {
+        "components": [
+          27809
+        ],
+        "pixels": 27809,
+        "hash": "f5efb5f9e0b17c44debece8543dd2bec805e9395a5f411451d7c7fe9b8672e17",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "run",
+      "phase": 0.75,
+      "bounds": [
+        162,
+        345,
+        299,
+        677
+      ],
+      "pixels": 24255,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24255
+      ],
+      "hash": "0ff74af20366f9ae3ad4fb09891034ca7827262281e6f66878cb3b4abd5eb1d5",
+      "before": {
+        "components": [
+          30582
+        ],
+        "pixels": 30582,
+        "hash": "3361223c0f819ca0e2a80cd7763211f30286326af9250ff7c9da897d2d0f9782",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "attack",
+      "phase": 0,
+      "bounds": [
+        163,
+        337,
+        275,
+        676
+      ],
+      "pixels": 24586,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24586
+      ],
+      "hash": "ff865e17d7379611745c2965fdd0ecdf0e9177ec928d43cc71e4a03655c06e66",
+      "before": {
+        "components": [
+          30879
+        ],
+        "pixels": 30879,
+        "hash": "52cb4b9a1e322f9605ac51020626460bb2e5660125ba5cdba55765bf2b79e5d4",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "attack",
+      "phase": 0.5,
+      "bounds": [
+        177,
+        335,
+        359,
+        676
+      ],
+      "pixels": 25471,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25471
+      ],
+      "hash": "dc58374e789599244e8a84472f936a73bc4d74d9157d49e59e77a6a0f4377533",
+      "before": {
+        "components": [
+          32599
+        ],
+        "pixels": 32599,
+        "hash": "40c5e16d80eea93e630357f817bba6dfdf03eadd046d6840cf8ec53333188b8d",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "attack",
+      "phase": 1,
+      "bounds": [
+        163,
+        337,
+        275,
+        676
+      ],
+      "pixels": 24602,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24602
+      ],
+      "hash": "546a2fe2fd989396d8064316c233858690e401bb3619cc9003209b0ca202f4a9",
+      "before": {
+        "components": [
+          30878
+        ],
+        "pixels": 30878,
+        "hash": "cc62d4f20eba26cf54eeb79c6143977616b90c1d899a18a3dfc7b4f56dc127fd",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "cast",
+      "phase": 0.15,
+      "bounds": [
+        163,
+        338,
+        301,
+        676
+      ],
+      "pixels": 24285,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24285
+      ],
+      "hash": "1de36486f66ef2371c8ae73305527aeb3bc4a25c02787921988097b91838b006",
+      "before": {
+        "components": [
+          30477
+        ],
+        "pixels": 30477,
+        "hash": "71f8d1621577603d66e9f3074b1034138ac91b949f87cd3cce0c3a6468a40349",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "cast",
+      "phase": 0.5,
+      "bounds": [
+        163,
+        334,
+        324,
+        676
+      ],
+      "pixels": 24462,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24462
+      ],
+      "hash": "98ce01413545e6264f846abe1b84bac434f08e97737b27f12f1a252cd27a80f9",
+      "before": {
+        "components": [
+          30590,
+          20
+        ],
+        "pixels": 30610,
+        "hash": "c63e656419498822e14859f633393173586379d4bda525eb6d4c409cf7d1926a",
+        "border": 0
+      }
+    },
+    {
+      "dir": "ne",
+      "action": "cast",
+      "phase": 0.85,
+      "bounds": [
+        163,
+        335,
+        330,
+        676
+      ],
+      "pixels": 24452,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24452
+      ],
+      "hash": "3704bf8113434875c03617047e120a81700ab6eed1822430cafd1c27d0b49ec1",
+      "before": {
+        "components": [
+          30934
+        ],
+        "pixels": 30934,
+        "hash": "483295a44db95343404e0b0f9ac9664bc1aec4f838f980811a8ca579778ddb46",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "idle",
+      "phase": 0,
+      "bounds": [
+        158,
+        337,
+        279,
+        674
+      ],
+      "pixels": 25476,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25476
+      ],
+      "hash": "cfc2d7f08786f9a518e1c5703b12666076cb128930518b4f1f1ce68f08b207dc",
+      "before": {
+        "components": [
+          22743,
+          13587
+        ],
+        "pixels": 36330,
+        "hash": "67e5ec98133dea4a4eeb1b2973744d2350f9809cff8577cd80b75f9df78720f5",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "idle",
+      "phase": 0.5,
+      "bounds": [
+        158,
+        337,
+        279,
+        674
+      ],
+      "pixels": 25474,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25474
+      ],
+      "hash": "0576e90435670c618e13017fd2ad682c88ca732e5ba36f06eb2d48deeb205304",
+      "before": {
+        "components": [
+          22748,
+          13587
+        ],
+        "pixels": 36335,
+        "hash": "2932d7a2d9215244ce025a1c07fd85b791f95a1ac9405d1884694dd11eb9e213",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "idle",
+      "phase": 0.875,
+      "bounds": [
+        158,
+        337,
+        279,
+        674
+      ],
+      "pixels": 25471,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25471
+      ],
+      "hash": "f39b378ec8818c4c956f5fe89e656339874ca4740071f60331043647853feb31",
+      "before": {
+        "components": [
+          22622,
+          13587
+        ],
+        "pixels": 36209,
+        "hash": "2273206825da3d8e25c86d3eed199f7eecc818716eef19b658b96a7f1a7c46c8",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "walk",
+      "phase": 0.125,
+      "bounds": [
+        161,
+        338,
+        280,
+        674
+      ],
+      "pixels": 24438,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24438
+      ],
+      "hash": "55932edd2a5950fd69331dedc412aee76ca92a39be21a3bd1d88b3f40468cd1c",
+      "before": {
+        "components": [
+          34381
+        ],
+        "pixels": 34381,
+        "hash": "a1a3c7ab44e347b273c3e9da14c06cbdf2724241f6bd73bd066cea8f9a328492",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "walk",
+      "phase": 0.375,
+      "bounds": [
+        157,
+        342,
+        273,
+        673
+      ],
+      "pixels": 24485,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24485
+      ],
+      "hash": "cee1ca9918807b7fe18cf642cf816bf7d61629a8306faa7e266b205827a0a1db",
+      "before": {
+        "components": [
+          34441
+        ],
+        "pixels": 34441,
+        "hash": "99b3d656c99843d689616f9398c966ec4654ca7e5af8b2f05e5a39d798150346",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "walk",
+      "phase": 0.75,
+      "bounds": [
+        159,
+        340,
+        275,
+        674
+      ],
+      "pixels": 24425,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24425
+      ],
+      "hash": "64b7d5cf82779a4d5165c4d6207bc67adcce37081a12d34d0388c07a54f16497",
+      "before": {
+        "components": [
+          34402
+        ],
+        "pixels": 34402,
+        "hash": "be0cd01fe2f9d0c9e11032b6b5cffe3b5de291f223ad267551bf010ddff0e4b3",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "run",
+      "phase": 0.125,
+      "bounds": [
+        158,
+        350,
+        282,
+        672
+      ],
+      "pixels": 21990,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        21990
+      ],
+      "hash": "d91b6ef33052a015213d0c8f5f68c1ae87d4220d3486cf376eebbfeb8ac70b60",
+      "before": {
+        "components": [
+          30247
+        ],
+        "pixels": 30247,
+        "hash": "6fd243c291b6a193baab84c673e27dca64004b924105834cac719d7ef41a738f",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "run",
+      "phase": 0.375,
+      "bounds": [
+        157,
+        337,
+        274,
+        652
+      ],
+      "pixels": 23591,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23591
+      ],
+      "hash": "98ce70b7cc2a3d9d2de441f94f4f43ab14f19c06bbe050e89d0ba1657b7a8032",
+      "before": {
+        "components": [
+          32862
+        ],
+        "pixels": 32862,
+        "hash": "b025771eb431b183f737ad1b365c8d8b133f53410717f286faa462363292f4b9",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "run",
+      "phase": 0.75,
+      "bounds": [
+        160,
+        346,
+        277,
+        672
+      ],
+      "pixels": 22890,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        22890
+      ],
+      "hash": "26bdcef87a5052798c31c519f5983966cc52e22678f94de62155d66e73532f10",
+      "before": {
+        "components": [
+          31868
+        ],
+        "pixels": 31868,
+        "hash": "c3cc064ae91c491a153b1535ca83cef043416dc6bb97aed607c31e0c98828c09",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "attack",
+      "phase": 0,
+      "bounds": [
+        152,
+        336,
+        285,
+        678
+      ],
+      "pixels": 25763,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25763
+      ],
+      "hash": "1526bfc092a8899b9496cea64f325acd202d96cef8b983b75df1937322ceb8b6",
+      "before": {
+        "components": [
+          22877,
+          13770
+        ],
+        "pixels": 36647,
+        "hash": "e9cc76448e1eafbe9764bd7420703c3aba3db2533d67cba7c26c907eaee68bd2",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "attack",
+      "phase": 0.5,
+      "bounds": [
+        170,
+        334,
+        290,
+        678
+      ],
+      "pixels": 25003,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25003
+      ],
+      "hash": "4d99de455716797cdb46c1e749f230d16b5f5f085d46b16af028c9a2939d2891",
+      "before": {
+        "components": [
+          35176
+        ],
+        "pixels": 35176,
+        "hash": "613d959ed2f7f28056974ee207737c8bcd1b8baad676740494ed595ce6666f85",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "attack",
+      "phase": 1,
+      "bounds": [
+        152,
+        336,
+        285,
+        678
+      ],
+      "pixels": 25807,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25807
+      ],
+      "hash": "b8457859fdb9bef746526ca88616567ad9bb71baee3b6bd5754ff2a7280c10d9",
+      "before": {
+        "components": [
+          22910,
+          13770
+        ],
+        "pixels": 36680,
+        "hash": "5b070aa7bf19632e5545b73b6cd940e4a4c0fc5e988973af03ff51f4221bd532",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "cast",
+      "phase": 0.15,
+      "bounds": [
+        150,
+        338,
+        286,
+        678
+      ],
+      "pixels": 25710,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25710
+      ],
+      "hash": "77d77bbc7ae1e4d93602fa1a0b408ba9a08865fdf677e1aeb68713c12e59e4b5",
+      "before": {
+        "components": [
+          23132,
+          13770
+        ],
+        "pixels": 36902,
+        "hash": "bce15525abb998f5d7e4dbc55fdd74b3b4c95914b2ab659c4c5ec9bf789e0b37",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "cast",
+      "phase": 0.5,
+      "bounds": [
+        116,
+        339,
+        319,
+        678
+      ],
+      "pixels": 25906,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25906
+      ],
+      "hash": "170a0711e72a7f554a8bb106e070bc03acf4b8f42e858346affa53694187483d",
+      "before": {
+        "components": [
+          23313,
+          13770
+        ],
+        "pixels": 37083,
+        "hash": "47c35f31969c57a8ef0b4c4842354605152352b4b1afde5f4b097d195af3df07",
+        "border": 0
+      }
+    },
+    {
+      "dir": "up",
+      "action": "cast",
+      "phase": 0.85,
+      "bounds": [
+        104,
+        338,
+        332,
+        678
+      ],
+      "pixels": 25961,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25961
+      ],
+      "hash": "83e75b04c034215ca4d1bff13468d9a856b828ff5cda5e9723a92b43a01f8ebf",
+      "before": {
+        "components": [
+          37140
+        ],
+        "pixels": 37140,
+        "hash": "0cb671827db3d69833244cad6d63eb2f18820e8de9240f2aadb2031cded526c4",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "idle",
+      "phase": 0,
+      "bounds": [
+        165,
+        336,
+        276,
+        674
+      ],
+      "pixels": 24725,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24725
+      ],
+      "hash": "7b4a24139c1d5a27117e6e142b3b1c403bf1a8811b12831810e6a26284efc949",
+      "before": {
+        "components": [
+          30793
+        ],
+        "pixels": 30793,
+        "hash": "6b05d97b1634789e4bf184af25849de48743b92e001a4dd70c6aa45ce9db275c",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "idle",
+      "phase": 0.5,
+      "bounds": [
+        164,
+        335,
+        275,
+        674
+      ],
+      "pixels": 24711,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24711
+      ],
+      "hash": "bdf8658a4ccdc986107153ce5be433d01738f1ad813fb44e4f7a9204a1c7fa8b",
+      "before": {
+        "components": [
+          30792
+        ],
+        "pixels": 30792,
+        "hash": "cfd72e965c1f9b561f66c0e6d1a7ffec4317e39659d7ddd76e778aaad0abe31c",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "idle",
+      "phase": 0.875,
+      "bounds": [
+        166,
+        336,
+        276,
+        674
+      ],
+      "pixels": 24673,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24673
+      ],
+      "hash": "3d8664adbf8f38f979d195bc427b0b959ee2fba59b668b6fc6c58cf1159e6f9d",
+      "before": {
+        "components": [
+          30791
+        ],
+        "pixels": 30791,
+        "hash": "c822b696ce58b7f62f2b14a260eb2e562b5327b8c8b0f4a25f66c342722a975b",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "walk",
+      "phase": 0.125,
+      "bounds": [
+        161,
+        337,
+        279,
+        674
+      ],
+      "pixels": 23543,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23543
+      ],
+      "hash": "73d1b45e0dca6090935d3ad6756f26b4b93263c1fe6bf53c97801f26745ce0a7",
+      "before": {
+        "components": [
+          29302
+        ],
+        "pixels": 29302,
+        "hash": "2ec25a2a8c0a9f256d42787add234b5138c7181ffa9c4f8264f0b59b02ea3968",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "walk",
+      "phase": 0.375,
+      "bounds": [
+        155,
+        341,
+        271,
+        677
+      ],
+      "pixels": 22653,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        22653
+      ],
+      "hash": "faef4887801f2cc9cb070e408f06a0b727dfc37c8284c1ebdc2cb406f72ce0ef",
+      "before": {
+        "components": [
+          29665
+        ],
+        "pixels": 29665,
+        "hash": "de093ad4f71cbe0a61a7b0a74bc4c1540ab493c2aab5a53e7bac1763da1fe404",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "walk",
+      "phase": 0.75,
+      "bounds": [
+        151,
+        338,
+        269,
+        675
+      ],
+      "pixels": 24433,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24433
+      ],
+      "hash": "411d4e31c15a35a46da964e698503648a6444beaff43ec6a0bc11a56c29b058a",
+      "before": {
+        "components": [
+          30753
+        ],
+        "pixels": 30753,
+        "hash": "1f80ea4c5eaa2d06d51ba269a5920e54f9859c20b01cf6417d97bccadf621935",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "run",
+      "phase": 0.125,
+      "bounds": [
+        158,
+        349,
+        270,
+        678
+      ],
+      "pixels": 21802,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        21802
+      ],
+      "hash": "84c9092992d88ac5ac69e5e437be27b8deea58bde6998323571f3f044dab3bfb",
+      "before": {
+        "components": [
+          26955
+        ],
+        "pixels": 26955,
+        "hash": "a2075945275077296b88873c69451d17f321eb2516966af0f75b74e234515149",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "run",
+      "phase": 0.375,
+      "bounds": [
+        145,
+        336,
+        268,
+        662
+      ],
+      "pixels": 22523,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        22523
+      ],
+      "hash": "de9d3e8866a352d96031b1323e8fbc975bdfb941bcedae925ee49333fc98cbf0",
+      "before": {
+        "components": [
+          27809
+        ],
+        "pixels": 27809,
+        "hash": "20955c425eaf32c32aadeedef4a2af8d1f57ba99a2887be5c0d09822f0f5a477",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "run",
+      "phase": 0.75,
+      "bounds": [
+        140,
+        345,
+        277,
+        677
+      ],
+      "pixels": 24255,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24255
+      ],
+      "hash": "c679e60da79942e4dfc1ea240e6a6dd696630a741275b4b2a8605dbd15931fba",
+      "before": {
+        "components": [
+          30581
+        ],
+        "pixels": 30581,
+        "hash": "c70fd81bd699db56f33470323e872c41d07f33fd0e4bf750f6c093d9765f4d80",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "attack",
+      "phase": 0,
+      "bounds": [
+        164,
+        337,
+        276,
+        676
+      ],
+      "pixels": 24585,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24585
+      ],
+      "hash": "3304f9a47e135aa51f53b6a4f6724f94f1171052af0b80e0ca52046bd3c5f856",
+      "before": {
+        "components": [
+          30879
+        ],
+        "pixels": 30879,
+        "hash": "0fec4375e084d97e9246e2e923c590b206566b54d4bf3a096cd681b894c414c4",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "attack",
+      "phase": 0.5,
+      "bounds": [
+        80,
+        335,
+        262,
+        676
+      ],
+      "pixels": 25472,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25472
+      ],
+      "hash": "154ca33d1e8fb4bd98479b6528a899adebb64e972fa1ff79f01de5c4e735afa4",
+      "before": {
+        "components": [
+          32599
+        ],
+        "pixels": 32599,
+        "hash": "853073345d02c29b86227674271dff4bcd095ae018149bdf624b0db8765261f2",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "attack",
+      "phase": 1,
+      "bounds": [
+        164,
+        337,
+        276,
+        676
+      ],
+      "pixels": 24604,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24604
+      ],
+      "hash": "7eb717dd052c4bd4c97ed61ec9ceb578c061ae2f167cea4437b4c3d0efd7eb04",
+      "before": {
+        "components": [
+          30878
+        ],
+        "pixels": 30878,
+        "hash": "0dca743b3afdf7e067d0baedeec5158c31641207b6086a8cefc2ea17e1164d42",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "cast",
+      "phase": 0.15,
+      "bounds": [
+        138,
+        338,
+        276,
+        676
+      ],
+      "pixels": 24285,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24285
+      ],
+      "hash": "db22f6d64dd2ef4f3da31a1e5d3f6bd83556245310447bf5bd59dd309aab41f8",
+      "before": {
+        "components": [
+          30477
+        ],
+        "pixels": 30477,
+        "hash": "3f86e3194a59fc4dec99e3df88b5a11292e234f01e2da7ed76a2066a715cb68e",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "cast",
+      "phase": 0.5,
+      "bounds": [
+        115,
+        334,
+        276,
+        676
+      ],
+      "pixels": 24462,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24462
+      ],
+      "hash": "19280d253680b87bd1052700e91ab053a7ea246106b58eb87bd7148dd98b0880",
+      "before": {
+        "components": [
+          30590,
+          20
+        ],
+        "pixels": 30610,
+        "hash": "ef889ccf713cfe2a782b496f1d3f48a4c4a7527c7d04fc280c0488fad44f93b9",
+        "border": 0
+      }
+    },
+    {
+      "dir": "nw",
+      "action": "cast",
+      "phase": 0.85,
+      "bounds": [
+        109,
+        335,
+        276,
+        676
+      ],
+      "pixels": 24452,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24452
+      ],
+      "hash": "b9fbd3125f507856555d8d1b80fc1c6e633cfd6e5f9319965cb1430eebdb1d37",
+      "before": {
+        "components": [
+          30933
+        ],
+        "pixels": 30933,
+        "hash": "a443f71e8fac71c053499d9ac9acccf9db0ce6b8233205987b0882238b4324b4",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "idle",
+      "phase": 0,
+      "bounds": [
+        172,
+        336,
+        282,
+        674
+      ],
+      "pixels": 19853,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        19853
+      ],
+      "hash": "42c434e589fbfc35e9ffa4078ebe79b9bdf7f99f2f2dba39d8588c0f954e1b27",
+      "before": {
+        "components": [
+          22327
+        ],
+        "pixels": 22327,
+        "hash": "11db4b38d0c044397b15a6ce75da5a20f241b6c1860afc5633e8cdb03db9ef44",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "idle",
+      "phase": 0.5,
+      "bounds": [
+        171,
+        335,
+        281,
+        674
+      ],
+      "pixels": 19857,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        19857
+      ],
+      "hash": "1099db50f9dafb1a935f1feaa0238bad30de97859e04644f403ab8f93c4f4d39",
+      "before": {
+        "components": [
+          22335
+        ],
+        "pixels": 22335,
+        "hash": "0cc776dde48382071de86b7f71fda778c72b9c4f2e76d577605ae815b9976665",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "idle",
+      "phase": 0.875,
+      "bounds": [
+        173,
+        336,
+        282,
+        674
+      ],
+      "pixels": 19811,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        19811
+      ],
+      "hash": "6ed6696e4787884952886df940753cab65ac8fbb186bc94646a708f8e256a5eb",
+      "before": {
+        "components": [
+          22254
+        ],
+        "pixels": 22254,
+        "hash": "7055f87a91069213689b68f83a25852a1f193bba7afdad784839d4cb6676bc42",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "walk",
+      "phase": 0.125,
+      "bounds": [
+        164,
+        337,
+        276,
+        679
+      ],
+      "pixels": 23005,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23005
+      ],
+      "hash": "a0e181ca16f1e968ff2f855abac0c4f93421477e336a85fa33df7a7470385790",
+      "before": {
+        "components": [
+          26094
+        ],
+        "pixels": 26094,
+        "hash": "d9330ab0d36d2631834c9d1f9f1025c9cbde488d97b2c2abf4019ac41f34b6c2",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "walk",
+      "phase": 0.375,
+      "bounds": [
+        165,
+        341,
+        275,
+        683
+      ],
+      "pixels": 22933,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        22933
+      ],
+      "hash": "452bb8ed24f31b1c1a64acd893964dc5c538c349e825ae955b6d4ff42ca18ce1",
+      "before": {
+        "components": [
+          25942,
+          1
+        ],
+        "pixels": 25943,
+        "hash": "72abb5dddf6fb3cd0c35e3bcd82035192dca4f1c6a70e7a859f2ff766334ea96",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "walk",
+      "phase": 0.75,
+      "bounds": [
+        164,
+        338,
+        275,
+        679
+      ],
+      "pixels": 21167,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        21164,
+        3
+      ],
+      "hash": "b9762d17a0d8b56cf1f641ce9e4a85ebf00b3e418eb99b0575fce695b8627acf",
+      "before": {
+        "components": [
+          24375
+        ],
+        "pixels": 24375,
+        "hash": "474cfb26de7b9c5f956e5c4353b6ca4da6f335e6ced621dbc94727920df17e60",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "run",
+      "phase": 0.125,
+      "bounds": [
+        148,
+        349,
+        269,
+        683
+      ],
+      "pixels": 23716,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23713,
+        3
+      ],
+      "hash": "6d29abd85accd85eea0114fb0f5790593b7867451ea7c65d6980a7d966cb09fc",
+      "before": {
+        "components": [
+          26440
+        ],
+        "pixels": 26440,
+        "hash": "a95a1a9a15c251dcd09c98ca4b87366e01b739158e9cd978176c7b7bd3088261",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "run",
+      "phase": 0.375,
+      "bounds": [
+        137,
+        336,
+        299,
+        672
+      ],
+      "pixels": 24400,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24400
+      ],
+      "hash": "02226ba299160e4dbe86a89a6831c1bf04746c9065dfbd4c5fef577c6727715e",
+      "before": {
+        "components": [
+          28489
+        ],
+        "pixels": 28489,
+        "hash": "d0492d0515405eba6632fec09755dbcb95881c05561d401f00835315575aec67",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "run",
+      "phase": 0.75,
+      "bounds": [
+        145,
+        345,
+        276,
+        685
+      ],
+      "pixels": 24407,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24405,
+        1,
+        1
+      ],
+      "hash": "8ea8745632b4787d25b0364bc1da217070d4ddde67ee26a2ce242f4074f010af",
+      "before": {
+        "components": [
+          27693
+        ],
+        "pixels": 27693,
+        "hash": "3bd194c2ce465f0db850cf7d08a359918306b7a6610a000b9978ebaa5b8766b6",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "attack",
+      "phase": 0,
+      "bounds": [
+        172,
+        337,
+        282,
+        676
+      ],
+      "pixels": 19886,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        19886
+      ],
+      "hash": "73c8311298625612be4fbec5f1d13c41a6934f9c55dc56d2687198445771ba5e",
+      "before": {
+        "components": [
+          22361
+        ],
+        "pixels": 22361,
+        "hash": "0e844622ebfc13e742d04d6edfba695dc7aa0f71a3f6d65ca26b982dbd4d98ee",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "attack",
+      "phase": 0.5,
+      "bounds": [
+        108,
+        335,
+        247,
+        676
+      ],
+      "pixels": 22065,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        22063,
+        1,
+        1
+      ],
+      "hash": "19d8598d8555295cec2ea305c8723ad47ac9220ea6d59dc87b2309ac7d8d3986",
+      "before": {
+        "components": [
+          24930
+        ],
+        "pixels": 24930,
+        "hash": "dd2cf6bccdaac507e39cd557262b40c60af027d0c480121ee02ae747ed01a0da",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "attack",
+      "phase": 1,
+      "bounds": [
+        172,
+        337,
+        282,
+        676
+      ],
+      "pixels": 19882,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        19882
+      ],
+      "hash": "1de6affd12a64f1e6f205280dc02f6276b06288d14eda8b5cb2c71b8f32139fa",
+      "before": {
+        "components": [
+          22381
+        ],
+        "pixels": 22381,
+        "hash": "e5de91df23b32ef0c1fcd788afc9c0d6aca58a2ffd50630a33064adf1128fc0c",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "cast",
+      "phase": 0.15,
+      "bounds": [
+        172,
+        338,
+        282,
+        676
+      ],
+      "pixels": 19941,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        19941
+      ],
+      "hash": "a63db0a2fb6680d7bdb7e58902db84828e592eb0d8361ead0d9ecf17cb200981",
+      "before": {
+        "components": [
+          23170
+        ],
+        "pixels": 23170,
+        "hash": "24ac53b381923ce2f46f93f5a74fcd3579b8fe2631296c10d7bf54eed148ddeb",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "cast",
+      "phase": 0.5,
+      "bounds": [
+        146,
+        334,
+        282,
+        676
+      ],
+      "pixels": 21157,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        21155,
+        2
+      ],
+      "hash": "4f2b11cc5736fc860a499eea6b1548c7ad2ecd5c50054ac8a0d45ab84b073d77",
+      "before": {
+        "components": [
+          16475,
+          7729
+        ],
+        "pixels": 24204,
+        "hash": "3779e209bf3c9cbee96b7a6452618941be7118650e3f4b84bb15114052b1df86",
+        "border": 0
+      }
+    },
+    {
+      "dir": "left",
+      "action": "cast",
+      "phase": 0.85,
+      "bounds": [
+        145,
+        335,
+        282,
+        676
+      ],
+      "pixels": 20943,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        20943
+      ],
+      "hash": "d8612e789d26da4b1738a436ae413dfe24b9ad077f30988dbb96ebb97ba6cb99",
+      "before": {
+        "components": [
+          16426,
+          7728
+        ],
+        "pixels": 24154,
+        "hash": "b46f76891424fb50d68ef57480182bc136c13168da61cc3ea69857bdf40b6a81",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "idle",
+      "phase": 0,
+      "bounds": [
+        164,
+        336,
+        279,
+        674
+      ],
+      "pixels": 25276,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25276
+      ],
+      "hash": "e9661e0dfdd96ad50c826c7aaef0833f3ce764d1aec2e5df6ece298029e891ef",
+      "before": {
+        "components": [
+          32542
+        ],
+        "pixels": 32542,
+        "hash": "40ecd3e759e11a9c3d79b34bb2bd73785a2ca68eb1e76edda4efd4eb5e8ff948",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "idle",
+      "phase": 0.5,
+      "bounds": [
+        163,
+        335,
+        278,
+        674
+      ],
+      "pixels": 25284,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25284
+      ],
+      "hash": "8c7749bfa85ede8ec949a4e5283e2e3de1e53efe1783438bd2aa9a691c41d68e",
+      "before": {
+        "components": [
+          32559
+        ],
+        "pixels": 32559,
+        "hash": "80bf7f7789ceef04c1ecbb7a3f781b9ee1a639093f984825a8c1c7a56d4dd727",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "idle",
+      "phase": 0.875,
+      "bounds": [
+        164,
+        336,
+        279,
+        674
+      ],
+      "pixels": 25245,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25245
+      ],
+      "hash": "b00eb60c150395577cf0b009ebf402e2a342389f17b5dc26d1c89ef06eba27f2",
+      "before": {
+        "components": [
+          32408
+        ],
+        "pixels": 32408,
+        "hash": "d90982dfcc47e99b27746d860a10ecc71fbc86c9d9862fdaabb6ce09fded564c",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "walk",
+      "phase": 0.125,
+      "bounds": [
+        152,
+        337,
+        280,
+        674
+      ],
+      "pixels": 23830,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23830
+      ],
+      "hash": "4a3efaef6bb3f660e996f5c9e8bfae133e86297178340efd5e762d094473137e",
+      "before": {
+        "components": [
+          31708
+        ],
+        "pixels": 31708,
+        "hash": "6a85e01ac545a71c1950d6b5855e53da6365f9af84f19f1f4dce57aad7e39383",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "walk",
+      "phase": 0.375,
+      "bounds": [
+        157,
+        341,
+        275,
+        678
+      ],
+      "pixels": 24481,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24481
+      ],
+      "hash": "272284f3d97ddc783b6a937965d5ed663aa0d87ffc7bb58f9a0791ecb0e68897",
+      "before": {
+        "components": [
+          31268
+        ],
+        "pixels": 31268,
+        "hash": "3d93df2cf1dff2a4aeca27e6dbab0c20b0982f30cfbe58e8d20a478867943992",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "walk",
+      "phase": 0.75,
+      "bounds": [
+        159,
+        338,
+        275,
+        676
+      ],
+      "pixels": 23832,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23832
+      ],
+      "hash": "b9bcc0952b14d2c0b3c8a58fd7a622ca404dcd9eb2ec0f809bf30db825c7fb99",
+      "before": {
+        "components": [
+          30604
+        ],
+        "pixels": 30604,
+        "hash": "1bf3b46f6f74e0a7688e23effdaae7c574815376b03974f37ba1f7b0c364852e",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "run",
+      "phase": 0.125,
+      "bounds": [
+        141,
+        349,
+        282,
+        679
+      ],
+      "pixels": 23563,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23563
+      ],
+      "hash": "507fef062568efd9e02e9f7b16dcc48c864f7a73fbf9a517e1c1113c6cf371e7",
+      "before": {
+        "components": [
+          30450
+        ],
+        "pixels": 30450,
+        "hash": "30c11b20d726bbbf38693bf535ee5c8c3fc9c6e4df9ef75ceb2a55c3cafd02f3",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "run",
+      "phase": 0.375,
+      "bounds": [
+        136,
+        336,
+        290,
+        663
+      ],
+      "pixels": 23985,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23984,
+        1
+      ],
+      "hash": "b4ee2b255031fdcf1fae68f809da0e5ecc41c235e9b13d203ab69a09c4211f74",
+      "before": {
+        "components": [
+          30569
+        ],
+        "pixels": 30569,
+        "hash": "7561002c747220bf417c950c641a2192bc9c12b3b6ccb3df74db289af0185720",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "run",
+      "phase": 0.75,
+      "bounds": [
+        156,
+        345,
+        271,
+        678
+      ],
+      "pixels": 21324,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        21324
+      ],
+      "hash": "283b5835a03247e3162a395b040d87ca9da02099aa6e8c1db4dcbedc5ef1aacc",
+      "before": {
+        "components": [
+          27867
+        ],
+        "pixels": 27867,
+        "hash": "4f7e6e4f65fda9a95b200daa4b5993400cb76e2aa63b1c7775ac854b300999b9",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "attack",
+      "phase": 0,
+      "bounds": [
+        163,
+        337,
+        279,
+        676
+      ],
+      "pixels": 25186,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25186
+      ],
+      "hash": "673c5950bca55b590f2dc140de9b1314abab2cf0a6647a5ee016fe92d947b967",
+      "before": {
+        "components": [
+          32475
+        ],
+        "pixels": 32475,
+        "hash": "1833ba1cc74261d247aa6c383b240add74a933b47334a740cc55ae0d52ae1931",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "attack",
+      "phase": 0.5,
+      "bounds": [
+        127,
+        335,
+        245,
+        676
+      ],
+      "pixels": 23837,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        23837
+      ],
+      "hash": "01afe07c93cf6be863034d193810694f4f27ed4a1585d9eff91da286c577a28c",
+      "before": {
+        "components": [
+          30357
+        ],
+        "pixels": 30357,
+        "hash": "57fb17b2913e98f5d2986229030df09e1cc61d7e69c3a22dfce2127cffaf5531",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "attack",
+      "phase": 1,
+      "bounds": [
+        163,
+        337,
+        279,
+        676
+      ],
+      "pixels": 25216,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        25216
+      ],
+      "hash": "f611c38f22d2c3e4eddbe899a8564cb4c79f2c59f4ed0889ec44df1cb8054964",
+      "before": {
+        "components": [
+          32480
+        ],
+        "pixels": 32480,
+        "hash": "4249e90209cd2e94d145710fd40dc93dd4e468e7894aece01587e3955c75fb64",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "cast",
+      "phase": 0.15,
+      "bounds": [
+        137,
+        338,
+        279,
+        676
+      ],
+      "pixels": 24617,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24617
+      ],
+      "hash": "7ba90aba56912b6c93a128e42d5250c1031155fc5175267eda6e119e4474732c",
+      "before": {
+        "components": [
+          31939
+        ],
+        "pixels": 31939,
+        "hash": "2eb290384fec8fe4df5e2e070053bfb27fa8b1c9b875f9fa31f219768034c9af",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "cast",
+      "phase": 0.5,
+      "bounds": [
+        111,
+        334,
+        279,
+        676
+      ],
+      "pixels": 24592,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24592
+      ],
+      "hash": "38591e06b13bc4205fbdd58c55786db0923ed2e7252611ca8f8a2b34c86d6727",
+      "before": {
+        "components": [
+          19653,
+          11454
+        ],
+        "pixels": 31107,
+        "hash": "a5844a3e78c45be6c0f829ec232e452744587c81ca3fe00c79abe24997e276bd",
+        "border": 0
+      }
+    },
+    {
+      "dir": "sw",
+      "action": "cast",
+      "phase": 0.85,
+      "bounds": [
+        107,
+        335,
+        279,
+        676
+      ],
+      "pixels": 24304,
+      "mayClip": 0,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "components": [
+        24304
+      ],
+      "hash": "181069d84dc175d72eb74ea1664baca78d3017ee27f7e6338ad123dc4e2c77ae",
+      "before": {
+        "components": [
+          31245
+        ],
+        "pixels": 31245,
+        "hash": "23ace51d225201631aab9102fd65d98a35e294a7709f157ec33877612f994878",
+        "border": 0
+      }
+    }
+  ]
+}

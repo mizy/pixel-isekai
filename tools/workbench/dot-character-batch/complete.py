@@ -19,7 +19,14 @@ head=np.array(Image.open(D/'standing/completion-head-legs.png').convert('RGBA'))
 legs=np.array(Image.open(D/'standing/completion-legs.png').convert('RGBA')) if (D/'standing/completion-legs.png').exists() else head
 garment=np.array(Image.open(D/'standing/completion-garment.png').convert('RGBA'))
 hairRef=np.array(Image.open(D/'standing/completion-hair.png').convert('RGBA')) if (D/'standing/completion-hair.png').exists() else None
-scalpRef=np.array(Image.open(D/'standing/completion-scalp-detail.png').convert('RGBA')) if (D/'standing/completion-scalp-detail.png').exists() else None
+scalpFile=D/'standing/completion-scalp-detail.png'
+if not scalpFile.exists() and config.get('preserveBaldSourceTexture'):scalpFile=D/'standing/completion-head-legs.png'
+scalpRef=np.array(Image.open(scalpFile).convert('RGBA')) if scalpFile.exists() else None
+sleevePath=D/'standing/completion-sleeves.png';sleeveMaskPath=D/'standing/completion-sleeves-semantic.png'
+sleeveRef=np.array(Image.open(sleevePath).convert('RGBA')) if sleevePath.exists() and sleeveMaskPath.exists() else None
+sleeveRefMask=np.array(Image.open(sleeveMaskPath).convert('RGB')) if sleeveRef is not None else None
+capeMaskPath=D/'standing/mantle-semantic.png'
+capeMask=np.array(Image.open(capeMaskPath).convert('RGB')) if capeMaskPath.exists() else None
 assert source.shape==head.shape==garment.shape==legs.shape, (source.shape,head.shape,garment.shape,legs.shape)
 height,width=source.shape[:2]
 dirs=['down','se','right','ne','up']
@@ -189,6 +196,9 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    skinPatch=(h[:,:,3]>0)&binary_dilation(f[:,:,3]>0,iterations=8)&(Y<limit+12)&(rr>180)&(gg>100)&(bb>55)&(rr-gg>=25)&(gg-bb>=12)
    f[skinPatch]=h[skinPatch];h[skinPatch]=0
    fringe&=~skinPatch
+   if config.get('registerBaldFeatures'):
+    cr,cg,cb=np.moveaxis(hs[:,:,:3].astype('int16'),-1,0);lighter=(cr+cg+cb)-(rr+gg+bb)>24
+    fringe|=fm&has[None,:]&(Y<=first[None,:]+12)&(Y<192)&binary_dilation(h[:,:,3]>0,iterations=14)&lighter&(cr>185)&(cg>100)&(cb>65)
   h[fringe]=f[fringe];f[fringe]=0
  else:fringe=zero.copy()
  if 'skirt' in visible:
@@ -199,6 +209,9 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    if k not in visible:continue
    wrong=(visible[k][:,:,3]>0)&(Y<=sp['y']+sp['height'])&(bb>rr+7)&(bb>gg+4)&(rr<130)
    visible['skirt'][wrong]=visible[k][wrong];visible[k][wrong]=0
+ if capeMask is not None and config.get('hasCapeOverlay'):
+  cm=capeMask[:,start:end].astype('int16');cm=binary_dilation(binary_fill_holes((cm[:,:,1]>150)&(cm[:,:,1]>cm[:,:,0]+65)&(cm[:,:,1]>cm[:,:,2]+65)),iterations=2)
+  visible['cape']=blank();sel=cm&owner('coat');visible['cape'][sel]=visible['coat'][sel];visible['coat'][sel]=0
  full={k:a.copy() for k,a in visible.items()};hidden={k:zero.copy() for k in visible}
  def add(k,allowed,reference):
   if k not in full:full[k]=blank();hidden[k]=zero.copy()
@@ -240,8 +253,8 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
   else:raise ValueError(d+' missing source neck and anchor evidence')
  faceBox=underParts.get('face') or next((p for p in m['parts'][d] if p['id']=='face'),None)
  chin=(faceBox['y']+faceBox['height']-1 if faceBox else neck['y']+4)
- if d=='up' and config.get('rearChinFromNeck') and 'neck' in underParts:
-  chin=underParts['neck']['y']+4
+ if d=='up' and config.get('rearChinFromNeck'):
+  chin=(underParts.get('neck') or neck)['y']+4
  # The ears on back may be separated; bald head itself is a connected foreground.
  bare=largest(H&(Y<=chin)&(Y>v['top']))
  constraint=None
@@ -306,6 +319,14 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    # Match existing original rim color only along the actual new exterior.
    if dark.any():art[alpha&(~binary_erosion(alpha,iterations=1))]=outline
    template=blank();template[top:top+hh,fitLeft:fitLeft+fitWidth]=art
+  if config.get('registerBaldFeatures'):
+   # Expand only the unseen crown; the independently painted face/ears at
+   # actual source coordinates never shift with the skull fit. This avoids
+   # duplicate ghost eyes, eyebrows and ears in the detachable bare head.
+   anchorY=round(t0+(chin-t0)*.30)
+   sy0=np.clip(np.rint(np.where(Y<anchorY,t0+(Y-top)*(anchorY-t0)/max(1,anchorY-top),Y)).astype('int32'),0,height-1)
+   real=hs[sy0,X];actual=maskfg(real)&(Y>=top)&(Y<=chin)
+   template=blank();template[actual]=real[actual]
   # Locally match the available original skin at the hidden hairline only.
   if 'face' in visible:
    f=visible['face'];fr,fg,fb=np.moveaxis(f[:,:,:3].astype('int16'),-1,0)
@@ -373,7 +394,19 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
   add('leg1',pants&allowed&(X>=boundary),ls)
  # Fill the obscured far sleeve from the symmetric homologous original near
  # sleeve. Never invent visible colour outside the original coat silhouette.
- if d in ['se','ne']:
+ if sleeveRef is not None:
+  # Remove the original shoulder mantle in an aligned independent source,
+  # and recover the complete upper sleeve beneath it from a true mask.
+  sf=sleeveRef[:,start:end];sm=sleeveRefMask[:,start:end].astype('int16')
+  sm=(sm[:,:,1]>150)&(sm[:,:,1]>sm[:,:,0]+65)&(sm[:,:,1]>sm[:,:,2]+65)&maskfg(sf)
+  s0=owner('sleeve0');s1=owner('sleeve1');_,nearest=distance_transform_edt(~(s0|s1),return_indices=True)
+  for ss in [0,1]:
+   key='sleeve'+str(ss)
+   if key not in visible:continue
+   belongs=(s0 if ss==0 else s1)[nearest[0],nearest[1]]
+   add(key,sm&belongs&(owner('coat')|owner('cape')),sf)
+  if capeMask is not None:add('coat',maskfg(sf)&owner('cape')&(~sm),sf)
+ elif d in ['se','ne']:
   k='sleeve'+str(far);other='sleeve'+str(n)
   a=full[other];box=crop(a);b=crop(full[k]);img=np.array(Image.fromarray(a[box[1]:box[3],box[0]:box[2]]).transpose(Image.Transpose.FLIP_LEFT_RIGHT))
   target=blank();cx=(b[0]+b[2])//2;cy=b[1];dx=cx-img.shape[1]//2
@@ -421,7 +454,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
  # Native layer order for the rest sample: far limbs/legs, skirt, coat,
  # near arm/hand, neck, face and hair. All visible source ownership is
  # independent; hidden fills must be covered by later opaque original pixels.
- order=['leg'+str(far),'boot'+str(far),'leg'+str(n),'boot'+str(n),'sleeve'+str(far),'hand'+str(far),'skirt','coat','sleeve'+str(n),'hand'+str(n),'neck','face','hair','hat']
+ order=['leg'+str(far),'boot'+str(far),'leg'+str(n),'boot'+str(n),'sleeve'+str(far),'hand'+str(far),'skirt','coat','sleeve'+str(n),'hand'+str(n),'cape','neck','face','hair','hat']
  # Remove hidden pixels that would show in the original neutral pose, except
  # duplicate far parts already exactly covered by the near layer.
  covered=zero.copy()
@@ -457,7 +490,7 @@ board=Image.new('RGBA',(width,height*2),'#d8d8d8');board.alpha_composite(Image.f
 for d in dirs:
  p=parts[d];board.alpha_composite(Image.open(D/'preview'/(d+'-reassembled.png')).convert('RGBA'),(p['start'],height))
 board.save(D/'preview/reassembled.png')
-out={'schema':1,'source':sha(D/'standing/concept.png'),'mask':sha(D/'standing/semantic.png'),'completionHeadLegs':sha(D/'standing/completion-head-legs.png'),'completionGarment':sha(D/'standing/completion-garment.png'),'completionHair':sha(D/'standing/completion-hair.png') if hairRef is not None else None,'completionScalpDetail':sha(D/'standing/completion-scalp-detail.png') if scalpRef is not None else None,'completionLegs':sha(D/'standing/completion-legs.png') if (D/'standing/completion-legs.png').exists() else sha(D/'standing/completion-head-legs.png'),'views':parts,'metrics':reports,'standard':config['standard'],'targetHeads':config['targetHeads'],'ratioTolerance':config['ratioTolerance'],'proportionPass':all(abs(r['ratio']-config['targetHeads'])<=config['ratioTolerance'] for r in reports)}
+out={'schema':1,'source':sha(D/'standing/concept.png'),'mask':sha(D/'standing/semantic.png'),'completionHeadLegs':sha(D/'standing/completion-head-legs.png'),'completionGarment':sha(D/'standing/completion-garment.png'),'completionSleeves':sha(sleevePath) if sleeveRef is not None else None,'completionSleevesMask':sha(sleeveMaskPath) if sleeveRef is not None else None,'mantleMask':sha(capeMaskPath) if capeMask is not None else None,'completionHair':sha(D/'standing/completion-hair.png') if hairRef is not None else None,'completionScalpDetail':sha(scalpFile) if scalpRef is not None else None,'completionLegs':sha(D/'standing/completion-legs.png') if (D/'standing/completion-legs.png').exists() else sha(D/'standing/completion-head-legs.png'),'views':parts,'metrics':reports,'standard':config['standard'],'targetHeads':config['targetHeads'],'ratioTolerance':config['ratioTolerance'],'proportionPass':all(abs(r['ratio']-config['targetHeads'])<=config['ratioTolerance'] for r in reports)}
 (D/'assembly-completed.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
 assert all(r['visibleRgbDifferences']==0 and r['extraPixels']==0 for r in reports),reports
 if not out['proportionPass']: raise SystemExit('裸头比例未达目标±0.08，先返工原画/裸头补全，不进入正式挂点。')

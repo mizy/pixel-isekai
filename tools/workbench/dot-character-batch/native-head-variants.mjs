@@ -12,10 +12,10 @@ const sheets={hero,skill:hero,production:await image('actors/production.webp'),a
 const cell=+Object.keys(lib.cells).find(k=>lib.cells[k].id===cfg.host),base=lib.cells[cell],
  full={...base,slots:Object.fromEntries(['face','hair','coat','skirt','socks','shoes',...(cfg.hasHat?['hat']:[])].map(s=>[s,cfg.id+'-'+s]))};
  const original={...lib,originalCast:{...(lib.originalCast??lib.cast),[base.id]:full}};
- const variants=[['full',full],['no-hat',{...full,slots:{...full.slots,hat:'none'}}],['no-hair-hat',{...full,slots:{...full.slots,hair:'none',hat:'none'}}]];
+ const variants=[['full',full],...(cfg.hasHat?[['no-hat',{...full,slots:{...full.slots,hat:'none'}}]]:[]),['no-hair-hat',{...full,slots:{...full.slots,hair:'none',hat:'none'}}]];
  await lib.prepare(full.slots);
  const views=['down','se','right','ne','up','nw','left','sw'],actual=['down','right','right','right','up','left','left','left'];
- const W=540,H=480,c=createCanvas(W,H),cx=c.getContext('2d'),board=createCanvas(8*200,3*210),g=board.getContext('2d');g.fillStyle='#203347';g.fillRect(0,0,board.width,board.height);g.fillStyle='white';g.font='12px sans-serif';
+ const W=540,H=480,c=createCanvas(W,H),cx=c.getContext('2d'),board=createCanvas(8*200,variants.length*210),g=board.getContext('2d');g.fillStyle='#203347';g.fillRect(0,0,board.width,board.height);g.fillStyle='white';g.font='12px sans-serif';
  const rows=[];
  for(let i=0;i<8;i++) {let prior;
   for(const [j,[label,recipe]]of variants.entries()){
