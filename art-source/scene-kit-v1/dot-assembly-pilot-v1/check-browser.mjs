@@ -1,0 +1,16 @@
+import assert from'node:assert/strict';import{chromium}from'playwright-core';import{readFileSync,writeFileSync}from'node:fs';
+const root=new URL('./',import.meta.url),receipt=JSON.parse(readFileSync(new URL('build-receipt.json',root))),browser=await chromium.launch({channel:'chrome',headless:true}),origin='http://127.0.0.1:5316',results=[];
+try{for(const [width,height]of [[1440,900],[390,844]]){
+ const p=await browser.newPage({viewport:{width,height}}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400&&!r.url().includes('favicon'))errors.push(r.url()+':'+r.status());});
+ await p.goto(origin+'/scene#scene-batch/'+receipt.batch+'/module/kit-pilot-cart-ore-object');await p.waitForSelector('#sceneLayers');await p.waitForFunction(()=>document.body.innerText.includes('逻辑锚点 32, 58')&&document.body.innerText.includes('排序点 96, 165'));
+ await p.locator('#sceneLayers summary').first().click();const cargo=p.locator('#sceneLayers select[aria-label="替换ore"]');await cargo.waitFor();
+ assert.deepEqual(await cargo.locator('option').evaluateAll(xs=>xs.map(o=>o.value)),['pilot-cart-ore','pilot-cart-wood','pilot-cart-crystal']);
+ const png=p.locator('#scenePng'),before=await png.getAttribute('href');await cargo.selectOption('pilot-cart-crystal');await p.waitForFunction(before=>document.querySelector('#scenePng').href!==before,before);
+ await p.getByRole('button',{name:'复原',exact:true}).click();await p.waitForFunction(before=>document.querySelector('#scenePng').href===before,before);
+ await p.screenshot({path:new URL('preview/factory-object-'+width+'.png',root).pathname});
+ await p.goto(origin+'/scene#scene-batch/'+receipt.batch+'/assets/kit-pilot-cart-yard');await p.waitForFunction(()=>document.body.innerText.includes('矿车多状态样板')&&document.querySelector('#sceneLayers'));await p.locator('#sceneLayers summary').first().click();
+ const selector=p.locator('#sceneLayers select[aria-label="替换矿车 empty"]');await selector.waitFor();assert.equal(await selector.locator('option').count(),4);const old=await png.getAttribute('href');await selector.selectOption('pilot-cart-wood-object');await p.waitForFunction(x=>document.querySelector('#scenePng').href!==x,old);
+ await p.screenshot({path:new URL('preview/factory-prefab-'+width+'.png',root).pathname});
+ await p.goto(new URL('review.html',root).href);await p.waitForFunction(()=>document.querySelector('#cart').complete&&document.querySelector('#cart').naturalWidth===256);await p.locator('#variant').selectOption('wood');await p.waitForFunction(()=>document.querySelector('#cart').src.endsWith('wood-4x.png'));await p.locator('#density').selectOption('1');await p.waitForFunction(()=>document.querySelector('#cart').complete&&document.querySelector('#cart').naturalWidth===64);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:new URL('preview/review-'+width+'.png',root).pathname});assert.deepEqual(errors,[]);results.push({width,actualFactoryCargoChoices:3,actualPrefabChoices:4,reset:true,density64:true,noOverflow:true,errors});await p.close();
+}}finally{await browser.close();}
+writeFileSync(new URL('preview/browser-review.json',root),JSON.stringify(results,null,2)+'\n');console.log(results);
