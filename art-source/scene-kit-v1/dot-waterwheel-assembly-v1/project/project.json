@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 3,
+  "rig": {
+    "size": [
+      256,
+      256
+    ],
+    "bones": {
+      "root": [
+        null,
+        128,
+        128
+      ],
+      "wheel": [
+        "root",
+        128,
+        128
+      ]
+    },
+    "layers": [
+      "disc"
+    ],
+    "attach": {
+      "disc": "wheel"
+    }
+  },
+  "revision": 1,
+  "template": "custom",
+  "width": 256,
+  "height": 256,
+  "fps": 24,
+  "timebase": 1000,
+  "parts": [
+    {
+      "id": "disc",
+      "pivot": [
+        96,
+        96
+      ],
+      "license": "Original Pixel Isekai wheel artwork",
+      "texture": "textures/disc.png",
+      "hash": "c36f347f68ce53d1fced1d618e18466f7e5fc12521d57509b4163d5cd539fb9e",
+      "width": 192,
+      "height": 192,
+      "bone": "wheel"
+    }
+  ],
+  "clips": {
+    "static": {
+      "duration": 4000,
+      "loop": true,
+      "events": [],
+      "tracks": {}
+    },
+    "dynamic": {
+      "duration": 4000,
+      "loop": true,
+      "events": [],
+      "tracks": {
+        "wheel.r": [
+          [
+            0,
+            0,
+            "linear"
+          ],
+          [
+            4000,
+            360
+          ]
+        ]
+      }
+    }
+  },
+  "bones": {
+    "root": [
+      null,
+      128,
+      128
+    ],
+    "wheel": [
+      "root",
+      128,
+      128
+    ]
+  },
+  "chains": [],
+  "order": [
+    "root",
+    "wheel"
+  ]
+}

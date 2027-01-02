@@ -1,0 +1,47 @@
+{
+  "cast": {
+    "rect": [
+      10,
+      55,
+      56,
+      14
+    ],
+    "art4x": "shadows/wheel-cast-4x.png",
+    "art1x": "shadows/wheel-cast-1x.png",
+    "peakAlpha": 83,
+    "sourceSha256": "0f6c4169ae90c1384f02b6bf3a1c96c06dc6f97ce6d84f523fb56d1728ebcfce"
+  },
+  "contact": {
+    "rect": [
+      17,
+      42,
+      30,
+      20
+    ],
+    "art4x": "shadows/wheel-contact-4x.png",
+    "art1x": "shadows/wheel-contact-1x.png",
+    "peakAlpha": 80,
+    "sourceSha256": "0f6c4169ae90c1384f02b6bf3a1c96c06dc6f97ce6d84f523fb56d1728ebcfce"
+  },
+  "foot": [
+    {
+      "part": "back",
+      "baseY": 46.25,
+      "supportedPixels": 57
+    },
+    {
+      "part": "front",
+      "baseY": 57.5,
+      "supportedPixels": 57
+    }
+  ],
+  "lightDirection": [
+    -1,
+    -1
+  ],
+  "projectedOffset": [
+    0.23,
+    0.16
+  ],
+  "scope": "fixed support contact; static cast fallback from actual composed phase zero. Dynamic projection preview independent, not world shader"
+}

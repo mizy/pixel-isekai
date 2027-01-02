@@ -1,0 +1,1069 @@
+{
+  "schema": 1,
+  "seed": 20270102,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "pilot-wheel-back",
+        "label": "back",
+        "group": "水车装配 · L1",
+        "slot": "wheel-back",
+        "material": "oak-iron-stone",
+        "source": "art-source/scene-kit-v1/dot-waterwheel-assembly-v1/parts/back-3x.png",
+        "assembly": {
+          "id": "pilot-wheel-back",
+          "art": "back",
+          "material": "oak-iron-stone",
+          "family": "wheel-back",
+          "support": "ground",
+          "facing": "front",
+          "logicalSize": [
+            64,
+            64
+          ],
+          "plug": [
+            32,
+            28.18629150101524
+          ],
+          "anchor": [
+            32,
+            28.18629150101524
+          ],
+          "footprint": [
+            27,
+            5
+          ]
+        }
+      },
+      {
+        "id": "pilot-wheel-wheel",
+        "label": "wheel",
+        "group": "水车装配 · L1",
+        "slot": "wheel-wheel",
+        "material": "oak-iron-stone",
+        "source": "art-source/scene-kit-v1/dot-waterwheel-assembly-v1/parts/wheel-3x.png",
+        "assembly": {
+          "id": "pilot-wheel-wheel",
+          "art": "wheel",
+          "material": "oak-iron-stone",
+          "family": "wheel-wheel",
+          "support": "axle",
+          "facing": "front",
+          "logicalSize": [
+            64,
+            64
+          ],
+          "plug": [
+            32,
+            39.5
+          ],
+          "anchor": [
+            32,
+            39.5
+          ],
+          "footprint": [
+            48,
+            16
+          ]
+        }
+      },
+      {
+        "id": "pilot-wheel-front",
+        "label": "front",
+        "group": "水车装配 · L1",
+        "slot": "wheel-front",
+        "material": "oak-iron-stone",
+        "source": "art-source/scene-kit-v1/dot-waterwheel-assembly-v1/parts/front-3x.png",
+        "assembly": {
+          "id": "pilot-wheel-front",
+          "art": "front",
+          "material": "oak-iron-stone",
+          "family": "wheel-front",
+          "support": "ground",
+          "facing": "front",
+          "logicalSize": [
+            64,
+            64
+          ],
+          "plug": [
+            32,
+            39.5
+          ],
+          "anchor": [
+            32,
+            39.5
+          ],
+          "footprint": [
+            27,
+            5
+          ]
+        }
+      },
+      {
+        "id": "pilot-wheel-grass",
+        "label": "既有草地",
+        "group": "地表",
+        "slot": "ground",
+        "material": "meadow",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-1x.png"
+      },
+      {
+        "id": "pilot-wheel-river",
+        "label": "既有水平河道",
+        "group": "地表",
+        "slot": "ground",
+        "material": "water",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/tiles/river-10-1x.png"
+      },
+      {
+        "id": "pilot-wheel-cast",
+        "label": "cast独立影",
+        "group": "水车阴影",
+        "slot": "shadow-cast",
+        "material": "occlusion",
+        "source": "art-source/scene-kit-v1/dot-waterwheel-assembly-v1/shadows/wheel-cast-4x.png"
+      },
+      {
+        "id": "pilot-wheel-contact",
+        "label": "contact独立影",
+        "group": "水车阴影",
+        "slot": "shadow-contact",
+        "material": "occlusion",
+        "source": "art-source/scene-kit-v1/dot-waterwheel-assembly-v1/shadows/wheel-contact-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "pilot-waterwheel-object",
+        "label": "水车 · 正交三深度层",
+        "group": "水车装配 · L2",
+        "slot": "waterwheel",
+        "w": 4,
+        "h": 4,
+        "assembly": {
+          "logicalSize": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            58
+          ],
+          "sortPoint": [
+            32,
+            56
+          ],
+          "facing": "front",
+          "footprint": [
+            -25,
+            -14,
+            50,
+            16
+          ],
+          "collision": [
+            [
+              -25,
+              -14,
+              50,
+              16
+            ]
+          ],
+          "walkable": [],
+          "surfaces": [],
+          "interactionPoints": [
+            {
+              "id": "inspect",
+              "point": [
+                0,
+                5
+              ]
+            }
+          ],
+          "motion": {
+            "driver": "project/project.json",
+            "clip": "dynamic",
+            "wheel": "pilot-wheel-wheel",
+            "sourceTextures": 4,
+            "residentFrames": 0,
+            "orthographic": true
+          }
+        },
+        "parts": [
+          {
+            "ref": "pilot-wheel-back",
+            "box": [
+              0,
+              0,
+              4,
+              4
+            ],
+            "swap": false,
+            "phase": "behind",
+            "mount": {
+              "id": "back",
+              "family": "wheel-back",
+              "support": "ground",
+              "facing": "front",
+              "point": [
+                32,
+                28.18629150101524
+              ],
+              "maxSize": [
+                64,
+                64
+              ],
+              "maxFootprint": [
+                27,
+                5
+              ],
+              "acceptedIds": [
+                "pilot-wheel-back"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-wheel-wheel",
+            "box": [
+              0,
+              0,
+              4,
+              4
+            ],
+            "swap": false,
+            "phase": "split",
+            "mount": {
+              "id": "wheel",
+              "family": "wheel-wheel",
+              "support": "axle",
+              "facing": "front",
+              "point": [
+                32,
+                39.5
+              ],
+              "maxSize": [
+                64,
+                64
+              ],
+              "maxFootprint": [
+                48,
+                16
+              ],
+              "acceptedIds": [
+                "pilot-wheel-wheel"
+              ],
+              "optional": false
+            }
+          },
+          {
+            "ref": "pilot-wheel-front",
+            "box": [
+              0,
+              0,
+              4,
+              4
+            ],
+            "swap": false,
+            "phase": "front",
+            "mount": {
+              "id": "front",
+              "family": "wheel-front",
+              "support": "ground",
+              "facing": "front",
+              "point": [
+                32,
+                39.5
+              ],
+              "maxSize": [
+                64,
+                64
+              ],
+              "maxFootprint": [
+                27,
+                5
+              ],
+              "acceptedIds": [
+                "pilot-wheel-front"
+              ],
+              "optional": false
+            }
+          }
+        ]
+      }
+    ],
+    "prefabs": [
+      {
+        "id": "pilot-waterwheel-bank",
+        "label": "水车 · 河岸配置样板",
+        "use": "yard",
+        "w": 10,
+        "h": 7,
+        "assembly": {
+          "logicalSize": [
+            160,
+            112
+          ],
+          "anchor": [
+            80,
+            112
+          ],
+          "sortPoint": [
+            80,
+            112
+          ],
+          "worldBounds": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "instances": [
+            {
+              "id": "mill",
+              "origin": [
+                80,
+                78
+              ],
+              "facing": "front",
+              "assemblyId": "pilot-wheel",
+              "state": "static"
+            }
+          ]
+        },
+        "parts": [
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              6,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              7,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              8,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              9,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              7,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              8,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              9,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              6,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              7,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              8,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              9,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              6,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              7,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              8,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              9,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-river",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-river",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-river",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-river",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-river",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-river",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-river",
+            "box": [
+              6,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-river",
+            "box": [
+              7,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-river",
+            "box": [
+              8,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-river",
+            "box": [
+              9,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              0,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              1,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              2,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              3,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              4,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              5,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              6,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              7,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              8,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              9,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              0,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              1,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              2,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              3,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              4,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              5,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              6,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              7,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              8,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-grass",
+            "box": [
+              9,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-cast",
+            "box": [
+              3.625,
+              4.6875,
+              3.5,
+              0.875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-wheel-contact",
+            "box": [
+              4.0625,
+              3.875,
+              1.875,
+              1.25
+            ],
+            "swap": false
+          },
+          {
+            "ref": "pilot-waterwheel-object",
+            "box": [
+              3,
+              1.25,
+              4,
+              4
+            ],
+            "swap": false
+          }
+        ]
+      }
+    ]
+  }
+}

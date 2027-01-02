@@ -1,0 +1,109 @@
+{
+  "scope": "real MZ Animate sampled wheel-plane rotation and native SceneKit actual layered static, only proposed lightweight projected playback not formal game GPU/physics",
+  "batch": "ee043f106310d323",
+  "mzInspect": true,
+  "axes": {
+    "front": [
+      32,
+      39.5
+    ],
+    "rear": [
+      32,
+      28.18629150101524
+    ],
+    "cos": 0.7071067811865476,
+    "sin": 0.7071067811865475
+  },
+  "projection": {
+    "value": 1,
+    "ok": true,
+    "actual": [
+      0,
+      0,
+      0
+    ],
+    "limit": "≤3°"
+  },
+  "solidRouteNegative": {
+    "status": "REVIEW",
+    "count": 113,
+    "inside": 65,
+    "collision": 75,
+    "undeclared": 65,
+    "minClearance": -1.5,
+    "step": 0.25,
+    "continuousCollisionClear": false
+  },
+  "sourceCircleRatio": 0.9899328859060402,
+  "result": [
+    {
+      "density": 1,
+      "nativeMZPhases": 96,
+      "angleErrors": 0,
+      "fixedSupportsExact": true,
+      "unchangedOutsideMovingLayer": 0,
+      "loopExact": true,
+      "staticExact": true,
+      "successiveChanged": [
+        1711,
+        1815
+      ],
+      "minSuccessiveIoU": 0.9175257731958762,
+      "maxPhaseDifferent": 1817,
+      "layeredVsDirect": {
+        "changed": 23,
+        "max": 2,
+        "contourIoU": 1
+      },
+      "sourceTextureCount": 4,
+      "sourceTextureRGBABytes": 13224,
+      "baked48FrameRGBABytes": 786432
+    },
+    {
+      "density": 3,
+      "nativeMZPhases": 96,
+      "angleErrors": 0,
+      "fixedSupportsExact": true,
+      "unchangedOutsideMovingLayer": 0,
+      "loopExact": true,
+      "staticExact": true,
+      "successiveChanged": [
+        14075,
+        14712
+      ],
+      "minSuccessiveIoU": 0.9173489781445426,
+      "maxPhaseDifferent": 15262,
+      "layeredVsDirect": {
+        "changed": 56,
+        "max": 2,
+        "contourIoU": 1
+      },
+      "sourceTextureCount": 4,
+      "sourceTextureRGBABytes": 211584,
+      "baked48FrameRGBABytes": 7077888
+    },
+    {
+      "density": 4,
+      "nativeMZPhases": 96,
+      "angleErrors": 0,
+      "fixedSupportsExact": true,
+      "unchangedOutsideMovingLayer": 0,
+      "loopExact": true,
+      "staticExact": true,
+      "successiveChanged": [
+        24986,
+        26116
+      ],
+      "minSuccessiveIoU": 0.9185394274961097,
+      "maxPhaseDifferent": 27059,
+      "layeredVsDirect": {
+        "changed": 92,
+        "max": 2,
+        "contourIoU": 1
+      },
+      "sourceTextureCount": 4,
+      "sourceTextureRGBABytes": 211584,
+      "baked48FrameRGBABytes": 12582912
+    }
+  ]
+}
