@@ -36,12 +36,13 @@ for(const [i,d]of dirs.entries()){
  const armN=p('nearArm').x>p('farArm').x?1:0,legN=p('near').x>p('far').x?1:0;
  for(const side of ['far','near']){
  const k=side==='near'?armN:1-armN,lk=side==='near'?legN:1-legN;
-  const sl=await source('sleeve'+k),ha=await source('hand'+k),a=p(side+'Arm'),h=p(side+'Hand');
+  let sl=await source('sleeve'+k);const ha=await source('hand'+k),a=p(side+'Arm'),h=p(side+'Hand');
   const hc=createCanvas(ha.im.width,ha.im.height),hg=hc.getContext('2d');hg.drawImage(ha.im,0,0);const dat=hg.getImageData(0,0,hc.width,hc.height).data;
   let points=[];for(let y=0;y<Math.min(8,hc.height);y++)for(let x=0;x<hc.width;x++)if(dat[(y*hc.width+x)*4+3]>=128)points.push([x,y]);
   if(!points.length)throw Error('no cuff '+d+side);
   const hx=ha.rect[0]+points.reduce((a,x)=>a+x[0],0)/points.length,hy=ha.rect[1]+points.reduce((a,x)=>a+x[1],0)/points.length;
   // Real sleeve cuff / forearm joint in source coordinates, same native parent.
+  if(hy-sl.rect[1]>sl.im.height){const extra=Math.ceil(hy-sl.rect[1]-sl.im.height)+2;if(extra>7)throw Error('unresolved sleeve/cuff source alignment '+d+side);const c=createCanvas(sl.im.width,sl.im.height+extra),g=c.getContext('2d');g.drawImage(sl.im,0,0);g.drawImage(sl.im,0,sl.im.height-3,sl.im.width,3,0,sl.im.height,sl.im.width,extra);sl={im:c,rect:[...sl.rect.slice(0,3),sl.rect[3]+extra]};}
   // Add a short hidden overlap at the forearm root from real top skin pixels;
   // the copy sits under the sleeve cuff rather than extending visible art.
   const pad=5,handImg=createCanvas(hc.width,hc.height+pad),handG=handImg.getContext('2d');handG.drawImage(ha.im,0,pad);handG.drawImage(ha.im,0,0,hc.width,3,0,0,hc.width,pad);
@@ -55,6 +56,7 @@ for(const [i,d]of dirs.entries()){
   // inward correction changes rotation only; the source rest box follows
   // the anchor so the original static painting is not moved.
   if(d==='up'&&config.rearShoulderInward)desiredX-=Math.sign(desiredX)*config.rearShoulderInward*uniform;
+  if(d==='down'&&config.frontShoulderInward)desiredX-=Math.sign(desiredX)*config.frontShoulderInward*uniform;
   const shift=(desiredX-a.x)/(Math.abs(a.scaleX)/cal.bodyProfile.width);
   // Native shoulderX is an existing explicit per-slot interface, not a new runtime branch.
   map.coat[side+'Arm']=put('coat',sl.im,sl.rect,{...a,x:desiredX},{shoulderX:shift});

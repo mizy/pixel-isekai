@@ -37,7 +37,7 @@ parts={};reports=[]
 def maskfg(a):
  rgb=a[:,:,:3].astype('int16')
  if config.get('fillOriginalMatteHoles'):
-  return ((rgb.min(2)<242)|(rgb.max(2)-rgb.min(2)>9))&(a[:,:,3]>128)
+  return ((rgb.min(2)<config.get('matteRecoveryMax',242))|(rgb.max(2)-rgb.min(2)>9))&(a[:,:,3]>128)
  return ((rgb.max(2)-rgb.min(2)>12)|(rgb.max(2)<145))&(a[:,:,3]>128)
 def largest(z):
  q,n=label(z);counts=np.bincount(q.ravel());counts[0]=0
@@ -72,7 +72,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    # assigned to a semantic object, not exterior or open white gaps.
    labelRegion=semanticAssigned[:,start:end]
    rgb=src[:,:,:3].astype('int16')
-   nonwhite=(rgb.min(2)<242)|(rgb.max(2)-rgb.min(2)>9)
+   nonwhite=(rgb.min(2)<config.get('matteRecoveryMax',242))|(rgb.max(2)-rgb.min(2)>9)
    # Source metallic paint includes neutral light and dark gradient
    # pixels touching the silhouette, not just enclosed holes. Retain
    # the largest actual contiguous figure within a small semantic
@@ -194,11 +194,14 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    # not to hair (a detached hairstyle must not carry a fake forehead).
    rr,gg,bb=np.moveaxis(src[:,:,:3].astype('int16'),-1,0)
    skinPatch=(h[:,:,3]>0)&binary_dilation(f[:,:,3]>0,iterations=8)&(Y<limit+12)&(rr>180)&(gg>100)&(bb>55)&(rr-gg>=25)&(gg-bb>=12)
+   if config.get('registerBaldFeatures'):skinPatch|=(h[:,:,3]>0)&binary_dilation(f[:,:,3]>0,iterations=9)&(Y<limit+28)&(rr>175)&(gg>115)&(bb>90)&(rr-bb>26)&(np.abs(src[:,:,:3].astype('int16')-hs[:,:,:3].astype('int16')).sum(2)<60)
+   if config.get('strictHairSkinNeutral'):skinPatch|=(h[:,:,3]>0)&(rr>185)&(gg>125)&(bb>95)&(rr-bb>28)&(gg-bb>12)
    f[skinPatch]=h[skinPatch];h[skinPatch]=0
    fringe&=~skinPatch
    if config.get('registerBaldFeatures'):
     cr,cg,cb=np.moveaxis(hs[:,:,:3].astype('int16'),-1,0);lighter=(cr+cg+cb)-(rr+gg+bb)>24
-    fringe|=fm&has[None,:]&(Y<=first[None,:]+12)&(Y<192)&binary_dilation(h[:,:,3]>0,iterations=14)&lighter&(cr>185)&(cg>100)&(cb>65)
+    fringe|=fm&has[None,:]&((Y<=first[None,:]+12)|bool(config.get('strictHairSkinNeutral')))&(Y<(212 if config.get('strictHairSkinNeutral') else 192))&binary_dilation(h[:,:,3]>0,iterations=(24 if config.get('strictHairSkinNeutral') else 14))&lighter&(cr>185)&(cg>100)&(cb>65)
+  if config.get('strictHairSkinNeutral') and config.get('identityHeadRefinement'):fringe&=~((rr>215)&(gg>150)&(bb>115)&(rr-bb>28)&(gg-bb>12))
   h[fringe]=f[fringe];f[fringe]=0
  else:fringe=zero.copy()
  if 'skirt' in visible:
