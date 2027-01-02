@@ -4,6 +4,8 @@ import sys
 import json,hashlib
 import numpy as np
 from PIL import Image,ImageDraw
+from clothing_completion import split_mantle,complete_sleeves
+from head_completion import clean_hidden_reference_face
 from scipy.ndimage import label,binary_dilation,binary_erosion,binary_fill_holes,distance_transform_edt
 D=Path(sys.argv[1]).resolve()
 R=Path.cwd().resolve()
@@ -174,7 +176,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    # The common true facial source remains near-identical, and only
    # material-incompatible, helmet-adjacent edge pixels are corrected.
    h[edge]=ff[edge];ff[edge]=0
- if 'face' in visible and 'hair' in visible:
+ if 'face' in visible and 'hair' in visible and not config.get('useSemanticHeadOwnership'):
   f=visible['face'];h=visible['hair'];r,g,b=src[:,:,0],src[:,:,1],src[:,:,2]
   ff=crop(f);limit=ff[1]+(ff[3]-ff[1])*.25
   fringe=(f[:,:,3]>0)&binary_dilation(h[:,:,3]>0,iterations=5)&(Y<limit)&(r<215)&(g<145)&(b<135)
@@ -213,8 +215,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    wrong=(visible[k][:,:,3]>0)&(Y<=sp['y']+sp['height'])&(bb>rr+7)&(bb>gg+4)&(rr<130)
    visible['skirt'][wrong]=visible[k][wrong];visible[k][wrong]=0
  if capeMask is not None and config.get('hasCapeOverlay'):
-  cm=capeMask[:,start:end].astype('int16');cm=binary_dilation(binary_fill_holes((cm[:,:,1]>150)&(cm[:,:,1]>cm[:,:,0]+65)&(cm[:,:,1]>cm[:,:,2]+65)),iterations=2)
-  visible['cape']=blank();sel=cm&owner('coat');visible['cape'][sel]=visible['coat'][sel];visible['coat'][sel]=0
+  split_mantle(capeMask,start,end,owner,visible,blank)
  full={k:a.copy() for k,a in visible.items()};hidden={k:zero.copy() for k in visible}
  def add(k,allowed,reference):
   if k not in full:full[k]=blank();hidden[k]=zero.copy()
@@ -252,7 +253,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    nx,ny,nr,nb=crop(visible['neck']);neck={'x':nx+start,'y':ny,'width':nr-nx,'height':nb-ny}
   elif 'neck' in underParts:neck=underParts['neck']
   elif config.get('neckAnchors') and d in config['neckAnchors']:
-   x,y,w,h=config['neckAnchors'][d];neck={'x':x,'y':y,'width':w,'height':h}
+   x,y,nw,nh=config['neckAnchors'][d];neck={'x':x,'y':y,'width':nw,'height':nh}
   else:raise ValueError(d+' missing source neck and anchor evidence')
  faceBox=underParts.get('face') or next((p for p in m['parts'][d] if p['id']=='face'),None)
  chin=(faceBox['y']+faceBox['height']-1 if faceBox else neck['y']+4)
@@ -274,7 +275,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    if d in ['down','up']:left=round(faceBox['x']+faceBox['width']/2-start-ww/2)
    else:left=faceBox['x']+faceBox['width']-start-ww
   else:left=round((b0+b1-ww)/2)
-  assert top>=0 and left>=0 and left+ww<=w and endY<=height
+  assert top>=0 and left>=0 and left+ww<=w and endY<=height,(d,top,left,ww,w,endY,height)
   old=hs[t0:t1,b0:b1].copy();oldMask=bare[t0:t1,b0:b1]
   rr,gg,bb=np.moveaxis(old[:,:,:3].astype('int16'),-1,0)
   sy,sx=np.indices(oldMask.shape)
@@ -331,13 +332,15 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    real=hs[sy0,X];actual=maskfg(real)&(Y>=top)&(Y<=chin)
    template=blank();template[actual]=real[actual]
   # Locally match the available original skin at the hidden hairline only.
-  if 'face' in visible:
+  if 'face' in visible and not config.get('disableNearestSkinBlend'):
    f=visible['face'];fr,fg,fb=np.moveaxis(f[:,:,:3].astype('int16'),-1,0)
    fskin=(f[:,:,3]>0)&(fr>180)&(fg>120)&(fb>70)&(fr-fg>=12)&(fg-fb>=4)
    if fskin.any():
     dist,ind=distance_transform_edt(~fskin,return_indices=True);blend=(dist<=14)&owner('hair')&(template[:,:,3]>0)
     weights=(1-dist[blend]/14)[:,None];sample=f[ind[0][blend],ind[1][blend],:3].astype(float)
     template[blend,:3]=np.round(template[blend,:3]*(1-weights)+sample*weights).astype('uint8')
+  if config.get('cleanHiddenBaldFeatures') and d!='up' and 'face' in visible:
+   clean_hidden_reference_face(template,owner('face'),owner('hair'),Y,chin)
   desired=template[:,:,3]>0; covered=owner('hair')|owner('face')|owner('hat')
   coveredFraction=float((desired&covered).sum()/max(1,desired.sum()))
   # Only an invisible source-aligned shape that actually fits within the
@@ -371,11 +374,17 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    full['hair'][corrected]=full['hair'][nearHair[0][corrected],nearHair[1][corrected]];hidden['hair']|=crown
   constraint={'source':'existing standard alpha geometry + actual occlusion completion skin','headTarget':[left+start,top,ww,hh],'templateCoveredFraction':coveredFraction,'hiddenUpperScalpCoveredFraction':scalpFraction,'sourceContourFitWidth':fitWidth,'standardWidth':ww,'visibleFaceUntouched':True,'firstBaldBounds':[b0+start,t0,b1-b0,t1-t0]}
  else:add('face',bare&(owner('hair')|owner('hat')),hs)
+ if config.get('fillHairCoveredGarments') and 'neck' not in visible:
+  # True no-hair garment reference exposes the otherwise hidden collar.
+  # Keep its registered neck rectangle and only pixels covered by hair.
+  nx=neck['x']-start;ny=neck['y'];nw=neck['width'];nh=neck['height']
+  add('neck',owner('hair')&G&(X>=nx)&(X<nx+nw)&(Y>=ny)&(Y<ny+nh),gs)
  # Complete the original vest and skirt underneath the nearer arm using
  # the no-arm original-aligned edit. Leave visible pixels unchanged.
  arm=owner('sleeve'+str(n))|owner('hand'+str(n))
  coatP=next(p for p in m['parts'][d] if p['id']=='coat'); skirtP=next(p for p in m['parts'][d] if p['id']=='skirt');bootY=min(p['y'] for p in m['parts'][d] if p['id'].startswith('boot'));
- add('coat',G&arm&(Y>=coatP['y'])&(Y<min(coatP['y']+coatP['height'],skirtP['y']+22)),gs)
+ if not config.get('fillHairCoveredGarments'):
+  add('coat',G&arm&(Y>=coatP['y'])&(Y<min(coatP['y']+coatP['height'],skirtP['y']+22)),gs)
  add('skirt',G&(arm|owner('coat'))&(Y>=skirtP['y'])&(Y<=skirtP['y']+skirtP['height']),gs)
  # Full trousers are opaque clothing. Separate legs at the actual vertical
  # medial seam in the source garment, and preserve all original visible tights.
@@ -398,17 +407,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
  # Fill the obscured far sleeve from the symmetric homologous original near
  # sleeve. Never invent visible colour outside the original coat silhouette.
  if sleeveRef is not None:
-  # Remove the original shoulder mantle in an aligned independent source,
-  # and recover the complete upper sleeve beneath it from a true mask.
-  sf=sleeveRef[:,start:end];sm=sleeveRefMask[:,start:end].astype('int16')
-  sm=(sm[:,:,1]>150)&(sm[:,:,1]>sm[:,:,0]+65)&(sm[:,:,1]>sm[:,:,2]+65)&maskfg(sf)
-  s0=owner('sleeve0');s1=owner('sleeve1');_,nearest=distance_transform_edt(~(s0|s1),return_indices=True)
-  for ss in [0,1]:
-   key='sleeve'+str(ss)
-   if key not in visible:continue
-   belongs=(s0 if ss==0 else s1)[nearest[0],nearest[1]]
-   add(key,sm&belongs&(owner('coat')|owner('cape')),sf)
-  if capeMask is not None:add('coat',maskfg(sf)&owner('cape')&(~sm),sf)
+  complete_sleeves(sleeveRef,sleeveRefMask,start,end,owner,visible,add,maskfg,capeMask,config,gs,G,Y,dict(coatP,y=min(coatP['y'],neck['y'])) if config.get('fillHairCoveredGarments') else coatP,skirtP)
  elif d in ['se','ne']:
   k='sleeve'+str(far);other='sleeve'+str(n)
   a=full[other];box=crop(a);b=crop(full[k]);img=np.array(Image.fromarray(a[box[1]:box[3],box[0]:box[2]]).transpose(Image.Transpose.FLIP_LEFT_RIGHT))

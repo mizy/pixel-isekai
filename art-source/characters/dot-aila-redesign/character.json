@@ -1,0 +1,49 @@
+{
+  "id": "dot-aila-redesign",
+  "name": "艾拉",
+  "role": "画师导师·缺笔",
+  "body": "female",
+  "standard": "F0",
+  "host": "aila",
+  "targetHeads": 3.5,
+  "ratioTolerance": 0.08,
+  "gender": "female",
+  "age": "adult",
+  "status": "candidate",
+  "constrainOccludedScalp": true,
+  "hasHat": false,
+  "compareOriginal": true,
+  "fillOriginalForegroundGaps": true,
+  "fillOriginalMatteHoles": true,
+  "matteRecoveryMax": 215,
+  "identityScalpDetail": true,
+  "allowIdentityJawVariation": true,
+  "identityHeadRefinement": true,
+  "pruneHiddenOnlyComponents": true,
+  "preserveBaldSourceTexture": true,
+  "registerBaldFeatures": true,
+  "rearChinFromNeck": true,
+  "strictHairSkinNeutral": false,
+  "hasCapeOverlay": true,
+  "fillHairCoveredGarments": true,
+  "neckAnchors": {
+    "ne": [
+      1182,
+      292,
+      74,
+      26
+    ],
+    "up": [
+      1528,
+      291,
+      72,
+      30
+    ]
+  },
+  "useSemanticHeadOwnership": true,
+  "disableNearestSkinBlend": true,
+  "shoulderInward": {
+    "ne": 13
+  },
+  "cleanHiddenBaldFeatures": true
+}

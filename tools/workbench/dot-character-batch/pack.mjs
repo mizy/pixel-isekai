@@ -57,6 +57,7 @@ for(const [i,d]of dirs.entries()){
   // the anchor so the original static painting is not moved.
   if(d==='up'&&config.rearShoulderInward)desiredX-=Math.sign(desiredX)*config.rearShoulderInward*uniform;
   if(d==='down'&&config.frontShoulderInward)desiredX-=Math.sign(desiredX)*config.frontShoulderInward*uniform;
+  if(config.shoulderInward?.[d])desiredX-=Math.sign(desiredX)*config.shoulderInward[d]*uniform;
   const shift=(desiredX-a.x)/(Math.abs(a.scaleX)/cal.bodyProfile.width);
   // Native shoulderX is an existing explicit per-slot interface, not a new runtime branch.
   map.coat[side+'Arm']=put('coat',sl.im,sl.rect,{...a,x:desiredX},{shoulderX:shift});
