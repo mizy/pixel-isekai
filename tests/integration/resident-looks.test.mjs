@@ -123,7 +123,6 @@ test('所有具名剧情动作复用正式角色，逐帧保留道具矩阵和�
   }
   console.log(total, 'story frames');
 });
-
 test('动态头像复用表情底图，正式目录不再发布旧居民资源', async () => {
   const { existsSync } = await import('node:fs');
   const { chapterPortrait, dialogueFaces } = await load('assets');
@@ -150,7 +149,6 @@ test('动态头像复用表情底图，正式目录不再发布旧居民资源',
     assert(!existsSync('src/assets/atlases/resident' + cell + '.json'));
   }
 });
-
 test('罗莎的剧情动作保留正式颈层、袖子和前臂', async () => {
   const project = data('chapter-one/D06-D07-rosa.json');
   const image = await loadImage('public/assets/chapter-one/story-props.png');
@@ -168,7 +166,6 @@ test('罗莎的剧情动作保留正式颈层、袖子和前臂', async () => {
     }
   }
 });
-
 test('成年女性五向站立、行走和跑步均使用各自的脸，不能回退到底模头层', () => {
   const faces = new Set();
   const dirs = ['down', 'se', 'right', 'ne', 'up'];
@@ -428,7 +425,10 @@ test('全员正面按裸头量比例、脸部中轴与眼位，帽发不遮瞳�
   }
 });
 
-test('五种素体逐脸替换时锁定头高和下巴，不改变腰线或腿部挂点', () => {
+test('五种素体逐脸替换时锁定头高和下巴，不改变腰线或腿部挂点', async () => {
+  // Lazy candidate textures must be loaded before measuring replacement heads.
+  await Promise.all(Object.keys(assembly.catalog.face).map(face => assembly.prepare({ face })));
+  for (const face of Object.keys(assembly.catalog.face)) assert(assembly.ready(assembly.items.down.face[face].head), face);
   for (const id of ['mira', 'roland', 'geln', 'rosa', 'town_child']) {
     const cell = +Object.keys(assembly.cells).find(k => assembly.cells[k].id === id);
     const recipe = assembly.cells[cell];

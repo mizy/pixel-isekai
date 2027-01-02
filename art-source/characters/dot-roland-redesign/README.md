@@ -20,3 +20,7 @@
 [原画分区复原](preview/original-zone-reassembled.png) · [独立完成部件](preview/completed-parts.png) · [旧真实动作](preview/old-native-eight.png) · [新真实八向动作](preview/native-eight.png) · [原生五向站姿](preview/native-standing.png) · [真实八向连续步行](preview/native-walk.gif) · [卸盔/发近景](preview/native-head-variants.png) · [单件质量报告](preview/quality.md) · [原生全量重编证明](preview/official-pack-equivalence.json)。
 
 复现自仓库根：先 `pnpm character:split dot-roland-nohelmet --source=art-source/characters/dot-roland-redesign/standing/completion-hair.png --mask=art-source/characters/dot-roland-redesign/standing/no-helmet-semantic.png --auto`，再对本角色 semantic-refine.py、`pnpm character:split dot-roland-redesign --auto`、tools/workbench/dot-character-batch 下 complete.py / preview-board.py / calibrate.mjs / pack.mjs（D=角色文件夹）；现有 pack-parts 与 appearance，native-standing / native-motion / native-head-variants 和 portrait-check。原始正式角色保持不变。
+
+### 主线架构同步 d77dee0d
+
+已全量重编官方图集。真实五向静止比例通过、120 动作相位 0 明显断裂、24 头饰/发型变体稳定、头像通过。新增 `preview/native-expressions.png` 和 JSON 记录八向原生表情测试：正/斜前/侧面说话及眨眼，三个后向均无脸部变化；全部变化位于真实头层。GIF 同步最新共享体型动作。
