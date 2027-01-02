@@ -1,0 +1,2744 @@
+{
+  "schemaVersion": 3,
+  "rig": {
+    "size": [
+      256,
+      256
+    ],
+    "bones": {
+      "root": [
+        null,
+        128,
+        232
+      ]
+    },
+    "layers": [
+      "base",
+      "pool-00",
+      "pool-01",
+      "pool-02",
+      "pool-03",
+      "pool-04",
+      "pool-05",
+      "pool-06",
+      "pool-07",
+      "pool-08",
+      "pool-09",
+      "pool-10",
+      "pool-11",
+      "pool-12",
+      "pool-13",
+      "pool-14",
+      "pool-15",
+      "pool-16",
+      "pool-17",
+      "pool-18",
+      "pool-19",
+      "pool-20",
+      "pool-21",
+      "pool-22",
+      "pool-23",
+      "pool-24",
+      "pool-25",
+      "pool-26",
+      "pool-27",
+      "pool-28",
+      "pool-29",
+      "pool-30",
+      "pool-31",
+      "pool-32",
+      "pool-33",
+      "pool-34",
+      "pool-35",
+      "pool-36",
+      "pool-37",
+      "pool-38",
+      "pool-39",
+      "pool-40",
+      "pool-41",
+      "pool-42",
+      "pool-43",
+      "pool-44",
+      "pool-45",
+      "pool-46",
+      "pool-47",
+      "stream-00",
+      "stream-01",
+      "stream-02",
+      "stream-03",
+      "stream-04",
+      "stream-05",
+      "stream-06",
+      "stream-07",
+      "stream-08",
+      "stream-09",
+      "stream-10",
+      "stream-11",
+      "stream-12",
+      "stream-13",
+      "stream-14",
+      "stream-15",
+      "stream-16",
+      "stream-17",
+      "stream-18",
+      "stream-19",
+      "stream-20",
+      "stream-21",
+      "stream-22",
+      "stream-23",
+      "stream-24",
+      "stream-25",
+      "stream-26",
+      "stream-27",
+      "stream-28",
+      "stream-29",
+      "stream-30",
+      "stream-31",
+      "stream-32",
+      "stream-33",
+      "stream-34",
+      "stream-35",
+      "stream-36",
+      "stream-37",
+      "stream-38",
+      "stream-39",
+      "stream-40",
+      "stream-41",
+      "stream-42",
+      "stream-43",
+      "stream-44",
+      "stream-45",
+      "stream-46",
+      "stream-47"
+    ],
+    "attach": {
+      "base": "root",
+      "pool-00": "root",
+      "pool-01": "root",
+      "pool-02": "root",
+      "pool-03": "root",
+      "pool-04": "root",
+      "pool-05": "root",
+      "pool-06": "root",
+      "pool-07": "root",
+      "pool-08": "root",
+      "pool-09": "root",
+      "pool-10": "root",
+      "pool-11": "root",
+      "pool-12": "root",
+      "pool-13": "root",
+      "pool-14": "root",
+      "pool-15": "root",
+      "pool-16": "root",
+      "pool-17": "root",
+      "pool-18": "root",
+      "pool-19": "root",
+      "pool-20": "root",
+      "pool-21": "root",
+      "pool-22": "root",
+      "pool-23": "root",
+      "pool-24": "root",
+      "pool-25": "root",
+      "pool-26": "root",
+      "pool-27": "root",
+      "pool-28": "root",
+      "pool-29": "root",
+      "pool-30": "root",
+      "pool-31": "root",
+      "pool-32": "root",
+      "pool-33": "root",
+      "pool-34": "root",
+      "pool-35": "root",
+      "pool-36": "root",
+      "pool-37": "root",
+      "pool-38": "root",
+      "pool-39": "root",
+      "pool-40": "root",
+      "pool-41": "root",
+      "pool-42": "root",
+      "pool-43": "root",
+      "pool-44": "root",
+      "pool-45": "root",
+      "pool-46": "root",
+      "pool-47": "root",
+      "stream-00": "root",
+      "stream-01": "root",
+      "stream-02": "root",
+      "stream-03": "root",
+      "stream-04": "root",
+      "stream-05": "root",
+      "stream-06": "root",
+      "stream-07": "root",
+      "stream-08": "root",
+      "stream-09": "root",
+      "stream-10": "root",
+      "stream-11": "root",
+      "stream-12": "root",
+      "stream-13": "root",
+      "stream-14": "root",
+      "stream-15": "root",
+      "stream-16": "root",
+      "stream-17": "root",
+      "stream-18": "root",
+      "stream-19": "root",
+      "stream-20": "root",
+      "stream-21": "root",
+      "stream-22": "root",
+      "stream-23": "root",
+      "stream-24": "root",
+      "stream-25": "root",
+      "stream-26": "root",
+      "stream-27": "root",
+      "stream-28": "root",
+      "stream-29": "root",
+      "stream-30": "root",
+      "stream-31": "root",
+      "stream-32": "root",
+      "stream-33": "root",
+      "stream-34": "root",
+      "stream-35": "root",
+      "stream-36": "root",
+      "stream-37": "root",
+      "stream-38": "root",
+      "stream-39": "root",
+      "stream-40": "root",
+      "stream-41": "root",
+      "stream-42": "root",
+      "stream-43": "root",
+      "stream-44": "root",
+      "stream-45": "root",
+      "stream-46": "root",
+      "stream-47": "root"
+    }
+  },
+  "revision": 2,
+  "template": "custom",
+  "width": 256,
+  "height": 256,
+  "fps": 24,
+  "timebase": 1000,
+  "parts": [
+    {
+      "id": "base",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/base.png",
+      "hash": "2ec2ebdb4edbed65a88a895fa25d60c14d18d358ba3fe831d4db4d0a6a71d5fd",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-00",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-00.png",
+      "hash": "ebe54b476dee93024a8184ec7b2ce6de1abb3112e0c7626cae6dd38c0c232d6c",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-01",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-01.png",
+      "hash": "593f8d87deec5741a13c2bdfe1d4791ee3cde09cefe70f6268d9643e627bb659",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-02",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-02.png",
+      "hash": "85ec91ed9303f4850eb70276f0bb6fc69fb3b37a15dd65f0a8f2b28988f74315",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-03",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-03.png",
+      "hash": "1cfec745d5402f51b9094c93e58a832386e5687f8d72245fd293e2d276e7ab90",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-04",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-04.png",
+      "hash": "8411915546383d3204967c255af93207133891c23ca0e26262befd391a03cf8a",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-05",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-05.png",
+      "hash": "13c18786bdbeb3a13d1b137dd332954aa9abc452759e265dc83938c79684277c",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-06",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-06.png",
+      "hash": "abfec6f29fa964a81d5fb2e6ab29a23b25779daeb9ca4370a6cd1d97bab3583a",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-07",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-07.png",
+      "hash": "ea034430483df0e29d683066ef7478a4719e8bdaef36cb876b01ceadfe701134",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-08",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-08.png",
+      "hash": "bb6f19ae127c100510665728921995f696aee7cc6f69eefc6fe7d51c81fb6d8b",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-09",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-09.png",
+      "hash": "7c63e3953142065e0e8e4522c56124231f609e743436fea5402abc866334aae5",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-10",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-10.png",
+      "hash": "f7084322c5bbfedd2f4b404006fbe351f4cd0f1e1db07d7195912275cc69ca74",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-11",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-11.png",
+      "hash": "fe48ab4d0da5ff3e6c68303e26a415ca7e80f12c3197dba80a107e65887f2704",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-12",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-12.png",
+      "hash": "6448d5cb9341c5f0327bd13c4f600d531759ffcd29232258fa22d6fef50d8837",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-13",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-13.png",
+      "hash": "27ad3cc00a78d58510791005e4e515be7bfd86a056796566c6bfed79768f9815",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-14",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-14.png",
+      "hash": "2f63afeb0b922f0c8fc1ed148e6687a3d5b8b0d18bb11ab5cdf3cb36cdc9ba58",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-15",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-15.png",
+      "hash": "28f657496c531e200526dfa2e838b374f819fe2b7bd8735ea6d9b161a3ec746f",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-16",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-16.png",
+      "hash": "7c867d9a6585a2044a00c7585b8b284005c5e9cf725e8ba92ab45ec1bc85b7d5",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-17",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-17.png",
+      "hash": "ce2b0e162f4fba82dc5d9f52c6652b63da1f7007a1034b1eb2d11a02072a7eb6",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-18",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-18.png",
+      "hash": "4e14391882d0294255eb3b1ad42f9b1a41d640f1df362138e2b9a384c893dde7",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-19",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-19.png",
+      "hash": "418781b2aa9262bec3e1518d268a048ea427b23ada013795bf1fc37593aaf3ba",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-20",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-20.png",
+      "hash": "ae09e60d28d51a6106e6f4e8560d638beb5d0f3a9d8a6eedb2b819bdd41f0727",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-21",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-21.png",
+      "hash": "9b4746555921d6b749b71f5bb54417abf097dafee48fba27abb30417a76e7f43",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-22",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-22.png",
+      "hash": "0990fd749b90dedf4ace46cd75aa5ea173a619ecf39c0da7064bd81f8e3d794e",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-23",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-23.png",
+      "hash": "421c4fd1fd60cc3a2525a37c2ed283f8d14014e2f5375ba6f02e03b6e2a46db4",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-24",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-24.png",
+      "hash": "783d4ae13813957d29304115965204e45a868e27bd2b641306e34f039e6f47e2",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-25",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-25.png",
+      "hash": "3d4c88028de2eb0f1e107557fa30be7de5aa9299a6bb12e70a48d87dbcee8957",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-26",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-26.png",
+      "hash": "5741afff72dc8b70ab596ab8a311737cef0b200cb5ae468ea4835ec4d80cc047",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-27",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-27.png",
+      "hash": "6332ed0c5e9e647889d4c0e7e36348ecbb9cbe5fc8ca5dfbc367ff4cee41ffc1",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-28",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-28.png",
+      "hash": "2d1485a386518e049a3536d8d1d2c524b31c97ad6917387358667320a28b3a6d",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-29",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-29.png",
+      "hash": "3c3f48fb0b23be5982656e60712246de74e5c3897292c8bace27e421fcd7f578",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-30",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-30.png",
+      "hash": "91cf037fd21183c70e60ba50e5da385f2f8f90d369e7b13049c57d8eec8d895f",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-31",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-31.png",
+      "hash": "36b4b49a423131fc56109d66bf8dfa6dd5b4f146d52ec155dab1b440f8c72abb",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-32",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-32.png",
+      "hash": "68958e424731f781f8c15daf9285362bb184c5a486b28ddbee2d67f0539d2233",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-33",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-33.png",
+      "hash": "6e2a0575d8e411815b0c67740a5ed650e583b924cb8a84145deba0d660331b11",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-34",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-34.png",
+      "hash": "b01ed6a4b7fb9d8ce013254701e32c86dedd2e695ceed6019d649b5e2c74f039",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-35",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-35.png",
+      "hash": "50ca04234710d5c05e1ceb4e535d6a17c31ba4c410c289bebe9525163c8bedb5",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-36",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-36.png",
+      "hash": "ab5b75931ab4d4cb106331eb62658b88cab63d9fdd7ca6a6827bd64e81ea243d",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-37",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-37.png",
+      "hash": "dbbf00101069c001ea37a40db8e248882e598776f8ad245e7a42ea50b7b0da96",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-38",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-38.png",
+      "hash": "6a06607f2f02df4a7190737d0450f98f459b2f45188b6a4d6eea31dca49aa9ba",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-39",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-39.png",
+      "hash": "2a699c8274ee59b9771b623af7388da228443c041914fcebc627f07bc2fc0c9f",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-40",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-40.png",
+      "hash": "7a18b18588878d62265c9e668136c354230a145d7ac436164d0befbb3741bbe7",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-41",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-41.png",
+      "hash": "a8333b2495ecb747f15c223f998d49b39683e633ab0d6e60f199b4c4d0c540c0",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-42",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-42.png",
+      "hash": "a738ed840f208a6713492c901164fb38e5056c5fba6273314a42c08660499ff3",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-43",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-43.png",
+      "hash": "3dea5aca5f9bd2023e64d7adef197542b657dc97479e15ab9528fcbf680bac7c",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-44",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-44.png",
+      "hash": "ceaabd1e648c2f292c06d75370b261139c2ffb183199f15597219dd585c41425",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-45",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-45.png",
+      "hash": "20aedf3e75f16a53944f23f30236333de975ee7b9802f09e9a09a6ed5c904a75",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-46",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-46.png",
+      "hash": "29f4e5cb64d548f6277568152732c739032a579635cefe97f8cded2e98b76fdc",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "pool-47",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/pool-47.png",
+      "hash": "ec1c36e125f4788f95f92808ab759a80bb7b866c4aba9897a452f057a4d76460",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-00",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-00.png",
+      "hash": "e23a86279de2fadcf9aba8cc1773fdef6fdce1664ec411f582f99ced3fd92c87",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-01",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-01.png",
+      "hash": "3cd21f6d12abddffa4f117150fdd568d9c85f83b5ddfc3e963050818cf59598c",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-02",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-02.png",
+      "hash": "54be57235694daa241637285c9a9f6b1a8e67a53b7d1e2656b609d5ff7db72c1",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-03",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-03.png",
+      "hash": "544382fcf97e3de9780c99703c4bfa01615fc61081435dfeee36d28b4f9d702b",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-04",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-04.png",
+      "hash": "32b24107f6887e03a654e7ab3a8c128d85830a6c59a35f5113fcc7bb33f659d4",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-05",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-05.png",
+      "hash": "b548cc7abc4eeecdb1e17dbb8493a7f9b3340850586ec55ec54aa76909c4cdb0",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-06",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-06.png",
+      "hash": "43a7f77923539385da8d15f629148c5d6a02f8723bdc4b899102a52d455e1f97",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-07",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-07.png",
+      "hash": "0ac99454728b7ad3b4c98e795186b03931f6630928e5f54f78b0dc8bf2a9b075",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-08",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-08.png",
+      "hash": "a88373471b9f51ba7794aeed120d59b393a695ec69ee092db8d60011ecaa1258",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-09",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-09.png",
+      "hash": "cb70dc509de14dc24fedbd1748a52348c76b79508848c8f8dddece88b60ccc53",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-10",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-10.png",
+      "hash": "70adee9dd23d6ce58df87a47e65f0dc7a207d4e7bea8eb6117cfd56aee8c221f",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-11",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-11.png",
+      "hash": "8de0898eda28ddcc9eea738490273214521c1f5b7fe37fed7668b7d1f104530d",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-12",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-12.png",
+      "hash": "e5a3d303aeb987eb7367ff1445e1006631d627da6bc6a1c4f54f303002de9a95",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-13",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-13.png",
+      "hash": "6e5d6f0206dfada5d94fff559268ff990e6affe989852267c1d4cd365af6c42a",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-14",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-14.png",
+      "hash": "a73a1415d529a0552769aa0398a648ec52b1188e5a8471ca76100192b59ebe7f",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-15",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-15.png",
+      "hash": "05008b1e8912c3c857c010385c8658e08093715d63cf7294250499e0eee26c1c",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-16",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-16.png",
+      "hash": "8d12de1394657e3ea8890f94d80aa7ed7d4f9b9ff64e348f2921e5c7c3848bff",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-17",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-17.png",
+      "hash": "f9afc68a5190acb3592e0f1768820f528b83727abb0ce7145361064a784b0c96",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-18",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-18.png",
+      "hash": "8d5aafb5eaa41d7648a75ba9d2a43347ea23e382fc42e90437abb4a2078dee66",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-19",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-19.png",
+      "hash": "ae2cfd8ca44976da1c1eb671c589445fcbc7eda74421aa03d947cb133df379c5",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-20",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-20.png",
+      "hash": "1957591ab8cbb0b33a58d4e652081ed535fa140849bf47bbe295ad3116cb1215",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-21",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-21.png",
+      "hash": "784279f82ab58dcd33dba13bc064b1a83acefca96b4c1dc45eff0424d7780507",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-22",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-22.png",
+      "hash": "dd223df6e62770b71f135a469d7b8ec0b42992ce7e5a9e0c60e96ae1643868a8",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-23",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-23.png",
+      "hash": "972e8e6a8e69aa2dc8c5f192a83e06495f455a7d5234d9812e1866f705b7973f",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-24",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-24.png",
+      "hash": "b470e744432c29a710cf8c05178307c3d77ee742076a3dfc35f8c4f9758950d5",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-25",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-25.png",
+      "hash": "4abce29efe40abdf88a65e0992314c0a216ee3e3460dc6f39552ae8e85e90208",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-26",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-26.png",
+      "hash": "c0da2cbddf7c0d7515a0e5d089494bf6428c5e8a5f85617e8ef7673ceb3447d0",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-27",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-27.png",
+      "hash": "8c6159a3c2251d0add201e879b9ed1784b5a425c875fa781a7f8fa6fd0736ab2",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-28",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-28.png",
+      "hash": "0a10f1c86c5a6567b170c2a8504f446ef5710bb722b0e3b201f10ba764f41f3e",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-29",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-29.png",
+      "hash": "64caf9180570b1ab483c5a4c8fa1032ca1f35294d31b713f605a0f7981ccb93d",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-30",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-30.png",
+      "hash": "53803bc37b69c107bd068debf4ee0901bc85f94b7f72ef1cc0dfa18c12ab5a61",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-31",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-31.png",
+      "hash": "7ba40306527fd38c3f4fdaf1cf90b237e932fad1fb918dfd4a1476e3c9682fa9",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-32",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-32.png",
+      "hash": "561ec0514d2ed0c3a39f1f08d448285b8a2e12c3d80cfa680ba02eb536b8eea4",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-33",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-33.png",
+      "hash": "54552d0536189b3625a74e058086dfd3a3871b0e68e0949a1a544dc67dbc4695",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-34",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-34.png",
+      "hash": "4ad256f811b7cde3e0a5ee25854cc818e8eb51d74912cfbb7f5ac0f81dfb4571",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-35",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-35.png",
+      "hash": "8f9a1d10bc319bf6ce708bf66939956c9c80d7be4b21292a9631568cf749bed3",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-36",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-36.png",
+      "hash": "9ce4f3909830fa7503bd269281cfa849f187101e3b2d9910bca8131e8cf19257",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-37",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-37.png",
+      "hash": "e451d11857691ce439b935dafce6edda77f4f61e0abfe1c3afa130491a37d8a5",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-38",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-38.png",
+      "hash": "1fe0d4eaf05bede45983d447268f0572c4e919f2c5decff95667b475b6edb7b3",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-39",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-39.png",
+      "hash": "7d735f3b1ffc2fac030e1b3d1001a3ab95820028e20c8390c972886b0d7d464f",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-40",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-40.png",
+      "hash": "0d83eb48740b2b56b8216ec09548ac92e75ddebc0bc73d0c891da9c57c6db474",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-41",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-41.png",
+      "hash": "1ff196446f7e38599c09ddb8c1150af1cab70b922a9f9cbc7ea20637ad8f3b46",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-42",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-42.png",
+      "hash": "b4969ca4ec80c6730f43e90269f13614fb5d82e42d66a9a708ece595581b6df9",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-43",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-43.png",
+      "hash": "548914bd2b650284d0dc92c4fc45624a69df200b909b5752be0ccc6cef8f7ccd",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-44",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-44.png",
+      "hash": "85ad2e256bb576ffb1e7ef8e391b0c2e41a31b4e93dae66d7626e6d737723179",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-45",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-45.png",
+      "hash": "99fc5cb62dab28706f66a3b01f66902511ded0a43221ed1d01bdff6c00e0e9e2",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-46",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-46.png",
+      "hash": "8338ff00857a552ea19910eee53e1ccb3264c1ade5be1d301f8eb4694fcb9405",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    },
+    {
+      "id": "stream-47",
+      "pivot": [
+        128,
+        232
+      ],
+      "license": "Original Pixel Isekai fountain texture, optional water material derived from authored original",
+      "texture": "textures/stream-47.png",
+      "hash": "d43c5306a78e2262e6c6288574baed13a99aa781db1339af5e05ff599399c2dc",
+      "width": 256,
+      "height": 256,
+      "bone": "root"
+    }
+  ],
+  "clips": {
+    "static": {
+      "duration": 2000,
+      "loop": true,
+      "events": [],
+      "tracks": {},
+      "sequences": [
+        {
+          "parts": [
+            "pool-00",
+            "pool-01",
+            "pool-02",
+            "pool-03",
+            "pool-04",
+            "pool-05",
+            "pool-06",
+            "pool-07",
+            "pool-08",
+            "pool-09",
+            "pool-10",
+            "pool-11",
+            "pool-12",
+            "pool-13",
+            "pool-14",
+            "pool-15",
+            "pool-16",
+            "pool-17",
+            "pool-18",
+            "pool-19",
+            "pool-20",
+            "pool-21",
+            "pool-22",
+            "pool-23",
+            "pool-24",
+            "pool-25",
+            "pool-26",
+            "pool-27",
+            "pool-28",
+            "pool-29",
+            "pool-30",
+            "pool-31",
+            "pool-32",
+            "pool-33",
+            "pool-34",
+            "pool-35",
+            "pool-36",
+            "pool-37",
+            "pool-38",
+            "pool-39",
+            "pool-40",
+            "pool-41",
+            "pool-42",
+            "pool-43",
+            "pool-44",
+            "pool-45",
+            "pool-46",
+            "pool-47"
+          ],
+          "keys": [
+            [
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "parts": [
+            "stream-00",
+            "stream-01",
+            "stream-02",
+            "stream-03",
+            "stream-04",
+            "stream-05",
+            "stream-06",
+            "stream-07",
+            "stream-08",
+            "stream-09",
+            "stream-10",
+            "stream-11",
+            "stream-12",
+            "stream-13",
+            "stream-14",
+            "stream-15",
+            "stream-16",
+            "stream-17",
+            "stream-18",
+            "stream-19",
+            "stream-20",
+            "stream-21",
+            "stream-22",
+            "stream-23",
+            "stream-24",
+            "stream-25",
+            "stream-26",
+            "stream-27",
+            "stream-28",
+            "stream-29",
+            "stream-30",
+            "stream-31",
+            "stream-32",
+            "stream-33",
+            "stream-34",
+            "stream-35",
+            "stream-36",
+            "stream-37",
+            "stream-38",
+            "stream-39",
+            "stream-40",
+            "stream-41",
+            "stream-42",
+            "stream-43",
+            "stream-44",
+            "stream-45",
+            "stream-46",
+            "stream-47"
+          ],
+          "keys": [
+            [
+              0,
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    "dynamic": {
+      "duration": 2000,
+      "loop": true,
+      "events": [],
+      "tracks": {},
+      "sequences": [
+        {
+          "parts": [
+            "pool-00",
+            "pool-01",
+            "pool-02",
+            "pool-03",
+            "pool-04",
+            "pool-05",
+            "pool-06",
+            "pool-07",
+            "pool-08",
+            "pool-09",
+            "pool-10",
+            "pool-11",
+            "pool-12",
+            "pool-13",
+            "pool-14",
+            "pool-15",
+            "pool-16",
+            "pool-17",
+            "pool-18",
+            "pool-19",
+            "pool-20",
+            "pool-21",
+            "pool-22",
+            "pool-23",
+            "pool-24",
+            "pool-25",
+            "pool-26",
+            "pool-27",
+            "pool-28",
+            "pool-29",
+            "pool-30",
+            "pool-31",
+            "pool-32",
+            "pool-33",
+            "pool-34",
+            "pool-35",
+            "pool-36",
+            "pool-37",
+            "pool-38",
+            "pool-39",
+            "pool-40",
+            "pool-41",
+            "pool-42",
+            "pool-43",
+            "pool-44",
+            "pool-45",
+            "pool-46",
+            "pool-47"
+          ],
+          "keys": [
+            [
+              0,
+              "pool-00"
+            ],
+            [
+              42,
+              "pool-01"
+            ],
+            [
+              83,
+              "pool-02"
+            ],
+            [
+              125,
+              "pool-03"
+            ],
+            [
+              167,
+              "pool-04"
+            ],
+            [
+              208,
+              "pool-05"
+            ],
+            [
+              250,
+              "pool-06"
+            ],
+            [
+              292,
+              "pool-07"
+            ],
+            [
+              333,
+              "pool-08"
+            ],
+            [
+              375,
+              "pool-09"
+            ],
+            [
+              417,
+              "pool-10"
+            ],
+            [
+              458,
+              "pool-11"
+            ],
+            [
+              500,
+              "pool-12"
+            ],
+            [
+              542,
+              "pool-13"
+            ],
+            [
+              583,
+              "pool-14"
+            ],
+            [
+              625,
+              "pool-15"
+            ],
+            [
+              667,
+              "pool-16"
+            ],
+            [
+              708,
+              "pool-17"
+            ],
+            [
+              750,
+              "pool-18"
+            ],
+            [
+              792,
+              "pool-19"
+            ],
+            [
+              833,
+              "pool-20"
+            ],
+            [
+              875,
+              "pool-21"
+            ],
+            [
+              917,
+              "pool-22"
+            ],
+            [
+              958,
+              "pool-23"
+            ],
+            [
+              1000,
+              "pool-24"
+            ],
+            [
+              1042,
+              "pool-25"
+            ],
+            [
+              1083,
+              "pool-26"
+            ],
+            [
+              1125,
+              "pool-27"
+            ],
+            [
+              1167,
+              "pool-28"
+            ],
+            [
+              1208,
+              "pool-29"
+            ],
+            [
+              1250,
+              "pool-30"
+            ],
+            [
+              1292,
+              "pool-31"
+            ],
+            [
+              1333,
+              "pool-32"
+            ],
+            [
+              1375,
+              "pool-33"
+            ],
+            [
+              1417,
+              "pool-34"
+            ],
+            [
+              1458,
+              "pool-35"
+            ],
+            [
+              1500,
+              "pool-36"
+            ],
+            [
+              1542,
+              "pool-37"
+            ],
+            [
+              1583,
+              "pool-38"
+            ],
+            [
+              1625,
+              "pool-39"
+            ],
+            [
+              1667,
+              "pool-40"
+            ],
+            [
+              1708,
+              "pool-41"
+            ],
+            [
+              1750,
+              "pool-42"
+            ],
+            [
+              1792,
+              "pool-43"
+            ],
+            [
+              1833,
+              "pool-44"
+            ],
+            [
+              1875,
+              "pool-45"
+            ],
+            [
+              1917,
+              "pool-46"
+            ],
+            [
+              1958,
+              "pool-47"
+            ]
+          ]
+        },
+        {
+          "parts": [
+            "stream-00",
+            "stream-01",
+            "stream-02",
+            "stream-03",
+            "stream-04",
+            "stream-05",
+            "stream-06",
+            "stream-07",
+            "stream-08",
+            "stream-09",
+            "stream-10",
+            "stream-11",
+            "stream-12",
+            "stream-13",
+            "stream-14",
+            "stream-15",
+            "stream-16",
+            "stream-17",
+            "stream-18",
+            "stream-19",
+            "stream-20",
+            "stream-21",
+            "stream-22",
+            "stream-23",
+            "stream-24",
+            "stream-25",
+            "stream-26",
+            "stream-27",
+            "stream-28",
+            "stream-29",
+            "stream-30",
+            "stream-31",
+            "stream-32",
+            "stream-33",
+            "stream-34",
+            "stream-35",
+            "stream-36",
+            "stream-37",
+            "stream-38",
+            "stream-39",
+            "stream-40",
+            "stream-41",
+            "stream-42",
+            "stream-43",
+            "stream-44",
+            "stream-45",
+            "stream-46",
+            "stream-47"
+          ],
+          "keys": [
+            [
+              0,
+              "stream-00"
+            ],
+            [
+              42,
+              "stream-01"
+            ],
+            [
+              83,
+              "stream-02"
+            ],
+            [
+              125,
+              "stream-03"
+            ],
+            [
+              167,
+              "stream-04"
+            ],
+            [
+              208,
+              "stream-05"
+            ],
+            [
+              250,
+              "stream-06"
+            ],
+            [
+              292,
+              "stream-07"
+            ],
+            [
+              333,
+              "stream-08"
+            ],
+            [
+              375,
+              "stream-09"
+            ],
+            [
+              417,
+              "stream-10"
+            ],
+            [
+              458,
+              "stream-11"
+            ],
+            [
+              500,
+              "stream-12"
+            ],
+            [
+              542,
+              "stream-13"
+            ],
+            [
+              583,
+              "stream-14"
+            ],
+            [
+              625,
+              "stream-15"
+            ],
+            [
+              667,
+              "stream-16"
+            ],
+            [
+              708,
+              "stream-17"
+            ],
+            [
+              750,
+              "stream-18"
+            ],
+            [
+              792,
+              "stream-19"
+            ],
+            [
+              833,
+              "stream-20"
+            ],
+            [
+              875,
+              "stream-21"
+            ],
+            [
+              917,
+              "stream-22"
+            ],
+            [
+              958,
+              "stream-23"
+            ],
+            [
+              1000,
+              "stream-24"
+            ],
+            [
+              1042,
+              "stream-25"
+            ],
+            [
+              1083,
+              "stream-26"
+            ],
+            [
+              1125,
+              "stream-27"
+            ],
+            [
+              1167,
+              "stream-28"
+            ],
+            [
+              1208,
+              "stream-29"
+            ],
+            [
+              1250,
+              "stream-30"
+            ],
+            [
+              1292,
+              "stream-31"
+            ],
+            [
+              1333,
+              "stream-32"
+            ],
+            [
+              1375,
+              "stream-33"
+            ],
+            [
+              1417,
+              "stream-34"
+            ],
+            [
+              1458,
+              "stream-35"
+            ],
+            [
+              1500,
+              "stream-36"
+            ],
+            [
+              1542,
+              "stream-37"
+            ],
+            [
+              1583,
+              "stream-38"
+            ],
+            [
+              1625,
+              "stream-39"
+            ],
+            [
+              1667,
+              "stream-40"
+            ],
+            [
+              1708,
+              "stream-41"
+            ],
+            [
+              1750,
+              "stream-42"
+            ],
+            [
+              1792,
+              "stream-43"
+            ],
+            [
+              1833,
+              "stream-44"
+            ],
+            [
+              1875,
+              "stream-45"
+            ],
+            [
+              1917,
+              "stream-46"
+            ],
+            [
+              1958,
+              "stream-47"
+            ]
+          ]
+        }
+      ]
+    },
+    "pool_only": {
+      "duration": 2000,
+      "loop": true,
+      "events": [],
+      "tracks": {},
+      "sequences": [
+        {
+          "parts": [
+            "pool-00",
+            "pool-01",
+            "pool-02",
+            "pool-03",
+            "pool-04",
+            "pool-05",
+            "pool-06",
+            "pool-07",
+            "pool-08",
+            "pool-09",
+            "pool-10",
+            "pool-11",
+            "pool-12",
+            "pool-13",
+            "pool-14",
+            "pool-15",
+            "pool-16",
+            "pool-17",
+            "pool-18",
+            "pool-19",
+            "pool-20",
+            "pool-21",
+            "pool-22",
+            "pool-23",
+            "pool-24",
+            "pool-25",
+            "pool-26",
+            "pool-27",
+            "pool-28",
+            "pool-29",
+            "pool-30",
+            "pool-31",
+            "pool-32",
+            "pool-33",
+            "pool-34",
+            "pool-35",
+            "pool-36",
+            "pool-37",
+            "pool-38",
+            "pool-39",
+            "pool-40",
+            "pool-41",
+            "pool-42",
+            "pool-43",
+            "pool-44",
+            "pool-45",
+            "pool-46",
+            "pool-47"
+          ],
+          "keys": [
+            [
+              0,
+              "pool-00"
+            ],
+            [
+              42,
+              "pool-01"
+            ],
+            [
+              83,
+              "pool-02"
+            ],
+            [
+              125,
+              "pool-03"
+            ],
+            [
+              167,
+              "pool-04"
+            ],
+            [
+              208,
+              "pool-05"
+            ],
+            [
+              250,
+              "pool-06"
+            ],
+            [
+              292,
+              "pool-07"
+            ],
+            [
+              333,
+              "pool-08"
+            ],
+            [
+              375,
+              "pool-09"
+            ],
+            [
+              417,
+              "pool-10"
+            ],
+            [
+              458,
+              "pool-11"
+            ],
+            [
+              500,
+              "pool-12"
+            ],
+            [
+              542,
+              "pool-13"
+            ],
+            [
+              583,
+              "pool-14"
+            ],
+            [
+              625,
+              "pool-15"
+            ],
+            [
+              667,
+              "pool-16"
+            ],
+            [
+              708,
+              "pool-17"
+            ],
+            [
+              750,
+              "pool-18"
+            ],
+            [
+              792,
+              "pool-19"
+            ],
+            [
+              833,
+              "pool-20"
+            ],
+            [
+              875,
+              "pool-21"
+            ],
+            [
+              917,
+              "pool-22"
+            ],
+            [
+              958,
+              "pool-23"
+            ],
+            [
+              1000,
+              "pool-24"
+            ],
+            [
+              1042,
+              "pool-25"
+            ],
+            [
+              1083,
+              "pool-26"
+            ],
+            [
+              1125,
+              "pool-27"
+            ],
+            [
+              1167,
+              "pool-28"
+            ],
+            [
+              1208,
+              "pool-29"
+            ],
+            [
+              1250,
+              "pool-30"
+            ],
+            [
+              1292,
+              "pool-31"
+            ],
+            [
+              1333,
+              "pool-32"
+            ],
+            [
+              1375,
+              "pool-33"
+            ],
+            [
+              1417,
+              "pool-34"
+            ],
+            [
+              1458,
+              "pool-35"
+            ],
+            [
+              1500,
+              "pool-36"
+            ],
+            [
+              1542,
+              "pool-37"
+            ],
+            [
+              1583,
+              "pool-38"
+            ],
+            [
+              1625,
+              "pool-39"
+            ],
+            [
+              1667,
+              "pool-40"
+            ],
+            [
+              1708,
+              "pool-41"
+            ],
+            [
+              1750,
+              "pool-42"
+            ],
+            [
+              1792,
+              "pool-43"
+            ],
+            [
+              1833,
+              "pool-44"
+            ],
+            [
+              1875,
+              "pool-45"
+            ],
+            [
+              1917,
+              "pool-46"
+            ],
+            [
+              1958,
+              "pool-47"
+            ]
+          ]
+        },
+        {
+          "parts": [
+            "stream-00",
+            "stream-01",
+            "stream-02",
+            "stream-03",
+            "stream-04",
+            "stream-05",
+            "stream-06",
+            "stream-07",
+            "stream-08",
+            "stream-09",
+            "stream-10",
+            "stream-11",
+            "stream-12",
+            "stream-13",
+            "stream-14",
+            "stream-15",
+            "stream-16",
+            "stream-17",
+            "stream-18",
+            "stream-19",
+            "stream-20",
+            "stream-21",
+            "stream-22",
+            "stream-23",
+            "stream-24",
+            "stream-25",
+            "stream-26",
+            "stream-27",
+            "stream-28",
+            "stream-29",
+            "stream-30",
+            "stream-31",
+            "stream-32",
+            "stream-33",
+            "stream-34",
+            "stream-35",
+            "stream-36",
+            "stream-37",
+            "stream-38",
+            "stream-39",
+            "stream-40",
+            "stream-41",
+            "stream-42",
+            "stream-43",
+            "stream-44",
+            "stream-45",
+            "stream-46",
+            "stream-47"
+          ],
+          "keys": [
+            [
+              0,
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    "stream_only": {
+      "duration": 2000,
+      "loop": true,
+      "events": [],
+      "tracks": {},
+      "sequences": [
+        {
+          "parts": [
+            "pool-00",
+            "pool-01",
+            "pool-02",
+            "pool-03",
+            "pool-04",
+            "pool-05",
+            "pool-06",
+            "pool-07",
+            "pool-08",
+            "pool-09",
+            "pool-10",
+            "pool-11",
+            "pool-12",
+            "pool-13",
+            "pool-14",
+            "pool-15",
+            "pool-16",
+            "pool-17",
+            "pool-18",
+            "pool-19",
+            "pool-20",
+            "pool-21",
+            "pool-22",
+            "pool-23",
+            "pool-24",
+            "pool-25",
+            "pool-26",
+            "pool-27",
+            "pool-28",
+            "pool-29",
+            "pool-30",
+            "pool-31",
+            "pool-32",
+            "pool-33",
+            "pool-34",
+            "pool-35",
+            "pool-36",
+            "pool-37",
+            "pool-38",
+            "pool-39",
+            "pool-40",
+            "pool-41",
+            "pool-42",
+            "pool-43",
+            "pool-44",
+            "pool-45",
+            "pool-46",
+            "pool-47"
+          ],
+          "keys": [
+            [
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "parts": [
+            "stream-00",
+            "stream-01",
+            "stream-02",
+            "stream-03",
+            "stream-04",
+            "stream-05",
+            "stream-06",
+            "stream-07",
+            "stream-08",
+            "stream-09",
+            "stream-10",
+            "stream-11",
+            "stream-12",
+            "stream-13",
+            "stream-14",
+            "stream-15",
+            "stream-16",
+            "stream-17",
+            "stream-18",
+            "stream-19",
+            "stream-20",
+            "stream-21",
+            "stream-22",
+            "stream-23",
+            "stream-24",
+            "stream-25",
+            "stream-26",
+            "stream-27",
+            "stream-28",
+            "stream-29",
+            "stream-30",
+            "stream-31",
+            "stream-32",
+            "stream-33",
+            "stream-34",
+            "stream-35",
+            "stream-36",
+            "stream-37",
+            "stream-38",
+            "stream-39",
+            "stream-40",
+            "stream-41",
+            "stream-42",
+            "stream-43",
+            "stream-44",
+            "stream-45",
+            "stream-46",
+            "stream-47"
+          ],
+          "keys": [
+            [
+              0,
+              "stream-00"
+            ],
+            [
+              42,
+              "stream-01"
+            ],
+            [
+              83,
+              "stream-02"
+            ],
+            [
+              125,
+              "stream-03"
+            ],
+            [
+              167,
+              "stream-04"
+            ],
+            [
+              208,
+              "stream-05"
+            ],
+            [
+              250,
+              "stream-06"
+            ],
+            [
+              292,
+              "stream-07"
+            ],
+            [
+              333,
+              "stream-08"
+            ],
+            [
+              375,
+              "stream-09"
+            ],
+            [
+              417,
+              "stream-10"
+            ],
+            [
+              458,
+              "stream-11"
+            ],
+            [
+              500,
+              "stream-12"
+            ],
+            [
+              542,
+              "stream-13"
+            ],
+            [
+              583,
+              "stream-14"
+            ],
+            [
+              625,
+              "stream-15"
+            ],
+            [
+              667,
+              "stream-16"
+            ],
+            [
+              708,
+              "stream-17"
+            ],
+            [
+              750,
+              "stream-18"
+            ],
+            [
+              792,
+              "stream-19"
+            ],
+            [
+              833,
+              "stream-20"
+            ],
+            [
+              875,
+              "stream-21"
+            ],
+            [
+              917,
+              "stream-22"
+            ],
+            [
+              958,
+              "stream-23"
+            ],
+            [
+              1000,
+              "stream-24"
+            ],
+            [
+              1042,
+              "stream-25"
+            ],
+            [
+              1083,
+              "stream-26"
+            ],
+            [
+              1125,
+              "stream-27"
+            ],
+            [
+              1167,
+              "stream-28"
+            ],
+            [
+              1208,
+              "stream-29"
+            ],
+            [
+              1250,
+              "stream-30"
+            ],
+            [
+              1292,
+              "stream-31"
+            ],
+            [
+              1333,
+              "stream-32"
+            ],
+            [
+              1375,
+              "stream-33"
+            ],
+            [
+              1417,
+              "stream-34"
+            ],
+            [
+              1458,
+              "stream-35"
+            ],
+            [
+              1500,
+              "stream-36"
+            ],
+            [
+              1542,
+              "stream-37"
+            ],
+            [
+              1583,
+              "stream-38"
+            ],
+            [
+              1625,
+              "stream-39"
+            ],
+            [
+              1667,
+              "stream-40"
+            ],
+            [
+              1708,
+              "stream-41"
+            ],
+            [
+              1750,
+              "stream-42"
+            ],
+            [
+              1792,
+              "stream-43"
+            ],
+            [
+              1833,
+              "stream-44"
+            ],
+            [
+              1875,
+              "stream-45"
+            ],
+            [
+              1917,
+              "stream-46"
+            ],
+            [
+              1958,
+              "stream-47"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "bones": {
+    "root": [
+      null,
+      128,
+      232
+    ]
+  },
+  "chains": [],
+  "order": [
+    "root"
+  ]
+}

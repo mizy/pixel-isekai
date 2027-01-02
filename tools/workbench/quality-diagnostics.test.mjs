@@ -70,3 +70,15 @@ test('real new equipment candidate report preserves prior measured facts and pai
  const missing=structuredClone(newer);missing.pairs=missing.pairs.filter(x=>x.top!==old.pairs[0].top||x.lower!==old.pairs[0].lower||x.density!==old.pairs[0].density);missing.pairCount=missing.pairs.length;writeFileSync(file,JSON.stringify(missing));assert.equal(r.detail('equipment').total,28);
  }finally{f.clean();}
 });
+
+
+test('fountain water evidence is supplementary, requires actual direction and frozen-source identity',()=>{
+ const f=fixture();try{
+ const rel=['scene-kit-v1/dot-prop-edge-repair-v2/preview/prop-library-quality.json','scene-kit-v1/dot-village-supply-v2/preview/aggregate-quality.json','scene-kit-v1/dot-forest-landmarks-v2/preview/aggregate-quality.json','scene-kit-v1/dot-town-garden-v2/preview/aggregate-quality.json','scene-kit-v1/dot-town-garden-v2/carved-fountain-4x.png','chapter-one/A-garden-fountain-motion-v2/preview/native-quality.json','chapter-one/A-garden-fountain-motion-v2/preview/context-quality.json'];
+ for(const path of rel){const dest=join(f.root,path);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,readFileSync('art-source/'+path));}
+ const r=diagnosticRepository(f.root),row=()=>r.detail('props').rows.find(x=>x.id==='dot-tg-carved-fountain');
+ assert.equal(r.detail('props').total,40);assert.equal(row().score,100);assert.match(row().summary,/48帧/);
+ const report=JSON.parse(readFileSync('art-source/'+rel[5]));report.direction.actual[0].downMse=report.direction.actual[0].upMse+1;writeFileSync(join(f.root,rel[5]),JSON.stringify(report));assert.match(row().summary,/PENDING/);assert.equal(row().score,100);
+ writeFileSync(join(f.root,rel[5]),readFileSync('art-source/'+rel[5]));writeFileSync(join(f.root,rel[4]),'unrelated');assert.match(row().summary,/PENDING/);
+ }finally{f.clean();}
+});
