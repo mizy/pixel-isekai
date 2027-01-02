@@ -10,6 +10,7 @@ export const SWORD_REACH = 1.18;
 
 type Joint = Readonly<{ x: number; y: number; angle: number }>;
 export type SkinLayer = Readonly<{
+  bone?: string;
   binding?: string;
   name: string;
   part: HumanoidPart;

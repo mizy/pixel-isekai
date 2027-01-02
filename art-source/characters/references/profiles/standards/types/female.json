@@ -1,0 +1,46 @@
+{
+  "id": "female",
+  "base": "female",
+  "reference": "F0",
+  "runtime": true,
+  "comparison": "mira",
+  "focus": "head-neck-waist",
+  "variants": [
+    {
+      "id": "F1",
+      "role": "petite-adult",
+      "focus": "stature-and-limb-length"
+    },
+    {
+      "id": "F2",
+      "role": "broad-hip",
+      "focus": "hip-waist-skirt"
+    }
+  ],
+  "face": "mira",
+  "head": 234,
+  "height": 819,
+  "widths": {
+    "faceWidth": 272,
+    "neck": 45,
+    "shoulders": 126.3,
+    "chest": 124,
+    "waist": 102,
+    "hips": 167,
+    "hipSpan": 83.76,
+    "arm": 44,
+    "leg": 58,
+    "depth": 94
+  },
+  "levels": {
+    "shoulder": 53.72,
+    "elbow": 137,
+    "wrist": 222,
+    "belt": 169.84,
+    "hip": 246.94,
+    "knee": 368,
+    "ankle": 536
+  },
+  "skin": "#ffddc8",
+  "accent": "#78d5ce"
+}

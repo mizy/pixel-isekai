@@ -1,5 +1,6 @@
 // Expected sample plans are generated from source declarations, fixed profile and
 // category rules before reading any result. A candidate contract cannot authorize PASS.
+import profiles from '../../../../art-source/actor-parts/bodies/profiles.json' with {type:'json'};
 import {interfaceBands} from './atom-material-quality.mjs';
 import {motionProfiles,phaseList} from './atom-motion-quality.mjs';
 import {metricSpecs} from './atom-quality.mjs';
@@ -33,7 +34,7 @@ export function candidateContracts(lib,matrix,profile,referenceDigest,bodyScope=
         if(slot==='coat')for(const side of ['near','far'])for(const k of ['jointGap','shoulderGap'])add('assembly.connection',tag+'/'+side+'/'+k);
         if(profile!=='quick'||[0,1,4].includes(i))add('visual.readability',tag);
         for(const action of Object.keys(motionProfiles[profile])){
-          const baseBody=body==='sturdy'?'male':body==='child'?'female':body;
+          const baseBody=profiles[body].base;
           const n=lib.bases[baseBody].views[native[i]].frames[action]?.length;
           const phases=n?phaseList(action,profile,n):null;
           if(!phases)continue;

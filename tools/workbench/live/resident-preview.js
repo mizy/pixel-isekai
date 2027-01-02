@@ -57,20 +57,22 @@ export function drawResident(ctx,pack,source,id,t,dir,unit){
     const mirrored=['sw','nw','left'].includes(dir);
     const view=({sw:'se',nw:'ne',left:'right'})[dir]??dir;
     const frames=pack.clips[view+'-'+id];
-    const at=Math.min(frames.length-1,Math.max(0,t*frames.length));
-    const i=Math.floor(at),rows=frames[i],next=frames[Math.min(frames.length-1,i+1)];
+    const at=pack.loop ? (t-Math.floor(t))*frames.length : Math.min(frames.length-1,Math.max(0,t*frames.length));
+    const i=Math.floor(at),rows=frames[i],next=frames[pack.loop ? (i+1)%frames.length : Math.min(frames.length-1,i+1)];
 
     ctx.save();
     ctx.scale(mirrored?-unit:unit,unit);
     ctx.translate(-576,-1320);
     for(const [j,row] of rows.entries()){
       const [id,u,v,r,sx,sy,px,py,alpha]=row;
-      const b=next[j][0]===id?next[j]:row;
+      // Layer order can change when the arms cross the torso's depth plane.
+      const b=next[j]?.[0]===id ? next[j] : (pack.loop && next.find(layer=>layer[0]===id)) || row;
       const [x,y,w,h]=pack.parts[id].variants[0];
       ctx.save();
       ctx.translate(u+(b[1]-u)*(at-i),v+(b[2]-v)*(at-i));
       ctx.rotate((r+(b[3]-r)*(at-i))*Math.PI/180);
-      ctx.scale(sx*2,sy*2);
+      if(pack.loop)ctx.scale(2*(sx+(b[4]-sx)*(at-i)),2*(sy+(b[5]-sy)*(at-i)));
+      else ctx.scale(sx*2,sy*2);
       ctx.globalAlpha*=alpha;
       ctx.drawImage(source,x,y,w,h,-px,-py,w,h);
       ctx.restore();

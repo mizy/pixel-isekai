@@ -1,5 +1,9 @@
 # 七槽部件源
 
+新增部件时同步登记[性别、年龄和来源依据](../characters/metadata/part-tags.json)。源图和清单变更后运行 `pnpm parts:inventory`，按[批次复核与试装](../../docs/project/actor-factory-assembly.md#当前可用范围)检查。
+
+先按[多体型验收方案](../../docs/project/dot-character-benchmark.md)选择底模、体型和素体。生成人脸或基础身体部件先读[独立量测协议](../../docs/project/dot-face-body-benchmark.md)。成年女性正面同体型 AI 穿戴制件先取[米拉 V1 参考包](../characters/references/mira/v1/manifest.json)和[生成与量化方案](../../docs/project/dot-mira-atom-benchmark.md)。传同槽透明图、相邻部件和整人图，保留画布、尺寸及定位信息。不同款式先确定可变区域。其他方向或体型需要单独确认。
+
 每个款式独立引用，以槽位和款式 ID 联合标识。同批次同槽资源打包成一页。方向顺序为 down、se、right、ne、up，运行时镜像出另外三向。原始设计放在 ../characters，角色搭配源只改 ../characters/cast.json。装备数值留在 src/data，外观引用只改 ../equipment/appearances.json。
 
 | 目录 | 槽位 | 骨点 |

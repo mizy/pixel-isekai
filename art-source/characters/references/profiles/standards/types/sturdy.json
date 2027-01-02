@@ -1,0 +1,73 @@
+{
+  "id": "sturdy",
+  "base": "male",
+  "reference": "S0",
+  "runtime": true,
+  "comparison": "geln",
+  "focus": "shoulder-chest-width",
+  "variants": [
+    {
+      "id": "S1",
+      "role": "broad-shoulder",
+      "focus": "shoulder-armhole"
+    },
+    {
+      "id": "S2",
+      "role": "deep-torso",
+      "focus": "side-depth-belt"
+    }
+  ],
+  "face": "dot-bain-face",
+  "head": 256,
+  "height": 896,
+  "widths": {
+    "faceWidth": 246,
+    "neck": 73,
+    "shoulders": 240,
+    "chest": 232,
+    "waist": 185,
+    "hips": 217,
+    "hipSpan": 112,
+    "arm": 77,
+    "leg": 87,
+    "depth": 164
+  },
+  "levels": {
+    "shoulder": 58,
+    "elbow": 162,
+    "wrist": 247,
+    "belt": 215,
+    "hip": 291,
+    "knee": 416,
+    "ankle": 582
+  },
+  "skin": "#f6b18b",
+  "accent": "#f8ba73",
+  "jaw": {
+    "down": [
+      0.954,
+      0.5,
+      0.852
+    ],
+    "se": [
+      0.95,
+      0.716,
+      0.808
+    ],
+    "right": [
+      0.948,
+      0.83,
+      0.739
+    ],
+    "ne": [
+      0.934,
+      0.63,
+      0.768
+    ],
+    "up": [
+      0.916,
+      0.5,
+      0.765
+    ]
+  }
+}

@@ -60,7 +60,7 @@ export async function resident(cell, extra = [], weapon) {
     texture,
     clips,
   );
-  return { clips, skins, rigs, assembly };
+  return { clips, skins, rigs, assembly, production: await texture('actors/production.webp') };
 }
 const names = {
   idle: '待机',

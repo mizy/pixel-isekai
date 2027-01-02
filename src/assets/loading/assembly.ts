@@ -21,10 +21,11 @@ export const assemblyFiles = Object.freeze({
 });
 export const assemblySlots = Object.freeze(['face', 'hair', 'hat', 'coat', 'skirt', 'socks', 'shoes'] as const);
 export type AssemblySlot = (typeof assemblySlots)[number];
-export type BodyType = 'male' | 'female' | 'sturdy' | 'child';
+export type BodyType = keyof typeof profiles;
 export type ActorRecipe = Readonly<{
   id: string;
   body: BodyType;
+  proportions?: Readonly<{ scale: number; head: number; stance?: number }>;
   slots: Readonly<Partial<Record<AssemblySlot, string>>>;
 }>;
 export type Piece = Readonly<{
@@ -50,12 +51,21 @@ type View = {
 type Pack = { views: Record<string, View> };
 type Catalog = Record<string, Record<string, string>>;
 type Kit = {
+  sourcePages?: boolean;
   gear?: Record<string, ActorRecipe['slots']>;
   pages?: string[];
   views: Record<string, Items>;
   names: Catalog;
 };
+export const tallHandTexture = 'actors/bodies/tall-hand.webp';
+export const bodyVariants = {
+  sturdy: { reference: 'S1', label: 'S1 · 壮硕男性（保留头部）', texture: 'actors/bodies/sturdy-male.webp', retainHead: true },
+  male: { reference: 'M1', label: 'M1 · 标准男性（保留头部）', texture: 'actors/bodies/standard-male.webp', retainHead: true },
+  tall: { reference: 'T1', label: 'T1 · 手绘版', texture: tallHandTexture },
+  female: { reference: 'F1', label: 'F1 · 蓝发素体', texture: 'actors/bodies/standard-blue.webp' },
+} as const;
 export type AssemblyLibrary = Readonly<{
+  bodyTextures?: Readonly<Record<string, HTMLImageElement>>;
   cast: Readonly<Record<string, ActorRecipe>>;
   cells: Readonly<Record<number, ActorRecipe>>;
   bases: Readonly<Record<'female' | 'male', Pack & { source: HTMLImageElement }>>;
@@ -66,6 +76,16 @@ export type AssemblyLibrary = Readonly<{
   prepare: (slots: ActorRecipe['slots']) => Promise<void>;
   ready: (piece: Piece) => boolean;
 }>;
+// Scope each replacement to one actor without mutating the shared base pack.
+export function withBodyVariant(lib: AssemblyLibrary, cell: number, ref: (typeof bodyVariants)[keyof typeof bodyVariants]['reference'], texture: HTMLImageElement): AssemblyLibrary {
+  const actor = lib.cells[cell];
+  if (!actor || !Object.entries(bodyVariants).some(([body, v]) => body === actor.body && v.reference === ref))
+    throw Error(ref + ' 仅适用于' + ({ T1: '高挑女性', F1: '标准女性', M1: '标准男性', S1: '壮硕男性' })[ref]);
+  return { ...withRecipe(lib, cell, actor), bodyTextures: { ...lib.bodyTextures, [actor.id]: texture } };
+}
+export function withTallHandBase(lib: AssemblyLibrary, cell: number, texture: HTMLImageElement): AssemblyLibrary {
+  return withBodyVariant(lib, cell, 'T1', texture);
+}
 export function bodyProfile(body: BodyType) {
   return profiles[body];
 }
@@ -75,12 +95,17 @@ export function assemblyBase(body: BodyType) {
 export function validateRecipe(recipe: ActorRecipe, catalog: Catalog) {
   if (
     !recipe ||
-    !['female', 'male', 'child', 'sturdy'].includes(recipe.body) ||
+    !Object.hasOwn(profiles, recipe.body) ||
     !recipe.slots ||
     Array.isArray(recipe.slots) ||
     typeof recipe.slots !== 'object'
   )
     throw Error('无效体型或槽位');
+  if (recipe.proportions !== undefined) {
+    const p = recipe.proportions;
+    if (!p || ![p.scale, p.head, p.stance === undefined ? 1 : p.stance].every(n => Number.isFinite(n) && n > 0))
+      throw Error('无效角色比例 ' + recipe.id);
+  }
   for (const [slot, key] of Object.entries(recipe.slots)) {
     if (
       !assemblySlots.includes(slot as AssemblySlot) ||
@@ -101,25 +126,28 @@ export async function loadAssembly(
   texture: (path: string) => Promise<HTMLImageElement | null | undefined>,
   data: (path: string) => Promise<unknown>,
 ): Promise<AssemblyLibrary> {
-  const [f, m, k, raw, ft, mt, kt, common, ct, fMotion, mMotion] = await Promise.all([
+  const catalogData = Promise.resolve(data(assemblyFiles.kit)) as Promise<Kit>;
+  const [f, m, kit, raw, ft, mt, packed, fMotion, mMotion] = await Promise.all([
     data(wardrobeAssets.data),
     data(maleWardrobeAssets.data),
-    data(assemblyFiles.kit),
+    catalogData,
     data(assemblyFiles.cast),
     texture(wardrobeAssets.texture),
     texture(maleWardrobeAssets.texture),
-    texture(assemblyFiles.texture),
-    data(assemblyFiles.common),
-    texture(assemblyFiles.commonTexture),
+    catalogData.then(k => k.sourcePages ? undefined : Promise.all([
+      texture(assemblyFiles.texture),
+      data(assemblyFiles.common),
+      texture(assemblyFiles.commonTexture),
+    ] as const)),
     data(assemblyFiles.femaleMotion),
     data(assemblyFiles.maleMotion),
   ]);
-  if (!ft || !mt || !kt || !ct) throw Error('拼装图集未加载');
+  const [kt, common, ct] = packed ?? [];
+  if (!ft || !mt || (!kit.sourcePages && (!kt || !ct))) throw Error('拼装图集未加载');
   const female = f as Pack,
     male = m as Pack,
-    kit = k as Kit,
     cast = { ...(raw as Record<string, ActorRecipe>) };
-  const shared = common as { catalog: Catalog; views: Record<string, Items> };
+  const shared = common as { catalog: Catalog; views: Record<string, Items> } | undefined;
   const missing: string[] = [];
   const dirs = ['down', 'se', 'right', 'ne', 'up'];
   for (const profile of Object.values(profiles)) {
@@ -148,7 +176,7 @@ export async function loadAssembly(
       task = Promise.resolve()
         .then(async () => {
           if (!known.has(key) || !/^[a-z][a-z0-9_-]*$/.test(key)) throw Error(key);
-          const image = await texture('actors/parts/' + key + '.webp');
+          const image = await texture('actors/parts/' + key + (kit.sourcePages ? '.png' : '.webp'));
           if (!image) throw Error(key);
           pages.set(key, image);
         })
@@ -173,13 +201,13 @@ export async function loadAssembly(
   }
   const items: Record<string, Items> = {},
     catalog: Catalog = {};
-  for (const slot of assemblySlots) catalog[slot] = { ...shared.catalog[slot], ...kit.names[slot] };
+  for (const slot of assemblySlots) catalog[slot] = { ...shared?.catalog[slot], ...kit.names[slot] };
 
   // Drop an incomplete variant in every direction to avoid flicker when turning.
   for (const slot of assemblySlots)
     for (const key of Object.keys(catalog[slot])) {
       if (
-        dirs.some((d) => !Object.keys(kit.views[d]?.[slot]?.[key] ?? shared.views[d][slot]?.[key] ?? {}).length)
+        dirs.some((d) => !Object.keys(kit.views[d]?.[slot]?.[key] ?? shared?.views[d][slot]?.[key] ?? {}).length)
       ) {
         missing.push(slot + '/' + key);
         delete catalog[slot][key];
@@ -192,8 +220,10 @@ export async function loadAssembly(
       output[slot] = {};
       for (const key of Object.keys(catalog[slot])) {
         const extra = kit.views[dir][slot]?.[key];
-        const pieces = extra ?? shared.views[dir][slot]?.[key];
+        const pieces = extra ?? shared?.views[dir][slot]?.[key];
         if (!pieces) throw Error('缺失方向 ' + dir + '/' + slot + '/' + key);
+        if (kit.sourcePages && Object.values(pieces).some(p => !p.page || !known.has(p.page)))
+          throw Error('缺少源图引用 ' + dir + '/' + slot + '/' + key);
         output[slot][key] = Object.fromEntries(
           Object.entries(pieces).map(([bone, p]) => [
             bone,
@@ -234,6 +264,7 @@ export async function loadAssembly(
   }
   for (const id of Object.keys(cast)) if (!identities.has(id)) throw Error('未登记角色 ' + id);
   await Promise.all(Object.values(cells).map((row) => prepare(row.slots)));
+  if (kit.sourcePages && missing.length) throw Error('部件引用异常 ' + missing.join(', '));
   return {
     prepare,
     ready,

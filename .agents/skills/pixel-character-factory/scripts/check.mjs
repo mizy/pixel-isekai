@@ -26,9 +26,14 @@ try {
     });
     await p.goto(url);
     await p.waitForSelector('#big[data-ready]');
-    for(const ext of ['webp','json'])assert(candidate?
-      [...resources].some(path=>path.startsWith('/resident-preview/')&&path.endsWith('/'+id+'.'+ext)):
-      resources.has('/assets/actors/'+(ext==='json'?'catalog.json':'parts/town.webp')));
+    if(candidate) {
+      for(const ext of ['webp','json'])assert(
+        [...resources].some(path=>path.startsWith('/resident-preview/')&&path.endsWith('/'+id+'.'+ext)));
+    } else {
+      assert(resources.has('/assets/actors/catalog.json'));
+      assert([...resources].some(path=>path.startsWith('/assets/actors/parts/')&&path.endsWith('.png')));
+      assert(![...resources].some(path=>path.startsWith('/assets/actors/parts/')&&path.endsWith('.webp')));
+    }
     const directions = await p.getAttribute('#direction','data-views');
     assert.equal(directions,'down,se,right,ne,up,nw,left,sw');
     const actions = await p.locator('#clip option').evaluateAll(rows=>rows.map(o=>o.value).filter(Boolean));

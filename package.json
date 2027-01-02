@@ -4,6 +4,9 @@
   "version": "1.16.0",
   "type": "module",
   "scripts": {
+    "character:split": "node .agents/skills/pixel-character-factory/scripts/split/index.mjs",
+    "character:sam:install": "node .agents/skills/pixel-character-factory/scripts/split/install-sam.mjs",
+    "parts:inventory": "node tools/workbench/actor-inventory.mjs",
     "art:resident:diff": "node .agents/skills/pixel-character-factory/scripts/inspect-pixels.mjs",
     "art:resident:verify": "node .agents/skills/pixel-character-factory/scripts/regression.mjs",
     "art:resident": "node .agents/skills/pixel-character-factory/scripts/build.mjs",

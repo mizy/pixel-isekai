@@ -1,6 +1,6 @@
 import { textureAudit } from './atom-textures.mjs';
 import { bodyBench } from './atom-body.mjs';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { execFileSync } from 'node:child_process';
 import { load } from '../../../../tools/workbench/frames.mjs';
@@ -8,7 +8,6 @@ import { silhouette, delta, eyelid, visible, validPiece } from './atom-metrics.m
 import { fromLegacy } from './atom-quality-legacy.mjs';
 import {measure as qualityMeasure} from './atom-quality.mjs';
 import { writeQualityReport } from './atom-quality-output.mjs';
-import { realpathSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { visibilitySampler, regionsFromExpression, visibilityMeasures } from './atom-visibility.mjs';
 import { rasterizer } from './atom-layers.mjs';
@@ -19,7 +18,8 @@ import { materialFacts, readabilitySampler } from './atom-material-quality.mjs';
 import { candidateContracts } from './atom-reference-contract.mjs';
 import { referenceFingerprint,loadReferenceApprovals,applyReferenceApprovals,writeReferenceReview } from './atom-reference-approval.mjs';
 export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=[],gate=false,bodyScope=['male','female']}={}) {
-  if(bodyScope.slice(0,2).join(',')!=='male,female'||new Set(bodyScope).size!==bodyScope.length||bodyScope.some(b=>!['male','female','sturdy','child'].includes(b)))throw Error('body scope requires male,female followed by explicit sturdy/child if applicable');
+  const registeredBodies=JSON.parse(readFileSync('art-source/actor-parts/bodies/profiles.json'));
+  if(bodyScope.slice(0,2).join(',')!=='male,female'||new Set(bodyScope).size!==bodyScope.length||bodyScope.some(b=>!Object.hasOwn(registeredBodies,b)))throw Error('body scope requires male,female followed by registered body ids');
   if(!Object.hasOwn(motionProfiles,profile))throw Error('invalid atoms profile: '+profile);
   const suiteStart=performance.now();
   if (!/^[a-z0-9_-]+$/i.test(name)) throw Error('仅接受批次名');
@@ -167,7 +167,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
       time: frame.time ?? idle.time,
       ...frame.pose,
     };
-    const result=sampleActorRig({ ...sheets, assembly }, cell, pose, { x: frame.x, y: frame.y }, frame.scale);
+    const result=sampleActorRig({ ...sheets, assembly, ...(frame.unfitted && {production:undefined}) }, cell, pose, { x: frame.x, y: frame.y }, frame.scale);
     const rig=result.live;
     nativeUnits.set(rig,result.frame.w*frame.scale/1130);
     return rig;
@@ -258,11 +258,15 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
           const result=visibility(sample(cell,paired,0,null,zoom),item.regions,[slot]);
           const score=visibilityMeasures(result,item.actor+'/paired/down',{enforce:true,eyeLimit:item.visibilityMaxOccludedPercent});
           records.push({body:item.actor,paired:true,result}); measurements.push(...score.measurements); pending.push(...score.pending);
-          // Negative uses the actual native renderer and same source/pose; restore immediately.
+          const loose = {...zoom, unfitted:true};
+          const swapped=visibility(sample(cell,paired,0,null,loose),item.regions,[slot]);
+          const looseScore=visibilityMeasures(swapped,item.actor+'/loose/down',{enforce:true,eyeLimit:item.visibilityMaxOccludedPercent});
+          records.push({body:item.actor,loose:true,result:swapped});
+          if(looseScore.measurements.some(m=>m.hard)||looseScore.pending.length)throw Error('unfitted face visibility failed '+target);
           const p=lib.items.down[slot][id].head, original=p.box;
           try {
             p.box=item.negative.hairBox;
-            const negative=visibility(sample(cell,paired,0,null,zoom),item.regions,[slot]);
+            const negative=visibility(sample(cell,paired,0,null,loose),item.regions,[slot]);
             const negScore=visibilityMeasures(negative,item.actor+'/negative/down',{enforce:true,eyeLimit:item.visibilityMaxOccludedPercent});
             records.push({body:item.actor,negative:true,result:negative,detected:negScore.measurements.some(m=>m.hard)});
             if(!negScore.measurements.some(m=>m.hard)) throw Error('semantic visibility negative was not detected '+target);

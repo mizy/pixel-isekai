@@ -1,0 +1,194 @@
+{
+  "batch": "benchmark-cast-2xSYv7",
+  "revision": "2e94244dab6df709382494eb2d05b08eb729eb9c",
+  "profile": "quick",
+  "hosts": [
+    "female",
+    "male",
+    "sturdy",
+    "child"
+  ],
+  "slots": {
+    "coat": 49,
+    "face": 25,
+    "hair": 32,
+    "hat": 10,
+    "shoes": 20,
+    "skirt": 31,
+    "socks": 25
+  },
+  "assets": 192,
+  "rows": 768,
+  "assetStatuses": {
+    "PASS": 0,
+    "REVIEW": 0,
+    "FAIL": 0,
+    "PENDING": 192
+  },
+  "candidateEligible": 186,
+  "pairs": 362,
+  "pairSamples": 4344,
+  "pairHardFailures": 0,
+  "checks": {
+    "PASS": 488,
+    "REVIEW": 36,
+    "PENDING": 6,
+    "FAIL": 4
+  },
+  "failed": [
+    {
+      "target": "roland",
+      "id": "ATM-007",
+      "first": [
+        "up",
+        0,
+        [
+          "hand-over-torso"
+        ]
+      ]
+    },
+    {
+      "target": "ranger",
+      "id": "ATM-007",
+      "first": [
+        "up",
+        0.21428571428571427,
+        [
+          "hand-over-torso"
+        ]
+      ]
+    },
+    {
+      "target": "bain",
+      "id": "ATM-007",
+      "first": [
+        "up",
+        0,
+        [
+          "hand-over-torso"
+        ]
+      ]
+    },
+    {
+      "target": "forest_hunter",
+      "id": "ATM-007",
+      "first": [
+        "up",
+        0.21428571428571427,
+        [
+          "hand-over-torso"
+        ]
+      ]
+    }
+  ],
+  "zeroReadability": [
+    {
+      "id": "skirt/dot-balo-skirt",
+      "body": "child",
+      "sample": "child/down/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 58 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-balo-skirt",
+      "body": "child",
+      "sample": "child/se/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 40 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-balo-skirt",
+      "body": "child",
+      "sample": "child/up/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 59 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-creek_bridgekeeper-skirt",
+      "body": "child",
+      "sample": "child/down/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 66 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-creek_bridgekeeper-skirt",
+      "body": "child",
+      "sample": "child/se/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 63 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-creek_bridgekeeper-skirt",
+      "body": "child",
+      "sample": "child/up/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 73 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-farmer-skirt",
+      "body": "child",
+      "sample": "child/down/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 44 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-farmer-skirt",
+      "body": "child",
+      "sample": "child/se/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 39 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-farmer-skirt",
+      "body": "child",
+      "sample": "child/up/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 42 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-forest_hunter-skirt",
+      "body": "child",
+      "sample": "child/down/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 69 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-forest_hunter-skirt",
+      "body": "child",
+      "sample": "child/se/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 69 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-forest_hunter-skirt",
+      "body": "child",
+      "sample": "child/up/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 74 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-pip-skirt",
+      "body": "child",
+      "sample": "child/down/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 51 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-pip-skirt",
+      "body": "child",
+      "sample": "child/se/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 38 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-pip-skirt",
+      "body": "child",
+      "sample": "child/up/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 49 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-ranger-skirt",
+      "body": "child",
+      "sample": "child/down/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 69 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-ranger-skirt",
+      "body": "child",
+      "sample": "child/se/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 62 px; not an aesthetic judgement"
+    },
+    {
+      "id": "skirt/dot-ranger-skirt",
+      "body": "child",
+      "sample": "child/up/run:.25",
+      "reason": "actual 64px native canvas changed 0 px vs 192px changed 71 px; not an aesthetic judgement"
+    }
+  ]
+}

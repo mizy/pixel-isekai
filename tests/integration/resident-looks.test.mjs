@@ -150,3 +150,153 @@ test('动态头像复用表情底图，正式目录不再发布旧居民资源',
     assert(!existsSync('src/assets/atlases/resident' + cell + '.json'));
   }
 });
+
+test('罗莎的剧情动作保留正式颈层、袖子和前臂', async () => {
+  const project = data('chapter-one/D06-D07-rosa.json');
+  const image = await loadImage('public/assets/chapter-one/story-props.png');
+  const { live } = sampleActorRig(sheets, 6, { ...pose, moving: false, time: 0 }, { x: 0, y: 0 }, 2.35);
+  for (const [action, clip] of Object.entries(project.poses.down)) {
+    for (const frame of clip.frames) {
+      const take = assembleStory(sheets, {
+        actor: project.actor, view: 'down', joints: project.joints.down, cuts: project.cuts, frame, image,
+      });
+      for (const name of ['neck', 'nearSleeve', 'nearForearm']) {
+        const { x, y } = live.layers.find(l => l.name === name).part;
+        assert(take.frame.some(([i]) => take.sources[i] === sheets.production &&
+          take.cuts[i][0] === x && take.cuts[i][1] === y), action + '/' + name);
+      }
+    }
+  }
+});
+
+test('成年女性五向站立、行走和跑步均使用各自的脸，不能回退到底模头层', () => {
+  const faces = new Set();
+  const dirs = ['down', 'se', 'right', 'ne', 'up'];
+  for (const [cell, { body, slots, id }] of Object.entries(assembly.cells)) {
+    if (body !== 'female' && body !== 'tall') continue;
+    assert(slots.face && slots.face !== 'none' && !faces.has(slots.face), id);
+    faces.add(slots.face);
+    for (const [i, view] of dirs.entries()) {
+      for (const [moving, sprint] of [[false, false], [true, false], [true, true]]) {
+        const dir = i === 0 ? 'down' : i === 4 ? 'up' : 'right';
+        const frame = { ...pose, dir, moving, sprint, aimAngle: ((2 - i) * Math.PI) / 4 };
+        const { live } = sampleActorRig(sheets, +cell, frame, { x: 0, y: 0 }, 3);
+        const head = live.layers.find(l => l.name === 'head');
+        const part = assembly.items[view].face[slots.face].head;
+        assert(head && part, id + '/' + view);
+        if (head.source === sheets.production) continue;
+        assert.equal(head.source === part.source, true, id + '/' + view);
+        const { x, y, width, height } = head.part;
+        assert.deepEqual([x, y, width, height], part.uv, id + '/' + view);
+      }
+    }
+  }
+  assert(faces.size >= 10);
+});
+
+test('T1 手绘底模仅替换选中的高挑女性，八向动作复用同一张纹理', async () => {
+  const { withTallHandBase, tallHandTexture } = await load('assets');
+  const texture = await image(tallHandTexture);
+  const cell = Number(Object.keys(assembly.cells).find(k => assembly.cells[k].body === 'tall'));
+  const base = withRecipe(assembly, cell, { ...assembly.cells[cell], slots: {} });
+  const selected = withTallHandBase(base, cell, texture);
+  assert.throws(() => withTallHandBase(base, 2, texture), /高挑女性/);
+  assert.equal(base.bodyTextures, undefined);
+  for (let i = 0; i < 8; i++) {
+    const sample = (library) => sampleActorRig({ ...sheets, assembly: library }, cell,
+      { ...pose, aimAngle: i * Math.PI / 4 }, { x: 0, y: 0 }, 1).live.layers;
+    assert(sample(selected).some(layer => layer.source === texture), '方向 ' + i);
+    assert(!sample(base).some(layer => layer.source === texture));
+  }
+});
+
+test('标准女性扣除角色比例后，正面裸头高度与米拉相差不超过 5%，帽子和发量不计入', async () => {
+  const { drawSkin } = await load('animation');
+  const ctx = createCanvas(400, 650).getContext('2d');
+  function height(cell) {
+    const { live } = sampleActorRig(sheets, cell, { ...pose, moving: false, time: 0 }, { x: 200, y: 600 }, 12);
+    ctx.clearRect(0, 0, 400, 650);
+    drawSkin(ctx, { ...live, layers: live.layers.filter(l => l.name === 'head') });
+    const pixels = ctx.getImageData(0, 0, 400, 650).data;
+    let top = 650, bottom = -1;
+    for (let i = 3; i < pixels.length; i += 4) {
+      if (pixels[i] < 128) continue;
+      const y = Math.floor(i / 1600);
+      top = Math.min(top, y);
+      bottom = Math.max(bottom, y);
+    }
+    assert(bottom > top);
+    return bottom - top + 1;
+  }
+  const mira = height(2);
+  for (const [cell, recipe] of Object.entries(assembly.cells)) {
+    if (recipe.body !== 'female') continue;
+    const { scale, head } = recipe.proportions ?? { scale: 1, head: 1 };
+    assert(Math.abs(height(+cell) / (mira * scale * head) - 1) <= 0.05, recipe.id);
+  }
+});
+
+test('标准女性 F1 仅替换指定角色，保留共享图集并拒绝跨体型', async () => {
+  const { withBodyVariant, bodyVariants } = await load('assets');
+  const texture = await image(bodyVariants.female.texture);
+  const cell = Number(Object.keys(assembly.cells).find(k => assembly.cells[k].body === 'female'));
+  const tall = Number(Object.keys(assembly.cells).find(k => assembly.cells[k].body === 'tall'));
+  assert.throws(() => withBodyVariant(assembly, tall, 'F1', texture), /标准女性/);
+  const selected = withBodyVariant(withRecipe(assembly, cell, { ...assembly.cells[cell], slots: {} }), cell, 'F1', texture);
+  assert.equal(assembly.bodyTextures, undefined);
+  for (let i = 0; i < 8; i++) {
+    const rig = sampleActorRig({ ...sheets, assembly: selected }, cell,
+      { ...pose, aimAngle: i * Math.PI / 4 }, { x: 0, y: 0 }, 1);
+    assert(rig.live.layers.some(l => l.source === texture && l.name === 'head'));
+  }
+});
+
+test('露娜沿用女性骨架，个体比例随动作和换装保留，错误比例被拒绝', () => {
+  const cell = residentLooks.find(r => r.actorId === 'luna').cell;
+  const recipe = assembly.cells[cell];
+  assert.equal(recipe.body, 'female');
+  assert.deepEqual(recipe.proportions, { scale: 1.1, head: 0.66, stance: 0.6 });
+  for (const bad of [{ scale: 0 }, { head: NaN }, { stance: -1 }]) {
+    assert.throws(() => withRecipe(assembly, cell, {
+      ...recipe, proportions: { ...recipe.proportions, ...bad },
+    }), /无效角色比例/);
+  }
+  for (const slots of [recipe.slots, assembly.cast.aila.slots]) {
+    const sample = (proportions, frame) => {
+      const lib = withRecipe(assembly, cell, { ...recipe, slots, proportions });
+      return sampleActorRig({ ...sheets, assembly: lib }, cell, frame, { x: 100, y: 200 }, 3).live.layers;
+    };
+    for (const frame of [{ ...pose, moving: false }, pose, { ...pose, sprint: true }]) {
+      const actual = sample(recipe.proportions, frame);
+      const base = sample(undefined, frame);
+      assert.deepEqual(actual.map(l => l.name), base.map(l => l.name));
+      for (const [i, l] of actual.entries()) {
+        const factor = ['head', 'hair', 'hat'].includes(l.name) ? 0.726 : 1.1;
+        assert(Math.abs(l.scaleY / base[i].scaleY - factor) < 1e-6);
+        assert(Math.abs(l.y - 200 - (base[i].y - 200) * 1.1) < 1e-6);
+      }
+      if (!frame.moving) {
+        const span = layers => layers.find(l => l.name === 'near').x - layers.find(l => l.name === 'far').x;
+        assert(Math.abs(span(actual)) < Math.abs(span(base)));
+      }
+    }
+  }
+});
+
+for (const [body, ref, label] of [['male', 'M1', '标准男性'], ['sturdy', 'S1', '壮硕男性']]) {
+test(ref + ' 八向只换身体，头部继续取原男性图集，拒绝跨体型', async () => {
+  const { withBodyVariant, bodyVariants } = await load('assets');
+  const texture = await image(bodyVariants[body].texture);
+  const cell = Number(Object.keys(assembly.cells).find(k => Number(k)>1 && assembly.cells[k].body === body));
+  const base = withRecipe(assembly, cell, { ...assembly.cells[cell], slots: {} });
+  const selected = withBodyVariant(base, cell, ref, texture);
+  const female = Number(Object.keys(assembly.cells).find(k => assembly.cells[k].body === 'female'));
+  assert.throws(() => withBodyVariant(assembly, female, ref, texture), new RegExp(label));
+  for (let i = 0; i < 8; i++) {
+    const { live } = sampleActorRig({ ...sheets, assembly: selected }, cell,
+      { ...pose, aimAngle: i * Math.PI / 4 }, { x: 0, y: 0 }, 1);
+    assert(live.layers.some(l => l.source === texture && l.name === 'body'));
+    assert.equal(live.layers.find(l => l.name === 'head').source, assembly.bases.male.source);
+  }
+});
+}

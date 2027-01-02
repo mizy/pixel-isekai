@@ -1,0 +1,46 @@
+{
+  "id": "child",
+  "base": "female",
+  "reference": "C0",
+  "runtime": true,
+  "comparison": "town_child",
+  "focus": "stature-child-specific-proportions",
+  "variants": [
+    {
+      "id": "C1",
+      "role": "shorter",
+      "focus": "hem-cuff-floor"
+    },
+    {
+      "id": "C2",
+      "role": "taller",
+      "focus": "limb-length-child-specific-fit"
+    }
+  ],
+  "face": "mira",
+  "head": 208,
+  "height": 572,
+  "widths": {
+    "faceWidth": 213,
+    "neck": 35,
+    "shoulders": 103,
+    "chest": 103,
+    "waist": 95,
+    "hips": 125,
+    "hipSpan": 62,
+    "arm": 35,
+    "leg": 46,
+    "depth": 84
+  },
+  "levels": {
+    "shoulder": 39,
+    "elbow": 94,
+    "wrist": 151,
+    "belt": 117,
+    "hip": 165,
+    "knee": 233,
+    "ankle": 328
+  },
+  "skin": "#ffcfb2",
+  "accent": "#d3a4f6"
+}

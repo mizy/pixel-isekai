@@ -2,7 +2,7 @@ import {createCanvas} from '@napi-rs/canvas';
 import assert from 'node:assert/strict';
 
 export const baseline=2.8;
-const offsets=Object.freeze({male:0,female:-.3,sturdy:.2,child:-.6});
+const offsets=Object.freeze({male:0,female:-.3,sturdy:.2,child:-.6,tall:1.2});
 export function targetHeads(body){
   if(body==='quadruped')return null;
   assert(Object.hasOwn(offsets,body),'未知人形体型 '+body);

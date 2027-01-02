@@ -95,3 +95,29 @@ test('ATM-009 孤点、透明针孔和浅色半透明边缘分别计数', () => 
   const s = textureStats(p, 12, 12);
   assert.deepEqual([s.isolated, s.holes, s.fringe], [1, 1, 1]);
 });
+
+test('split cuff supplies the elbow, and the palm must overlap the cuff', () => {
+  const sample = (x) =>
+    reasons(
+      frame([
+        far,
+        torso,
+        near,
+        coming,
+        layer('farHand', x, 88, 10, 8),
+        layer('farSleeve-cuff', 78, 74, 10, 18),
+      ]),
+      'down',
+    );
+  assert(!sample(78).includes('elbow-pivot'));
+  assert(!sample(78).includes('open-wrist'));
+  assert(sample(40).includes('open-wrist'));
+});
+
+test('分段前臂以肘点连接上臂，腕点与手掌分开检测',()=>{
+  const forearm=layer('nearForearm',103,74,9,15);
+  const check=x=>reasons(frame([torso,far,receding,near,forearm,layer('nearHand',x,87,9,8)]),'down');
+  assert(!check(103).includes('elbow-pivot'));
+  assert(!check(103).includes('open-wrist'));
+  assert(check(122).includes('open-wrist'));
+});

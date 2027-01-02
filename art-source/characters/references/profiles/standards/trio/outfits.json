@@ -1,0 +1,50 @@
+{
+  "T0": {
+    "name": "高挑女性 · 酒馆侍者",
+    "hair": ["dot-female-npc-heads", "dot-rosa-hair", 231, 283, -42],
+    "hairOpening": { "down": 0.64 },
+    "hairFit": {
+      "right": [0, 0, 1.21, 1.05],
+      "se": [10, 0, 1.19, 1.02],
+      "up": [0, 0, 1.07, 1.05],
+      "down": [2, 0, 1.09, 1],
+      "ne": [-12, 0, 1.12, 1.06]
+    },
+    "coat": ["dot-townswomen", "dot-rosa-coat", 157, 79, 23],
+    "skirt": ["dot-townswomen", "dot-rosa-skirt", 322, 299],
+    "boots": ["user-five-npc-atoms", "zip-tavern-singer-shoes", 76, 183],
+    "waistLift": 9
+  },
+  "S0": {
+    "name": "壮硕男性 · 铁匠",
+    "hair": ["dot-extra-male-npc-heads", "dot-bain-hair", 265, 240, -42],
+    "hairFit": {
+      "down": [-7, 0, 1, 1],
+      "right": [-12, 0, 1.08, 1.08],
+      "se": [-6, 0, 1.06, 1.06],
+      "up": [0, 0, 1.06, 1.07],
+      "ne": [-8, 0, 1.08, 1.06]
+    },
+    "coat": ["dot-npc-occupational", "dot-geln-coat", 265, 109, 6],
+    "skirt": ["dot-npc-occupational", "dot-geln-skirt", 292, 208],
+    "pants": ["dot-npc-occupational", "dot-geln-socks"],
+    "boots": ["dot-npc-occupational", "dot-geln-shoes", 110, 155],
+    "waistLift": 20
+  },
+  "C0": {
+    "sleeveTilt": 0.6,
+    "name": "儿童 · 小洛",
+    "hair": ["sunny-play", "sunny-hair", 337, 240, -38],
+    "hairFit": {
+      "right": [-10, 0, 1.1, 1.07],
+      "se": [-2, 0, 1.05, 1.02],
+      "up": [0, -8, 1.03, 1.08],
+      "ne": [-14, -6, 1.15, 1.09],
+      "down": [0, -6, 1, 1]
+    },
+    "coat": ["sunny-play", "sunny-coat", 118, 60, 3],
+    "skirt": ["sunny-play", "sunny-skirt", 207, 142],
+    "boots": ["sunny-play", "sunny-shoes", 60, 85],
+    "waistLift": 10
+  }
+}

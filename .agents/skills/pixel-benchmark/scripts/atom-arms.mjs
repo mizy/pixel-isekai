@@ -9,18 +9,36 @@ function centre(mask) {
   }
   return { x: x / mask.size, y: y / mask.size };
 }
+// Touching diagonal pixels are connected, as in the silhouette flood fill.
+function connected(palm, sleeve) {
+  if (!sleeve?.size) return false;
+  for (const p of palm)
+    for (let dy = -1; dy <= 1; dy++)
+      for (let dx = -1; dx <= 1; dx++) {
+        const x = (p % size) + dx;
+        if (x >= 0 && x < size && sleeve.has(p + dx + dy * size)) return true;
+      }
+  return false;
+}
 export function armReview(frame, dir, running) {
   const torso = union(frame, 'body', 'skirt');
+  const elbowOf = (side) =>
+    frame.layers.find((l) => l.group === side + 'Forearm')?.layer ??
+    frame.layers.find((l) => l.group === side + 'Sleeve-cuff')?.layer ??
+    frame.layers.find((l) => l.group === side + 'Hand')?.layer;
   const problems = [],
     arms = {};
   const oblique = !['up', 'down'].includes(dir);
   for (const side of ['far', 'near']) {
     const a = side + 'Arm',
       b = side + 'Hand',
-      arm = frame.groups[a],
-      hand = frame.groups[b];
+      arm = union(frame, a, side + 'Sleeve'),
+      forearm = side + 'Forearm',
+      cuff = side + 'Sleeve-cuff',
+      palmLayer = side + '-palm',
+      hand = union(frame, b, cuff, palmLayer, forearm);
     const shoulder = frame.layers.find((l) => l.group === a)?.layer,
-      elbow = frame.layers.find((l) => l.group === b)?.layer;
+      elbow = elbowOf(side);
     const flag = (reason, bone = b) =>
       problems.push({
         bone,
@@ -40,6 +58,9 @@ export function armReview(frame, dir, running) {
       flag('missing-limb');
       continue;
     }
+    const sleeve = frame.groups[forearm] ?? frame.groups[cuff] ?? frame.groups[b];
+    const palmMask = frame.groups[forearm] || frame.groups[cuff] ? frame.groups[b] : frame.groups[palmLayer];
+    if (palmMask && !connected(palmMask, sleeve)) flag('open-wrist');
     const length = Math.hypot(shoulder.x - elbow.x, shoulder.y - elbow.y);
     const palm = centre(hand),
       vx = palm.x - elbow.x,
@@ -55,20 +76,21 @@ export function armReview(frame, dir, running) {
     );
     const common = coverage(arm, hand),
       overlap = common / Math.min(arm.size, hand.size);
-    const visible = (mask) => [...mask].filter((p) => frame.layers[frame.owner[p] - 1]?.group === b).length;
+    const visible = (mask) =>
+      [...mask].filter((p) => [b, cuff, palmLayer, forearm].includes(frame.layers[frame.owner[p] - 1]?.group)).length;
     const visibleHand = visible(hand) / hand.size;
     const torsoOverlap = coverage(hand, torso);
     const inFront = visible([...hand].filter((p) => torso.has(p)));
     const jointFront = visible([...hand].filter((p) => arm.has(p)));
     // The two hands share a motion cycle. At a crossing neither is known to be behind.
-    const opposite = frame.layers.find((l) => l.group === (side === 'far' ? 'nearHand' : 'farHand'))?.layer;
+    const opposite = elbowOf(side === 'far' ? 'near' : 'far');
     const scaleRatio = opposite ? Math.abs(elbow.scaleY / opposite.scaleY) : 1;
     const away = dir === 'up' && running && scaleRatio < 0.94;
     const ambiguous = dir === 'up' && running && Math.abs(scaleRatio - 1) <= 0.06;
     if (ambiguous && inFront >= 3 && inFront / torsoOverlap > 0.4) flag('check-depth-at-crossing');
     const upperCross = coverage(arm, torso);
     const upperFront = [...arm].filter(
-      (p) => torso.has(p) && frame.layers[frame.owner[p] - 1]?.group === a,
+      (p) => torso.has(p) && [a, side + 'Sleeve'].includes(frame.layers[frame.owner[p] - 1]?.group),
     ).length;
     if (length < 3 || jointGap > Math.max(2, length * 0.28)) flag('elbow-pivot');
     if (shoulderGap > Math.max(3, length * 0.58)) flag('shoulder-pivot', a);

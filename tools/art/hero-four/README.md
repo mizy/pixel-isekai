@@ -36,7 +36,17 @@
 
 ## 正式资源
 
-运行 `node tools/art/hero-four/publish.mjs`，然后 `node --test tests/integration/production-actors.test.mjs`。发布包含分件与逐帧骨骼变换，网格正面步态使用定稿采样，持械或换装时切回可独立挂接的分件。左向镜像。米拉只覆盖正面行走与首帧待机，其他方向保留居民原动作。自定义动作按 id 调用，未提供的动作回退。
+运行 `node tools/art/hero-four/publish.mjs`，再运行 `node --test tests/integration/production-actors.test.mjs .agents/skills/pixel-benchmark/scripts/standard-production.test.mjs`。正式输入见[标准素体步态](../../../.agents/skills/pixel-character-factory/references/gait.md#m0-与-f0-动态候选)。主角格 0 对应现代装，格 1 对应公会装，米拉按女性体型和穿戴槽匹配。五向独立部件共用 production.webp，左侧三向镜像。专用战斗和剧情保留既有动作的关节编号与武器握距。
+
+```mermaid
+flowchart LR
+  A[M0 与 F0 独立部件] --> B[共享图集]
+  C[关节标定和步态] --> D[八向待机走跑]
+  E[MZ 战斗与剧情轨道] --> F[关节映射到新部件]
+  B --> G[正式拼装]
+  D --> G
+  F --> G
+```
 
 ### 单手剑
 

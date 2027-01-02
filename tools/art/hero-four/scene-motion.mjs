@@ -2,7 +2,7 @@ import { sample } from 'mz-animate';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-import { build } from './rig.mjs';
+import rigs from '../../../art-source/animation/rigs/sword-rigs.json' with { type: 'json' };
 
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
 
@@ -11,14 +11,17 @@ export async function sceneMotion(name) {
   mkdirSync('.verify', { recursive: true });
   const root = mkdtempSync('.verify/' + name + '-') + '/right';
   const clips = read('art-source/animation/story/' + name + '.json');
-  const preview = await build('right', root, clips);
-  const rig = read(root + '/runtime/runtime.json');
+  mkdirSync(root);
+  const rig = { ...rigs.right, clips };
   const base = read('src/assets/atlases/production.json');
-  const parts = new Map(base.clips['right-idle'][0].map(([i]) => [base.parts[i].id, i]));
+  const parts = new Map(base.clips['right-cut0'][0].map(([i]) => [base.parts[i].id, i]));
   function frames(id, step = 40, digits = 3) {
     // The authored clips hold the final key for one 25 fps frame.
     const last = rig.clips[id].duration - 40;
-    assert(Number.isSafeInteger(step) && step > 0 && last >= 0 && last % step === 0, id + ': missing final key');
+    assert(
+      Number.isSafeInteger(step) && step > 0 && last >= 0 && last % step === 0,
+      id + ': missing final key',
+    );
     return Array.from({ length: last / step + 1 }, (_, i) => {
       const pose = sample(rig, id, i * step);
       assert.deepEqual(pose.errors, [], id + ' @ ' + i * step);
@@ -34,5 +37,5 @@ export async function sceneMotion(name) {
     mkdirSync(directory, { recursive: true });
     writeFileSync(join(directory, name + '.json'), JSON.stringify(data));
   }
-  return { root, preview, frames, save, base, clips };
+  return { root, frames, save, base, clips };
 }

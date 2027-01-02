@@ -1,0 +1,48 @@
+{
+  "id": "male",
+  "base": "male",
+  "reference": "M0",
+  "runtime": true,
+  "comparison": "hero",
+  "focus": "shoulder-neck-hand",
+  "variants": [
+    {
+      "id": "M1",
+      "role": "lean",
+      "focus": "chest-sleeve-clearance"
+    },
+    {
+      "id": "M2",
+      "role": "tall",
+      "focus": "torso-leg-boot"
+    }
+  ],
+  "face": "hero-modern",
+  "handPose": "relaxed",
+  "contour": "athletic",
+  "head": 240,
+  "height": 840,
+  "widths": {
+    "faceWidth": 278,
+    "neck": 52,
+    "shoulders": 168,
+    "chest": 166,
+    "waist": 132,
+    "hips": 166,
+    "hipSpan": 90,
+    "arm": 49,
+    "leg": 65,
+    "depth": 112
+  },
+  "levels": {
+    "shoulder": 53,
+    "elbow": 144,
+    "wrist": 235,
+    "belt": 182,
+    "hip": 252,
+    "knee": 389,
+    "ankle": 547
+  },
+  "skin": "#ffd4b4",
+  "accent": "#88bdec"
+}

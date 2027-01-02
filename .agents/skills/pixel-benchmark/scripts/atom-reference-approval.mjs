@@ -39,7 +39,7 @@ export function applyReferenceApprovals(contracts,manifest,{animationRevision}={
   for(const a of manifest.approved){
     if(!/^[a-f0-9]{64}$/.test(a.digest)||!Array.isArray(a.slots)||!a.slots.length||
       !Array.isArray(a.profiles)||!a.profiles.length||!a.profiles.every(p=>['quick','batch','full'].includes(p))||
-      !Array.isArray(a.bodyScope)||a.bodyScope.slice(0,2).join(',')!=='male,female'||new Set(a.bodyScope).size!==a.bodyScope.length||a.bodyScope.some(b=>!['male','female','sturdy','child'].includes(b))||
+      !Array.isArray(a.bodyScope)||a.bodyScope.slice(0,2).join(',')!=='male,female'||new Set(a.bodyScope).size!==a.bodyScope.length||a.bodyScope.some(b=>!['male','female','sturdy','child','tall'].includes(b))||
       !a.approvedBy||!a.evidence||!a.approvedAt||!Number.isFinite(Date.parse(a.approvedAt)))
       throw Error('approval missing independent review evidence / scope');
     for(const slot of a.slots)for(const profile of a.profiles){
@@ -69,5 +69,5 @@ export function writeReferenceReview(out,{controls,digest,profile,animationRevis
   writeFileSync(out+'quality-reference.json',JSON.stringify({digest,profile,animationRevision,bodyScope,hosts,slots,
     pose:'真实 standard bare body · run .25 · eight directions',approval,
     referenceSource:'frozen native base textures, motions, standard landmark/region definitions and scoring rules',
-    exclusions:['male','female','sturdy','child'].filter(x=>!bodyScope.includes(x)).join(',')+' not in this baseline; no original illustration library'},null,2)+'\n');
+    exclusions:['male','female','sturdy','child','tall'].filter(x=>!bodyScope.includes(x)).join(',')+' not in this baseline; no original illustration library'},null,2)+'\n');
 }

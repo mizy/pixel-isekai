@@ -18,7 +18,10 @@ function standing(sheets: ActorSheets, cell: number, view: string) {
 
 // Project pivots and prop transforms use foot-relative pixels. Resolve every visible
 // body layer from the same pose as the map, retaining the authored painter order.
-export function assembleStory(sheets: ActorSheets | undefined, take: Raw | undefined): StoryFrame | undefined {
+export function assembleStory(
+  sheets: ActorSheets | undefined,
+  take: Raw | undefined,
+): StoryFrame | undefined {
   if (!take?.joints || !take.actor) return take;
   if (!sheets?.assembly) return;
   const { view, joints } = take;
@@ -42,7 +45,9 @@ export function assembleStory(sheets: ActorSheets | undefined, take: Raw | undef
   const seatedDesk = anchors.has('leftLeg');
   const hip = seatedDesk ? { ...waist, x: waist.x + 7, y: waist.y + 18 } : waist;
   const center = layers.find((l) => l.name === 'body');
-  const legY = layers.find((l) => l.name === 'near')?.y ?? -25;
+  const rootFor = (side: string) =>
+    layers.find((l) => [side, side + 'Thigh', side + 'Trouser'].includes(l.name));
+  const legY = rootFor('near')?.y ?? -25;
   const neck = layers.find((l) => l.name === 'head');
   if (!center || !neck) return;
   function stamp(
@@ -67,7 +72,16 @@ export function assembleStory(sheets: ActorSheets | undefined, take: Raw | undef
       d = cos * sy;
     const dx = ox - pivotX * layer.scaleX,
       dy = oy + (lo - pivotY) * sy;
-    frame.push([idx, a, b, c, d, j.x + dx * cos - dy * sin, j.y + dx * sin + dy * cos, layer.alpha * j.alpha]);
+    frame.push([
+      idx,
+      a,
+      b,
+      c,
+      d,
+      j.x + dx * cos - dy * sin,
+      j.y + dx * sin + dy * cos,
+      layer.alpha * j.alpha,
+    ]);
   }
   function leg(side: string, segment: string, j: Joint) {
     const root = anchors.get(side + 'Thigh') ?? j;
@@ -86,11 +100,12 @@ export function assembleStory(sheets: ActorSheets | undefined, take: Raw | undef
         : segment === 'Shin' && foot
           ? start + Math.hypot(j.x - foot.x, j.y - foot.y)
           : Infinity;
-    for (const l of layers.filter(
-      (l) =>
-        l.name === side || l.name === side + 'Shoe' || l.name === side + 'Boot' || l.name === side + 'BootShoe',
+    for (const l of layers.filter((l) =>
+      ['', 'Thigh', 'Trouser', 'Shin', 'Cuff', 'Calf', 'Shoe-shaft', 'Shoe', 'Boot', 'BootShoe'].some(
+        (s) => l.name === side + s,
+      ),
     )) {
-      const y = l.y - (layers.find((item) => item.name === side)?.y ?? l.y);
+      const y = l.y - (rootFor(side)?.y ?? l.y);
       const at = (dy: number) => l.part.pivotY + (dy - y) / l.scaleY;
       stamp(
         l,
@@ -116,13 +131,14 @@ export function assembleStory(sheets: ActorSheets | undefined, take: Raw | undef
       const turned =
         name === 'head'
           ? layers
-          : (standing(sheets, cell, dirs[(dirs.indexOf(view) + (name === 'headTurn1' ? 1 : 2)) % 8]) ?? layers);
+          : (standing(sheets, cell, dirs[(dirs.indexOf(view) + (name === 'headTurn1' ? 1 : 2)) % 8]) ??
+            layers);
       const pivot = turned.find((l) => l.name === 'head') ?? neck;
       for (const l of turned)
         if (['head', 'hat', 'hair'].includes(l.name)) stamp(l, j, l.x - pivot.x, l.y - pivot.y);
     } else if (name === 'torso') {
       for (const l of layers) {
-        if (l.name === 'body') stamp(l, head, l.x - center.x, l.y - neck.y - 1, j.angle);
+        if (l.name === 'neck' || l.name === 'body') stamp(l, head, l.x - center.x, l.y - neck.y - 1, j.angle);
         if (l.name.startsWith('skirt') || l.name === 'scarf') stamp(l, hip, l.x - center.x, l.y - legY + 2);
       }
     } else if (name === 'leftLeg' || name === 'rightLeg') {
@@ -134,7 +150,10 @@ export function assembleStory(sheets: ActorSheets | undefined, take: Raw | undef
         const upper = part === 'Upper',
           elbow = anchors.get(side + 'Glove');
         const angle = upper && elbow ? Math.atan2(j.x - elbow.x, elbow.y - j.y) : j.angle;
-        for (const l of layers) if (l.name === side + (upper ? 'Arm' : 'Hand')) stamp(l, j, 0, 0, angle);
+        const pieces = upper ? ['Arm', 'Sleeve'] : ['Forearm', 'Hand', '-palm'];
+        const group = layers.filter((l) => pieces.some((s) => l.name === side + s));
+        const pivot = group.find((l) => l.name === side + 'Forearm' || l.name === side + 'Hand') ?? group[0];
+        for (const l of group) stamp(l, j, l.x - pivot.x, l.y - pivot.y, angle);
       } else leg(side, part, j);
     }
   }

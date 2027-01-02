@@ -1,3 +1,4 @@
+import { fittedLayers } from './standard';
 import {
   assemblyBase,
   bodyProfile,
@@ -58,13 +59,36 @@ function crop(p: Piece, end: number) {
   const fraction = Math.min(1, Math.max(0, (end - y) / h));
   return { ...p, uv: [u, v, width, height * fraction], box: [x, y, w, h * fraction] };
 }
-export function costumeLayers(
+// Body scale is relative to the feet. Head attachments scale together around the neck.
+export function costumeLayers(...args: Parameters<typeof baseCostumeLayers>) {
+  const proportions = args[1].proportions;
+  if (!proportions) return baseCostumeLayers(...args);
+  const layers = baseCostumeLayers(...args);
+  const origin = args[3];
+  const pivot = layers?.find(l => l.name === 'head');
+  if (!layers || !pivot) return layers;
+  const { scale, head } = proportions;
+  return layers.map(l => {
+    const factor = ['head', 'hat', 'hair'].includes(l.name) ? head : 1;
+    return {
+      ...l,
+      x: origin.x + scale * (l.x - origin.x + (factor - 1) * (l.x - pivot.x)),
+      y: origin.y + scale * (l.y - origin.y + (factor - 1) * (l.y - pivot.y)),
+      scaleX: l.scaleX * scale * factor,
+      scaleY: l.scaleY * scale * factor,
+    };
+  });
+}
+
+function baseCostumeLayers(
   lib: AssemblyLibrary,
   recipe: ActorRecipe,
   pose: FramePose,
   origin: Point,
   size: number,
   native?: readonly SkinLayer[],
+  endpoint?: 0 | 1,
+  production?: HTMLImageElement | null,
 ) {
   const dir = direction(pose),
     base = assemblyBase(recipe.body),
@@ -83,13 +107,22 @@ export function costumeLayers(
   const loop = ['idle', 'walk', 'run', 'reception'].includes(action.name);
   const at = t * (frames.length - (loop ? 0 : 1)),
     i = Math.floor(at) % frames.length,
-    r = at - Math.floor(at);
+    r = endpoint ?? at - Math.floor(at);
   const frame = frames[i],
     next = frames[(i + 1) % frames.length];
   if (!frame) return;
+  const texture = lib.bodyTextures?.[recipe.id];
+  const tallVariant = texture && recipe.body === 'tall';
   const sign = pose.dir === 'left' ? -1 : 1,
     unit = size / 1130;
   const { width, height } = profile;
+  const match =
+    !texture &&
+    !native &&
+    production &&
+    fittedLayers(production, recipe.body, slots, dir + '-' + requested.name, t, origin, size, sign, endpoint);
+  if (match && match.sameHead) return match.layers;
+  const fitted = match && match.layers;
   const result: SkinLayer[] = [];
   const lookup = (slot: AssemblySlot, bone: string) => {
     const part = lib.items[dir][slot]?.[slots[slot] ?? 'none']?.[bone];
@@ -114,19 +147,33 @@ export function costumeLayers(
       !pose.weapon &&
       ['idle', 'walk', 'run'].includes(action.name) &&
       ((arm && !lookup('coat', id)?.binding) || (leg && !lookup('socks', id)?.binding));
+    // Standard coat pivots at the waist. Interchangeable coats start at the
+    // collar, and their single hand tile includes the forearm from the elbow.
+    const cuff = id.endsWith('Hand') && native?.find((l) => l.name === id.replace(/Hand$/, 'Sleeve-cuff'));
     const anchor = baseLimb
       ? undefined
-      : native?.find((l) => l.name === id || (id === 'skirt' && l.name === 'skirt0'));
+      : cuff || native?.find((l) => l.name === id || (id === 'skirt' && l.name === 'skirt0'));
+    const collar = id === 'body' && anchor && native?.some((l) => l.name === 'torso') ? 195 * unit : 0;
     const lateral = arm ? profile.shoulders : width;
-    const x = anchor?.x ?? origin.x + sign * (val(1) - 576) * unit * lateral;
+    // Translate a whole leg from its rest hip, retaining the authored stride.
+    const root = leg && view.bones[id.startsWith('near') ? 'near' : 'far'];
+    const stance = root ? (root[1] - view.bones.hip[1]) * ((recipe.proportions?.stance ?? 1) - 1) : 0;
+    const x = anchor
+      ? anchor.x + Math.sin(anchor.rotation) * collar
+      : origin.x + sign * (val(1) - 576 + stance) * unit * lateral;
     // Maintain the same floor and hip seam when the leg ratio changes.
     const hip = view.bones.hip?.[2] ?? 925;
     const dy = leg ? (val(2) - 1320) * profile.legs : (val(2) - hip) * height + (hip - 1320) * profile.legs;
-    const y = anchor?.y ?? origin.y + dy * unit;
+    const y = anchor ? anchor.y - Math.cos(anchor.rotation) * collar : origin.y + dy * unit;
     const rotation = anchor?.rotation ?? (sign * val(3) * Math.PI) / 180;
     const sx = unit * sign * val(4) * (id === 'head' ? profile.head : width),
       sy = unit * val(5) * (id === 'head' ? profile.head : leg ? profile.legs : height);
-    const raw: Piece = { uv, box: [-pivot[0], -pivot[1], uv[2], uv[3]] };
+    // S1 thigh tiles carry an extra hip cap above the original trouser crop.
+    const hipCap = texture && recipe.body === 'sturdy' && (id === 'near' || id === 'far') ? 44 : 0;
+    const overlap = tallVariant && id === 'body' ? 24 : hipCap;
+    // F1's head was drawn in a wider frame than the motion atlas. Keep its vertical pivot.
+    const headWidth = texture && recipe.body === 'female' && id === 'head' ? 1.23 : 1;
+    const raw: Piece = { uv, box: [-pivot[0] * headWidth, -pivot[1] - overlap, uv[2] * headWidth, uv[3] + overlap] };
     const coat = lookup('coat', id),
       sock = lookup('socks', id),
       shoe = lookup('shoes', id);
@@ -136,7 +183,7 @@ export function costumeLayers(
       const part = place(
         tag,
         p,
-        pack.source,
+        id === 'head' && base === 'male' ? pack.source : texture ?? pack.source,
         x + shift * unit * sign,
         y + offset * unit,
         rotation,
@@ -144,7 +191,7 @@ export function costumeLayers(
         sy * factor,
         val(6),
       );
-      result.push(part);
+      result.push(endpoint === undefined ? part : { ...part, bone: id });
     }
     if (id === 'head') {
       if (matched) {
@@ -171,7 +218,7 @@ export function costumeLayers(
         const segment = {
           ...skirt,
           uv: [u, v + (h * j) / 6, w, h / 6],
-          box: [(span - target) / 2 + dx, (length * j) / 6, target, length / 6 + 1],
+          box: [(span - target) / 2 + dx, skirt.box[1] + (length * j) / 6, target, length / 6 + 1],
         };
         draw(segment, 'skirt' + j);
       }
@@ -203,6 +250,14 @@ export function costumeLayers(
       }
     } else draw(raw);
   }
+  if (fitted) {
+    const head = fitted.find((l) => l.name === 'head')!;
+    const replacement = result.filter((l) => ['head', 'hair', 'hat'].includes(l.name));
+    return [
+      ...fitted.filter((l) => !['head', 'hair', 'hat', 'back'].includes(l.name)),
+      ...replacement.map((l) => ({ ...l, x: head.x, y: head.y, rotation: head.rotation })),
+    ];
+  }
   // Retain authored pivots, occlusion, and keyframe replacements for each matching slot.
   // Other outfits still use the same bones, including when a single item is exchanged.
   const binding = native?.find((l) => l.binding)?.binding;
@@ -222,14 +277,17 @@ export function costumeLayers(
   for (const layer of native) {
     const id = layer.name;
     if (id.endsWith('-blade')) continue;
-    if (id === 'head' || id === 'nod') {
+    if (id === 'hair') {
+      if (keepHead) out.push(layer);
+      insert('hat');
+    } else if (id === 'head' || id === 'nod') {
       if (keepHead) out.push(layer);
       else {
         insert('head');
         insert('hair');
       }
-      insert('hat');
-    } else if (/^(near|far)(Boot)?$|^(sole|bent)$/.test(id)) {
+      if (!native.some((l) => l.name === 'hair')) insert('hat');
+    } else if (/^(near|far)(Boot|Shoe(-shaft)?)?$|^(sole|bent|pants)$/.test(id)) {
       if (keepLegs) out.push(layer);
       else {
         const bone = id === 'sole' || id === 'bent' ? 'near' : id;
@@ -238,7 +296,7 @@ export function costumeLayers(
         insert(bone + 'Shoe');
       }
     } else {
-      if (keepCoat) out.push(layer);
+      if (keepCoat || (id === 'neck' && lookup('coat', 'body'))) out.push(layer);
       else insert(id === 'fist' ? 'nearHand' : id);
       if (id === 'body' && lookup('skirt', 'skirt')) for (let n = 0; n < 6; n++) insert('skirt' + n);
     }

@@ -1,0 +1,4111 @@
+{
+  "spec": {
+    "id": "child",
+    "base": "female",
+    "reference": "C0",
+    "runtime": true,
+    "comparison": "town_child",
+    "focus": "stature-child-specific-proportions",
+    "variants": [
+      {
+        "id": "C1",
+        "role": "shorter",
+        "focus": "hem-cuff-floor"
+      },
+      {
+        "id": "C2",
+        "role": "taller",
+        "focus": "limb-length-child-specific-fit"
+      }
+    ],
+    "face": "mira",
+    "head": 208,
+    "height": 572,
+    "widths": {
+      "faceWidth": 213,
+      "neck": 35,
+      "shoulders": 103,
+      "chest": 103,
+      "waist": 95,
+      "hips": 125,
+      "hipSpan": 62,
+      "arm": 35,
+      "leg": 46,
+      "depth": 84
+    },
+    "levels": {
+      "shoulder": 39,
+      "elbow": 94,
+      "wrist": 151,
+      "belt": 117,
+      "hip": 165,
+      "knee": 233,
+      "ankle": 328
+    },
+    "skin": "#ffcfb2",
+    "accent": "#d3a4f6"
+  },
+  "canvas": [
+    600,
+    1024
+  ],
+  "ground": 980,
+  "axis": 303,
+  "views": {
+    "down": {
+      "bounds": [
+        189,
+        408,
+        228,
+        572
+      ],
+      "ratio": 2.75,
+      "bones": {
+        "root": {
+          "parent": null,
+          "xy": [
+            303,
+            781
+          ],
+          "local": [
+            303,
+            781
+          ],
+          "depth": 0
+        },
+        "waist": {
+          "parent": "root",
+          "xy": [
+            303,
+            733
+          ],
+          "local": [
+            0,
+            -48
+          ],
+          "depth": 0
+        },
+        "chest": {
+          "parent": "waist",
+          "xy": [
+            303,
+            655
+          ],
+          "local": [
+            0,
+            -78
+          ],
+          "depth": 0
+        },
+        "neck": {
+          "parent": "chest",
+          "xy": [
+            303,
+            616
+          ],
+          "local": [
+            0,
+            -39
+          ],
+          "depth": 0
+        },
+        "crown": {
+          "parent": "neck",
+          "xy": [
+            303,
+            408
+          ],
+          "local": [
+            0,
+            -208
+          ],
+          "depth": 0
+        },
+        "farShoulder": {
+          "parent": "chest",
+          "xy": [
+            354.5,
+            655
+          ],
+          "local": [
+            51.5,
+            0
+          ],
+          "depth": 0
+        },
+        "farElbow": {
+          "parent": "farShoulder",
+          "xy": [
+            382.3,
+            710
+          ],
+          "local": [
+            27.8,
+            55
+          ],
+          "depth": -4.9
+        },
+        "farWrist": {
+          "parent": "farElbow",
+          "xy": [
+            401.55,
+            767
+          ],
+          "local": [
+            19.25,
+            57
+          ],
+          "depth": 7.7
+        },
+        "farGrip": {
+          "parent": "farWrist",
+          "xy": [
+            404.7,
+            786.25
+          ],
+          "local": [
+            3.15,
+            19.25
+          ],
+          "depth": 9.8
+        },
+        "farHip": {
+          "parent": "root",
+          "xy": [
+            334,
+            781
+          ],
+          "local": [
+            31,
+            0
+          ],
+          "depth": 0
+        },
+        "farKnee": {
+          "parent": "farHip",
+          "xy": [
+            334,
+            849
+          ],
+          "local": [
+            0,
+            68
+          ],
+          "depth": 3.22
+        },
+        "farAnkle": {
+          "parent": "farKnee",
+          "xy": [
+            336.48,
+            944
+          ],
+          "local": [
+            2.48,
+            95
+          ],
+          "depth": 0
+        },
+        "farSole": {
+          "parent": "farAnkle",
+          "xy": [
+            336.48,
+            980
+          ],
+          "local": [
+            0,
+            36
+          ],
+          "depth": 19.78
+        },
+        "nearShoulder": {
+          "parent": "chest",
+          "xy": [
+            251.5,
+            655
+          ],
+          "local": [
+            -51.5,
+            0
+          ],
+          "depth": 0
+        },
+        "nearElbow": {
+          "parent": "nearShoulder",
+          "xy": [
+            223.7,
+            710
+          ],
+          "local": [
+            -27.8,
+            55
+          ],
+          "depth": -4.9
+        },
+        "nearWrist": {
+          "parent": "nearElbow",
+          "xy": [
+            204.45,
+            767
+          ],
+          "local": [
+            -19.25,
+            57
+          ],
+          "depth": 7.7
+        },
+        "nearGrip": {
+          "parent": "nearWrist",
+          "xy": [
+            201.3,
+            786.25
+          ],
+          "local": [
+            -3.15,
+            19.25
+          ],
+          "depth": 9.8
+        },
+        "nearHip": {
+          "parent": "root",
+          "xy": [
+            272,
+            781
+          ],
+          "local": [
+            -31,
+            0
+          ],
+          "depth": 0
+        },
+        "nearKnee": {
+          "parent": "nearHip",
+          "xy": [
+            272,
+            849
+          ],
+          "local": [
+            0,
+            68
+          ],
+          "depth": 3.22
+        },
+        "nearAnkle": {
+          "parent": "nearKnee",
+          "xy": [
+            269.52,
+            944
+          ],
+          "local": [
+            -2.48,
+            95
+          ],
+          "depth": 0
+        },
+        "nearSole": {
+          "parent": "nearAnkle",
+          "xy": [
+            269.52,
+            980
+          ],
+          "local": [
+            0,
+            36
+          ],
+          "depth": 19.78
+        }
+      },
+      "layers": [
+        {
+          "name": "farThigh",
+          "overlay": false,
+          "pivot": "farHip",
+          "tip": "farKnee",
+          "uv": [
+            2,
+            2,
+            58,
+            85
+          ],
+          "origin": [
+            305,
+            773
+          ],
+          "localPivot": [
+            29,
+            8
+          ],
+          "bounds": [
+            306,
+            774,
+            56,
+            83
+          ]
+        },
+        {
+          "name": "farShin",
+          "overlay": false,
+          "pivot": "farKnee",
+          "tip": "farAnkle",
+          "uv": [
+            63,
+            2,
+            51,
+            106
+          ],
+          "origin": [
+            309,
+            845
+          ],
+          "localPivot": [
+            25,
+            4
+          ],
+          "bounds": [
+            310,
+            846,
+            49,
+            104
+          ]
+        },
+        {
+          "name": "farFoot",
+          "overlay": false,
+          "pivot": "farAnkle",
+          "tip": "farSole",
+          "uv": [
+            117,
+            2,
+            44,
+            42
+          ],
+          "origin": [
+            314,
+            939
+          ],
+          "localPivot": [
+            22.48,
+            5
+          ],
+          "bounds": [
+            315,
+            940,
+            42,
+            40
+          ]
+        },
+        {
+          "name": "farShorts",
+          "overlay": false,
+          "pivot": "farHip",
+          "tip": "farKnee",
+          "uv": [
+            164,
+            2,
+            69,
+            59
+          ],
+          "origin": [
+            300,
+            763
+          ],
+          "localPivot": [
+            34,
+            18
+          ],
+          "bounds": [
+            301,
+            764,
+            67,
+            57
+          ]
+        },
+        {
+          "name": "nearThigh",
+          "overlay": false,
+          "pivot": "nearHip",
+          "tip": "nearKnee",
+          "uv": [
+            236,
+            2,
+            58,
+            85
+          ],
+          "origin": [
+            243,
+            773
+          ],
+          "localPivot": [
+            29,
+            8
+          ],
+          "bounds": [
+            244,
+            774,
+            56,
+            83
+          ]
+        },
+        {
+          "name": "nearShin",
+          "overlay": false,
+          "pivot": "nearKnee",
+          "tip": "nearAnkle",
+          "uv": [
+            297,
+            2,
+            50,
+            106
+          ],
+          "origin": [
+            246,
+            845
+          ],
+          "localPivot": [
+            26,
+            4
+          ],
+          "bounds": [
+            247,
+            846,
+            48,
+            104
+          ]
+        },
+        {
+          "name": "nearFoot",
+          "overlay": false,
+          "pivot": "nearAnkle",
+          "tip": "nearSole",
+          "uv": [
+            350,
+            2,
+            43,
+            42
+          ],
+          "origin": [
+            248,
+            939
+          ],
+          "localPivot": [
+            21.52,
+            5
+          ],
+          "bounds": [
+            249,
+            940,
+            41,
+            40
+          ]
+        },
+        {
+          "name": "nearShorts",
+          "overlay": false,
+          "pivot": "nearHip",
+          "tip": "nearKnee",
+          "uv": [
+            396,
+            2,
+            69,
+            59
+          ],
+          "origin": [
+            238,
+            763
+          ],
+          "localPivot": [
+            34,
+            18
+          ],
+          "bounds": [
+            239,
+            764,
+            67,
+            57
+          ]
+        },
+        {
+          "name": "pelvis",
+          "overlay": false,
+          "pivot": "root",
+          "tip": "waist",
+          "uv": [
+            468,
+            2,
+            130,
+            71
+          ],
+          "origin": [
+            238,
+            724
+          ],
+          "localPivot": [
+            65,
+            57
+          ],
+          "bounds": [
+            239,
+            725,
+            128,
+            69
+          ]
+        },
+        {
+          "name": "neck",
+          "overlay": false,
+          "pivot": "chest",
+          "tip": "neck",
+          "uv": [
+            601,
+            2,
+            64,
+            108
+          ],
+          "origin": [
+            271,
+            559
+          ],
+          "localPivot": [
+            32,
+            96
+          ],
+          "bounds": [
+            272,
+            560,
+            62,
+            106
+          ]
+        },
+        {
+          "name": "body",
+          "overlay": false,
+          "pivot": "waist",
+          "tip": "chest",
+          "uv": [
+            668,
+            2,
+            114,
+            100
+          ],
+          "origin": [
+            246,
+            640
+          ],
+          "localPivot": [
+            57,
+            93
+          ],
+          "bounds": [
+            247,
+            641,
+            112,
+            98
+          ]
+        },
+        {
+          "name": "shirt",
+          "overlay": true,
+          "pivot": "waist",
+          "tip": "chest",
+          "uv": [
+            785,
+            2,
+            117,
+            101
+          ],
+          "origin": [
+            245,
+            640
+          ],
+          "localPivot": [
+            58,
+            93
+          ],
+          "bounds": [
+            246,
+            641,
+            115,
+            99
+          ]
+        },
+        {
+          "name": "farArm",
+          "overlay": false,
+          "pivot": "farShoulder",
+          "tip": "farElbow",
+          "uv": [
+            905,
+            2,
+            59,
+            81
+          ],
+          "origin": [
+            337,
+            640
+          ],
+          "localPivot": [
+            17.5,
+            15
+          ],
+          "bounds": [
+            338,
+            641,
+            57,
+            79
+          ]
+        },
+        {
+          "name": "farSleeve",
+          "overlay": true,
+          "pivot": "farShoulder",
+          "tip": "farElbow",
+          "uv": [
+            967,
+            2,
+            60,
+            68
+          ],
+          "origin": [
+            332,
+            632
+          ],
+          "localPivot": [
+            22.5,
+            23
+          ],
+          "bounds": [
+            333,
+            633,
+            58,
+            66
+          ]
+        },
+        {
+          "name": "farForearm",
+          "overlay": false,
+          "pivot": "farElbow",
+          "tip": "farWrist",
+          "uv": [
+            1030,
+            2,
+            44,
+            71
+          ],
+          "origin": [
+            368,
+            701
+          ],
+          "localPivot": [
+            14.3,
+            9
+          ],
+          "bounds": [
+            369,
+            702,
+            42,
+            69
+          ]
+        },
+        {
+          "name": "farHand",
+          "overlay": false,
+          "pivot": "farWrist",
+          "tip": "farGrip",
+          "uv": [
+            1077,
+            2,
+            30,
+            45
+          ],
+          "origin": [
+            388,
+            761
+          ],
+          "localPivot": [
+            13.55,
+            6
+          ],
+          "bounds": [
+            389,
+            762,
+            28,
+            43
+          ]
+        },
+        {
+          "name": "nearArm",
+          "overlay": false,
+          "pivot": "nearShoulder",
+          "tip": "nearElbow",
+          "uv": [
+            1110,
+            2,
+            59,
+            81
+          ],
+          "origin": [
+            210,
+            640
+          ],
+          "localPivot": [
+            41.5,
+            15
+          ],
+          "bounds": [
+            211,
+            641,
+            57,
+            79
+          ]
+        },
+        {
+          "name": "nearSleeve",
+          "overlay": true,
+          "pivot": "nearShoulder",
+          "tip": "nearElbow",
+          "uv": [
+            2,
+            113,
+            60,
+            68
+          ],
+          "origin": [
+            214,
+            632
+          ],
+          "localPivot": [
+            37.5,
+            23
+          ],
+          "bounds": [
+            215,
+            633,
+            58,
+            66
+          ]
+        },
+        {
+          "name": "nearForearm",
+          "overlay": false,
+          "pivot": "nearElbow",
+          "tip": "nearWrist",
+          "uv": [
+            65,
+            113,
+            44,
+            71
+          ],
+          "origin": [
+            194,
+            701
+          ],
+          "localPivot": [
+            29.7,
+            9
+          ],
+          "bounds": [
+            195,
+            702,
+            42,
+            69
+          ]
+        },
+        {
+          "name": "nearHand",
+          "overlay": false,
+          "pivot": "nearWrist",
+          "tip": "nearGrip",
+          "uv": [
+            112,
+            113,
+            30,
+            45
+          ],
+          "origin": [
+            188,
+            761
+          ],
+          "localPivot": [
+            16.45,
+            6
+          ],
+          "bounds": [
+            189,
+            762,
+            28,
+            43
+          ]
+        },
+        {
+          "name": "head",
+          "overlay": false,
+          "pivot": "neck",
+          "tip": "crown",
+          "uv": [
+            145,
+            113,
+            215,
+            210
+          ],
+          "origin": [
+            196,
+            407
+          ],
+          "localPivot": [
+            107,
+            209
+          ],
+          "bounds": [
+            197,
+            408,
+            213,
+            208
+          ]
+        }
+      ]
+    },
+    "se": {
+      "bounds": [
+        197,
+        408,
+        212,
+        572
+      ],
+      "ratio": 2.75,
+      "bones": {
+        "root": {
+          "parent": null,
+          "xy": [
+            303,
+            781
+          ],
+          "local": [
+            303,
+            781
+          ],
+          "depth": 0
+        },
+        "waist": {
+          "parent": "root",
+          "xy": [
+            303,
+            733
+          ],
+          "local": [
+            0,
+            -48
+          ],
+          "depth": 0
+        },
+        "chest": {
+          "parent": "waist",
+          "xy": [
+            303,
+            655
+          ],
+          "local": [
+            0,
+            -78
+          ],
+          "depth": 0
+        },
+        "neck": {
+          "parent": "chest",
+          "xy": [
+            303,
+            616
+          ],
+          "local": [
+            0,
+            -39
+          ],
+          "depth": 0
+        },
+        "crown": {
+          "parent": "neck",
+          "xy": [
+            303,
+            408
+          ],
+          "local": [
+            0,
+            -208
+          ],
+          "depth": 0
+        },
+        "farShoulder": {
+          "parent": "chest",
+          "xy": [
+            339.42,
+            655
+          ],
+          "local": [
+            36.42,
+            0
+          ],
+          "depth": -36.42
+        },
+        "farElbow": {
+          "parent": "farShoulder",
+          "xy": [
+            355.61,
+            710
+          ],
+          "local": [
+            16.19,
+            55
+          ],
+          "depth": -59.54
+        },
+        "farWrist": {
+          "parent": "farElbow",
+          "xy": [
+            378.13,
+            767
+          ],
+          "local": [
+            22.52,
+            57
+          ],
+          "depth": -64.24
+        },
+        "farGrip": {
+          "parent": "farWrist",
+          "xy": [
+            381.84,
+            786.25
+          ],
+          "local": [
+            3.71,
+            19.25
+          ],
+          "depth": -64.98
+        },
+        "farHip": {
+          "parent": "root",
+          "xy": [
+            324.92,
+            781
+          ],
+          "local": [
+            21.92,
+            0
+          ],
+          "depth": -21.92
+        },
+        "farKnee": {
+          "parent": "farHip",
+          "xy": [
+            327.2,
+            849
+          ],
+          "local": [
+            2.28,
+            68
+          ],
+          "depth": -19.64
+        },
+        "farAnkle": {
+          "parent": "farKnee",
+          "xy": [
+            326.67,
+            944
+          ],
+          "local": [
+            -0.53,
+            95
+          ],
+          "depth": -23.67
+        },
+        "farSole": {
+          "parent": "farAnkle",
+          "xy": [
+            340.66,
+            980
+          ],
+          "local": [
+            13.99,
+            36
+          ],
+          "depth": -9.69
+        },
+        "nearShoulder": {
+          "parent": "chest",
+          "xy": [
+            266.58,
+            655
+          ],
+          "local": [
+            -36.42,
+            0
+          ],
+          "depth": 36.42
+        },
+        "nearElbow": {
+          "parent": "nearShoulder",
+          "xy": [
+            243.46,
+            710
+          ],
+          "local": [
+            -23.12,
+            55
+          ],
+          "depth": 52.61
+        },
+        "nearWrist": {
+          "parent": "nearElbow",
+          "xy": [
+            238.76,
+            767
+          ],
+          "local": [
+            -4.7,
+            57
+          ],
+          "depth": 75.13
+        },
+        "nearGrip": {
+          "parent": "nearWrist",
+          "xy": [
+            238.02,
+            786.25
+          ],
+          "local": [
+            -0.74,
+            19.25
+          ],
+          "depth": 78.84
+        },
+        "nearHip": {
+          "parent": "root",
+          "xy": [
+            281.08,
+            781
+          ],
+          "local": [
+            -21.92,
+            0
+          ],
+          "depth": 21.92
+        },
+        "nearKnee": {
+          "parent": "nearHip",
+          "xy": [
+            283.36,
+            849
+          ],
+          "local": [
+            2.28,
+            68
+          ],
+          "depth": 24.2
+        },
+        "nearAnkle": {
+          "parent": "nearKnee",
+          "xy": [
+            279.33,
+            944
+          ],
+          "local": [
+            -4.03,
+            95
+          ],
+          "depth": 23.67
+        },
+        "nearSole": {
+          "parent": "nearAnkle",
+          "xy": [
+            293.31,
+            980
+          ],
+          "local": [
+            13.98,
+            36
+          ],
+          "depth": 37.66
+        }
+      },
+      "layers": [
+        {
+          "name": "farArm",
+          "overlay": false,
+          "pivot": "farShoulder",
+          "tip": "farElbow",
+          "uv": [
+            2,
+            2,
+            50,
+            81
+          ],
+          "origin": [
+            320,
+            640
+          ],
+          "localPivot": [
+            19.42,
+            15
+          ],
+          "bounds": [
+            321,
+            641,
+            48,
+            79
+          ]
+        },
+        {
+          "name": "farSleeve",
+          "overlay": true,
+          "pivot": "farShoulder",
+          "tip": "farElbow",
+          "uv": [
+            55,
+            2,
+            54,
+            65
+          ],
+          "origin": [
+            317,
+            632
+          ],
+          "localPivot": [
+            22.42,
+            23
+          ],
+          "bounds": [
+            318,
+            633,
+            52,
+            63
+          ]
+        },
+        {
+          "name": "farForearm",
+          "overlay": false,
+          "pivot": "farElbow",
+          "tip": "farWrist",
+          "uv": [
+            112,
+            2,
+            47,
+            71
+          ],
+          "origin": [
+            341,
+            701
+          ],
+          "localPivot": [
+            14.61,
+            9
+          ],
+          "bounds": [
+            342,
+            702,
+            45,
+            69
+          ]
+        },
+        {
+          "name": "farHand",
+          "overlay": false,
+          "pivot": "farWrist",
+          "tip": "farGrip",
+          "uv": [
+            162,
+            2,
+            30,
+            45
+          ],
+          "origin": [
+            365,
+            761
+          ],
+          "localPivot": [
+            13.13,
+            6
+          ],
+          "bounds": [
+            366,
+            762,
+            28,
+            43
+          ]
+        },
+        {
+          "name": "farThigh",
+          "overlay": false,
+          "pivot": "farHip",
+          "tip": "farKnee",
+          "uv": [
+            195,
+            2,
+            58,
+            86
+          ],
+          "origin": [
+            296,
+            772
+          ],
+          "localPivot": [
+            28.92,
+            9
+          ],
+          "bounds": [
+            297,
+            773,
+            56,
+            84
+          ]
+        },
+        {
+          "name": "farShin",
+          "overlay": false,
+          "pivot": "farKnee",
+          "tip": "farAnkle",
+          "uv": [
+            256,
+            2,
+            51,
+            106
+          ],
+          "origin": [
+            301,
+            845
+          ],
+          "localPivot": [
+            26.2,
+            4
+          ],
+          "bounds": [
+            302,
+            846,
+            49,
+            104
+          ]
+        },
+        {
+          "name": "farFoot",
+          "overlay": false,
+          "pivot": "farAnkle",
+          "tip": "farSole",
+          "uv": [
+            310,
+            2,
+            68,
+            42
+          ],
+          "origin": [
+            308,
+            939
+          ],
+          "localPivot": [
+            18.67,
+            5
+          ],
+          "bounds": [
+            309,
+            940,
+            66,
+            40
+          ]
+        },
+        {
+          "name": "farShorts",
+          "overlay": false,
+          "pivot": "farHip",
+          "tip": "farKnee",
+          "uv": [
+            381,
+            2,
+            78,
+            59
+          ],
+          "origin": [
+            287,
+            763
+          ],
+          "localPivot": [
+            37.92,
+            18
+          ],
+          "bounds": [
+            288,
+            764,
+            76,
+            57
+          ]
+        },
+        {
+          "name": "nearThigh",
+          "overlay": false,
+          "pivot": "nearHip",
+          "tip": "nearKnee",
+          "uv": [
+            462,
+            2,
+            58,
+            86
+          ],
+          "origin": [
+            252,
+            772
+          ],
+          "localPivot": [
+            29.08,
+            9
+          ],
+          "bounds": [
+            253,
+            773,
+            56,
+            84
+          ]
+        },
+        {
+          "name": "nearShin",
+          "overlay": false,
+          "pivot": "nearKnee",
+          "tip": "nearAnkle",
+          "uv": [
+            523,
+            2,
+            51,
+            107
+          ],
+          "origin": [
+            256,
+            844
+          ],
+          "localPivot": [
+            27.36,
+            5
+          ],
+          "bounds": [
+            257,
+            845,
+            49,
+            105
+          ]
+        },
+        {
+          "name": "nearFoot",
+          "overlay": false,
+          "pivot": "nearAnkle",
+          "tip": "nearSole",
+          "uv": [
+            577,
+            2,
+            68,
+            42
+          ],
+          "origin": [
+            260,
+            939
+          ],
+          "localPivot": [
+            19.33,
+            5
+          ],
+          "bounds": [
+            261,
+            940,
+            66,
+            40
+          ]
+        },
+        {
+          "name": "nearShorts",
+          "overlay": false,
+          "pivot": "nearHip",
+          "tip": "nearKnee",
+          "uv": [
+            648,
+            2,
+            78,
+            59
+          ],
+          "origin": [
+            243,
+            763
+          ],
+          "localPivot": [
+            38.08,
+            18
+          ],
+          "bounds": [
+            244,
+            764,
+            76,
+            57
+          ]
+        },
+        {
+          "name": "pelvis",
+          "overlay": false,
+          "pivot": "root",
+          "tip": "waist",
+          "uv": [
+            729,
+            2,
+            111,
+            71
+          ],
+          "origin": [
+            248,
+            724
+          ],
+          "localPivot": [
+            55,
+            57
+          ],
+          "bounds": [
+            249,
+            725,
+            109,
+            69
+          ]
+        },
+        {
+          "name": "neck",
+          "overlay": false,
+          "pivot": "chest",
+          "tip": "neck",
+          "uv": [
+            843,
+            2,
+            64,
+            108
+          ],
+          "origin": [
+            271,
+            559
+          ],
+          "localPivot": [
+            32,
+            96
+          ],
+          "bounds": [
+            272,
+            560,
+            62,
+            106
+          ]
+        },
+        {
+          "name": "body",
+          "overlay": false,
+          "pivot": "waist",
+          "tip": "chest",
+          "uv": [
+            910,
+            2,
+            100,
+            100
+          ],
+          "origin": [
+            253,
+            640
+          ],
+          "localPivot": [
+            50,
+            93
+          ],
+          "bounds": [
+            254,
+            641,
+            98,
+            98
+          ]
+        },
+        {
+          "name": "shirt",
+          "overlay": true,
+          "pivot": "waist",
+          "tip": "chest",
+          "uv": [
+            1013,
+            2,
+            107,
+            101
+          ],
+          "origin": [
+            250,
+            640
+          ],
+          "localPivot": [
+            53,
+            93
+          ],
+          "bounds": [
+            251,
+            641,
+            105,
+            99
+          ]
+        },
+        {
+          "name": "nearArm",
+          "overlay": false,
+          "pivot": "nearShoulder",
+          "tip": "nearElbow",
+          "uv": [
+            1123,
+            2,
+            56,
+            81
+          ],
+          "origin": [
+            229,
+            640
+          ],
+          "localPivot": [
+            37.58,
+            15
+          ],
+          "bounds": [
+            230,
+            641,
+            54,
+            79
+          ]
+        },
+        {
+          "name": "nearSleeve",
+          "overlay": true,
+          "pivot": "nearShoulder",
+          "tip": "nearElbow",
+          "uv": [
+            2,
+            113,
+            57,
+            67
+          ],
+          "origin": [
+            232,
+            632
+          ],
+          "localPivot": [
+            34.58,
+            23
+          ],
+          "bounds": [
+            233,
+            633,
+            55,
+            65
+          ]
+        },
+        {
+          "name": "nearForearm",
+          "overlay": false,
+          "pivot": "nearElbow",
+          "tip": "nearWrist",
+          "uv": [
+            62,
+            113,
+            33,
+            68
+          ],
+          "origin": [
+            226,
+            703
+          ],
+          "localPivot": [
+            17.46,
+            7
+          ],
+          "bounds": [
+            227,
+            704,
+            31,
+            66
+          ]
+        },
+        {
+          "name": "nearHand",
+          "overlay": false,
+          "pivot": "nearWrist",
+          "tip": "nearGrip",
+          "uv": [
+            98,
+            113,
+            30,
+            44
+          ],
+          "origin": [
+            224,
+            762
+          ],
+          "localPivot": [
+            14.76,
+            5
+          ],
+          "bounds": [
+            225,
+            763,
+            28,
+            42
+          ]
+        },
+        {
+          "name": "head",
+          "overlay": false,
+          "pivot": "neck",
+          "tip": "crown",
+          "uv": [
+            131,
+            113,
+            214,
+            210
+          ],
+          "origin": [
+            196,
+            407
+          ],
+          "localPivot": [
+            107,
+            209
+          ],
+          "bounds": [
+            197,
+            408,
+            212,
+            208
+          ]
+        }
+      ]
+    },
+    "right": {
+      "bounds": [
+        198,
+        408,
+        210,
+        572
+      ],
+      "ratio": 2.75,
+      "bones": {
+        "root": {
+          "parent": null,
+          "xy": [
+            303,
+            781
+          ],
+          "local": [
+            303,
+            781
+          ],
+          "depth": 0
+        },
+        "waist": {
+          "parent": "root",
+          "xy": [
+            303,
+            733
+          ],
+          "local": [
+            0,
+            -48
+          ],
+          "depth": 0
+        },
+        "chest": {
+          "parent": "waist",
+          "xy": [
+            303,
+            655
+          ],
+          "local": [
+            0,
+            -78
+          ],
+          "depth": 0
+        },
+        "neck": {
+          "parent": "chest",
+          "xy": [
+            303,
+            616
+          ],
+          "local": [
+            0,
+            -39
+          ],
+          "depth": 0
+        },
+        "crown": {
+          "parent": "neck",
+          "xy": [
+            303,
+            408
+          ],
+          "local": [
+            0,
+            -208
+          ],
+          "depth": 0
+        },
+        "farShoulder": {
+          "parent": "chest",
+          "xy": [
+            303,
+            655
+          ],
+          "local": [
+            0,
+            0
+          ],
+          "depth": -51.5
+        },
+        "farElbow": {
+          "parent": "farShoulder",
+          "xy": [
+            298.1,
+            710
+          ],
+          "local": [
+            -4.9,
+            55
+          ],
+          "depth": -79.3
+        },
+        "farWrist": {
+          "parent": "farElbow",
+          "xy": [
+            310.7,
+            767
+          ],
+          "local": [
+            12.6,
+            57
+          ],
+          "depth": -98.55
+        },
+        "farGrip": {
+          "parent": "farWrist",
+          "xy": [
+            312.8,
+            786.25
+          ],
+          "local": [
+            2.1,
+            19.25
+          ],
+          "depth": -101.7
+        },
+        "farHip": {
+          "parent": "root",
+          "xy": [
+            303,
+            781
+          ],
+          "local": [
+            0,
+            0
+          ],
+          "depth": -31
+        },
+        "farKnee": {
+          "parent": "farHip",
+          "xy": [
+            306.22,
+            849
+          ],
+          "local": [
+            3.22,
+            68
+          ],
+          "depth": -31
+        },
+        "farAnkle": {
+          "parent": "farKnee",
+          "xy": [
+            303,
+            944
+          ],
+          "local": [
+            -3.22,
+            95
+          ],
+          "depth": -33.48
+        },
+        "farSole": {
+          "parent": "farAnkle",
+          "xy": [
+            322.78,
+            980
+          ],
+          "local": [
+            19.78,
+            36
+          ],
+          "depth": -33.48
+        },
+        "nearShoulder": {
+          "parent": "chest",
+          "xy": [
+            303,
+            655
+          ],
+          "local": [
+            0,
+            0
+          ],
+          "depth": 51.5
+        },
+        "nearElbow": {
+          "parent": "nearShoulder",
+          "xy": [
+            298.1,
+            710
+          ],
+          "local": [
+            -4.9,
+            55
+          ],
+          "depth": 79.3
+        },
+        "nearWrist": {
+          "parent": "nearElbow",
+          "xy": [
+            310.7,
+            767
+          ],
+          "local": [
+            12.6,
+            57
+          ],
+          "depth": 98.55
+        },
+        "nearGrip": {
+          "parent": "nearWrist",
+          "xy": [
+            312.8,
+            786.25
+          ],
+          "local": [
+            2.1,
+            19.25
+          ],
+          "depth": 101.7
+        },
+        "nearHip": {
+          "parent": "root",
+          "xy": [
+            303,
+            781
+          ],
+          "local": [
+            0,
+            0
+          ],
+          "depth": 31
+        },
+        "nearKnee": {
+          "parent": "nearHip",
+          "xy": [
+            306.22,
+            849
+          ],
+          "local": [
+            3.22,
+            68
+          ],
+          "depth": 31
+        },
+        "nearAnkle": {
+          "parent": "nearKnee",
+          "xy": [
+            303,
+            944
+          ],
+          "local": [
+            -3.22,
+            95
+          ],
+          "depth": 33.48
+        },
+        "nearSole": {
+          "parent": "nearAnkle",
+          "xy": [
+            322.78,
+            980
+          ],
+          "local": [
+            19.78,
+            36
+          ],
+          "depth": 33.48
+        }
+      },
+      "layers": [
+        {
+          "name": "farArm",
+          "overlay": false,
+          "pivot": "farShoulder",
+          "tip": "farElbow",
+          "uv": [
+            2,
+            2,
+            40,
+            81
+          ],
+          "origin": [
+            283,
+            640
+          ],
+          "localPivot": [
+            20,
+            15
+          ],
+          "bounds": [
+            284,
+            641,
+            38,
+            79
+          ]
+        },
+        {
+          "name": "farSleeve",
+          "overlay": true,
+          "pivot": "farShoulder",
+          "tip": "farElbow",
+          "uv": [
+            45,
+            2,
+            47,
+            62
+          ],
+          "origin": [
+            278,
+            632
+          ],
+          "localPivot": [
+            25,
+            23
+          ],
+          "bounds": [
+            279,
+            633,
+            45,
+            60
+          ]
+        },
+        {
+          "name": "farForearm",
+          "overlay": false,
+          "pivot": "farElbow",
+          "tip": "farWrist",
+          "uv": [
+            95,
+            2,
+            38,
+            69
+          ],
+          "origin": [
+            283,
+            702
+          ],
+          "localPivot": [
+            15.1,
+            8
+          ],
+          "bounds": [
+            284,
+            703,
+            36,
+            67
+          ]
+        },
+        {
+          "name": "farHand",
+          "overlay": false,
+          "pivot": "farWrist",
+          "tip": "farGrip",
+          "uv": [
+            136,
+            2,
+            30,
+            45
+          ],
+          "origin": [
+            296,
+            761
+          ],
+          "localPivot": [
+            14.7,
+            6
+          ],
+          "bounds": [
+            297,
+            762,
+            28,
+            43
+          ]
+        },
+        {
+          "name": "farThigh",
+          "overlay": false,
+          "pivot": "farHip",
+          "tip": "farKnee",
+          "uv": [
+            169,
+            2,
+            58,
+            86
+          ],
+          "origin": [
+            274,
+            772
+          ],
+          "localPivot": [
+            29,
+            9
+          ],
+          "bounds": [
+            275,
+            773,
+            56,
+            84
+          ]
+        },
+        {
+          "name": "farShin",
+          "overlay": false,
+          "pivot": "farKnee",
+          "tip": "farAnkle",
+          "uv": [
+            230,
+            2,
+            50,
+            107
+          ],
+          "origin": [
+            280,
+            844
+          ],
+          "localPivot": [
+            26.22,
+            5
+          ],
+          "bounds": [
+            281,
+            845,
+            48,
+            105
+          ]
+        },
+        {
+          "name": "farFoot",
+          "overlay": false,
+          "pivot": "farAnkle",
+          "tip": "farSole",
+          "uv": [
+            283,
+            2,
+            79,
+            42
+          ],
+          "origin": [
+            284,
+            939
+          ],
+          "localPivot": [
+            19,
+            5
+          ],
+          "bounds": [
+            285,
+            940,
+            77,
+            40
+          ]
+        },
+        {
+          "name": "farShorts",
+          "overlay": false,
+          "pivot": "farHip",
+          "tip": "farKnee",
+          "uv": [
+            365,
+            2,
+            87,
+            61
+          ],
+          "origin": [
+            261,
+            762
+          ],
+          "localPivot": [
+            42,
+            19
+          ],
+          "bounds": [
+            262,
+            763,
+            85,
+            59
+          ]
+        },
+        {
+          "name": "nearThigh",
+          "overlay": false,
+          "pivot": "nearHip",
+          "tip": "nearKnee",
+          "uv": [
+            455,
+            2,
+            58,
+            86
+          ],
+          "origin": [
+            274,
+            772
+          ],
+          "localPivot": [
+            29,
+            9
+          ],
+          "bounds": [
+            275,
+            773,
+            56,
+            84
+          ]
+        },
+        {
+          "name": "nearShin",
+          "overlay": false,
+          "pivot": "nearKnee",
+          "tip": "nearAnkle",
+          "uv": [
+            516,
+            2,
+            50,
+            107
+          ],
+          "origin": [
+            280,
+            844
+          ],
+          "localPivot": [
+            26.22,
+            5
+          ],
+          "bounds": [
+            281,
+            845,
+            48,
+            105
+          ]
+        },
+        {
+          "name": "nearFoot",
+          "overlay": false,
+          "pivot": "nearAnkle",
+          "tip": "nearSole",
+          "uv": [
+            569,
+            2,
+            79,
+            42
+          ],
+          "origin": [
+            284,
+            939
+          ],
+          "localPivot": [
+            19,
+            5
+          ],
+          "bounds": [
+            285,
+            940,
+            77,
+            40
+          ]
+        },
+        {
+          "name": "nearShorts",
+          "overlay": false,
+          "pivot": "nearHip",
+          "tip": "nearKnee",
+          "uv": [
+            651,
+            2,
+            87,
+            61
+          ],
+          "origin": [
+            261,
+            762
+          ],
+          "localPivot": [
+            42,
+            19
+          ],
+          "bounds": [
+            262,
+            763,
+            85,
+            59
+          ]
+        },
+        {
+          "name": "pelvis",
+          "overlay": false,
+          "pivot": "root",
+          "tip": "waist",
+          "uv": [
+            741,
+            2,
+            88,
+            71
+          ],
+          "origin": [
+            259,
+            724
+          ],
+          "localPivot": [
+            44,
+            57
+          ],
+          "bounds": [
+            260,
+            725,
+            86,
+            69
+          ]
+        },
+        {
+          "name": "neck",
+          "overlay": false,
+          "pivot": "chest",
+          "tip": "neck",
+          "uv": [
+            832,
+            2,
+            64,
+            108
+          ],
+          "origin": [
+            271,
+            559
+          ],
+          "localPivot": [
+            32,
+            96
+          ],
+          "bounds": [
+            272,
+            560,
+            62,
+            106
+          ]
+        },
+        {
+          "name": "body",
+          "overlay": false,
+          "pivot": "waist",
+          "tip": "chest",
+          "uv": [
+            899,
+            2,
+            88,
+            100
+          ],
+          "origin": [
+            259,
+            640
+          ],
+          "localPivot": [
+            44,
+            93
+          ],
+          "bounds": [
+            260,
+            641,
+            86,
+            98
+          ]
+        },
+        {
+          "name": "shirt",
+          "overlay": true,
+          "pivot": "waist",
+          "tip": "chest",
+          "uv": [
+            990,
+            2,
+            95,
+            102
+          ],
+          "origin": [
+            256,
+            639
+          ],
+          "localPivot": [
+            47,
+            94
+          ],
+          "bounds": [
+            257,
+            640,
+            93,
+            100
+          ]
+        },
+        {
+          "name": "nearArm",
+          "overlay": false,
+          "pivot": "nearShoulder",
+          "tip": "nearElbow",
+          "uv": [
+            1088,
+            2,
+            40,
+            81
+          ],
+          "origin": [
+            283,
+            640
+          ],
+          "localPivot": [
+            20,
+            15
+          ],
+          "bounds": [
+            284,
+            641,
+            38,
+            79
+          ]
+        },
+        {
+          "name": "nearSleeve",
+          "overlay": true,
+          "pivot": "nearShoulder",
+          "tip": "nearElbow",
+          "uv": [
+            1131,
+            2,
+            47,
+            62
+          ],
+          "origin": [
+            278,
+            632
+          ],
+          "localPivot": [
+            25,
+            23
+          ],
+          "bounds": [
+            279,
+            633,
+            45,
+            60
+          ]
+        },
+        {
+          "name": "nearForearm",
+          "overlay": false,
+          "pivot": "nearElbow",
+          "tip": "nearWrist",
+          "uv": [
+            2,
+            113,
+            38,
+            69
+          ],
+          "origin": [
+            283,
+            702
+          ],
+          "localPivot": [
+            15.1,
+            8
+          ],
+          "bounds": [
+            284,
+            703,
+            36,
+            67
+          ]
+        },
+        {
+          "name": "nearHand",
+          "overlay": false,
+          "pivot": "nearWrist",
+          "tip": "nearGrip",
+          "uv": [
+            43,
+            113,
+            30,
+            45
+          ],
+          "origin": [
+            298,
+            761
+          ],
+          "localPivot": [
+            12.7,
+            6
+          ],
+          "bounds": [
+            299,
+            762,
+            28,
+            43
+          ]
+        },
+        {
+          "name": "head",
+          "overlay": false,
+          "pivot": "neck",
+          "tip": "crown",
+          "uv": [
+            76,
+            113,
+            212,
+            210
+          ],
+          "origin": [
+            197,
+            407
+          ],
+          "localPivot": [
+            106,
+            209
+          ],
+          "bounds": [
+            198,
+            408,
+            210,
+            208
+          ]
+        }
+      ]
+    },
+    "ne": {
+      "bounds": [
+        197,
+        408,
+        212,
+        572
+      ],
+      "ratio": 2.75,
+      "bones": {
+        "root": {
+          "parent": null,
+          "xy": [
+            303,
+            781
+          ],
+          "local": [
+            303,
+            781
+          ],
+          "depth": 0
+        },
+        "waist": {
+          "parent": "root",
+          "xy": [
+            303,
+            733
+          ],
+          "local": [
+            0,
+            -48
+          ],
+          "depth": 0
+        },
+        "chest": {
+          "parent": "waist",
+          "xy": [
+            303,
+            655
+          ],
+          "local": [
+            0,
+            -78
+          ],
+          "depth": 0
+        },
+        "neck": {
+          "parent": "chest",
+          "xy": [
+            303,
+            616
+          ],
+          "local": [
+            0,
+            -39
+          ],
+          "depth": 0
+        },
+        "crown": {
+          "parent": "neck",
+          "xy": [
+            303,
+            408
+          ],
+          "local": [
+            0,
+            -208
+          ],
+          "depth": 0
+        },
+        "farShoulder": {
+          "parent": "chest",
+          "xy": [
+            266.58,
+            655
+          ],
+          "local": [
+            -36.42,
+            0
+          ],
+          "depth": -36.42
+        },
+        "farElbow": {
+          "parent": "farShoulder",
+          "xy": [
+            243.46,
+            710
+          ],
+          "local": [
+            -23.12,
+            55
+          ],
+          "depth": -52.61
+        },
+        "farWrist": {
+          "parent": "farElbow",
+          "xy": [
+            238.76,
+            767
+          ],
+          "local": [
+            -4.7,
+            57
+          ],
+          "depth": -75.13
+        },
+        "farGrip": {
+          "parent": "farWrist",
+          "xy": [
+            238.02,
+            786.25
+          ],
+          "local": [
+            -0.74,
+            19.25
+          ],
+          "depth": -78.84
+        },
+        "farHip": {
+          "parent": "root",
+          "xy": [
+            281.08,
+            781
+          ],
+          "local": [
+            -21.92,
+            0
+          ],
+          "depth": -21.92
+        },
+        "farKnee": {
+          "parent": "farHip",
+          "xy": [
+            283.36,
+            849
+          ],
+          "local": [
+            2.28,
+            68
+          ],
+          "depth": -24.2
+        },
+        "farAnkle": {
+          "parent": "farKnee",
+          "xy": [
+            279.33,
+            944
+          ],
+          "local": [
+            -4.03,
+            95
+          ],
+          "depth": -23.67
+        },
+        "farSole": {
+          "parent": "farAnkle",
+          "xy": [
+            293.31,
+            980
+          ],
+          "local": [
+            13.98,
+            36
+          ],
+          "depth": -37.66
+        },
+        "nearShoulder": {
+          "parent": "chest",
+          "xy": [
+            339.42,
+            655
+          ],
+          "local": [
+            36.42,
+            0
+          ],
+          "depth": 36.42
+        },
+        "nearElbow": {
+          "parent": "nearShoulder",
+          "xy": [
+            355.61,
+            710
+          ],
+          "local": [
+            16.19,
+            55
+          ],
+          "depth": 59.54
+        },
+        "nearWrist": {
+          "parent": "nearElbow",
+          "xy": [
+            378.13,
+            767
+          ],
+          "local": [
+            22.52,
+            57
+          ],
+          "depth": 64.24
+        },
+        "nearGrip": {
+          "parent": "nearWrist",
+          "xy": [
+            381.84,
+            786.25
+          ],
+          "local": [
+            3.71,
+            19.25
+          ],
+          "depth": 64.98
+        },
+        "nearHip": {
+          "parent": "root",
+          "xy": [
+            324.92,
+            781
+          ],
+          "local": [
+            21.92,
+            0
+          ],
+          "depth": 21.92
+        },
+        "nearKnee": {
+          "parent": "nearHip",
+          "xy": [
+            327.2,
+            849
+          ],
+          "local": [
+            2.28,
+            68
+          ],
+          "depth": 19.64
+        },
+        "nearAnkle": {
+          "parent": "nearKnee",
+          "xy": [
+            326.67,
+            944
+          ],
+          "local": [
+            -0.53,
+            95
+          ],
+          "depth": 23.67
+        },
+        "nearSole": {
+          "parent": "nearAnkle",
+          "xy": [
+            340.66,
+            980
+          ],
+          "local": [
+            13.99,
+            36
+          ],
+          "depth": 9.69
+        }
+      },
+      "layers": [
+        {
+          "name": "farArm",
+          "overlay": false,
+          "pivot": "farShoulder",
+          "tip": "farElbow",
+          "uv": [
+            2,
+            2,
+            56,
+            81
+          ],
+          "origin": [
+            229,
+            640
+          ],
+          "localPivot": [
+            37.58,
+            15
+          ],
+          "bounds": [
+            230,
+            641,
+            54,
+            79
+          ]
+        },
+        {
+          "name": "farSleeve",
+          "overlay": true,
+          "pivot": "farShoulder",
+          "tip": "farElbow",
+          "uv": [
+            61,
+            2,
+            57,
+            67
+          ],
+          "origin": [
+            232,
+            632
+          ],
+          "localPivot": [
+            34.58,
+            23
+          ],
+          "bounds": [
+            233,
+            633,
+            55,
+            65
+          ]
+        },
+        {
+          "name": "farForearm",
+          "overlay": false,
+          "pivot": "farElbow",
+          "tip": "farWrist",
+          "uv": [
+            121,
+            2,
+            33,
+            68
+          ],
+          "origin": [
+            226,
+            703
+          ],
+          "localPivot": [
+            17.46,
+            7
+          ],
+          "bounds": [
+            227,
+            704,
+            31,
+            66
+          ]
+        },
+        {
+          "name": "farHand",
+          "overlay": false,
+          "pivot": "farWrist",
+          "tip": "farGrip",
+          "uv": [
+            157,
+            2,
+            30,
+            44
+          ],
+          "origin": [
+            224,
+            762
+          ],
+          "localPivot": [
+            14.76,
+            5
+          ],
+          "bounds": [
+            225,
+            763,
+            28,
+            42
+          ]
+        },
+        {
+          "name": "farThigh",
+          "overlay": false,
+          "pivot": "farHip",
+          "tip": "farKnee",
+          "uv": [
+            190,
+            2,
+            58,
+            86
+          ],
+          "origin": [
+            252,
+            772
+          ],
+          "localPivot": [
+            29.08,
+            9
+          ],
+          "bounds": [
+            253,
+            773,
+            56,
+            84
+          ]
+        },
+        {
+          "name": "farShin",
+          "overlay": false,
+          "pivot": "farKnee",
+          "tip": "farAnkle",
+          "uv": [
+            251,
+            2,
+            51,
+            107
+          ],
+          "origin": [
+            256,
+            844
+          ],
+          "localPivot": [
+            27.36,
+            5
+          ],
+          "bounds": [
+            257,
+            845,
+            49,
+            105
+          ]
+        },
+        {
+          "name": "farFoot",
+          "overlay": false,
+          "pivot": "farAnkle",
+          "tip": "farSole",
+          "uv": [
+            305,
+            2,
+            68,
+            42
+          ],
+          "origin": [
+            260,
+            939
+          ],
+          "localPivot": [
+            19.33,
+            5
+          ],
+          "bounds": [
+            261,
+            940,
+            66,
+            40
+          ]
+        },
+        {
+          "name": "farShorts",
+          "overlay": false,
+          "pivot": "farHip",
+          "tip": "farKnee",
+          "uv": [
+            376,
+            2,
+            78,
+            59
+          ],
+          "origin": [
+            243,
+            763
+          ],
+          "localPivot": [
+            38.08,
+            18
+          ],
+          "bounds": [
+            244,
+            764,
+            76,
+            57
+          ]
+        },
+        {
+          "name": "nearThigh",
+          "overlay": false,
+          "pivot": "nearHip",
+          "tip": "nearKnee",
+          "uv": [
+            457,
+            2,
+            58,
+            86
+          ],
+          "origin": [
+            296,
+            772
+          ],
+          "localPivot": [
+            28.92,
+            9
+          ],
+          "bounds": [
+            297,
+            773,
+            56,
+            84
+          ]
+        },
+        {
+          "name": "nearShin",
+          "overlay": false,
+          "pivot": "nearKnee",
+          "tip": "nearAnkle",
+          "uv": [
+            518,
+            2,
+            51,
+            106
+          ],
+          "origin": [
+            301,
+            845
+          ],
+          "localPivot": [
+            26.2,
+            4
+          ],
+          "bounds": [
+            302,
+            846,
+            49,
+            104
+          ]
+        },
+        {
+          "name": "nearFoot",
+          "overlay": false,
+          "pivot": "nearAnkle",
+          "tip": "nearSole",
+          "uv": [
+            572,
+            2,
+            68,
+            42
+          ],
+          "origin": [
+            308,
+            939
+          ],
+          "localPivot": [
+            18.67,
+            5
+          ],
+          "bounds": [
+            309,
+            940,
+            66,
+            40
+          ]
+        },
+        {
+          "name": "nearShorts",
+          "overlay": false,
+          "pivot": "nearHip",
+          "tip": "nearKnee",
+          "uv": [
+            643,
+            2,
+            78,
+            59
+          ],
+          "origin": [
+            287,
+            763
+          ],
+          "localPivot": [
+            37.92,
+            18
+          ],
+          "bounds": [
+            288,
+            764,
+            76,
+            57
+          ]
+        },
+        {
+          "name": "pelvis",
+          "overlay": false,
+          "pivot": "root",
+          "tip": "waist",
+          "uv": [
+            724,
+            2,
+            111,
+            71
+          ],
+          "origin": [
+            248,
+            724
+          ],
+          "localPivot": [
+            55,
+            57
+          ],
+          "bounds": [
+            249,
+            725,
+            109,
+            69
+          ]
+        },
+        {
+          "name": "neck",
+          "overlay": false,
+          "pivot": "chest",
+          "tip": "neck",
+          "uv": [
+            838,
+            2,
+            64,
+            108
+          ],
+          "origin": [
+            271,
+            559
+          ],
+          "localPivot": [
+            32,
+            96
+          ],
+          "bounds": [
+            272,
+            560,
+            62,
+            106
+          ]
+        },
+        {
+          "name": "body",
+          "overlay": false,
+          "pivot": "waist",
+          "tip": "chest",
+          "uv": [
+            905,
+            2,
+            100,
+            100
+          ],
+          "origin": [
+            253,
+            640
+          ],
+          "localPivot": [
+            50,
+            93
+          ],
+          "bounds": [
+            254,
+            641,
+            98,
+            98
+          ]
+        },
+        {
+          "name": "shirt",
+          "overlay": true,
+          "pivot": "waist",
+          "tip": "chest",
+          "uv": [
+            1008,
+            2,
+            107,
+            101
+          ],
+          "origin": [
+            250,
+            640
+          ],
+          "localPivot": [
+            53,
+            93
+          ],
+          "bounds": [
+            251,
+            641,
+            105,
+            99
+          ]
+        },
+        {
+          "name": "nearArm",
+          "overlay": false,
+          "pivot": "nearShoulder",
+          "tip": "nearElbow",
+          "uv": [
+            1118,
+            2,
+            50,
+            81
+          ],
+          "origin": [
+            320,
+            640
+          ],
+          "localPivot": [
+            19.42,
+            15
+          ],
+          "bounds": [
+            321,
+            641,
+            48,
+            79
+          ]
+        },
+        {
+          "name": "nearSleeve",
+          "overlay": true,
+          "pivot": "nearShoulder",
+          "tip": "nearElbow",
+          "uv": [
+            2,
+            113,
+            54,
+            65
+          ],
+          "origin": [
+            317,
+            632
+          ],
+          "localPivot": [
+            22.42,
+            23
+          ],
+          "bounds": [
+            318,
+            633,
+            52,
+            63
+          ]
+        },
+        {
+          "name": "nearForearm",
+          "overlay": false,
+          "pivot": "nearElbow",
+          "tip": "nearWrist",
+          "uv": [
+            59,
+            113,
+            47,
+            71
+          ],
+          "origin": [
+            341,
+            701
+          ],
+          "localPivot": [
+            14.61,
+            9
+          ],
+          "bounds": [
+            342,
+            702,
+            45,
+            69
+          ]
+        },
+        {
+          "name": "nearHand",
+          "overlay": false,
+          "pivot": "nearWrist",
+          "tip": "nearGrip",
+          "uv": [
+            109,
+            113,
+            30,
+            45
+          ],
+          "origin": [
+            365,
+            761
+          ],
+          "localPivot": [
+            13.13,
+            6
+          ],
+          "bounds": [
+            366,
+            762,
+            28,
+            43
+          ]
+        },
+        {
+          "name": "head",
+          "overlay": false,
+          "pivot": "neck",
+          "tip": "crown",
+          "uv": [
+            142,
+            113,
+            214,
+            210
+          ],
+          "origin": [
+            196,
+            407
+          ],
+          "localPivot": [
+            107,
+            209
+          ],
+          "bounds": [
+            197,
+            408,
+            212,
+            208
+          ]
+        }
+      ]
+    },
+    "up": {
+      "bounds": [
+        189,
+        408,
+        228,
+        572
+      ],
+      "ratio": 2.75,
+      "bones": {
+        "root": {
+          "parent": null,
+          "xy": [
+            303,
+            781
+          ],
+          "local": [
+            303,
+            781
+          ],
+          "depth": 0
+        },
+        "waist": {
+          "parent": "root",
+          "xy": [
+            303,
+            733
+          ],
+          "local": [
+            0,
+            -48
+          ],
+          "depth": 0
+        },
+        "chest": {
+          "parent": "waist",
+          "xy": [
+            303,
+            655
+          ],
+          "local": [
+            0,
+            -78
+          ],
+          "depth": 0
+        },
+        "neck": {
+          "parent": "chest",
+          "xy": [
+            303,
+            616
+          ],
+          "local": [
+            0,
+            -39
+          ],
+          "depth": 0
+        },
+        "crown": {
+          "parent": "neck",
+          "xy": [
+            303,
+            408
+          ],
+          "local": [
+            0,
+            -208
+          ],
+          "depth": 0
+        },
+        "farShoulder": {
+          "parent": "chest",
+          "xy": [
+            251.5,
+            655
+          ],
+          "local": [
+            -51.5,
+            0
+          ],
+          "depth": 0
+        },
+        "farElbow": {
+          "parent": "farShoulder",
+          "xy": [
+            223.7,
+            710
+          ],
+          "local": [
+            -27.8,
+            55
+          ],
+          "depth": 4.9
+        },
+        "farWrist": {
+          "parent": "farElbow",
+          "xy": [
+            204.45,
+            767
+          ],
+          "local": [
+            -19.25,
+            57
+          ],
+          "depth": -7.7
+        },
+        "farGrip": {
+          "parent": "farWrist",
+          "xy": [
+            201.3,
+            786.25
+          ],
+          "local": [
+            -3.15,
+            19.25
+          ],
+          "depth": -9.8
+        },
+        "farHip": {
+          "parent": "root",
+          "xy": [
+            272,
+            781
+          ],
+          "local": [
+            -31,
+            0
+          ],
+          "depth": 0
+        },
+        "farKnee": {
+          "parent": "farHip",
+          "xy": [
+            272,
+            849
+          ],
+          "local": [
+            0,
+            68
+          ],
+          "depth": -3.22
+        },
+        "farAnkle": {
+          "parent": "farKnee",
+          "xy": [
+            269.52,
+            944
+          ],
+          "local": [
+            -2.48,
+            95
+          ],
+          "depth": 0
+        },
+        "farSole": {
+          "parent": "farAnkle",
+          "xy": [
+            269.52,
+            980
+          ],
+          "local": [
+            0,
+            36
+          ],
+          "depth": -19.78
+        },
+        "nearShoulder": {
+          "parent": "chest",
+          "xy": [
+            354.5,
+            655
+          ],
+          "local": [
+            51.5,
+            0
+          ],
+          "depth": 0
+        },
+        "nearElbow": {
+          "parent": "nearShoulder",
+          "xy": [
+            382.3,
+            710
+          ],
+          "local": [
+            27.8,
+            55
+          ],
+          "depth": 4.9
+        },
+        "nearWrist": {
+          "parent": "nearElbow",
+          "xy": [
+            401.55,
+            767
+          ],
+          "local": [
+            19.25,
+            57
+          ],
+          "depth": -7.7
+        },
+        "nearGrip": {
+          "parent": "nearWrist",
+          "xy": [
+            404.7,
+            786.25
+          ],
+          "local": [
+            3.15,
+            19.25
+          ],
+          "depth": -9.8
+        },
+        "nearHip": {
+          "parent": "root",
+          "xy": [
+            334,
+            781
+          ],
+          "local": [
+            31,
+            0
+          ],
+          "depth": 0
+        },
+        "nearKnee": {
+          "parent": "nearHip",
+          "xy": [
+            334,
+            849
+          ],
+          "local": [
+            0,
+            68
+          ],
+          "depth": -3.22
+        },
+        "nearAnkle": {
+          "parent": "nearKnee",
+          "xy": [
+            336.48,
+            944
+          ],
+          "local": [
+            2.48,
+            95
+          ],
+          "depth": 0
+        },
+        "nearSole": {
+          "parent": "nearAnkle",
+          "xy": [
+            336.48,
+            980
+          ],
+          "local": [
+            0,
+            36
+          ],
+          "depth": -19.78
+        }
+      },
+      "layers": [
+        {
+          "name": "farThigh",
+          "overlay": false,
+          "pivot": "farHip",
+          "tip": "farKnee",
+          "uv": [
+            2,
+            2,
+            58,
+            85
+          ],
+          "origin": [
+            243,
+            773
+          ],
+          "localPivot": [
+            29,
+            8
+          ],
+          "bounds": [
+            244,
+            774,
+            56,
+            83
+          ]
+        },
+        {
+          "name": "farShin",
+          "overlay": false,
+          "pivot": "farKnee",
+          "tip": "farAnkle",
+          "uv": [
+            63,
+            2,
+            50,
+            106
+          ],
+          "origin": [
+            246,
+            845
+          ],
+          "localPivot": [
+            26,
+            4
+          ],
+          "bounds": [
+            247,
+            846,
+            48,
+            104
+          ]
+        },
+        {
+          "name": "farFoot",
+          "overlay": false,
+          "pivot": "farAnkle",
+          "tip": "farSole",
+          "uv": [
+            116,
+            2,
+            43,
+            42
+          ],
+          "origin": [
+            248,
+            939
+          ],
+          "localPivot": [
+            21.52,
+            5
+          ],
+          "bounds": [
+            249,
+            940,
+            41,
+            40
+          ]
+        },
+        {
+          "name": "farShorts",
+          "overlay": false,
+          "pivot": "farHip",
+          "tip": "farKnee",
+          "uv": [
+            162,
+            2,
+            69,
+            59
+          ],
+          "origin": [
+            238,
+            763
+          ],
+          "localPivot": [
+            34,
+            18
+          ],
+          "bounds": [
+            239,
+            764,
+            67,
+            57
+          ]
+        },
+        {
+          "name": "nearThigh",
+          "overlay": false,
+          "pivot": "nearHip",
+          "tip": "nearKnee",
+          "uv": [
+            234,
+            2,
+            58,
+            85
+          ],
+          "origin": [
+            305,
+            773
+          ],
+          "localPivot": [
+            29,
+            8
+          ],
+          "bounds": [
+            306,
+            774,
+            56,
+            83
+          ]
+        },
+        {
+          "name": "nearShin",
+          "overlay": false,
+          "pivot": "nearKnee",
+          "tip": "nearAnkle",
+          "uv": [
+            295,
+            2,
+            51,
+            106
+          ],
+          "origin": [
+            309,
+            845
+          ],
+          "localPivot": [
+            25,
+            4
+          ],
+          "bounds": [
+            310,
+            846,
+            49,
+            104
+          ]
+        },
+        {
+          "name": "nearFoot",
+          "overlay": false,
+          "pivot": "nearAnkle",
+          "tip": "nearSole",
+          "uv": [
+            349,
+            2,
+            44,
+            42
+          ],
+          "origin": [
+            314,
+            939
+          ],
+          "localPivot": [
+            22.48,
+            5
+          ],
+          "bounds": [
+            315,
+            940,
+            42,
+            40
+          ]
+        },
+        {
+          "name": "nearShorts",
+          "overlay": false,
+          "pivot": "nearHip",
+          "tip": "nearKnee",
+          "uv": [
+            396,
+            2,
+            69,
+            59
+          ],
+          "origin": [
+            300,
+            763
+          ],
+          "localPivot": [
+            34,
+            18
+          ],
+          "bounds": [
+            301,
+            764,
+            67,
+            57
+          ]
+        },
+        {
+          "name": "pelvis",
+          "overlay": false,
+          "pivot": "root",
+          "tip": "waist",
+          "uv": [
+            468,
+            2,
+            130,
+            71
+          ],
+          "origin": [
+            238,
+            724
+          ],
+          "localPivot": [
+            65,
+            57
+          ],
+          "bounds": [
+            239,
+            725,
+            128,
+            69
+          ]
+        },
+        {
+          "name": "neck",
+          "overlay": false,
+          "pivot": "chest",
+          "tip": "neck",
+          "uv": [
+            601,
+            2,
+            64,
+            108
+          ],
+          "origin": [
+            271,
+            559
+          ],
+          "localPivot": [
+            32,
+            96
+          ],
+          "bounds": [
+            272,
+            560,
+            62,
+            106
+          ]
+        },
+        {
+          "name": "body",
+          "overlay": false,
+          "pivot": "waist",
+          "tip": "chest",
+          "uv": [
+            668,
+            2,
+            114,
+            100
+          ],
+          "origin": [
+            246,
+            640
+          ],
+          "localPivot": [
+            57,
+            93
+          ],
+          "bounds": [
+            247,
+            641,
+            112,
+            98
+          ]
+        },
+        {
+          "name": "shirt",
+          "overlay": true,
+          "pivot": "waist",
+          "tip": "chest",
+          "uv": [
+            785,
+            2,
+            117,
+            101
+          ],
+          "origin": [
+            245,
+            640
+          ],
+          "localPivot": [
+            58,
+            93
+          ],
+          "bounds": [
+            246,
+            641,
+            115,
+            99
+          ]
+        },
+        {
+          "name": "farArm",
+          "overlay": false,
+          "pivot": "farShoulder",
+          "tip": "farElbow",
+          "uv": [
+            905,
+            2,
+            59,
+            81
+          ],
+          "origin": [
+            210,
+            640
+          ],
+          "localPivot": [
+            41.5,
+            15
+          ],
+          "bounds": [
+            211,
+            641,
+            57,
+            79
+          ]
+        },
+        {
+          "name": "farSleeve",
+          "overlay": true,
+          "pivot": "farShoulder",
+          "tip": "farElbow",
+          "uv": [
+            967,
+            2,
+            60,
+            68
+          ],
+          "origin": [
+            214,
+            632
+          ],
+          "localPivot": [
+            37.5,
+            23
+          ],
+          "bounds": [
+            215,
+            633,
+            58,
+            66
+          ]
+        },
+        {
+          "name": "farForearm",
+          "overlay": false,
+          "pivot": "farElbow",
+          "tip": "farWrist",
+          "uv": [
+            1030,
+            2,
+            44,
+            71
+          ],
+          "origin": [
+            194,
+            701
+          ],
+          "localPivot": [
+            29.7,
+            9
+          ],
+          "bounds": [
+            195,
+            702,
+            42,
+            69
+          ]
+        },
+        {
+          "name": "farHand",
+          "overlay": false,
+          "pivot": "farWrist",
+          "tip": "farGrip",
+          "uv": [
+            1077,
+            2,
+            30,
+            45
+          ],
+          "origin": [
+            188,
+            761
+          ],
+          "localPivot": [
+            16.45,
+            6
+          ],
+          "bounds": [
+            189,
+            762,
+            28,
+            43
+          ]
+        },
+        {
+          "name": "nearArm",
+          "overlay": false,
+          "pivot": "nearShoulder",
+          "tip": "nearElbow",
+          "uv": [
+            1110,
+            2,
+            59,
+            81
+          ],
+          "origin": [
+            337,
+            640
+          ],
+          "localPivot": [
+            17.5,
+            15
+          ],
+          "bounds": [
+            338,
+            641,
+            57,
+            79
+          ]
+        },
+        {
+          "name": "nearSleeve",
+          "overlay": true,
+          "pivot": "nearShoulder",
+          "tip": "nearElbow",
+          "uv": [
+            2,
+            113,
+            60,
+            68
+          ],
+          "origin": [
+            332,
+            632
+          ],
+          "localPivot": [
+            22.5,
+            23
+          ],
+          "bounds": [
+            333,
+            633,
+            58,
+            66
+          ]
+        },
+        {
+          "name": "nearForearm",
+          "overlay": false,
+          "pivot": "nearElbow",
+          "tip": "nearWrist",
+          "uv": [
+            65,
+            113,
+            44,
+            71
+          ],
+          "origin": [
+            368,
+            701
+          ],
+          "localPivot": [
+            14.3,
+            9
+          ],
+          "bounds": [
+            369,
+            702,
+            42,
+            69
+          ]
+        },
+        {
+          "name": "nearHand",
+          "overlay": false,
+          "pivot": "nearWrist",
+          "tip": "nearGrip",
+          "uv": [
+            112,
+            113,
+            30,
+            45
+          ],
+          "origin": [
+            388,
+            761
+          ],
+          "localPivot": [
+            13.55,
+            6
+          ],
+          "bounds": [
+            389,
+            762,
+            28,
+            43
+          ]
+        },
+        {
+          "name": "head",
+          "overlay": false,
+          "pivot": "neck",
+          "tip": "crown",
+          "uv": [
+            145,
+            113,
+            215,
+            210
+          ],
+          "origin": [
+            196,
+            407
+          ],
+          "localPivot": [
+            107,
+            209
+          ],
+          "bounds": [
+            197,
+            408,
+            213,
+            208
+          ]
+        }
+      ]
+    }
+  }
+}

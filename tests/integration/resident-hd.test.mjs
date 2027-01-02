@@ -28,11 +28,11 @@ try {
   else globalThis.document=previous;
 }
 const legacy = { width:2048, height:2048 };
-const sheets = {cast:legacy,walk:legacy,skins:[,,skin],production:legacy,assembly};
+const sheets = {cast:legacy,walk:legacy,skins:[,,skin],assembly};
 const sample = (pose, assets=sheets) => sampleActorRig(assets,2,
   {dir:'down',phase:0,stride:.25,time:.25,moving:false,...pose},{x:0,y:0},1).live;
 
-test('米拉八向使用五组高清分件，正面行走沿用同一高清比例，左右镜像，裙摆跟随动作',()=>{
+test('无标定图集时米拉八向使用五组高清分件，正面行走沿用同一高清比例，左右镜像，裙摆跟随动作',()=>{
   const views=new Set();
   for(let i=0;i<8;i++){
     const aimAngle=i*Math.PI/4;
@@ -89,7 +89,7 @@ test('格伦使用壮硕体型，八向跑步含五个原始视角',async()=>{
     const rig=sampleActorRig({...sheets,skins:[,,,,skin]},4,
       {dir:'down',phase:0,stride:.25,time:.25,moving:true,sprint:true,aimAngle:i*Math.PI/4},{x:0,y:0},1);
     const head=rig.live.layers.find(l=>l.name==='head');
-    assert.equal(head.source,assembly.bases.male.source);
+    assert.equal(head.source,assembly.items.down.face[assembly.cast.geln.slots.face].head.source);
     textures.add(head.part.x+','+head.part.y);
     assert.equal(head.scaleX<0,i>=3&&i<=5);
   }
@@ -160,4 +160,38 @@ test('米拉正面跑步换脚时后肘外展，肩线交替侧倾且视线稳�
     assert(sign*pose.body.r< -2);
   }
   assert(poses.every(p=>Math.abs(p.head.r)<1.5));
+});
+
+test('四套标定居民在正式图集走八向，换发保留身体，卸鞋回到逐槽绑定', async () => {
+  const production = await image('actors/production.webp');
+  const assets = { assembly, production, skins: bindResidentLibrary(skin) };
+  for (const [cell, id, body] of [[2,'mira','female'],[6,'rosa','tall'],[4,'geln','sturdy'],[22,'town_child','child']]) {
+    const actor = assembly.cells[cell];
+    assert.equal(actor.id,id);
+    assert.equal(actor.body,body);
+    const draw = (pose,slots=actor.slots) => sampleActorRig(
+      {...assets,assembly:withRecipe(assembly,cell,{...actor,slots})},cell,
+      {dir:'down',moving:false,stride:.23,phase:0,time:.2,...pose},{x:0,y:0},1
+    ).live.layers;
+    for(const action of ['idle','walk','run']){
+      const heads=new Set();
+      for(let i=0;i<8;i++){
+        const layers=draw({aimAngle:i*Math.PI/4,moving:action!=='idle',sprint:action==='run'});
+        assert(layers.every(l=>l.source===production),id+'/'+action+'/'+i);
+        const head=layers.find(l=>l.name==='head');
+        heads.add([head.part.x,head.part.y].join());
+        assert.equal(head.scaleX<0,i>=3&&i<=5);
+        for(const name of ['body','nearHand','farHand'])assert(layers.some(l=>l.name===name),id+'/'+i+'/'+name);
+        // F0 embeds its neck in the torso on the oblique and rear views.
+        if(body!=='female'||i===2)assert(layers.some(l=>l.name==='neck'));
+      }
+      assert.equal(heads.size,5);
+    }
+    const changed=draw({},{...actor.slots,hair:'navy',hat:'none'});
+    assert.equal(changed.find(l=>l.name==='body').source,production);
+    assert.equal(changed.find(l=>l.name==='hair').source,assembly.items.down.hair.navy.head.source);
+    const removed=draw({},{...actor.slots,shoes:'none'});
+    assert(!removed.some(l=>l.source===production));
+    assert(draw({}).every(l=>l.source===production));
+  }
 });

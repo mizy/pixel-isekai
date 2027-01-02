@@ -144,13 +144,13 @@ export function sampleActorRig(
         : undefined);
   const recipe=tracked?undefined:sheets.assembly?.cells[id===1?0:id];
   const anchors=id<2?original?.layers:undefined;
-  if(recipe&&!pose.wardrobe&&(pose.clothing||id===1)){
-    const coat=pose.clothing?.coat??(id===1?'silver':undefined);
+  if(recipe&&!pose.wardrobe&&pose.clothing){
+    const coat=pose.clothing.coat;
     const legs=pose.clothing?.trousers;
     pose={...pose,wardrobe:[coat&&coat+'-coat',legs&&legs+'-trousers']};
   }
   const assembled=recipe&&sheets.assembly&&skin
-    ? costumeLayers(sheets.assembly,recipe,pose,origin,frame.w*scale,anchors):undefined;
+    ? costumeLayers(sheets.assembly,recipe,pose,origin,frame.w*scale,anchors,undefined,sheets.production):undefined;
   const rig=assembled&&skin?(original??articulateHumanoid(skin,pose,origin,frame.w*scale)):undefined;
   const base=assembled&&rig?dressRig(rig,assembled):original;
   const grip=airborneGrip(pose);

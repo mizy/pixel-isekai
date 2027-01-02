@@ -1,0 +1,377 @@
+{
+  "id": "mira.female.down.idle.v1",
+  "view": "down",
+  "canvas": [
+    600,
+    1024
+  ],
+  "threshold": 128,
+  "crown": 161,
+  "chin": 395,
+  "sole": 980,
+  "headHeight": 234,
+  "ratio": 3.5,
+  "assembledSha256": "f9e51c1e882d9ae56eaacd82969ea8ab945a092b949b2432152e5392419f129a",
+  "layers": [
+    {
+      "id": "back",
+      "slot": "hair",
+      "file": "back.png",
+      "transform": [
+        303,
+        161,
+        344,
+        268,
+        0
+      ],
+      "rgbaSha256": "ef145fa7bae48c0d7bf54ed42c71da8b72126eaf9d2644e0188b8fa95a14cbf0",
+      "bounds": [
+        131,
+        161,
+        343,
+        268
+      ],
+      "area": 66937,
+      "headUnits": [
+        1.4658,
+        1.1453
+      ]
+    },
+    {
+      "id": "far",
+      "slot": "shoes",
+      "file": "far.png",
+      "transform": [
+        246,
+        729,
+        105,
+        76,
+        0
+      ],
+      "rgbaSha256": "df148615d258a682b90ae9ff5152b72bb85c87c94288bf5d686937b2ddf9b2a7",
+      "bounds": [
+        208,
+        729,
+        86,
+        76
+      ],
+      "area": 5320,
+      "headUnits": [
+        0.3675,
+        0.3248
+      ]
+    },
+    {
+      "id": "farShoe",
+      "slot": "shoes",
+      "file": "farShoe.png",
+      "transform": [
+        245,
+        738,
+        111,
+        182,
+        0
+      ],
+      "rgbaSha256": "a9a84141b52f9fafc2908f0ce1db6f03db819082aa1e130d58374a506eabc398",
+      "bounds": [
+        191,
+        798,
+        108,
+        182
+      ],
+      "area": 16602,
+      "headUnits": [
+        0.4615,
+        0.7778
+      ]
+    },
+    {
+      "id": "near",
+      "slot": "shoes",
+      "file": "near.png",
+      "transform": [
+        361,
+        729,
+        105,
+        76,
+        0
+      ],
+      "rgbaSha256": "7c897821ddd3929969642d32ce1d2c0cd3e6e4ba0e6d5fb12adae5e2362ac861",
+      "bounds": [
+        315,
+        729,
+        84,
+        76
+      ],
+      "area": 5412,
+      "headUnits": [
+        0.359,
+        0.3248
+      ]
+    },
+    {
+      "id": "nearShoe",
+      "slot": "shoes",
+      "file": "nearShoe.png",
+      "transform": [
+        362,
+        738,
+        111,
+        182,
+        0
+      ],
+      "rgbaSha256": "d7a951dd98ffe3c01953f7c349efc24fcff0ec5ddcd71abba1afa13fc85f9bca",
+      "bounds": [
+        308,
+        798,
+        106,
+        182
+      ],
+      "area": 16459,
+      "headUnits": [
+        0.453,
+        0.7778
+      ]
+    },
+    {
+      "id": "skirt0",
+      "slot": "skirt",
+      "file": "skirt0.png",
+      "transform": [
+        149,
+        569,
+        308,
+        180,
+        0
+      ],
+      "rgbaSha256": "a917c35beac1756a2bd25b27f6df2cafc983dc9c90c24d64734033224d14d205",
+      "bounds": [
+        149,
+        569,
+        308,
+        175
+      ],
+      "area": 37770,
+      "headUnits": [
+        1.3162,
+        0.7479
+      ]
+    },
+    {
+      "id": "farArm",
+      "slot": "coat",
+      "file": "farArm.png",
+      "transform": [
+        187,
+        466,
+        110,
+        145,
+        0.045
+      ],
+      "rgbaSha256": "ef0db5cbe86b0d28a25d7ac72d3133ffb8d00bb7728a990758c1b2c09c63188d",
+      "bounds": [
+        147,
+        414,
+        92,
+        145
+      ],
+      "area": 8354,
+      "headUnits": [
+        0.3932,
+        0.6197
+      ]
+    },
+    {
+      "id": "nearArm",
+      "slot": "coat",
+      "file": "nearArm.png",
+      "transform": [
+        420,
+        471,
+        110,
+        144,
+        -0.035
+      ],
+      "rgbaSha256": "acb3bbe03cb9cb07f6bc217ce0d33f0c28aedb8867804ce4826536d6291b41e1",
+      "bounds": [
+        368,
+        415,
+        98,
+        143
+      ],
+      "area": 8253,
+      "headUnits": [
+        0.4188,
+        0.6111
+      ]
+    },
+    {
+      "id": "farHand",
+      "slot": "coat",
+      "file": "farHand.png",
+      "transform": [
+        205,
+        533,
+        111,
+        180,
+        0.01
+      ],
+      "rgbaSha256": "f69da3999a061f131e7c4b5899088af380bbc32d28b4bfd62d00bc61022e49cf",
+      "bounds": [
+        132,
+        513,
+        111,
+        180
+      ],
+      "area": 12122,
+      "headUnits": [
+        0.4744,
+        0.7692
+      ]
+    },
+    {
+      "id": "nearHand",
+      "slot": "coat",
+      "file": "nearHand.png",
+      "transform": [
+        405,
+        533,
+        108,
+        180,
+        0.02
+      ],
+      "rgbaSha256": "b052d88be1f90aceee2c361b1a45e87be07f74c0de12f62d1138c027d6d96e21",
+      "bounds": [
+        369,
+        512,
+        106,
+        182
+      ],
+      "area": 11735,
+      "headUnits": [
+        0.453,
+        0.7778
+      ]
+    },
+    {
+      "id": "neck",
+      "slot": "base",
+      "file": "neck.png",
+      "transform": [
+        303,
+        394.133,
+        159.677,
+        27.352,
+        0
+      ],
+      "rgbaSha256": "271e2462d91889f5b11a2b461c1bf0817a540168b357dac0a51847a1693a9622",
+      "bounds": [
+        244,
+        387,
+        120,
+        28
+      ],
+      "area": 1576,
+      "headUnits": [
+        0.5128,
+        0.1197
+      ]
+    },
+    {
+      "id": "body",
+      "slot": "coat",
+      "file": "body.png",
+      "transform": [
+        299,
+        385,
+        180,
+        198,
+        0
+      ],
+      "rgbaSha256": "cecc3b8d1eb7d0b38bdacb8a499b306e64a52490636e5e620abdc41b4b536f4e",
+      "bounds": [
+        209,
+        385,
+        180,
+        198
+      ],
+      "area": 27123,
+      "headUnits": [
+        0.7692,
+        0.8462
+      ]
+    },
+    {
+      "id": "head",
+      "slot": "face",
+      "file": "head.png",
+      "transform": [
+        303,
+        386,
+        270,
+        235.5,
+        0
+      ],
+      "rgbaSha256": "aebc89801ea55cc71bce4fabe984d7c2bd87bbb3c56b0d466d4dbd739eb9444e",
+      "bounds": [
+        167,
+        161,
+        272,
+        234
+      ],
+      "area": 49086,
+      "headUnits": [
+        1.1624,
+        1
+      ]
+    },
+    {
+      "id": "hair",
+      "slot": "hair",
+      "file": "hair.png",
+      "transform": [
+        303,
+        414,
+        450,
+        330,
+        0
+      ],
+      "rgbaSha256": "1206af014f57e5b0df74ccb77024b2f9b050eb5458555df3ea5a2b80896bde2c",
+      "bounds": [
+        78,
+        96,
+        449,
+        330
+      ],
+      "area": 86356,
+      "headUnits": [
+        1.9188,
+        1.4103
+      ]
+    },
+    {
+      "id": "hat",
+      "slot": "hat",
+      "file": "hat.png",
+      "transform": [
+        303,
+        390,
+        486,
+        435,
+        0
+      ],
+      "rgbaSha256": "054086bfaa58db24762de5420cf122687b83a900e3af0b9cbf1d911c3cfe36ad",
+      "bounds": [
+        41,
+        6,
+        464,
+        290
+      ],
+      "area": 67418,
+      "headUnits": [
+        1.9829,
+        1.2393
+      ]
+    }
+  ]
+}

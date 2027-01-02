@@ -3,6 +3,18 @@ import { runSuite } from './runner.mjs';
 if (process.argv[2] === "scenes") {
   const {runScenes}=await import("./scenes.mjs");
   await runScenes(process.argv.slice(3));
+} else if (process.argv[2] === "character-motion") {
+  const {audit}=await import('./standard-motion.mjs');
+  const {trials}=await import('../../pixel-character-factory/scripts/standard/outfits.mjs');
+  const {mkdirSync,writeFileSync}=await import('node:fs');
+  const result=await audit(trials);
+  mkdirSync('.verify/trio/v2',{recursive:true});
+  writeFileSync('.verify/trio/v2/motion.json',JSON.stringify(result,null,2)+'\n');
+  console.log(result.rows.length,'clips',result.samples,'samples',result.failures.length,'failures','.verify/trio/v2/motion.json');
+  if(result.failures.length){console.table(result.failures.slice(0,20));process.exitCode=1;}
+} else if (process.argv[2] === "characters") {
+  const {runCharacters}=await import('./characters.mjs');
+  await runCharacters(process.argv.slice(3));
 } else if (process.argv[2] === "atoms") {
   const { benchmarkAtoms } = await import("./atoms.mjs");
   const [name, ...options] = process.argv.slice(3);

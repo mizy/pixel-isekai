@@ -38,7 +38,8 @@
     "id": "geln",
     "body": "sturdy",
     "slots": {
-      "hair": "umber",
+      "face": "dot-bain-face",
+      "hair": "dot-bain-hair",
       "coat": "dot-geln-coat",
       "skirt": "dot-geln-skirt",
       "socks": "dot-geln-socks",
@@ -47,31 +48,34 @@
   },
   "luna": {
     "id": "luna",
+    "proportions": { "scale": 1.1, "head": 0.66, "stance": 0.6 },
     "body": "female",
     "slots": {
-      "hair": "violet",
-      "coat": "dot-reuse-moon-blouse",
-      "skirt": "dot-reuse-moon-skirt",
-      "hat": "dot-reuse-starfall-mage",
+      "face": "luna",
+      "hair": "luna",
+      "coat": "luna",
+      "skirt": "luna",
+      "hat": "luna",
       "socks": "navy",
-      "shoes": "dot-reuse-moon-boots"
+      "shoes": "luna"
     }
   },
   "rosa": {
     "id": "rosa",
-    "body": "female",
+    "body": "tall",
     "slots": {
-      "hair": "wine",
+      "face": "dot-rosa-face",
+      "hair": "dot-rosa-hair",
       "coat": "dot-rosa-coat",
       "skirt": "dot-rosa-skirt",
-      "socks": "navy",
-      "shoes": "guild"
+      "shoes": "zip-tavern-singer-shoes"
     }
   },
   "aila": {
     "id": "aila",
     "body": "female",
     "slots": {
+      "face": "dot-aila-face",
       "hair": "bob",
       "coat": "dot-aila-coat",
       "skirt": "dot-aila-skirt",
@@ -95,6 +99,7 @@
     "id": "lily",
     "body": "female",
     "slots": {
+      "face": "dot-lily-face",
       "hair": "mira",
       "coat": "dot-lily-coat",
       "skirt": "dot-lily-skirt",
@@ -106,6 +111,7 @@
     "id": "vera",
     "body": "female",
     "slots": {
+      "face": "dot-vera-face",
       "hair": "forest",
       "coat": "dot-vera-coat",
       "skirt": "dot-vera-skirt",
@@ -151,6 +157,7 @@
     "id": "nico",
     "body": "female",
     "slots": {
+      "face": "dot-nico-face",
       "hair": "bob",
       "coat": "dot-reuse-trail-vest",
       "skirt": "dot-reuse-trail-skirt",
@@ -185,6 +192,7 @@
     "id": "river_netmender",
     "body": "female",
     "slots": {
+      "face": "dot-river_netmender-face",
       "hair": "navy",
       "coat": "dot-rena-coat",
       "skirt": "dot-rena-skirt",
@@ -218,6 +226,7 @@
     "id": "lake_watcher",
     "body": "female",
     "slots": {
+      "face": "dot-tiya-face",
       "hair": "violet",
       "coat": "dot-tiya-coat",
       "skirt": "dot-tiya-skirt",
@@ -240,11 +249,11 @@
     "id": "town_child",
     "body": "child",
     "slots": {
-      "hair": "bob",
-      "coat": "dot-xiaoluo-coat",
-      "skirt": "dot-xiaoluo-skirt",
-      "socks": "navy",
-      "shoes": "dot-xiaoluo-shoes"
+      "face": "mira",
+      "hair": "sunny-hair",
+      "coat": "sunny-coat",
+      "skirt": "sunny-skirt",
+      "shoes": "sunny-shoes"
     }
   },
   "forest_hunter": {
@@ -262,6 +271,7 @@
     "id": "ruins_scholar",
     "body": "female",
     "slots": {
+      "face": "zip-tavern-singer-face",
       "hair": "navy",
       "coat": "dot-evelyn-coat",
       "skirt": "dot-evelyn-skirt",

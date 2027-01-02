@@ -3,3 +3,13 @@ dist
 .shots
 .verify
 .DS_Store
+/.workbuddy/
+# ML checkpoints stay in the user cache, never in the game tree.
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.gguf
+**/pytorch_model*.bin
+**/__pycache__/

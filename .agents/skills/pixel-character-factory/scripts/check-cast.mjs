@@ -33,7 +33,7 @@ try {
   const p = await browser.newPage({ viewport: { width: 1360, height: 860 } });
   watch(p);
   await p.goto(studio + '/actor');
-  await p.waitForSelector('.wardLibrary');
+  await p.waitForSelector('.actorRack [data-part]:enabled');
   const dirs = ['down', 'se', 'right', 'ne', 'up', 'nw', 'left', 'sw'];
   assert(Object.keys(cast).length >= 24);
   await gamePage.evaluate(async () => {
@@ -97,7 +97,7 @@ try {
       .first()
       .click({ timeout: 3500 });
     await p.waitForSelector('#big[data-ready="' + run + '"]', { timeout: 6000 });
-    assert.equal(await p.locator('.wardLibrary').count(), 1);
+    assert.equal(await p.locator('.actorRack').count(), 1);
     assert.equal(await p.locator('#wardrobeSet').inputValue(), id);
     assert.equal(
       await p
