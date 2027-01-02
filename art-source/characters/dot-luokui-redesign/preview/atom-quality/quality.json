@@ -1,0 +1,2636 @@
+{
+  "schema": "atom-quality-v2.0-draft.1",
+  "status": "draft-calibration",
+  "revision": "f408605aede1c890ce351424186216d20d940399",
+  "provenance": {
+    "animationRevision": null,
+    "semanticSchema": "atom-semantic-contracts-v1",
+    "semanticReport": "semantic-visibility.json",
+    "structuralReport": "structural-registration.json",
+    "motionReport": "motion-quality.json",
+    "compatibilityReport": "compatibility-quality.json",
+    "materialReport": "material-quality.json",
+    "referenceDigest": "79763608d9da373a6ef370897d9f3aa0d0a2e038b1b2530918a18f7121ef5a8d",
+    "referenceReport": "quality-reference.json",
+    "bodyScope": [
+      "male",
+      "female",
+      "sturdy"
+    ],
+    "pairs": 321,
+    "pairMs": 13913.113171,
+    "profile": "full",
+    "suiteMeasurementMs": 20829.717413
+  },
+  "timings": {
+    "count": 6,
+    "scope": "per-atom native quality measurements and image preparation, not art generation",
+    "totalMs": 2355.4154749999993,
+    "medianMs": 349.81075899999996,
+    "p95Ms": 547.5215200000002,
+    "maxMs": 547.5215200000002
+  },
+  "counts": {
+    "PASS": 0,
+    "REVIEW": 0,
+    "FAIL": 0,
+    "PENDING": 6
+  },
+  "measured": {
+    "T": 6,
+    "G": 6,
+    "A": 6,
+    "D": 6,
+    "M": 6,
+    "V": 6
+  },
+  "assetCount": 6,
+  "approvedReferences": 0,
+  "assets": [
+    {
+      "id": "dot-luokui-redesign-coat",
+      "slot": "coat",
+      "reference": {
+        "id": "standard-slot/coat",
+        "version": 1,
+        "status": "candidate",
+        "profile": "full",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "referenceDigest": "79763608d9da373a6ef370897d9f3aa0d0a2e038b1b2530918a18f7121ef5a8d",
+        "exclusions": {
+          "assembly.requiredVisibility": "this slot does not own a head/face region; whole-body compatibility still tested"
+        },
+        "basis": "existing native body, source declaration, fixed semantic interfaces; human standard approval pending"
+      },
+      "status": "PENDING",
+      "grade": null,
+      "score": null,
+      "candidateScore": 80.66,
+      "candidateGrade": "B",
+      "candidateEligible": false,
+      "belowFloor": [
+        {
+          "dimension": "G",
+          "score": 55.11,
+          "required": 80
+        },
+        {
+          "dimension": "M",
+          "score": 73.57,
+          "required": 80
+        }
+      ],
+      "observedScore": 80.66,
+      "coverage": 100,
+      "durationMs": 547.5215200000002,
+      "hardFailures": [],
+      "dimensions": {
+        "T": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "texture.integrity",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 25,
+              "expectedSamples": 25,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.integrity",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down/body",
+                "hard": false,
+                "reason": "empty/invalid source texture"
+              }
+            },
+            {
+              "id": "texture.isolated",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 25,
+              "expectedSamples": 25,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.isolated",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/body",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.holes",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 25,
+              "expectedSamples": 25,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.holes",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/body",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.fringe",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 25,
+              "expectedSamples": 25,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.fringe",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/body",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.density",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 125,
+              "expectedSamples": 120,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.density",
+                "value": 9.189491899845061,
+                "score": 100,
+                "unit": "source texel / 192-canvas drawn pixel",
+                "sample": "male/down/run:.25/body/0",
+                "hard": false,
+                "reason": "actual native transform; sufficient texture density, not style sharpness"
+              }
+            }
+          ]
+        },
+        "G": {
+          "weight": 25,
+          "score": 55.11,
+          "observed": 55.11,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "geometry.rect",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.rect",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down",
+                "hard": false,
+                "reason": "invalid or absent source binding"
+              }
+            },
+            {
+              "id": "geometry.anchor",
+              "status": "MEASURED",
+              "score": 0,
+              "samples": 125,
+              "expectedSamples": 120,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.anchor",
+                "value": 4.196078838131243,
+                "score": 0,
+                "unit": "192-canvas px",
+                "sample": "male/down/run:.25/farArm/0",
+                "hard": false,
+                "reason": "actual anchor displacement vs same-pose bare control"
+              }
+            },
+            {
+              "id": "geometry.interface",
+              "status": "MEASURED",
+              "score": 65.34,
+              "samples": 72,
+              "expectedSamples": 72,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.interface",
+                "value": 3.605551275463989,
+                "score": 15.78,
+                "unit": "192-canvas px interface distance P95",
+                "sample": "sturdy/up/run:.25/farArm",
+                "hard": false,
+                "reason": "distance to actual source alpha from fixed standard ROI, 1x native normalized to192"
+              }
+            }
+          ]
+        },
+        "A": {
+          "weight": 25,
+          "score": 83.37,
+          "observed": 83.37,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "assembly.contribution",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.contribution",
+                "value": 633,
+                "score": 100,
+                "unit": "changed pixels",
+                "sample": "male/down",
+                "hard": false,
+                "reason": "insufficient visible native contribution"
+              }
+            },
+            {
+              "id": "assembly.requiredVisibility",
+              "status": "N/A",
+              "reason": "this slot does not own a head/face region; whole-body compatibility still tested",
+              "missingSamples": [],
+              "coverage": 0
+            },
+            {
+              "id": "assembly.requiredCoverage",
+              "status": "MEASURED",
+              "score": 44.87,
+              "samples": 72,
+              "expectedSamples": 72,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.requiredCoverage",
+                "value": 88.88888888888889,
+                "score": 0,
+                "unit": "percent standard interface ROI not covered",
+                "sample": "male/down/run:.25/farArm",
+                "hard": false,
+                "reason": "candidate functional region; same fixed standard ROI at 1x native measurement; 9 supported pixels"
+              }
+            },
+            {
+              "id": "assembly.connection",
+              "status": "MEASURED",
+              "score": 88.61,
+              "samples": 96,
+              "expectedSamples": 96,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.connection",
+                "value": 1.256,
+                "score": 69.76,
+                "unit": "192-canvas px regression",
+                "sample": "male/down/run:.25/far/jointGap",
+                "hard": false,
+                "reason": "control 0.041 px; candidate 1.297 px"
+              }
+            },
+            {
+              "id": "assembly.compatibility",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 1248,
+              "expectedSamples": 1248,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.compatibility",
+                "value": 0,
+                "score": 100,
+                "unit": "percentage point excess detached alpha",
+                "sample": "coat/dot-luokui-redesign-coat + skirt/dot-aila-redesign-skirt/male/down/run:.25/new-detached-percent",
+                "hard": false,
+                "reason": "candidate pair vs both single-slot controls"
+              }
+            }
+          ]
+        },
+        "D": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "direction.source",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.source",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down",
+                "hard": false,
+                "reason": "native source missing"
+              }
+            },
+            {
+              "id": "direction.native",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.native",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "male/down",
+                "hard": false,
+                "reason": "native layer is not visible"
+              }
+            },
+            {
+              "id": "direction.consistency",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 27,
+              "expectedSamples": 27,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.consistency",
+                "value": 0,
+                "score": 100,
+                "unit": "percent mismatch",
+                "sample": "male/se~sw/run:.25/area",
+                "hard": false,
+                "reason": "same-phase mirrored native layer mask"
+              }
+            }
+          ]
+        },
+        "M": {
+          "weight": 15,
+          "score": 73.57,
+          "observed": 73.57,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "motion.continuity",
+              "status": "MEASURED",
+              "score": 70.34,
+              "samples": 16435,
+              "expectedSamples": 16080,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.continuity",
+                "value": 7.668788471463273,
+                "score": 0,
+                "unit": "192-canvas px control-relative step",
+                "sample": "male/down/attack/5/nearHand/0",
+                "hard": false,
+                "reason": "MZ external pose audit follows actual control-relative capture"
+              }
+            },
+            {
+              "id": "motion.binding",
+              "status": "MEASURED",
+              "score": 50.36,
+              "samples": 17170,
+              "expectedSamples": 16800,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.binding",
+                "value": 5.189226047739952,
+                "score": 0,
+                "unit": "192-canvas px drift from first pose",
+                "sample": "male/down/walk/8/nearHand/0",
+                "hard": false,
+                "reason": "candidate attachment in control bone coordinates, not absolute animation travel"
+              }
+            },
+            {
+              "id": "motion.coverage",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 3360,
+              "expectedSamples": 3360,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.coverage",
+                "value": 100,
+                "score": 100,
+                "unit": "percent source pieces in actual sampled pose",
+                "sample": "male/down/idle/0",
+                "hard": false,
+                "reason": "supported native frame and source match, not full visual validation"
+              }
+            }
+          ]
+        },
+        "V": {
+          "weight": 5,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "visual.readability",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "visual.readability",
+                "value": 0,
+                "score": 100,
+                "unit": "percent normalized contribution loss at 1x",
+                "sample": "male/down/run:.25",
+                "hard": false,
+                "reason": "actual 64px native canvas changed 96 px vs 192px changed 633 px; not an aesthetic judgement"
+              }
+            }
+          ]
+        }
+      },
+      "detail": "quality-details/coat--dot-luokui-redesign-coat.json.gz"
+    },
+    {
+      "id": "dot-luokui-redesign-face",
+      "slot": "face",
+      "reference": {
+        "id": "standard-slot/face",
+        "version": 1,
+        "status": "candidate",
+        "profile": "full",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "referenceDigest": "79763608d9da373a6ef370897d9f3aa0d0a2e038b1b2530918a18f7121ef5a8d",
+        "exclusions": {
+          "assembly.connection": "not an arm garment; its own interface remains measured by geometry.interface and requiredCoverage"
+        },
+        "basis": "existing native body, source declaration, fixed semantic interfaces; human standard approval pending"
+      },
+      "status": "PENDING",
+      "grade": null,
+      "score": null,
+      "candidateScore": 93.4,
+      "candidateGrade": "A",
+      "candidateEligible": true,
+      "belowFloor": [],
+      "observedScore": 93.4,
+      "coverage": 100,
+      "durationMs": 530.8891159999998,
+      "hardFailures": [],
+      "dimensions": {
+        "T": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "texture.integrity",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.integrity",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down/head",
+                "hard": false,
+                "reason": "empty/invalid source texture"
+              }
+            },
+            {
+              "id": "texture.isolated",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.isolated",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/head",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.holes",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.holes",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/head",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.fringe",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.fringe",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/head",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.density",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.density",
+                "value": 7.486450234772326,
+                "score": 100,
+                "unit": "source texel / 192-canvas drawn pixel",
+                "sample": "male/down/run:.25/head/0",
+                "hard": false,
+                "reason": "actual native transform; sufficient texture density, not style sharpness"
+              }
+            }
+          ]
+        },
+        "G": {
+          "weight": 25,
+          "score": 90.55,
+          "observed": 90.55,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "geometry.rect",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.rect",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down",
+                "hard": false,
+                "reason": "invalid or absent source binding"
+              }
+            },
+            {
+              "id": "geometry.anchor",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.anchor",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px",
+                "sample": "male/down/run:.25/head/0",
+                "hard": false,
+                "reason": "actual anchor displacement vs same-pose bare control"
+              }
+            },
+            {
+              "id": "geometry.interface",
+              "status": "MEASURED",
+              "score": 71.66,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.interface",
+                "value": 2.8284271247461903,
+                "score": 46.86,
+                "unit": "192-canvas px interface distance P95",
+                "sample": "sturdy/right/run:.25/head",
+                "hard": false,
+                "reason": "distance to actual source alpha from fixed standard ROI, 1x native normalized to192"
+              }
+            }
+          ]
+        },
+        "A": {
+          "weight": 25,
+          "score": 83.04,
+          "observed": 83.04,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "assembly.contribution",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.contribution",
+                "value": 503,
+                "score": 100,
+                "unit": "changed pixels",
+                "sample": "male/down",
+                "hard": false,
+                "reason": "insufficient visible native contribution"
+              }
+            },
+            {
+              "id": "assembly.requiredVisibility",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 9,
+              "expectedSamples": 9,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.requiredVisibility",
+                "value": 0,
+                "score": 100,
+                "unit": "percent occlusion",
+                "sample": "male/down/leftEye",
+                "hard": false,
+                "reason": "candidate visibility measurement"
+              }
+            },
+            {
+              "id": "assembly.requiredCoverage",
+              "status": "MEASURED",
+              "score": 73.79,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.requiredCoverage",
+                "value": 28.030303030303028,
+                "score": 63.94,
+                "unit": "percent standard interface ROI not covered",
+                "sample": "sturdy/right/run:.25/head",
+                "hard": false,
+                "reason": "candidate functional region; same fixed standard ROI at 1x native measurement; 132 supported pixels"
+              }
+            },
+            {
+              "id": "assembly.connection",
+              "status": "N/A",
+              "reason": "not an arm garment; its own interface remains measured by geometry.interface and requiredCoverage",
+              "missingSamples": [],
+              "coverage": 0
+            },
+            {
+              "id": "assembly.compatibility",
+              "status": "MEASURED",
+              "score": 58.36,
+              "samples": 1272,
+              "expectedSamples": 1272,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.compatibility",
+                "value": 11.998018936477417,
+                "score": 0,
+                "unit": "percentage point excess detached alpha",
+                "sample": "face/dot-luokui-redesign-face + hair/dawn/female/right/run:.25/new-detached-percent",
+                "hard": false,
+                "reason": "candidate pair vs both single-slot controls"
+              }
+            }
+          ]
+        },
+        "D": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "direction.source",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.source",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down",
+                "hard": false,
+                "reason": "native source missing"
+              }
+            },
+            {
+              "id": "direction.native",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.native",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "male/down",
+                "hard": false,
+                "reason": "native layer is not visible"
+              }
+            },
+            {
+              "id": "direction.consistency",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 27,
+              "expectedSamples": 27,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.consistency",
+                "value": 0,
+                "score": 100,
+                "unit": "percent mismatch",
+                "sample": "male/se~sw/run:.25/area",
+                "hard": false,
+                "reason": "same-phase mirrored native layer mask"
+              }
+            }
+          ]
+        },
+        "M": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "motion.continuity",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 3216,
+              "expectedSamples": 3216,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.continuity",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px control-relative step",
+                "sample": "male/down/idle/1/head/0",
+                "hard": false,
+                "reason": "MZ external pose audit follows actual control-relative capture"
+              }
+            },
+            {
+              "id": "motion.binding",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 3360,
+              "expectedSamples": 3360,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.binding",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px drift from first pose",
+                "sample": "male/down/idle/0/head/0",
+                "hard": false,
+                "reason": "candidate attachment in control bone coordinates, not absolute animation travel"
+              }
+            },
+            {
+              "id": "motion.coverage",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 3360,
+              "expectedSamples": 3360,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.coverage",
+                "value": 100,
+                "score": 100,
+                "unit": "percent source pieces in actual sampled pose",
+                "sample": "male/down/idle/0",
+                "hard": false,
+                "reason": "supported native frame and source match, not full visual validation"
+              }
+            }
+          ]
+        },
+        "V": {
+          "weight": 5,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "visual.readability",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "visual.readability",
+                "value": 0,
+                "score": 100,
+                "unit": "percent normalized contribution loss at 1x",
+                "sample": "male/down/run:.25",
+                "hard": false,
+                "reason": "actual 64px native canvas changed 77 px vs 192px changed 503 px; not an aesthetic judgement"
+              }
+            }
+          ]
+        }
+      },
+      "detail": "quality-details/face--dot-luokui-redesign-face.json.gz"
+    },
+    {
+      "id": "dot-luokui-redesign-hair",
+      "slot": "hair",
+      "reference": {
+        "id": "standard-slot/hair",
+        "version": 1,
+        "status": "candidate",
+        "profile": "full",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "referenceDigest": "79763608d9da373a6ef370897d9f3aa0d0a2e038b1b2530918a18f7121ef5a8d",
+        "exclusions": {
+          "assembly.connection": "not an arm garment; its own interface remains measured by geometry.interface and requiredCoverage"
+        },
+        "basis": "existing native body, source declaration, fixed semantic interfaces; human standard approval pending"
+      },
+      "status": "PENDING",
+      "grade": null,
+      "score": null,
+      "candidateScore": 100,
+      "candidateGrade": "S",
+      "candidateEligible": true,
+      "belowFloor": [],
+      "observedScore": 100,
+      "coverage": 100,
+      "durationMs": 349.81075899999996,
+      "hardFailures": [],
+      "dimensions": {
+        "T": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "texture.integrity",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.integrity",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down/head",
+                "hard": false,
+                "reason": "empty/invalid source texture"
+              }
+            },
+            {
+              "id": "texture.isolated",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.isolated",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/head",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.holes",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.holes",
+                "value": 0.005067909993918508,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/head",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.fringe",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.fringe",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/head",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.density",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.density",
+                "value": 7.7727921769278385,
+                "score": 100,
+                "unit": "source texel / 192-canvas drawn pixel",
+                "sample": "male/down/run:.25/head/0",
+                "hard": false,
+                "reason": "actual native transform; sufficient texture density, not style sharpness"
+              }
+            }
+          ]
+        },
+        "G": {
+          "weight": 25,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "geometry.rect",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.rect",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down",
+                "hard": false,
+                "reason": "invalid or absent source binding"
+              }
+            },
+            {
+              "id": "geometry.anchor",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.anchor",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px",
+                "sample": "male/down/run:.25/head/0",
+                "hard": false,
+                "reason": "actual anchor displacement vs same-pose bare control"
+              }
+            },
+            {
+              "id": "geometry.interface",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.interface",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px interface distance P95",
+                "sample": "male/down/run:.25/head",
+                "hard": false,
+                "reason": "distance to actual source alpha from fixed standard ROI, 1x native normalized to192"
+              }
+            }
+          ]
+        },
+        "A": {
+          "weight": 25,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "assembly.contribution",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.contribution",
+                "value": 328,
+                "score": 100,
+                "unit": "changed pixels",
+                "sample": "male/down",
+                "hard": false,
+                "reason": "insufficient visible native contribution"
+              }
+            },
+            {
+              "id": "assembly.requiredVisibility",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 9,
+              "expectedSamples": 9,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.requiredVisibility",
+                "value": 0,
+                "score": 100,
+                "unit": "percent occlusion",
+                "sample": "male/down/leftEye",
+                "hard": false,
+                "reason": "candidate visibility measurement"
+              }
+            },
+            {
+              "id": "assembly.requiredCoverage",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.requiredCoverage",
+                "value": 0,
+                "score": 100,
+                "unit": "percent standard interface ROI not covered",
+                "sample": "male/down/run:.25/head",
+                "hard": false,
+                "reason": "candidate functional region; same fixed standard ROI at 1x native measurement; 60 supported pixels"
+              }
+            },
+            {
+              "id": "assembly.connection",
+              "status": "N/A",
+              "reason": "not an arm garment; its own interface remains measured by geometry.interface and requiredCoverage",
+              "missingSamples": [],
+              "coverage": 0
+            },
+            {
+              "id": "assembly.compatibility",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 1440,
+              "expectedSamples": 1440,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.compatibility",
+                "value": 0,
+                "score": 100,
+                "unit": "percentage point excess detached alpha",
+                "sample": "face/dawn + hair/dot-luokui-redesign-hair/male/down/run:.25/new-detached-percent",
+                "hard": false,
+                "reason": "candidate pair vs both single-slot controls"
+              }
+            }
+          ]
+        },
+        "D": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "direction.source",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.source",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down",
+                "hard": false,
+                "reason": "native source missing"
+              }
+            },
+            {
+              "id": "direction.native",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.native",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "male/down",
+                "hard": false,
+                "reason": "native layer is not visible"
+              }
+            },
+            {
+              "id": "direction.consistency",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 27,
+              "expectedSamples": 27,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.consistency",
+                "value": 0,
+                "score": 100,
+                "unit": "percent mismatch",
+                "sample": "male/se~sw/run:.25/area",
+                "hard": false,
+                "reason": "same-phase mirrored native layer mask"
+              }
+            }
+          ]
+        },
+        "M": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "motion.continuity",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 3216,
+              "expectedSamples": 3216,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.continuity",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px control-relative step",
+                "sample": "male/down/idle/1/head/0",
+                "hard": false,
+                "reason": "MZ external pose audit follows actual control-relative capture"
+              }
+            },
+            {
+              "id": "motion.binding",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 3360,
+              "expectedSamples": 3360,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.binding",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px drift from first pose",
+                "sample": "male/down/idle/0/head/0",
+                "hard": false,
+                "reason": "candidate attachment in control bone coordinates, not absolute animation travel"
+              }
+            },
+            {
+              "id": "motion.coverage",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 3360,
+              "expectedSamples": 3360,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.coverage",
+                "value": 100,
+                "score": 100,
+                "unit": "percent source pieces in actual sampled pose",
+                "sample": "male/down/idle/0",
+                "hard": false,
+                "reason": "supported native frame and source match, not full visual validation"
+              }
+            }
+          ]
+        },
+        "V": {
+          "weight": 5,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "visual.readability",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "visual.readability",
+                "value": 0,
+                "score": 100,
+                "unit": "percent normalized contribution loss at 1x",
+                "sample": "male/down/run:.25",
+                "hard": false,
+                "reason": "actual 64px native canvas changed 49 px vs 192px changed 328 px; not an aesthetic judgement"
+              }
+            }
+          ]
+        }
+      },
+      "detail": "quality-details/hair--dot-luokui-redesign-hair.json.gz"
+    },
+    {
+      "id": "dot-luokui-redesign-shoes",
+      "slot": "shoes",
+      "reference": {
+        "id": "standard-slot/shoes",
+        "version": 1,
+        "status": "candidate",
+        "profile": "full",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "referenceDigest": "79763608d9da373a6ef370897d9f3aa0d0a2e038b1b2530918a18f7121ef5a8d",
+        "exclusions": {
+          "assembly.connection": "not an arm garment; its own interface remains measured by geometry.interface and requiredCoverage",
+          "assembly.requiredVisibility": "this slot does not own a head/face region; whole-body compatibility still tested"
+        },
+        "basis": "existing native body, source declaration, fixed semantic interfaces; human standard approval pending"
+      },
+      "status": "PENDING",
+      "grade": null,
+      "score": null,
+      "candidateScore": 90.84,
+      "candidateGrade": "A",
+      "candidateEligible": false,
+      "belowFloor": [
+        {
+          "dimension": "A",
+          "score": 76.34,
+          "required": 80
+        }
+      ],
+      "observedScore": 90.84,
+      "coverage": 100,
+      "durationMs": 249.01966600000014,
+      "hardFailures": [],
+      "dimensions": {
+        "T": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "texture.integrity",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 10,
+              "expectedSamples": 10,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.integrity",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down/far",
+                "hard": false,
+                "reason": "empty/invalid source texture"
+              }
+            },
+            {
+              "id": "texture.isolated",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 10,
+              "expectedSamples": 10,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.isolated",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/far",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.holes",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 10,
+              "expectedSamples": 10,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.holes",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/far",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.fringe",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 10,
+              "expectedSamples": 10,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.fringe",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/far",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.density",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 48,
+              "expectedSamples": 48,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.density",
+                "value": 10.751705522818717,
+                "score": 100,
+                "unit": "source texel / 192-canvas drawn pixel",
+                "sample": "male/down/run:.25/far/0",
+                "hard": false,
+                "reason": "actual native transform; sufficient texture density, not style sharpness"
+              }
+            }
+          ]
+        },
+        "G": {
+          "weight": 25,
+          "score": 87.03,
+          "observed": 87.03,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "geometry.rect",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.rect",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down",
+                "hard": false,
+                "reason": "invalid or absent source binding"
+              }
+            },
+            {
+              "id": "geometry.anchor",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 48,
+              "expectedSamples": 48,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.anchor",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px",
+                "sample": "male/down/run:.25/far/0",
+                "hard": false,
+                "reason": "actual anchor displacement vs same-pose bare control"
+              }
+            },
+            {
+              "id": "geometry.interface",
+              "status": "MEASURED",
+              "score": 61.08,
+              "samples": 48,
+              "expectedSamples": 48,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.interface",
+                "value": 3.605551275463989,
+                "score": 15.78,
+                "unit": "192-canvas px interface distance P95",
+                "sample": "sturdy/ne/run:.25/nearBoot",
+                "hard": false,
+                "reason": "distance to actual source alpha from fixed standard ROI, 1x native normalized to192"
+              }
+            }
+          ]
+        },
+        "A": {
+          "weight": 25,
+          "score": 76.34,
+          "observed": 76.34,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "assembly.contribution",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.contribution",
+                "value": 129,
+                "score": 100,
+                "unit": "changed pixels",
+                "sample": "male/down",
+                "hard": false,
+                "reason": "insufficient visible native contribution"
+              }
+            },
+            {
+              "id": "assembly.requiredVisibility",
+              "status": "N/A",
+              "reason": "this slot does not own a head/face region; whole-body compatibility still tested",
+              "missingSamples": [],
+              "coverage": 0
+            },
+            {
+              "id": "assembly.requiredCoverage",
+              "status": "MEASURED",
+              "score": 60.96,
+              "samples": 48,
+              "expectedSamples": 48,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.requiredCoverage",
+                "value": 44.44444444444444,
+                "score": 31.11,
+                "unit": "percent standard interface ROI not covered",
+                "sample": "sturdy/ne/run:.25/nearBoot",
+                "hard": false,
+                "reason": "candidate functional region; same fixed standard ROI at 1x native measurement; 45 supported pixels"
+              }
+            },
+            {
+              "id": "assembly.connection",
+              "status": "N/A",
+              "reason": "not an arm garment; its own interface remains measured by geometry.interface and requiredCoverage",
+              "missingSamples": [],
+              "coverage": 0
+            },
+            {
+              "id": "assembly.compatibility",
+              "status": "MEASURED",
+              "score": 68.05,
+              "samples": 1128,
+              "expectedSamples": 1128,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.compatibility",
+                "value": 4.6126552335895905,
+                "score": 0,
+                "unit": "percentage point excess detached alpha",
+                "sample": "socks/dot-bain-redesign-socks + shoes/dot-luokui-redesign-shoes/male/down/run:.25/new-detached-percent",
+                "hard": false,
+                "reason": "candidate pair vs both single-slot controls"
+              }
+            }
+          ]
+        },
+        "D": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "direction.source",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.source",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down",
+                "hard": false,
+                "reason": "native source missing"
+              }
+            },
+            {
+              "id": "direction.native",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.native",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "male/down",
+                "hard": false,
+                "reason": "native layer is not visible"
+              }
+            },
+            {
+              "id": "direction.consistency",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 27,
+              "expectedSamples": 27,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.consistency",
+                "value": 0.5813953488372093,
+                "score": 100,
+                "unit": "percent mismatch",
+                "sample": "male/se~sw/run:.25/area",
+                "hard": false,
+                "reason": "same-phase mirrored native layer mask"
+              }
+            }
+          ]
+        },
+        "M": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "motion.continuity",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 6432,
+              "expectedSamples": 6432,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.continuity",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px control-relative step",
+                "sample": "male/down/idle/1/far/0",
+                "hard": false,
+                "reason": "MZ external pose audit follows actual control-relative capture"
+              }
+            },
+            {
+              "id": "motion.binding",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 6720,
+              "expectedSamples": 6720,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.binding",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px drift from first pose",
+                "sample": "male/down/idle/0/far/0",
+                "hard": false,
+                "reason": "candidate attachment in control bone coordinates, not absolute animation travel"
+              }
+            },
+            {
+              "id": "motion.coverage",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 3360,
+              "expectedSamples": 3360,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.coverage",
+                "value": 100,
+                "score": 100,
+                "unit": "percent source pieces in actual sampled pose",
+                "sample": "male/down/idle/0",
+                "hard": false,
+                "reason": "supported native frame and source match, not full visual validation"
+              }
+            }
+          ]
+        },
+        "V": {
+          "weight": 5,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "visual.readability",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "visual.readability",
+                "value": 0,
+                "score": 100,
+                "unit": "percent normalized contribution loss at 1x",
+                "sample": "male/down/run:.25",
+                "hard": false,
+                "reason": "actual 64px native canvas changed 23 px vs 192px changed 129 px; not an aesthetic judgement"
+              }
+            }
+          ]
+        }
+      },
+      "detail": "quality-details/shoes--dot-luokui-redesign-shoes.json.gz"
+    },
+    {
+      "id": "dot-luokui-redesign-skirt",
+      "slot": "skirt",
+      "reference": {
+        "id": "standard-slot/skirt",
+        "version": 1,
+        "status": "candidate",
+        "profile": "full",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "referenceDigest": "79763608d9da373a6ef370897d9f3aa0d0a2e038b1b2530918a18f7121ef5a8d",
+        "exclusions": {
+          "assembly.connection": "not an arm garment; its own interface remains measured by geometry.interface and requiredCoverage",
+          "assembly.requiredVisibility": "this slot does not own a head/face region; whole-body compatibility still tested"
+        },
+        "basis": "existing native body, source declaration, fixed semantic interfaces; human standard approval pending"
+      },
+      "status": "PENDING",
+      "grade": null,
+      "score": null,
+      "candidateScore": 86.79,
+      "candidateGrade": "B",
+      "candidateEligible": false,
+      "belowFloor": [
+        {
+          "dimension": "A",
+          "score": 61.28,
+          "required": 80
+        }
+      ],
+      "observedScore": 86.79,
+      "coverage": 100,
+      "durationMs": 364.0883809999996,
+      "hardFailures": [],
+      "dimensions": {
+        "T": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "texture.integrity",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.integrity",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down/skirt",
+                "hard": false,
+                "reason": "empty/invalid source texture"
+              }
+            },
+            {
+              "id": "texture.isolated",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.isolated",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/skirt",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.holes",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.holes",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/skirt",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.fringe",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.fringe",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/skirt",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.density",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 144,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.density",
+                "value": 8.903979459622313,
+                "score": 100,
+                "unit": "source texel / 192-canvas drawn pixel",
+                "sample": "male/down/run:.25/skirt/0",
+                "hard": false,
+                "reason": "actual native transform; sufficient texture density, not style sharpness"
+              }
+            }
+          ]
+        },
+        "G": {
+          "weight": 25,
+          "score": 85.88,
+          "observed": 85.88,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "geometry.rect",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.rect",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down",
+                "hard": false,
+                "reason": "invalid or absent source binding"
+              }
+            },
+            {
+              "id": "geometry.anchor",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 144,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.anchor",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px",
+                "sample": "male/down/run:.25/skirt/0",
+                "hard": false,
+                "reason": "actual anchor displacement vs same-pose bare control"
+              }
+            },
+            {
+              "id": "geometry.interface",
+              "status": "MEASURED",
+              "score": 57.64,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.interface",
+                "value": 3,
+                "score": 40,
+                "unit": "192-canvas px interface distance P95",
+                "sample": "male/down/run:.25/skirt",
+                "hard": false,
+                "reason": "distance to actual source alpha from fixed standard ROI, 1x native normalized to192"
+              }
+            }
+          ]
+        },
+        "A": {
+          "weight": 25,
+          "score": 61.28,
+          "observed": 61.28,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "assembly.contribution",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.contribution",
+                "value": 254,
+                "score": 100,
+                "unit": "changed pixels",
+                "sample": "male/down",
+                "hard": false,
+                "reason": "insufficient visible native contribution"
+              }
+            },
+            {
+              "id": "assembly.requiredVisibility",
+              "status": "N/A",
+              "reason": "this slot does not own a head/face region; whole-body compatibility still tested",
+              "missingSamples": [],
+              "coverage": 0
+            },
+            {
+              "id": "assembly.requiredCoverage",
+              "status": "MEASURED",
+              "score": 7.22,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.requiredCoverage",
+                "value": 77.77777777777779,
+                "score": 0,
+                "unit": "percent standard interface ROI not covered",
+                "sample": "female/down/run:.25/skirt",
+                "hard": false,
+                "reason": "candidate functional region; same fixed standard ROI at 1x native measurement; 18 supported pixels"
+              }
+            },
+            {
+              "id": "assembly.connection",
+              "status": "N/A",
+              "reason": "not an arm garment; its own interface remains measured by geometry.interface and requiredCoverage",
+              "missingSamples": [],
+              "coverage": 0
+            },
+            {
+              "id": "assembly.compatibility",
+              "status": "MEASURED",
+              "score": 76.63,
+              "samples": 1704,
+              "expectedSamples": 1704,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.compatibility",
+                "value": 39.66687230104874,
+                "score": 0,
+                "unit": "percentage point excess detached alpha",
+                "sample": "coat/dot-rena-redesign-coat + skirt/dot-luokui-redesign-skirt/male/se/run:.25/new-detached-percent",
+                "hard": false,
+                "reason": "candidate pair vs both single-slot controls"
+              }
+            }
+          ]
+        },
+        "D": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "direction.source",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.source",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down",
+                "hard": false,
+                "reason": "native source missing"
+              }
+            },
+            {
+              "id": "direction.native",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.native",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "male/down",
+                "hard": false,
+                "reason": "native layer is not visible"
+              }
+            },
+            {
+              "id": "direction.consistency",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 27,
+              "expectedSamples": 27,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.consistency",
+                "value": 0,
+                "score": 100,
+                "unit": "percent mismatch",
+                "sample": "male/se~sw/run:.25/area",
+                "hard": false,
+                "reason": "same-phase mirrored native layer mask"
+              }
+            }
+          ]
+        },
+        "M": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "motion.continuity",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 19296,
+              "expectedSamples": 3216,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.continuity",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px control-relative step",
+                "sample": "male/down/idle/1/skirt/0",
+                "hard": false,
+                "reason": "MZ external pose audit follows actual control-relative capture"
+              }
+            },
+            {
+              "id": "motion.binding",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 20160,
+              "expectedSamples": 3360,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.binding",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px drift from first pose",
+                "sample": "male/down/idle/0/skirt/0",
+                "hard": false,
+                "reason": "candidate attachment in control bone coordinates, not absolute animation travel"
+              }
+            },
+            {
+              "id": "motion.coverage",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 3360,
+              "expectedSamples": 3360,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.coverage",
+                "value": 100,
+                "score": 100,
+                "unit": "percent source pieces in actual sampled pose",
+                "sample": "male/down/idle/0",
+                "hard": false,
+                "reason": "supported native frame and source match, not full visual validation"
+              }
+            }
+          ]
+        },
+        "V": {
+          "weight": 5,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "visual.readability",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "visual.readability",
+                "value": 0,
+                "score": 100,
+                "unit": "percent normalized contribution loss at 1x",
+                "sample": "male/down/run:.25",
+                "hard": false,
+                "reason": "actual 64px native canvas changed 40 px vs 192px changed 254 px; not an aesthetic judgement"
+              }
+            }
+          ]
+        }
+      },
+      "detail": "quality-details/skirt--dot-luokui-redesign-skirt.json.gz"
+    },
+    {
+      "id": "dot-luokui-redesign-socks",
+      "slot": "socks",
+      "reference": {
+        "id": "standard-slot/socks",
+        "version": 1,
+        "status": "candidate",
+        "profile": "full",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "referenceDigest": "79763608d9da373a6ef370897d9f3aa0d0a2e038b1b2530918a18f7121ef5a8d",
+        "exclusions": {
+          "assembly.connection": "not an arm garment; its own interface remains measured by geometry.interface and requiredCoverage",
+          "assembly.requiredVisibility": "this slot does not own a head/face region; whole-body compatibility still tested"
+        },
+        "basis": "existing native body, source declaration, fixed semantic interfaces; human standard approval pending"
+      },
+      "status": "PENDING",
+      "grade": null,
+      "score": null,
+      "candidateScore": 87.04,
+      "candidateGrade": "B",
+      "candidateEligible": false,
+      "belowFloor": [
+        {
+          "dimension": "A",
+          "score": 64.84,
+          "required": 80
+        }
+      ],
+      "observedScore": 87.04,
+      "coverage": 100,
+      "durationMs": 314.0860329999996,
+      "hardFailures": [],
+      "dimensions": {
+        "T": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "texture.integrity",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 16,
+              "expectedSamples": 16,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.integrity",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down/far",
+                "hard": false,
+                "reason": "empty/invalid source texture"
+              }
+            },
+            {
+              "id": "texture.isolated",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 16,
+              "expectedSamples": 16,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.isolated",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/far",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.holes",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 16,
+              "expectedSamples": 16,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.holes",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/far",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.fringe",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 16,
+              "expectedSamples": 16,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.fringe",
+                "value": 0,
+                "score": 100,
+                "unit": "percent",
+                "sample": "down/far",
+                "hard": false,
+                "reason": null
+              }
+            },
+            {
+              "id": "texture.density",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 84,
+              "expectedSamples": 84,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "texture.density",
+                "value": 10.751705522818717,
+                "score": 100,
+                "unit": "source texel / 192-canvas drawn pixel",
+                "sample": "male/down/run:.25/far/0",
+                "hard": false,
+                "reason": "actual native transform; sufficient texture density, not style sharpness"
+              }
+            }
+          ]
+        },
+        "G": {
+          "weight": 25,
+          "score": 83.33,
+          "observed": 83.33,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "geometry.rect",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.rect",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down",
+                "hard": false,
+                "reason": "invalid or absent source binding"
+              }
+            },
+            {
+              "id": "geometry.anchor",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 84,
+              "expectedSamples": 84,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.anchor",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px",
+                "sample": "male/down/run:.25/far/0",
+                "hard": false,
+                "reason": "actual anchor displacement vs same-pose bare control"
+              }
+            },
+            {
+              "id": "geometry.interface",
+              "status": "MEASURED",
+              "score": 50,
+              "samples": 84,
+              "expectedSamples": 84,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "geometry.interface",
+                "value": 4.123105625617661,
+                "score": 0,
+                "unit": "192-canvas px interface distance P95",
+                "sample": "male/se/run:.25/farBoot",
+                "hard": false,
+                "reason": "distance to actual source alpha from fixed standard ROI, 1x native normalized to192"
+              }
+            }
+          ]
+        },
+        "A": {
+          "weight": 25,
+          "score": 64.84,
+          "observed": 64.84,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "assembly.contribution",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.contribution",
+                "value": 253,
+                "score": 100,
+                "unit": "changed pixels",
+                "sample": "male/down",
+                "hard": false,
+                "reason": "insufficient visible native contribution"
+              }
+            },
+            {
+              "id": "assembly.requiredVisibility",
+              "status": "N/A",
+              "reason": "this slot does not own a head/face region; whole-body compatibility still tested",
+              "missingSamples": [],
+              "coverage": 0
+            },
+            {
+              "id": "assembly.requiredCoverage",
+              "status": "MEASURED",
+              "score": 44.51,
+              "samples": 84,
+              "expectedSamples": 84,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.requiredCoverage",
+                "value": 69.44444444444444,
+                "score": 0,
+                "unit": "percent standard interface ROI not covered",
+                "sample": "male/se/run:.25/farBoot",
+                "hard": false,
+                "reason": "candidate functional region; same fixed standard ROI at 1x native measurement; 36 supported pixels"
+              }
+            },
+            {
+              "id": "assembly.connection",
+              "status": "N/A",
+              "reason": "not an arm garment; its own interface remains measured by geometry.interface and requiredCoverage",
+              "missingSamples": [],
+              "coverage": 0
+            },
+            {
+              "id": "assembly.compatibility",
+              "status": "MEASURED",
+              "score": 50,
+              "samples": 984,
+              "expectedSamples": 984,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "assembly.compatibility",
+                "value": 4.962492787074435,
+                "score": 0,
+                "unit": "percentage point excess detached alpha",
+                "sample": "socks/dot-luokui-redesign-socks + shoes/dawn/male/up/run:.25/new-detached-percent",
+                "hard": false,
+                "reason": "candidate pair vs both single-slot controls"
+              }
+            }
+          ]
+        },
+        "D": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "direction.source",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 5,
+              "expectedSamples": 5,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.source",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "down",
+                "hard": false,
+                "reason": "native source missing"
+              }
+            },
+            {
+              "id": "direction.native",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.native",
+                "value": 1,
+                "score": 100,
+                "unit": "boolean",
+                "sample": "male/down",
+                "hard": false,
+                "reason": "native layer is not visible"
+              }
+            },
+            {
+              "id": "direction.consistency",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 27,
+              "expectedSamples": 27,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "direction.consistency",
+                "value": 0,
+                "score": 100,
+                "unit": "percent mismatch",
+                "sample": "male/se~sw/run:.25/area",
+                "hard": false,
+                "reason": "same-phase mirrored native layer mask"
+              }
+            }
+          ]
+        },
+        "M": {
+          "weight": 15,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "motion.continuity",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 11256,
+              "expectedSamples": 11256,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.continuity",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px control-relative step",
+                "sample": "male/down/idle/1/far/0",
+                "hard": false,
+                "reason": "MZ external pose audit follows actual control-relative capture"
+              }
+            },
+            {
+              "id": "motion.binding",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 11760,
+              "expectedSamples": 11760,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.binding",
+                "value": 0,
+                "score": 100,
+                "unit": "192-canvas px drift from first pose",
+                "sample": "male/down/idle/0/far/0",
+                "hard": false,
+                "reason": "candidate attachment in control bone coordinates, not absolute animation travel"
+              }
+            },
+            {
+              "id": "motion.coverage",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 3360,
+              "expectedSamples": 3360,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "motion.coverage",
+                "value": 100,
+                "score": 100,
+                "unit": "percent source pieces in actual sampled pose",
+                "sample": "male/down/idle/0",
+                "hard": false,
+                "reason": "supported native frame and source match, not full visual validation"
+              }
+            }
+          ]
+        },
+        "V": {
+          "weight": 5,
+          "score": 100,
+          "observed": 100,
+          "coverage": 100,
+          "metrics": [
+            {
+              "id": "visual.readability",
+              "status": "MEASURED",
+              "score": 100,
+              "samples": 24,
+              "expectedSamples": 24,
+              "missingSamples": [],
+              "coverage": 1,
+              "worst": {
+                "id": "visual.readability",
+                "value": 0,
+                "score": 100,
+                "unit": "percent normalized contribution loss at 1x",
+                "sample": "male/down/run:.25",
+                "hard": false,
+                "reason": "actual 64px native canvas changed 36 px vs 192px changed 253 px; not an aesthetic judgement"
+              }
+            }
+          ]
+        }
+      },
+      "detail": "quality-details/socks--dot-luokui-redesign-socks.json.gz"
+    }
+  ]
+}

@@ -1,0 +1,1182 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-luokui-redesign-face",
+    "hair/dot-luokui-redesign-hair",
+    "coat/dot-luokui-redesign-coat",
+    "skirt/dot-luokui-redesign-skirt",
+    "socks/dot-luokui-redesign-socks",
+    "shoes/dot-luokui-redesign-shoes"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "f408605aede1c890ce351424186216d20d940399",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-luokui-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-luokui-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-luokui-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-luokui-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-luokui-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-luokui-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-luokui-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 28199,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 71,
+            "contrast": 9.11
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 28620,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 23,
+            "contrast": 8.54
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 29411,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 51,
+            "contrast": 7.07
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 28300,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 55,
+            "contrast": 5.48
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 28649,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 4.39
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-luokui-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            503,
+            507,
+            524,
+            508,
+            509,
+            508,
+            524,
+            507
+          ],
+          [
+            397,
+            397,
+            406,
+            397,
+            398,
+            397,
+            406,
+            397
+          ]
+        ],
+        "differences": [
+          [
+            579,
+            593,
+            607,
+            588,
+            580,
+            588,
+            607,
+            593
+          ],
+          [
+            422,
+            422,
+            445,
+            437,
+            426,
+            437,
+            445,
+            422
+          ]
+        ],
+        "durationMs": 530.8891159999998,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-luokui-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 19732,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 22,
+            "contrast": 11.27
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 23524,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 10.44
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 28652,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 2,
+            "fringe": 0,
+            "edge": 37,
+            "contrast": 9.03
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 32875,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 40,
+            "contrast": 8.28
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 34600,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 11,
+            "contrast": 8.85
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-luokui-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            328,
+            388,
+            478,
+            547,
+            572,
+            547,
+            478,
+            388
+          ],
+          [
+            246,
+            305,
+            369,
+            415,
+            435,
+            415,
+            369,
+            305
+          ]
+        ],
+        "differences": [
+          [
+            328,
+            388,
+            478,
+            547,
+            572,
+            547,
+            478,
+            388
+          ],
+          [
+            246,
+            305,
+            369,
+            415,
+            435,
+            415,
+            369,
+            305
+          ]
+        ],
+        "durationMs": 349.81075899999996,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-luokui-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 36524,
+            "soft": 172,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 17.27
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 13305,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 23,
+            "contrast": 14.88
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 3594,
+            "soft": 17,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 57,
+            "contrast": 17.6
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 12409,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 19,
+            "contrast": 15.52
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 3384,
+            "soft": 32,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 1,
+            "edge": 31,
+            "contrast": 17.84
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 37389,
+            "soft": 156,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 16.15
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 11704,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 30,
+            "contrast": 16.54
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 2725,
+            "soft": 24,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 36,
+            "contrast": 18.51
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 16425,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 25,
+            "contrast": 13.86
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 3937,
+            "soft": 34,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 50,
+            "contrast": 17.11
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 35273,
+            "soft": 55,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 20,
+            "contrast": 14.44
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 18383,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 19,
+            "contrast": 13.15
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 4009,
+            "soft": 22,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 9.93
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 18383,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 19,
+            "contrast": 13.14
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 3729,
+            "soft": 22,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 48,
+            "contrast": 10.4
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 34565,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 51,
+            "contrast": 13.44
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 13117,
+            "soft": 0,
+            "isolated": 1,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 17,
+            "contrast": 15.24
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 2755,
+            "soft": 14,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 33,
+            "contrast": 16.5
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 15555,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 16,
+            "contrast": 13.75
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 3169,
+            "soft": 18,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 44,
+            "contrast": 16.88
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 37549,
+            "soft": 124,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 54,
+            "contrast": 13.91
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 13453,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 15,
+            "contrast": 14.98
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 3287,
+            "soft": 20,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 28,
+            "contrast": 16.99
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 12989,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 12,
+            "contrast": 15.45
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 3265,
+            "soft": 16,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 39,
+            "contrast": 18.19
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-luokui-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            633,
+            628,
+            454,
+            499,
+            633,
+            499,
+            454,
+            628
+          ],
+          [
+            553,
+            507,
+            445,
+            414,
+            564,
+            414,
+            445,
+            507
+          ]
+        ],
+        "differences": [
+          [
+            798,
+            757,
+            559,
+            614,
+            807,
+            614,
+            559,
+            757
+          ],
+          [
+            634,
+            603,
+            482,
+            473,
+            618,
+            473,
+            482,
+            603
+          ]
+        ],
+        "durationMs": 547.5215200000002,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-luokui-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 26606,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 63,
+            "contrast": 18.08
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 23504,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 62,
+            "contrast": 18.05
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 23379,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 59,
+            "contrast": 16.63
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 22310,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 55,
+            "contrast": 15.53
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 27420,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 77,
+            "contrast": 16.65
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-luokui-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            254,
+            235,
+            219,
+            217,
+            270,
+            217,
+            219,
+            235
+          ],
+          [
+            252,
+            265,
+            220,
+            211,
+            263,
+            211,
+            220,
+            265
+          ]
+        ],
+        "differences": [
+          [
+            266,
+            251,
+            226,
+            231,
+            281,
+            231,
+            226,
+            251
+          ],
+          [
+            287,
+            299,
+            221,
+            252,
+            301,
+            252,
+            221,
+            299
+          ]
+        ],
+        "durationMs": 364.0883809999996,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-luokui-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 17788,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 162,
+            "contrast": 9.73
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 18898,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 121,
+            "contrast": 9.95
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 14440,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 189,
+            "contrast": 8
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 7576,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 86,
+            "contrast": 9.45
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 15667,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 168,
+            "contrast": 10.3
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 9531,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 119,
+            "contrast": 11.3
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 24968,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 293,
+            "contrast": 9.46
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 13273,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 159,
+            "contrast": 10.58
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 24968,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 293,
+            "contrast": 9.48
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 13273,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 159,
+            "contrast": 10.58
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 13663,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 174,
+            "contrast": 7.73
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 7396,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 74,
+            "contrast": 8.4
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 15708,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 188,
+            "contrast": 9.15
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 9255,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 125,
+            "contrast": 9.8
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 19120,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 135,
+            "contrast": 8.17
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 19124,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 132,
+            "contrast": 8.18
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-luokui-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            253,
+            299,
+            407,
+            177,
+            254,
+            177,
+            408,
+            299
+          ],
+          [
+            278,
+            298,
+            448,
+            191,
+            273,
+            191,
+            448,
+            298
+          ]
+        ],
+        "differences": [
+          [
+            455,
+            547,
+            631,
+            372,
+            455,
+            372,
+            631,
+            547
+          ],
+          [
+            364,
+            438,
+            576,
+            279,
+            363,
+            279,
+            576,
+            438
+          ]
+        ],
+        "durationMs": 314.0860329999996,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-luokui-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 8099,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 94,
+            "contrast": 14.33
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 8028,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 124,
+            "contrast": 14.58
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 8657,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 92,
+            "contrast": 12.35
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 9122,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 109,
+            "contrast": 14.01
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 12399,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 114,
+            "contrast": 12.23
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 12399,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 114,
+            "contrast": 12.27
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 7478,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 104,
+            "contrast": 10.12
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 9989,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 57,
+            "contrast": 12.13
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 9588,
+            "soft": 171,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 143,
+            "contrast": 10.77
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 9571,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 145,
+            "contrast": 10.99
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-luokui-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            129,
+            180,
+            248,
+            122,
+            155,
+            122,
+            248,
+            180
+          ],
+          [
+            129,
+            175,
+            240,
+            128,
+            154,
+            128,
+            240,
+            175
+          ]
+        ],
+        "differences": [
+          [
+            215,
+            273,
+            273,
+            204,
+            227,
+            204,
+            273,
+            273
+          ],
+          [
+            129,
+            192,
+            252,
+            145,
+            153,
+            145,
+            252,
+            192
+          ]
+        ],
+        "durationMs": 249.01966600000014,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 6
+    },
+    "assetCount": 6,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}
