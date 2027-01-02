@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/miaozhuang/projects/pixel-isekai-dot-assets-20270101/tools/workbench/dot-character-batch/complete.py", line 190, in <module>
+    assert abs(fitWidth/ww-1)<=.15,(d,'source skull width outside standard tolerance',fitWidth,ww)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('down', 'source skull width outside standard tolerance', 204, 249)

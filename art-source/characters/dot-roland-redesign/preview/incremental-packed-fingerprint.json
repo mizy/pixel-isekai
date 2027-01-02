@@ -1,0 +1,1477 @@
+{
+  "candidateNames": {
+    "coat": {
+      "dot-roland-redesign-coat": "\u7f57\u5170\u00b7\u8863\u8eab\u4e0e\u624b\u81c2"
+    },
+    "face": {
+      "dot-roland-redesign-face": "\u7f57\u5170\u00b7\u8138"
+    },
+    "hair": {
+      "dot-roland-redesign-hair": "\u7f57\u5170\u00b7\u53d1\u578b"
+    },
+    "hat": {
+      "dot-roland-redesign-hat": "\u7f57\u5170\u00b7\u5934\u9970"
+    },
+    "shoes": {
+      "dot-roland-redesign-shoes": "\u7f57\u5170\u00b7\u978b\u9774"
+    },
+    "skirt": {
+      "dot-roland-redesign-skirt": "\u7f57\u5170\u00b7\u88d9"
+    },
+    "socks": {
+      "dot-roland-redesign-socks": "\u7f57\u5170\u00b7\u889c\u88e4"
+    }
+  },
+  "candidateViews": {
+    "down": {
+      "coat": {
+        "dot-roland-redesign-coat": {
+          "body": {
+            "box": [
+              -134.45809609429625,
+              -5.361802017780666,
+              265.1463390270702,
+              310.3845769653381
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "under": [
+              {
+                "box": [
+                  40.21176705623814,
+                  -33.00739186894436,
+                  11.309559484566977,
+                  42.72500249725303
+                ],
+                "mode": "replace",
+                "tag": "neck",
+                "uv": [
+                  2,
+                  252,
+                  9,
+                  34
+                ]
+              }
+            ],
+            "uv": [
+              2,
+              2,
+              211,
+              247
+            ]
+          },
+          "farArm": {
+            "box": [
+              -49.16618171624116,
+              0.4955548896213863,
+              101.78603536110282,
+              170.90000998901212
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "shoulderX": -10.04338775733791,
+            "uv": [
+              2,
+              289,
+              81,
+              136
+            ]
+          },
+          "farHand": {
+            "box": [
+              -40.55758045994366,
+              -11.572572495836006,
+              95.5029467585656,
+              185.9794226351014
+            ],
+            "elbow": [
+              20.275193798449607,
+              119.2093023255814
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "uv": [
+              2,
+              428,
+              76,
+              148
+            ]
+          },
+          "nearArm": {
+            "box": [
+              -49.98174702862317,
+              -2.0176805513934646,
+              101.78603536110282,
+              170.90000998901212
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "shoulderX": 4.892045700084562,
+            "uv": [
+              2,
+              579,
+              81,
+              136
+            ]
+          },
+          "nearHand": {
+            "box": [
+              -51.374924476279965,
+              -12.169671613652136,
+              92.98971131755071,
+              187.23604035560885
+            ],
+            "elbow": [
+              56.88349514563106,
+              120.68446601941747
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "uv": [
+              2,
+              718,
+              74,
+              149
+            ]
+          }
+        }
+      },
+      "face": {
+        "dot-roland-redesign-face": {
+          "head": {
+            "box": [
+              -151.8841183691896,
+              -271.67899408292783,
+              276.9651570261693,
+              287.3885769142509
+            ],
+            "mode": "replace",
+            "page": "face-dot-roland-redesign",
+            "uv": [
+              2,
+              2,
+              186,
+              193
+            ]
+          }
+        }
+      },
+      "hair": {
+        "dot-roland-redesign-hair": {
+          "head": {
+            "box": [
+              -148.9059984011663,
+              -289.4039425822668,
+              278.5569108021818,
+              228.49368720178964
+            ],
+            "mode": "replace",
+            "page": "hair-dot-roland-redesign",
+            "uv": [
+              2,
+              2,
+              217,
+              178
+            ]
+          }
+        }
+      },
+      "hat": {
+        "dot-roland-redesign-hat": {
+          "head": {
+            "box": [
+              -163.0263948012769,
+              -299.6733217823472,
+              297.8119968023326,
+              305.51403120239286
+            ],
+            "mode": "replace",
+            "page": "hat-dot-roland-redesign",
+            "uv": [
+              2,
+              2,
+              232,
+              238
+            ]
+          }
+        }
+      },
+      "shoes": {
+        "dot-roland-redesign-shoes": {
+          "far": {
+            "box": [
+              -32.38088103086604,
+              221.82499250824088,
+              101.78603536110279,
+              129.4316252122665
+            ],
+            "hideBelow": 223.82499250824088,
+            "mode": "boot",
+            "page": "shoes-dot-roland-redesign",
+            "uv": [
+              2,
+              2,
+              81,
+              103
+            ]
+          },
+          "near": {
+            "box": [
+              -64.6353011687144,
+              229.36469883128555,
+              95.50294675856557,
+              120.63530116871442
+            ],
+            "hideBelow": 231.36469883128555,
+            "mode": "boot",
+            "page": "shoes-dot-roland-redesign",
+            "uv": [
+              2,
+              108,
+              76,
+              96
+            ]
+          }
+        }
+      },
+      "skirt": {
+        "dot-roland-redesign-skirt": {
+          "skirt": {
+            "aligned": true,
+            "box": [
+              -33.91838977125163,
+              -5.604435121366539,
+              250.06692638098096,
+              183.46618719408656
+            ],
+            "mode": "replace",
+            "page": "skirt-dot-roland-redesign",
+            "uv": [
+              2,
+              2,
+              199,
+              146
+            ]
+          }
+        }
+      },
+      "socks": {
+        "dot-roland-redesign-socks": {
+          "far": {
+            "box": [
+              -54.99999999999999,
+              -8.13605034462101,
+              114.35221256617722,
+              246.2970732194586
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              2,
+              2,
+              91,
+              196
+            ]
+          },
+          "near": {
+            "box": [
+              -60.8654480071921,
+              -8.13605034462101,
+              116.86544800719209,
+              246.2970732194586
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              2,
+              201,
+              93,
+              196
+            ]
+          }
+        }
+      }
+    },
+    "ne": {
+      "coat": {
+        "dot-roland-redesign-coat": {
+          "body": {
+            "box": [
+              -139.13934671860952,
+              -7.618419738287996,
+              240.0139846169214,
+              311.6411946858456
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "under": [
+              {
+                "box": [
+                  -67.51213664968535,
+                  -57.88312855858568,
+                  100.52941764059534,
+                  69.1139746279093
+                ],
+                "mode": "replace",
+                "tag": "neck",
+                "uv": [
+                  1442,
+                  253,
+                  80,
+                  55
+                ]
+              }
+            ],
+            "uv": [
+              1442,
+              2,
+              191,
+              248
+            ]
+          },
+          "farArm": {
+            "box": [
+              -47.98522809743418,
+              8.291878933173392,
+              109.32574168414747,
+              160.84706822495258
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "shoulderX": -24.082797074876318,
+            "uv": [
+              1442,
+              311,
+              87,
+              128
+            ]
+          },
+          "farHand": {
+            "box": [
+              -13.411144293001904,
+              -12.197858218029145,
+              86.70662271501351,
+              189.74927579662372
+            ],
+            "elbow": [
+              10.672413793103487,
+              108.70689655172413
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "uv": [
+              1442,
+              442,
+              69,
+              151
+            ]
+          },
+          "nearArm": {
+            "box": [
+              -65.78349829173924,
+              -1.7610628308860792,
+              129.43162521226654,
+              165.87353910698235
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "shoulderX": 1.6948957545301615,
+            "uv": [
+              1442,
+              596,
+              103,
+              132
+            ]
+          },
+          "nearHand": {
+            "box": [
+              -49.17533878201611,
+              -11.436125298143232,
+              103.04265308161025,
+              193.51912895814607
+            ],
+            "elbow": [
+              75.1330935251799,
+              117.10071942446041
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "uv": [
+              1442,
+              731,
+              82,
+              154
+            ]
+          }
+        }
+      },
+      "face": {
+        "dot-roland-redesign-face": {
+          "head": {
+            "box": [
+              -148.49692119093223,
+              -271.3749086219639,
+              276.9651570261693,
+              284.41045694622755
+            ],
+            "mode": "replace",
+            "page": "face-dot-roland-redesign",
+            "uv": [
+              1442,
+              2,
+              186,
+              191
+            ]
+          }
+        }
+      },
+      "hair": {
+        "dot-roland-redesign-hair": {
+          "head": {
+            "box": [
+              -151.12069043374325,
+              -298.1275067435751,
+              282.4079280022119,
+              304.23035880238285
+            ],
+            "mode": "replace",
+            "page": "hair-dot-roland-redesign",
+            "uv": [
+              1442,
+              2,
+              220,
+              237
+            ]
+          }
+        }
+      },
+      "hat": {
+        "dot-roland-redesign-hat": {
+          "head": {
+            "box": [
+              -162.67374203383375,
+              -300.6948515435953,
+              293.9609796023024,
+              306.7977036024029
+            ],
+            "mode": "replace",
+            "page": "hat-dot-roland-redesign",
+            "uv": [
+              1442,
+              2,
+              229,
+              239
+            ]
+          }
+        }
+      },
+      "shoes": {
+        "dot-roland-redesign-shoes": {
+          "farBoot": {
+            "box": [
+              -75.77684546998303,
+              78.1345519928079,
+              98.01618219958046,
+              115.60883028668466
+            ],
+            "hideBelow": 80.1345519928079,
+            "mode": "boot",
+            "page": "shoes-dot-roland-redesign",
+            "uv": [
+              1442,
+              2,
+              78,
+              92
+            ]
+          },
+          "nearBoot": {
+            "box": [
+              -70.73419238837278,
+              76.87793427230046,
+              136.97133153531115,
+              119.378683448207
+            ],
+            "hideBelow": 78.87793427230046,
+            "mode": "boot",
+            "page": "shoes-dot-roland-redesign",
+            "uv": [
+              1442,
+              97,
+              109,
+              95
+            ]
+          }
+        }
+      },
+      "skirt": {
+        "dot-roland-redesign-skirt": {
+          "skirt": {
+            "aligned": true,
+            "box": [
+              -38.31655179302769,
+              -4.091199680351627,
+              238.757366896414,
+              167.13015682748977
+            ],
+            "mode": "replace",
+            "page": "skirt-dot-roland-redesign",
+            "uv": [
+              1442,
+              2,
+              190,
+              133
+            ]
+          }
+        }
+      },
+      "socks": {
+        "dot-roland-redesign-socks": {
+          "far": {
+            "box": [
+              -75.77684546998303,
+              -7.879432624113558,
+              123.14853660972929,
+              207.3419238837279
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              1442,
+              2,
+              98,
+              165
+            ]
+          },
+          "farBoot": {
+            "box": [
+              -75.77684546998303,
+              -45.0139846169214,
+              123.14853660972929,
+              129.4316252122665
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              1442,
+              170,
+              98,
+              103
+            ]
+          },
+          "near": {
+            "box": [
+              -77.01728099091,
+              -7.879432624113558,
+              119.37868344820697,
+              207.3419238837279
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              1442,
+              276,
+              95,
+              165
+            ]
+          },
+          "nearBoot": {
+            "box": [
+              -77.01728099091,
+              -45.0139846169214,
+              119.37868344820697,
+              129.4316252122665
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              1442,
+              444,
+              95,
+              103
+            ]
+          }
+        }
+      }
+    },
+    "right": {
+      "coat": {
+        "dot-roland-redesign-coat": {
+          "body": {
+            "box": [
+              -119.03346319049045,
+              -7.618419738287996,
+              240.0139846169214,
+              311.6411946858456
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "under": [
+              {
+                "box": [
+                  -26.04375187293976,
+                  -62.90959944061552,
+                  62.83088602537209,
+                  76.65368095095396
+                ],
+                "mode": "replace",
+                "tag": "neck",
+                "uv": [
+                  962,
+                  253,
+                  50,
+                  61
+                ]
+              }
+            ],
+            "uv": [
+              962,
+              2,
+              191,
+              248
+            ]
+          },
+          "farArm": {
+            "box": [
+              -61.03521122062071,
+              -1.7610628308860792,
+              129.43162521226654,
+              167.13015682748977
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "shoulderX": -2.503396311094426,
+            "uv": [
+              962,
+              317,
+              103,
+              133
+            ]
+          },
+          "farHand": {
+            "box": [
+              -41.92785293005892,
+              -12.090101769111255,
+              115.60883028668468,
+              196.03236439916094
+            ],
+            "elbow": [
+              54.36563876651985,
+              113.62114537444933
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "uv": [
+              962,
+              453,
+              92,
+              156
+            ]
+          },
+          "nearArm": {
+            "box": [
+              -61.03521122062071,
+              -1.7610628308860792,
+              129.43162521226654,
+              167.13015682748977
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "shoulderX": -2.503396311094426,
+            "uv": [
+              962,
+              612,
+              103,
+              133
+            ]
+          },
+          "nearHand": {
+            "box": [
+              -41.60931386689599,
+              -12.084669480394018,
+              115.60883028668468,
+              189.74927579662372
+            ],
+            "elbow": [
+              54.112149532710305,
+              118.61682242990656
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "uv": [
+              962,
+              748,
+              92,
+              151
+            ]
+          }
+        }
+      },
+      "face": {
+        "dot-roland-redesign-face": {
+          "head": {
+            "box": [
+              -109.78136160662899,
+              -262.440548717894,
+              276.9651570261693,
+              282.9213969622159
+            ],
+            "mode": "replace",
+            "page": "face-dot-roland-redesign",
+            "uv": [
+              962,
+              2,
+              186,
+              190
+            ]
+          }
+        }
+      },
+      "hair": {
+        "dot-roland-redesign-hair": {
+          "head": {
+            "box": [
+              -125.44724243354217,
+              -298.1275067435751,
+              288.8262900022622,
+              293.9609796023024
+            ],
+            "mode": "replace",
+            "page": "hair-dot-roland-redesign",
+            "uv": [
+              962,
+              2,
+              225,
+              229
+            ]
+          }
+        }
+      },
+      "hat": {
+        "dot-roland-redesign-hat": {
+          "head": {
+            "box": [
+              -134.43294923361256,
+              -300.6948515435953,
+              297.8119968023326,
+              299.0956692023426
+            ],
+            "mode": "replace",
+            "page": "hat-dot-roland-redesign",
+            "uv": [
+              962,
+              2,
+              232,
+              233
+            ]
+          }
+        }
+      },
+      "shoes": {
+        "dot-roland-redesign-shoes": {
+          "farBoot": {
+            "box": [
+              -51.40625312156628,
+              71.85146339027071,
+              169.6433922685046,
+              124.40515433023674
+            ],
+            "hideBelow": 73.85146339027071,
+            "mode": "boot",
+            "page": "shoes-dot-roland-redesign",
+            "uv": [
+              962,
+              2,
+              135,
+              99
+            ]
+          },
+          "nearBoot": {
+            "box": [
+              -51.40625312156628,
+              71.85146339027071,
+              169.6433922685046,
+              124.40515433023674
+            ],
+            "hideBelow": 73.85146339027071,
+            "mode": "boot",
+            "page": "shoes-dot-roland-redesign",
+            "uv": [
+              962,
+              104,
+              135,
+              99
+            ]
+          }
+        }
+      },
+      "skirt": {
+        "dot-roland-redesign-skirt": {
+          "skirt": {
+            "aligned": true,
+            "box": [
+              1.895215263210459,
+              -4.091199680351627,
+              203.5720707222056,
+              165.87353910698235
+            ],
+            "mode": "replace",
+            "page": "skirt-dot-roland-redesign",
+            "uv": [
+              962,
+              2,
+              162,
+              132
+            ]
+          }
+        }
+      },
+      "socks": {
+        "dot-roland-redesign-socks": {
+          "far": {
+            "box": [
+              -68.99890120867046,
+              -9.136050344621017,
+              165.87353910698232,
+              208.59854160423538
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              962,
+              2,
+              132,
+              166
+            ]
+          },
+          "farBoot": {
+            "box": [
+              -68.99890120867046,
+              -45.0139846169214,
+              165.87353910698232,
+              130.68824293277396
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              962,
+              171,
+              132,
+              104
+            ]
+          },
+          "near": {
+            "box": [
+              -68.99890120867046,
+              -9.136050344621017,
+              165.87353910698232,
+              208.59854160423538
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              962,
+              278,
+              132,
+              166
+            ]
+          },
+          "nearBoot": {
+            "box": [
+              -68.99890120867046,
+              -45.0139846169214,
+              165.87353910698232,
+              130.68824293277396
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              962,
+              447,
+              132,
+              104
+            ]
+          }
+        }
+      }
+    },
+    "se": {
+      "coat": {
+        "dot-roland-redesign-coat": {
+          "body": {
+            "box": [
+              -123.45809609429627,
+              -13.901508340825291,
+              256.3500149835181,
+              319.18090100889026
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "under": [
+              {
+                "box": [
+                  -36.75147337928279,
+                  -47.83018679452615,
+                  41.46838477674558,
+                  55.29117970232745
+                ],
+                "mode": "replace",
+                "tag": "neck",
+                "uv": [
+                  482,
+                  259,
+                  33,
+                  44
+                ]
+              }
+            ],
+            "uv": [
+              482,
+              2,
+              204,
+              254
+            ]
+          },
+          "farArm": {
+            "box": [
+              -49.296362046982644,
+              4.522025771651081,
+              92.98971131755071,
+              173.413245430027
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "shoulderX": 19.383865792862192,
+            "uv": [
+              482,
+              306,
+              74,
+              138
+            ]
+          },
+          "farHand": {
+            "box": [
+              -36.047501033534694,
+              -12.428591323267044,
+              79.16691639196885,
+              184.72280491459395
+            ],
+            "elbow": [
+              55.68613138686135,
+              113.8905109489051
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "uv": [
+              482,
+              447,
+              63,
+              147
+            ]
+          },
+          "nearArm": {
+            "box": [
+              -61.45274354588555,
+              -5.530915992408456,
+              124.40515433023675,
+              173.413245430027
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "shoulderX": 9.092439879918082,
+            "uv": [
+              482,
+              597,
+              99,
+              138
+            ]
+          },
+          "nearHand": {
+            "box": [
+              -40.07921244437028,
+              -11.627690553049835,
+              99.27279992008793,
+              192.26251123763862
+            ],
+            "elbow": [
+              33.89451476793249,
+              121.25316455696202
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "uv": [
+              482,
+              738,
+              79,
+              153
+            ]
+          }
+        }
+      },
+      "face": {
+        "dot-roland-redesign-face": {
+          "head": {
+            "box": [
+              -128.42597872758267,
+              -272.86396860597563,
+              268.03079712209933,
+              290.3666968822742
+            ],
+            "mode": "replace",
+            "page": "face-dot-roland-redesign",
+            "uv": [
+              482,
+              2,
+              180,
+              195
+            ]
+          }
+        }
+      },
+      "hair": {
+        "dot-roland-redesign-hair": {
+          "head": {
+            "box": [
+              -133.8181538274074,
+              -298.1275067435751,
+              273.42222120214154,
+              291.3936348022823
+            ],
+            "mode": "replace",
+            "page": "hair-dot-roland-redesign",
+            "uv": [
+              482,
+              2,
+              213,
+              227
+            ]
+          }
+        }
+      },
+      "hat": {
+        "dot-roland-redesign-hat": {
+          "head": {
+            "box": [
+              -141.52018822746774,
+              -301.97852394360535,
+              282.4079280022119,
+              309.36504840242304
+            ],
+            "mode": "replace",
+            "page": "hat-dot-roland-redesign",
+            "uv": [
+              482,
+              2,
+              220,
+              241
+            ]
+          }
+        }
+      },
+      "shoes": {
+        "dot-roland-redesign-shoes": {
+          "farBoot": {
+            "box": [
+              -47.43382279492557,
+              69.33822794925582,
+              141.99780241734092,
+              125.66177205074419
+            ],
+            "hideBelow": 71.33822794925582,
+            "mode": "boot",
+            "page": "shoes-dot-roland-redesign",
+            "uv": [
+              482,
+              2,
+              113,
+              100
+            ]
+          },
+          "nearBoot": {
+            "box": [
+              -63.01618219958047,
+              73.10808111077814,
+              111.83897712516233,
+              123.1485366097293
+            ],
+            "hideBelow": 75.10808111077814,
+            "mode": "boot",
+            "page": "shoes-dot-roland-redesign",
+            "uv": [
+              482,
+              105,
+              89,
+              98
+            ]
+          }
+        }
+      },
+      "skirt": {
+        "dot-roland-redesign-skirt": {
+          "skirt": {
+            "aligned": true,
+            "box": [
+              -23.865448007192114,
+              -4.091199680351627,
+              252.58016182199583,
+              169.64339226850467
+            ],
+            "mode": "replace",
+            "page": "skirt-dot-roland-redesign",
+            "uv": [
+              482,
+              2,
+              201,
+              135
+            ]
+          }
+        }
+      },
+      "socks": {
+        "dot-roland-redesign-socks": {
+          "far": {
+            "box": [
+              -58.74338227949255,
+              -9.136050344621017,
+              119.37868344820697,
+              208.59854160423538
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              482,
+              2,
+              95,
+              166
+            ]
+          },
+          "farBoot": {
+            "box": [
+              -58.74338227949255,
+              -45.0139846169214,
+              119.37868344820697,
+              129.4316252122665
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              482,
+              171,
+              95,
+              103
+            ]
+          },
+          "near": {
+            "box": [
+              -68.04265308161024,
+              -9.136050344621017,
+              129.43162521226648,
+              208.59854160423538
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              482,
+              277,
+              103,
+              166
+            ]
+          },
+          "nearBoot": {
+            "box": [
+              -68.04265308161024,
+              -45.0139846169214,
+              129.43162521226648,
+              130.68824293277396
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              482,
+              446,
+              103,
+              104
+            ]
+          }
+        }
+      }
+    },
+    "up": {
+      "coat": {
+        "dot-roland-redesign-coat": {
+          "body": {
+            "box": [
+              -127.54669863150534,
+              4.691139746278872,
+              256.3500149835181,
+              300.33163520127863
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "under": [
+              {
+                "box": [
+                  -55.919488562581165,
+                  -40.54709819198898,
+                  111.83897712516233,
+                  59.061032863849775
+                ],
+                "mode": "replace",
+                "tag": "neck",
+                "uv": [
+                  1922,
+                  244,
+                  89,
+                  47
+                ]
+              }
+            ],
+            "uv": [
+              1922,
+              2,
+              204,
+              239
+            ]
+          },
+          "farArm": {
+            "box": [
+              -104.71205511147042,
+              1.7521726101288453,
+              94.24632903805816,
+              168.38677454799722
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "shoulderX": 52.41388310068228,
+            "uv": [
+              1922,
+              294,
+              75,
+              134
+            ]
+          },
+          "farHand": {
+            "box": [
+              -22.63633291051081,
+              -12.359609908552681,
+              91.73309359704328,
+              188.4926580761163
+            ],
+            "elbow": [
+              8.013698630137014,
+              115.83561643835617
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "uv": [
+              1922,
+              431,
+              73,
+              150
+            ]
+          },
+          "nearArm": {
+            "box": [
+              10.627903645612422,
+              3.0087903306363044,
+              98.01618219958048,
+              167.13015682748977
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "shoulderX": -53.832678393389855,
+            "uv": [
+              1922,
+              584,
+              78,
+              133
+            ]
+          },
+          "nearHand": {
+            "box": [
+              -69.2535988190768,
+              -11.833150201445104,
+              95.5029467585656,
+              188.4926580761163
+            ],
+            "elbow": [
+              70.11111111111109,
+              114.41666666666669
+            ],
+            "mode": "replace",
+            "page": "coat-dot-roland-redesign",
+            "uv": [
+              1922,
+              720,
+              76,
+              150
+            ]
+          }
+        }
+      },
+      "face": {
+        "dot-roland-redesign-face": {
+          "head": {
+            "box": [
+              -170.4973681693354,
+              -307.41643369920774,
+              326.10413649855417,
+              300.79011677035584
+            ],
+            "mode": "replace",
+            "page": "face-dot-roland-redesign",
+            "uv": [
+              1922,
+              2,
+              219,
+              202
+            ]
+          }
+        }
+      },
+      "hair": {
+        "dot-roland-redesign-hair": {
+          "head": {
+            "box": [
+              -139.2784554010909,
+              -291.9712873822869,
+              278.5569108021818,
+              301.66301400236273
+            ],
+            "mode": "replace",
+            "page": "hair-dot-roland-redesign",
+            "uv": [
+              1922,
+              2,
+              217,
+              235
+            ]
+          }
+        }
+      },
+      "hat": {
+        "dot-roland-redesign-hat": {
+          "head": {
+            "box": [
+              -148.26416220116127,
+              -299.6733217823472,
+              296.52832440232254,
+              314.4997380024633
+            ],
+            "mode": "replace",
+            "page": "hat-dot-roland-redesign",
+            "uv": [
+              1922,
+              2,
+              231,
+              245
+            ]
+          }
+        }
+      },
+      "shoes": {
+        "dot-roland-redesign-shoes": {
+          "far": {
+            "box": [
+              -24.212865847567674,
+              211.77205074418137,
+              99.2727999200879,
+              139.48456697632605
+            ],
+            "hideBelow": 236.39116971331532,
+            "mode": "boot",
+            "page": "shoes-dot-roland-redesign",
+            "uv": [
+              1922,
+              2,
+              79,
+              111
+            ]
+          },
+          "near": {
+            "box": [
+              -61.49375686744581,
+              194.17940265707716,
+              95.50294675856557,
+              157.07721506343026
+            ],
+            "hideBelow": 218.7985216262111,
+            "mode": "boot",
+            "page": "shoes-dot-roland-redesign",
+            "uv": [
+              1922,
+              116,
+              76,
+              125
+            ]
+          }
+        }
+      },
+      "skirt": {
+        "dot-roland-redesign-skirt": {
+          "skirt": {
+            "aligned": true,
+            "box": [
+              -29.520227749475595,
+              -4.347817400859147,
+              252.58016182199583,
+              168.38677454799725
+            ],
+            "mode": "replace",
+            "page": "skirt-dot-roland-redesign",
+            "uv": [
+              1922,
+              2,
+              201,
+              134
+            ]
+          }
+        }
+      },
+      "socks": {
+        "dot-roland-redesign-socks": {
+          "far": {
+            "box": [
+              -54.371691139746275,
+              -8.13605034462101,
+              123.14853660972929,
+              248.81030866047348
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              1922,
+              2,
+              98,
+              198
+            ]
+          },
+          "near": {
+            "box": [
+              -60.23713914693837,
+              -8.13605034462101,
+              120.6353011687144,
+              246.2970732194586
+            ],
+            "mode": "replace",
+            "page": "socks-dot-roland-redesign",
+            "uv": [
+              1922,
+              203,
+              96,
+              196
+            ]
+          }
+        }
+      }
+    }
+  },
+  "textures": {
+    "public/assets/actors/parts/coat-dot-roland-redesign.webp": "cbb1541c9d3726f764e1e70381ebb39ace7ee22a4cfb7a7f66607adde618c325",
+    "public/assets/actors/parts/face-dot-roland-redesign.webp": "fb71c49721d7a675cbf86d4c16e0f9687ab8f7fe77ed794083f81bf6f4261323",
+    "public/assets/actors/parts/hair-dot-roland-redesign.webp": "9b4e825bfe2533fb04d75ff05a5976cf7a2a9ec8985d773b806f7a8b23d75fa6",
+    "public/assets/actors/parts/hat-dot-roland-redesign.webp": "fcdb234390185298bd06755d15ac1334ff8e5f64f6bab7660e1c8a62ca3a1c08",
+    "public/assets/actors/parts/shoes-dot-roland-redesign.webp": "58d74fe9ccc2063c98a0833c5ad8615a055f7f33d3a7aaa19e5c11bec62dd643",
+    "public/assets/actors/parts/skirt-dot-roland-redesign.webp": "c8644f28f1883e51168a4dd5c8678384027cd0a6bb9dbf0a6b4e2cc10aad2a08",
+    "public/assets/actors/parts/socks-dot-roland-redesign.webp": "2f3449ac4e8318ced3136673027aee35dc55460074f4a6cadbb21c4570e76551"
+  }
+}

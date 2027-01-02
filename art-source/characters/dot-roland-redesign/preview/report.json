@@ -1,0 +1,1305 @@
+{
+  "directions": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "expressions": [
+    "neutral",
+    "speak",
+    "think",
+    "blink",
+    "surprise"
+  ],
+  "scope": "targeted",
+  "targets": [
+    "face/dot-roland-redesign-face",
+    "hair/dot-roland-redesign-hair",
+    "hat/dot-roland-redesign-hat",
+    "coat/dot-roland-redesign-coat",
+    "skirt/dot-roland-redesign-skirt",
+    "socks/dot-roland-redesign-socks",
+    "shoes/dot-roland-redesign-shoes"
+  ],
+  "profile": "full",
+  "bodyScope": [
+    "male",
+    "female",
+    "sturdy"
+  ],
+  "revision": "51a53cb2473d3ffe21a047fa95518e52e8e99be9",
+  "inputs": [
+    "M public/assets/actors/catalog.json",
+    " M src/assets/atlases/face-expressions.json",
+    "?? public/assets/actors/parts/coat-dot-roland-redesign.webp",
+    "?? public/assets/actors/parts/face-dot-roland-redesign.webp",
+    "?? public/assets/actors/parts/hair-dot-roland-redesign.webp",
+    "?? public/assets/actors/parts/hat-dot-roland-redesign.webp",
+    "?? public/assets/actors/parts/shoes-dot-roland-redesign.webp",
+    "?? public/assets/actors/parts/skirt-dot-roland-redesign.webp",
+    "?? public/assets/actors/parts/socks-dot-roland-redesign.webp"
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "ATM-009",
+      "target": "face/dot-roland-redesign-face",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 26150,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 63,
+            "contrast": 9.57
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 27254,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 40,
+            "contrast": 8.57
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 26113,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 48,
+            "contrast": 8.1
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 28226,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 75,
+            "contrast": 5.91
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 34292,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 139,
+            "contrast": 3.1
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "face/dot-roland-redesign-face",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            552,
+            565,
+            572,
+            612,
+            670,
+            612,
+            572,
+            565
+          ],
+          [
+            440,
+            445,
+            450,
+            490,
+            525,
+            490,
+            450,
+            445
+          ]
+        ],
+        "differences": [
+          [
+            533,
+            462,
+            531,
+            557,
+            605,
+            557,
+            531,
+            462
+          ],
+          [
+            290,
+            242,
+            271,
+            321,
+            250,
+            321,
+            271,
+            242
+          ]
+        ],
+        "durationMs": 414.999542,
+        "page": 1,
+        "line": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hair/dot-roland-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 20418,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 12,
+            "contrast": 7.44
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 23878,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 5,
+            "fringe": 0,
+            "edge": 31,
+            "contrast": 6.15
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 28179,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 42,
+            "contrast": 5.08
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 33370,
+            "soft": 0,
+            "isolated": 2,
+            "holes": 7,
+            "fringe": 0,
+            "edge": 27,
+            "contrast": 5.19
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 34535,
+            "soft": 0,
+            "isolated": 3,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 43,
+            "contrast": 5.46
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hair/dot-roland-redesign-hair",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            282,
+            328,
+            389,
+            461,
+            481,
+            461,
+            389,
+            328
+          ],
+          [
+            216,
+            257,
+            295,
+            352,
+            369,
+            352,
+            295,
+            257
+          ]
+        ],
+        "differences": [
+          [
+            282,
+            328,
+            389,
+            461,
+            481,
+            461,
+            389,
+            328
+          ],
+          [
+            216,
+            257,
+            295,
+            352,
+            369,
+            352,
+            295,
+            257
+          ]
+        ],
+        "durationMs": 236.23766699999987,
+        "page": 1,
+        "line": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "hat/dot-roland-redesign-hat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "head",
+            "solid": 29681,
+            "soft": 0,
+            "isolated": 3,
+            "holes": 3,
+            "fringe": 0,
+            "edge": 24,
+            "contrast": 22.43
+          },
+          {
+            "dir": "se",
+            "bone": "head",
+            "solid": 31669,
+            "soft": 0,
+            "isolated": 1,
+            "holes": 14,
+            "fringe": 0,
+            "edge": 35,
+            "contrast": 20.11
+          },
+          {
+            "dir": "right",
+            "bone": "head",
+            "solid": 35151,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 3,
+            "fringe": 0,
+            "edge": 43,
+            "contrast": 16.31
+          },
+          {
+            "dir": "ne",
+            "bone": "head",
+            "solid": 37884,
+            "soft": 0,
+            "isolated": 7,
+            "holes": 12,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 13.97
+          },
+          {
+            "dir": "up",
+            "bone": "head",
+            "solid": 38598,
+            "soft": 0,
+            "isolated": 1,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 21,
+            "contrast": 13.99
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "hat/dot-roland-redesign-hat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            410,
+            439,
+            485,
+            524,
+            534,
+            524,
+            485,
+            439
+          ],
+          [
+            310,
+            335,
+            374,
+            398,
+            406,
+            398,
+            374,
+            335
+          ]
+        ],
+        "differences": [
+          [
+            410,
+            439,
+            485,
+            524,
+            534,
+            524,
+            485,
+            439
+          ],
+          [
+            310,
+            335,
+            374,
+            398,
+            406,
+            398,
+            374,
+            335
+          ]
+        ],
+        "durationMs": 204.78437500000018,
+        "page": 1,
+        "line": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "coat/dot-roland-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "body",
+            "solid": 32838,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 7,
+            "contrast": 10.6
+          },
+          {
+            "dir": "down",
+            "bone": "farArm",
+            "solid": 6994,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 23,
+            "contrast": 14.15
+          },
+          {
+            "dir": "down",
+            "bone": "farHand",
+            "solid": 7427,
+            "soft": 24,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 3,
+            "edge": 35,
+            "contrast": 17.57
+          },
+          {
+            "dir": "down",
+            "bone": "nearArm",
+            "solid": 7022,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 11,
+            "contrast": 13.76
+          },
+          {
+            "dir": "down",
+            "bone": "nearHand",
+            "solid": 7131,
+            "soft": 26,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 19,
+            "contrast": 18.89
+          },
+          {
+            "dir": "se",
+            "bone": "body",
+            "solid": 34464,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 9,
+            "contrast": 10.65
+          },
+          {
+            "dir": "se",
+            "bone": "farArm",
+            "solid": 5550,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 19,
+            "contrast": 20.04
+          },
+          {
+            "dir": "se",
+            "bone": "farHand",
+            "solid": 4783,
+            "soft": 15,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 18,
+            "contrast": 18.48
+          },
+          {
+            "dir": "se",
+            "bone": "nearArm",
+            "solid": 8728,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 26,
+            "contrast": 13
+          },
+          {
+            "dir": "se",
+            "bone": "nearHand",
+            "solid": 8081,
+            "soft": 15,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 15.52
+          },
+          {
+            "dir": "right",
+            "bone": "body",
+            "solid": 33059,
+            "soft": 59,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 21,
+            "contrast": 11.13
+          },
+          {
+            "dir": "right",
+            "bone": "farArm",
+            "solid": 8861,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 32,
+            "contrast": 9.98
+          },
+          {
+            "dir": "right",
+            "bone": "farHand",
+            "solid": 8127,
+            "soft": 25,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 11.51
+          },
+          {
+            "dir": "right",
+            "bone": "nearArm",
+            "solid": 8861,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 32,
+            "contrast": 9.98
+          },
+          {
+            "dir": "right",
+            "bone": "nearHand",
+            "solid": 7768,
+            "soft": 24,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 1,
+            "edge": 27,
+            "contrast": 11.82
+          },
+          {
+            "dir": "ne",
+            "bone": "body",
+            "solid": 31877,
+            "soft": 144,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 14,
+            "contrast": 8.65
+          },
+          {
+            "dir": "ne",
+            "bone": "farArm",
+            "solid": 7505,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 32,
+            "contrast": 14.57
+          },
+          {
+            "dir": "ne",
+            "bone": "farHand",
+            "solid": 6011,
+            "soft": 5,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 16,
+            "contrast": 18.09
+          },
+          {
+            "dir": "ne",
+            "bone": "nearArm",
+            "solid": 8629,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 17,
+            "contrast": 12.21
+          },
+          {
+            "dir": "ne",
+            "bone": "nearHand",
+            "solid": 7460,
+            "soft": 17,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 3,
+            "edge": 38,
+            "contrast": 15.45
+          },
+          {
+            "dir": "up",
+            "bone": "body",
+            "solid": 32572,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 5,
+            "contrast": 7.91
+          },
+          {
+            "dir": "up",
+            "bone": "farArm",
+            "solid": 6297,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 11,
+            "contrast": 13.84
+          },
+          {
+            "dir": "up",
+            "bone": "farHand",
+            "solid": 6496,
+            "soft": 7,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 1,
+            "edge": 19,
+            "contrast": 19.19
+          },
+          {
+            "dir": "up",
+            "bone": "nearArm",
+            "solid": 6763,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 29,
+            "contrast": 13.3
+          },
+          {
+            "dir": "up",
+            "bone": "nearHand",
+            "solid": 6485,
+            "soft": 6,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 1,
+            "edge": 20,
+            "contrast": 18.67
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "coat/dot-roland-redesign-coat",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            811,
+            689,
+            484,
+            674,
+            693,
+            674,
+            484,
+            689
+          ],
+          [
+            651,
+            603,
+            496,
+            551,
+            603,
+            551,
+            496,
+            603
+          ]
+        ],
+        "differences": [
+          [
+            862,
+            773,
+            483,
+            781,
+            816,
+            781,
+            483,
+            773
+          ],
+          [
+            679,
+            643,
+            501,
+            588,
+            626,
+            588,
+            501,
+            643
+          ]
+        ],
+        "durationMs": 498.66870800000015,
+        "page": 1,
+        "line": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "skirt/dot-roland-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "skirt",
+            "solid": 19019,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 25,
+            "contrast": 16.96
+          },
+          {
+            "dir": "se",
+            "bone": "skirt",
+            "solid": 18810,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 67,
+            "contrast": 16.15
+          },
+          {
+            "dir": "right",
+            "bone": "skirt",
+            "solid": 16384,
+            "soft": 24,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 1,
+            "edge": 86,
+            "contrast": 13.38
+          },
+          {
+            "dir": "ne",
+            "bone": "skirt",
+            "solid": 17141,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 1,
+            "edge": 19,
+            "contrast": 13.87
+          },
+          {
+            "dir": "up",
+            "bone": "skirt",
+            "solid": 18979,
+            "soft": 180,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 34,
+            "contrast": 13.03
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "skirt/dot-roland-redesign-skirt",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            222,
+            242,
+            203,
+            228,
+            253,
+            228,
+            203,
+            242
+          ],
+          [
+            251,
+            237,
+            215,
+            225,
+            254,
+            225,
+            215,
+            237
+          ]
+        ],
+        "differences": [
+          [
+            239,
+            255,
+            207,
+            242,
+            272,
+            242,
+            207,
+            255
+          ],
+          [
+            290,
+            261,
+            219,
+            260,
+            293,
+            260,
+            219,
+            261
+          ]
+        ],
+        "durationMs": 303.72699999999986,
+        "page": 1,
+        "line": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "socks/dot-roland-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 15047,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 167,
+            "contrast": 11.45
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 15780,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 191,
+            "contrast": 10.88
+          },
+          {
+            "dir": "se",
+            "bone": "far",
+            "solid": 13185,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 189,
+            "contrast": 9.69
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 7381,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 83,
+            "contrast": 13.87
+          },
+          {
+            "dir": "se",
+            "bone": "near",
+            "solid": 13690,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 158,
+            "contrast": 9.91
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 7765,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 107,
+            "contrast": 14.84
+          },
+          {
+            "dir": "right",
+            "bone": "far",
+            "solid": 18482,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 219,
+            "contrast": 9.79
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 9470,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 110,
+            "contrast": 13.56
+          },
+          {
+            "dir": "right",
+            "bone": "near",
+            "solid": 18482,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 219,
+            "contrast": 9.79
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 9470,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 110,
+            "contrast": 13.57
+          },
+          {
+            "dir": "ne",
+            "bone": "far",
+            "solid": 12222,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 150,
+            "contrast": 7.84
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 6839,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 93,
+            "contrast": 11.28
+          },
+          {
+            "dir": "ne",
+            "bone": "near",
+            "solid": 13072,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 147,
+            "contrast": 10.13
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 7897,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 94,
+            "contrast": 14.44
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 15513,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 90,
+            "contrast": 9.17
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 15961,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 133,
+            "contrast": 9.51
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "socks/dot-roland-redesign-socks",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            296,
+            368,
+            322,
+            272,
+            313,
+            272,
+            322,
+            368
+          ],
+          [
+            334,
+            388,
+            332,
+            295,
+            342,
+            295,
+            332,
+            388
+          ]
+        ],
+        "differences": [
+          [
+            460,
+            541,
+            435,
+            468,
+            449,
+            468,
+            435,
+            541
+          ],
+          [
+            428,
+            508,
+            449,
+            433,
+            436,
+            433,
+            449,
+            508
+          ]
+        ],
+        "durationMs": 305.52741699999933,
+        "page": 1,
+        "line": 6
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-009",
+      "target": "shoes/dot-roland-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "textures": [
+          {
+            "dir": "down",
+            "bone": "far",
+            "solid": 6021,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 43,
+            "contrast": 15.18
+          },
+          {
+            "dir": "down",
+            "bone": "near",
+            "solid": 5766,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 58,
+            "contrast": 14.63
+          },
+          {
+            "dir": "se",
+            "bone": "farBoot",
+            "solid": 7067,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 49,
+            "contrast": 14.05
+          },
+          {
+            "dir": "se",
+            "bone": "nearBoot",
+            "solid": 6334,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 1,
+            "fringe": 0,
+            "edge": 77,
+            "contrast": 15.14
+          },
+          {
+            "dir": "right",
+            "bone": "farBoot",
+            "solid": 8629,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 5,
+            "fringe": 0,
+            "edge": 75,
+            "contrast": 13.34
+          },
+          {
+            "dir": "right",
+            "bone": "nearBoot",
+            "solid": 8629,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 5,
+            "fringe": 0,
+            "edge": 75,
+            "contrast": 13.34
+          },
+          {
+            "dir": "ne",
+            "bone": "farBoot",
+            "solid": 5540,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 58,
+            "contrast": 14.54
+          },
+          {
+            "dir": "ne",
+            "bone": "nearBoot",
+            "solid": 7010,
+            "soft": 0,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 55,
+            "contrast": 14.83
+          },
+          {
+            "dir": "up",
+            "bone": "far",
+            "solid": 7130,
+            "soft": 216,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 95,
+            "contrast": 13.75
+          },
+          {
+            "dir": "up",
+            "bone": "near",
+            "solid": 7361,
+            "soft": 185,
+            "isolated": 0,
+            "holes": 0,
+            "fringe": 0,
+            "edge": 116,
+            "contrast": 13.74
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ATM-003",
+      "target": "shoes/dot-roland-redesign-shoes",
+      "pass": true,
+      "metrics": {
+        "bad": [],
+        "hostCounts": [
+          [
+            161,
+            184,
+            144,
+            177,
+            206,
+            177,
+            143,
+            184
+          ],
+          [
+            144,
+            182,
+            174,
+            174,
+            183,
+            175,
+            175,
+            182
+          ]
+        ],
+        "differences": [
+          [
+            212,
+            230,
+            158,
+            238,
+            251,
+            238,
+            158,
+            231
+          ],
+          [
+            159,
+            200,
+            177,
+            218,
+            194,
+            219,
+            178,
+            201
+          ]
+        ],
+        "durationMs": 202.13366700000006,
+        "page": 1,
+        "line": 7
+      },
+      "status": "PASS"
+    }
+  ],
+  "quality": {
+    "schema": "atom-quality-v2.0-draft.1",
+    "counts": {
+      "PASS": 0,
+      "REVIEW": 0,
+      "FAIL": 0,
+      "PENDING": 7
+    },
+    "assetCount": 7,
+    "approvedReferences": 0,
+    "report": "quality.json"
+  }
+}

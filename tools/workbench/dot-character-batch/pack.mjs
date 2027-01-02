@@ -87,4 +87,4 @@ for(const [i,d]of dirs.entries()){
  for(const s of slots)data[s].views[d]=map[s];
 }
 for(const s of slots){const p='art-source/actor-parts/'+folder[s]+'/'+id;writeFileSync(p+'.json',JSON.stringify([data[s]],null,2)+'\n');writeFileSync(p+'.png',atlas[s].toBuffer('image/png'));}
-console.log(config.name,'six shared slots, source-calibrated 5 directions; original cast unchanged.');
+console.log(config.name,slots.length,'shared slots, source-calibrated 5 directions; original cast unchanged.');

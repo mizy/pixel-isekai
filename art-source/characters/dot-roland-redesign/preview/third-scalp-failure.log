@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/miaozhuang/projects/pixel-isekai-dot-assets-20270101/tools/workbench/dot-character-batch/complete.py", line 219, in <module>
+    assert scalpFraction>=.95 and (coveredFraction>=.95 or config.get('allowIdentityJawVariation')),(d,'canonical hidden scalp not inside original silhouette',scalpFraction,coveredFraction)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('down', 'canonical hidden scalp not inside original silhouette', 0.9314220893059709, 0.9185494803434252)

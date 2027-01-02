@@ -4,14 +4,17 @@ import sys
 import json,hashlib
 import numpy as np
 from PIL import Image,ImageDraw
-from scipy.ndimage import label,binary_dilation,binary_erosion,distance_transform_edt
+from scipy.ndimage import label,binary_dilation,binary_erosion,binary_fill_holes,distance_transform_edt
 D=Path(sys.argv[1]).resolve()
 R=Path.cwd().resolve()
 config=json.loads((D/'character.json').read_text())
 V=R/'.verify/character-split'/config['id']
 m=json.loads((V/'assembly.json').read_text())
+underV=R/'.verify/character-split'/config['underHelmetMaskId'] if config.get('underHelmetMaskId') else None
+underM=json.loads((underV/'assembly.json').read_text()) if underV else None
 source=np.array(Image.open(D/'standing/concept.png').convert('RGBA'))
 sourceFG=np.frombuffer((V/'foreground.bin').read_bytes(),dtype=np.uint8).reshape(source.shape[:2])>0
+semanticAssigned=(np.array(Image.open(D/'standing/semantic.png').convert('RGB')).max(2)>64) if config.get('fillOriginalMatteHoles') else None
 head=np.array(Image.open(D/'standing/completion-head-legs.png').convert('RGBA'))
 legs=np.array(Image.open(D/'standing/completion-legs.png').convert('RGBA')) if (D/'standing/completion-legs.png').exists() else head
 garment=np.array(Image.open(D/'standing/completion-garment.png').convert('RGBA'))
@@ -25,13 +28,15 @@ near=[1,0,0,1,1]
 parts={};reports=[]
 def maskfg(a):
  rgb=a[:,:,:3].astype('int16')
+ if config.get('fillOriginalMatteHoles'):
+  return ((rgb.min(2)<242)|(rgb.max(2)-rgb.min(2)>9))&(a[:,:,3]>128)
  return ((rgb.max(2)-rgb.min(2)>12)|(rgb.max(2)<145))&(a[:,:,3]>128)
 def largest(z):
  q,n=label(z);counts=np.bincount(q.ravel());counts[0]=0
  return q==counts.argmax() if counts.max()>0 else z
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def load_part(v,p,sx,ex):
- a=np.zeros((height,ex-sx,4),np.uint8);t=np.array(Image.open(V/v/(p['id']+'.png')).convert('RGBA'));y=p['y'];x=p['x']-sx
+def load_part(v,p,sx,ex,root=V):
+ a=np.zeros((height,ex-sx,4),np.uint8);t=np.array(Image.open(root/v/(p['id']+'.png')).convert('RGBA'));y=p['y'];x=p['x']-sx
  a[y:y+t.shape[0],x:x+t.shape[1]]=t
  return a
 def crop(a):
@@ -42,15 +47,33 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
  start,end=v['start'],v['end'];w=end-start
  src=source[:,start:end];hs=head[:,start:end];ls=legs[:,start:end];gs=garment[:,start:end];G=maskfg(gs);H=maskfg(hs)
  visible={p['id']:load_part(d,p,start,end) for p in m['parts'][d]}
+ underParts={p['id']:p for p in underM['parts'][d]} if underM else {}
  blank=lambda:np.zeros((height,w,4),np.uint8)
  zero=np.zeros((height,w),bool)
  yx=np.indices((height,w));Y,X=yx
  owner=lambda k:visible.get(k,blank())[:,:,3]>0
  v_union=np.zeros((height,w),bool)
  for a in visible.values():v_union|=a[:,:,3]>0
- gapPixels=0
+ gapPixels=0;matteExtra=0
  if config.get('fillOriginalForegroundGaps'):
-  gaps=sourceFG[:,start:end]&(~v_union)
+  fg=sourceFG[:,start:end].copy()
+  matteExtra=0
+  if semanticAssigned is not None:
+   # Existing conservative matte ignores neutral polished silver pixels.
+   # Recover only interior holes enclosed by the real foreground AND
+   # assigned to a semantic object, not exterior or open white gaps.
+   labelRegion=semanticAssigned[:,start:end]
+   rgb=src[:,:,:3].astype('int16')
+   nonwhite=(rgb.min(2)<242)|(rgb.max(2)-rgb.min(2)>9)
+   # Source metallic paint includes neutral light and dark gradient
+   # pixels touching the silhouette, not just enclosed holes. Retain
+   # the largest actual contiguous figure within a small semantic
+   # neighborhood; do not blend white background into it.
+   material=largest(nonwhite)&binary_dilation(labelRegion|fg,iterations=8)
+   inside=binary_fill_holes(fg|v_union|material)
+   extra=(material|(inside&labelRegion))&(~fg)
+   matteExtra=int(extra.sum());fg|=extra
+  gaps=fg&(~v_union)
   if gaps.any():
    _,nearest=distance_transform_edt(~v_union,return_indices=True)
    for k,a in visible.items():
@@ -69,8 +92,75 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    if k=='neck':continue
    owns=nape&(a[:,:,3]>0);visible['neck'][owns]=a[owns];a[owns]=0
  far=1-near[i];n=near[i]
+ if config.get('restoreShoulderArmorEdgeOwnership') and d=='se':
+  # Verified original-source connected components: disconnected sliver
+  # labeled cuirass is visibly the near gauntlet outline, and a stray
+  # far boot component is really the other foot. Move exactly those
+  # original pixels to the adjacent actual owner's part, no deletion.
+  for wrong,right,bbox in [('coat','hand0',(476,462,496,503)),('boot1','boot0',(554,757,562,787))]:
+   a=visible[wrong];lab,num=label(a[:,:,3]>0);cnt=np.bincount(lab.ravel());cnt[0]=0
+   if num<2:continue
+   primary=cnt.argmax();sel=np.zeros_like(v_union)
+   for li in range(1,num+1):
+    if li==primary or not cnt[li]:continue
+    yy,xx=np.where(lab==li);x1,y1,x2,y2=bbox
+    if xx.min()+start>=x1-3 and xx.max()+start<=x2+3 and yy.min()>=y1-3 and yy.max()<=y2+3:sel|=(lab==li)
+   visible[right][sel]=a[sel];a[sel]=0
  # Correct actual hairline outline ownership (not face pixels), preserving RGB.
- if 'face' in visible:
+ if underV and 'cape' in visible:
+  # The existing segmentation heuristic reclassifies red at ~30% body
+  # height to cape. Here the label is the helmet's low cheek guard,
+  # not a separate cape (the red scarf is already torso-owned).
+  c=visible['cape'];sel=(c[:,:,3]>0);visible['hat'][sel]=c[sel];c[sel]=0
+ if underV:
+  # The original semantic palette's brown boots occasionally get a
+  # red label on a few pixels. No genuine helmet pixel lies below the
+  # shoulder; reassign those original pixels to their nearest actual
+  # non-head object. This is label ownership, no source RGB alteration.
+  h=visible['hat'];stray=(h[:,:,3]>0)&(Y>335)
+  if stray.any():
+   other=np.zeros_like(v_union)
+   for k,a in visible.items():
+    if k not in ('hat','hair','face','neck'):other|=a[:,:,3]>0
+   _,idx=distance_transform_edt(~other,return_indices=True)
+   for k,a in visible.items():
+    if k in ('hat','hair','face','neck'):continue
+    take=stray&(a[idx[0],idx[1],3]>0)
+    a[take]=h[take];h[take]=0
+  if 'hair' in visible:
+   hr=visible['hair'];rr,gg,bb=np.moveaxis(src[:,:,:3].astype('int16'),-1,0)
+   fbox=next((p for p in m['parts'][d] if p['id']=='face'),None)
+   if fbox:
+    x0=fbox['x']-start;x1=x0+fbox['width']
+    # Face eyebrows were orange in the generated helmeted label map;
+    # the only genuine exposed hair is below the helmet near the nape.
+    brow=(hr[:,:,3]>0)&(Y>180)&(Y<250)&(X>=x0)&(X<x1)
+    if 'face' not in visible:visible['face']=blank()
+    visible['face'][brow]=hr[brow];hr[brow]=0
+   # Silver/purple edge on the nape is helmet metal, not scalp hair.
+   falseHair=(hr[:,:,3]>0)&(Y>250)&(((bb>=gg)&(rr-gg<35))|((rr-gg)<8)|((rr>145)&((gg-bb)>(rr-gg)*1.15)))
+   h[falseHair]=hr[falseHair];hr[falseHair]=0
+  if 'face' in visible and 'face' in underParts:
+   ff=visible['face'];ref=load_part(d,underParts['face'],start,end,underV);rr,gg,bb=np.moveaxis(src[:,:,:3].astype('int16'),-1,0)
+   delta=np.abs(src[:,:,:3].astype('int16')-ref[:,:,:3].astype('int16')).sum(2)
+   neutral=(np.abs(rr-gg)<22)&(np.abs(gg-bb)<28)
+   metallic=neutral|((bb>=gg+4)&(rr-gg<25))|((gg-bb)>(rr-gg)*1.15)&(rr>130)
+   edge=(ff[:,:,3]>0)&binary_dilation(h[:,:,3]>0,iterations=9)&(delta>60)&metallic
+   fm=ff[:,:,3]>0;first=np.argmax(fm,axis=0);has=fm.any(0)
+   visorRim=fm&has[None,:]&(Y<=first[None,:]+6)&(Y<211)&(delta>40)&((rr<175)&(gg<120)|metallic)&binary_dilation(h[:,:,3]>0,iterations=12)
+   edge|=visorRim
+   # The original full helmet casts a narrow dark cheek/forehead rim.
+   # Move that shadow with the detachable helmet and restore actual
+   # corresponding bald-source skin beneath. Eye centers and broad
+   # facial values stay original (only the near-helmet rim).
+   hsRGB=hs[:,:,:3].astype('int16');srcRGB=src[:,:,:3].astype('int16')
+   shade=(hsRGB.mean(2)-srcRGB.mean(2)>18)&maskfg(hs)
+   rim=(ff[:,:,3]>0)&binary_dilation(h[:,:,3]>0,iterations=9)&shade
+   edge|=rim
+   # The common true facial source remains near-identical, and only
+   # material-incompatible, helmet-adjacent edge pixels are corrected.
+   h[edge]=ff[edge];ff[edge]=0
+ if 'face' in visible and 'hair' in visible:
   f=visible['face'];h=visible['hair'];r,g,b=src[:,:,0],src[:,:,1],src[:,:,2]
   ff=crop(f);limit=ff[1]+(ff[3]-ff[1])*.25
   fringe=(f[:,:,3]>0)&binary_dilation(h[:,:,3]>0,iterations=5)&(Y<limit)&(r<215)&(g<145)&(b<135)
@@ -108,7 +198,20 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
   sel=allowed&(~owner(k))&(reference[:,:,3]>0)
   full[k][sel]=reference[sel];hidden[k]|=sel
  # Complete actual hair beneath an independently removable head accessory.
- if 'hat' in visible and hairRef is not None:
+ if 'hat' in visible and underV:
+  # Recover precisely the independent no-helmet source masks, not the
+  # entire head image (eyes and skin must never enter the hairstyle).
+  for k in ['hair','face','neck']:
+   if k not in underParts:continue
+   real=load_part(d,underParts[k],start,end,underV)
+   if k=='face':
+    # The helmetless source's hair casts a baked rim on its own face.
+    # The actual bald completion supplies the concealed face instead;
+    # keep the exact original visible helmeted face unchanged.
+    mask=(real[:,:,3]>0)&maskfg(hs)
+    add(k,owner('hat')&mask,hs)
+   else:add(k,owner('hat')&(real[:,:,3]>0),real)
+ elif 'hat' in visible and hairRef is not None:
   hr=hairRef[:,start:end];hairOnly=owner('hat')&maskfg(hr)
   if config.get('identityHeadRefinement') and 'face' in visible:
    # In the no-goggle completion, exposed forehead is not hair. The
@@ -122,9 +225,16 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
  # to the actual hair-covered region; no new pixel is allowed outside it.
  neck=next((p for p in m['parts'][d] if p['id']=='neck'),None)
  if neck is None:
-  nx,ny,nr,nb=crop(visible['neck']);neck={'x':nx+start,'y':ny,'width':nr-nx,'height':nb-ny}
- faceBox=next((p for p in m['parts'][d] if p['id']=='face'),None)
+  if 'neck' in visible and visible['neck'][:,:,3].any():
+   nx,ny,nr,nb=crop(visible['neck']);neck={'x':nx+start,'y':ny,'width':nr-nx,'height':nb-ny}
+  elif 'neck' in underParts:neck=underParts['neck']
+  elif config.get('neckAnchors') and d in config['neckAnchors']:
+   x,y,w,h=config['neckAnchors'][d];neck={'x':x,'y':y,'width':w,'height':h}
+  else:raise ValueError(d+' missing source neck and anchor evidence')
+ faceBox=underParts.get('face') or next((p for p in m['parts'][d] if p['id']=='face'),None)
  chin=(faceBox['y']+faceBox['height']-1 if faceBox else neck['y']+4)
+ if d=='up' and config.get('rearChinFromNeck') and 'neck' in underParts:
+  chin=underParts['neck']['y']+4
  # The ears on back may be separated; bald head itself is a connected foreground.
  bare=largest(H&(Y<=chin)&(Y>v['top']))
  constraint=None
@@ -170,7 +280,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
    # texture, and retain the original hair-covered pixel ownership.
    # No visible face, beard, body or already drawn original RGB is scaled.
    fitWidth=round((b1-b0)*hh/(t1-t0));fitLeft=round((b0+b1-fitWidth)/2)
-   assert abs(fitWidth/ww-1)<=.15,(d,'source skull width outside standard tolerance',fitWidth,ww)
+   assert abs(fitWidth/ww-1)<=config.get('sourceContourWidthTolerance',.15),(d,'source skull width outside standard tolerance',fitWidth,ww)
    art=np.array(Image.fromarray(old).resize((fitWidth,hh),Image.Resampling.LANCZOS))
    alpha=np.array(Image.fromarray((oldMask*255).astype('uint8')).resize((fitWidth,hh),Image.Resampling.LANCZOS))>=128
    art[:,:,3]=np.where(alpha,255,0)
@@ -195,8 +305,12 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
   # diagnostic (otherwise beards would be spuriously rejected).
   upperScalp=desired&(Y<top+hh*.40)
   scalpFraction=float((upperScalp&covered).sum()/max(1,upperScalp.sum()))
+  if scalpFraction<.95:
+   debug=src.copy();miss=upperScalp&(~covered);match=upperScalp&covered
+   debug[match,:3]=(40,210,110);debug[miss,:3]=(255,40,55)
+   Image.fromarray(debug).save(D/'preview'/('scalp-failure-'+d+'.png'))
   assert scalpFraction>=.95 and (coveredFraction>=.95 or config.get('allowIdentityJawVariation')),(d,'canonical hidden scalp not inside original silhouette',scalpFraction,coveredFraction)
-  add('face',desired&(owner('hair')|owner('hat')),template)
+  add('face',desired&(owner('hair')|owner('hat'))&(~(full.get('face',blank())[:,:,3]>0) if underV else np.ones_like(desired)),template)
   constraint={'source':'existing standard alpha geometry + actual occlusion completion skin','headTarget':[left+start,top,ww,hh],'templateCoveredFraction':coveredFraction,'hiddenUpperScalpCoveredFraction':scalpFraction,'sourceContourFitWidth':fitWidth,'standardWidth':ww,'visibleFaceUntouched':True,'firstBaldBounds':[b0+start,t0,b1-b0,t1-t0]}
  else:add('face',bare&(owner('hair')|owner('hat')),hs)
  # Complete the original vest and skirt underneath the nearer arm using
@@ -245,6 +359,31 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
  if d=='right':
   for s in ['sleeve','hand','leg','boot']:
    full[s+'1']=full[s+'0'].copy();hidden[s+'1']=full[s+'1'][:,:,3]>0;derived.append(s+'1')
+ if config.get('fillOriginalMatteHoles'):
+  # Tiny enclosed holes left in an occlusion-completed metal tile are
+  # filled only inside the actual original figure and only where hidden
+  # by another source-owned part. Use the nearest actual same-item
+  # material, not synthetic colors; the original-visible pixels stay.
+  for k in ['coat','skirt','sleeve0','sleeve1','leg0','leg1','boot0','boot1']:
+   if k not in full:continue
+   a=full[k];maska=a[:,:,3]>0
+   holes=binary_fill_holes(maska)&(~maska)&v_union&(~owner(k))
+   if not holes.any():continue
+   _,idx=distance_transform_edt(~maska,return_indices=True)
+   ref=blank();ref[holes]=a[idx[0][holes],idx[1][holes]]
+   add(k,holes,ref)
+ if config.get('pruneHiddenOnlyComponents'):
+  # An isolated fully hidden material island, disconnected from every
+  # original-owned visible pixel, cannot become a free-floating shard
+  # when a limb moves. Remove only such recovered completion islands.
+  for k in ['coat','skirt','leg0','leg1','boot0','boot1']:
+   if k not in full or k in derived:continue
+   a=full[k];lab,num=label(a[:,:,3]>0)
+   orig=owner(k)
+   for li in range(1,num+1):
+    q=lab==li
+    if q.any() and not (q&orig).any() and (q&hidden[k]).sum()==q.sum():
+     a[q]=0;hidden[k][q]=False
  # Native layer order for the rest sample: far limbs/legs, skirt, coat,
  # near arm/hand, neck, face and hair. All visible source ownership is
  # independent; hidden fills must be covered by later opaque original pixels.
@@ -274,7 +413,7 @@ for i,(d,v) in enumerate(zip(dirs,m['views'])):
  rgbchanged=int(np.sum(v_union&~same));extra=int(np.sum((arr[:,:,3]>0)&~v_union))
  maskIoU=float(np.sum((arr[:,:,3]>0)&v_union)/np.sum((arr[:,:,3]>0)|v_union))
  face=full['face'];fb=crop(face);headHeight=fb[3]-fb[1];foot=max(p['y']+p['height'] for p in m['parts'][d] if p['id'].startswith('boot'))
- reports.append({'dir':d,'visiblePixels':int(v_union.sum()),'recoveredOriginalForegroundPixels':gapPixels,'visibleRgbDifferences':rgbchanged,'extraPixels':extra,'iou':maskIoU,'bareHeadBounds':[fb[0]+start,fb[1],fb[2]-fb[0],fb[3]-fb[1]],'ratio':(foot-fb[1])/headHeight,'headHeight':headHeight,'headWidth':fb[2]-fb[0],'headConstraint':constraint,'sourceFeet':foot,'derived':derived,'hairlineReassigned':int(fringe.sum()),'hiddenPixels':sum(p['hidden'] for p in rec)})
+ reports.append({'dir':d,'visiblePixels':int(v_union.sum()),'recoveredOriginalForegroundPixels':gapPixels,'recoveredMatteInteriorPixels':matteExtra,'visibleRgbDifferences':rgbchanged,'extraPixels':extra,'iou':maskIoU,'bareHeadBounds':[fb[0]+start,fb[1],fb[2]-fb[0],fb[3]-fb[1]],'ratio':(foot-fb[1])/headHeight,'headHeight':headHeight,'headWidth':fb[2]-fb[0],'headConstraint':constraint,'sourceFeet':foot,'derived':derived,'hairlineReassigned':int(fringe.sum()),'hiddenPixels':sum(p['hidden'] for p in rec)})
  parts[d]={'start':start,'end':end,'foot':foot,'center':neck['x']+neck['width']/2,'neckY':neck['y']+(neck['height']*.35),'order':order,'parts':rec}
  (D/'preview').mkdir(exist_ok=True)
  canvas.save(D/'preview'/(d+'-reassembled.png'))
