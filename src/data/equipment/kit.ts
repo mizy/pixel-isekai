@@ -2,14 +2,15 @@ import {clothes} from './chapter-one';
 import { REFORGE_COST, isReforgeAction, type ReforgeAction } from './reforge';
 import { WEAPON_BY_ID, type WeaponId, forgeQuality, readTraits, type ForgeTraits } from './weapons';
 
-import { weaves, type Weave } from '../skills/resonance';
+import { retained } from './retained';
 export const KIT_SIZE = 6;
 type Tailored=Exclude<typeof clothes[number]['id'],'silver-coat'|'silver-trousers'|'ember-coat'|'ember-trousers'>;
 const tailored=Object.fromEntries(clothes.filter(c=>! /^(silver|ember)-/.test(c.id)).map(c=>[c.id,Object.freeze({...c,tone:'silver' as const})])) as Record<Tailored,{id:Tailored;slot:'coat'|'trousers';tone:'silver';name:string}>;
-export type ClothingPattern=Weave|Tailored;
-export const clothingPatterns=Object.freeze({...weaves,...tailored});
+export type ClothingPattern=Tailored;
+export const clothingPatterns=Object.freeze(tailored);
 export function isClothingPattern(id:string):id is ClothingPattern{return Object.hasOwn(clothingPatterns,id)}
-export const KIT_STYLES = Object.freeze(['银鬃甲','银鬃戒','星火甲','星火戒',...Object.keys(weaves) as Weave[],...Object.keys(tailored) as Tailored[]] as const);
+export const BASE_KIT_STYLES = Object.freeze(['银鬃甲','银鬃戒','星火甲','星火戒'] as const);
+export const KIT_STYLES = Object.freeze([...BASE_KIT_STYLES,...Object.keys(retained) as (keyof typeof retained)[],...Object.keys(tailored) as Tailored[]] as const);
 export type KitStyle = typeof KIT_STYLES[number];
 export type KitItem = Readonly<{slot:number; style:KitStyle; traits:ForgeTraits; rank:number; locked?:true}>;
 export type Kit = Readonly<{items:readonly KitItem[]; marks:number; armor?:number; ring?:number}>;
@@ -17,7 +18,7 @@ export const EMPTY_KIT: Kit = Object.freeze({items:Object.freeze([]),marks:0});
 export const KIT_COST = Object.freeze({upgrade:6, salvage:1, markLimit:999});
 // Stable IDs for independent clothes. The old kit style and save slots stay readable.
 export const garments = Object.freeze({
-  ...weaves,...tailored,
+  ...retained,...tailored,
   银鬃甲: Object.freeze({ id:'silver-coat', slot:'coat', tone:'silver', name:'银鬃衣' }),
   银鬃戒: Object.freeze({ id:'silver-trousers', slot:'trousers', tone:'silver', name:'银鬃裤' }),
   星火甲: Object.freeze({ id:'ember-coat', slot:'coat', tone:'ember', name:'星火衣' }),

@@ -15,6 +15,7 @@ Object.assign(save.player, { x: 2296, y: 2992, hp: 37, mp: 11, dir: 'up', level:
 Object.assign(save, {
   prologueSeen: true,
   prologueMode: 'skipped',
+  lessons:['dodge','parry'],
   skillSlots: ['fire', 'dodge', 'parry'],
   skillCooldowns: { dodge: 2 },
 });

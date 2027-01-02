@@ -3,8 +3,8 @@ import { absorbProjectile } from './receiveStrike';
 import type { FighterPort } from './fighterPort';
 import { clearStrike } from './sight';
 import { sessionPort } from './ports';
-import { present } from './battleFeedback';
-import { spawnSwingSparks } from '../../effects';
+import { present, showSkillCue } from './battleFeedback';
+import { flameCue, spawnSwingSparks } from '../../effects';
 import {
   type createProjectileForecast,
   chargedReach,createProjectileSweep,
@@ -18,7 +18,7 @@ import { heavyProfile,canEquipShield,strikeFeedback, ARROW_RANGE, ARROW_SPEED, A
 import type { PlayState } from './state';
 
 export const attackResolutionPort = sessionPort(
-  ['physics','physicsOwner','progression','pages','lowDetail', 'monsterId', 'damageMonster', 'actions', 'flight', 'combatEvents', 'entities',
+  ['suppressImpacts','physics','physicsOwner','progression','pages','lowDetail', 'monsterId', 'damageMonster', 'actions', 'flight', 'combatEvents', 'entities',
     'particles', 'lockTarget', 'motion', 'simTick', 'player', 'activeMonsters', 'projectiles',
     'dash','rng', 'comboHits', 'audio', 'burst', 'weaponDef', 'monsterCenterY', 'addFloater',
     'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop', 'addShake', 'damagePlayer',
@@ -136,6 +136,9 @@ export function createAttackResolution(
         pr, hit ? { ...step, to: hit } : step, () => session.rng.effects(), !!hit || step.exhausted,
       ));
       if (hit || step.exhausted) {
+        if (hit && !session.suppressImpacts && typeof session.spawnSlashArc==='function' && pr.owner==='player' && pr.kind==='fireball' && pr.element==='fire') {
+          present(()=>showSkillCue(session,flameCue(hit,Math.atan2(pr.vy,pr.vx),true)));
+        }
         if (pr.kind!=='arrow') present(() => session.burst(pr.x, pr.y, pr.owner === 'enemy' ? '#c9b8ff' : SPELL_EFFECTS[pr.element ?? 'fire'].impact.burst, 10));
         if (pr.kind!=='arrow') present(() => session.audio.play(SPELL_EFFECTS[pr.element ?? 'fire'].impact.sound));
         // 首领或玩家死亡会同步替换弹道列表，登记表要到步末才回收。
@@ -166,7 +169,7 @@ export function createAttackResolution(
 export function createWeaponStrikes(session: FighterPort<
     'progression' | 'actions' | 'activeCollision' | 'activeMonsters' | 'addFloater' | 'addHitstop' | 'addShake'
     | 'aimVec' | 'audio' | 'burst' | 'damageMonster' | 'entities' | 'fireballDamage'
-    | 'flight' | 'heroCastOrigin' | 'lockTarget' | 'lowDetail' | 'monsterCenterY' | 'pages'
+    | 'suppressImpacts' | 'flight' | 'heroCastOrigin' | 'lockTarget' | 'lowDetail' | 'monsterCenterY' | 'pages'
     | 'particles' | 'player' | 'rng' | 'spawnSlashArc' | 'swordDamage' | 'weaponDef'
   >) {
   function applySwordHit(): void {
@@ -303,6 +306,8 @@ export function createWeaponStrikes(session: FighterPort<
     session.flight.append(...batch);
     present(() => {
       const origin = session.heroCastOrigin();
+      if(element==='fire' && !session.suppressImpacts && typeof session.spawnSlashArc==='function')
+        showSkillCue(session,flameCue(origin,Math.atan2(batch[0].vy,batch[0].vx),false));
       session.burst(origin.x, origin.y, SPELL_EFFECTS[element].flight.secondary, 6);
     });
     present(() => session.audio.play(SPELL_EFFECTS[element].flight.sound));

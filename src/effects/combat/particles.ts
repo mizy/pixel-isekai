@@ -109,14 +109,17 @@ export function createParticleCloud(arena: CpuArena, capacity: number) {
         life: cast.t, maxLife: cast.t }, 'spark', -1);
     }
   }
-  function frost(x: number, y: number) {
-    for (let i = 0; i < 8; i++) {
-      const angle = i * Math.PI / 4;
-      const dx = Math.cos(angle), dy = Math.sin(angle);
-      spawn({ x, y, vx: dx * 55, vy: dy * 55, gravity: 40, size: 3,
-        color: '#dcffff', life: 0.32, maxLife: 0.32 }, 'impact');
-      spawn({ x: x + 12 * dx, y: y + 12 * dy, vx: dx * 3, vy: dy * 3,
-        gravity: 0, size: 2, color: '#68bfff', life: 0.65, maxLife: 0.65 }, 'impact');
+  // Angular spacing and staggered lifetimes keep replays independent of combat RNG.
+  // Elliptical guard sparks or a backwards wake at the feet. No combat RNG.
+  function spray(x:number,y:number,color:string,aim?:Readonly<{x:number;y:number}>,low=false) {
+    const n=low?6:18;
+    const heading=aim?Math.atan2(-aim.y,-aim.x):0;
+    for(let i=0;i<n;i++){
+      const t=(i*7% n)/n, life=.14+.22*t;
+      const a=heading+(i/n-.5)*(aim?1.6:2*Math.PI);
+      const dx=Math.cos(a),dy=Math.sin(a),speed=aim?55+64*t:22+t*40;
+      spawn({x:x+dx*(aim?4:16),y:y+dy*(aim?3:13),vx:dx*speed,vy:dy*speed-22*t,
+        gravity:aim?105:35,size:i%4?1:2,color:i%3?color:'#f3ffff',life,maxLife:life},'spark');
     }
   }
   function cancelTrail(shot: TrailShot) {
@@ -161,5 +164,5 @@ export function createParticleCloud(arena: CpuArena, capacity: number) {
     clear();
     disposed = true;
   }
-  return Object.freeze({ spawn, charge, stopCharge, frost, setDetail, sampleTrail, cancelTrail, advance, visit, snapshot, retain, clear, dispose, size: () => count });
+  return Object.freeze({ spawn, spray, charge, stopCharge, setDetail, sampleTrail, cancelTrail, advance, visit, snapshot, retain, clear, dispose, size: () => count });
 }

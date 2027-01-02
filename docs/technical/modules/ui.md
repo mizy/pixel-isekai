@@ -111,6 +111,6 @@ TravelerChoiceView 可带只读 garden 名称、解释与补约标记。drawTrav
 
 `PauseView.book` 可选，只读页码、页数与六行日期和正文。pauseIntent 返回 history、previous、next 或 closeBook。书页打开时独占输入，不触发底层菜单。空页和首尾页可退出，页码由应用限界。只依赖现有画布组件，不读取存档。
 
-## [技能与衣裤共鸣](../../decisions/017.md)
+## [技能教学与结算](../../decisions/024.md)
 
-技能页每页九格，焦点使用全局索引，绘制和点击共享页内位置。熔炉保留首九项，此后每页最多三对衣裤。forgePreview 接受 preview.weave，展示对应技能、单件条件、另一件及共鸣效果。装备页显示已取得的词条和搭配提示。所有预览无支付副作用。
+技能页每页九格，按目录与掌握状态显示教学要求、武器条件和强化。

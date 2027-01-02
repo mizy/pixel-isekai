@@ -265,9 +265,9 @@ if (offer) sim.step(before, offer.edits)
 
 会话内 `chronicle.enter()` 恢复街区并以 `const off = district.on(record)` 订阅提交后的 StreetFact。离街由区域所有者调用 dispose，封存快照并执行 off。存读档只交换 StreetSave，读档不重发。午夜沿用 firstPageFinalized，定稿前重置街区并保留记载，定稿后保留结果。暂停时只向场景提供冻结的当前页。依赖与公开入口不变。
 
-## [技能与衣裤共鸣](../../decisions/017.md)
+## [技能教学与结算](../../decisions/024.md)
 
-格伦熔炉沿用 submitTrade，在稳定帧重新查询 planWeave、提交库存与 workOnKit，保存失败撤回物品、装备和随机游标。前摇完成时按当前穿戴计算一次 resonanceStrike，同次伤害共用一次练习记录，卸装和切配装无需清掉额外状态。技能按 ID 保存冷却。死亡、换场和读档沿用施法实例销毁。
+会话提交教学与存档，按实际槽位受理。工厂和仿真通过 createFighter 复用战斗命令。
 
 ## [生活模拟与智能 AI 工厂](../character-ai.md)
 

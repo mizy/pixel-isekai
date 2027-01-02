@@ -12,4 +12,6 @@ export {
 } from './environment/night';
 export { fireflyCount, paintNightFireflies } from './environment/fireflies';
 export { createFireflyKernel, createWeatherKernel } from './environment/fireflyKernel';
-export { paintStone, paintBody, paintStoneGrit, paintPhysicalBodies } from './combat/props';
+export { paintAirStone, paintStone, paintBody, paintStoneGrit, paintPhysicalBodies } from './combat/props';
+export { flameCue, skillLight, groundCue, isSkillMotif, skillContact, skillRelease, skillCharge, terrainCue, type SkillPlacement, type SkillCue, type SkillMotif } from './combat/skillCues';
+export { paintSkillCue } from './combat/skillPainting';

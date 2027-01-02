@@ -33,7 +33,7 @@
 .actorStudio #filter {width:100%;margin:0}
 .actorStudio #library button {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px 7px 14px}
 .actorStudio #library button[aria-current=true] {box-shadow:inset 3px 0 #82ecca}
-.actorStudio #library button[data-npc]:not([data-pending])::after {content:attr(data-npc);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46%;color:#92a9c2}
+.actorStudio #library button[data-npc]::after {content:attr(data-npc);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46%;color:#92a9c2}
 .actorStudio #library summary,.actorRack summary {min-height:44px;line-height:44px;color:#d0def1;font-size:14px;font-weight:600;cursor:pointer}
 .actorStudio #library details[open]>summary,.actorRack details[open]>summary {color:#e2edff}
 .actorStudio #bar {gap:7px}
@@ -159,7 +159,6 @@
 .actorStudio .actorRack summary small {font-variant-numeric:tabular-nums}
 .actorStudio .actorRack details[open]>summary, .actorStudio #library details[open]>summary {color:var(--ac-ink)}
 .actorStudio .rackTag {color:#9fd9cf;background:#1a3145;border-radius:4px}
-.actorStudio #library button[data-pending=true]::after {color:var(--ac-gold)}
 .actorStudio #library button[data-npc]::after {font-variant-numeric:tabular-nums}
 
 /* P2 修正：角色目录条目保持轻量，不套普通按钮底色 */

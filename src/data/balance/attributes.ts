@@ -1,7 +1,8 @@
 import type { PracticeGrowth } from './practice';
 import { kitBonus, type Kit } from '../equipment/kit';
 
-export const FROST_RADIUS = 48;
+import { templateSkills } from '../skills/templates';
+export const FROST_RADIUS = templateSkills.find(s=>s.id==='frost')!.action.radius;
 export const frostDuration = (rank: number) => (12 + 2 * rank) / 10;
 type Strike = 'frost' | 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry';
 const growth = (level: number) => Math.floor((level - 1) / 2);

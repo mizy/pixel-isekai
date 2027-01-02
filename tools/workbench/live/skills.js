@@ -1,4 +1,5 @@
 import {
+  chargeLight,
   drawActor,
   drawSkin,
   sampleActorRig,
@@ -6,16 +7,56 @@ import {
   sampleHeroAttack,
   paintBladeTrail,
 } from '../../../src/animation/index.ts';
-import { impact, sigil, paintProjectiles, paintStone } from '../../../src/effects/index.ts';
+import { ACTION_SAMPLING } from '../../../src/data/index.ts';
+import { flameCue, paintSkillCue, skillContact, skillRelease, impact, sigil, paintProjectiles, paintStone } from '../../../src/effects/index.ts';
+import { skillReview } from './skill-review.js';
 import { heroSheets, resident } from './actors.js';
 import { label } from './controls.js';
 
 const unit = (n) => Math.min(1, Math.max(0, n));
+const center={x:0,y:0};
+export const effectSamples=[
+  ['fire-throw','火球 · 出手',a=>flameCue(center,a,false)],
+  ['fire-burst','火球 · 爆炸',a=>flameCue(center,a,true)],
+  ['stone-lift','飞石 · 掀土',()=>skillRelease(center)],
+  ['stone-hit','飞石 · 碎裂',a=>skillContact(center,'physical',{
+    material:'stone',part:'body',normalSpeed:180,point:{...center,z:0},
+    velocity:{x:180*Math.cos(a),y:180*Math.sin(a),z:0},
+  }).cue],
+  ['frost-wave','冰环 · 扩散',()=>skillRelease(center,48)],
+  ['frost-lock','冰环 · 凝结',()=>skillContact(center,'ice',undefined,.48).cue],
+];
+
+function paintAt(ctx,cue,at,age,scale,low=false){
+  if(age<0||age>=cue.maxT)return;
+  ctx.save();
+  try{
+    ctx.translate(at.x,at.y);ctx.scale(scale,scale);
+    paintSkillCue(ctx,{...cue,t:cue.maxT-age},0,0,low);
+  }finally{ctx.restore();}
+}
+function isolatedEffect(d,ui){
+  const face=ui.select('方向',['右','右下','下','左下','左','左上','上','右上']);
+  const quality=ui.select('画质',['标准','低细节']);
+  const duration=d.sample(0).maxT+.16;
+  let seek;
+  for(const i of [-1,1])ui.button(i<0?'上一帧':'下一帧',()=>seek?.(i,60));
+  ui.button('起始帧',()=>seek?.({tick:1},60));
+  return {duration,source:'独立特效 · 游戏采样',bindTransport(fn){seek=fn;},
+    paint(ctx,t){
+      const cue=d.sample(+face.value*Math.PI/4);
+      const age=t*duration;
+      paintAt(ctx,cue,{x:270,y:169},age,Math.min(4,144/(cue.radius+16)),!!+quality.value);
+      return age<cue.maxT?d.name:'结束';
+    }};
+}
 export async function skillPlayer(d, ui, timing) {
+  if(d.sample)return isolatedEffect(d,ui);
   const s = d.skill;
   if (!s) throw Error('请选择已登记技能 ID');
   const cfg = d.preview?.config ?? {};
-  const mode = ui.select('预览', ['施放', '时间轴']);
+  const live=s.action && !d.preview;
+  const mode = ui.select('预览', live?['正式判定','时间轴']:['施放', '时间轴']);
   const result = ui.select('情形', ['命中', '挥空', '中断'], 'outcome');
   const face = ui.select('施放朝向', ['右', '右下', '下', '左下', '左', '左上', '上', '右上'], 'aim');
   const caster = s.id === 'fire' ? ui.select('施法者', ['主角', '露娜']) : null;
@@ -23,6 +64,13 @@ export async function skillPlayer(d, ui, timing) {
   const luna = caster && d.cast?.find((a) => a.value === 'luna');
   const teacher = luna && (await resident(luna.cell, cfg.clips ?? []));
   const chart = timing(d, ui);
+  if(live){
+    const trial=await skillReview(s,ui,sheets,face,result);
+    return {source:'实战验收 · 共用战斗判定与特效',
+      bindTransport:seek=>trial.bindTransport((step,hz)=>{mode.value='0';seek(step,hz);}),
+      get duration(){return +mode.value?chart.duration:trial.duration;},
+      paint(ctx,t){return +mode.value?chart.paint(ctx,t):trial.paint(ctx,t);}};
+  }
   const color = cfg.color ?? s.color;
   const projectile = ['fire', 'stone'].includes(s.id);
   const physical = ['jump_slash', 'crescent'].includes(s.id);
@@ -39,8 +87,15 @@ export async function skillPlayer(d, ui, timing) {
     throw Error('特效时间或范围无效');
   const release = 0.22 + s.windup,
     contact = release + flight;
-  const duration = contact + Math.max(0.5, s.recover);
+  const fire=s.id==='fire';
+  const duration = contact + Math.max(fire?.68:.5, s.recover);
+  let seek;
+  if(fire){
+    for(const [name,time] of [['蓄力帧',release-s.windup*.5],['出手帧',release],['爆炸帧',contact+.05]])
+      ui.button(name,()=>{mode.value='0';seek?.({tick:Math.round(time*600)+1},600);});
+  }
   return {
+    bindTransport(fn){seek=fn;},
     source: '施法表现预览 · 不结算伤害',
     get duration() {
       return +mode.value ? chart.duration : duration;
@@ -64,13 +119,17 @@ export async function skillPlayer(d, ui, timing) {
       const target = { x: x + 158 * vx, y: y + 158 * vy - 40 };
       const isLuna = !!teacher && caster.value === '1';
       const pose = { time: age, phase: 0, stride: 0, moving: false, dir: 'down', aimAngle: angle };
-      if (start && dt < flight + s.recover) {
+      if (start && dt < (fire&&!isLuna?ACTION_SAMPLING.releaseSeconds:flight + s.recover)) {
         if (physical) {
           pose.weapon = 'iron_sword';
           Object.assign(pose, sampleHeroAttack(age - 0.22, s.windup + flight, s.windup + flight + s.recover));
         } else if (dash || s.id === 'parry') pose.defense = { kind: dash ? 'dodge' : 'guard', progress: u };
         else {
-          pose.cast = sampleHeroCast(Math.max(0, s.recover - dt), dt < 0 ? -dt : undefined, s.windup);
+          if(fire&&!isLuna){
+            pose.flameCast=true;
+            pose.dir=['right','right','down','left','left','left','up','right'][index];
+          }
+          pose.cast = sampleHeroCast(Math.max(0, (fire&&!isLuna?ACTION_SAMPLING.releaseSeconds:s.recover) - dt), dt < 0 ? -dt : undefined, s.windup);
           if (isLuna && cfg.clips?.[0]) {
             pose.dir = ['right', 'right', 'down', 'left', 'left', 'left', 'up', 'right'][index];
             pose.customClip = { id: cfg.clips[0].id, seconds: age - 0.22 };
@@ -103,7 +162,8 @@ export async function skillPlayer(d, ui, timing) {
       }
       if (!cancel && start) {
         const hand = rig?.attachment('cast') ?? { x, y: y - 60 };
-        if (dt < 0) sigil(ctx, hand.x, hand.y, 20, unit(1 + dt / s.windup), color);
+        if(fire&&dt<0)chargeLight(ctx,hand,.95,unit(1+dt/s.windup),color,age,'wand',angle);
+        else if (dt < 0) sigil(ctx, hand.x, hand.y, 20, unit(1 + dt / s.windup), color);
         else if (projectile && (u < 1 || (!hit && dt < flight + 0.22))) {
           const q = dt / flight;
           const releasePose = {
@@ -111,7 +171,8 @@ export async function skillPlayer(d, ui, timing) {
             aimAngle: angle,
             phase: 0,
             time: release,
-            cast: sampleHeroCast(s.recover, undefined, s.windup),
+            ...(fire&&!isLuna && {flameCast:true,dir:['right','right','down','left','left','left','up','right'][index]}),
+            cast: sampleHeroCast(fire&&!isLuna?ACTION_SAMPLING.releaseSeconds:s.recover, undefined, s.windup),
           };
           if (isLuna && cfg.clips?.[0]) {
             releasePose.dir = ['right', 'right', 'down', 'left', 'left', 'left', 'up', 'right'][index];
@@ -125,6 +186,7 @@ export async function skillPlayer(d, ui, timing) {
               { x, y },
               3,
             )?.attachment('cast') ?? hand;
+          if(fire)paintAt(ctx,flameCue(center,angle,false),origin,dt,1.3);
           const px = origin.x + (target.x - origin.x) * q,
             py = origin.y + (target.y - origin.y) * q;
           ctx.save();
@@ -144,7 +206,8 @@ export async function skillPlayer(d, ui, timing) {
         } else if (!physical && !projectile && dt < flight + 0.27) {
           sigil(ctx, foot.x, foot.y - 43, radius * (0.5 + u * 0.5), unit(dt / (flight + 0.27)), color);
         }
-        if (hit && (physical || projectile || s.id === 'parry') && age >= contact && age < contact + 0.28)
+        if(hit&&fire)paintAt(ctx,flameCue(center,angle,true),target,age-contact,2);
+        else if (hit && (physical || projectile || s.id === 'parry') && age >= contact && age < contact + 0.28)
           impact(ctx, target.x, target.y, radius, (age - contact) / 0.28, color);
       }
       label(ctx, s.name + '  ·  ' + s.mp + ' MP', 270, 29, 17, color);

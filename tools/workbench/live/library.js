@@ -9,6 +9,7 @@ export function category(f, row) {
     const branch=weaponBranch(row.base??row.value);
     if(branch)return branch.name;
   }
+  if (f.id==='skill') return row.skill && !row.preview ? '技能' : '特效';
   if (row.category) return row.category;
   switch (f.id) {
     case 'dress':
@@ -17,8 +18,6 @@ export function category(f, row) {
       return '其他';
     case 'actor':
       return ['hero', 'mira'].includes(keyOf(row)) ? '人物' : '怪物';
-    case 'skill':
-      return row.value === 'strike' ? '近战联动' : '星环法阵';
     case 'scene':
       return '镇街建筑';
     case 'map':

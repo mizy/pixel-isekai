@@ -1,4 +1,4 @@
-import { readLifeSave, patternMap } from '../../data';
+import { readLifeSave, templateMap } from '../../data';
 import {readStreet} from '../snapshots/street';
 import {readOffhand,readPractice,isBrushTone,readLoadouts} from '../../data';
 import { STUDIO, ENDINGS, endingAvailable, type StudioKey } from '../../data';
@@ -26,6 +26,18 @@ import { readErrands, normalizeQuest } from '../../quests';
 import { type SaveData, SAVE_VERSION, SLOT_COUNT, defaultSave, validSlot } from '../snapshots/slots';
 import { isRecord, num, int, bool, str, rec } from '../validation/fields';
 
+const retiredSkills = Object.freeze(['relay','rime','spindle','well','halo','compass','huntstar','mirror','swarm','sundial']);
+
+function migrateLoadouts(raw:unknown) {
+  const out={...rec(raw)};
+  for(const key of ['A','B']){
+    const entry=rec(out[key]);
+    const skills=entry.skills;
+    if(Array.isArray(skills) && skills.length===3 && skills.some(id=>retiredSkills.includes(id)))
+      out[key]={...entry,skills:combatSlots(skills)};
+  }
+  return out;
+}
 /** v1.1（0–8）→ v1.2（0–10）阶段迁移：旧档已有装备/火球，直接落在对应新阶段 */
 const V1_STAGE_MAP = [0, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
@@ -96,8 +108,19 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   const sk = rec(raw.skills);
   // Consume legacy paid ranks once. Re-reading the normalized save sees zero.
   d.skillPoints = Math.min(999, d.skillPoints + int(sk.rewrite, 0, 0, 3));
+  if(raw.version<10){
+    for(const key of retiredSkills)d.skillPoints=Math.min(999,d.skillPoints+int(sk[key],0,0,3));
+  }
+  const lessons = Array.isArray(raw.lessons) ? raw.lessons : [];
+  d.lessons = ACTIVE_SKILL_IDS.filter(id=>{
+    const def=ACTIVE_SKILL_BY_ID[id];
+    if(def.learned)return false;
+    if((raw.version as number)<9 && raw.lessons===undefined)
+      return (!def.action || id==='stone' || id==='frost') && (def.level??1)<=d.player.level;
+    return lessons.includes(id) && (def.level??1)<=d.player.level;
+  });
   d.skills = {
-    ...patternMap(id=>int(sk[id],0,0,3)),
+    ...templateMap(id=>int(sk[id],0,0,3)),
     ...(sk.power ? {power: int(sk.power, 0, 0, 3)} : {}),
     ...(sk.guard ? {guard: int(sk.guard, 0, 0, 3)} : {}),
     slash: int(sk.slash, 0, 0, 3),
@@ -108,8 +131,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     jumpSlash: int(sk.jumpSlash, 0, 0, 3),
     starlight: int(sk.starlight, 0, 0, 3),
     gust: int(sk.gust, 0, 0, 3),
-    stone: int(sk.stone, 0, 0, 3),
-    frost: int(sk.frost, 0, 0, 3),
+
     crescent: int(sk.crescent, 0, 0, 3),
     parry: int(sk.parry,0,0,3), dodge: int(sk.dodge,0,0,3),
   };
@@ -143,7 +165,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   const finds = ownedWeapons.includes('traveler_spear') ? weaponFinds(eq.finds, weapon) : undefined;
   const copies = weaponCopies(eq.copies, ownedWeapons, weapon);
   const kit = readKit(eq.kit);
-  const loadouts=readLoadouts(eq.loadouts,ownedWeapons,{kit,copies,finds});
+  const loadouts=readLoadouts(raw.version<10?migrateLoadouts(eq.loadouts):eq.loadouts,ownedWeapons,{kit,copies,finds});
   d.equipment = {
     ...(isBrushTone(eq.tone)?{tone:eq.tone}:{}),
     ...(loadouts?{loadouts}:{}),

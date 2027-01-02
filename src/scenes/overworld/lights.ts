@@ -6,6 +6,7 @@ import type { SceneSnapshot } from './snapshot';
 export interface LightQuery {
   readonly lowDetail?: boolean;
   readonly chargeLight?: WorldLight;
+  readonly skillLights?: readonly WorldLight[];
   readonly flags?: { readonly firstPageFinalized?: boolean };
   nightFactor?(): number;
   readonly lightBlocked?: (x: number, y: number) => boolean;
@@ -42,6 +43,11 @@ export function worldLighting(
   }
   const charge = query.chargeLight;
   if (charge) add(charge);
+  for(const light of query.skillLights??[])add(light);
+  for(const body of snapshot.props??[]){
+    if(body.appearance==='stone'&&body.trailAngle!==undefined)
+      add({x:body.x,y:body.y-body.z,radius:17,color:0xffac47,strength:.35,emission:true});
+  }
   for (const shot of snapshot.projectiles) {
     if (shot.type !== 'fireball') continue;
     const flight = SPELL_EFFECTS[shot.element ?? 'fire'].flight;

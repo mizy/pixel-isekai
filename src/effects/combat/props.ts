@@ -1,3 +1,4 @@
+import { bloom } from '../magic/radiance';
 // The same small slate chip on the ground and in flight. World feet stay
 // beneath the shadow. Only the chip lifts, never its hit point on the map.
 const slate = Object.freeze(['..aaa...', '.abbbca.', 'abdbbcca', 'abbbceca', 'acceefea', '.aeeffa.', '..aaaa..']);
@@ -155,23 +156,61 @@ export function paintBody(c: CanvasRenderingContext2D, body: Prop, x: number, y:
       c.fillRect(base + phase - 1, top + 3 - height, 1, 1);
     }
 }
+// One rotating stone and a directional wake, sampled identically in the atlas and Canvas.
+export function paintAirStone(c:CanvasRenderingContext2D,x:number,y:number,time:number,low=false){
+  c.save();
+  c.translate(x,y);
+  const phase=Math.floor(time*24)%12;
+  if(!low){
+    bloom(c,-3,0,14,'#ff9a34',.56);
+    for(let i=0;i<3;i++){
+      c.fillStyle=['#d878304f','#ffae5077','#ffed9dbb'][i];
+      const w=5-i*1.6;
+      c.beginPath();c.moveTo(0,-w);c.lineTo(-29+i*5,0);c.lineTo(0,w);c.fill();
+    }
+    for(let i=0;i<12;i++){
+      const age=(phase+i*5)%12/12;
+      c.globalAlpha=1-age;
+      c.fillStyle=i%2?'#fff2ac':'#ee9c50';
+      c.fillRect(-6-Math.round(age*24),Math.round(((i%5)-2)*(2+age*3)),i%3?2:4,1);
+    }
+    c.globalAlpha=1;
+  }
+  c.rotate(phase*Math.PI/6);
+  c.fillStyle='#ffda86';
+  c.fillRect(-4,-4,8,8);
+  paintStone(c,0,0);
+  c.fillStyle='#fffacb';c.fillRect(-3,-4,4,1);
+  c.restore();
+}
+
 export function paintPhysicalBodies(
   ctx: CanvasRenderingContext2D,
   bodies: readonly Prop[],
   camX = 0,
   camY = 0,
   time = 0,
+  low=false,
 ) {
   for (const s of bodies) {
     const x = Math.round(s.x - camX),
       y = Math.round(s.y - camY);
-    paintStone(ctx, x, y, true);
+    if(s.appearance==='stone' && s.trailAngle!==undefined){
+      ctx.save();ctx.globalAlpha*=Math.max(.32,1-s.z/36);
+      paintStone(ctx,x,y,true);
+      ctx.restore();
+    }else paintStone(ctx, x, y, true);
     const top = Math.round(s.y - camY - s.z);
     if (s.trailAngle !== undefined) {
       ctx.save();
       ctx.translate(x, top);
       ctx.rotate(s.trailAngle);
-      paintStoneGrit(ctx, 0, 0);
+      if(s.appearance==='stone'){
+        paintAirStone(ctx,0,0,time,low);
+        ctx.restore();
+        continue;
+      }
+      paintStoneGrit(ctx,0,0);
       ctx.restore();
     }
     paintBody(ctx, s, x, top, Math.floor(time * 8) % 4);

@@ -2,7 +2,7 @@ import { isGardener } from '../../characters';
 import { dungeonSeal } from '../../quests';
 import { sessionPort } from './ports';
 import { residentCell } from '../../assets';
-import { townWeather, ANCHOR_PATROL_REWARD_POINTS, COLOR, SOUTH_BANK_ENCOUNTER, WEST_MIXED_ENCOUNTER, SOUTH_MEADOW_ENCOUNTER, FOREST_TRAVELER_ID, LAKE_WATCHER, CREEK_BRIDGEKEEPER, moonlit, PORTAL_BOOKBINDER, KNIGHT_MARK, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK, studioProgress } from '../../data';
+import { ACTIVE_SKILL_BY_ID, townWeather, ANCHOR_PATROL_REWARD_POINTS, COLOR, SOUTH_BANK_ENCOUNTER, WEST_MIXED_ENCOUNTER, SOUTH_MEADOW_ENCOUNTER, FOREST_TRAVELER_ID, LAKE_WATCHER, CREEK_BRIDGEKEEPER, moonlit, PORTAL_BOOKBINDER, KNIGHT_MARK, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK, studioProgress } from '../../data';
 import { anchorPatrolStatus, ST } from '../../story';
 import type { Change } from '../settlements/settle';
 import { planTownDialogue } from '../../dialogue';
@@ -33,6 +33,20 @@ export function createTownDialogue(
         session.saveNow();
       });
       return;
+    }
+    const teacher=n.id;
+    if((teacher==='geln' && session.equipment.sword || teacher==='luna' && fireLearned)
+      && session.progression?.availableLessons){
+      const lessons=session.progression.availableLessons(teacher);
+      if(lessons.length){
+        const lines=lessons.map(id=>ACTIVE_SKILL_BY_ID[id].name+' · '+ACTIVE_SKILL_BY_ID[id].desc);
+        session.say(n.name,n.portrait,lines,()=>{
+          if(session.progression.study(teacher,lessons,session.saveNow))
+            session.addToast('学会 '+lessons.map(id=>ACTIVE_SKILL_BY_ID[id].name).join('、'),COLOR.cyan);
+          else session.addToast('教学未保存，请重新交谈');
+        });
+        return;
+      }
     }
     const owed = n.id === 'mira' ? session.economy().reserve : 0;
     const coin = session.items.coin;
@@ -187,7 +201,7 @@ export function createTownDialogue(
         case 'learnFire': {
           session.story.learnFire();
           session.vitals.refill(true);
-          session.addToast('学会「火球术」（K · 4 MP · 7 伤害）', '#c9b8ff');
+          session.addToast('学会火球术 · 再与露娜交谈学习飞石术', '#c9b8ff');
           session.burst(n.x, n.y - 28, '#7fe7ff', 16);
           session.audio.play('levelup');
           session.reconcileProgress();

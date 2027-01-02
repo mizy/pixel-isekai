@@ -1,4 +1,4 @@
-import { skillPlayer } from './skills.js';
+import { effectSamples, skillPlayer } from './skills.js';
 import { rooms } from './interiors.js';
 import {
   ACTIVE_SKILLS,
@@ -89,7 +89,10 @@ export function domainRows(id, item, actors) {
         add(key, questView(stage).title, '主线阶段', { stage }),
       )];
     case 'skill':
-      return ACTIVE_SKILLS.map((s) => add(s.id, s.name, '主动技能', { skill: s, cast: s.id==='fire' ? actors() : undefined }));
+      return [
+        ...ACTIVE_SKILLS.map((s) => add(s.id, s.name, '技能', { skill: s, cast: s.id==='fire' ? actors() : undefined })),
+        ...effectSamples.map(([key,name,sample])=>item(id,'fx-'+key,name,'特效',{sample})),
+      ];
     case 'balance':
       return WEAPONS.map((w) => add(w.id, w.name, '武器参数', { def: w }));
     case 'arena':

@@ -92,7 +92,7 @@ export function createBattlePainting(
   ): void {
     if (ctx.canvas?.isConnected) return;
     const lit = overlay && ctx[nightDraw]?.hasLighting?.(session.time);
-    if(session.props)paintPhysicalBodies(ctx,session.props,camX,camY,session.time);
+    if(session.props)paintPhysicalBodies(ctx,session.props,camX,camY,session.time,session.lowDetail);
     paintProjectiles(ctx, session.projectiles, session.time, camX, camY, overlay, lit);
   }
 

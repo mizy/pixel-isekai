@@ -3,6 +3,7 @@ import {costumeLayers,dressRig,usesBodyMotion} from '../skeletal/assembly';
 import { boxingGuard } from '../skeletal/boxing';
 import { airborneGrip, jumpingSword } from '../skeletal/jump-strike';
 import { accentHeavy } from '../skeletal/heavy';
+import { throwFlame } from '../skeletal/fire-cast';
 import { channelStaff } from '../skeletal/star-staff';
 import { drawBow } from '../skeletal/bow';
 import { divingPunch } from '../skeletal/diving-punch';
@@ -158,6 +159,7 @@ export function sampleActorRig(
   const base=assembled&&rig?dressRig(rig,assembled):original;
   const grip=airborneGrip(pose);
   const posed = base && pose.starStaff ? channelStaff(base,grip,origin) :
+    base && pose.flameCast && action==='cast' && !pose.customClip ? throwFlame(base,pose,origin) :
     base && pose.weapon && WEAPON_BY_ID[pose.weapon]?.family==='bow' ? drawBow(base,grip) :
     base && holding==='fist' && pose.jumpAttack && pose.jump!==undefined
     ? divingPunch(base,pose,pose.jump) :

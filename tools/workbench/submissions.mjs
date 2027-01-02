@@ -137,7 +137,7 @@ export function submissions(root = resolve(process.env.STUDIO_CHAPTER_ONE || 'ar
               preview,
               ok: true,
               builtin: true,
-              category: '待审 · ' + batch,
+              category: batch,
               version,
               slot: r.slot,
               base: r.base,

@@ -197,9 +197,9 @@ garments 通过旧 KitStyle 查询独立衣裤 ID、槽位、配色和名称。�
 
 居民反应时间与停留时间使用模拟秒。巡逻、行商、酒客、普通居民复用同一套判断，参数通过 townDisposition 提供，独立仿真允许按实体配置。
 
-## [技能与衣裤共鸣](../../decisions/017.md)
+## [技能教学与结算](../../decisions/024.md)
 
-公开 patterns、patternIds、weaves、isPattern、isWeave 和 patternMap。Pattern 是技能 ID，Weave 由技能 ID 与 coat 或 trousers 后缀组成。每行对应两件固定特性的独立款式。garments 给出部位与套装色系，调用方不能根据字符串尾字推断部位。技能和衣裤复用旧表的等级、槽位和词条协议。
+目录声明导师、等级、武器和动作。模板派生 ID、默认强化和冷却键。
 
 ## [生活模拟与智能 AI 工厂](../character-ai.md)
 

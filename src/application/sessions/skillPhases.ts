@@ -2,7 +2,8 @@ import { practiceAction } from '../../progression';
 import type { FighterPort } from './fighterPort';
 import { clearStrike } from './sight';
 import { sessionPort } from './ports';
-import { present } from './battleFeedback';
+import { present, showSkillCue } from './battleFeedback';
+import { skillRelease } from '../../effects';
 import {
   airVolley,canChainSwing, DASH_BODY, distinctTargets, inSkillArea, independentJump, interruptSwing,
   jumpApproach, jumpImpact, JUMP_RECOVERY, JUMP_RECOVERY_SECONDS, JUMP_SECONDS, landJumpTarget, liveTarget,
@@ -10,7 +11,7 @@ import {
   swordHitDue, swingLunge,
 } from '../../combat';
 import type { Monster } from '../../data';
-import { VOLLEY_TAIL,FROST_RADIUS, frostDuration, strikePower, SKILL_SLOT_KEYS, ACTIVE_SKILL_BY_ID, DIR_VEC, weaponStage } from '../../data';
+import { VOLLEY_TAIL,type ActiveSkillId, frostDuration, strikePower, SKILL_SLOT_KEYS, ACTIVE_SKILL_BY_ID, DIR_VEC, weaponStage } from '../../data';
 import { COMBO_CANCEL_GRACE, facingVector } from './rules';
 
 export const skillPhasesPort = sessionPort(
@@ -32,6 +33,7 @@ export function createSkillPhases(
     | 'skillRank' | 'skillSlots' | 'spawnSlashArc' | 'startSwing' | 'suppressImpacts' | 'updateAutoLock'
     | 'weaponDef'
   >,
+  definitions=ACTIVE_SKILL_BY_ID,
 ) {
   function candidate(m: Monster) {
     return { x: m.x, centerY: session.monsterCenterY(m), boss: m.kind === 'goblin_king' };
@@ -188,6 +190,7 @@ export function createSkillPhases(
     const rank = session.skillRank('gust');
     const aim = direction ?? session.aimVec();
     if (direction) session.motion.face(direction);
+    present(()=>session.particles?.spray?.(p.x,p.y-3,'#a6ffd0',aim,session.lowDetail));
     session.progression?.training.begin('gust',practiceAction('weapon'));
     session.actions.gust({
       ...planGust({ x: aim.x, y: aim.y }, rank, p.level,p.growth),
@@ -197,23 +200,26 @@ export function createSkillPhases(
     present(() => session.audio.play('dash'));
   }
 
-  function executeFrost(): void {
+  function executeFrost(id:ActiveSkillId='frost'): void {
+    const action=definitions[id].action;
+    if(action?.kind!=='pulse')return;
+    const radius=action.radius;
     const p = session.player;
-    const rank = session.skillRank('frost');
+    const rank = session.skillRank(id);
     const damage = strikePower('frost', rank, p.level, 0, p.growth);
     const practice = practiceAction('spell');
     const { isSolidAt } = session.activeCollision();
     const center = { x:p.x, y:p.y };
-    session.physics?.exposeArea(center,FROST_RADIUS,'ice',{owner:session.physicsOwner,practice},isSolidAt);
+    session.physics?.exposeArea(center,radius,'ice',{owner:session.physicsOwner,practice},isSolidAt);
     for (const m of distinctTargets(session.activeMonsters())) {
-      if (Math.hypot(m.x-center.x, m.y-center.y) >= FROST_RADIUS || !clearStrike(center,m,isSolidAt)) continue;
+      if (Math.hypot(m.x-center.x, m.y-center.y) >= radius || !clearStrike(center,m,isSolidAt)) continue;
       const boss = m.kind === 'goblin_king' || m.wolfKing || m.fieldBoss || m.role === 'boss';
       session.damageMonster(m, damage, 'ice', {
         kb:0, stun:boss ? 0 : frostDuration(rank), ...(session.progression && {practice}),
       });
     }
     if (!session.suppressImpacts) present(() => {
-      session.particles.frost(center.x, center.y - 9);
+      showSkillCue(session,skillRelease(center,radius,isSolidAt));
       session.audio.play('shield');
     });
   }

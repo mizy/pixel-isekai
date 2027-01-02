@@ -61,6 +61,7 @@ export function createSaveSlots(
       ...(inn ? {region:{id:inn.id,x:p.x,y:p.y,...(inn.district?{district:inn.district.view().id}:{})}} : {}),
       ...(valley ? {region:{id:VALLEY.id,x:p.x,y:p.y,...(valley.studio?{studio:valley.studio.room.key}:{})}} : {}),
       skillPoints: session.skillPoints,
+      lessons: [...session.progression.read().lessons],
       skills: { ...session.skills },
       practice: session.progression.read().practice,
       gearRolls: session.rng.gearRolls(),
@@ -129,6 +130,7 @@ export function createSaveSlots(
     session.progression.restore({
       level: data.player.level,
       exp: data.player.exp,
+      lessons: data.lessons ?? [],
       skills: data.skills,
       practice: data.practice,
       skillPoints: data.skillPoints,

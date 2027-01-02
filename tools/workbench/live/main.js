@@ -140,9 +140,6 @@ function list() {
     leaf.textContent = name;
     if(row.sceneAsset)sceneLeaf(leaf,row);
     if(row.layoutSpace)leaf.dataset.source='layout';
-    if(records.some(r=>r.preview&&!r.registered)){
-      leaf.dataset.pending='true';
-    }
     leaf.dataset.key = key;
     leaf.setAttribute('aria-current', String(active === key));
     leaf.onclick = () => show(primary(row));
@@ -183,7 +180,7 @@ function list() {
     $('groups').hidden = types.size < 2;
   }
   for (const r of selected) {
-    const date = r.registered?'已入库':r.preview ? '候选' : new Date(r.time).toLocaleString('zh-CN', { hour12: false });
+    const date = r.registered?'已入库':r.preview ? '工程' : new Date(r.time).toLocaleString('zh-CN', { hour12: false });
     actions(
       runs,
       r.preview ? r.variant : (r.ok ? '' : '失败 · ') + title(factory, r.value),
@@ -279,7 +276,7 @@ async function show(row) {
     workspace?.mount(instance.fitting);
     const facts=$('facts').textContent;
     const describe=()=>{
-      $('mode').textContent = (row.registered?'已入库 · ':row.preview ? '待审 · ' : '')+(instance.source ?? '实时渲染');
+      $('mode').textContent = (row.registered?'已入库 · ':row.preview ? '工程 · ' : '')+(instance.source ?? '实时渲染');
       $('facts').textContent=instance.summary??facts;
       $('facts').hidden=!$('facts').textContent;
     };
@@ -302,6 +299,12 @@ async function show(row) {
     $('tip').hidden = !$('direction');
     $('transport').hidden = !instance.duration;
     player = instance;instance.mount?.();
+    instance.bindTransport?.((step,hz)=>{
+      pause(true);
+      const tick=typeof step==='number'?Math.round(seconds*hz)+step:step.tick-1;
+      seconds=Math.max(0,Math.min(player.duration-1/hz,tick/hz));
+      dirty=true;
+    });
     $('practice').disabled = (id==='weapon'&&!instance.drawBase)||!!row.preview && (!instance.drawClip || !instance.clips?.length);
     dirty = true;
   } catch (e) {

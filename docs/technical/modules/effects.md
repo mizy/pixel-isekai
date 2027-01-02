@@ -67,3 +67,22 @@ particles.snapshot() 只在非空时复制坐标、大小、颜色和透明度�
 ## 按施法凭据管理蓄力
 
 `cloud.charge(cast, hand, element, low)` 读取剩余前摇、手部世界坐标和 data 的元素定义。每步按半径收拢粒子，普通档六颗、低档三颗，沿用现有预算。无效前摇或已销毁时忽略。stopCharge(cast) 只移除匹配的蓄力粒子，清场或销毁清空身份。调用者持有退订函数，effects 不读取战斗实例。
+
+## 火球、飞石与冰环
+
+```mermaid
+flowchart LR
+  G[游戏会话] --> F[出手与结算事实]
+  T[技能工厂试演] --> F
+  F --> C[skillRelease / terrainCue / skillContact]
+  H[手掌或杖尖挂点] --> A[flameCue]
+  I[火球扫掠接触点] --> A
+  A --> P
+  A --> L
+  C --> P[paintSkillCue]
+  C --> L[skillLight]
+  C --> K[cameraImpulse]
+  B[物理实体快照] --> R[paintAirStone]
+```
+
+通过 effects 公开入口采样，输入为脚点、时间、遮挡查询、接触速度与已结算冻结时长。表现不写战斗状态，不取战斗随机数。冰环仅在释放时采样遮挡范围，地面效果排在角色下方。石块飞行纹理按十二个相位缓存，撞击峰值停留 43 ms，模拟继续推进。低细节降低晶簇与碎片数量，关闭附加世界光与镜头冲击。旧场景随物理实例销毁清空监听，冰壳按本场景的目标编号跟随。

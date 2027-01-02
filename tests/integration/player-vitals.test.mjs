@@ -240,6 +240,7 @@ test('private rows reject invalid input, foreign runs and arena invalidation', (
 test('通用盾反从按下即生效，短按只挡一次，持续按住转举盾，松手与重置清理', t=>{
   const g=game(t), p=g.player, hp=p.hp, mp=p.mp;
   g.motion.interrupt(0);
+  g.debugSetSlot(0,'parry');
   assert.equal(g.tryActiveSkill('parry',0),'accepted');
   assert.equal(g.actions.shield,'parry');
   g.actions.advanceShield(.1,false);
@@ -263,20 +264,20 @@ test('通用盾反从按下即生效，短按只挡一次，持续按住转举�
   assert.equal(g.actions.shield,null);
 });
 
-test('resonance windup dies with the actor while the paid timer survives revival and save replacement',t=>{
+test('ice ring windup dies with the actor while the paid timer survives revival and save replacement',t=>{
   const g=game(t);
-  g.debugSetSlot(0,'relay');
-  assert.equal(g.tryActiveSkill('relay',0),'accepted');
+  g.debugSetSlot(0,'frost');
+  assert.equal(g.tryActiveSkill('frost',0),'accepted');
   assert.ok(g.pendingSkill);
   g.damagePlayer(999,null);
   assert.equal(g.mode,'dead');
   g.updateDead(2.1);
   assert.equal(g.pendingSkill,null);
-  assert.equal(g.tryActiveSkill('relay',0),'cooldown');
+  assert.equal(g.tryActiveSkill('frost',0),'cooldown');
   const save=g.collectSave(0);
   g.applySave(save);
   assert.equal(g.pendingSkill,null);
-  assert.equal(g.tryActiveSkill('relay',0),'cooldown');
-  g.cooldowns.advance(3);
-  assert.equal(g.tryActiveSkill('relay',0),'accepted');
+  assert.equal(g.tryActiveSkill('frost',0),'cooldown');
+  g.cooldowns.advance(7);
+  assert.equal(g.tryActiveSkill('frost',0),'accepted');
 });

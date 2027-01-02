@@ -218,6 +218,7 @@ test('Gust commits explicit keyboard direction instead of lock, even when releas
     activeMonsters: () => [], updateAutoLock: noop,
   });
   const mp = g.player.mp;
+  g.progression.debugSetSlot(0,'gust');
   g.tryActiveSkill('gust', 0);
   assert.deepEqual(g.pendingSkill.gustDirection, { x: 1, y: 0 });
   assert.equal(g.player.dir, 'right');
@@ -240,6 +241,7 @@ test('Gust uses normalized touch direction and neutral input keeps lock assist',
   });
   // Joystick overrides keyboard as it does for walking.
   g.input.axis = () => ({ x: 0, y: -0.5, mag: 0.5 });
+  g.progression.debugSetSlot(0,'gust');
   g.tryActiveSkill('gust', 0);
   assert.deepEqual(g.pendingSkill.gustDirection, { x: 0, y: -1 });
   g.input.axis = () => ({ x: 0, y: 0, mag: 0 });
@@ -249,6 +251,7 @@ test('Gust uses normalized touch direction and neutral input keeps lock assist',
   assert.equal(g.player.dir, 'up');
   g.resetRun();
   g.down = k => k === 'a' || k === 'd';
+  g.progression.debugSetSlot(0,'gust');
   g.tryActiveSkill('gust', 0);
   assert.equal(g.pendingSkill.gustDirection, undefined);
   g.updateCombat(0.05);

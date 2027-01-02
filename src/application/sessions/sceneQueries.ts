@@ -1,4 +1,5 @@
-import { present } from './battleFeedback';
+import { present,showSkillCue } from './battleFeedback';
+import { terrainCue } from '../../effects';
 import { releaseAll } from './cleanup';
 import { createBattlePhysics, createCasting, createFlight } from '../../combat';
 import { sessionPort } from './ports';
@@ -9,7 +10,7 @@ import { createSnapshotReader, type SceneSnapshot, type SceneSnapshotId } from '
 export const sceneQueriesPort = sessionPort(
   ['assets','prologue','propHistory','progression','areas', 'pages', 'audio', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'camera', 'world',
     'saveImport', 'drops', 'respawnCanvas', 'conversation', 'combatEvents', 'clearMonsterFrames',
-    'entities', 'disposePlayer', 'suppressImpacts', 'particles', 'arcFx', 'floaters',
+    'entities', 'disposePlayer', 'suppressImpacts', 'particles', 'spawnSlashArc', 'arcFx', 'floaters',
     'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'activeSceneId', 'simTick', 'time',
     'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'residents', 'activeMonsters',
     'projectiles', 'projectileId', 'buildHud', 'hudTop', 'portrait', 'screenH', 'inDungeon',
@@ -125,6 +126,11 @@ export function createSceneQueries(
         ? createBattlePhysics(props.values, {ground:session.world.tileKindAt})
         : createBattlePhysics();
       props?.bind(session.physics);
+      session.physics.on(event=>{
+        if(session.suppressImpacts)return;
+        const cue=terrainCue(event);
+        if(cue)present(()=>showSkillCue(session,cue));
+      });
       session.flight.dispose();
       session.casting = createCasting();
       session.offCharge = session.casting.onEnd(session.particles.stopCharge);

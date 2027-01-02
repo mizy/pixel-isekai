@@ -1,6 +1,6 @@
 import { journal as j } from '../inventory/journal';
 import { socket } from './frame';
-import { garments, patterns, isWeave, weaves, isReforgeAction, REFORGE_COST, reforgeText, BRUSH_TONES,HUNT_CAPACITY,WEAPON_BY_ID, ACTIVE_SKILL_BY_ID, HUNT_TUNES, tuneHunt, type HuntTune, KIT_COST, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
+import { garments, isReforgeAction, REFORGE_COST, reforgeText, BRUSH_TONES,HUNT_CAPACITY,WEAPON_BY_ID, ACTIVE_SKILL_BY_ID, HUNT_TUNES, tuneHunt, type HuntTune, KIT_COST, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
   type KitAction, type KitView, type ForgeTraits } from '../../data';
 import { teal, muted, accent, ink, type Paint } from '../inventory/paint';
 import type { InventoryView, Rect } from '../inventory/view';
@@ -212,7 +212,7 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     p.label((v.skillSel===1?'衣服':'裤子')+' · 装备总览',260,59,13,accent);
     p.label(list.length?'选择左侧装备查看属性和穿戴效果':'尚未获得'+(v.skillSel===1?'衣服':'裤子'),260,84,11,ink);
     p.label(v.skillSel===1?'衣服提升生命与防御':'裤子提升攻击、移速与幸运',260,107,11,teal);
-    p.label('熔炉翻页制共鸣衣裤 · 首领掉衣裤和印记',260,132,10,muted);
+    p.label('熔炉翻页制衣裤 · 首领掉衣裤和印记',260,132,10,muted);
   }else if(item){
     const stats=kitPiece(item),next=kitBonus(kitSwap(bag,item));
     const before=v.worn??total,after=v.swap??next;
@@ -233,14 +233,8 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     };
     stat(255,119,'普攻',before.attack,after.attack);
     stat(360,119,'防御',before.guard,after.guard);
-    if(isWeave(item.style)){
-      const entry=weaves[item.style],s=patterns[entry.skill];
-      p.label(s.short+' · '+entry.effect,258,140,10,ink);
-      p.label('配'+(armorStyle(item.style)?s.legs:s.coat)+' · '+s.pair,258,152,10,teal);
-    }else{
       stat(255,141,'火球',before.spell,after.spell);
       stat(360,141,'回蓝',before.mana,after.mana);
-    }
   }else p.lines('空位 · 击败野外首领可获得衣裤。',74,4,12);
   for(const b of buttons(k,v))p.button(b.r,b.text,!b.disabled);
 }

@@ -1,5 +1,5 @@
 import { sessionPort } from './ports';
-import { TOWN_DIALOGUE, clothingBenefits, COLOR, OUTFIT_BY_ID, STRONGHOLD_BY_ID, FOREST_TRAVELER_ID, travelerHomecomingLines, type StrongholdId } from '../../data';
+import { ACTIVE_SKILL_BY_ID,TOWN_DIALOGUE, clothingBenefits, COLOR, OUTFIT_BY_ID, STRONGHOLD_BY_ID, FOREST_TRAVELER_ID, travelerHomecomingLines, type StrongholdId } from '../../data';
 import { ITEM_LIMITS } from '../../inventory';
 import { ST } from '../../story';
 import { CLOAK_HP_BONUS } from '../../characters';
@@ -8,7 +8,7 @@ import type { PlayState } from './state';
 import { protectsStarterBridge } from './pages';
 
 export const interactionPort = sessionPort(
-  ['garden','interactables', 'world', 'hours','day','pages','capturedStrongholds','quest', 'player', 'npcs', 'poiFound', 'side', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
+  ['progression','garden','interactables', 'world', 'hours','day','pages','capturedStrongholds','quest', 'player', 'npcs', 'poiFound', 'side', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
     'quests', 'strongholds', 'story', 'audio', 'monsters', 'addToast', 'saveNow', 'vitals',
     'items', 'reconcileProgress', 'openDialogue', 'burst', 'addFloater',
     'grantReward', 'openNpcDialogue', 'handleAnchorInteract', 'handleObject', 'say',
@@ -157,7 +157,12 @@ export function createInteraction(
     session.audio.play('trade');
     session.reconcileProgress();
     session.saveNow();
+    const lessons=session.progression?.availableLessons?.('geln')??[];
     session.openDialogue(TOWN_DIALOGUE.firstSwordLesson(heroPortrait()),()=>{
+      if(lessons.length) {
+        const saved=session.progression.study('geln',lessons,session.saveNow);
+        session.addToast(saved?'学会 '+lessons.map(id=>ACTIVE_SKILL_BY_ID[id].name).join('、'):'教学未保存，请再找格伦',COLOR.cyan);
+      }
       session.addToast('学徒短剑 · 轻按普攻挥剑，连续按下衔接三式',COLOR.cyan);
     });
   }

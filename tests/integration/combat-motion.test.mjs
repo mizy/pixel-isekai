@@ -200,3 +200,19 @@ test('月弧只改变铁剑试演，四向接触轴、握点、落脚与始末�
       sample('right', 2, .1, { weapon, swordForm: undefined }).layers);
   }
 });
+
+test('八向徒手火球收掌再推出，挂点跟手，星杖保留杖尖挂点',t=>{
+  const rig=setup(t);
+  for(let i=0;i<8;i++){
+    const aimAngle=i*Math.PI/4;
+    const dir=['right','right','down','left','left','left','up','right'][i];
+    const at=(cast,starStaff)=>rig(0,{cast,dir,aimAngle,flameCast:true,starStaff});
+    const wind=at(.35),release=at(.7),hand=release.live.nearHand;
+    const point=release.attachment('cast');
+    assert.ok(Math.hypot(point.x-hand.x,point.y-hand.y)<8);
+    assert.notDeepEqual(wind.attachment('cast'),point);
+    assert.deepEqual(release.live.nearFoot,rig(0,{cast:.7,dir,aimAngle}).live.nearFoot);
+    const staff=at(.7,'fire');
+    close(staff.attachment('cast').x,staff.live.tip.x);
+  }
+});

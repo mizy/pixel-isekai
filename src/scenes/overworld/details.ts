@@ -7,7 +7,7 @@ import { FOREST_TRAVELER_ID, forestTravelerPresentation, moonlit, townWeather } 
 import { drawPickup } from '../../assets';
 import { bossChargePreview } from '../../combat';
 import { ST,PLACES, POIS, PROJECTILE_TRAIL, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
-import { paintBody, paintStone, paintStoneGrit, paintProjectiles } from '../../effects';
+import { groundCue, paintAirStone, paintBody, paintStone, paintStoneGrit, paintProjectiles } from '../../effects';
 import type { WorldSprite, SceneTextureRef } from '../../graphics';
 import { drawPoiSprite, paintMotion , wildernessCampPoiArt } from '../../world';
 import { drawWarning } from '../dungeon/level';
@@ -320,13 +320,13 @@ export function createWorldDetails(view: Pick<Presentation,
     }
     if (!view.suppressImpacts) for (const arc of view.arcFx) {
       // Falling shafts and tails extend well above the ground footprint.
-      const size = 2 * Math.ceil(arc.radius + 24);
+      const size = 2 * Math.ceil(arc.radius + (arc.kind==='frostWave'?34:24));
       if(arc.kind==='volley'){
         local('arc:' + i++,arc.x,arc.y-92,Math.max(272,size),arc.y+16,
           (ctx,left,top)=>view.renderSlash(ctx,left,top,arc));
         continue;
       }
-      local('arc:' + i++, arc.x, arc.y, size, arc.y + 16,
+      local('arc:' + i++, arc.x, arc.y, size, groundCue(arc.kind)?arc.y-arc.radius-1:arc.y+16,
         (ctx, left, top) => view.renderSlash(ctx, left, top, arc));
     }
     for(const s of snapshot.props ?? []) {
@@ -340,7 +340,20 @@ export function createWorldDetails(view: Pick<Presentation,
         propTextures.set(key,image);
       }
       shadow ??= bake(10,10,ctx=>paintStone(ctx,5,5,true));
-      sprites.push({id:'stone-shadow:'+s.id,x:s.x,y:s.y,sortY:s.y-1,width:10,height:10,texture:shadow,anchorY:.5});
+      sprites.push({id:'stone-shadow:'+s.id,x:s.x,y:s.y,sortY:s.y-1,width:10,height:10,texture:shadow,anchorY:.5,
+        ...(s.appearance==='stone'&&s.trailAngle!==undefined && {alpha:Math.max(.32,1-s.z/36)})});
+      if(s.appearance==='stone'&&s.trailAngle!==undefined){
+        const phase=Math.floor(time*24)%12;
+        const cache='flying:'+phase+':'+view.lowDetail;
+        let texture=propTextures.get(cache);
+        if(!texture){
+          texture=bake(64,32,ctx=>paintAirStone(ctx,32,16,phase/24,view.lowDetail));
+          propTextures.set(cache,texture);
+        }
+        sprites.push({id:'prop:'+s.id,x:s.x,y:s.y-s.z,sortY:s.y+1,width:64,height:32,
+          texture,anchorY:.5,rotation:s.trailAngle});
+        continue;
+      }
       if(s.trailAngle!==undefined) {
         grit ??= bake(28,8,ctx=>paintStoneGrit(ctx,14,4));
         sprites.push({id:'grit:'+s.id,x:s.x,y:s.y-s.z,sortY:s.y+1,width:28,height:8,

@@ -62,7 +62,7 @@ export function createActorPainting(
     | 'heroCell' | 'charging' | 'heavy' | 'attackAim' | 'swingContact' | 'kick' | 'defense'
     | 'dash'
     | 'down' | 'input'
-    | 'weaponDef' | 'starStaff'
+    | 'weaponDef' | 'starStaff' | 'flameCast'
     | 'lockTarget'
     | 'monsterCenterY'
     | 'pickups'
@@ -201,15 +201,15 @@ export function createActorPainting(
     for (const d of list) d.draw();
     chapterCast(ctx,session,camX,camY);
     const jump=session.jump,hold=session.charging,weapon=session.weaponDef();
-    if(session.assets.actors&&weapon&&(hold||jump?.attack||session.starStaff==='fire')&&!session.suppressImpacts){
+    if(session.assets.actors&&((weapon&&(hold||jump?.attack))||session.flameCast)&&!session.suppressImpacts){
       const origin={x:session.player.x-camX,y:session.player.y-camY};
       const pose=heroPose(),a=pose.aimAngle??0;
       const rig=sampleActorRig(session.assets.actors,session.heroCell(),pose,origin,WORLD_ACTOR_SCALE)?.live;
-      if(rig&&session.starStaff==='fire'&&pose.cast!==undefined&&pose.cast<ACTION_SAMPLING.castWindup)
-        chargeLight(ctx,rig.tip??rig.nearHand,.54,pose.cast/ACTION_SAMPLING.castWindup,'#ff8b39',session.time,'wand',a);
-      if(rig&&hold&&hold.elapsed>.12)
-        chargeLight(ctx,rig.tip??rig.nearHand,.54,hold.elapsed/hold.profile.seconds,weapon.accent,session.time,weapon.family,a);
-      if(rig&&jump?.attack&&(jump.volley||canEquipShield(weapon.id))){
+      if(rig&&session.flameCast&&pose.cast!==undefined&&pose.cast<ACTION_SAMPLING.castWindup)
+        chargeLight(ctx,rig.cast,.54,pose.cast/ACTION_SAMPLING.castWindup,'#ff8b39',session.time,'wand',a);
+      if(rig&&weapon&&hold&&hold.elapsed>.12)
+        chargeLight(ctx,rig.cast,.54,hold.elapsed/hold.profile.seconds,weapon.accent,session.time,weapon.family,a);
+      if(rig&&weapon&&jump?.attack&&(jump.volley||canEquipShield(weapon.id))){
         const v=jump.volley;
         if(v)arrowRain(ctx,v.x-camX,v.y-camY,jump.radius??45,-jump.t,v.angle,weapon.accent,session.lowDetail);
         airLight(ctx,rig.nearHand,origin,1-jump.t/jump.total,v?.angle??a,
@@ -314,7 +314,7 @@ export function createActorPainting(
     const j=session.jump;
     const airStart=j?.travelTime?1-j.travelTime/j.total:0;
     const speaking=session.mode==='dialogue'?speakerPose(session.dialogue,session.uiTime):undefined;
-    return {expression:speaking && speaking.cell<2?speaking.expression:undefined,airStart,...battlePose(session.player, {
+    return {flameCast:session.flameCast,expression:speaking && speaking.cell<2?speaking.expression:undefined,airStart,...battlePose(session.player, {
       starStaff:session.starStaff,
       clothing:clothingLook(session.equipment?.kit),
       wardrobe:clothingCuts(session.equipment?.kit),

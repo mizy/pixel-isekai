@@ -1,3 +1,4 @@
+import { skillCharge, skillLight } from '../../effects';
 import { speakerPose } from '../../animation';
 import { KNIGHT_MARK, studioProgress } from '../../data';
 import { createWorldDetails, type Presentation, type WorldSceneQuery } from '../../scenes';
@@ -122,6 +123,7 @@ export function presentationFor(game: PlayState): Presentation {
     get assets() { return game.assets; },
     get cam() { return game.cam; },
     get player() { return player(); },
+    get flameCast(){return game.player.castT>0 && game.actions.spell==='fire';},
     get starStaff(){return game.player.castT>0 && game.actions.spell && game.pages.has('staff') ? game.actions.spell : undefined;},
     get kick(){return game.actions.kick;},
     get defense(){return game.actions.defense;},
@@ -226,7 +228,19 @@ export function presentationFor(game: PlayState): Presentation {
     get jump() { return game.jump; },
     get dash() { return game.dash; },
     get pendingSkill() { return game.pendingSkill; },
-    get arcFx() { return frozenCopies(game.arcFx); },
+    get arcFx() {
+      const cast=game.pendingSkill;
+      const action=cast && ACTIVE_SKILL_BY_ID[cast.id]?.action;
+      const charge=cast && action && skillCharge(game.player,action.kind==='pulse',cast.t,cast.windup);
+      if(!charge && !game.arcFx.some(a=>a.anchorId!==undefined))return frozenCopies(game.arcFx);
+      const rows=game.arcFx.flatMap(a=>{
+        if(a.anchorId===undefined)return [a];
+        const m=game.activeMonsters().find(m=>!m.dead && game.monsterId(m)===a.anchorId);
+        return m && (m.stunT || a.t<=.24)?[{...a,x:m.x,y:m.y}]:[];
+      });
+      if(charge)rows.push(charge);
+      return frozenCopies(rows);
+    },
     playTimeLabel() { return game.playTimeLabel(); },
     get activeSkillUnlocked() { return game.activeSkillUnlocked; },
     get skillCooldown() { return game.skillCooldown; },
@@ -299,6 +313,13 @@ export function worldSceneFor(game: PlayState, run = 0): WorldSceneQuery {
     get lowDetail() { return game.lowDetail; },
     get flags() { return game.flags; },
     get nightFactor() { return game.nightFactor; },
+    get skillLights() {
+      if(game.suppressImpacts||!game.arcFx?.length)return empty;
+      return Object.freeze(game.arcFx.flatMap(arc=>{
+        const light=skillLight(arc);
+        return light?[Object.freeze(light)]:[];
+      }));
+    },
     get chargeLight() {
       const cast = game.pendingSkill;
       const id = cast && ACTIVE_SKILL_BY_ID[cast.id].presentation;

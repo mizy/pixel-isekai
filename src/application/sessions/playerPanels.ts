@@ -3,7 +3,7 @@ import { playerMaxHp } from '../../characters';
 import { equipmentMana, equipmentSpeed } from './playerCreation';
 import { canEquipShield, kitSwap, kitBonus, defense, type Kit, KNIGHT_MARK, VALLEY } from '../../data';
 import { sessionPort } from './ports';
-import { SKILL_MAX_RANK } from '../../progression';
+import { SKILL_MAX_RANK, skillUnlocked as canLearnRank } from '../../progression';
 import { TILE, INTERIORS,interiorAtDoor, VALLEY_HUNTS, STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
 import { quoteAction } from '../../economy';
 import { ferryMapGoal } from '../../quests';
@@ -150,6 +150,8 @@ export function createPlayerPanels(
     return {
       rank: session.skills[key],
       locked: !session.skillUnlocked(key),
+      mastered: canLearnRank(key,{level:session.player.level,lessons:session.progression.read().lessons,
+        sword:session.equipment.sword,hasFireball:session.flags.fireLearned,rewriteUnlocked:session.flags.rewriteUnlocked},false),
       points: session.skillPoints,
       maxRank: SKILL_MAX_RANK,
     };

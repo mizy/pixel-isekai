@@ -199,6 +199,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
     maxT: number,
     kind?: SlashArcFx['kind'],
     reverse?: boolean,
+    placement?: import('../../effects').SkillPlacement,
   ): void;
   monsterCenterY(m: Monster): number;
   updateAutoLock(dt: number): void;
@@ -217,7 +218,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   executeStarlight(): void;
   startGust(direction?: PendingSkill['gustDirection']): void;
   executeCrescent(): void;
-  executeFrost(): void;
+  executeFrost(id?: ActiveSkillId): void;
   updateCombat(dt: number): void;
   guardWorldEdge(): void;
   movePlayer(dt: number): void;

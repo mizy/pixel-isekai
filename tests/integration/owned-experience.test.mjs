@@ -129,7 +129,7 @@ test('升级提示只列实际习惯增减，星辉护体为主动招式，跨�
   const g = game(t);
   g.progression.training.credit(practiceAction('spell'));
   g.gainExp(40);
-  assert.equal(g.addToast.mock.calls[0].arguments[0], 'Lv.2 · 技能点 +1 · 施法 +1 · 解锁星辉护体');
+  assert.equal(g.addToast.mock.calls[0].arguments[0], 'Lv.2 · 技能点 +1 · 施法 +1 · 格伦与露娜可教新招 · 星辉护体等');
   for (let i=0;i<6;i++) {
     g.progression.training.credit(practiceAction('weapon'));
     g.gainExp(1);
@@ -138,8 +138,9 @@ test('升级提示只列实际习惯增减，星辉护体为主动招式，跨�
   g.progression.training.credit(practiceAction('weapon'));
   g.gainExp(60+84);
   assert.equal(skillUnlocked('frost', {level:2}), false);
-  assert.equal(skillUnlocked('frost', {level:g.player.level}), true);
-  assert.equal(g.addToast.mock.calls[1].arguments[0], 'Lv.3 · 技能点 +1 · 解锁冰环');
+  assert.equal(skillUnlocked('frost', {level:g.player.level}), false);
+  assert.equal(skillUnlocked('frost', {level:g.player.level,lessons:['frost']}), true);
+  assert.equal(g.addToast.mock.calls[1].arguments[0], 'Lv.3 · 技能点 +1 · 找露娜学习冰环');
   assert.equal(g.addToast.mock.calls[2].arguments[0], 'Lv.4 · 技能点 +1 · 武技 +2');
 });
 

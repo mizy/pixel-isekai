@@ -35,7 +35,7 @@ function skills(p: Paint, v: InventoryView) {
   if (!s) return;
   p.heading(s.icon, s.name + '  Lv.' + s.rank, s.cost);
   p.lines(s.desc, 106, 3, 10, ink);
-  if (!s.locked && s.rank < s.maxRank) p.label('升级  ' + v.preview, 263, 148, 10, accent);
+  if ((!s.locked || s.canUpgrade) && s.rank < s.maxRank) p.label('升级  ' + v.preview, 263, 148, 10, accent);
   if (s.kind === 'active' && !s.locked) {
     SKILL_SLOT_LABELS.forEach((key, i) => {
       const r = A.slot(i),
@@ -54,7 +54,7 @@ function skills(p: Paint, v: InventoryView) {
       muted,
     );
   if (v.pending) p.button(A.cancel, '撤销', false);
-  const msg = s.locked
+  const msg = s.locked && !s.canUpgrade
     ? (s.equippedSlot??-1)>=0 ? '当前停用' : '尚未解锁'
     : s.rank >= s.maxRank
       ? '已满级'

@@ -93,6 +93,7 @@ function game(t, runs = setup(t, { spawn: { x, y } })) {
   g.resetScene();
   g.motion.relocate({ x, y });
   g.motion.face('right');
+  assert.ok(g.progression.study('luna',['stone'],()=>true));
   const index = g.buildInventory().skills.findIndex((s) => s.id === 'stone');
   assert.ok(g.assignSkillSlot(index, 0));
   return g;

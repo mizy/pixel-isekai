@@ -1,7 +1,7 @@
 import type { PanelInput } from '../components/input';
 import { RESOURCE, SOURCE, type Cost } from '../../economy';
 import type { Assets } from '../../assets';
-import { isWeave, clothingPatterns, patterns, weaves, COLOR, H, W, MAX_REFINE, type FORGE_ODDS } from '../../data';
+import { clothingPatterns, COLOR, H, W, MAX_REFINE, type FORGE_ODDS } from '../../data';
 import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 
 export const FORGE_UI = Object.freeze({ x: 34, y: 44, step: 28, w: 146, okX: 202, okY: 210, okW: 236, closeX: 382 } as const);
@@ -60,14 +60,8 @@ export function forgePreview({ cost, items, weapon, preview, budget, ...view }: 
     name: RESOURCE[key], need: cost[key]!, have: items[key], source: SOURCE[key],
   }));
   if('weave' in preview){
-    if(!isWeave(preview.weave)){
       const item=clothingPatterns[preview.weave];
       return {...view,rows,details:[item.name,item.slot==='coat'?'上装':'下装'],footer:'随机词条 · 制成后到装备页穿戴'};
-    }
-    const item=weaves[preview.weave],p=patterns[item.skill];
-    return {...view,rows,details:[p.name+' · '+item.effect,
-      '配'+(item.slot==='coat'?p.legs:p.coat)+' · '+p.pair],
-      footer:'随机词条 · 制成后到装备页穿戴 · 同款不叠加'};
   }
   const details = 'odds' in preview
     ? [Object.entries(preview.odds).map(([quality, chance]) => quality + chance + '%').join('  '),
@@ -108,7 +102,7 @@ export function drawForge(ctx: CanvasRenderingContext2D, assets: Assets, v: Forg
   if (v.labels.length > pageSize) {
     const b = pageButton;
     drawInnerBox(ctx,b.x,b.y,b.w,b.h,0.95);
-    const title = (next?'共鸣衣裤':'返回常规')+' '+(page+1)+'/'+pages;
+    const title = (next?'普通衣装':'返回常规')+' '+(page+1)+'/'+pages;
     drawText(ctx,title + (v.touch ? '  ›' : '  [D]'),b.x+b.w/2,19,12,COLOR.cyan,'center',700);
   } else drawText(ctx, v.touch ? '点配方预览，再点确认' : `1–${Math.min(9,v.labels.length)} / W S 预览 · Enter 确认`, 250, 20, 10, COLOR.textDim, 'center', 600);
   drawInnerBox(ctx, f.closeX, 12, 64, 26);

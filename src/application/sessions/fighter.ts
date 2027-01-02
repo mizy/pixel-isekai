@@ -18,7 +18,7 @@ import {
   type PendingSkill,
 } from '../../combat';
 import {
-  ACTIVE_SKILL_RANK_KEY,
+  ACTIVE_SKILL_BY_ID, ACTIVE_SKILL_IDS, ACTIVE_SKILL_RANK_KEY,
   DIR_VEC,
   SKILL_SLOT_KEYS,
   combatSlots,
@@ -81,8 +81,9 @@ type Build = Readonly<{
   skillSlots: readonly ActiveSkillId[];
   ranks: Partial<ProgressionSnapshot['skills']>;
   brush: boolean;
+  candidate?: Readonly<{id:ActiveSkillId;mp:number;windup:number;recover:number;cooldown:number;radius?:number}>;
   initial?: Readonly<{
-    hp: number; mp: number; exp: number; dir: string; fireLearned: boolean;
+    lessons?: readonly ActiveSkillId[]; hp: number; mp: number; exp: number; dir: string; fireLearned: boolean;
     cooldowns?: Partial<Record<ActiveSkillId, number>>;
     pages?: Readonly<{ring:number;undo:number}>;
   }>;
@@ -93,11 +94,23 @@ type Build = Readonly<{
 export function createFighter(build: Build, host: Host) {
   const { level, weapon, brush, gear } = build;
   const initial = build.initial;
+  const candidate=build.candidate;
+  function trialDefinitions() {
+    if(!candidate)return ACTIVE_SKILL_BY_ID;
+    const {id,mp,windup,recover,cooldown,radius}=candidate;
+    const base=ACTIVE_SKILL_BY_ID[id];
+    if(!base?.action || ![mp,windup,recover,cooldown].every(n=>Number.isFinite(n)&&n>=0) ||
+       !Number.isInteger(mp) || (radius!==undefined && (base.action.kind!=='pulse'||!Number.isFinite(radius)||radius<=0)))
+      throw Error('Invalid skill trial');
+    const action=base.action.kind==='pulse' ? {...base.action,radius:radius??base.action.radius} : base.action;
+    return {...ACTIVE_SKILL_BY_ID,[id]:{...base,mp,windup,recover,cooldown,action}};
+  }
+  const definitions=trialDefinitions();
   const pages = gear?.relics?.length || initial?.pages ? createPages() : undefined;
   pages?.restore(gear?.relics, initial?.pages);
   const {guard:armor,hp:equipmentHp} = kitBonus(gear?.kit);
   if (!brushAvailable(level, gear?.tone)) throw Error('Locked brush tone');
-  const access = { level, family: weapon.family, sword: true, hasFireball: initial?.fireLearned ?? true, rewriteUnlocked: brush };
+  const access = { lessons: initial?.lessons ?? ACTIVE_SKILL_IDS, level, family: weapon.family, sword: true, hasFireball: initial?.fireLearned ?? true, rewriteUnlocked: brush };
   const activeSkillUnlocked = (id: ActiveSkillId) => skillUnlocked(ACTIVE_SKILL_RANK_KEY[id], access);
   const slots = build.skillSlots.length ? combatSlots(build.skillSlots) : [];
   if (
@@ -166,7 +179,7 @@ export function createFighter(build: Build, host: Host) {
     lowDetail: true,
     suppressImpacts: true,
     mpRegenRate: () => equipmentMana(!!gear?.amulet, gear?.kit),
-    skillCooldown: (id: ActiveSkillId) => skillCooldownDuration(id, skillRank(id)),
+    skillCooldown: (id: ActiveSkillId) => skillCooldownDuration(id, skillRank(id),definitions[id].cooldown),
     mode: 'play' as const,
     input: {
       axis: () => ({ x: input.x ?? 0, y: input.y ?? 0, mag: Math.hypot(input.x ?? 0, input.y ?? 0) }),
@@ -225,14 +238,14 @@ export function createFighter(build: Build, host: Host) {
     startGust: (dir?: PendingSkill['gustDirection']) => phases.startGust(dir),
     startJumpSlash: (m: Monster | null) => phases.startJumpSlash(m),
     executeCrescent: () => phases.executeCrescent(),
-    executeFrost: () => phases.executeFrost(),
+    executeFrost: (id?: ActiveSkillId) => phases.executeFrost(id),
     executeStarlight: () => phases.executeStarlight(),
     landJumpSlash: () => phases.landJumpSlash(),
   };
   const weapons: ReturnType<typeof createWeaponActions> = createWeaponActions(port);
-  const buttons: ReturnType<typeof createCombatInput> = createCombatInput(port);
+  const buttons: ReturnType<typeof createCombatInput> = createCombatInput(port,definitions);
   const strikes: ReturnType<typeof createWeaponStrikes> = createWeaponStrikes(port);
-  const phases: ReturnType<typeof createSkillPhases> = createSkillPhases(port);
+  const phases: ReturnType<typeof createSkillPhases> = createSkillPhases(port,definitions);
   const movement = createFighterMovement(port);
   function step(dt: number, command: Intent): SkillResult | undefined {
     if (closed || p.hp <= 0) return 'inactive';
@@ -244,7 +257,7 @@ export function createFighter(build: Build, host: Host) {
           ? input.target
           : null,
       );
-    } else if (input.action && ['kick', 'throw', 'stone'].includes(input.action)) {
+    } else if (input.action && (['kick','throw'].includes(input.action) || definitions[input.action as ActiveSkillId]?.action?.kind==='launch')) {
       aim = undefined;
       actions.lock(null);
     }
@@ -347,6 +360,7 @@ export function createFighter(build: Build, host: Host) {
   }
   return Object.freeze({
     step,
+    interrupt: () => casting.cancel(),
     receive,
     read,
     contribution: progression.training.pending,

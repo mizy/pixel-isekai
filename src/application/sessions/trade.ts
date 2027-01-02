@@ -1,7 +1,7 @@
 import { present } from './battleFeedback';
 import { type Change } from '../settlements/settle';
 import { planWeave, RECIPES, planCraft } from '../../crafting';
-import { isWeave, clothingPatterns, type ClothingPattern, FERRY_REWARDS, forgeTraits, forgeQuality, WEAPON_BY_ID, MAX_REFINE, resolveWeaponStats, type StrongholdId } from '../../data';
+import { clothingPatterns, type ClothingPattern, FERRY_REWARDS, forgeTraits, forgeQuality, WEAPON_BY_ID, MAX_REFINE, resolveWeaponStats, type StrongholdId } from '../../data';
 import { quoteAction, type Action, type Economy } from '../../economy';
 import { AMULET_MP_REGEN } from '../../characters';
 import { getQuestView } from '../../quests';
@@ -176,7 +176,7 @@ const services = RECIPES.map((recipe,index) => {
 }).filter(service => service.action.kind !== 'temper');
 
 const pieces=Object.freeze(Object.values(clothingPatterns));
-const labels=Object.freeze([...services.map(s=>s.label),...pieces.map(p=>(isWeave(p.id)?'共鸣 · ':'衣装 · ')+p.name)]);
+const labels=Object.freeze([...services.map(s=>s.label),...pieces.map(p=>'衣装 · '+p.name)]);
 export function createForgeMenu(
   session: Pick<
     PlayState,
@@ -217,7 +217,7 @@ export function createForgeMenu(
     if(piece){
       const {cost,error}=planWeave(piece.id,session.items.gel,session.equipment.kit);
       return UI.forgePreview({labels,sel:session.forgeSel,cost,error,items:session.items,weapon:null,
-        preview:{weave:piece.id},tip:!isWeave(piece.id)?piece.name:piece.name+' · '+(piece.tone==='silver'?'银鬃':'星火')+'套装',
+        preview:{weave:piece.id},tip:piece.name,
         msg:session.forgeMsg,touch:session.input.touchMode});
     }
     const sel = services[session.forgeSel] ? session.forgeSel : 0;

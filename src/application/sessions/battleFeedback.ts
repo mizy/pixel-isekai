@@ -1,8 +1,19 @@
+import type { SkillCue, SkillPlacement } from '../../effects';
+type CueTarget = {
+  spawnSlashArc(x:number,y:number,angle:number,radius:number,sweep:number,color:string,accent:string,
+    maxT:number,kind:SkillCue['kind'],reverse:boolean,placement?:SkillPlacement):void;
+};
+
+export function showSkillCue(session:CueTarget,cue:SkillCue,anchorId?:number){
+  const {x,y,angle,radius,sweep,color,accent,maxT,kind}=cue;
+  session.spawnSlashArc(x,y,angle,radius,sweep,color,accent,maxT,kind,false,{anchorId,boundary:cue.boundary});
+}
 import { weaponTitle, type Wielded, type WeaponDeed } from '../../data';
 import type { monsterImpact } from '../../combat';
 
 export type DamageEvent = Readonly<
   {
+    readonly frozen?:Readonly<{id:number;duration:number}>;
     readonly physical?: import('../../world').PhysicalHit;
     readonly flourish?: ReturnType<typeof weaponFlourish>;
     readonly surface: ReturnType<typeof import('../../data').contactSurface>;

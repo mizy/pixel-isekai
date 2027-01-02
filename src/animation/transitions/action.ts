@@ -40,6 +40,7 @@ export interface FramePose {
   attack?: number;
   stage?: number;
   cast?: number;
+  flameCast?: boolean;
   hurt?: number;
   flash?: boolean;
   readonly castFrame?: CastFrameResolver;

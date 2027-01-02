@@ -1,4 +1,4 @@
-import { patternMap } from '../data';
+import { templateMap, type Teacher } from '../data';
 import { createPractice } from './practice';
 export { practiceAction, type PracticeAction } from './practice';
 import {
@@ -44,12 +44,13 @@ export type SkillRankKey = (typeof ACTIVE_SKILL_RANK_KEY)[ActiveSkillId] | 'slas
 export type SkillAccess = Readonly<{
   sword: boolean;
   family?: WeaponFamily;
+  lessons?: readonly ActiveSkillId[];
   hasFireball: boolean;
   rewriteUnlocked: boolean;
   level: number;
 }>;
 
-export function skillUnlocked(key: SkillRankKey, access: SkillAccess): boolean {
+export function skillUnlocked(key: SkillRankKey, access: SkillAccess, checkWeapon=true): boolean {
   if (key === 'slash') return access.sword;
   if (key === 'ward') return access.level >= 2;
   if (key === 'step') return true;
@@ -57,7 +58,8 @@ export function skillUnlocked(key: SkillRankKey, access: SkillAccess): boolean {
   if (!id) return false;
   const { level, learned } = ACTIVE_SKILL_BY_ID[id];
   const hand = access.sword ? access.family ?? 'sword' : undefined;
-  return (!level || access.level >= level) && (!learned || access[learned]) && fitsSkillWeapon(id, hand);
+  const known = learned ? access[learned] : access.lessons?.includes(id);
+  return !!known && (!level || access.level >= level) && (!checkWeapon || fitsSkillWeapon(id, hand));
 }
 
 function activeSkill(key: SkillRankKey) {
@@ -102,7 +104,7 @@ export function planSkillUpgrade(
   maxRank: number,
 ): SkillUpgradePlan {
   if (key === 'rewrite') return { kind: 'locked', id: 'rewrite' };
-  if (key !== 'power' && key !== 'guard' && !skillUnlocked(key, access)) return { kind: 'locked', id: activeSkill(key) };
+  if (key !== 'power' && key !== 'guard' && !skillUnlocked(key, access, false)) return { kind: 'locked', id: activeSkill(key) };
   if (rank >= maxRank) return { kind: 'max' };
   if (points <= 0) return { kind: 'noPoints' };
   return { kind: 'upgrade', rank: rank + 1, points: points - 1 };
@@ -116,17 +118,18 @@ type SkillSnapshot = Readonly<{
   skillSlots: readonly ActiveSkillId[];
 }>;
 
-export type ProgressionSnapshot = SkillSnapshot & ExperienceSnapshot &
+export type ProgressionSnapshot = SkillSnapshot & ExperienceSnapshot & Readonly<{lessons:readonly ActiveSkillId[]}> &
   Readonly<{practice:PracticeHistory;growth:PracticeGrowth}>;
-type SavedProgression = SkillSnapshot & Partial<Pick<ExperienceSnapshot, 'level' | 'exp'>> & Readonly<{practice?: PracticeHistory}>;
+type SavedProgression = SkillSnapshot & Partial<Pick<ProgressionSnapshot, 'lessons'>> & Partial<Pick<ExperienceSnapshot, 'level' | 'exp'>> & Readonly<{practice?: PracticeHistory}>;
 
-function snapshot({ skills, skillPoints, skillSlots, level = 1, exp = 0, practice }: SavedProgression): ProgressionSnapshot {
+function snapshot({ lessons=[], skills, skillPoints, skillSlots, level = 1, exp = 0, practice }: SavedProgression): ProgressionSnapshot {
   // Earlier level-one saves could accumulate up to 47 XP before promotion.
   const next = advance({ level, exp, expNext: threshold(level) }, 0);
   const history=readPractice(practice,level) ??
     Object.freeze({from:next.level,encounters:0,recent:Object.freeze([])});
   return Object.freeze({
     ...next, practice:history, growth:practiceGrowth(history,next.level),
+    lessons: Object.freeze([...new Set(lessons)]),
     skills: Object.freeze({ ...skills }),
     skillPoints: skillPoints + (next.level - level),
     skillSlots: Object.freeze(combatSlots(skillSlots)),
@@ -135,7 +138,7 @@ function snapshot({ skills, skillPoints, skillSlots, level = 1, exp = 0, practic
 
 function startingProgression(): ProgressionSnapshot {
   return snapshot({
-    skills: { ...patternMap(()=>0), slash: 0, fire: 0, ward: 0, step: 0, rewrite: 0, jumpSlash: 0, starlight: 0, gust: 0, crescent: 0, frost: 0, stone: 0, parry: 0, dodge: 0 },
+    skills: { slash: 0, fire: 0, ward: 0, step: 0, rewrite: 0, jumpSlash: 0, starlight: 0, gust: 0, crescent: 0, ...templateMap(()=>0), parry: 0, dodge: 0 },
     skillPoints: 0,
     skillSlots: DEFAULT_SKILL_SLOTS,
   });
@@ -231,13 +234,31 @@ export function createProgression() {
     state = Object.freeze({ ...state, skillSlots: Object.freeze(slots) });
   }
 
+  function availableLessons(teacher: Teacher) {
+    return ACTIVE_SKILL_IDS.filter(id=>{
+      const def=ACTIVE_SKILL_BY_ID[id];
+      return !def.learned && def.teacher===teacher && (def.level??1)<=state.level && !state.lessons.includes(id);
+    });
+  }
+
   return Object.freeze({
     read: () => state,
+    availableLessons,
+    study(teacher: Teacher, offered: readonly ActiveSkillId[], save:()=>boolean) {
+      const before=state;
+      const eligible=availableLessons(teacher).filter(id=>offered.includes(id));
+      if(!eligible.length)return false;
+      const next=Object.freeze({...state,lessons:Object.freeze([...state.lessons,...eligible])});
+      state=next;
+      let saved=false;
+      try { saved=save(); return saved; }
+      finally { if(!saved && state===next) state=before; }
+    },
     training,
     reset() { state = startingProgression(); training.clear(); },
     restore(value: SavedProgression) {
       const practice=value.level===undefined ? state.practice : value.practice;
-      state = snapshot({ level: state.level, exp: state.exp, ...value, practice });
+      state = snapshot({ lessons:state.lessons, level: state.level, exp: state.exp, ...value, practice });
       if (value.level!==undefined) training.clear();
     },
     allocate,

@@ -203,13 +203,12 @@ export async function wardrobePlayer(ui, directions, preview) {
     const byId = (id) => document.getElementById(id);
     const mode = byId('mode')?.textContent ?? '';
     const leaf = document.querySelector('#library button[aria-current="true"]');
-    const pending = leaf?.dataset.pending === 'true' || /^待审/.test(mode);
     return {
       name: byId('name')?.textContent || lib.preview.actor || '',
       body: byId('wardrobeBody')?.selectedOptions?.[0]?.textContent ?? lib.body,
       look: fitting.name,
       mood: mood?.selectedOptions?.[0]?.textContent ?? '自然',
-      state: pending ? '待审' : /^已入库/.test(mode) || leaf ? '已入库' : '',
+      state: /^工程/.test(mode) ? '工程' : /^已入库/.test(mode) || leaf ? '已入库' : '',
       filled: Object.values(fitting.slots()).filter(Boolean).length,
       phrase: dialogueLine,
     };

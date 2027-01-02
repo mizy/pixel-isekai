@@ -11,7 +11,7 @@ const { createEquipment, planWeaponChange, nextWeaponId, planOutfitChange } = aw
 const { createInventoryMenu } = (
   await runnerImport(resolve('src/application/sessions/inventoryMenu.ts'), { configFile: false })
 ).module;
-const start = Object.freeze({ sword: false, hasFireball: false, rewriteUnlocked: false, level: 1 });
+const start = Object.freeze({ lessons:['jump_slash','starlight','gust','crescent','parry','dodge'], sword: false, hasFireball: false, rewriteUnlocked: false, level: 1 });
 const armed = Object.freeze({ ...start, sword: true });
 const slots = Object.freeze(['fire', 'starlight', 'jump_slash']);
 
@@ -89,7 +89,7 @@ function menu() {
   const gear = createEquipment();
   gear.grantWeapon();
   const progression = createProgression();
-  progression.restore({ ...progression.read(), skillPoints: 1, skillSlots: slots });
+  progression.restore({ ...progression.read(), lessons:start.lessons, skillPoints: 1, skillSlots: slots });
   const focus = createMenuFocus();
   focus.select('skill',8);
   const session = {

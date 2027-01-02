@@ -1,7 +1,7 @@
 import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
 import {
-  ACTIVE_SKILL_BY_ID, patternMap, patterns,
+  ACTIVE_SKILL_BY_ID, templateMap,
   ACTIVE_SKILL_RANK_KEY,
   brushAvailable, WEAPON_BY_ID, BRUSH_TONES,COLOR, clothingBenefits, isReforgeAction, reforgeText, kitCost, armorStyle,
   SPEAR_SALVAGE, COPY_START,
@@ -327,6 +327,7 @@ export function createInventoryMenu(
     return {
       sword: session.equipment.sword && !session.equipment.sheathed,
       family: session.equipment.weapon ? WEAPON_BY_ID[session.equipment.weapon]?.family : undefined,
+      lessons: session.progression.read().lessons,
       hasFireball: session.flags.fireLearned,
       rewriteUnlocked: session.flags.rewriteUnlocked,
       level: session.player.level,
@@ -337,21 +338,19 @@ export function createInventoryMenu(
     return isSkillUnlocked(key, skillAccess());
   }
 
-  /** 主动技能是否已解锁（按技能 id） */
   function activeSkillUnlocked(id: ActiveSkillId): boolean {
     return session.skillUnlocked(ACTIVE_SKILL_RANK_KEY[id]);
   }
 
   function skillNames(): Record<SkillKey, string> {
     return {
-      ...patternMap(id=>patterns[id].name), slash: '基础斩击',
-      fire: '火球术',
-      rewrite: '像素改写',
+      slash: '基础斩击',
+      fire: '火球术', rewrite: '像素改写',
       jumpSlash: '跳斩',
       starlight: '星辉护体',
       gust: '疾风步',
       crescent: '月牙斩',
-      frost: '冰环', stone: '飞石术',
+      ...templateMap(id=>ACTIVE_SKILL_BY_ID[id].name),
       parry:'盾反', dodge:'闪避',
       ward: '星辉余韵（被动）',
       step: '疾风步·轻身（被动）',

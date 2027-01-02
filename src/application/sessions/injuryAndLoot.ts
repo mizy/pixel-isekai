@@ -1,10 +1,11 @@
 import { outgoingDamage, recordContact } from './strikeRules';
 import { receiveStrike } from './receiveStrike';
 import { sessionPort } from './ports';
-import { present, contactFeedback, weaponFlourish, hammerContact, hurtFeedback, type DamageListener } from './battleFeedback';
+import { skillContact } from '../../effects';
+import { present, showSkillCue, contactFeedback, weaponFlourish, hammerContact, hurtFeedback, type DamageListener } from './battleFeedback';
 import { resolveMonsterHit, type ImpactOptions } from '../../combat';
 import type { Monster } from '../../data';
-import { contactSurface, armorStyle, pickHuntWeapon, WEAPON_BY_ID, huntQuality, kitBonus, SPEAR_SALVAGE, SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
+import { contactSurface, armorStyle, pickHuntWeapon, WEAPON_BY_ID, huntQuality, kitBonus, SPEAR_SALVAGE, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
 import type { createAdvancement } from './advancement';
 
 import { createMonsterDrops, type DropContext } from './pickupRewards';
@@ -91,6 +92,13 @@ export function createInjuryAndLoot(
         crit ? `-${dmg}!` : `-${dmg}`, color, { crit, scale },
       )),
       onDamage(e => {
+        const contact=skillContact(e,e.source,e.physical,e.frozen?.duration);
+        if(contact){
+          showSkillCue(session,contact.cue,e.frozen?.id);
+          const {angle,magnitude,seconds}=contact.shake;
+          session.addShake(magnitude,seconds,angle);
+          return;
+        }
         const {arc:a}=contactFeedback(e);
         session.spawnSlashArc(a.x, a.y, a.angle, a.radius, a.sweep, a.color, a.accent, a.maxT, a.kind);
       }),
@@ -105,7 +113,6 @@ export function createInjuryAndLoot(
         }
       }),
       onDamage(e => session.burst(e.physical?.point.x ?? e.x, e.physical ? e.physical.point.y - e.physical.point.z : e.y - 10, e.burstColor, e.particles)),
-      onDamage(e => { if ((e.source === 'fire' || e.source === 'ice') && SPELL_EFFECTS[e.source].impact.frost) session.particles?.frost(e.x, e.y - 10); }),
       onDamage(e => { if (e.crit) session.burst(e.x, e.y - 14, '#fff3b0', 6); }),
     ] : [];
   }
@@ -148,7 +155,9 @@ export function createInjuryAndLoot(
       if (earned) session.saveNow();
       if (note) present(() => session.addToast('画册收录 · ' + note));
       const { displacement: _, defeat, stunT, hurtT, flashT, ...style } = impact;
-      const event = Object.freeze({ x, y, dmg, applied, lethal: !!defeat, source, ...(opts.physical && {physical:opts.physical}), ...(flourish && {flourish}), surface:Object.freeze(contactSurface(m)), ...style });
+      const frozen=source==='ice' && !defeat && stunT && opts.stun
+        ? Object.freeze({id:session.entities.monsterId(m),duration:opts.stun}) : undefined;
+      const event = Object.freeze({ ...(frozen && {frozen}),x, y, dmg, applied, lethal: !!defeat, source, ...(opts.physical && {physical:opts.physical}), ...(flourish && {flourish}), surface:Object.freeze(contactSurface(m)), ...style });
       notifying = true;
       try {
         for (const [listener, token] of [...scene]) {

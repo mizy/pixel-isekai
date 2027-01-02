@@ -77,6 +77,9 @@ function serve() {
 const [op = 'serve', id, value] = process.argv.slice(2);
 const log = (x) => console.log(JSON.stringify(x));
 if (op === 'serve') serve();
+else if (op==='skill-draft') log((await import('./skill-register.mjs')).draftSkill(id,value));
+else if (op==='skill-proof') log((await import('./skill-proof.mjs')).proveSkills(id));
+else if (op==='skill-check'||op==='skill-register') log((await import('./skill-register.mjs')).registerSkill(id,op==='skill-register'));
 else if (op === 'motions') log((await import('../art/hero-four/library.mjs')).library());
 else if (['batch', 'retry', 'activate', 'snapshot'].includes(op)) {
   const { batch, activate, active } = await import('./batch.mjs');

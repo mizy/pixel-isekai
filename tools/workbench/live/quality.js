@@ -10,7 +10,7 @@ const $=id=>document.getElementById(id);
 showSamples();
 const labels={T:'纹理',G:'几何配准',A:'装配',D:'方向',M:'动态',V:'游戏视效'};
 const slots={face:'脸',hair:'头发',hat:'帽子',coat:'上衣',skirt:'裙裤',socks:'袜腿',shoes:'鞋'};
-const statusLabels={PASS:'通过',REVIEW:'审查',FAIL:'失败',PENDING:'待定标'};
+const statusLabels={PASS:'通过',REVIEW:'异常',FAIL:'失败',PENDING:'待定标'};
 let runs=[],report=null,current=null,token=0,runToken=0;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const score=a=>a.score??a.candidateScore??a.observedScore;
@@ -21,7 +21,7 @@ function notice(text){$('notice').textContent=text;$('notice').hidden=!text;}
 function stat(label,value){const d=el('div',undefined,'stat');d.append(el('strong',value),el('span',label));return d;}
 function summary(q){
  const counts=q.counts??{},full=q.assets.filter(a=>a.candidateScore!=null||a.score!=null).length;
- $('summary').replaceChildren(stat('原子总数',q.assetCount),stat('正式通过',counts.PASS??0),stat('完整候选评分',full),stat('候选达标',q.assets.filter(a=>a.candidateEligible===true).length),stat('待定标',counts.PENDING??0),stat('失败 / 审查',(counts.FAIL??0)+' / '+(counts.REVIEW??0)));
+ $('summary').replaceChildren(stat('原子总数',q.assetCount),stat('正式通过',counts.PASS??0),stat('完整候选评分',full),stat('候选达标',q.assets.filter(a=>a.candidateEligible===true).length),stat('待定标',counts.PENDING??0),stat('失败 / 异常',(counts.FAIL??0)+' / '+(counts.REVIEW??0)));
  notice(q.approvedReferences?'候选分与正式分分别标记；只在门禁 PASS 后入库。':'本批未批准标准参考：候选与暂测分只用于诊断、排序和返工，不能直接入库。');
 }
 async function reference(run,serial){
@@ -135,10 +135,10 @@ try{
 // Independently scoped diagnostics: extend this quality explorer, not the
 // character scoring formula or formal approval mechanism.
 let specialty=[],specialData=null,specialToken=0;
-const diagnosticLabels={OBSERVED:'结构候选',REVIEW:'待审',FAIL:'失败',NOT_COVERED:'未覆盖'};
+const diagnosticLabels={OBSERVED:'结构候选',REVIEW:'异常',FAIL:'失败',NOT_COVERED:'未覆盖'};
 function renderSpecialCards(){
  const fragment=document.createDocumentFragment();
- for(const c of specialty){const button=el('button',undefined,'diagnostic-card');button.type='button';button.setAttribute('aria-pressed',String($('diagnostic-category').value===c.id));button.append(el('span',c.name),el('b',c.observed+'/'+c.total),el('small','结构候选 · 待审/失败 '+(c.review+c.failed)));button.onclick=()=>{$('diagnostic-category').value=c.id;loadSpecial();};fragment.append(button);}
+ for(const c of specialty){const button=el('button',undefined,'diagnostic-card');button.type='button';button.setAttribute('aria-pressed',String($('diagnostic-category').value===c.id));button.append(el('span',c.name),el('b',c.observed+'/'+c.total),el('small','结构候选 · 异常/失败 '+(c.review+c.failed)));button.onclick=()=>{$('diagnostic-category').value=c.id;loadSpecial();};fragment.append(button);}
  $('diagnostic-cards').replaceChildren(fragment);
 }
 function showSpecial(){

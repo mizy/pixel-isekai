@@ -213,6 +213,7 @@ test('衣裤重铸可以取消，真实保存失败归还材料，成功仅收�
 test('收起武器后可确认整套穿戴，按目标武器判断战技，取消与写盘失败均保留空手',t=>{
   const {g,tap}=menu(t);
   const skills=['jump_slash','parry','dodge'];
+  assert.ok(g.progression.study('geln',skills,()=>true));
   assert.ok(g.gear.setLoadout('A',skills));
   const weapon=g.equipment.weapon;
   assert.ok(g.gear.toggleWeapon());
@@ -236,6 +237,7 @@ test('收起武器后可确认整套穿戴，按目标武器判断战技，取�
 
 test('收起武器不能覆盖方案，换装不绕过等级或学习条件，提示具体缺失技能',t=>{
   const {g,tap}=menu(t);
+  assert.ok(g.progression.study('geln',['parry','dodge'],()=>true));
   assert.ok(g.gear.setLoadout('A',['starlight','dodge','parry']));
   assert.ok(g.gear.setLoadout('B',['parry','fire','dodge']));
   assert.ok(g.gear.toggleWeapon());

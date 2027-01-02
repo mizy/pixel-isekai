@@ -1,4 +1,4 @@
-import { patternMap, type Pattern } from '../../data';
+import { templateMap, type TemplateId } from '../../data';
 // 存档结构、默认值与摘要。
 import { type ActiveSkillId, type OutfitId, type StrongholdSave } from '../../data';
 import {
@@ -26,13 +26,15 @@ import { type QuestState } from '../../quests';
  * v4（2026-12-22）：沿路发现点 / 探索雾格 / 首次踏足区域；v3 旧档缺省为空，不影响进度。
  * v3（2026-12-22）：真实比例 4×4 页世界（384×384 格）；v1/v2 旧档自动迁移，旧坐标落到新晨星广场。
  */
-export const SAVE_VERSION = 8;
+// v9 persists NPC lessons independently of ranks and bindings.
+// v10 retires the extra spells and refunds their ranks on import.
+export const SAVE_VERSION = 10;
 export const SLOT_COUNT = 3;
 export function validSlot(index: number) {
   return Number.isSafeInteger(index) && index >= 0 && index < SLOT_COUNT;
 }
 
-export interface SkillRanks extends Record<Pattern,number> {
+export interface SkillRanks extends Record<TemplateId,number> {
   power?: number;
   guard?: number;
   slash: number;
@@ -45,8 +47,6 @@ export interface SkillRanks extends Record<Pattern,number> {
   starlight: number;
   gust: number;
   crescent: number;
-  frost: number;
-  stone: number;
   parry: number;
   dodge: number;
 }
@@ -92,6 +92,7 @@ export interface SaveData {
   /** For a visit, player.x/y continue to be the safe first-page return point. */
   region?: RegionSave;
   skillPoints: number;
+  lessons?: readonly ActiveSkillId[];
   skills: SkillRanks;
   practice?: import('../../data').PracticeHistory;
   gearRolls?: Readonly<{forge: number; hunt: number}>;
@@ -191,16 +192,18 @@ export function defaultSave(slot = 0): SaveData {
       mp: 30,
     },
     skillPoints: 0,
+    lessons: [],
     skills: {
+      ...templateMap(()=>0),
       slash: 0,
       fire: 0,
       ward: 0,
       step: 0,
       rewrite: 0,
-      ...patternMap(()=>0), jumpSlash: 0,
+      jumpSlash: 0,
       starlight: 0,
       gust: 0,
-      crescent: 0, frost: 0, stone: 0, parry: 0, dodge: 0,
+      crescent: 0, parry: 0, dodge: 0,
     },
     // 新档：只有现代冲锋衣；无剑、无防具加成、无金币、无药水
     equipment: {

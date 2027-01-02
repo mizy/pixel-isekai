@@ -173,7 +173,7 @@ test('三箭击杀两敌按实际扣血结算，成长只记一次，独立掉�
 test('所有主动槽和释放使用同一等级、学习、武器条件。前摇换错武器不出招也不重扣', (t) => {
   for (const family of [undefined, 'bow', 'sword', 'spear', 'staff', 'fist']) {
     for (const level of [1, 2, 3]) {
-      const access = { family, sword: !!family, hasFireball: false, rewriteUnlocked: false, level };
+      const access = { lessons:D.ACTIVE_SKILL_IDS, family, sword: !!family, hasFireball: false, rewriteUnlocked: false, level };
       const allowed = {
         fire: false,
         rewrite: false,
@@ -198,6 +198,7 @@ test('所有主动槽和释放使用同一等级、学习、武器条件。前�
   const g = live(t);
   g.gainExp(40);
   const enemy = g.debugSpawnMonster('goblin', 24, 0, 90);
+  assert.ok(g.progression.study('geln',['crescent'],()=>true));
   const i = g.buildInventory().skills.findIndex((s) => s.id === 'crescent');
   assert.ok(g.assignSkillSlot(i, 0));
   const mp = g.player.mp;
@@ -234,6 +235,7 @@ test('同一冰环只扣一份魔力和冷却，长眩晕取较长剩余，短�
     const g = live(t);
     g.gainExp(106);
     assert.equal(g.player.level, 3);
+    assert.ok(g.progression.study('luna',['frost'],()=>true));
     const i = g.buildInventory().skills.findIndex((s) => s.id === 'frost');
     assert.ok(g.assignSkillSlot(i, 0));
     const far = g.debugSpawnMonster('goblin', 85, 0, 80);

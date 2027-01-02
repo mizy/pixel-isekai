@@ -1,4 +1,4 @@
-import { patternMap, patternIds, patterns } from '../../data';
+import { templateIds, templateMap } from '../../data';
 import {
   canEquipShield, equipmentAttributes, frostDuration, strikePower, crescentRadius, starlightCharges, ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
@@ -12,7 +12,7 @@ import { SELL_PRICES } from '../../economy';
 import type { InventoryView, WeaponPurchasePreview } from './view';
 import { equipmentSummary, type EquipmentFacts } from '../equipment/summary';
 
-type SkillFacts = Readonly<{ rank: number; locked: boolean; points: number; maxRank: number }>;
+type SkillFacts = Readonly<{ rank: number; mastered?: boolean; locked: boolean; points: number; maxRank: number }>;
 type RankKey = 'slash' | 'ward' | 'step' | (typeof ACTIVE_SKILL_RANK_KEY)[ActiveSkillId];
 
 export type InventoryFacts = EquipmentFacts &
@@ -70,7 +70,7 @@ export function inventorySkillRow(
     locked,
     rank,
     maxRank,
-    canUpgrade: extra.id !== 'rewrite' && !locked && points > 0 && rank < maxRank,
+    canUpgrade: extra.id !== 'rewrite' && (skill.mastered??!locked) && points > 0 && rank < maxRank,
     ...extra,
   };
 }
@@ -199,19 +199,18 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   // Keep text with the selected skill. Adding or moving a slot must not give
   // another technique's upgrade preview (or an undefined label).
   const hints = {
-    ...patternMap(()=>'伤害 +2 · 冷却 −0.2 秒'),
     jump_slash: '落地伤害 +3',
     starlight: rankOf('starlight') === 1 ? '伤害 +3 · 护盾 +1' : '震退伤害 +3',
     gust: '路径伤害 +2', crescent: '伤害 +4 · 范围 +6px',
     parry: '盾反伤害 +4', dodge: '冷却缩短 0.2 秒',
-    frost: '伤害 +2 · 冻结 +0.2 秒', stone: '冷却缩短 0.2 秒',
+    ...templateMap(id=>ACTIVE_SKILL_BY_ID[id].action?.kind==='pulse'?'伤害 +2 · 冻结 +0.2 秒':'冷却缩短 0.2 秒'),
   } satisfies Record<Exclude<ActiveSkillId,'rewrite'|'fire'>,string>;
   const activeRow = (id: Exclude<ActiveSkillId,'rewrite'>, desc: string): InventoryView['skills'][number] => {
     const def = ACTIVE_SKILL_BY_ID[id];
     const slot = facts.skillSlots.indexOf(id);
     const cost = slot >= 0 ? `槽${slot + 1} ${SKILL_SLOT_LABELS[slot]} · ${def.mp} MP` : `未装备 · ${def.mp} MP`;
     return inventorySkillRow(facts.skill(ACTIVE_SKILL_RANK_KEY[id]), def.name, def.icon, cost,
-      (id==='jump_slash'||id==='crescent') ? def.unlockHint+' · '+desc : desc, {
+      facts.skill(ACTIVE_SKILL_RANK_KEY[id]).locked || def.families ? def.unlockHint+' · '+desc : desc, {
       id,
       kind: 'active', upgradeHint:id==='fire' ? `伤害 ${facts.fireballDamage} → ${facts.fireballDamage + 2}` : hints[id],
       equippedSlot: slot,
@@ -271,10 +270,9 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     ),
     activeRow('parry', '短按 0.2 秒挡一次，近身反击 ' + damage('parry') + ' 伤害。长按举盾减伤 65%，松开解除。冷却 2 秒。'),
     activeRow('dodge', '按方向闪避，静止后撤。无敌 0.3 秒，不攻击。冷却 ' + facts.skillCooldown('dodge').toFixed(1) + ' 秒。'),
-    activeRow('frost', p.level < 3 ? '角色 Lv.3 解锁 · 冻结周围敌人' :
-      `近身群体 ${damage('frost')} 伤害 · 冻结 ${frostDuration(rankOf('frost')).toFixed(1)} 秒 · 首领免冻 · 冷却 ${facts.skillCooldown('frost')} 秒`),
-    activeRow('stone', `中距打头 · 落石可踢 · 冷却 ${facts.skillCooldown('stone')}s`),
-    ...patternIds.map(id=>activeRow(id,patterns[id].desc+' · '+facts.skillCooldown(id).toFixed(1)+'秒 · '+patterns[id].coat+'+'+patterns[id].legs+'：'+patterns[id].pair)),
+    ...templateIds.map(id=>activeRow(id,ACTIVE_SKILL_BY_ID[id].action?.kind==='pulse'
+      ? `近身群体 ${strikePower('frost',rankOf(id),p.level,0,facts.growth)} 伤害 · 冻结 ${frostDuration(rankOf(id)).toFixed(1)} 秒 · 首领免冻 · 冷却 ${facts.skillCooldown(id)} 秒`
+      : `中距打头 · 落石可踢 · 冷却 ${facts.skillCooldown(id)}s`)),
   ];
   const readHint =
     facts.panelTab === 0 && facts.items.scroll > 0
